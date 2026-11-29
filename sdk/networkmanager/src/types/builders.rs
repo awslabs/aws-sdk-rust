@@ -43,6 +43,12 @@ pub use crate::types::_site::SiteBuilder;
 
 pub use crate::types::_site_to_site_vpn_attachment::SiteToSiteVpnAttachmentBuilder;
 
+pub use crate::types::_sse_connect::SseConnectBuilder;
+
+pub use crate::types::_sse_connect_attachment::SseConnectAttachmentBuilder;
+
+pub use crate::types::_sse_connect_transit_gateway_attachment::SseConnectTransitGatewayAttachmentBuilder;
+
 pub use crate::types::_transit_gateway_peering::TransitGatewayPeeringBuilder;
 
 pub use crate::types::_transit_gateway_route_table_attachment::TransitGatewayRouteTableAttachmentBuilder;
@@ -83,6 +89,8 @@ pub use crate::types::_connect_peer_configuration::ConnectPeerConfigurationBuild
 
 pub use crate::types::_core_network_policy_error::CoreNetworkPolicyErrorBuilder;
 
+pub use crate::types::_sse_connect_transit_gateway_attachment_state_reason::SseConnectTransitGatewayAttachmentStateReasonBuilder;
+
 pub use crate::types::_transit_gateway_registration_state_reason::TransitGatewayRegistrationStateReasonBuilder;
 
 pub use crate::types::_core_network_change_event::CoreNetworkChangeEventBuilder;
@@ -102,6 +110,8 @@ pub use crate::types::_network_telemetry::NetworkTelemetryBuilder;
 pub use crate::types::_route_analysis_endpoint_options::RouteAnalysisEndpointOptionsBuilder;
 
 pub use crate::types::_route_analysis_path::RouteAnalysisPathBuilder;
+
+pub use crate::types::_sse_connect_route::SseConnectRouteBuilder;
 
 pub use crate::types::_attachment_nat_configuration::AttachmentNatConfigurationBuilder;
 
@@ -133,6 +143,10 @@ pub use crate::types::_core_network_network_function_group::CoreNetworkNetworkFu
 
 pub use crate::types::_core_network_edge::CoreNetworkEdgeBuilder;
 
+pub use crate::types::_sse_connect_sse_region::SseConnectSseRegionBuilder;
+
+pub use crate::types::_sse_connect_attachment_region::SseConnectAttachmentRegionBuilder;
+
 pub use crate::types::_peering_error::PeeringErrorBuilder;
 
 pub use crate::types::_core_network_change_event_values::CoreNetworkChangeEventValuesBuilder;
@@ -159,11 +173,19 @@ pub use crate::types::_network_route_destination::NetworkRouteDestinationBuilder
 
 pub use crate::types::_path_component::PathComponentBuilder;
 
+pub use crate::types::_sse_connect_route_destination::SseConnectRouteDestinationBuilder;
+
 pub use crate::types::_routing_policy_association_detail::RoutingPolicyAssociationDetailBuilder;
 
 pub use crate::types::_service_insertion_action::ServiceInsertionActionBuilder;
 
 pub use crate::types::_network_resource_summary::NetworkResourceSummaryBuilder;
+
+pub use crate::types::_sse_route_sse_destination::SseRouteSseDestinationBuilder;
+
+pub use crate::types::_sse_route_transit_gateway_destination::SseRouteTransitGatewayDestinationBuilder;
+
+pub use crate::types::_sse_route_core_network_destination::SseRouteCoreNetworkDestinationBuilder;
 
 pub use crate::types::_when_sent_to::WhenSentToBuilder;
 

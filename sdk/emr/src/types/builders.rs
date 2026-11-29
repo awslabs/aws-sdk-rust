@@ -83,6 +83,8 @@ pub use crate::types::_username_password::UsernamePasswordBuilder;
 
 pub use crate::types::_compute_limits::ComputeLimitsBuilder;
 
+pub use crate::types::_system_tables_configuration_summary::SystemTablesConfigurationSummaryBuilder;
+
 pub use crate::types::_command::CommandBuilder;
 
 pub use crate::types::_cluster_summary::ClusterSummaryBuilder;
@@ -110,6 +112,8 @@ pub use crate::types::_instance_group_modify_config::InstanceGroupModifyConfigBu
 pub use crate::types::_scaling_constraints::ScalingConstraintsBuilder;
 
 pub use crate::types::_auto_scaling_policy_status::AutoScalingPolicyStatusBuilder;
+
+pub use crate::types::_system_tables_configuration::SystemTablesConfigurationBuilder;
 
 pub use crate::types::_placement_type::PlacementTypeBuilder;
 
@@ -165,6 +169,10 @@ pub use crate::types::_step_timeline::StepTimelineBuilder;
 
 pub use crate::types::_port_range::PortRangeBuilder;
 
+pub use crate::types::_system_tables_selection::SystemTablesSelectionBuilder;
+
+pub use crate::types::_system_tables_encryption_configuration::SystemTablesEncryptionConfigurationBuilder;
+
 pub use crate::types::_instance_fleet_status::InstanceFleetStatusBuilder;
 
 pub use crate::types::_instance_group_status::InstanceGroupStatusBuilder;
@@ -188,6 +196,8 @@ pub use crate::types::_error_detail::ErrorDetailBuilder;
 pub use crate::types::_step_detail::StepDetailBuilder;
 
 pub use crate::types::_bootstrap_action_detail::BootstrapActionDetailBuilder;
+
+pub use crate::types::_system_table::SystemTableBuilder;
 
 pub use crate::types::_instance_fleet_state_change_reason::InstanceFleetStateChangeReasonBuilder;
 

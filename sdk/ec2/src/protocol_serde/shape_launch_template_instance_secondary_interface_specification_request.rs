@@ -56,5 +56,39 @@ pub fn ser_launch_template_instance_secondary_interface_specification_request(
             ::aws_smithy_types::Number::NegInt((*var_17).into()),
         );
     }
+    #[allow(unused_mut)]
+    let mut scope_18 = writer.prefix("Ipv6Address");
+    if let Some(var_19) = &input.ipv6_addresses {
+        if !var_19.is_empty() {
+            let mut list_21 = scope_18.start_list(true, Some("item"));
+            for item_20 in var_19 {
+                #[allow(unused_mut)]
+                let mut entry_22 = list_21.entry();
+                crate::protocol_serde::shape_launch_template_secondary_interface_ipv6_address_request::ser_launch_template_secondary_interface_ipv6_address_request(entry_22, item_20)?;
+            }
+            list_21.finish();
+        }
+    }
+    #[allow(unused_mut)]
+    let mut scope_23 = writer.prefix("Ipv6AddressCount");
+    if let Some(var_24) = &input.ipv6_address_count {
+        scope_23.number(
+            #[allow(clippy::useless_conversion)]
+            ::aws_smithy_types::Number::NegInt((*var_24).into()),
+        );
+    }
+    #[allow(unused_mut)]
+    let mut scope_25 = writer.prefix("EnaQueueCount");
+    if let Some(var_26) = &input.ena_queue_count {
+        scope_25.number(
+            #[allow(clippy::useless_conversion)]
+            ::aws_smithy_types::Number::NegInt((*var_26).into()),
+        );
+    }
+    #[allow(unused_mut)]
+    let mut scope_27 = writer.prefix("VlanMode");
+    if let Some(var_28) = &input.vlan_mode {
+        scope_27.string(var_28.as_str());
+    }
     Ok(())
 }

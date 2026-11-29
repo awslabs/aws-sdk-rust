@@ -11,6 +11,8 @@ pub use crate::types::_snapshot::Snapshot;
 
 pub use crate::types::_aqua_configuration_status::AquaConfigurationStatus;
 
+pub use crate::types::_identity_configuration::IdentityConfiguration;
+
 pub use crate::types::_cluster::Cluster;
 
 pub use crate::types::_cluster_parameter_group::ClusterParameterGroup;
@@ -51,6 +53,8 @@ pub use crate::types::_namespace_identifier_union::NamespaceIdentifierUnion;
 
 pub use crate::types::_namespace_registration_status::NamespaceRegistrationStatus;
 
+pub use crate::types::_account_identity_configuration::AccountIdentityConfiguration;
+
 pub use crate::types::_data_share_status_for_consumer::DataShareStatusForConsumer;
 
 pub use crate::types::_data_share_status_for_producer::DataShareStatusForProducer;
@@ -90,6 +94,10 @@ pub use crate::types::_delete_cluster_snapshot_message::DeleteClusterSnapshotMes
 pub use crate::types::_snapshot_error_message::SnapshotErrorMessage;
 
 pub use crate::types::_tag::Tag;
+
+pub use crate::types::_identity_federation_setting::IdentityFederationSetting;
+
+pub use crate::types::_system_roles_federation_setting::SystemRolesFederationSetting;
 
 pub use crate::types::_endpoint::Endpoint;
 
@@ -136,6 +144,10 @@ pub use crate::types::_serverless_identifier::ServerlessIdentifier;
 pub use crate::types::_provisioned_identifier::ProvisionedIdentifier;
 
 pub use crate::types::_account_attribute::AccountAttribute;
+
+pub use crate::types::_account_identity_federation::AccountIdentityFederation;
+
+pub use crate::types::_account_system_roles_federation::AccountSystemRolesFederation;
 
 pub use crate::types::_authentication_profile::AuthenticationProfile;
 
@@ -204,6 +216,8 @@ pub use crate::types::_ec2_security_group::Ec2SecurityGroup;
 pub use crate::types::_ip_range::IpRange;
 
 pub use crate::types::_account_with_restore_access::AccountWithRestoreAccess;
+
+pub use crate::types::_identity_federation_value::IdentityFederationValue;
 
 pub use crate::types::_cluster_security_group_membership::ClusterSecurityGroupMembership;
 
@@ -278,6 +292,12 @@ pub use crate::types::_service_authorization::ServiceAuthorization;
 pub use crate::types::_supported_operation::SupportedOperation;
 
 mod _account_attribute;
+
+mod _account_identity_configuration;
+
+mod _account_identity_federation;
+
+mod _account_system_roles_federation;
 
 mod _account_with_restore_access;
 
@@ -380,6 +400,12 @@ mod _hsm_client_certificate;
 mod _hsm_configuration;
 
 mod _hsm_status;
+
+mod _identity_configuration;
+
+mod _identity_federation_setting;
+
+mod _identity_federation_value;
 
 mod _impact_ranking_type;
 
@@ -528,6 +554,8 @@ mod _subnet;
 mod _supported_operation;
 
 mod _supported_platform;
+
+mod _system_roles_federation_setting;
 
 mod _table_restore_status;
 

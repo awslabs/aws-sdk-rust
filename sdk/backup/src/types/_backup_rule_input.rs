@@ -42,6 +42,9 @@ pub struct BackupRuleInput {
     pub index_actions: ::std::option::Option<::std::vec::Vec<crate::types::IndexAction>>,
     /// <p>Contains your scanning configuration for the backup rule and includes the malware scanner, and scan mode of either full or incremental.</p>
     pub scan_actions: ::std::option::Option<::std::vec::Vec<crate::types::ScanAction>>,
+    /// <p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p>
+    /// <p>If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.</p>
+    pub local_backup_configuration: ::std::option::Option<crate::types::LocalBackupConfiguration>,
 }
 impl BackupRuleInput {
     /// <p>A display name for a backup rule. Must contain 1 to 50 alphanumeric or '-_.' characters.</p>
@@ -116,6 +119,11 @@ impl BackupRuleInput {
     pub fn scan_actions(&self) -> &[crate::types::ScanAction] {
         self.scan_actions.as_deref().unwrap_or_default()
     }
+    /// <p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p>
+    /// <p>If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.</p>
+    pub fn local_backup_configuration(&self) -> ::std::option::Option<&crate::types::LocalBackupConfiguration> {
+        self.local_backup_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for BackupRuleInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -136,6 +144,7 @@ impl ::std::fmt::Debug for BackupRuleInput {
         formatter.field("schedule_expression_timezone", &self.schedule_expression_timezone);
         formatter.field("index_actions", &self.index_actions);
         formatter.field("scan_actions", &self.scan_actions);
+        formatter.field("local_backup_configuration", &self.local_backup_configuration);
         formatter.finish()
     }
 }
@@ -163,6 +172,7 @@ pub struct BackupRuleInputBuilder {
     pub(crate) schedule_expression_timezone: ::std::option::Option<::std::string::String>,
     pub(crate) index_actions: ::std::option::Option<::std::vec::Vec<crate::types::IndexAction>>,
     pub(crate) scan_actions: ::std::option::Option<::std::vec::Vec<crate::types::ScanAction>>,
+    pub(crate) local_backup_configuration: ::std::option::Option<crate::types::LocalBackupConfiguration>,
 }
 impl BackupRuleInputBuilder {
     /// <p>A display name for a backup rule. Must contain 1 to 50 alphanumeric or '-_.' characters.</p>
@@ -416,6 +426,23 @@ impl BackupRuleInputBuilder {
     pub fn get_scan_actions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ScanAction>> {
         &self.scan_actions
     }
+    /// <p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p>
+    /// <p>If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.</p>
+    pub fn local_backup_configuration(mut self, input: crate::types::LocalBackupConfiguration) -> Self {
+        self.local_backup_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p>
+    /// <p>If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.</p>
+    pub fn set_local_backup_configuration(mut self, input: ::std::option::Option<crate::types::LocalBackupConfiguration>) -> Self {
+        self.local_backup_configuration = input;
+        self
+    }
+    /// <p>Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, Backup ignores this setting.</p>
+    /// <p>If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's <code>Lifecycle</code>. For snapshot backups, Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.</p>
+    pub fn get_local_backup_configuration(&self) -> &::std::option::Option<crate::types::LocalBackupConfiguration> {
+        &self.local_backup_configuration
+    }
     /// Consumes the builder and constructs a [`BackupRuleInput`](crate::types::BackupRuleInput).
     /// This method will fail if any of the following fields are not set:
     /// - [`rule_name`](crate::types::builders::BackupRuleInputBuilder::rule_name)
@@ -445,6 +472,7 @@ impl BackupRuleInputBuilder {
             schedule_expression_timezone: self.schedule_expression_timezone,
             index_actions: self.index_actions,
             scan_actions: self.scan_actions,
+            local_backup_configuration: self.local_backup_configuration,
         })
     }
 }
@@ -467,6 +495,7 @@ impl ::std::fmt::Debug for BackupRuleInputBuilder {
         formatter.field("schedule_expression_timezone", &self.schedule_expression_timezone);
         formatter.field("index_actions", &self.index_actions);
         formatter.field("scan_actions", &self.scan_actions);
+        formatter.field("local_backup_configuration", &self.local_backup_configuration);
         formatter.finish()
     }
 }

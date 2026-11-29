@@ -26,6 +26,8 @@ pub struct SecondarySubnet {
     pub state_reason: ::std::option::Option<::std::string::String>,
     /// <p>The tags assigned to the secondary subnet.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    /// <p>Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in <code>virtual-edge</code> secondary networks.</p>
+    pub ipv6_cidr_block_associations: ::std::option::Option<::std::vec::Vec<crate::types::SecondarySubnetIpv6CidrBlockAssociation>>,
 }
 impl SecondarySubnet {
     /// <p>The ID of the secondary subnet.</p>
@@ -76,6 +78,12 @@ impl SecondarySubnet {
     pub fn tags(&self) -> &[crate::types::Tag] {
         self.tags.as_deref().unwrap_or_default()
     }
+    /// <p>Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in <code>virtual-edge</code> secondary networks.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.ipv6_cidr_block_associations.is_none()`.
+    pub fn ipv6_cidr_block_associations(&self) -> &[crate::types::SecondarySubnetIpv6CidrBlockAssociation] {
+        self.ipv6_cidr_block_associations.as_deref().unwrap_or_default()
+    }
 }
 impl SecondarySubnet {
     /// Creates a new builder-style object to manufacture [`SecondarySubnet`](crate::types::SecondarySubnet).
@@ -99,6 +107,7 @@ pub struct SecondarySubnetBuilder {
     pub(crate) state: ::std::option::Option<crate::types::SecondarySubnetState>,
     pub(crate) state_reason: ::std::option::Option<::std::string::String>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    pub(crate) ipv6_cidr_block_associations: ::std::option::Option<::std::vec::Vec<crate::types::SecondarySubnetIpv6CidrBlockAssociation>>,
 }
 impl SecondarySubnetBuilder {
     /// <p>The ID of the secondary subnet.</p>
@@ -270,6 +279,29 @@ impl SecondarySubnetBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         &self.tags
     }
+    /// Appends an item to `ipv6_cidr_block_associations`.
+    ///
+    /// To override the contents of this collection use [`set_ipv6_cidr_block_associations`](Self::set_ipv6_cidr_block_associations).
+    ///
+    /// <p>Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in <code>virtual-edge</code> secondary networks.</p>
+    pub fn ipv6_cidr_block_associations(mut self, input: crate::types::SecondarySubnetIpv6CidrBlockAssociation) -> Self {
+        let mut v = self.ipv6_cidr_block_associations.unwrap_or_default();
+        v.push(input);
+        self.ipv6_cidr_block_associations = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_ipv6_cidr_block_associations(
+        mut self,
+        input: ::std::option::Option<::std::vec::Vec<crate::types::SecondarySubnetIpv6CidrBlockAssociation>>,
+    ) -> Self {
+        self.ipv6_cidr_block_associations = input;
+        self
+    }
+    /// <p>Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_ipv6_cidr_block_associations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SecondarySubnetIpv6CidrBlockAssociation>> {
+        &self.ipv6_cidr_block_associations
+    }
     /// Consumes the builder and constructs a [`SecondarySubnet`](crate::types::SecondarySubnet).
     pub fn build(self) -> crate::types::SecondarySubnet {
         crate::types::SecondarySubnet {
@@ -284,6 +316,7 @@ impl SecondarySubnetBuilder {
             state: self.state,
             state_reason: self.state_reason,
             tags: self.tags,
+            ipv6_cidr_block_associations: self.ipv6_cidr_block_associations,
         }
     }
 }

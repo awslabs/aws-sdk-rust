@@ -88,6 +88,9 @@ pub mod get_session_endpoint;
 /// Types for the `GetStudioSessionMapping` operation.
 pub mod get_studio_session_mapping;
 
+/// Types for the `GetSystemTablesConfiguration` operation.
+pub mod get_system_tables_configuration;
+
 /// Types for the `ListBootstrapActions` operation.
 pub mod list_bootstrap_actions;
 
@@ -147,6 +150,9 @@ pub mod put_block_public_access_configuration;
 
 /// Types for the `PutManagedScalingPolicy` operation.
 pub mod put_managed_scaling_policy;
+
+/// Types for the `PutSystemTablesConfiguration` operation.
+pub mod put_system_tables_configuration;
 
 /// Types for the `RemoveAutoScalingPolicy` operation.
 pub mod remove_auto_scaling_policy;

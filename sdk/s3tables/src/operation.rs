@@ -16,6 +16,9 @@ pub mod create_table_bucket;
 /// Types for the `DeleteNamespace` operation.
 pub mod delete_namespace;
 
+/// Types for the `DeleteStorageLensConfiguration` operation.
+pub mod delete_storage_lens_configuration;
+
 /// Types for the `DeleteTable` operation.
 pub mod delete_table;
 
@@ -43,8 +46,14 @@ pub mod delete_table_replication;
 /// Types for the `DisassociateTableReplication` operation.
 pub mod disassociate_table_replication;
 
+/// Types for the `GetChannel` operation.
+pub mod get_channel;
+
 /// Types for the `GetNamespace` operation.
 pub mod get_namespace;
+
+/// Types for the `GetStorageLensConfiguration` operation.
+pub mod get_storage_lens_configuration;
 
 /// Types for the `GetTable` operation.
 pub mod get_table;
@@ -109,6 +118,9 @@ pub mod get_table_storage_class;
 /// Types for the `ListNamespaces` operation.
 pub mod list_namespaces;
 
+/// Types for the `ListStorageLensConfigurations` operation.
+pub mod list_storage_lens_configurations;
+
 /// Types for the `ListTableBuckets` operation.
 pub mod list_table_buckets;
 
@@ -120,6 +132,12 @@ pub mod list_tables;
 
 /// Types for the `ListTagsForResource` operation.
 pub mod list_tags_for_resource;
+
+/// Types for the `PutRows` operation.
+pub mod put_rows;
+
+/// Types for the `PutStorageLensConfiguration` operation.
+pub mod put_storage_lens_configuration;
 
 /// Types for the `PutTableBucketEncryption` operation.
 pub mod put_table_bucket_encryption;

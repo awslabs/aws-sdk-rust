@@ -1089,7 +1089,7 @@ impl CopyObjectFluentBuilder {
     pub fn get_server_side_encryption(&self) -> &::std::option::Option<crate::types::ServerSideEncryption> {
         self.inner.get_server_side_encryption()
     }
-    /// <p>If the <code>x-amz-storage-class</code> header is not used, the copied object will be stored in the <code>STANDARD</code> Storage Class by default. The <code>STANDARD</code> storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.</p><note>
+    /// <p>If you don't specify a storage class, the copied object is stored in the destination bucket's default storage class, which is <code>STANDARD</code> unless you set a different default. The copy uses the destination bucket's default storage class and does not inherit the storage class of the source object. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class that you specify on the request takes precedence over the bucket default. The <code>STANDARD</code> storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.</p><note>
     /// <ul>
     /// <li>
     /// <p><b>Directory buckets </b> - Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones. Unsupported storage class values won't write a destination object and will respond with the HTTP status code <code>400 Bad Request</code>.</p></li>
@@ -1110,7 +1110,7 @@ impl CopyObjectFluentBuilder {
         self.inner = self.inner.storage_class(input);
         self
     }
-    /// <p>If the <code>x-amz-storage-class</code> header is not used, the copied object will be stored in the <code>STANDARD</code> Storage Class by default. The <code>STANDARD</code> storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.</p><note>
+    /// <p>If you don't specify a storage class, the copied object is stored in the destination bucket's default storage class, which is <code>STANDARD</code> unless you set a different default. The copy uses the destination bucket's default storage class and does not inherit the storage class of the source object. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class that you specify on the request takes precedence over the bucket default. The <code>STANDARD</code> storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.</p><note>
     /// <ul>
     /// <li>
     /// <p><b>Directory buckets </b> - Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones. Unsupported storage class values won't write a destination object and will respond with the HTTP status code <code>400 Bad Request</code>.</p></li>
@@ -1131,7 +1131,7 @@ impl CopyObjectFluentBuilder {
         self.inner = self.inner.set_storage_class(input);
         self
     }
-    /// <p>If the <code>x-amz-storage-class</code> header is not used, the copied object will be stored in the <code>STANDARD</code> Storage Class by default. The <code>STANDARD</code> storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.</p><note>
+    /// <p>If you don't specify a storage class, the copied object is stored in the destination bucket's default storage class, which is <code>STANDARD</code> unless you set a different default. The copy uses the destination bucket's default storage class and does not inherit the storage class of the source object. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html">Setting the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class that you specify on the request takes precedence over the bucket default. The <code>STANDARD</code> storage class provides high durability and high availability. Depending on performance needs, you can specify a different Storage Class.</p><note>
     /// <ul>
     /// <li>
     /// <p><b>Directory buckets </b> - Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones. Unsupported storage class values won't write a destination object and will respond with the HTTP status code <code>400 Bad Request</code>.</p></li>

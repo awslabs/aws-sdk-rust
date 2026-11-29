@@ -37,6 +37,8 @@ pub use crate::types::_scan_result_info::ScanResultInfoBuilder;
 
 pub use crate::types::_backup_plan::BackupPlanBuilder;
 
+pub use crate::types::_reports_in_s3_configuration::ReportsInS3ConfigurationBuilder;
+
 pub use crate::types::_restore_testing_plan_for_get::RestoreTestingPlanForGetBuilder;
 
 pub use crate::types::_restore_testing_selection_for_get::RestoreTestingSelectionForGetBuilder;
@@ -128,6 +130,8 @@ pub use crate::types::_backup_rule::BackupRuleBuilder;
 pub use crate::types::_aggregated_scan_result::AggregatedScanResultBuilder;
 
 pub use crate::types::_latest_revoke_request::LatestRevokeRequestBuilder;
+
+pub use crate::types::_local_backup_configuration::LocalBackupConfigurationBuilder;
 
 pub use crate::types::_condition_parameter::ConditionParameterBuilder;
 

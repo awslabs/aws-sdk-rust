@@ -123,6 +123,26 @@ static VIRTUALCLUSTER_MEMBER_SCHEDULER_STATUS: ::aws_smithy_schema::Schema<'stat
     "schedulerStatus",
     10,
 );
+static VIRTUALCLUSTER_MEMBER_STATE_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.emrcontainers#VirtualCluster$stateDetails",
+        "com.amazonaws.emrcontainers",
+        "VirtualCluster",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "stateDetails",
+    11,
+);
+static VIRTUALCLUSTER_MEMBER_FAILURE_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.emrcontainers#VirtualCluster$failureReason",
+        "com.amazonaws.emrcontainers",
+        "VirtualCluster",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "failureReason",
+    12,
+);
 static VIRTUALCLUSTER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.emrcontainers#VirtualCluster",
@@ -142,6 +162,8 @@ static VIRTUALCLUSTER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &VIRTUALCLUSTER_MEMBER_SESSION_ENABLED,
         &VIRTUALCLUSTER_MEMBER_SCHEDULER_CONFIGURATION,
         &VIRTUALCLUSTER_MEMBER_SCHEDULER_STATUS,
+        &VIRTUALCLUSTER_MEMBER_STATE_DETAILS,
+        &VIRTUALCLUSTER_MEMBER_FAILURE_REASON,
     ],
 );
 impl crate::types::VirtualCluster {
@@ -199,6 +221,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::VirtualClu
         }
         if let Some(ref val) = self.scheduler_status {
             ser.write_struct(&VIRTUALCLUSTER_MEMBER_SCHEDULER_STATUS, val)?;
+        }
+        if let Some(ref val) = self.state_details {
+            ser.write_string(&VIRTUALCLUSTER_MEMBER_STATE_DETAILS, val)?;
+        }
+        if let Some(ref val) = self.failure_reason {
+            ser.write_string(&VIRTUALCLUSTER_MEMBER_FAILURE_REASON, val.as_str())?;
         }
         Ok(())
     }
@@ -292,6 +320,20 @@ impl crate::types::builders::VirtualClusterBuilder {
                         deser.read_null()?;
                     } else {
                         self.scheduler_status = Some(crate::types::SchedulerStatus::deserialize(deser)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.state_details = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.failure_reason = Some(crate::types::FailureReason::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

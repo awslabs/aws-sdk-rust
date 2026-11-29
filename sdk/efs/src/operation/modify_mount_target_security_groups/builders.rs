@@ -29,7 +29,7 @@ impl crate::operation::modify_mount_target_security_groups::builders::ModifyMoun
 /// <li>
 /// <p><code>elasticfilesystem:ModifyMountTargetSecurityGroups</code> action on the mount target's file system.</p></li>
 /// <li>
-/// <p><code>ec2:ModifyNetworkInterfaceAttribute</code> action on the mount target's network interface.</p></li>
+/// <p><code>ec2:ModifyNetworkInterfaceAttribute</code> action on the mount target's network interface. Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon EFS service-linked role</a>, which performs this action on your behalf by default, you must have this permission.</p></li>
 /// </ul>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ModifyMountTargetSecurityGroupsFluentBuilder {

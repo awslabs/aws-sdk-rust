@@ -8,6 +8,7 @@ impl super::Client {
     ///   - [`id(Option<String>)`](crate::operation::get_form_type::GetFormTypeOutput::id): <p>The identifier of the form type.</p>
     ///   - [`name(Option<String>)`](crate::operation::get_form_type::GetFormTypeOutput::name): <p>The name of the form type.</p>
     ///   - [`schema(Option<String>)`](crate::operation::get_form_type::GetFormTypeOutput::schema): <p>The Smithy IDL schema of the form type.</p>
+    ///   - [`updated_at(Option<DateTime>)`](crate::operation::get_form_type::GetFormTypeOutput::updated_at): <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
     /// - On failure, responds with [`SdkError<GetFormTypeError>`](crate::operation::get_form_type::GetFormTypeError)
     pub fn get_form_type(&self) -> crate::operation::get_form_type::builders::GetFormTypeFluentBuilder {
         crate::operation::get_form_type::builders::GetFormTypeFluentBuilder::new(self.handle.clone())

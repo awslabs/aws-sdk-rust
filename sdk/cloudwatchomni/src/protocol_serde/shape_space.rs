@@ -24,6 +24,11 @@ pub(crate) fn de_space(
                     ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_domain_arn(Some(decoder.string()?))))?
                 }
                 "region" => builder.set_region(Some(decoder.string()?)),
+                "identityCenterConfiguration" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                    Ok(builder.set_identity_center_configuration(Some(
+                        crate::protocol_serde::shape_space_identity_center_configuration::de_space_identity_center_configuration(decoder, depth + 1)?,
+                    )))
+                })?,
                 "ownerAccountId" => builder.set_owner_account_id(Some(decoder.string()?)),
                 "dataAccessRoleArn" => builder.set_data_access_role_arn(Some(decoder.string()?)),
                 "createdAt" => builder.set_created_at(Some(decoder.timestamp()?)),

@@ -36,6 +36,8 @@ pub struct BackupVaultListMember {
     pub lock_date: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The type of encryption key used for the backup vault. Valid values are CUSTOMER_MANAGED_KMS_KEY for customer-managed keys or Amazon Web Services_OWNED_KMS_KEY for Amazon Web Services-owned keys.</p>
     pub encryption_key_type: ::std::option::Option<crate::types::EncryptionKeyType>,
+    /// <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.</p>
+    pub appliance_arn: ::std::option::Option<::std::string::String>,
 }
 impl BackupVaultListMember {
     /// <p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.</p>
@@ -96,6 +98,10 @@ impl BackupVaultListMember {
     pub fn encryption_key_type(&self) -> ::std::option::Option<&crate::types::EncryptionKeyType> {
         self.encryption_key_type.as_ref()
     }
+    /// <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.</p>
+    pub fn appliance_arn(&self) -> ::std::option::Option<&str> {
+        self.appliance_arn.as_deref()
+    }
 }
 impl BackupVaultListMember {
     /// Creates a new builder-style object to manufacture [`BackupVaultListMember`](crate::types::BackupVaultListMember).
@@ -121,6 +127,7 @@ pub struct BackupVaultListMemberBuilder {
     pub(crate) max_retention_days: ::std::option::Option<i64>,
     pub(crate) lock_date: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) encryption_key_type: ::std::option::Option<crate::types::EncryptionKeyType>,
+    pub(crate) appliance_arn: ::std::option::Option<::std::string::String>,
 }
 impl BackupVaultListMemberBuilder {
     /// <p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.</p>
@@ -323,6 +330,20 @@ impl BackupVaultListMemberBuilder {
     pub fn get_encryption_key_type(&self) -> &::std::option::Option<crate::types::EncryptionKeyType> {
         &self.encryption_key_type
     }
+    /// <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.</p>
+    pub fn appliance_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.appliance_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.</p>
+    pub fn set_appliance_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.appliance_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.</p>
+    pub fn get_appliance_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.appliance_arn
+    }
     /// Consumes the builder and constructs a [`BackupVaultListMember`](crate::types::BackupVaultListMember).
     pub fn build(self) -> crate::types::BackupVaultListMember {
         crate::types::BackupVaultListMember {
@@ -339,6 +360,7 @@ impl BackupVaultListMemberBuilder {
             max_retention_days: self.max_retention_days,
             lock_date: self.lock_date,
             encryption_key_type: self.encryption_key_type,
+            appliance_arn: self.appliance_arn,
         }
     }
 }

@@ -122,6 +122,20 @@ impl UpdateSpaceFluentBuilder {
     pub fn get_space_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_space_id()
     }
+    /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+    pub fn identity_center_configuration(mut self, input: crate::types::SpaceIdentityCenterConfiguration) -> Self {
+        self.inner = self.inner.identity_center_configuration(input);
+        self
+    }
+    /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+    pub fn set_identity_center_configuration(mut self, input: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>) -> Self {
+        self.inner = self.inner.set_identity_center_configuration(input);
+        self
+    }
+    /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+    pub fn get_identity_center_configuration(&self) -> &::std::option::Option<crate::types::SpaceIdentityCenterConfiguration> {
+        self.inner.get_identity_center_configuration()
+    }
     /// A new name for the space. Omit to leave unchanged. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.name(input.into());

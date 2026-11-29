@@ -16,6 +16,7 @@
 ///     OAuth2GrantType::ClientCredentials => { /* ... */ },
 ///     OAuth2GrantType::JwtBearer => { /* ... */ },
 ///     OAuth2GrantType::RefreshToken => { /* ... */ },
+///     OAuth2GrantType::TokenExchange => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -52,6 +53,8 @@ pub enum OAuth2GrantType {
     JwtBearer,
     #[allow(missing_docs)] // documentation missing in model
     RefreshToken,
+    #[allow(missing_docs)] // documentation missing in model
+    TokenExchange,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -63,6 +66,7 @@ impl ::std::convert::From<&str> for OAuth2GrantType {
             "CLIENT_CREDENTIALS" => OAuth2GrantType::ClientCredentials,
             "JWT_BEARER" => OAuth2GrantType::JwtBearer,
             "REFRESH_TOKEN" => OAuth2GrantType::RefreshToken,
+            "TOKEN_EXCHANGE" => OAuth2GrantType::TokenExchange,
             other => OAuth2GrantType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -82,12 +86,19 @@ impl OAuth2GrantType {
             OAuth2GrantType::ClientCredentials => "CLIENT_CREDENTIALS",
             OAuth2GrantType::JwtBearer => "JWT_BEARER",
             OAuth2GrantType::RefreshToken => "REFRESH_TOKEN",
+            OAuth2GrantType::TokenExchange => "TOKEN_EXCHANGE",
             OAuth2GrantType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AUTHORIZATION_CODE", "CLIENT_CREDENTIALS", "JWT_BEARER", "REFRESH_TOKEN"]
+        &[
+            "AUTHORIZATION_CODE",
+            "CLIENT_CREDENTIALS",
+            "JWT_BEARER",
+            "REFRESH_TOKEN",
+            "TOKEN_EXCHANGE",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for OAuth2GrantType {
@@ -114,6 +125,7 @@ impl ::std::fmt::Display for OAuth2GrantType {
             OAuth2GrantType::ClientCredentials => write!(f, "CLIENT_CREDENTIALS"),
             OAuth2GrantType::JwtBearer => write!(f, "JWT_BEARER"),
             OAuth2GrantType::RefreshToken => write!(f, "REFRESH_TOKEN"),
+            OAuth2GrantType::TokenExchange => write!(f, "TOKEN_EXCHANGE"),
             OAuth2GrantType::Unknown(value) => write!(f, "{value}"),
         }
     }

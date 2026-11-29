@@ -9,6 +9,12 @@ pub use crate::types::error::_resource_not_found_exception::ResourceNotFoundExce
 
 pub use crate::types::error::_validation_exception::ValidationException;
 
+pub use crate::types::error::_service_quota_exceeded_exception::ServiceQuotaExceededException;
+
+pub use crate::types::error::_throttling_exception::ThrottlingException;
+
+pub use crate::types::error::_policy_apply_failed_exception::PolicyApplyFailedException;
+
 pub use crate::types::error::_invalid_parameter_values_exception::InvalidParameterValuesException;
 
 pub use crate::types::error::_invalid_resource_state_exception::InvalidResourceStateException;
@@ -69,6 +75,8 @@ mod _operation_in_progress_exception;
 
 mod _operation_not_supported_exception;
 
+mod _policy_apply_failed_exception;
+
 mod _resource_already_exists_exception;
 
 mod _resource_associated_exception;
@@ -82,6 +90,10 @@ mod _resource_limit_exceeded_exception;
 mod _resource_not_found_exception;
 
 mod _resource_unavailable_exception;
+
+mod _service_quota_exceeded_exception;
+
+mod _throttling_exception;
 
 mod _unsupported_network_configuration_exception;
 

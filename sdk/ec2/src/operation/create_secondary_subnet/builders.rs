@@ -24,7 +24,7 @@ impl crate::operation::create_secondary_subnet::builders::CreateSecondarySubnetI
 ///
 /// <p>Creates a secondary subnet in a secondary network.</p>
 /// <p>A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block.</p>
-/// <p>The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses and the last IP address in each secondary subnet for internal use.</p>
+/// <p>For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. Amazon Web Services reserves IP addresses in each secondary subnet for internal use. In an <code>rdma</code> secondary subnet, Amazon Web Services reserves the first four IP addresses and the last IP address. In a <code>virtual-edge</code> secondary subnet, Amazon Web Services reserves the first five IP addresses and the last IP address.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateSecondarySubnetFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -124,31 +124,31 @@ impl CreateSecondarySubnetFluentBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }
-    /// <p>The Availability Zone for the secondary subnet. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+    /// <p>The Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network.</p>
     pub fn availability_zone(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.availability_zone(input.into());
         self
     }
-    /// <p>The Availability Zone for the secondary subnet. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+    /// <p>The Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network.</p>
     pub fn set_availability_zone(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_availability_zone(input);
         self
     }
-    /// <p>The Availability Zone for the secondary subnet. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+    /// <p>The Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network.</p>
     pub fn get_availability_zone(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_availability_zone()
     }
-    /// <p>The ID of the Availability Zone for the secondary subnet. This option is preferred over <code>AvailabilityZone</code> as it provides a consistent identifier across Amazon Web Services accounts. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+    /// <p>The ID of the Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts.</p>
     pub fn availability_zone_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.availability_zone_id(input.into());
         self
     }
-    /// <p>The ID of the Availability Zone for the secondary subnet. This option is preferred over <code>AvailabilityZone</code> as it provides a consistent identifier across Amazon Web Services accounts. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+    /// <p>The ID of the Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts.</p>
     pub fn set_availability_zone_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_availability_zone_id(input);
         self
     }
-    /// <p>The ID of the Availability Zone for the secondary subnet. This option is preferred over <code>AvailabilityZone</code> as it provides a consistent identifier across Amazon Web Services accounts. You cannot specify both <code>AvailabilityZone</code> and <code>AvailabilityZoneId</code> in the same request.</p>
+    /// <p>The ID of the Availability Zone for the secondary subnet. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. For a secondary subnet in a <code>virtual-edge</code> secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts.</p>
     pub fn get_availability_zone_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_availability_zone_id()
     }
@@ -166,17 +166,17 @@ impl CreateSecondarySubnetFluentBuilder {
     pub fn get_dry_run(&self) -> &::std::option::Option<bool> {
         self.inner.get_dry_run()
     }
-    /// <p>The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.</p>
+    /// <p>The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.</p>
     pub fn ipv4_cidr_block(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.ipv4_cidr_block(input.into());
         self
     }
-    /// <p>The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.</p>
+    /// <p>The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.</p>
     pub fn set_ipv4_cidr_block(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_ipv4_cidr_block(input);
         self
     }
-    /// <p>The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.</p>
+    /// <p>The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.</p>
     pub fn get_ipv4_cidr_block(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_ipv4_cidr_block()
     }
@@ -212,5 +212,19 @@ impl CreateSecondarySubnetFluentBuilder {
     /// <p>The tags to assign to the secondary subnet.</p>
     pub fn get_tag_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>> {
         self.inner.get_tag_specifications()
+    }
+    /// <p>The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn ipv6_cidr_block(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.ipv6_cidr_block(input.into());
+        self
+    }
+    /// <p>The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_ipv6_cidr_block(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_ipv6_cidr_block(input);
+        self
+    }
+    /// <p>The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_ipv6_cidr_block(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_ipv6_cidr_block()
     }
 }

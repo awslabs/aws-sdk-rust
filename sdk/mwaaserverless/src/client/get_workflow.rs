@@ -25,6 +25,8 @@ impl super::Client {
     ///   - [`environment(Option<Environment>)`](crate::operation::get_workflow::GetWorkflowOutput::environment): <p>The environment variables that tasks in the workflow use during execution.</p>
     ///   - [`trigger_mode(Option<String>)`](crate::operation::get_workflow::GetWorkflowOutput::trigger_mode): <p>The trigger mode for the workflow execution.</p>
     ///   - [`workflow_definition(Option<String>)`](crate::operation::get_workflow::GetWorkflowOutput::workflow_definition): <p>The workflow definition content.</p>
+    ///   - [`on_behalf_of(Option<OnBehalfOfDetails>)`](crate::operation::get_workflow::GetWorkflowOutput::on_behalf_of): <p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    ///   - [`identity_context_status(Option<IdentityContextStatus>)`](crate::operation::get_workflow::GetWorkflowOutput::identity_context_status): <p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
     /// - On failure, responds with [`SdkError<GetWorkflowError>`](crate::operation::get_workflow::GetWorkflowError)
     pub fn get_workflow(&self) -> crate::operation::get_workflow::builders::GetWorkflowFluentBuilder {
         crate::operation::get_workflow::builders::GetWorkflowFluentBuilder::new(self.handle.clone())

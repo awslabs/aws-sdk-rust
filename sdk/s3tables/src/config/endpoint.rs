@@ -29,9 +29,59 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for EndpointOverr
 #[cfg(test)]
 mod test {
 
-    /// For region us-east-1 with FIPS enabled and DualStack enabled
+    /// For custom endpoint with region not set and fips disabled
     #[test]
     fn test_1() {
+        let params = crate::config::endpoint::Params::builder()
+            .endpoint("https://example.com".to_string())
+            .use_fips(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://example.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder().url("https://example.com").build()
+        );
+    }
+
+    /// For custom endpoint with fips enabled
+    #[test]
+    fn test_2() {
+        let params = crate::config::endpoint::Params::builder()
+            .endpoint("https://example.com".to_string())
+            .use_fips(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint
+            .expect_err("expected error: Invalid Configuration: FIPS and custom endpoint are not supported [For custom endpoint with fips enabled]");
+        assert_eq!(format!("{}", error), "Invalid Configuration: FIPS and custom endpoint are not supported")
+    }
+
+    /// For custom endpoint with fips disabled and dualstack enabled
+    #[test]
+    fn test_3() {
+        let params = crate::config::endpoint::Params::builder()
+            .endpoint("https://example.com".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: Invalid Configuration: Dualstack and custom endpoint are not supported [For custom endpoint with fips disabled and dualstack enabled]");
+        assert_eq!(
+            format!("{}", error),
+            "Invalid Configuration: Dualstack and custom endpoint are not supported"
+        )
+    }
+
+    /// For region us-east-1 with FIPS enabled and DualStack enabled
+    #[test]
+    fn test_4() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-east-1".to_string())
             .use_fips(true)
@@ -51,7 +101,7 @@ mod test {
 
     /// For region us-east-1 with FIPS enabled and DualStack disabled
     #[test]
-    fn test_2() {
+    fn test_5() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-east-1".to_string())
             .use_fips(true)
@@ -71,7 +121,7 @@ mod test {
 
     /// For region us-east-1 with FIPS disabled and DualStack enabled
     #[test]
-    fn test_3() {
+    fn test_6() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-east-1".to_string())
             .use_fips(false)
@@ -91,7 +141,7 @@ mod test {
 
     /// For region us-east-1 with FIPS disabled and DualStack disabled
     #[test]
-    fn test_4() {
+    fn test_7() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-east-1".to_string())
             .use_fips(false)
@@ -109,169 +159,129 @@ mod test {
         );
     }
 
-    /// For region cn-north-1 with FIPS enabled and DualStack enabled
-    #[test]
-    fn test_5() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("cn-north-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(true)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.cn-north-1.api.amazonwebservices.com.cn");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://s3tables-fips.cn-north-1.api.amazonwebservices.com.cn")
-                .build()
-        );
-    }
-
-    /// For region cn-north-1 with FIPS enabled and DualStack disabled
-    #[test]
-    fn test_6() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("cn-north-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.cn-north-1.amazonaws.com.cn");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://s3tables-fips.cn-north-1.amazonaws.com.cn")
-                .build()
-        );
-    }
-
-    /// For region cn-north-1 with FIPS disabled and DualStack enabled
-    #[test]
-    fn test_7() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("cn-north-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(true)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.cn-north-1.api.amazonwebservices.com.cn");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://s3tables.cn-north-1.api.amazonwebservices.com.cn")
-                .build()
-        );
-    }
-
-    /// For region cn-north-1 with FIPS disabled and DualStack disabled
+    /// For region cn-northwest-1 with FIPS enabled and DualStack enabled
     #[test]
     fn test_8() {
         let params = crate::config::endpoint::Params::builder()
-            .region("cn-north-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(false)
+            .region("cn-northwest-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.cn-north-1.amazonaws.com.cn");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.cn-northwest-1.api.amazonwebservices.com.cn");
         assert_eq!(
             endpoint,
             ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://s3tables.cn-north-1.amazonaws.com.cn")
+                .url("https://s3tables-fips.cn-northwest-1.api.amazonwebservices.com.cn")
                 .build()
         );
     }
 
-    /// For region us-gov-east-1 with FIPS enabled and DualStack enabled
+    /// For region cn-northwest-1 with FIPS enabled and DualStack disabled
     #[test]
     fn test_9() {
         let params = crate::config::endpoint::Params::builder()
-            .region("us-gov-east-1".to_string())
+            .region("cn-northwest-1".to_string())
             .use_fips(true)
-            .use_dual_stack(true)
+            .use_dual_stack(false)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.us-gov-east-1.api.aws");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.cn-northwest-1.amazonaws.com.cn");
         assert_eq!(
             endpoint,
             ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://s3tables-fips.us-gov-east-1.api.aws")
+                .url("https://s3tables-fips.cn-northwest-1.amazonaws.com.cn")
                 .build()
         );
     }
 
-    /// For region us-gov-east-1 with FIPS enabled and DualStack disabled
+    /// For region cn-northwest-1 with FIPS disabled and DualStack enabled
     #[test]
     fn test_10() {
         let params = crate::config::endpoint::Params::builder()
-            .region("us-gov-east-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.us-gov-east-1.amazonaws.com");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://s3tables-fips.us-gov-east-1.amazonaws.com")
-                .build()
-        );
-    }
-
-    /// For region us-gov-east-1 with FIPS disabled and DualStack enabled
-    #[test]
-    fn test_11() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-gov-east-1".to_string())
+            .region("cn-northwest-1".to_string())
             .use_fips(false)
             .use_dual_stack(true)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.us-gov-east-1.api.aws");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.cn-northwest-1.api.amazonwebservices.com.cn");
         assert_eq!(
             endpoint,
             ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://s3tables.us-gov-east-1.api.aws")
+                .url("https://s3tables.cn-northwest-1.api.amazonwebservices.com.cn")
                 .build()
         );
     }
 
-    /// For region us-gov-east-1 with FIPS disabled and DualStack disabled
+    /// For region cn-northwest-1 with FIPS disabled and DualStack disabled
     #[test]
-    fn test_12() {
+    fn test_11() {
         let params = crate::config::endpoint::Params::builder()
-            .region("us-gov-east-1".to_string())
+            .region("cn-northwest-1".to_string())
             .use_fips(false)
             .use_dual_stack(false)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.us-gov-east-1.amazonaws.com");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.cn-northwest-1.amazonaws.com.cn");
         assert_eq!(
             endpoint,
             ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://s3tables.us-gov-east-1.amazonaws.com")
+                .url("https://s3tables.cn-northwest-1.amazonaws.com.cn")
+                .build()
+        );
+    }
+
+    /// For region eusc-de-east-1 with FIPS enabled and DualStack disabled
+    #[test]
+    fn test_12() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("eusc-de-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.eusc-de-east-1.amazonaws.eu");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables-fips.eusc-de-east-1.amazonaws.eu")
+                .build()
+        );
+    }
+
+    /// For region eusc-de-east-1 with FIPS disabled and DualStack disabled
+    #[test]
+    fn test_13() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("eusc-de-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.eusc-de-east-1.amazonaws.eu");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables.eusc-de-east-1.amazonaws.eu")
                 .build()
         );
     }
 
     /// For region us-iso-east-1 with FIPS enabled and DualStack disabled
     #[test]
-    fn test_13() {
+    fn test_14() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-iso-east-1".to_string())
             .use_fips(true)
@@ -291,7 +301,7 @@ mod test {
 
     /// For region us-iso-east-1 with FIPS disabled and DualStack disabled
     #[test]
-    fn test_14() {
+    fn test_15() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-iso-east-1".to_string())
             .use_fips(false)
@@ -311,7 +321,7 @@ mod test {
 
     /// For region us-isob-east-1 with FIPS enabled and DualStack disabled
     #[test]
-    fn test_15() {
+    fn test_16() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-isob-east-1".to_string())
             .use_fips(true)
@@ -331,7 +341,7 @@ mod test {
 
     /// For region us-isob-east-1 with FIPS disabled and DualStack disabled
     #[test]
-    fn test_16() {
+    fn test_17() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-isob-east-1".to_string())
             .use_fips(false)
@@ -349,81 +359,169 @@ mod test {
         );
     }
 
-    /// For custom endpoint with region set and fips disabled and dualstack disabled
-    #[test]
-    fn test_17() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-east-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(false)
-            .endpoint("https://example.com".to_string())
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://example.com");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder().url("https://example.com").build()
-        );
-    }
-
-    /// For custom endpoint with region not set and fips disabled and dualstack disabled
+    /// For region eu-isoe-west-1 with FIPS enabled and DualStack disabled
     #[test]
     fn test_18() {
         let params = crate::config::endpoint::Params::builder()
-            .use_fips(false)
+            .region("eu-isoe-west-1".to_string())
+            .use_fips(true)
             .use_dual_stack(false)
-            .endpoint("https://example.com".to_string())
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://example.com");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.eu-isoe-west-1.cloud.adc-e.uk");
         assert_eq!(
             endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder().url("https://example.com").build()
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables-fips.eu-isoe-west-1.cloud.adc-e.uk")
+                .build()
         );
     }
 
-    /// For custom endpoint with fips enabled and dualstack disabled
+    /// For region eu-isoe-west-1 with FIPS disabled and DualStack disabled
     #[test]
     fn test_19() {
         let params = crate::config::endpoint::Params::builder()
-            .region("us-east-1".to_string())
-            .use_fips(true)
+            .region("eu-isoe-west-1".to_string())
+            .use_fips(false)
             .use_dual_stack(false)
-            .endpoint("https://example.com".to_string())
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let error = endpoint.expect_err("expected error: Invalid Configuration: FIPS and custom endpoint are not supported [For custom endpoint with fips enabled and dualstack disabled]");
-        assert_eq!(format!("{}", error), "Invalid Configuration: FIPS and custom endpoint are not supported")
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.eu-isoe-west-1.cloud.adc-e.uk");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables.eu-isoe-west-1.cloud.adc-e.uk")
+                .build()
+        );
     }
 
-    /// For custom endpoint with fips disabled and dualstack enabled
+    /// For region us-isof-south-1 with FIPS enabled and DualStack disabled
     #[test]
     fn test_20() {
         let params = crate::config::endpoint::Params::builder()
-            .region("us-east-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(true)
-            .endpoint("https://example.com".to_string())
+            .region("us-isof-south-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let error = endpoint.expect_err("expected error: Invalid Configuration: Dualstack and custom endpoint are not supported [For custom endpoint with fips disabled and dualstack enabled]");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.us-isof-south-1.csp.hci.ic.gov");
         assert_eq!(
-            format!("{}", error),
-            "Invalid Configuration: Dualstack and custom endpoint are not supported"
-        )
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables-fips.us-isof-south-1.csp.hci.ic.gov")
+                .build()
+        );
+    }
+
+    /// For region us-isof-south-1 with FIPS disabled and DualStack disabled
+    #[test]
+    fn test_21() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-isof-south-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.us-isof-south-1.csp.hci.ic.gov");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables.us-isof-south-1.csp.hci.ic.gov")
+                .build()
+        );
+    }
+
+    /// For region us-gov-west-1 with FIPS enabled and DualStack enabled
+    #[test]
+    fn test_22() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables-fips.us-gov-west-1.api.aws")
+                .build()
+        );
+    }
+
+    /// For region us-gov-west-1 with FIPS enabled and DualStack disabled
+    #[test]
+    fn test_23() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-fips.us-gov-west-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables-fips.us-gov-west-1.amazonaws.com")
+                .build()
+        );
+    }
+
+    /// For region us-gov-west-1 with FIPS disabled and DualStack enabled
+    #[test]
+    fn test_24() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables.us-gov-west-1.api.aws")
+                .build()
+        );
+    }
+
+    /// For region us-gov-west-1 with FIPS disabled and DualStack disabled
+    #[test]
+    fn test_25() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.us-gov-west-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables.us-gov-west-1.amazonaws.com")
+                .build()
+        );
     }
 
     /// Missing region
     #[test]
-    fn test_21() {
+    fn test_26() {
         let params = crate::config::endpoint::Params::builder()
             .build_without_validators()
             .expect("invalid params");
@@ -431,6 +529,438 @@ mod test {
         let endpoint = resolver.resolve_endpoint(&params);
         let error = endpoint.expect_err("expected error: Invalid Configuration: Missing Region [Missing region]");
         assert_eq!(format!("{}", error), "Invalid Configuration: Missing Region")
+    }
+
+    /// A data-plane operation in us-east-1 takes the account label from the addressed ARN
+    #[test]
+    fn test_27() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket/table/example-table".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://111122223333.putrows.s3tables-data.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://111122223333.putrows.s3tables-data.us-east-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "s3tables".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// The data-plane namespace is dual-stack only, so UseDualStack=true resolves identically
+    #[test]
+    fn test_28() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket/table/example-table".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://111122223333.putrows.s3tables-data.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://111122223333.putrows.s3tables-data.us-east-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "s3tables".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// PutRows data-plane operation in the aws-cn partition
+    #[test]
+    fn test_29() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws-cn:s3tables:cn-north-1:111122223333:bucket/example-bucket/table/example-table".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://111122223333.putrows.s3tables-data.cn-north-1.api.amazonwebservices.com.cn");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://111122223333.putrows.s3tables-data.cn-north-1.api.amazonwebservices.com.cn")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "s3tables".to_string())
+                        .put("signingRegion", "cn-north-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// PutRows data-plane operation in the aws-us-gov partition (non-FIPS)
+    #[test]
+    fn test_30() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws-us-gov:s3tables:us-gov-west-1:111122223333:bucket/example-bucket".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://111122223333.putrows.s3tables-data.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://111122223333.putrows.s3tables-data.us-gov-west-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "s3tables".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// PutRows data-plane operation with FIPS resolves to the -fips host (aws-us-gov)
+    #[test]
+    fn test_31() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws-us-gov:s3tables:us-gov-west-1:111122223333:bucket/example-bucket".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://111122223333.putrows.s3tables-data-fips.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://111122223333.putrows.s3tables-data-fips.us-gov-west-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "s3tables".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// PutRows data-plane operation with FIPS resolves to the -fips host (commercial aws)
+    #[test]
+    fn test_32() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket/table/example-table".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://111122223333.putrows.s3tables-data-fips.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://111122223333.putrows.s3tables-data-fips.us-east-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "s3tables".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// With no ARN in the request there is no account label, so resolution fails
+    #[test]
+    fn test_33() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID [With no ARN in the request there is no account label, so resolution fails]");
+        assert_eq!(
+            format!("{}", error),
+            "The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"
+        )
+    }
+
+    /// An ARN with no account fails rather than dropping the label
+    #[test]
+    fn test_34() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1::bucket/example-bucket".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID [An ARN with no account fails rather than dropping the label]");
+        assert_eq!(
+            format!("{}", error),
+            "The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"
+        )
+    }
+
+    /// An ARN from another service is not a source of account labels
+    #[test]
+    fn test_35() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3:us-east-1:111122223333:accesspoint/example".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID [An ARN from another service is not a source of account labels]");
+        assert_eq!(
+            format!("{}", error),
+            "The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"
+        )
+    }
+
+    /// An unparseable ARN fails rather than dropping the label
+    #[test]
+    fn test_36() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("example-bucket".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID [An unparseable ARN fails rather than dropping the label]");
+        assert_eq!(
+            format!("{}", error),
+            "The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"
+        )
+    }
+
+    /// An ARN account that is not a single host label is rejected
+    #[test]
+    fn test_37() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1:1111.2222:bucket/example-bucket".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID [An ARN account that is not a single host label is rejected]");
+        assert_eq!(
+            format!("{}", error),
+            "The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"
+        )
+    }
+
+    /// A cross-region ARN is rejected at resolution rather than by the service
+    #[test]
+    fn test_38() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-west-2:111122223333:bucket/example-bucket".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: The addressed ARN is in region us-west-2 but the client is configured for us-east-1 [A cross-region ARN is rejected at resolution rather than by the service]");
+        assert_eq!(
+            format!("{}", error),
+            "The addressed ARN is in region us-west-2 but the client is configured for us-east-1"
+        )
+    }
+
+    /// A cross-partition ARN names the partition mismatch, not the region
+    #[test]
+    fn test_39() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws-cn:s3tables:cn-north-1:111122223333:bucket/example-bucket".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: The addressed ARN is in partition aws-cn but the client resolves to aws [A cross-partition ARN names the partition mismatch, not the region]");
+        assert_eq!(
+            format!("{}", error),
+            "The addressed ARN is in partition aws-cn but the client resolves to aws"
+        )
+    }
+
+    /// An endpoint override wins for a data-plane operation, which is how alpha and gamma are targeted
+    #[test]
+    fn test_40() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket".to_string())
+            .endpoint("https://s3tables-alpha.us-east-1.amazonaws.com".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables-alpha.us-east-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables-alpha.us-east-1.amazonaws.com")
+                .build()
+        );
+    }
+
+    /// A gamma override keeps the account label, which its zone serves by wildcard
+    #[test]
+    fn test_41() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket".to_string())
+            .endpoint("https://putrows.s3tables-data-gamma.us-east-1.api.aws".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://111122223333.putrows.s3tables-data-gamma.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://111122223333.putrows.s3tables-data-gamma.us-east-1.api.aws")
+                .build()
+        );
+    }
+
+    /// A path on the override is preserved after the account label
+    #[test]
+    fn test_42() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1:111122223333:bucket/example-bucket".to_string())
+            .endpoint("https://putrows.s3tables-data-gamma.us-east-1.api.aws/base".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://111122223333.putrows.s3tables-data-gamma.us-east-1.api.aws/base");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://111122223333.putrows.s3tables-data-gamma.us-east-1.api.aws/base")
+                .build()
+        );
+    }
+
+    /// An override with no usable account fails rather than dropping the label
+    #[test]
+    fn test_43() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(true)
+            .table_resource_arn("arn:aws:s3tables:us-east-1::bucket/example-bucket".to_string())
+            .endpoint("https://putrows.s3tables-data-gamma.us-east-1.api.aws".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID [An override with no usable account fails rather than dropping the label]");
+        assert_eq!(
+            format!("{}", error),
+            "The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID"
+        )
+    }
+
+    /// IsPutRowsEndpoint explicitly false stays on the control plane
+    #[test]
+    fn test_44() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .is_put_rows_endpoint(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.us-east-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables.us-east-1.amazonaws.com")
+                .build()
+        );
+    }
+
+    /// An un-annotated operation leaves IsPutRowsEndpoint unset and stays on the control plane
+    #[test]
+    fn test_45() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://s3tables.us-east-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://s3tables.us-east-1.amazonaws.com")
+                .build()
+        );
     }
 }
 
@@ -512,10 +1042,12 @@ impl DefaultResolver {
         let mut context = ConditionContext::default();
 
         // Param bindings
-        let region = &params.region;
         let use_dual_stack = &params.use_dual_stack;
         let use_fips = &params.use_fips;
         let endpoint = &params.endpoint;
+        let region = &params.region;
+        let is_put_rows_endpoint = &params.is_put_rows_endpoint;
+        let table_resource_arn = &params.table_resource_arn;
 
         let mut current_ref: i32 = 2;
         loop {
@@ -525,24 +1057,83 @@ impl DefaultResolver {
                         0 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
                             "No endpoint rule matched",
                         )) as ::aws_smithy_runtime_api::box_error::BoxError),
-                        1 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "Invalid Configuration: FIPS and custom endpoint are not supported".to_string(),
-                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
-                        2 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "Invalid Configuration: Dualstack and custom endpoint are not supported".to_string(),
-                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
-                        3 => {
-                            let endpoint = params.endpoint.as_deref().unwrap_or_default();
-                            ::std::result::Result::Ok(::aws_smithy_types::endpoint::Endpoint::builder().url(endpoint.to_owned()).build())
-                        }
-                        4 => {
-                            let region = params.region.as_deref().unwrap_or_default();
-                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                        1 => {
+                            let parsed_endpoint = context.parsed_endpoint.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            let table_resource_account_id = context
+                                .table_resource_account_id
+                                .as_ref()
+                                .expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
                                     .url({
                                         let mut out = String::new();
-                                        out.push_str("https://s3tables-fips.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&parsed_endpoint.scheme());
+                                        out.push_str("://");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&table_resource_account_id.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&parsed_endpoint.authority());
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&parsed_endpoint.path());
+                                        out
+                                    })
+                                    .build(),
+                            )
+                        }
+                        2 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                            "The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID".to_string(),
+                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
+                        3 => {
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            let parsed_table_resource_arn = context
+                                .parsed_table_resource_arn
+                                .as_ref()
+                                .expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message({
+                                let mut out = String::new();
+                                out.push_str("The addressed ARN is in partition ");
+                                #[allow(clippy::needless_borrow)]
+                                out.push_str(&parsed_table_resource_arn.partition());
+                                out.push_str(" but the client resolves to ");
+                                #[allow(clippy::needless_borrow)]
+                                out.push_str(&partition_result.name());
+                                out
+                            })) as ::aws_smithy_runtime_api::box_error::BoxError)
+                        }
+                        4 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let parsed_table_resource_arn = context
+                                .parsed_table_resource_arn
+                                .as_ref()
+                                .expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message({
+                                let mut out = String::new();
+                                out.push_str("The addressed ARN is in region ");
+                                #[allow(clippy::needless_borrow)]
+                                out.push_str(&parsed_table_resource_arn.region());
+                                out.push_str(" but the client is configured for ");
+                                #[allow(clippy::needless_borrow)]
+                                out.push_str(&region.as_ref());
+                                out
+                            })) as ::aws_smithy_runtime_api::box_error::BoxError)
+                        }
+                        5 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            let table_resource_account_id = context
+                                .table_resource_account_id
+                                .as_ref()
+                                .expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&table_resource_account_id.as_ref());
+                                        out.push_str(".putrows.s3tables-data-fips.");
                                         #[allow(clippy::needless_borrow)]
                                         out.push_str(&region.as_ref());
                                         out.push_str(".");
@@ -550,54 +1141,54 @@ impl DefaultResolver {
                                         out.push_str(&partition_result.dual_stack_dns_suffix());
                                         out
                                     })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "s3tables")
+                                            .put("signingRegion", region.as_ref()),
+                                    )
                                     .build(),
                             )
                         }
-                        5 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "FIPS and DualStack are enabled, but this partition does not support one or both".to_string(),
-                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
                         6 => {
                             let region = params.region.as_deref().unwrap_or_default();
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            let table_resource_account_id = context
+                                .table_resource_account_id
+                                .as_ref()
+                                .expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
                                     .url({
                                         let mut out = String::new();
-                                        out.push_str("https://s3tables-fips.");
+                                        out.push_str("https://");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&table_resource_account_id.as_ref());
+                                        out.push_str(".putrows.s3tables-data.");
                                         #[allow(clippy::needless_borrow)]
                                         out.push_str(&region.as_ref());
                                         out.push_str(".");
                                         #[allow(clippy::needless_borrow)]
-                                        out.push_str(&partition_result.dns_suffix());
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
                                         out
                                     })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "s3tables")
+                                            .put("signingRegion", region.as_ref()),
+                                    )
                                     .build(),
                             )
                         }
                         7 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "FIPS is enabled but this partition does not support FIPS".to_string(),
+                            "Invalid Configuration: FIPS and custom endpoint are not supported".to_string(),
                         )) as ::aws_smithy_runtime_api::box_error::BoxError),
-                        8 => {
-                            let region = params.region.as_deref().unwrap_or_default();
-                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
-                            ::std::result::Result::Ok(
-                                ::aws_smithy_types::endpoint::Endpoint::builder()
-                                    .url({
-                                        let mut out = String::new();
-                                        out.push_str("https://s3tables.");
-                                        #[allow(clippy::needless_borrow)]
-                                        out.push_str(&region.as_ref());
-                                        out.push_str(".");
-                                        #[allow(clippy::needless_borrow)]
-                                        out.push_str(&partition_result.dual_stack_dns_suffix());
-                                        out
-                                    })
-                                    .build(),
-                            )
+                        8 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                            "Invalid Configuration: Dualstack and custom endpoint are not supported".to_string(),
+                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
+                        9 => {
+                            let endpoint = params.endpoint.as_deref().unwrap_or_default();
+                            ::std::result::Result::Ok(::aws_smithy_types::endpoint::Endpoint::builder().url(endpoint.to_owned()).build())
                         }
-                        9 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "DualStack is enabled but this partition does not support DualStack".to_string(),
-                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
                         10 => {
                             let region = params.region.as_deref().unwrap_or_default();
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
@@ -605,6 +1196,69 @@ impl DefaultResolver {
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
                                     .url({
                                         let mut out = String::new();
+                                        out.push_str("https://s3tables-fips.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
+                                        out
+                                    })
+                                    .build(),
+                            )
+                        }
+                        11 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                            "FIPS and DualStack are enabled, but this partition does not support one or both".to_string(),
+                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
+                        12 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://s3tables-fips.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dns_suffix());
+                                        out
+                                    })
+                                    .build(),
+                            )
+                        }
+                        13 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                            "FIPS is enabled but this partition does not support FIPS".to_string(),
+                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
+                        14 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://s3tables.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
+                                        out
+                                    })
+                                    .build(),
+                            )
+                        }
+                        15 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                            "DualStack is enabled but this partition does not support DualStack".to_string(),
+                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
+                        16 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
                                         out.push_str("https://s3tables.");
                                         #[allow(clippy::needless_borrow)]
                                         out.push_str(&region.as_ref());
@@ -616,7 +1270,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        11 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                        17 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
                             "Invalid Configuration: Missing Region".to_string(),
                         )) as ::aws_smithy_runtime_api::box_error::BoxError),
                         _ => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
@@ -634,9 +1288,47 @@ impl DefaultResolver {
                     let is_complement = ref_val < 0;
                     let node = &NODES[(ref_val.unsigned_abs() as usize) - 1];
                     let condition_result = match node.condition_index {
-                        0 => endpoint.is_some(),
-                        1 => region.is_some(),
+                        0 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let partition_resolver = &self.partition_resolver;
+                            (crate::endpoint_lib::coalesce::coalesce!(is_put_rows_endpoint.clone(), false)) == (true)
+                        })(&mut _diagnostic_collector),
+                        1 => endpoint.is_some(),
                         2 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let parsed_endpoint = &mut context.parsed_endpoint;
+                            let partition_resolver = &self.partition_resolver;
+                            {
+                                *parsed_endpoint = crate::endpoint_lib::parse_url::parse_url(
+                                    if let Some(param) = endpoint { param } else { return false },
+                                    _diagnostic_collector,
+                                )
+                                .map(|inner| inner.into());
+                                parsed_endpoint.is_some()
+                            }
+                        })(&mut _diagnostic_collector),
+                        3 => region.is_some(),
+                        4 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let parsed_endpoint = &context.parsed_endpoint;
+                            let partition_resolver = &self.partition_resolver;
+                            (crate::endpoint_lib::coalesce::coalesce!(
+                                if let Some(inner) = crate::endpoint_lib::substring::substring(
+                                    if let Some(inner) = parsed_endpoint {
+                                        inner.authority()
+                                    } else {
+                                        return false;
+                                    },
+                                    0,
+                                    8,
+                                    false,
+                                    _diagnostic_collector
+                                ) {
+                                    inner
+                                } else {
+                                    return false;
+                                },
+                                "".to_string()
+                            )) == ("putrows.")
+                        })(&mut _diagnostic_collector),
+                        5 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_result = &mut context.partition_result;
                             let partition_resolver = &self.partition_resolver;
                             {
@@ -646,9 +1338,86 @@ impl DefaultResolver {
                                 partition_result.is_some()
                             }
                         })(&mut _diagnostic_collector),
-                        3 => (use_fips) == (&true),
-                        4 => (use_dual_stack) == (&true),
-                        5 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                        6 => table_resource_arn.is_some(),
+                        7 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let parsed_table_resource_arn = &mut context.parsed_table_resource_arn;
+                            let partition_resolver = &self.partition_resolver;
+                            {
+                                *parsed_table_resource_arn = crate::endpoint_lib::arn::parse_arn(
+                                    if let Some(param) = table_resource_arn { param } else { return false },
+                                    _diagnostic_collector,
+                                )
+                                .map(|inner| inner.into());
+                                parsed_table_resource_arn.is_some()
+                            }
+                        })(&mut _diagnostic_collector),
+                        8 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let parsed_table_resource_arn = &context.parsed_table_resource_arn;
+                            let table_resource_account_id = &mut context.table_resource_account_id;
+                            let partition_resolver = &self.partition_resolver;
+                            {
+                                *table_resource_account_id = Some(
+                                    if let Some(inner) = parsed_table_resource_arn {
+                                        inner.account_id()
+                                    } else {
+                                        return false;
+                                    }
+                                    .into(),
+                                );
+                                true
+                            }
+                        })(&mut _diagnostic_collector),
+                        9 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let table_resource_account_id = &context.table_resource_account_id;
+                            let partition_resolver = &self.partition_resolver;
+                            crate::endpoint_lib::host::is_valid_host_label(
+                                if let Some(param) = table_resource_account_id {
+                                    param
+                                } else {
+                                    return false;
+                                },
+                                false,
+                                _diagnostic_collector,
+                            )
+                        })(&mut _diagnostic_collector),
+                        10 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let parsed_table_resource_arn = &context.parsed_table_resource_arn;
+                            let partition_resolver = &self.partition_resolver;
+                            (if let Some(inner) = parsed_table_resource_arn {
+                                inner.service()
+                            } else {
+                                return false;
+                            }) == ("s3tables")
+                        })(&mut _diagnostic_collector),
+                        11 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let partition_result = &context.partition_result;
+                            let parsed_table_resource_arn = &context.parsed_table_resource_arn;
+                            let partition_resolver = &self.partition_resolver;
+                            (if let Some(inner) = parsed_table_resource_arn {
+                                inner.partition()
+                            } else {
+                                return false;
+                            }) == (if let Some(inner) = partition_result {
+                                inner.name()
+                            } else {
+                                return false;
+                            })
+                        })(&mut _diagnostic_collector),
+                        12 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let parsed_table_resource_arn = &context.parsed_table_resource_arn;
+                            let partition_resolver = &self.partition_resolver;
+                            &mut Some(
+                                (if let Some(inner) = parsed_table_resource_arn {
+                                    inner.region()
+                                } else {
+                                    return false;
+                                }
+                                .into()),
+                            ) == (region)
+                        })(&mut _diagnostic_collector),
+                        13 => (use_fips) == (&true),
+                        14 => (use_dual_stack) == (&true),
+                        15 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_result = &context.partition_result;
                             let partition_resolver = &self.partition_resolver;
                             (if let Some(inner) = partition_result {
@@ -657,7 +1426,7 @@ impl DefaultResolver {
                                 return false;
                             }) == (true)
                         })(&mut _diagnostic_collector),
-                        6 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                        16 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_result = &context.partition_result;
                             let partition_resolver = &self.partition_resolver;
                             (if let Some(inner) = partition_result {
@@ -692,7 +1461,7 @@ impl crate::config::endpoint::ResolveEndpoint for DefaultResolver {
         ::aws_smithy_runtime_api::client::endpoint::EndpointFuture::ready(result)
     }
 }
-const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 13] = [
+const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 32] = [
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: -1,
         high_ref: 1,
@@ -700,63 +1469,158 @@ const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 13] = [
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 0,
-        high_ref: 12,
+        high_ref: 13,
         low_ref: 3,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 1,
-        high_ref: 4,
-        low_ref: 100000011,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 2,
-        high_ref: 5,
-        low_ref: 100000011,
+        high_ref: 26,
+        low_ref: 4,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 3,
-        high_ref: 8,
-        low_ref: 6,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 4,
-        high_ref: 7,
-        low_ref: 100000010,
+        high_ref: 5,
+        low_ref: 100000017,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 5,
+        high_ref: 6,
+        low_ref: 100000017,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 13,
+        high_ref: 9,
+        low_ref: 7,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 14,
+        high_ref: 8,
+        low_ref: 100000016,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 15,
+        high_ref: 100000014,
+        low_ref: 100000015,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 14,
+        high_ref: 11,
+        low_ref: 10,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 16,
+        high_ref: 100000012,
+        low_ref: 100000013,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 15,
+        high_ref: 12,
+        low_ref: 100000011,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 16,
+        high_ref: 100000010,
+        low_ref: 100000011,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 1,
+        high_ref: 24,
+        low_ref: 14,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 3,
+        high_ref: 15,
+        low_ref: 100000017,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 5,
+        high_ref: 16,
+        low_ref: 100000017,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 6,
+        high_ref: 17,
+        low_ref: 100000002,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 7,
+        high_ref: 18,
+        low_ref: 100000002,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 8,
+        high_ref: 19,
+        low_ref: 100000002,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 9,
+        high_ref: 20,
+        low_ref: 100000002,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 10,
+        high_ref: 21,
+        low_ref: 100000002,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 11,
+        high_ref: 22,
+        low_ref: 100000003,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 12,
+        high_ref: 23,
+        low_ref: 100000004,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 13,
+        high_ref: 100000005,
+        low_ref: 100000006,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 2,
+        high_ref: 25,
+        low_ref: 26,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 4,
+        high_ref: 28,
+        low_ref: 26,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 13,
+        high_ref: 100000007,
+        low_ref: 27,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 14,
         high_ref: 100000008,
         low_ref: 100000009,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 4,
-        high_ref: 10,
-        low_ref: 9,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 6,
-        high_ref: 100000006,
-        low_ref: 100000007,
+        high_ref: 29,
+        low_ref: 100000002,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
-        high_ref: 11,
-        low_ref: 100000005,
+        condition_index: 7,
+        high_ref: 30,
+        low_ref: 100000002,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 6,
-        high_ref: 100000004,
-        low_ref: 100000005,
+        condition_index: 8,
+        high_ref: 31,
+        low_ref: 100000002,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 3,
+        condition_index: 9,
+        high_ref: 32,
+        low_ref: 100000002,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 10,
         high_ref: 100000001,
-        low_ref: 13,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 4,
-        high_ref: 100000002,
-        low_ref: 100000003,
+        low_ref: 100000002,
     },
 ];
 // These are all optional since they are set by conditions and will
@@ -764,7 +1628,10 @@ const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 13] = [
 #[derive(Default)]
 #[allow(unused_lifetimes)]
 pub(crate) struct ConditionContext<'a> {
+    pub(crate) parsed_endpoint: Option<crate::endpoint_lib::parse_url::Url<'a>>,
     pub(crate) partition_result: Option<crate::endpoint_lib::partition::Partition<'a>>,
+    pub(crate) parsed_table_resource_arn: Option<crate::endpoint_lib::arn::Arn<'a>>,
+    pub(crate) table_resource_account_id: Option<::std::string::String>,
     // Sometimes none of the members reference the lifetime, this makes it still valid
     phantom: std::marker::PhantomData<&'a ()>,
 }
@@ -773,23 +1640,23 @@ pub(crate) struct ConditionContext<'a> {
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 /// Configuration parameters for resolving the correct endpoint
 pub struct Params {
-    /// The AWS region used to dispatch the request.
-    pub(crate) region: ::std::option::Option<::std::string::String>,
     /// When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.
     pub(crate) use_dual_stack: bool,
     /// When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.
     pub(crate) use_fips: bool,
     /// Override the endpoint used to send this request
     pub(crate) endpoint: ::std::option::Option<::std::string::String>,
+    /// The AWS region used to dispatch the request.
+    pub(crate) region: ::std::option::Option<::std::string::String>,
+    /// Set by the operations that the S3 Tables data plane serves, such as PutRows, to select the data-plane endpoint. Left unset by every other operation.
+    pub(crate) is_put_rows_endpoint: ::std::option::Option<bool>,
+    /// The ARN of the table that the request addresses. Its account ID becomes the first label of the data-plane hostname.
+    pub(crate) table_resource_arn: ::std::option::Option<::std::string::String>,
 }
 impl Params {
     /// Create a builder for [`Params`]
     pub fn builder() -> crate::config::endpoint::ParamsBuilder {
         crate::config::endpoint::ParamsBuilder::default()
-    }
-    /// The AWS region used to dispatch the request.
-    pub fn region(&self) -> ::std::option::Option<&str> {
-        self.region.as_deref()
     }
     /// When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.
     pub fn use_dual_stack(&self) -> ::std::option::Option<bool> {
@@ -803,15 +1670,29 @@ impl Params {
     pub fn endpoint(&self) -> ::std::option::Option<&str> {
         self.endpoint.as_deref()
     }
+    /// The AWS region used to dispatch the request.
+    pub fn region(&self) -> ::std::option::Option<&str> {
+        self.region.as_deref()
+    }
+    /// Set by the operations that the S3 Tables data plane serves, such as PutRows, to select the data-plane endpoint. Left unset by every other operation.
+    pub fn is_put_rows_endpoint(&self) -> ::std::option::Option<bool> {
+        self.is_put_rows_endpoint
+    }
+    /// The ARN of the table that the request addresses. Its account ID becomes the first label of the data-plane hostname.
+    pub fn table_resource_arn(&self) -> ::std::option::Option<&str> {
+        self.table_resource_arn.as_deref()
+    }
 }
 
 /// Builder for [`Params`]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
 pub struct ParamsBuilder {
-    region: ::std::option::Option<::std::string::String>,
     use_dual_stack: ::std::option::Option<bool>,
     use_fips: ::std::option::Option<bool>,
     endpoint: ::std::option::Option<::std::string::String>,
+    region: ::std::option::Option<::std::string::String>,
+    is_put_rows_endpoint: ::std::option::Option<bool>,
+    table_resource_arn: ::std::option::Option<::std::string::String>,
 }
 impl ParamsBuilder {
     /// Consume this builder, creating [`Params`].
@@ -837,7 +1718,6 @@ impl ParamsBuilder {
         Ok(
             #[allow(clippy::unnecessary_lazy_evaluations)]
             crate::config::endpoint::Params {
-                region: self.region,
                 use_dual_stack: self
                     .use_dual_stack
                     .or_else(|| Some(false))
@@ -847,23 +1727,11 @@ impl ParamsBuilder {
                     .or_else(|| Some(false))
                     .ok_or_else(|| crate::config::endpoint::InvalidParams::missing("use_fips"))?,
                 endpoint: self.endpoint,
+                region: self.region,
+                is_put_rows_endpoint: self.is_put_rows_endpoint,
+                table_resource_arn: self.table_resource_arn,
             },
         )
-    }
-    /// Sets the value for region
-    ///
-    /// The AWS region used to dispatch the request.
-    pub fn region(mut self, value: impl Into<::std::string::String>) -> Self {
-        self.region = Some(value.into());
-        self
-    }
-
-    /// Sets the value for region
-    ///
-    /// The AWS region used to dispatch the request.
-    pub fn set_region(mut self, param: Option<::std::string::String>) -> Self {
-        self.region = param;
-        self
     }
     /// Sets the value for use_dual_stack
     ///
@@ -912,6 +1780,51 @@ impl ParamsBuilder {
     /// Override the endpoint used to send this request
     pub fn set_endpoint(mut self, param: Option<::std::string::String>) -> Self {
         self.endpoint = param;
+        self
+    }
+    /// Sets the value for region
+    ///
+    /// The AWS region used to dispatch the request.
+    pub fn region(mut self, value: impl Into<::std::string::String>) -> Self {
+        self.region = Some(value.into());
+        self
+    }
+
+    /// Sets the value for region
+    ///
+    /// The AWS region used to dispatch the request.
+    pub fn set_region(mut self, param: Option<::std::string::String>) -> Self {
+        self.region = param;
+        self
+    }
+    /// Sets the value for is_put_rows_endpoint
+    ///
+    /// Set by the operations that the S3 Tables data plane serves, such as PutRows, to select the data-plane endpoint. Left unset by every other operation.
+    pub fn is_put_rows_endpoint(mut self, value: impl Into<bool>) -> Self {
+        self.is_put_rows_endpoint = Some(value.into());
+        self
+    }
+
+    /// Sets the value for is_put_rows_endpoint
+    ///
+    /// Set by the operations that the S3 Tables data plane serves, such as PutRows, to select the data-plane endpoint. Left unset by every other operation.
+    pub fn set_is_put_rows_endpoint(mut self, param: Option<bool>) -> Self {
+        self.is_put_rows_endpoint = param;
+        self
+    }
+    /// Sets the value for table_resource_arn
+    ///
+    /// The ARN of the table that the request addresses. Its account ID becomes the first label of the data-plane hostname.
+    pub fn table_resource_arn(mut self, value: impl Into<::std::string::String>) -> Self {
+        self.table_resource_arn = Some(value.into());
+        self
+    }
+
+    /// Sets the value for table_resource_arn
+    ///
+    /// The ARN of the table that the request addresses. Its account ID becomes the first label of the data-plane hostname.
+    pub fn set_table_resource_arn(mut self, param: Option<::std::string::String>) -> Self {
+        self.table_resource_arn = param;
         self
     }
 }

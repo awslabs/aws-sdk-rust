@@ -15,6 +15,8 @@ pub use crate::types::error::_invalid_object_state::InvalidObjectStateBuilder;
 
 pub use crate::types::error::_no_such_annotation::NoSuchAnnotationBuilder;
 
+pub use crate::types::error::_no_such_part::NoSuchPartBuilder;
+
 pub use crate::types::error::_not_found::NotFoundBuilder;
 
 pub use crate::types::error::_invalid_prefix::InvalidPrefixBuilder;

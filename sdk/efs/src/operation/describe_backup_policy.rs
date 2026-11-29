@@ -328,7 +328,7 @@ pub enum DescribeBackupPolicyError {
     FileSystemNotFound(crate::types::error::FileSystemNotFound),
     /// <p>Returned if an error occurred on the server side.</p>
     InternalServerError(crate::types::error::InternalServerError),
-    /// <p>Returned if <code>no backup</code> is specified for a One Zone EFS file system.</p>
+    /// <p>Returned if the specified IAM policy or resource policy cannot be located or accessed. Depending on the action being performed, the error may also be returned if the default file system policy is in effect for the EFS file system or if no backup policy is specified.</p>
     PolicyNotFound(crate::types::error::PolicyNotFound),
     /// <p>Returned if the Backup service is not available in the Amazon Web Services Region in which the request was made.</p>
     ValidationException(crate::types::error::ValidationException),

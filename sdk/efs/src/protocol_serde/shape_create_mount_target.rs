@@ -228,6 +228,21 @@ pub fn de_create_mount_target_http_error(
             }
             tmp
         }),
+        "ThrottlingException" => crate::operation::create_mount_target::CreateMountTargetError::ThrottlingException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::ThrottlingExceptionBuilder::default();
+                output = crate::protocol_serde::shape_throttling_exception::de_throttling_exception_json_err(_response_body, output)
+                    .map_err(crate::operation::create_mount_target::CreateMountTargetError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
         "UnsupportedAvailabilityZone" => crate::operation::create_mount_target::CreateMountTargetError::UnsupportedAvailabilityZone({
             #[allow(unused_mut)]
             let mut tmp = {
@@ -354,6 +369,13 @@ pub(crate) fn de_create_mount_target(
                 }
                 "OwnerId" => {
                     builder = builder.set_owner_id(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                            .transpose()?,
+                    );
+                }
+                "StatusMessage" => {
+                    builder = builder.set_status_message(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
                             .map(|s| s.to_unescaped().map(|u| u.into_owned()))
                             .transpose()?,

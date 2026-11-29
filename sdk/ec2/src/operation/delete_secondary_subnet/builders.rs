@@ -23,6 +23,7 @@ impl crate::operation::delete_secondary_subnet::builders::DeleteSecondarySubnetI
 /// Fluent builder constructing a request to `DeleteSecondarySubnet`.
 ///
 /// <p>Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.</p>
+/// <p>A <code>virtual-edge</code> secondary subnet also must not have a route table association, route server peers, or a secondary network ACL association prior to deletion.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteSecondarySubnetFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

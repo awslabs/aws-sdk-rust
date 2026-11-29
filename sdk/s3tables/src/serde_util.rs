@@ -32,6 +32,18 @@ pub(crate) fn create_table_bucket_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_channel_output_output_correct_errors(
+    mut builder: crate::operation::get_channel::builders::GetChannelOutputBuilder,
+) -> crate::operation::get_channel::builders::GetChannelOutputBuilder {
+    if builder.state.is_none() {
+        builder.state = "no value was set".parse::<crate::types::ChannelState>().ok()
+    }
+    if builder.approximate_number_of_buffered_rows.is_none() {
+        builder.approximate_number_of_buffered_rows = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn get_namespace_output_output_correct_errors(
     mut builder: crate::operation::get_namespace::builders::GetNamespaceOutputBuilder,
 ) -> crate::operation::get_namespace::builders::GetNamespaceOutputBuilder {
@@ -46,6 +58,18 @@ pub(crate) fn get_namespace_output_output_correct_errors(
     }
     if builder.owner_account_id.is_none() {
         builder.owner_account_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_storage_lens_configuration_output_output_correct_errors(
+    mut builder: crate::operation::get_storage_lens_configuration::builders::GetStorageLensConfigurationOutputBuilder,
+) -> crate::operation::get_storage_lens_configuration::builders::GetStorageLensConfigurationOutputBuilder {
+    if builder.storage_lens_configuration.is_none() {
+        builder.storage_lens_configuration = {
+            let builder = crate::types::builders::StorageLensConfigurationBuilder::default();
+            crate::serde_util::storage_lens_configuration_correct_errors(builder).build().ok()
+        }
     }
     builder
 }
@@ -373,6 +397,15 @@ pub(crate) fn list_namespaces_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_storage_lens_configurations_output_output_correct_errors(
+    mut builder: crate::operation::list_storage_lens_configurations::builders::ListStorageLensConfigurationsOutputBuilder,
+) -> crate::operation::list_storage_lens_configurations::builders::ListStorageLensConfigurationsOutputBuilder {
+    if builder.storage_lens_configurations.is_none() {
+        builder.storage_lens_configurations = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_table_buckets_output_output_correct_errors(
     mut builder: crate::operation::list_table_buckets::builders::ListTableBucketsOutputBuilder,
 ) -> crate::operation::list_table_buckets::builders::ListTableBucketsOutputBuilder {
@@ -396,6 +429,24 @@ pub(crate) fn list_tables_output_output_correct_errors(
 ) -> crate::operation::list_tables::builders::ListTablesOutputBuilder {
     if builder.tables.is_none() {
         builder.tables = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn put_rows_output_output_correct_errors(
+    mut builder: crate::operation::put_rows::builders::PutRowsOutputBuilder,
+) -> crate::operation::put_rows::builders::PutRowsOutputBuilder {
+    if builder.accepted_rows.is_none() {
+        builder.accepted_rows = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn put_storage_lens_configuration_output_output_correct_errors(
+    mut builder: crate::operation::put_storage_lens_configuration::builders::PutStorageLensConfigurationOutputBuilder,
+) -> crate::operation::put_storage_lens_configuration::builders::PutStorageLensConfigurationOutputBuilder {
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
     }
     builder
 }
@@ -477,6 +528,21 @@ pub(crate) fn update_table_migration_output_output_correct_errors(
     }
     if builder.state.is_none() {
         builder.state = "no value was set".parse::<crate::types::MigrationState>().ok()
+    }
+    builder
+}
+
+pub(crate) fn storage_lens_configuration_correct_errors(
+    mut builder: crate::types::builders::StorageLensConfigurationBuilder,
+) -> crate::types::builders::StorageLensConfigurationBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.advanced_metrics_categories.is_none() {
+        builder.advanced_metrics_categories = Some(Default::default())
+    }
+    if builder.is_enabled.is_none() {
+        builder.is_enabled = Some(Default::default())
     }
     builder
 }
@@ -679,6 +745,21 @@ pub(crate) fn replication_information_correct_errors(
     builder
 }
 
+pub(crate) fn storage_lens_configuration_summary_correct_errors(
+    mut builder: crate::types::builders::StorageLensConfigurationSummaryBuilder,
+) -> crate::types::builders::StorageLensConfigurationSummaryBuilder {
+    if builder.home_region.is_none() {
+        builder.home_region = Some(Default::default())
+    }
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.storage_lens_arn.is_none() {
+        builder.storage_lens_arn = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn table_bucket_summary_correct_errors(
     mut builder: crate::types::builders::TableBucketSummaryBuilder,
 ) -> crate::types::builders::TableBucketSummaryBuilder {
@@ -736,6 +817,42 @@ pub(crate) fn last_successful_replicated_update_correct_errors(
     }
     if builder.timestamp.is_none() {
         builder.timestamp = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn s3_bucket_destination_correct_errors(
+    mut builder: crate::types::builders::S3BucketDestinationBuilder,
+) -> crate::types::builders::S3BucketDestinationBuilder {
+    if builder.format.is_none() {
+        builder.format = "no value was set".parse::<crate::types::StorageLensOutputFormat>().ok()
+    }
+    if builder.output_schema_version.is_none() {
+        builder.output_schema_version = "no value was set".parse::<crate::types::StorageLensOutputSchemaVersion>().ok()
+    }
+    if builder.account_id.is_none() {
+        builder.account_id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn storage_lens_configuration_item_correct_errors(
+    mut builder: crate::types::builders::StorageLensConfigurationItemBuilder,
+) -> crate::types::builders::StorageLensConfigurationItemBuilder {
+    if builder.is_enabled.is_none() {
+        builder.is_enabled = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn storage_lens_table_destination_correct_errors(
+    mut builder: crate::types::builders::StorageLensTableDestinationBuilder,
+) -> crate::types::builders::StorageLensTableDestinationBuilder {
+    if builder.is_enabled.is_none() {
+        builder.is_enabled = Some(Default::default())
     }
     builder
 }

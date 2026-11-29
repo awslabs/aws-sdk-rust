@@ -334,6 +334,8 @@ pub enum CreateFileSystemError {
     InsufficientThroughputCapacity(crate::types::error::InsufficientThroughputCapacity),
     /// <p>Returned if an error occurred on the server side.</p>
     InternalServerError(crate::types::error::InternalServerError),
+    /// <p>Returned when the <code>CreateAccessPoint</code> API action is called too quickly and the number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit of 120</a>.</p>
+    ThrottlingException(crate::types::error::ThrottlingException),
     /// <p>Returned if the throughput mode or amount of provisioned throughput can't be changed because the throughput limit of 1024 MiB/s has been reached.</p>
     ThroughputLimitExceeded(crate::types::error::ThroughputLimitExceeded),
     /// <p>Returned if the requested Amazon EFS functionality is not available in the specified Availability Zone.</p>
@@ -376,6 +378,7 @@ impl CreateFileSystemError {
             Self::FileSystemLimitExceeded(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InsufficientThroughputCapacity(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InternalServerError(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::ThrottlingException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ThroughputLimitExceeded(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::UnsupportedAvailabilityZone(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
@@ -401,6 +404,10 @@ impl CreateFileSystemError {
     pub fn is_internal_server_error(&self) -> bool {
         matches!(self, Self::InternalServerError(_))
     }
+    /// Returns `true` if the error kind is `CreateFileSystemError::ThrottlingException`.
+    pub fn is_throttling_exception(&self) -> bool {
+        matches!(self, Self::ThrottlingException(_))
+    }
     /// Returns `true` if the error kind is `CreateFileSystemError::ThroughputLimitExceeded`.
     pub fn is_throughput_limit_exceeded(&self) -> bool {
         matches!(self, Self::ThroughputLimitExceeded(_))
@@ -418,6 +425,7 @@ impl ::std::error::Error for CreateFileSystemError {
             Self::FileSystemLimitExceeded(_inner) => ::std::option::Option::Some(_inner),
             Self::InsufficientThroughputCapacity(_inner) => ::std::option::Option::Some(_inner),
             Self::InternalServerError(_inner) => ::std::option::Option::Some(_inner),
+            Self::ThrottlingException(_inner) => ::std::option::Option::Some(_inner),
             Self::ThroughputLimitExceeded(_inner) => ::std::option::Option::Some(_inner),
             Self::UnsupportedAvailabilityZone(_inner) => ::std::option::Option::Some(_inner),
             Self::Unhandled(_inner) => ::std::option::Option::Some(&*_inner.source),
@@ -432,6 +440,7 @@ impl ::std::fmt::Display for CreateFileSystemError {
             Self::FileSystemLimitExceeded(_inner) => _inner.fmt(f),
             Self::InsufficientThroughputCapacity(_inner) => _inner.fmt(f),
             Self::InternalServerError(_inner) => _inner.fmt(f),
+            Self::ThrottlingException(_inner) => _inner.fmt(f),
             Self::ThroughputLimitExceeded(_inner) => _inner.fmt(f),
             Self::UnsupportedAvailabilityZone(_inner) => _inner.fmt(f),
             Self::Unhandled(_inner) => {
@@ -460,6 +469,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for CreateFileSys
             Self::FileSystemLimitExceeded(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InsufficientThroughputCapacity(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InternalServerError(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::ThrottlingException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ThroughputLimitExceeded(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::UnsupportedAvailabilityZone(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::Unhandled(_inner) => &_inner.meta,

@@ -13,6 +13,8 @@ pub struct SecondaryInterfaceAttachment {
     pub delete_on_termination: ::std::option::Option<bool>,
     /// <p>The device index of the secondary interface.</p>
     pub device_index: ::std::option::Option<i32>,
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub ena_queue_count: ::std::option::Option<i32>,
     /// <p>The ID of the instance to which the secondary interface is attached.</p>
     pub instance_id: ::std::option::Option<::std::string::String>,
     /// <p>The Amazon Web Services account ID of the owner of the instance.</p>
@@ -39,6 +41,10 @@ impl SecondaryInterfaceAttachment {
     /// <p>The device index of the secondary interface.</p>
     pub fn device_index(&self) -> ::std::option::Option<i32> {
         self.device_index
+    }
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn ena_queue_count(&self) -> ::std::option::Option<i32> {
+        self.ena_queue_count
     }
     /// <p>The ID of the instance to which the secondary interface is attached.</p>
     pub fn instance_id(&self) -> ::std::option::Option<&str> {
@@ -72,6 +78,7 @@ pub struct SecondaryInterfaceAttachmentBuilder {
     pub(crate) attach_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) delete_on_termination: ::std::option::Option<bool>,
     pub(crate) device_index: ::std::option::Option<i32>,
+    pub(crate) ena_queue_count: ::std::option::Option<i32>,
     pub(crate) instance_id: ::std::option::Option<::std::string::String>,
     pub(crate) instance_owner_id: ::std::option::Option<::std::string::String>,
     pub(crate) network_card_index: ::std::option::Option<i32>,
@@ -137,6 +144,20 @@ impl SecondaryInterfaceAttachmentBuilder {
     pub fn get_device_index(&self) -> &::std::option::Option<i32> {
         &self.device_index
     }
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn ena_queue_count(mut self, input: i32) -> Self {
+        self.ena_queue_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_ena_queue_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.ena_queue_count = input;
+        self
+    }
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_ena_queue_count(&self) -> &::std::option::Option<i32> {
+        &self.ena_queue_count
+    }
     /// <p>The ID of the instance to which the secondary interface is attached.</p>
     pub fn instance_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.instance_id = ::std::option::Option::Some(input.into());
@@ -200,6 +221,7 @@ impl SecondaryInterfaceAttachmentBuilder {
             attach_time: self.attach_time,
             delete_on_termination: self.delete_on_termination,
             device_index: self.device_index,
+            ena_queue_count: self.ena_queue_count,
             instance_id: self.instance_id,
             instance_owner_id: self.instance_owner_id,
             network_card_index: self.network_card_index,

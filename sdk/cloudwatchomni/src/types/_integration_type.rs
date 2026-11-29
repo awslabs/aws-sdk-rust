@@ -16,6 +16,9 @@
 ///     IntegrationType::AwsConfigSlrec => { /* ... */ },
 ///     IntegrationType::AwsIntegration => { /* ... */ },
 ///     IntegrationType::ExternalAgent => { /* ... */ },
+///     IntegrationType::Github => { /* ... */ },
+///     IntegrationType::GithubEnterprise => { /* ... */ },
+///     IntegrationType::Pagerduty => { /* ... */ },
 ///     IntegrationType::Slack => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -55,6 +58,12 @@ pub enum IntegrationType {
     #[allow(missing_docs)] // documentation missing in model
     ExternalAgent,
     #[allow(missing_docs)] // documentation missing in model
+    Github,
+    #[allow(missing_docs)] // documentation missing in model
+    GithubEnterprise,
+    #[allow(missing_docs)] // documentation missing in model
+    Pagerduty,
+    #[allow(missing_docs)] // documentation missing in model
     Slack,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -67,6 +76,9 @@ impl ::std::convert::From<&str> for IntegrationType {
             "AWS_CONFIG_SLREC" => IntegrationType::AwsConfigSlrec,
             "AWS_INTEGRATION" => IntegrationType::AwsIntegration,
             "EXTERNAL_AGENT" => IntegrationType::ExternalAgent,
+            "GITHUB" => IntegrationType::Github,
+            "GITHUB_ENTERPRISE" => IntegrationType::GithubEnterprise,
+            "PAGERDUTY" => IntegrationType::Pagerduty,
             "SLACK" => IntegrationType::Slack,
             other => IntegrationType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -87,13 +99,25 @@ impl IntegrationType {
             IntegrationType::AwsConfigSlrec => "AWS_CONFIG_SLREC",
             IntegrationType::AwsIntegration => "AWS_INTEGRATION",
             IntegrationType::ExternalAgent => "EXTERNAL_AGENT",
+            IntegrationType::Github => "GITHUB",
+            IntegrationType::GithubEnterprise => "GITHUB_ENTERPRISE",
+            IntegrationType::Pagerduty => "PAGERDUTY",
             IntegrationType::Slack => "SLACK",
             IntegrationType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AWS_CONFIG_AZURE_SLREC", "AWS_CONFIG_SLREC", "AWS_INTEGRATION", "EXTERNAL_AGENT", "SLACK"]
+        &[
+            "AWS_CONFIG_AZURE_SLREC",
+            "AWS_CONFIG_SLREC",
+            "AWS_INTEGRATION",
+            "EXTERNAL_AGENT",
+            "GITHUB",
+            "GITHUB_ENTERPRISE",
+            "PAGERDUTY",
+            "SLACK",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for IntegrationType {
@@ -120,6 +144,9 @@ impl ::std::fmt::Display for IntegrationType {
             IntegrationType::AwsConfigSlrec => write!(f, "AWS_CONFIG_SLREC"),
             IntegrationType::AwsIntegration => write!(f, "AWS_INTEGRATION"),
             IntegrationType::ExternalAgent => write!(f, "EXTERNAL_AGENT"),
+            IntegrationType::Github => write!(f, "GITHUB"),
+            IntegrationType::GithubEnterprise => write!(f, "GITHUB_ENTERPRISE"),
+            IntegrationType::Pagerduty => write!(f, "PAGERDUTY"),
             IntegrationType::Slack => write!(f, "SLACK"),
             IntegrationType::Unknown(value) => write!(f, "{value}"),
         }

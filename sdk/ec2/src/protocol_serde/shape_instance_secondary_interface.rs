@@ -139,6 +139,30 @@ pub fn de_instance_secondary_interface(
                 builder = builder.set_interface_type(var_10);
             }
             ,
+            s if s.matches("ipv6AddressSet") /* Ipv6Addresses com.amazonaws.ec2#InstanceSecondaryInterface$Ipv6Addresses */ =>  {
+                let var_11 =
+                    Some(
+                        crate::protocol_serde::shape_instance_secondary_interface_ipv6_address_list::de_instance_secondary_interface_ipv6_address_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_ipv6_addresses(var_11);
+            }
+            ,
+            s if s.matches("vlanMode") /* VlanMode com.amazonaws.ec2#InstanceSecondaryInterface$VlanMode */ =>  {
+                let var_12 =
+                    Some(
+                        Result::<crate::types::SecondaryInterfaceVlanMode, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::SecondaryInterfaceVlanMode::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_vlan_mode(var_12);
+            }
+            ,
             _ => {}
         }
     }

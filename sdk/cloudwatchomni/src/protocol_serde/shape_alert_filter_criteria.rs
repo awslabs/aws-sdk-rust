@@ -37,6 +37,15 @@ pub fn ser_alert_filter_criteria(
     if let Some(var_8) = &input.notifications_enabled {
         encoder.str("notificationsEnabled").boolean(*var_8);
     }
+    if let Some(var_9) = &input.slo_ids {
+        encoder.str("sloIds");
+        encoder.array((*var_9).len());
+        for item_10 in var_9 {
+            {
+                encoder.str(item_10.as_str());
+            }
+        }
+    }
     encoder.end();
     Ok(())
 }

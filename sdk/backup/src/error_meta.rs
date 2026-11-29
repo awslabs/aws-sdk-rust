@@ -372,6 +372,48 @@ impl From<crate::operation::create_legal_hold::CreateLegalHoldError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_local_backup_vault::CreateLocalBackupVaultError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_local_backup_vault::CreateLocalBackupVaultError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_local_backup_vault::CreateLocalBackupVaultError> for Error {
+    fn from(err: crate::operation::create_local_backup_vault::CreateLocalBackupVaultError) -> Self {
+        match err {
+            crate::operation::create_local_backup_vault::CreateLocalBackupVaultError::AlreadyExistsException(inner) => {
+                Error::AlreadyExistsException(inner)
+            }
+            crate::operation::create_local_backup_vault::CreateLocalBackupVaultError::InvalidParameterValueException(inner) => {
+                Error::InvalidParameterValueException(inner)
+            }
+            crate::operation::create_local_backup_vault::CreateLocalBackupVaultError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::create_local_backup_vault::CreateLocalBackupVaultError::MissingParameterValueException(inner) => {
+                Error::MissingParameterValueException(inner)
+            }
+            crate::operation::create_local_backup_vault::CreateLocalBackupVaultError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_local_backup_vault::CreateLocalBackupVaultError::ServiceUnavailableException(inner) => {
+                Error::ServiceUnavailableException(inner)
+            }
+            crate::operation::create_local_backup_vault::CreateLocalBackupVaultError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
@@ -761,6 +803,7 @@ where
 impl From<crate::operation::delete_backup_vault::DeleteBackupVaultError> for Error {
     fn from(err: crate::operation::delete_backup_vault::DeleteBackupVaultError) -> Self {
         match err {
+            crate::operation::delete_backup_vault::DeleteBackupVaultError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::delete_backup_vault::DeleteBackupVaultError::InvalidParameterValueException(inner) => {
                 Error::InvalidParameterValueException(inner)
             }

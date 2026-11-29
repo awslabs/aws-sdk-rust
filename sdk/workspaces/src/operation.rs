@@ -4,23 +4,71 @@ pub use ::aws_types::request_id::RequestId;
 /// Types for the `AcceptAccountLinkInvitation` operation.
 pub mod accept_account_link_invitation;
 
+/// Types for the `AssociateAccountModels` operation.
+pub mod associate_account_models;
+
+/// Types for the `AssociateAgentEnforcedPolicy` operation.
+pub mod associate_agent_enforced_policy;
+
 /// Types for the `AssociateConnectionAlias` operation.
 pub mod associate_connection_alias;
 
 /// Types for the `AssociateIpGroups` operation.
 pub mod associate_ip_groups;
 
+/// Types for the `AssociateWorkspaceAgenticConnectors` operation.
+pub mod associate_workspace_agentic_connectors;
+
+/// Types for the `AssociateWorkspaceAgenticContexts` operation.
+pub mod associate_workspace_agentic_contexts;
+
 /// Types for the `AssociateWorkspaceApplication` operation.
 pub mod associate_workspace_application;
 
+/// Types for the `AssociateWorkspaceEnforcedPolicy` operation.
+pub mod associate_workspace_enforced_policy;
+
+/// Types for the `AssociateWorkspaceModels` operation.
+pub mod associate_workspace_models;
+
 /// Types for the `AuthorizeIpRules` operation.
 pub mod authorize_ip_rules;
+
+/// Types for the `BatchGetAgentEnforcedPolicy` operation.
+pub mod batch_get_agent_enforced_policy;
+
+/// Types for the `BatchGetAgentRuntime` operation.
+pub mod batch_get_agent_runtime;
+
+/// Types for the `BatchGetAgenticConnector` operation.
+pub mod batch_get_agentic_connector;
+
+/// Types for the `BatchGetAgenticContextMetadata` operation.
+pub mod batch_get_agentic_context_metadata;
+
+/// Types for the `BatchGetAgenticPersonaConfiguration` operation.
+pub mod batch_get_agentic_persona_configuration;
+
+/// Types for the `BatchGetModel` operation.
+pub mod batch_get_model;
+
+/// Types for the `BatchGetWorkspaceEnforcedPolicy` operation.
+pub mod batch_get_workspace_enforced_policy;
 
 /// Types for the `CopyWorkspaceImage` operation.
 pub mod copy_workspace_image;
 
 /// Types for the `CreateAccountLinkInvitation` operation.
 pub mod create_account_link_invitation;
+
+/// Types for the `CreateAgentEnforcedPolicy` operation.
+pub mod create_agent_enforced_policy;
+
+/// Types for the `CreateAgenticContext` operation.
+pub mod create_agentic_context;
+
+/// Types for the `CreateAgenticPersonaConfiguration` operation.
+pub mod create_agentic_persona_configuration;
 
 /// Types for the `CreateConnectClientAddIn` operation.
 pub mod create_connect_client_add_in;
@@ -43,6 +91,9 @@ pub mod create_updated_workspace_image;
 /// Types for the `CreateWorkspaceBundle` operation.
 pub mod create_workspace_bundle;
 
+/// Types for the `CreateWorkspaceEnforcedPolicy` operation.
+pub mod create_workspace_enforced_policy;
+
 /// Types for the `CreateWorkspaceImage` operation.
 pub mod create_workspace_image;
 
@@ -54,6 +105,15 @@ pub mod create_workspaces_pool;
 
 /// Types for the `DeleteAccountLinkInvitation` operation.
 pub mod delete_account_link_invitation;
+
+/// Types for the `DeleteAgentEnforcedPolicy` operation.
+pub mod delete_agent_enforced_policy;
+
+/// Types for the `DeleteAgenticContext` operation.
+pub mod delete_agentic_context;
+
+/// Types for the `DeleteAgenticPersonaConfiguration` operation.
+pub mod delete_agentic_persona_configuration;
 
 /// Types for the `DeleteClientBranding` operation.
 pub mod delete_client_branding;
@@ -72,6 +132,9 @@ pub mod delete_tags;
 
 /// Types for the `DeleteWorkspaceBundle` operation.
 pub mod delete_workspace_bundle;
+
+/// Types for the `DeleteWorkspaceEnforcedPolicy` operation.
+pub mod delete_workspace_enforced_policy;
 
 /// Types for the `DeleteWorkspaceImage` operation.
 pub mod delete_workspace_image;
@@ -154,17 +217,38 @@ pub mod describe_workspaces_pool_sessions;
 /// Types for the `DescribeWorkspacesPools` operation.
 pub mod describe_workspaces_pools;
 
+/// Types for the `DisassociateAccountModels` operation.
+pub mod disassociate_account_models;
+
 /// Types for the `DisassociateConnectionAlias` operation.
 pub mod disassociate_connection_alias;
 
 /// Types for the `DisassociateIpGroups` operation.
 pub mod disassociate_ip_groups;
 
+/// Types for the `DisassociateWorkspaceAgenticConnectors` operation.
+pub mod disassociate_workspace_agentic_connectors;
+
+/// Types for the `DisassociateWorkspaceAgenticContexts` operation.
+pub mod disassociate_workspace_agentic_contexts;
+
 /// Types for the `DisassociateWorkspaceApplication` operation.
 pub mod disassociate_workspace_application;
 
+/// Types for the `DisassociateWorkspaceModels` operation.
+pub mod disassociate_workspace_models;
+
 /// Types for the `GetAccountLink` operation.
 pub mod get_account_link;
+
+/// Types for the `GetAgenticAccountSetup` operation.
+pub mod get_agentic_account_setup;
+
+/// Types for the `GetAgenticContext` operation.
+pub mod get_agentic_context;
+
+/// Types for the `GetAgenticWorkspaceConfiguration` operation.
+pub mod get_agentic_workspace_configuration;
 
 /// Types for the `ImportClientBranding` operation.
 pub mod import_client_branding;
@@ -178,8 +262,29 @@ pub mod import_workspace_image;
 /// Types for the `ListAccountLinks` operation.
 pub mod list_account_links;
 
+/// Types for the `ListAccountModels` operation.
+pub mod list_account_models;
+
+/// Types for the `ListAgentEnforcedPolicies` operation.
+pub mod list_agent_enforced_policies;
+
+/// Types for the `ListAgenticConnectors` operation.
+pub mod list_agentic_connectors;
+
+/// Types for the `ListAgenticContexts` operation.
+pub mod list_agentic_contexts;
+
+/// Types for the `ListAgenticPersonaConfigurations` operation.
+pub mod list_agentic_persona_configurations;
+
 /// Types for the `ListAvailableManagementCidrRanges` operation.
 pub mod list_available_management_cidr_ranges;
+
+/// Types for the `ListSupportedModels` operation.
+pub mod list_supported_models;
+
+/// Types for the `ListWorkspaceEnforcedPolicies` operation.
+pub mod list_workspace_enforced_policies;
 
 /// Types for the `MigrateWorkspace` operation.
 pub mod migrate_workspace;
@@ -235,6 +340,9 @@ pub mod restore_workspace;
 /// Types for the `RevokeIpRules` operation.
 pub mod revoke_ip_rules;
 
+/// Types for the `StartAgenticAccountSetup` operation.
+pub mod start_agentic_account_setup;
+
 /// Types for the `StartWorkspaces` operation.
 pub mod start_workspaces;
 
@@ -255,6 +363,9 @@ pub mod terminate_workspaces_pool;
 
 /// Types for the `TerminateWorkspacesPoolSession` operation.
 pub mod terminate_workspaces_pool_session;
+
+/// Types for the `UpdateAgenticConnectorActivationStatus` operation.
+pub mod update_agentic_connector_activation_status;
 
 /// Types for the `UpdateConnectClientAddIn` operation.
 pub mod update_connect_client_add_in;

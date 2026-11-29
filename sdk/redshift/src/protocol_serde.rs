@@ -455,6 +455,10 @@ pub(crate) mod shape_list_recommendations;
 
 pub(crate) mod shape_list_recommendations_input;
 
+pub(crate) mod shape_modify_account_attributes;
+
+pub(crate) mod shape_modify_account_attributes_input;
+
 pub(crate) mod shape_modify_aqua_configuration;
 
 pub(crate) mod shape_modify_aqua_configuration_input;
@@ -607,6 +611,8 @@ pub(crate) mod shape_access_to_cluster_denied_fault;
 
 pub(crate) mod shape_access_to_snapshot_denied_fault;
 
+pub(crate) mod shape_account_identity_configuration;
+
 pub(crate) mod shape_authentication_profile_already_exists_fault;
 
 pub(crate) mod shape_authentication_profile_not_found_fault;
@@ -706,6 +712,8 @@ pub(crate) mod shape_hsm_configuration_already_exists_fault;
 pub(crate) mod shape_hsm_configuration_not_found_fault;
 
 pub(crate) mod shape_hsm_configuration_quota_exceeded_fault;
+
+pub(crate) mod shape_identity_configuration;
 
 pub(crate) mod shape_in_progress_table_restore_quota_exceeded_fault;
 
@@ -915,6 +923,10 @@ pub(crate) mod shape_usage_limit_already_exists_fault;
 
 pub(crate) mod shape_usage_limit_not_found_fault;
 
+pub(crate) mod shape_account_identity_federation;
+
+pub(crate) mod shape_account_system_roles_federation;
+
 pub(crate) mod shape_aqua_configuration;
 
 pub(crate) mod shape_associated_cluster_list;
@@ -974,6 +986,8 @@ pub(crate) mod shape_hsm_client_certificate_list;
 pub(crate) mod shape_hsm_configuration;
 
 pub(crate) mod shape_hsm_configuration_list;
+
+pub(crate) mod shape_identity_federation_setting;
 
 pub(crate) mod shape_import_tables_completed;
 
@@ -1058,6 +1072,8 @@ pub(crate) mod shape_snapshot_identifier_list;
 pub(crate) mod shape_snapshot_list;
 
 pub(crate) mod shape_snapshot_schedule_list;
+
+pub(crate) mod shape_system_roles_federation_setting;
 
 pub(crate) mod shape_table_restore_status;
 
@@ -1238,6 +1254,8 @@ pub(crate) mod shape_reference_link_list;
 pub(crate) mod shape_revision_targets_list;
 
 pub(crate) mod shape_subnet;
+
+pub(crate) mod shape_system_role_name_list;
 
 pub(crate) mod shape_vpc_endpoints_list;
 

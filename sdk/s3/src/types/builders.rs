@@ -19,6 +19,8 @@ pub use crate::types::_owner::OwnerBuilder;
 
 pub use crate::types::_analytics_configuration::AnalyticsConfigurationBuilder;
 
+pub use crate::types::_default_storage_class_configuration::DefaultStorageClassConfigurationBuilder;
+
 pub use crate::types::_server_side_encryption_configuration::ServerSideEncryptionConfigurationBuilder;
 
 pub use crate::types::_intelligent_tiering_configuration::IntelligentTieringConfigurationBuilder;

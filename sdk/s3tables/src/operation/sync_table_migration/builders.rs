@@ -23,7 +23,8 @@ impl crate::operation::sync_table_migration::builders::SyncTableMigrationInputBu
 /// Fluent builder constructing a request to `SyncTableMigration`.
 ///
 /// <p>Migrates the changes in the source table since the previous start or sync, such as added and deleted source objects, into the destination table. The sync runs asynchronously: this operation returns the migration ID of the sync and its initial state, and you track progress with <code>GetTableMigration</code>.</p>
-/// <p>A sync uses the source, destination and data migration settings of the table's migration, and plans the work and writes its reports in the same way as <code>StartTableMigration</code>. You can sync after a start or sync that succeeded, failed or was cancelled, if an earlier start or sync of the table has a valid plan (<code>hasValidPlan</code>). You can't sync a table while a start or sync is in progress for it, and you can sync a table until you call <code>CompleteTableMigration</code> for it. If a source object that an earlier migration migrated has since been overwritten, the sync fails.</p>
+/// <p>A sync uses the source, destination, and data migration settings of the table's migration, and plans the work and writes its reports in the same way as <code>StartTableMigration</code>. You can sync after a start or sync that succeeded, failed, or was cancelled, if an earlier start or sync of the table has a valid plan (<code>hasValidPlan</code>). You can't sync a table while a start or sync is in progress for it, and you can sync a table until you call <code>CompleteTableMigration</code> for it.</p>
+/// <p>If you overwrite a source object after an earlier migration migrated it, the sync fails. If no earlier start or sync of the table has a valid plan, you can't sync the table. To migrate it again, delete the destination table and start a new migration.</p>
 /// <dl>
 /// <dt>
 /// Permissions
@@ -33,7 +34,7 @@ impl crate::operation::sync_table_migration::builders::SyncTableMigrationInputBu
 /// <li>
 /// <p>You must have the <code>s3tables:SyncTableMigration</code> permission to use this operation.</p></li>
 /// <li>
-/// <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. The associated resource is the table.</p></li>
+/// <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. Set the <code>iam:AssociatedResourceArn</code> condition key to the table ARN.</p></li>
 /// </ul>
 /// </dd>
 /// </dl>
@@ -150,17 +151,35 @@ impl SyncTableMigrationFluentBuilder {
     pub fn get_table_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_table_arn()
     }
-    /// <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The sync waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the sync within 30 days, the sync fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The sync continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn review_migration_plan(mut self, input: bool) -> Self {
         self.inner = self.inner.review_migration_plan(input);
         self
     }
-    /// <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The sync waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the sync within 30 days, the sync fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The sync continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn set_review_migration_plan(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_review_migration_plan(input);
         self
     }
-    /// <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the sync waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The sync waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the sync within 30 days, the sync fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The sync continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn get_review_migration_plan(&self) -> &::std::option::Option<bool> {
         self.inner.get_review_migration_plan()
     }

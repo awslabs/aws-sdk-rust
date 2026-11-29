@@ -64,8 +64,22 @@ pub fn de_secondary_network(
                 builder = builder.set_type(var_4);
             }
             ,
-            s if s.matches("state") /* State com.amazonaws.ec2#SecondaryNetwork$State */ =>  {
+            s if s.matches("vlanMode") /* VlanMode com.amazonaws.ec2#SecondaryNetwork$VlanMode */ =>  {
                 let var_5 =
+                    Some(
+                        Result::<crate::types::SecondaryNetworkVlanMode, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::SecondaryNetworkVlanMode::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_vlan_mode(var_5);
+            }
+            ,
+            s if s.matches("state") /* State com.amazonaws.ec2#SecondaryNetwork$State */ =>  {
+                let var_6 =
                     Some(
                         Result::<crate::types::SecondaryNetworkState, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::SecondaryNetworkState::from(
@@ -75,11 +89,11 @@ pub fn de_secondary_network(
                         ?
                     )
                 ;
-                builder = builder.set_state(var_5);
+                builder = builder.set_state(var_6);
             }
             ,
             s if s.matches("stateReason") /* StateReason com.amazonaws.ec2#SecondaryNetwork$StateReason */ =>  {
-                let var_6 =
+                let var_7 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -88,27 +102,68 @@ pub fn de_secondary_network(
                         ?
                     )
                 ;
-                builder = builder.set_state_reason(var_6);
+                builder = builder.set_state_reason(var_7);
             }
             ,
             s if s.matches("ipv4CidrBlockAssociationSet") /* Ipv4CidrBlockAssociations com.amazonaws.ec2#SecondaryNetwork$Ipv4CidrBlockAssociations */ =>  {
-                let var_7 =
+                let var_8 =
                     Some(
                         crate::protocol_serde::shape_secondary_network_ipv4_cidr_block_association_list::de_secondary_network_ipv4_cidr_block_association_list(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_ipv4_cidr_block_associations(var_7);
+                builder = builder.set_ipv4_cidr_block_associations(var_8);
             }
             ,
             s if s.matches("tagSet") /* Tags com.amazonaws.ec2#SecondaryNetwork$Tags */ =>  {
-                let var_8 =
+                let var_9 =
                     Some(
                         crate::protocol_serde::shape_tag_list::de_tag_list(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_tags(var_8);
+                builder = builder.set_tags(var_9);
+            }
+            ,
+            s if s.matches("availabilityZone") /* AvailabilityZone com.amazonaws.ec2#SecondaryNetwork$AvailabilityZone */ =>  {
+                let var_10 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_availability_zone(var_10);
+            }
+            ,
+            s if s.matches("availabilityZoneId") /* AvailabilityZoneId com.amazonaws.ec2#SecondaryNetwork$AvailabilityZoneId */ =>  {
+                let var_11 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_availability_zone_id(var_11);
+            }
+            ,
+            s if s.matches("defaultNativeVlan") /* DefaultNativeVlan com.amazonaws.ec2#SecondaryNetwork$DefaultNativeVlan */ =>  {
+                let var_12 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#BoxedInteger`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_default_native_vlan(var_12);
             }
             ,
             _ => {}

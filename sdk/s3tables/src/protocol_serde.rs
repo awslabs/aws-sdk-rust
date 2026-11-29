@@ -33,6 +33,8 @@ pub(crate) mod shape_create_table_bucket;
 
 pub(crate) mod shape_delete_namespace;
 
+pub(crate) mod shape_delete_storage_lens_configuration;
+
 pub(crate) mod shape_delete_table;
 
 pub(crate) mod shape_delete_table_bucket;
@@ -51,7 +53,11 @@ pub(crate) mod shape_delete_table_replication;
 
 pub(crate) mod shape_disassociate_table_replication;
 
+pub(crate) mod shape_get_channel;
+
 pub(crate) mod shape_get_namespace;
+
+pub(crate) mod shape_get_storage_lens_configuration;
 
 pub(crate) mod shape_get_table;
 
@@ -95,6 +101,8 @@ pub(crate) mod shape_get_table_storage_class;
 
 pub(crate) mod shape_list_namespaces;
 
+pub(crate) mod shape_list_storage_lens_configurations;
+
 pub(crate) mod shape_list_table_buckets;
 
 pub(crate) mod shape_list_table_migrations;
@@ -102,6 +110,12 @@ pub(crate) mod shape_list_table_migrations;
 pub(crate) mod shape_list_tables;
 
 pub(crate) mod shape_list_tags_for_resource;
+
+pub(crate) mod shape_put_rows;
+
+pub(crate) mod shape_put_rows_input;
+
+pub(crate) mod shape_put_storage_lens_configuration;
 
 pub(crate) mod shape_put_table_bucket_encryption;
 
@@ -167,6 +181,8 @@ pub(crate) mod shape_method_not_allowed_exception;
 
 pub(crate) mod shape_not_found_exception;
 
+pub(crate) mod shape_put_storage_lens_configuration_input;
+
 pub(crate) mod shape_put_table_bucket_encryption_input;
 
 pub(crate) mod shape_put_table_bucket_logging_input;
@@ -188,6 +204,8 @@ pub(crate) mod shape_put_table_record_expiration_configuration_input;
 pub(crate) mod shape_put_table_replication_input;
 
 pub(crate) mod shape_rename_table_input;
+
+pub(crate) mod shape_service_unavailable_exception;
 
 pub(crate) mod shape_start_table_migration_input;
 
@@ -232,6 +250,10 @@ pub(crate) mod shape_replication_destination_statuses;
 pub(crate) mod shape_source_configuration;
 
 pub(crate) mod shape_storage_class_configuration;
+
+pub(crate) mod shape_storage_lens_configuration;
+
+pub(crate) mod shape_storage_lens_configuration_summary_list;
 
 pub(crate) mod shape_table_bucket_logging_status;
 
@@ -289,6 +311,16 @@ pub(crate) mod shape_replication_information;
 
 pub(crate) mod shape_report_overview;
 
+pub(crate) mod shape_storage_lens_aws_org;
+
+pub(crate) mod shape_storage_lens_configuration_summary;
+
+pub(crate) mod shape_storage_lens_data_export;
+
+pub(crate) mod shape_storage_lens_metrics_category_list;
+
+pub(crate) mod shape_storage_lens_scope;
+
 pub(crate) mod shape_table_bucket_maintenance_settings;
 
 pub(crate) mod shape_table_bucket_replication_rule;
@@ -329,9 +361,19 @@ pub(crate) mod shape_migration_compaction_settings;
 
 pub(crate) mod shape_migration_snapshot_management_settings;
 
+pub(crate) mod shape_region_list;
+
 pub(crate) mod shape_replication_destination;
 
+pub(crate) mod shape_s3_bucket_destination;
+
 pub(crate) mod shape_schema_v2_field;
+
+pub(crate) mod shape_storage_lens_configuration_item;
+
+pub(crate) mod shape_storage_lens_table_destination;
+
+pub(crate) mod shape_table_bucket_arn_list;
 
 pub(crate) mod shape_target_object_key_format;
 

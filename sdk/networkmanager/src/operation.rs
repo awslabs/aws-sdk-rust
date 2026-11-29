@@ -55,6 +55,15 @@ pub mod create_site;
 /// Types for the `CreateSiteToSiteVpnAttachment` operation.
 pub mod create_site_to_site_vpn_attachment;
 
+/// Types for the `CreateSseConnect` operation.
+pub mod create_sse_connect;
+
+/// Types for the `CreateSseConnectAttachment` operation.
+pub mod create_sse_connect_attachment;
+
+/// Types for the `CreateSseConnectTransitGatewayAttachment` operation.
+pub mod create_sse_connect_transit_gateway_attachment;
+
 /// Types for the `CreateTransitGatewayPeering` operation.
 pub mod create_transit_gateway_peering;
 
@@ -102,6 +111,12 @@ pub mod delete_resource_policy;
 
 /// Types for the `DeleteSite` operation.
 pub mod delete_site;
+
+/// Types for the `DeleteSseConnect` operation.
+pub mod delete_sse_connect;
+
+/// Types for the `DeleteSseConnectTransitGatewayAttachment` operation.
+pub mod delete_sse_connect_transit_gateway_attachment;
 
 /// Types for the `DeregisterTransitGateway` operation.
 pub mod deregister_transit_gateway;
@@ -202,6 +217,18 @@ pub mod get_site_to_site_vpn_attachment;
 /// Types for the `GetSites` operation.
 pub mod get_sites;
 
+/// Types for the `GetSseConnect` operation.
+pub mod get_sse_connect;
+
+/// Types for the `GetSseConnectAttachment` operation.
+pub mod get_sse_connect_attachment;
+
+/// Types for the `GetSseConnectRoutes` operation.
+pub mod get_sse_connect_routes;
+
+/// Types for the `GetSseConnectTransitGatewayAttachment` operation.
+pub mod get_sse_connect_transit_gateway_attachment;
+
 /// Types for the `GetTransitGatewayConnectPeerAssociations` operation.
 pub mod get_transit_gateway_connect_peer_associations;
 
@@ -258,6 +285,15 @@ pub mod list_organization_service_access_status;
 
 /// Types for the `ListPeerings` operation.
 pub mod list_peerings;
+
+/// Types for the `ListSseConnectTransitGatewayAttachments` operation.
+pub mod list_sse_connect_transit_gateway_attachments;
+
+/// Types for the `ListSseConnects` operation.
+pub mod list_sse_connects;
+
+/// Types for the `ListSSERegions` operation.
+pub mod list_sse_regions;
 
 /// Types for the `ListTagsForResource` operation.
 pub mod list_tags_for_resource;
@@ -324,6 +360,9 @@ pub mod update_network_resource_metadata;
 
 /// Types for the `UpdateSite` operation.
 pub mod update_site;
+
+/// Types for the `UpdateSseConnect` operation.
+pub mod update_sse_connect;
 
 /// Types for the `UpdateVpcAttachment` operation.
 pub mod update_vpc_attachment;

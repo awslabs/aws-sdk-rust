@@ -949,6 +949,36 @@ pub(crate) fn reflens_describe_secondary_interfaces_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_describe_secondary_network_acl_associations_output_output_next_token(
+    input: &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_secondary_network_acl_entries_output_output_next_token(
+    input: &crate::operation::describe_secondary_network_acl_entries::DescribeSecondaryNetworkAclEntriesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_secondary_network_acls_output_output_next_token(
+    input: &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_describe_secondary_networks_output_output_next_token(
     input: &crate::operation::describe_secondary_networks::DescribeSecondaryNetworksOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -1271,6 +1301,86 @@ pub(crate) fn reflens_describe_verified_access_instances_output_output_next_toke
 
 pub(crate) fn reflens_describe_verified_access_trust_providers_output_output_next_token(
     input: &crate::operation::describe_verified_access_trust_providers::DescribeVerifiedAccessTrustProvidersOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_virtual_edge_network_gateway_allowed_advertisements_output_output_next_token(
+    input: &crate::operation::describe_virtual_edge_network_gateway_allowed_advertisements::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_virtual_edge_network_gateway_route_table_associations_output_output_next_token(
+    input: &crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_virtual_edge_network_gateway_route_table_fib_output_output_next_token(
+    input: &crate::operation::describe_virtual_edge_network_gateway_route_table_fib::DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_virtual_edge_network_gateway_route_table_rib_output_output_next_token(
+    input: &crate::operation::describe_virtual_edge_network_gateway_route_table_rib::DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_virtual_edge_network_gateway_route_tables_output_output_next_token(
+    input: &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_virtual_edge_network_gateway_routes_output_output_next_token(
+    input: &crate::operation::describe_virtual_edge_network_gateway_routes::DescribeVirtualEdgeNetworkGatewayRoutesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_virtual_edge_network_gateways_output_output_next_token(
+    input: &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_virtual_edge_network_route_server_peers_output_output_next_token(
+    input: &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.next_token {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -2414,6 +2524,27 @@ pub(crate) fn lens_describe_secondary_interfaces_output_output_secondary_interfa
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_describe_secondary_network_acl_associations_output_output_secondary_network_acl_associations(
+    input: crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::SecondaryNetworkAclAssociation>> {
+    let input = input.secondary_network_acl_associations?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_secondary_network_acl_entries_output_output_secondary_network_acl_entries(
+    input: crate::operation::describe_secondary_network_acl_entries::DescribeSecondaryNetworkAclEntriesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::SecondaryNetworkAclEntry>> {
+    let input = input.secondary_network_acl_entries?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_secondary_network_acls_output_output_secondary_network_acls(
+    input: crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::SecondaryNetworkAcl>> {
+    let input = input.secondary_network_acls?;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_describe_secondary_networks_output_output_secondary_networks(
     input: crate::operation::describe_secondary_networks::DescribeSecondaryNetworksOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::SecondaryNetwork>> {
@@ -2642,6 +2773,62 @@ pub(crate) fn lens_describe_verified_access_trust_providers_output_output_verifi
     input: crate::operation::describe_verified_access_trust_providers::DescribeVerifiedAccessTrustProvidersOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::VerifiedAccessTrustProvider>> {
     let input = input.verified_access_trust_providers?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_virtual_edge_network_gateway_allowed_advertisements_output_output_virtual_edge_network_gateway_allowed_advertisements(
+    input: crate::operation::describe_virtual_edge_network_gateway_allowed_advertisements::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualEdgeNetworkGatewayAllowedAdvertisement>> {
+    let input = input.virtual_edge_network_gateway_allowed_advertisements?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_virtual_edge_network_gateway_route_table_associations_output_output_virtual_edge_network_gateway_route_table_associations(
+    input: crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualEdgeNetworkGatewayRouteTableAssociation>> {
+    let input = input.virtual_edge_network_gateway_route_table_associations?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_virtual_edge_network_gateway_route_table_fib_output_output_virtual_edge_network_gateway_routes(
+    input: crate::operation::describe_virtual_edge_network_gateway_route_table_fib::DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualEdgeNetworkGatewayRouteFibEntry>> {
+    let input = input.virtual_edge_network_gateway_routes?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_virtual_edge_network_gateway_route_table_rib_output_output_virtual_edge_network_gateway_routes(
+    input: crate::operation::describe_virtual_edge_network_gateway_route_table_rib::DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualEdgeNetworkGatewayRouteRibEntry>> {
+    let input = input.virtual_edge_network_gateway_routes?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_virtual_edge_network_gateway_route_tables_output_output_virtual_edge_network_gateway_route_tables(
+    input: crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualEdgeNetworkGatewayRouteTable>> {
+    let input = input.virtual_edge_network_gateway_route_tables?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_virtual_edge_network_gateway_routes_output_output_virtual_edge_network_gateway_routes(
+    input: crate::operation::describe_virtual_edge_network_gateway_routes::DescribeVirtualEdgeNetworkGatewayRoutesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualEdgeNetworkGatewayRoute>> {
+    let input = input.virtual_edge_network_gateway_routes?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_virtual_edge_network_gateways_output_output_virtual_edge_network_gateways(
+    input: crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualEdgeNetworkGateway>> {
+    let input = input.virtual_edge_network_gateways?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_virtual_edge_network_route_server_peers_output_output_virtual_edge_network_route_server_peers(
+    input: crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualEdgeNetworkRouteServerPeer>> {
+    let input = input.virtual_edge_network_route_server_peers?;
     ::std::option::Option::Some(input)
 }
 

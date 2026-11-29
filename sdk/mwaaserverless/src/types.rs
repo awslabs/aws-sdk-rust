@@ -17,11 +17,19 @@ pub use crate::types::_code::Code;
 
 pub use crate::types::_environment::Environment;
 
+pub use crate::types::_identity_context_status::IdentityContextStatus;
+
 pub use crate::types::_validation_exception_reason::ValidationExceptionReason;
 
 pub use crate::types::_encryption_type::EncryptionType;
 
 pub use crate::types::_s3_location::S3Location;
+
+pub use crate::types::_identity_context_status_value::IdentityContextStatusValue;
+
+pub use crate::types::_on_behalf_of_identity::OnBehalfOfIdentity;
+
+pub use crate::types::_on_behalf_of_details::OnBehalfOfDetails;
 
 pub use crate::types::_workflow_run_status::WorkflowRunStatus;
 
@@ -51,9 +59,17 @@ mod _encryption_type;
 
 mod _environment;
 
+mod _identity_context_status;
+
+mod _identity_context_status_value;
+
 mod _logging_configuration;
 
 mod _network_configuration;
+
+mod _on_behalf_of_details;
+
+mod _on_behalf_of_identity;
 
 mod _run_detail_summary;
 

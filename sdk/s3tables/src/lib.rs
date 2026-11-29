@@ -35,7 +35,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-s3tables = "1.82.0"
+//! aws-sdk-s3tables = "1.83.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -189,7 +189,11 @@ pub mod primitives;
 /// Data structures used by operation inputs/outputs.
 pub mod types;
 
+pub(crate) mod http_request_checksum;
+
 mod observability_feature;
+
+pub mod presigning;
 
 pub(crate) mod protocol_serde;
 

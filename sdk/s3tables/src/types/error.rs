@@ -15,6 +15,8 @@ pub use crate::types::error::_access_denied_exception::AccessDeniedException;
 
 pub use crate::types::error::_method_not_allowed_exception::MethodNotAllowedException;
 
+pub use crate::types::error::_service_unavailable_exception::ServiceUnavailableException;
+
 mod _access_denied_exception;
 
 mod _bad_request_exception;
@@ -28,6 +30,8 @@ mod _internal_server_error_exception;
 mod _method_not_allowed_exception;
 
 mod _not_found_exception;
+
+mod _service_unavailable_exception;
 
 mod _too_many_requests_exception;
 

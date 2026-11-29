@@ -350,6 +350,8 @@ pub enum ModifyMountTargetSecurityGroupsError {
     SecurityGroupLimitExceeded(crate::types::error::SecurityGroupLimitExceeded),
     /// <p>Returned if one of the specified security groups doesn't exist in the subnet's virtual private cloud (VPC).</p>
     SecurityGroupNotFound(crate::types::error::SecurityGroupNotFound),
+    /// <p>Returned when the <code>CreateAccessPoint</code> API action is called too quickly and the number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit of 120</a>.</p>
+    ThrottlingException(crate::types::error::ThrottlingException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \
     variable wildcard pattern and check `.code()`:
@@ -389,6 +391,7 @@ impl ModifyMountTargetSecurityGroupsError {
             Self::MountTargetNotFound(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::SecurityGroupLimitExceeded(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::SecurityGroupNotFound(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::ThrottlingException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
         }
     }
@@ -416,6 +419,10 @@ impl ModifyMountTargetSecurityGroupsError {
     pub fn is_security_group_not_found(&self) -> bool {
         matches!(self, Self::SecurityGroupNotFound(_))
     }
+    /// Returns `true` if the error kind is `ModifyMountTargetSecurityGroupsError::ThrottlingException`.
+    pub fn is_throttling_exception(&self) -> bool {
+        matches!(self, Self::ThrottlingException(_))
+    }
 }
 impl ::std::error::Error for ModifyMountTargetSecurityGroupsError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
@@ -426,6 +433,7 @@ impl ::std::error::Error for ModifyMountTargetSecurityGroupsError {
             Self::MountTargetNotFound(_inner) => ::std::option::Option::Some(_inner),
             Self::SecurityGroupLimitExceeded(_inner) => ::std::option::Option::Some(_inner),
             Self::SecurityGroupNotFound(_inner) => ::std::option::Option::Some(_inner),
+            Self::ThrottlingException(_inner) => ::std::option::Option::Some(_inner),
             Self::Unhandled(_inner) => ::std::option::Option::Some(&*_inner.source),
         }
     }
@@ -439,6 +447,7 @@ impl ::std::fmt::Display for ModifyMountTargetSecurityGroupsError {
             Self::MountTargetNotFound(_inner) => _inner.fmt(f),
             Self::SecurityGroupLimitExceeded(_inner) => _inner.fmt(f),
             Self::SecurityGroupNotFound(_inner) => _inner.fmt(f),
+            Self::ThrottlingException(_inner) => _inner.fmt(f),
             Self::Unhandled(_inner) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
                     write!(f, "unhandled error ({code})")
@@ -466,6 +475,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for ModifyMountTa
             Self::MountTargetNotFound(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::SecurityGroupLimitExceeded(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::SecurityGroupNotFound(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::ThrottlingException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::Unhandled(_inner) => &_inner.meta,
         }
     }

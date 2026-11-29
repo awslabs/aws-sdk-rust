@@ -11,10 +11,16 @@ static FORMTYPEITEM_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "Name",
     1,
 );
+static FORMTYPEITEM_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#FormTypeItem$UpdatedAt", "com.amazonaws.glue", "FormTypeItem"),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "UpdatedAt",
+    2,
+);
 static FORMTYPEITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#FormTypeItem", "com.amazonaws.glue", "FormTypeItem"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&FORMTYPEITEM_MEMBER_ID, &FORMTYPEITEM_MEMBER_NAME],
+    &[&FORMTYPEITEM_MEMBER_ID, &FORMTYPEITEM_MEMBER_NAME, &FORMTYPEITEM_MEMBER_UPDATED_AT],
 );
 impl crate::types::FormTypeItem {
     /// The schema for this shape.
@@ -35,6 +41,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::FormTypeIt
         }
         if let Some(ref val) = self.name {
             ser.write_string(&FORMTYPEITEM_MEMBER_NAME, val)?;
+        }
+        if let Some(ref val) = self.updated_at {
+            ser.write_timestamp(&FORMTYPEITEM_MEMBER_UPDATED_AT, val)?;
         }
         Ok(())
     }
@@ -65,6 +74,13 @@ impl crate::types::builders::FormTypeItemBuilder {
                         deser.read_null()?;
                     } else {
                         self.name = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.updated_at = Some(deser.read_timestamp(member)?);
                     }
                 }
                 _ => {}

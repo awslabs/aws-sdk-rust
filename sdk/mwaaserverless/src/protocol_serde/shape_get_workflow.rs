@@ -149,129 +149,143 @@ pub(crate) fn de_get_workflow(
     loop {
         match tokens.next().transpose()? {
             Some(::aws_smithy_json::deserialize::Token::EndObject { .. }) => break,
-            Some(::aws_smithy_json::deserialize::Token::ObjectKey { key, .. }) => match key.to_unescaped()?.as_ref() {
-                "WorkflowArn" => {
-                    builder = builder.set_workflow_arn(
-                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
-                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
-                            .transpose()?,
-                    );
+            Some(::aws_smithy_json::deserialize::Token::ObjectKey { key, .. }) => {
+                match key.to_unescaped()?.as_ref() {
+                    "WorkflowArn" => {
+                        builder = builder.set_workflow_arn(
+                            ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                .transpose()?,
+                        );
+                    }
+                    "WorkflowVersion" => {
+                        builder = builder.set_workflow_version(
+                            ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                .transpose()?,
+                        );
+                    }
+                    "Name" => {
+                        builder = builder.set_name(
+                            ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                .transpose()?,
+                        );
+                    }
+                    "Description" => {
+                        builder = builder.set_description(
+                            ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                .transpose()?,
+                        );
+                    }
+                    "CreatedAt" => {
+                        builder = builder.set_created_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(
+                            tokens.next(),
+                            ::aws_smithy_types::date_time::Format::DateTimeWithOffset,
+                        )?);
+                    }
+                    "ModifiedAt" => {
+                        builder = builder.set_modified_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(
+                            tokens.next(),
+                            ::aws_smithy_types::date_time::Format::DateTimeWithOffset,
+                        )?);
+                    }
+                    "EncryptionConfiguration" => {
+                        builder = builder.set_encryption_configuration(
+                            crate::protocol_serde::shape_encryption_configuration::de_encryption_configuration(tokens, _value, depth + 1)?,
+                        );
+                    }
+                    "LoggingConfiguration" => {
+                        builder = builder.set_logging_configuration(crate::protocol_serde::shape_logging_configuration::de_logging_configuration(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?);
+                    }
+                    "EngineVersion" => {
+                        builder = builder.set_engine_version(
+                            ::aws_smithy_json::deserialize::token::expect_number_or_null(tokens.next())?
+                                .map(i32::try_from)
+                                .transpose()?,
+                        );
+                    }
+                    "WorkflowStatus" => {
+                        builder = builder.set_workflow_status(
+                            ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                .map(|s| s.to_unescaped().map(|u| crate::types::WorkflowStatus::from(u.as_ref())))
+                                .transpose()?,
+                        );
+                    }
+                    "DefinitionS3Location" => {
+                        builder = builder.set_definition_s3_location(crate::protocol_serde::shape_definition_s3_location::de_definition_s3_location(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?);
+                    }
+                    "Code" => {
+                        builder = builder.set_code(crate::protocol_serde::shape_code::de_code(tokens, _value, depth + 1)?);
+                    }
+                    "CodeSnapshottedAt" => {
+                        builder = builder.set_code_snapshotted_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(
+                            tokens.next(),
+                            ::aws_smithy_types::date_time::Format::DateTimeWithOffset,
+                        )?);
+                    }
+                    "ScheduleConfiguration" => {
+                        builder = builder.set_schedule_configuration(crate::protocol_serde::shape_schedule_configuration::de_schedule_configuration(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?);
+                    }
+                    "RoleArn" => {
+                        builder = builder.set_role_arn(
+                            ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                .transpose()?,
+                        );
+                    }
+                    "NetworkConfiguration" => {
+                        builder = builder.set_network_configuration(crate::protocol_serde::shape_network_configuration::de_network_configuration(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?);
+                    }
+                    "Environment" => {
+                        builder = builder.set_environment(crate::protocol_serde::shape_environment::de_environment(tokens, _value, depth + 1)?);
+                    }
+                    "TriggerMode" => {
+                        builder = builder.set_trigger_mode(
+                            ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                .transpose()?,
+                        );
+                    }
+                    "WorkflowDefinition" => {
+                        builder = builder.set_workflow_definition(
+                            ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                .transpose()?,
+                        );
+                    }
+                    "OnBehalfOf" => {
+                        builder = builder.set_on_behalf_of(crate::protocol_serde::shape_on_behalf_of_details::de_on_behalf_of_details(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?);
+                    }
+                    "IdentityContextStatus" => {
+                        builder = builder.set_identity_context_status(
+                            crate::protocol_serde::shape_identity_context_status::de_identity_context_status(tokens, _value, depth + 1)?,
+                        );
+                    }
+                    _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
                 }
-                "WorkflowVersion" => {
-                    builder = builder.set_workflow_version(
-                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
-                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
-                            .transpose()?,
-                    );
-                }
-                "Name" => {
-                    builder = builder.set_name(
-                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
-                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
-                            .transpose()?,
-                    );
-                }
-                "Description" => {
-                    builder = builder.set_description(
-                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
-                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
-                            .transpose()?,
-                    );
-                }
-                "CreatedAt" => {
-                    builder = builder.set_created_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(
-                        tokens.next(),
-                        ::aws_smithy_types::date_time::Format::DateTimeWithOffset,
-                    )?);
-                }
-                "ModifiedAt" => {
-                    builder = builder.set_modified_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(
-                        tokens.next(),
-                        ::aws_smithy_types::date_time::Format::DateTimeWithOffset,
-                    )?);
-                }
-                "EncryptionConfiguration" => {
-                    builder = builder.set_encryption_configuration(
-                        crate::protocol_serde::shape_encryption_configuration::de_encryption_configuration(tokens, _value, depth + 1)?,
-                    );
-                }
-                "LoggingConfiguration" => {
-                    builder = builder.set_logging_configuration(crate::protocol_serde::shape_logging_configuration::de_logging_configuration(
-                        tokens,
-                        _value,
-                        depth + 1,
-                    )?);
-                }
-                "EngineVersion" => {
-                    builder = builder.set_engine_version(
-                        ::aws_smithy_json::deserialize::token::expect_number_or_null(tokens.next())?
-                            .map(i32::try_from)
-                            .transpose()?,
-                    );
-                }
-                "WorkflowStatus" => {
-                    builder = builder.set_workflow_status(
-                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
-                            .map(|s| s.to_unescaped().map(|u| crate::types::WorkflowStatus::from(u.as_ref())))
-                            .transpose()?,
-                    );
-                }
-                "DefinitionS3Location" => {
-                    builder = builder.set_definition_s3_location(crate::protocol_serde::shape_definition_s3_location::de_definition_s3_location(
-                        tokens,
-                        _value,
-                        depth + 1,
-                    )?);
-                }
-                "Code" => {
-                    builder = builder.set_code(crate::protocol_serde::shape_code::de_code(tokens, _value, depth + 1)?);
-                }
-                "CodeSnapshottedAt" => {
-                    builder = builder.set_code_snapshotted_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(
-                        tokens.next(),
-                        ::aws_smithy_types::date_time::Format::DateTimeWithOffset,
-                    )?);
-                }
-                "ScheduleConfiguration" => {
-                    builder = builder.set_schedule_configuration(crate::protocol_serde::shape_schedule_configuration::de_schedule_configuration(
-                        tokens,
-                        _value,
-                        depth + 1,
-                    )?);
-                }
-                "RoleArn" => {
-                    builder = builder.set_role_arn(
-                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
-                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
-                            .transpose()?,
-                    );
-                }
-                "NetworkConfiguration" => {
-                    builder = builder.set_network_configuration(crate::protocol_serde::shape_network_configuration::de_network_configuration(
-                        tokens,
-                        _value,
-                        depth + 1,
-                    )?);
-                }
-                "Environment" => {
-                    builder = builder.set_environment(crate::protocol_serde::shape_environment::de_environment(tokens, _value, depth + 1)?);
-                }
-                "TriggerMode" => {
-                    builder = builder.set_trigger_mode(
-                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
-                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
-                            .transpose()?,
-                    );
-                }
-                "WorkflowDefinition" => {
-                    builder = builder.set_workflow_definition(
-                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
-                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
-                            .transpose()?,
-                    );
-                }
-                _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
-            },
+            }
             other => {
                 return Err(::aws_smithy_json::deserialize::error::DeserializeError::custom(format!(
                     "expected object key or end object, found: {other:?}"

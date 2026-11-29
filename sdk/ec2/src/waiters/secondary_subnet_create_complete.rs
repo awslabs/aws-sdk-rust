@@ -62,6 +62,10 @@ impl SecondarySubnetCreateCompleteFluentBuilder {
             if crate::waiters::matchers::match_describe_secondary_subnets_41ae3e14ce55093fc(result) {
                 return ::aws_smithy_runtime::client::waiters::AcceptorState::Success;
             }
+            // Matches: {"output":{"path":"SecondarySubnets[].State","expected":"create-failed","comparator":"anyStringEquals"}}
+            if crate::waiters::matchers::match_describe_secondary_subnets_a0f5f4e971259cb07(result) {
+                return ::aws_smithy_runtime::client::waiters::AcceptorState::Failure;
+            }
             // Matches: {"output":{"path":"SecondarySubnets[].State","expected":"delete-failed","comparator":"anyStringEquals"}}
             if crate::waiters::matchers::match_describe_secondary_subnets_f72d080392ec53dd1(result) {
                 return ::aws_smithy_runtime::client::waiters::AcceptorState::Failure;
@@ -107,26 +111,32 @@ impl SecondarySubnetCreateCompleteFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_filters`](Self::set_filters).
     ///
-    /// <p>The filters.</p>
+    /// <p>The filters. The following are the possible values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.association-id</code> - The association ID for an IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.cidr-block</code> - An IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.state</code> - The state of an IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary subnet.</p></li>
+    /// <p><code>ipv6-cidr-block-association.association-id</code> – The association ID for an IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-network-id</code> - The ID of the secondary network.</p></li>
+    /// <p><code>ipv6-cidr-block-association.ipv6-cidr-block</code> – An IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p></li>
+    /// <p><code>ipv6-cidr-block-association.state</code> – The state of an IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-id</code> - The ID of the secondary subnet.</p></li>
+    /// <p><code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-arn</code> - The ARN of the secondary subnet.</p></li>
+    /// <p><code>secondary-network-id</code> – The ID of the secondary network.</p></li>
     /// <li>
-    /// <p><code>state</code> - The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p></li>
+    /// <p><code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-id</code> – The ID of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-arn</code> – The ARN of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>state</code> – The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p></li>
     /// <li>
     /// <p><code>tag</code>:<key>
     /// - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key
@@ -136,32 +146,38 @@ impl SecondarySubnetCreateCompleteFluentBuilder {
     /// <code>TeamA</code> for the filter value.
     /// </key></p></li>
     /// <li>
-    /// <p><code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <p><code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
     /// </ul>
     pub fn filters(mut self, input: crate::types::Filter) -> Self {
         self.inner = self.inner.filters(input);
         self
     }
-    /// <p>The filters.</p>
+    /// <p>The filters. The following are the possible values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.association-id</code> - The association ID for an IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.cidr-block</code> - An IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.state</code> - The state of an IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary subnet.</p></li>
+    /// <p><code>ipv6-cidr-block-association.association-id</code> – The association ID for an IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-network-id</code> - The ID of the secondary network.</p></li>
+    /// <p><code>ipv6-cidr-block-association.ipv6-cidr-block</code> – An IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p></li>
+    /// <p><code>ipv6-cidr-block-association.state</code> – The state of an IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-id</code> - The ID of the secondary subnet.</p></li>
+    /// <p><code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-arn</code> - The ARN of the secondary subnet.</p></li>
+    /// <p><code>secondary-network-id</code> – The ID of the secondary network.</p></li>
     /// <li>
-    /// <p><code>state</code> - The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p></li>
+    /// <p><code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-id</code> – The ID of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-arn</code> – The ARN of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>state</code> – The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p></li>
     /// <li>
     /// <p><code>tag</code>:<key>
     /// - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key
@@ -171,32 +187,38 @@ impl SecondarySubnetCreateCompleteFluentBuilder {
     /// <code>TeamA</code> for the filter value.
     /// </key></p></li>
     /// <li>
-    /// <p><code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <p><code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
     /// </ul>
     pub fn set_filters(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Filter>>) -> Self {
         self.inner = self.inner.set_filters(input);
         self
     }
-    /// <p>The filters.</p>
+    /// <p>The filters. The following are the possible values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.association-id</code> - The association ID for an IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.association-id</code> – The association ID for an IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.cidr-block</code> - An IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.cidr-block</code> – An IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>ipv4-cidr-block-association.state</code> - The state of an IPv4 CIDR block associated with the secondary subnet.</p></li>
+    /// <p><code>ipv4-cidr-block-association.state</code> – The state of an IPv4 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary subnet.</p></li>
+    /// <p><code>ipv6-cidr-block-association.association-id</code> – The association ID for an IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-network-id</code> - The ID of the secondary network.</p></li>
+    /// <p><code>ipv6-cidr-block-association.ipv6-cidr-block</code> – An IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p></li>
+    /// <p><code>ipv6-cidr-block-association.state</code> – The state of an IPv6 CIDR block associated with the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-id</code> - The ID of the secondary subnet.</p></li>
+    /// <p><code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary subnet.</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-arn</code> - The ARN of the secondary subnet.</p></li>
+    /// <p><code>secondary-network-id</code> – The ID of the secondary network.</p></li>
     /// <li>
-    /// <p><code>state</code> - The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p></li>
+    /// <p><code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-id</code> – The ID of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-arn</code> – The ARN of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>state</code> – The state of the secondary subnet (<code>create-in-progress</code> | <code>create-complete</code> | <code>create-failed</code> | <code>delete-in-progress</code> | <code>delete-complete</code> | <code>delete-failed</code>).</p></li>
     /// <li>
     /// <p><code>tag</code>:<key>
     /// - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key
@@ -206,7 +228,7 @@ impl SecondarySubnetCreateCompleteFluentBuilder {
     /// <code>TeamA</code> for the filter value.
     /// </key></p></li>
     /// <li>
-    /// <p><code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <p><code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
     /// </ul>
     pub fn get_filters(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Filter>> {
         self.inner.get_filters()

@@ -107,6 +107,19 @@ static CRAWLERTARGETS_MEMBER_HUDI_TARGETS: ::aws_smithy_schema::Schema<'static> 
     7,
 )
 .with_list_member(&CRAWLERTARGETS_MEMBER_HUDI_TARGETS_MEMBER);
+static CRAWLERTARGETS_MEMBER_LINEAGE_TARGETS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#LineageTargetList$member", "com.amazonaws.glue", "LineageTargetList"),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static CRAWLERTARGETS_MEMBER_LINEAGE_TARGETS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#CrawlerTargets$LineageTargets", "com.amazonaws.glue", "CrawlerTargets"),
+    ::aws_smithy_schema::ShapeType::List,
+    "LineageTargets",
+    8,
+)
+.with_list_member(&CRAWLERTARGETS_MEMBER_LINEAGE_TARGETS_MEMBER);
 static CRAWLERTARGETS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#CrawlerTargets", "com.amazonaws.glue", "CrawlerTargets"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -119,6 +132,7 @@ static CRAWLERTARGETS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &CRAWLERTARGETS_MEMBER_DELTA_TARGETS,
         &CRAWLERTARGETS_MEMBER_ICEBERG_TARGETS,
         &CRAWLERTARGETS_MEMBER_HUDI_TARGETS,
+        &CRAWLERTARGETS_MEMBER_LINEAGE_TARGETS,
     ],
 );
 impl crate::types::CrawlerTargets {
@@ -218,6 +232,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CrawlerTar
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_struct(crate::types::HudiTarget::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.lineage_targets {
+            ser.write_list(
+                &CRAWLERTARGETS_MEMBER_LINEAGE_TARGETS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::LineageTarget::SCHEMA, item)?;
                     }
                     Ok(())
                 },
@@ -346,6 +371,20 @@ impl crate::types::builders::CrawlerTargetsBuilder {
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
                                 container.push(crate::types::HudiTarget::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.lineage_targets = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::LineageTarget::deserialize(deser)?);
                                 Ok(())
                             })?;
                             container

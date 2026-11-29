@@ -217,6 +217,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateSeconda
                 captured.insert("SecondaryNetworkId", value);
             }
         }
+        if requested.should_capture("Ipv6CidrBlock") {
+            if let ::std::option::Option::Some(value) = input.ipv6_cidr_block.as_deref() {
+                captured.insert("Ipv6CidrBlock", value);
+            }
+        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

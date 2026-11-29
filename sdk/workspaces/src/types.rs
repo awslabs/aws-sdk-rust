@@ -3,6 +3,10 @@ pub use crate::types::_account_link::AccountLink;
 
 pub use crate::types::_workspace_resource_association::WorkspaceResourceAssociation;
 
+pub use crate::types::_agent_enforced_policy_summary::AgentEnforcedPolicySummary;
+
+pub use crate::types::_agentic_context_type::AgenticContextType;
+
 pub use crate::types::_compute_type::ComputeType;
 
 pub use crate::types::_user_storage::UserStorage;
@@ -10,6 +14,8 @@ pub use crate::types::_user_storage::UserStorage;
 pub use crate::types::_root_storage::RootStorage;
 
 pub use crate::types::_workspace_bundle::WorkspaceBundle;
+
+pub use crate::types::_workspace_enforced_policy_summary::WorkspaceEnforcedPolicySummary;
 
 pub use crate::types::_operating_system::OperatingSystem;
 
@@ -45,6 +51,12 @@ pub use crate::types::_image_source_identifier::ImageSourceIdentifier;
 
 pub use crate::types::_image_type::ImageType;
 
+pub use crate::types::_agentic_account_setup::AgenticAccountSetup;
+
+pub use crate::types::_agentic_context::AgenticContext;
+
+pub use crate::types::_agentic_workspace_configuration::AgenticWorkspaceConfiguration;
+
 pub use crate::types::_default_import_client_branding_attributes::DefaultImportClientBrandingAttributes;
 
 pub use crate::types::_ios_import_client_branding_attributes::IosImportClientBrandingAttributes;
@@ -60,6 +72,10 @@ pub use crate::types::_os_version::OsVersion;
 pub use crate::types::_image_validation_mode::ImageValidationMode;
 
 pub use crate::types::_workspace_image_ingestion_process::WorkspaceImageIngestionProcess;
+
+pub use crate::types::_resource_owner_type::ResourceOwnerType;
+
+pub use crate::types::_agentic_connector_activation_status::AgenticConnectorActivationStatus;
 
 pub use crate::types::_dedicated_tenancy_support_enum::DedicatedTenancySupportEnum;
 
@@ -99,6 +115,10 @@ pub use crate::types::_active_directory_config::ActiveDirectoryConfig;
 
 pub use crate::types::_workspace_directory_state::WorkspaceDirectoryState;
 
+pub use crate::types::_agentic_connector_target_activation_status::AgenticConnectorTargetActivationStatus;
+
+pub use crate::types::_agentic_connector::AgenticConnector;
+
 pub use crate::types::_connection_alias_permission::ConnectionAliasPermission;
 
 pub use crate::types::_account_link_status_enum::AccountLinkStatusEnum;
@@ -110,6 +130,32 @@ pub use crate::types::_association_state::AssociationState;
 pub use crate::types::_association_state_reason::AssociationStateReason;
 
 pub use crate::types::_ip_rule_item::IpRuleItem;
+
+pub use crate::types::_agent_enforced_policy::AgentEnforcedPolicy;
+
+pub use crate::types::_agent_enforced_policy_error::AgentEnforcedPolicyError;
+
+pub use crate::types::_agentic_connector_error::AgenticConnectorError;
+
+pub use crate::types::_agentic_context_metadata::AgenticContextMetadata;
+
+pub use crate::types::_agentic_context_error::AgenticContextError;
+
+pub use crate::types::_agentic_persona_configuration::AgenticPersonaConfiguration;
+
+pub use crate::types::_agentic_persona_configuration_error::AgenticPersonaConfigurationError;
+
+pub use crate::types::_agent_runtime::AgentRuntime;
+
+pub use crate::types::_agent_runtime_error::AgentRuntimeError;
+
+pub use crate::types::_model::Model;
+
+pub use crate::types::_model_error::ModelError;
+
+pub use crate::types::_workspace_enforced_policy::WorkspaceEnforcedPolicy;
+
+pub use crate::types::_workspace_enforced_policy_error::WorkspaceEnforcedPolicyError;
 
 pub use crate::types::_tag::Tag;
 
@@ -187,7 +233,33 @@ pub use crate::types::_describe_workspaces_pools_filter::DescribeWorkspacesPools
 
 pub use crate::types::_workspaces_pool_session::WorkspacesPoolSession;
 
+pub use crate::types::_agentic_account_setup_status::AgenticAccountSetupStatus;
+
+pub use crate::types::_agentic_account_setup_error_code::AgenticAccountSetupErrorCode;
+
+pub use crate::types::_workspace_agent_runtime::WorkspaceAgentRuntime;
+
+pub use crate::types::_workspace_enforced_policy_association::WorkspaceEnforcedPolicyAssociation;
+
+pub use crate::types::_agent_enforced_policy_association::AgentEnforcedPolicyAssociation;
+
+pub use crate::types::_agentic_runtime_state::AgenticRuntimeState;
+
 pub use crate::types::_application::Application;
+
+pub use crate::types::_account_model::AccountModel;
+
+pub use crate::types::_agent_enforced_policy_list_summary::AgentEnforcedPolicyListSummary;
+
+pub use crate::types::_agentic_connector_summary::AgenticConnectorSummary;
+
+pub use crate::types::_agentic_context_summary::AgenticContextSummary;
+
+pub use crate::types::_agentic_persona_configuration_summary::AgenticPersonaConfigurationSummary;
+
+pub use crate::types::_model_summary::ModelSummary;
+
+pub use crate::types::_workspace_enforced_policy_list_summary::WorkspaceEnforcedPolicyListSummary;
 
 pub use crate::types::_certificate_based_auth_status_enum::CertificateBasedAuthStatusEnum;
 
@@ -225,11 +297,33 @@ pub use crate::types::_stop_request::StopRequest;
 
 pub use crate::types::_terminate_request::TerminateRequest;
 
+pub use crate::types::_agentic_connector_server_type::AgenticConnectorServerType;
+
+pub use crate::types::_agentic_connector_auth_type::AgenticConnectorAuthType;
+
+pub use crate::types::_agentic_connector_o_auth_config::AgenticConnectorOAuthConfig;
+
 pub use crate::types::_association_error_code::AssociationErrorCode;
+
+pub use crate::types::_agent_enforced_policy_error_code::AgentEnforcedPolicyErrorCode;
+
+pub use crate::types::_agentic_connector_error_code::AgenticConnectorErrorCode;
+
+pub use crate::types::_agentic_context_error_code::AgenticContextErrorCode;
+
+pub use crate::types::_agentic_persona_configuration_error_code::AgenticPersonaConfigurationErrorCode;
+
+pub use crate::types::_agent_runtime_error_code::AgentRuntimeErrorCode;
+
+pub use crate::types::_model_error_code::ModelErrorCode;
+
+pub use crate::types::_workspace_enforced_policy_error_code::WorkspaceEnforcedPolicyErrorCode;
 
 pub use crate::types::_workspace_state::WorkspaceState;
 
 pub use crate::types::_data_replication_settings::DataReplicationSettings;
+
+pub use crate::types::_workspace_category::WorkspaceCategory;
 
 pub use crate::types::_workspaces_pool_error::WorkspacesPoolError;
 
@@ -260,6 +354,22 @@ pub use crate::types::_authentication_type::AuthenticationType;
 pub use crate::types::_session_connection_state::SessionConnectionState;
 
 pub use crate::types::_network_access_configuration::NetworkAccessConfiguration;
+
+pub use crate::types::_workspace_model::WorkspaceModel;
+
+pub use crate::types::_workspace_agentic_connector::WorkspaceAgenticConnector;
+
+pub use crate::types::_workspace_agentic_context::WorkspaceAgenticContext;
+
+pub use crate::types::_enforced_policy_sync_status::EnforcedPolicySyncStatus;
+
+pub use crate::types::_enforced_policy_error_code::EnforcedPolicyErrorCode;
+
+pub use crate::types::_agentic_runtime_status::AgenticRuntimeStatus;
+
+pub use crate::types::_agentic_runtime_error_code::AgenticRuntimeErrorCode;
+
+pub use crate::types::_account_model_status::AccountModelStatus;
 
 pub use crate::types::_user_setting::UserSetting;
 
@@ -323,6 +433,10 @@ mod _account_link;
 
 mod _account_link_status_enum;
 
+mod _account_model;
+
+mod _account_model_status;
+
 mod _account_modification;
 
 mod _active_directory_config;
@@ -334,6 +448,76 @@ mod _aga_mode_for_work_space_enum;
 mod _aga_preferred_protocol_for_directory;
 
 mod _aga_preferred_protocol_for_work_space;
+
+mod _agent_enforced_policy;
+
+mod _agent_enforced_policy_association;
+
+mod _agent_enforced_policy_error;
+
+mod _agent_enforced_policy_error_code;
+
+mod _agent_enforced_policy_list_summary;
+
+mod _agent_enforced_policy_summary;
+
+mod _agent_runtime;
+
+mod _agent_runtime_error;
+
+mod _agent_runtime_error_code;
+
+mod _agentic_account_setup;
+
+mod _agentic_account_setup_error_code;
+
+mod _agentic_account_setup_status;
+
+mod _agentic_connector;
+
+mod _agentic_connector_activation_status;
+
+mod _agentic_connector_auth_type;
+
+mod _agentic_connector_error;
+
+mod _agentic_connector_error_code;
+
+mod _agentic_connector_o_auth_config;
+
+mod _agentic_connector_server_type;
+
+mod _agentic_connector_summary;
+
+mod _agentic_connector_target_activation_status;
+
+mod _agentic_context;
+
+mod _agentic_context_error;
+
+mod _agentic_context_error_code;
+
+mod _agentic_context_metadata;
+
+mod _agentic_context_summary;
+
+mod _agentic_context_type;
+
+mod _agentic_persona_configuration;
+
+mod _agentic_persona_configuration_error;
+
+mod _agentic_persona_configuration_error_code;
+
+mod _agentic_persona_configuration_summary;
+
+mod _agentic_runtime_error_code;
+
+mod _agentic_runtime_state;
+
+mod _agentic_runtime_status;
+
+mod _agentic_workspace_configuration;
 
 mod _application;
 
@@ -433,6 +617,10 @@ mod _describe_workspaces_pools_filter_operator;
 
 mod _endpoint_encryption_mode;
 
+mod _enforced_policy_error_code;
+
+mod _enforced_policy_sync_status;
+
 mod _error_details;
 
 mod _failed_create_standby_workspaces_request;
@@ -473,6 +661,14 @@ mod _log_upload_enum;
 
 mod _microsoft_entra_config;
 
+mod _model;
+
+mod _model_error;
+
+mod _model_error_code;
+
+mod _model_summary;
+
 mod _modification_resource_enum;
 
 mod _modification_state;
@@ -504,6 +700,8 @@ mod _rebuild_request;
 mod _reconnect_enum;
 
 mod _related_workspace_properties;
+
+mod _resource_owner_type;
 
 mod _root_storage;
 
@@ -575,9 +773,17 @@ mod _workspace;
 
 mod _workspace_access_properties;
 
+mod _workspace_agent_runtime;
+
+mod _workspace_agentic_connector;
+
+mod _workspace_agentic_context;
+
 mod _workspace_bundle;
 
 mod _workspace_bundle_state;
+
+mod _workspace_category;
 
 mod _workspace_connection_status;
 
@@ -589,6 +795,18 @@ mod _workspace_directory_state;
 
 mod _workspace_directory_type;
 
+mod _workspace_enforced_policy;
+
+mod _workspace_enforced_policy_association;
+
+mod _workspace_enforced_policy_error;
+
+mod _workspace_enforced_policy_error_code;
+
+mod _workspace_enforced_policy_list_summary;
+
+mod _workspace_enforced_policy_summary;
+
 mod _workspace_image;
 
 mod _workspace_image_error_detail_code;
@@ -598,6 +816,8 @@ mod _workspace_image_ingestion_process;
 mod _workspace_image_required_tenancy;
 
 mod _workspace_image_state;
+
+mod _workspace_model;
 
 mod _workspace_os_user_mode;
 

@@ -16,7 +16,7 @@ pub struct DescribeBackupJobOutput {
     pub recovery_point_lifecycle: ::std::option::Option<crate::types::Lifecycle>,
     /// <p>An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>
     pub backup_vault_arn: ::std::option::Option<::std::string::String>,
-    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>
+    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>
     pub vault_type: ::std::option::Option<::std::string::String>,
     /// <p>The lock state of the backup vault. For logically air-gapped vaults, this indicates whether the vault is locked in compliance mode. Valid values include <code>LOCKED</code> and <code>UNLOCKED</code>.</p>
     pub vault_lock_state: ::std::option::Option<::std::string::String>,
@@ -91,6 +91,8 @@ pub struct DescribeBackupJobOutput {
     /// <p>The job count for the specified message category.</p>
     /// <p>Example strings may include <code>AccessDenied</code>, <code>SUCCESS</code>, <code>AGGREGATE_ALL</code>, and <code>INVALIDPARAMETERS</code>. View <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/monitoring.html">Monitoring</a> for a list of accepted MessageCategory strings.</p>
     pub message_category: ::std::option::Option<::std::string::String>,
+    /// <p>A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.</p>
+    pub job_status_code: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl DescribeBackupJobOutput {
@@ -117,7 +119,7 @@ impl DescribeBackupJobOutput {
     pub fn backup_vault_arn(&self) -> ::std::option::Option<&str> {
         self.backup_vault_arn.as_deref()
     }
-    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>
+    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>
     pub fn vault_type(&self) -> ::std::option::Option<&str> {
         self.vault_type.as_deref()
     }
@@ -246,6 +248,10 @@ impl DescribeBackupJobOutput {
     pub fn message_category(&self) -> ::std::option::Option<&str> {
         self.message_category.as_deref()
     }
+    /// <p>A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.</p>
+    pub fn job_status_code(&self) -> ::std::option::Option<&str> {
+        self.job_status_code.as_deref()
+    }
 }
 impl ::aws_types::request_id::RequestId for DescribeBackupJobOutput {
     fn request_id(&self) -> Option<&str> {
@@ -295,6 +301,7 @@ pub struct DescribeBackupJobOutputBuilder {
     pub(crate) resource_name: ::std::option::Option<::std::string::String>,
     pub(crate) initiation_date: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) message_category: ::std::option::Option<::std::string::String>,
+    pub(crate) job_status_code: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl DescribeBackupJobOutputBuilder {
@@ -377,17 +384,17 @@ impl DescribeBackupJobOutputBuilder {
     pub fn get_backup_vault_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.backup_vault_arn
     }
-    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>
+    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>
     pub fn vault_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.vault_type = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>
+    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>
     pub fn set_vault_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.vault_type = input;
         self
     }
-    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults and <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults.</p>
+    /// <p>The type of backup vault where the recovery point is stored. Valid values are <code>BACKUP_VAULT</code> for standard backup vaults, <code>LOGICALLY_AIR_GAPPED_BACKUP_VAULT</code> for logically air-gapped vaults, and <code>LOCAL_BACKUP_VAULT</code> for local backup vaults on a backup appliance.</p>
     pub fn get_vault_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.vault_type
     }
@@ -837,6 +844,20 @@ impl DescribeBackupJobOutputBuilder {
     pub fn get_message_category(&self) -> &::std::option::Option<::std::string::String> {
         &self.message_category
     }
+    /// <p>A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.</p>
+    pub fn job_status_code(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.job_status_code = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.</p>
+    pub fn set_job_status_code(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.job_status_code = input;
+        self
+    }
+    /// <p>A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.</p>
+    pub fn get_job_status_code(&self) -> &::std::option::Option<::std::string::String> {
+        &self.job_status_code
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -881,6 +902,7 @@ impl DescribeBackupJobOutputBuilder {
             resource_name: self.resource_name,
             initiation_date: self.initiation_date,
             message_category: self.message_category,
+            job_status_code: self.job_status_code,
             _request_id: self._request_id,
         }
     }

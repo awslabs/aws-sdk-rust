@@ -5,9 +5,12 @@ impl super::Client {
     /// - The fluent builder takes no input, just [`send`](crate::operation::get_intelligence_configuration::builders::GetIntelligenceConfigurationFluentBuilder::send) it.
     /// - On success, responds with [`GetIntelligenceConfigurationOutput`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationOutput) with field(s):
     ///   - [`account_id(String)`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationOutput::account_id): The AWS account ID this configuration applies to.
+    ///   - [`intelligence_enabled(Option<bool>)`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationOutput::intelligence_enabled): Whether Observations, which detects anomalies and correlates them into observations, is enabled for the account. It is false when the account has not enabled it. Observations is in preview release and is subject to change.
     ///   - [`kms_key_arn(Option<String>)`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationOutput::kms_key_arn): The currently active KMS key ARN for customer-managed encryption, if configured.
     ///   - [`updated_at(DateTime)`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationOutput::updated_at): ISO-8601 timestamp of the last update.
     ///   - [`created_at(DateTime)`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationOutput::created_at): ISO-8601 timestamp of initial creation.
+    ///   - [`notification_targets(Option<Vec::<IntelligenceNotificationTargetEntry>>)`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationOutput::notification_targets): The destinations Intelligence notifications are sent to. Every entry carries its service-assigned targetId. Observations is in preview release and is subject to change.
+    ///   - [`auto_investigations(Option<Vec::<AutoInvestigationEntry>>)`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationOutput::auto_investigations): The automatic-investigation entries for the account in this Region. Absent or empty means automatic investigations are off. Observations is in preview release and is subject to change.
     /// - On failure, responds with [`SdkError<GetIntelligenceConfigurationError>`](crate::operation::get_intelligence_configuration::GetIntelligenceConfigurationError)
     pub fn get_intelligence_configuration(
         &self,

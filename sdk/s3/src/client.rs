@@ -273,6 +273,8 @@ mod get_bucket_analytics_configuration;
 
 mod get_bucket_cors;
 
+mod get_bucket_default_storage_class;
+
 mod get_bucket_encryption;
 
 mod get_bucket_intelligent_tiering_configuration;
@@ -327,6 +329,8 @@ mod get_object_tagging;
 
 mod get_object_torrent;
 
+mod get_part;
+
 mod get_public_access_block;
 
 mod head_bucket;
@@ -366,6 +370,8 @@ mod put_bucket_acl;
 mod put_bucket_analytics_configuration;
 
 mod put_bucket_cors;
+
+mod put_bucket_default_storage_class;
 
 mod put_bucket_encryption;
 

@@ -344,4 +344,18 @@ impl UpdateNamespaceFluentBuilder {
     pub fn get_s3_table_granularity(&self) -> &::std::option::Option<crate::types::S3TableGranularity> {
         self.inner.get_s3_table_granularity()
     }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.inner = self.inner.identity_configuration(input);
+        self
+    }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.inner = self.inner.set_identity_configuration(input);
+        self
+    }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        self.inner.get_identity_configuration()
+    }
 }

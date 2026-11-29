@@ -23,6 +23,7 @@ impl crate::operation::dissociate_access_grants_identity_center::builders::Disso
 /// Fluent builder constructing a request to `DissociateAccessGrantsIdentityCenter`.
 ///
 /// <p>Dissociates the Amazon Web Services IAM Identity Center instance from the S3 Access Grants instance.</p>
+/// <p>If your IAM Identity Center instance uses the simplified experience for trusted identity propagation, you can dissociate it. Your grants that use IAM Identity Center user and group IDs keep working. Grants with an application ARN stop giving access. To keep access for those users, create grants without an application ARN. Before you dissociate, confirm that your users can still access their data.</p>
 /// <dl>
 /// <dt>
 /// Permissions

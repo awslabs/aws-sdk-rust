@@ -51,5 +51,8 @@ pub fn ser_update_workflow_input_input(
     if let Some(var_15) = &input.trigger_mode {
         object.key("TriggerMode").string(var_15.as_str());
     }
+    if let Some(var_16) = &input.on_behalf_of {
+        object.key("OnBehalfOf").string(var_16.as_str());
+    }
     Ok(())
 }

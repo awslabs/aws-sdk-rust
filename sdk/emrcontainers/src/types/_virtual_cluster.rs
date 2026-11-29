@@ -10,7 +10,23 @@ pub struct VirtualCluster {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the virtual cluster.</p>
     pub arn: ::std::option::Option<::std::string::String>,
-    /// <p>The state of the virtual cluster.</p>
+    /// <p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SUBMITTED</code> - The service accepted the request to create the virtual cluster, and creation hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual cluster.</p></li>
+    /// <li>
+    /// <p><code>RUNNING</code> - The virtual cluster is ready.</p></li>
+    /// <li>
+    /// <p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned up after its creation failed.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal state.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This is a terminal state. For the cause, see <code>stateDetails</code> and <code>failureReason</code>.</p></li>
+    /// <li>
+    /// <p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required before it can return to service.</p></li>
+    /// </ul>
     pub state: ::std::option::Option<crate::types::VirtualClusterState>,
     /// <p>The container provider of the virtual cluster.</p>
     pub container_provider: ::std::option::Option<crate::types::ContainerProvider>,
@@ -26,6 +42,10 @@ pub struct VirtualCluster {
     pub scheduler_configuration: ::std::option::Option<crate::types::SchedulerConfiguration>,
     /// <p>The current in-queue and concurrent job-run counts for the virtual cluster.</p>
     pub scheduler_status: ::std::option::Option<crate::types::SchedulerStatus>,
+    /// <p>The details about the current state of the virtual cluster.</p>
+    pub state_details: ::std::option::Option<::std::string::String>,
+    /// <p>The reason for the virtual cluster to be in its current state.</p>
+    pub failure_reason: ::std::option::Option<crate::types::FailureReason>,
 }
 impl VirtualCluster {
     /// <p>The ID of the virtual cluster.</p>
@@ -40,7 +60,23 @@ impl VirtualCluster {
     pub fn arn(&self) -> ::std::option::Option<&str> {
         self.arn.as_deref()
     }
-    /// <p>The state of the virtual cluster.</p>
+    /// <p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SUBMITTED</code> - The service accepted the request to create the virtual cluster, and creation hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual cluster.</p></li>
+    /// <li>
+    /// <p><code>RUNNING</code> - The virtual cluster is ready.</p></li>
+    /// <li>
+    /// <p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned up after its creation failed.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal state.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This is a terminal state. For the cause, see <code>stateDetails</code> and <code>failureReason</code>.</p></li>
+    /// <li>
+    /// <p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required before it can return to service.</p></li>
+    /// </ul>
     pub fn state(&self) -> ::std::option::Option<&crate::types::VirtualClusterState> {
         self.state.as_ref()
     }
@@ -72,6 +108,14 @@ impl VirtualCluster {
     pub fn scheduler_status(&self) -> ::std::option::Option<&crate::types::SchedulerStatus> {
         self.scheduler_status.as_ref()
     }
+    /// <p>The details about the current state of the virtual cluster.</p>
+    pub fn state_details(&self) -> ::std::option::Option<&str> {
+        self.state_details.as_deref()
+    }
+    /// <p>The reason for the virtual cluster to be in its current state.</p>
+    pub fn failure_reason(&self) -> ::std::option::Option<&crate::types::FailureReason> {
+        self.failure_reason.as_ref()
+    }
 }
 impl VirtualCluster {
     /// Creates a new builder-style object to manufacture [`VirtualCluster`](crate::types::VirtualCluster).
@@ -95,6 +139,8 @@ pub struct VirtualClusterBuilder {
     pub(crate) session_enabled: ::std::option::Option<bool>,
     pub(crate) scheduler_configuration: ::std::option::Option<crate::types::SchedulerConfiguration>,
     pub(crate) scheduler_status: ::std::option::Option<crate::types::SchedulerStatus>,
+    pub(crate) state_details: ::std::option::Option<::std::string::String>,
+    pub(crate) failure_reason: ::std::option::Option<crate::types::FailureReason>,
 }
 impl VirtualClusterBuilder {
     /// <p>The ID of the virtual cluster.</p>
@@ -139,17 +185,65 @@ impl VirtualClusterBuilder {
     pub fn get_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.arn
     }
-    /// <p>The state of the virtual cluster.</p>
+    /// <p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SUBMITTED</code> - The service accepted the request to create the virtual cluster, and creation hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual cluster.</p></li>
+    /// <li>
+    /// <p><code>RUNNING</code> - The virtual cluster is ready.</p></li>
+    /// <li>
+    /// <p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned up after its creation failed.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal state.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This is a terminal state. For the cause, see <code>stateDetails</code> and <code>failureReason</code>.</p></li>
+    /// <li>
+    /// <p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required before it can return to service.</p></li>
+    /// </ul>
     pub fn state(mut self, input: crate::types::VirtualClusterState) -> Self {
         self.state = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The state of the virtual cluster.</p>
+    /// <p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SUBMITTED</code> - The service accepted the request to create the virtual cluster, and creation hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual cluster.</p></li>
+    /// <li>
+    /// <p><code>RUNNING</code> - The virtual cluster is ready.</p></li>
+    /// <li>
+    /// <p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned up after its creation failed.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal state.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This is a terminal state. For the cause, see <code>stateDetails</code> and <code>failureReason</code>.</p></li>
+    /// <li>
+    /// <p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required before it can return to service.</p></li>
+    /// </ul>
     pub fn set_state(mut self, input: ::std::option::Option<crate::types::VirtualClusterState>) -> Self {
         self.state = input;
         self
     }
-    /// <p>The state of the virtual cluster.</p>
+    /// <p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SUBMITTED</code> - The service accepted the request to create the virtual cluster, and creation hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual cluster.</p></li>
+    /// <li>
+    /// <p><code>RUNNING</code> - The virtual cluster is ready.</p></li>
+    /// <li>
+    /// <p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned up after its creation failed.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal state.</p></li>
+    /// <li>
+    /// <p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This is a terminal state. For the cause, see <code>stateDetails</code> and <code>failureReason</code>.</p></li>
+    /// <li>
+    /// <p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required before it can return to service.</p></li>
+    /// </ul>
     pub fn get_state(&self) -> &::std::option::Option<crate::types::VirtualClusterState> {
         &self.state
     }
@@ -257,6 +351,34 @@ impl VirtualClusterBuilder {
     pub fn get_scheduler_status(&self) -> &::std::option::Option<crate::types::SchedulerStatus> {
         &self.scheduler_status
     }
+    /// <p>The details about the current state of the virtual cluster.</p>
+    pub fn state_details(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.state_details = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The details about the current state of the virtual cluster.</p>
+    pub fn set_state_details(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.state_details = input;
+        self
+    }
+    /// <p>The details about the current state of the virtual cluster.</p>
+    pub fn get_state_details(&self) -> &::std::option::Option<::std::string::String> {
+        &self.state_details
+    }
+    /// <p>The reason for the virtual cluster to be in its current state.</p>
+    pub fn failure_reason(mut self, input: crate::types::FailureReason) -> Self {
+        self.failure_reason = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The reason for the virtual cluster to be in its current state.</p>
+    pub fn set_failure_reason(mut self, input: ::std::option::Option<crate::types::FailureReason>) -> Self {
+        self.failure_reason = input;
+        self
+    }
+    /// <p>The reason for the virtual cluster to be in its current state.</p>
+    pub fn get_failure_reason(&self) -> &::std::option::Option<crate::types::FailureReason> {
+        &self.failure_reason
+    }
     /// Consumes the builder and constructs a [`VirtualCluster`](crate::types::VirtualCluster).
     pub fn build(self) -> crate::types::VirtualCluster {
         crate::types::VirtualCluster {
@@ -271,6 +393,8 @@ impl VirtualClusterBuilder {
             session_enabled: self.session_enabled,
             scheduler_configuration: self.scheduler_configuration,
             scheduler_status: self.scheduler_status,
+            state_details: self.state_details,
+            failure_reason: self.failure_reason,
         }
     }
 }

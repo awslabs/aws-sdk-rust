@@ -36,6 +36,8 @@ pub struct Namespace {
     pub catalog_arn: ::std::option::Option<::std::string::String>,
     /// <p>The current Amazon S3 Tables log-publishing status for the namespace. Not returned when S3 Tables publishing has never been configured for the namespace.</p>
     pub s3_table_publish_status: ::std::option::Option<crate::types::S3TablePublishStatus>,
+    /// <p>The identity configuration of the namespace.</p>
+    pub identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl Namespace {
     /// <p>The Amazon Resource Name (ARN) associated with a namespace.</p>
@@ -106,6 +108,10 @@ impl Namespace {
     pub fn s3_table_publish_status(&self) -> ::std::option::Option<&crate::types::S3TablePublishStatus> {
         self.s3_table_publish_status.as_ref()
     }
+    /// <p>The identity configuration of the namespace.</p>
+    pub fn identity_configuration(&self) -> ::std::option::Option<&crate::types::IdentityConfiguration> {
+        self.identity_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for Namespace {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -126,6 +132,7 @@ impl ::std::fmt::Debug for Namespace {
         formatter.field("lakehouse_registration_status", &self.lakehouse_registration_status);
         formatter.field("catalog_arn", &self.catalog_arn);
         formatter.field("s3_table_publish_status", &self.s3_table_publish_status);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }
@@ -156,6 +163,7 @@ pub struct NamespaceBuilder {
     pub(crate) lakehouse_registration_status: ::std::option::Option<::std::string::String>,
     pub(crate) catalog_arn: ::std::option::Option<::std::string::String>,
     pub(crate) s3_table_publish_status: ::std::option::Option<crate::types::S3TablePublishStatus>,
+    pub(crate) identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl NamespaceBuilder {
     /// <p>The Amazon Resource Name (ARN) associated with a namespace.</p>
@@ -394,6 +402,20 @@ impl NamespaceBuilder {
     pub fn get_s3_table_publish_status(&self) -> &::std::option::Option<crate::types::S3TablePublishStatus> {
         &self.s3_table_publish_status
     }
+    /// <p>The identity configuration of the namespace.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.identity_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The identity configuration of the namespace.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.identity_configuration = input;
+        self
+    }
+    /// <p>The identity configuration of the namespace.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        &self.identity_configuration
+    }
     /// Consumes the builder and constructs a [`Namespace`](crate::types::Namespace).
     pub fn build(self) -> crate::types::Namespace {
         crate::types::Namespace {
@@ -413,6 +435,7 @@ impl NamespaceBuilder {
             lakehouse_registration_status: self.lakehouse_registration_status,
             catalog_arn: self.catalog_arn,
             s3_table_publish_status: self.s3_table_publish_status,
+            identity_configuration: self.identity_configuration,
         }
     }
 }
@@ -435,6 +458,7 @@ impl ::std::fmt::Debug for NamespaceBuilder {
         formatter.field("lakehouse_registration_status", &self.lakehouse_registration_status);
         formatter.field("catalog_arn", &self.catalog_arn);
         formatter.field("s3_table_publish_status", &self.s3_table_publish_status);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }

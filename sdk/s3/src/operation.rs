@@ -102,6 +102,9 @@ pub mod get_bucket_analytics_configuration;
 /// Types for the `GetBucketCors` operation.
 pub mod get_bucket_cors;
 
+/// Types for the `GetBucketDefaultStorageClass` operation.
+pub mod get_bucket_default_storage_class;
+
 /// Types for the `GetBucketEncryption` operation.
 pub mod get_bucket_encryption;
 
@@ -183,6 +186,9 @@ pub mod get_object_tagging;
 /// Types for the `GetObjectTorrent` operation.
 pub mod get_object_torrent;
 
+/// Types for the `GetPart` operation.
+pub mod get_part;
+
 /// Types for the `GetPublicAccessBlock` operation.
 pub mod get_public_access_block;
 
@@ -242,6 +248,9 @@ pub mod put_bucket_analytics_configuration;
 
 /// Types for the `PutBucketCors` operation.
 pub mod put_bucket_cors;
+
+/// Types for the `PutBucketDefaultStorageClass` operation.
+pub mod put_bucket_default_storage_class;
 
 /// Types for the `PutBucketEncryption` operation.
 pub mod put_bucket_encryption;

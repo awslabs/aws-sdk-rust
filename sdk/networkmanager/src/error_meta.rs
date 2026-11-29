@@ -9,6 +9,8 @@ pub enum Error {
     ConflictException(crate::types::error::ConflictException),
     /// <p>Describes a core network policy exception.</p>
     CoreNetworkPolicyException(crate::types::error::CoreNetworkPolicyException),
+    /// <p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>
+    DryRunOperation(crate::types::error::DryRunOperation),
     /// <p>The request has failed due to an internal error.</p>
     InternalServerException(crate::types::error::InternalServerException),
     /// <p>The specified resource could not be found.</p>
@@ -34,6 +36,7 @@ impl ::std::fmt::Display for Error {
             Error::AccessDeniedException(inner) => inner.fmt(f),
             Error::ConflictException(inner) => inner.fmt(f),
             Error::CoreNetworkPolicyException(inner) => inner.fmt(f),
+            Error::DryRunOperation(inner) => inner.fmt(f),
             Error::InternalServerException(inner) => inner.fmt(f),
             Error::ResourceNotFoundException(inner) => inner.fmt(f),
             Error::ServiceQuotaExceededException(inner) => inner.fmt(f),
@@ -63,6 +66,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::AccessDeniedException(inner) => inner.meta(),
             Self::ConflictException(inner) => inner.meta(),
             Self::CoreNetworkPolicyException(inner) => inner.meta(),
+            Self::DryRunOperation(inner) => inner.meta(),
             Self::InternalServerException(inner) => inner.meta(),
             Self::ResourceNotFoundException(inner) => inner.meta(),
             Self::ServiceQuotaExceededException(inner) => inner.meta(),
@@ -712,6 +716,118 @@ impl From<crate::operation::create_site_to_site_vpn_attachment::CreateSiteToSite
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_sse_connect::CreateSseConnectError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_sse_connect::CreateSseConnectError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_sse_connect::CreateSseConnectError> for Error {
+    fn from(err: crate::operation::create_sse_connect::CreateSseConnectError) -> Self {
+        match err {
+            crate::operation::create_sse_connect::CreateSseConnectError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_sse_connect::CreateSseConnectError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_sse_connect::CreateSseConnectError::DryRunOperation(inner) => Error::DryRunOperation(inner),
+            crate::operation::create_sse_connect::CreateSseConnectError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_sse_connect::CreateSseConnectError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_sse_connect::CreateSseConnectError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_sse_connect::CreateSseConnectError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_sse_connect::CreateSseConnectError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError> for Error {
+    fn from(err: crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError) -> Self {
+        match err {
+            crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::create_sse_connect_attachment::CreateSseConnectAttachmentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError> for Error {
+    fn from(err: crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError) -> Self {
+        match err {
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::DryRunOperation(inner) => Error::DryRunOperation(inner),
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::ServiceQuotaExceededException(inner) => Error::ServiceQuotaExceededException(inner),
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_sse_connect_transit_gateway_attachment::CreateSseConnectTransitGatewayAttachmentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_transit_gateway_peering::CreateTransitGatewayPeeringError, R>>
     for Error
@@ -1221,6 +1337,73 @@ impl From<crate::operation::delete_site::DeleteSiteError> for Error {
             crate::operation::delete_site::DeleteSiteError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::delete_site::DeleteSiteError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::delete_site::DeleteSiteError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_sse_connect::DeleteSseConnectError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_sse_connect::DeleteSseConnectError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_sse_connect::DeleteSseConnectError> for Error {
+    fn from(err: crate::operation::delete_sse_connect::DeleteSseConnectError) -> Self {
+        match err {
+            crate::operation::delete_sse_connect::DeleteSseConnectError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_sse_connect::DeleteSseConnectError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_sse_connect::DeleteSseConnectError::DryRunOperation(inner) => Error::DryRunOperation(inner),
+            crate::operation::delete_sse_connect::DeleteSseConnectError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::delete_sse_connect::DeleteSseConnectError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::delete_sse_connect::DeleteSseConnectError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_sse_connect::DeleteSseConnectError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_sse_connect::DeleteSseConnectError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError> for Error {
+    fn from(err: crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError) -> Self {
+        match err {
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError::DryRunOperation(inner) => Error::DryRunOperation(inner),
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachmentError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2368,6 +2551,150 @@ impl From<crate::operation::get_site_to_site_vpn_attachment::GetSiteToSiteVpnAtt
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_sse_connect::GetSseConnectError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_sse_connect::GetSseConnectError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_sse_connect::GetSseConnectError> for Error {
+    fn from(err: crate::operation::get_sse_connect::GetSseConnectError) -> Self {
+        match err {
+            crate::operation::get_sse_connect::GetSseConnectError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_sse_connect::GetSseConnectError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_sse_connect::GetSseConnectError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_sse_connect::GetSseConnectError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_sse_connect::GetSseConnectError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_sse_connect::GetSseConnectError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError> for Error {
+    fn from(err: crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError) -> Self {
+        match err {
+            crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_sse_connect_attachment::GetSseConnectAttachmentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_sse_connect_routes::GetSseConnectRoutesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_sse_connect_routes::GetSseConnectRoutesError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_sse_connect_routes::GetSseConnectRoutesError> for Error {
+    fn from(err: crate::operation::get_sse_connect_routes::GetSseConnectRoutesError) -> Self {
+        match err {
+            crate::operation::get_sse_connect_routes::GetSseConnectRoutesError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_sse_connect_routes::GetSseConnectRoutesError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_sse_connect_routes::GetSseConnectRoutesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_sse_connect_routes::GetSseConnectRoutesError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_sse_connect_routes::GetSseConnectRoutesError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_sse_connect_routes::GetSseConnectRoutesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError> for Error {
+    fn from(err: crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError) -> Self {
+        match err {
+            crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError::AccessDeniedException(
+                inner,
+            ) => Error::AccessDeniedException(inner),
+            crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError::InternalServerException(
+                inner,
+            ) => Error::InternalServerException(inner),
+            crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachmentError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
@@ -3052,6 +3379,93 @@ impl From<crate::operation::list_peerings::ListPeeringsError> for Error {
             crate::operation::list_peerings::ListPeeringsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::list_peerings::ListPeeringsError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::list_peerings::ListPeeringsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_sse_connects::ListSseConnectsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_sse_connects::ListSseConnectsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_sse_connects::ListSseConnectsError> for Error {
+    fn from(err: crate::operation::list_sse_connects::ListSseConnectsError) -> Self {
+        match err {
+            crate::operation::list_sse_connects::ListSseConnectsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_sse_connects::ListSseConnectsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_sse_connects::ListSseConnectsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_sse_connects::ListSseConnectsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_sse_connects::ListSseConnectsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError> for Error {
+    fn from(err: crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError) -> Self {
+        match err {
+            crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_sse_regions::ListSSERegionsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_sse_regions::ListSSERegionsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_sse_regions::ListSSERegionsError> for Error {
+    fn from(err: crate::operation::list_sse_regions::ListSSERegionsError) -> Self {
+        match err {
+            crate::operation::list_sse_regions::ListSSERegionsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_sse_regions::ListSSERegionsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_sse_regions::ListSSERegionsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_sse_regions::ListSSERegionsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_sse_regions::ListSSERegionsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3856,6 +4270,34 @@ impl From<crate::operation::update_site::UpdateSiteError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_sse_connect::UpdateSseConnectError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_sse_connect::UpdateSseConnectError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_sse_connect::UpdateSseConnectError> for Error {
+    fn from(err: crate::operation::update_sse_connect::UpdateSseConnectError) -> Self {
+        match err {
+            crate::operation::update_sse_connect::UpdateSseConnectError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_sse_connect::UpdateSseConnectError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_sse_connect::UpdateSseConnectError::DryRunOperation(inner) => Error::DryRunOperation(inner),
+            crate::operation::update_sse_connect::UpdateSseConnectError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_sse_connect::UpdateSseConnectError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::update_sse_connect::UpdateSseConnectError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_sse_connect::UpdateSseConnectError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_sse_connect::UpdateSseConnectError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_vpc_attachment::UpdateVpcAttachmentError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -3893,6 +4335,7 @@ impl ::std::error::Error for Error {
             Error::AccessDeniedException(inner) => inner.source(),
             Error::ConflictException(inner) => inner.source(),
             Error::CoreNetworkPolicyException(inner) => inner.source(),
+            Error::DryRunOperation(inner) => inner.source(),
             Error::InternalServerException(inner) => inner.source(),
             Error::ResourceNotFoundException(inner) => inner.source(),
             Error::ServiceQuotaExceededException(inner) => inner.source(),
@@ -3908,6 +4351,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::AccessDeniedException(e) => e.request_id(),
             Self::ConflictException(e) => e.request_id(),
             Self::CoreNetworkPolicyException(e) => e.request_id(),
+            Self::DryRunOperation(e) => e.request_id(),
             Self::InternalServerException(e) => e.request_id(),
             Self::ResourceNotFoundException(e) => e.request_id(),
             Self::ServiceQuotaExceededException(e) => e.request_id(),

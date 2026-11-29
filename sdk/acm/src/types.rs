@@ -21,11 +21,31 @@ pub use crate::types::_certificate_detail::CertificateDetail;
 
 pub use crate::types::_expiry_events_configuration::ExpiryEventsConfiguration;
 
+pub use crate::types::_inventory_configuration::InventoryConfiguration;
+
 pub use crate::types::_filters::Filters;
 
 pub use crate::types::_sort_by::SortBy;
 
 pub use crate::types::_sort_order::SortOrder;
+
+pub use crate::types::_finding_severity::FindingSeverity;
+
+pub use crate::types::_certificate_health_severity::CertificateHealthSeverity;
+
+pub use crate::types::_total_count_relation::TotalCountRelation;
+
+pub use crate::types::_regional_scope::RegionalScope;
+
+pub use crate::types::_account_scope::AccountScope;
+
+pub use crate::types::_inventory_status::InventoryStatus;
+
+pub use crate::types::_lifecycle_management::LifecycleManagement;
+
+pub use crate::types::_inventory_expiry_notification::InventoryExpiryNotification;
+
+pub use crate::types::_inventory_tier::InventoryTier;
 
 pub use crate::types::_validation_method::ValidationMethod;
 
@@ -41,11 +61,27 @@ pub use crate::types::_root_hierarchy_type::RootHierarchyType;
 
 pub use crate::types::_revocation_reason::RevocationReason;
 
+pub use crate::types::_acm_revocation_reason::AcmRevocationReason;
+
+pub use crate::types::_private_ca_revocation_reason::PrivateCaRevocationReason;
+
 pub use crate::types::_certificate_filter_statement::CertificateFilterStatement;
 
 pub use crate::types::_search_certificates_sort_by::SearchCertificatesSortBy;
 
 pub use crate::types::_search_certificates_sort_order::SearchCertificatesSortOrder;
+
+pub use crate::types::_inventory_filter_statement::InventoryFilterStatement;
+
+pub use crate::types::_sort_field::SortField;
+
+pub use crate::types::_inventory_sort_order::InventorySortOrder;
+
+pub use crate::types::_private_ca_certificate_authority_status::PrivateCaCertificateAuthorityStatus;
+
+pub use crate::types::_private_ca_revocation_configuration::PrivateCaRevocationConfiguration;
+
+pub use crate::types::_acm_certificate_options::AcmCertificateOptions;
 
 pub use crate::types::_tag::Tag;
 
@@ -83,6 +119,20 @@ pub use crate::types::_update_summary::UpdateSummary;
 
 pub use crate::types::_certificate_key_pair_origin::CertificateKeyPairOrigin;
 
+pub use crate::types::_provisioning_status::ProvisioningStatus;
+
+pub use crate::types::_provisioning_status_reason::ProvisioningStatusReason;
+
+pub use crate::types::_lifecycle_management_configuration::LifecycleManagementConfiguration;
+
+pub use crate::types::_inventory_notification_delivery_status::InventoryNotificationDeliveryStatus;
+
+pub use crate::types::_inventory_tier_configuration::InventoryTierConfiguration;
+
+pub use crate::types::_inventory_aggregate_request::InventoryAggregateRequest;
+
+pub use crate::types::_inventory_aggregate_result::InventoryAggregateResult;
+
 pub use crate::types::_acme_account_summary::AcmeAccountSummary;
 
 pub use crate::types::_acme_domain_validation_summary::AcmeDomainValidationSummary;
@@ -97,6 +147,22 @@ pub use crate::types::_certificate_export::CertificateExport;
 
 pub use crate::types::_certificate_summary::CertificateSummary;
 
+pub use crate::types::_inventory_finding::InventoryFinding;
+
+pub use crate::types::_inventory_related_resource::InventoryRelatedResource;
+
+pub use crate::types::_inventory_usage::InventoryUsage;
+
+pub use crate::types::_regional_scope_mode::RegionalScopeMode;
+
+pub use crate::types::_account_scope_mode::AccountScopeMode;
+
+pub use crate::types::_lifecycle_management_status::LifecycleManagementStatus;
+
+pub use crate::types::_inventory_notification_channel::InventoryNotificationChannel;
+
+pub use crate::types::_inventory_notification_frequency::InventoryNotificationFrequency;
+
 pub use crate::types::_domain_validation_option::DomainValidationOption;
 
 pub use crate::types::_certificate_transparency_logging_preference::CertificateTransparencyLoggingPreference;
@@ -104,6 +170,18 @@ pub use crate::types::_certificate_transparency_logging_preference::CertificateT
 pub use crate::types::_certificate_filter::CertificateFilter;
 
 pub use crate::types::_certificate_search_result::CertificateSearchResult;
+
+pub use crate::types::_inventory_filter_predicate::InventoryFilterPredicate;
+
+pub use crate::types::_inventory_certificate::InventoryCertificate;
+
+pub use crate::types::_private_ca_crl_configuration::PrivateCaCrlConfiguration;
+
+pub use crate::types::_private_ca_ocsp_configuration::PrivateCaOcspConfiguration;
+
+pub use crate::types::_acm_certificate_export::AcmCertificateExport;
+
+pub use crate::types::_acm_validation_method::AcmValidationMethod;
 
 pub use crate::types::_domain_scope::DomainScope;
 
@@ -125,11 +203,53 @@ pub use crate::types::_update_type::UpdateType;
 
 pub use crate::types::_domain_validation_method_update_summary::DomainValidationMethodUpdateSummary;
 
+pub use crate::types::_provisioning_status_reason_code::ProvisioningStatusReasonCode;
+
+pub use crate::types::_inventory_notification_delivery_status_code::InventoryNotificationDeliveryStatusCode;
+
+pub use crate::types::_inventory_tier_status::InventoryTierStatus;
+
+pub use crate::types::_inventory_tier_scheduled_change::InventoryTierScheduledChange;
+
+pub use crate::types::_inventory_expiry_window_options::InventoryExpiryWindowOptions;
+
+pub use crate::types::_inventory_issuance_type_options::InventoryIssuanceTypeOptions;
+
+pub use crate::types::_inventory_region_options::InventoryRegionOptions;
+
+pub use crate::types::_inventory_in_use_options::InventoryInUseOptions;
+
+pub use crate::types::_inventory_key_algorithm_options::InventoryKeyAlgorithmOptions;
+
+pub use crate::types::_inventory_highest_finding_severity_options::InventoryHighestFindingSeverityOptions;
+
+pub use crate::types::_inventory_aggregate::InventoryAggregate;
+
+pub use crate::types::_inventory_aggregate_status::InventoryAggregateStatus;
+
 pub use crate::types::_validation_configuration::ValidationConfiguration;
 
 pub use crate::types::_extended_key_usage_name::ExtendedKeyUsageName;
 
 pub use crate::types::_key_usage_name::KeyUsageName;
+
+pub use crate::types::_finding_rule_id::FindingRuleId;
+
+pub use crate::types::_finding_scope::FindingScope;
+
+pub use crate::types::_finding_reason::FindingReason;
+
+pub use crate::types::_related_resource_type::RelatedResourceType;
+
+pub use crate::types::_issuance_type::IssuanceType;
+
+pub use crate::types::_inventory_association_status::InventoryAssociationStatus;
+
+pub use crate::types::_inventory_related_resource_metadata::InventoryRelatedResourceMetadata;
+
+pub use crate::types::_usage_target::UsageTarget;
+
+pub use crate::types::_agent_usage_detail::AgentUsageDetail;
 
 pub use crate::types::_x509_attribute_filter::X509AttributeFilter;
 
@@ -138,6 +258,34 @@ pub use crate::types::_acm_certificate_metadata_filter::AcmCertificateMetadataFi
 pub use crate::types::_x509_attributes::X509Attributes;
 
 pub use crate::types::_certificate_metadata::CertificateMetadata;
+
+pub use crate::types::_material_type::MaterialType;
+
+pub use crate::types::_inventory_key_algorithm::InventoryKeyAlgorithm;
+
+pub use crate::types::_inventory_usage_status::InventoryUsageStatus;
+
+pub use crate::types::_domain_predicate::DomainPredicate;
+
+pub use crate::types::_inventory_time_range::InventoryTimeRange;
+
+pub use crate::types::_acm_certificate_arn_predicate::AcmCertificateArnPredicate;
+
+pub use crate::types::_private_ca_certificate_authority_arn_predicate::PrivateCaCertificateAuthorityArnPredicate;
+
+pub use crate::types::_validity_window::ValidityWindow;
+
+pub use crate::types::_inventory_certificate_identity::InventoryCertificateIdentity;
+
+pub use crate::types::_finding_counts::FindingCounts;
+
+pub use crate::types::_inventory_x509_details::InventoryX509Details;
+
+pub use crate::types::_private_ca_s3_object_acl::PrivateCaS3ObjectAcl;
+
+pub use crate::types::_private_ca_crl_distribution_point_extension_configuration::PrivateCaCrlDistributionPointExtensionConfiguration;
+
+pub use crate::types::_private_ca_crl_type::PrivateCaCrlType;
 
 pub use crate::types::_domain_scope_option::DomainScopeOption;
 
@@ -149,7 +297,25 @@ pub use crate::types::_domain_status::DomainStatus;
 
 pub use crate::types::_http_redirect::HttpRedirect;
 
+pub use crate::types::_inventory_highest_finding_severity_group_by::InventoryHighestFindingSeverityGroupBy;
+
+pub use crate::types::_inventory_aggregate_group::InventoryAggregateGroup;
+
+pub use crate::types::_inventory_certificate_type_group::InventoryCertificateTypeGroup;
+
 pub use crate::types::_validation_challenge::ValidationChallenge;
+
+pub use crate::types::_series_finding_context::SeriesFindingContext;
+
+pub use crate::types::_acm_metadata_certificate::AcmMetadataCertificate;
+
+pub use crate::types::_private_ca_metadata_certificate_authority::PrivateCaMetadataCertificateAuthority;
+
+pub use crate::types::_resource_identifier::ResourceIdentifier;
+
+pub use crate::types::_agent_discovery_detail::AgentDiscoveryDetail;
+
+pub use crate::types::_agent_automation_detail::AgentAutomationDetail;
 
 pub use crate::types::_subject_filter::SubjectFilter;
 
@@ -161,11 +327,47 @@ pub use crate::types::_distinguished_name::DistinguishedName;
 
 pub use crate::types::_acm_certificate_metadata::AcmCertificateMetadata;
 
+pub use crate::types::_domain_match::DomainMatch;
+
+pub use crate::types::_acm_certificate_arn_match::AcmCertificateArnMatch;
+
+pub use crate::types::_private_ca_certificate_authority_relationship::PrivateCaCertificateAuthorityRelationship;
+
 pub use crate::types::_record_type::RecordType;
+
+pub use crate::types::_inventory_certificate_type::InventoryCertificateType;
 
 pub use crate::types::_email_validation_challenge::EmailValidationChallenge;
 
 pub use crate::types::_dns_validation_challenge::DnsValidationChallenge;
+
+pub use crate::types::_acm_certificate_status::AcmCertificateStatus;
+
+pub use crate::types::_acm_certificate_type::AcmCertificateType;
+
+pub use crate::types::_acm_renewal_eligibility::AcmRenewalEligibility;
+
+pub use crate::types::_acm_renewal_summary::AcmRenewalSummary;
+
+pub use crate::types::_acm_metadata_certificate_options::AcmMetadataCertificateOptions;
+
+pub use crate::types::_acm_update_summary::AcmUpdateSummary;
+
+pub use crate::types::_acm_certificate_key_pair_origin::AcmCertificateKeyPairOrigin;
+
+pub use crate::types::_acm_certificate_managed_by::AcmCertificateManagedBy;
+
+pub use crate::types::_acm_metadata_revocation_reason::AcmMetadataRevocationReason;
+
+pub use crate::types::_private_ca_metadata_certificate_authority_status::PrivateCaMetadataCertificateAuthorityStatus;
+
+pub use crate::types::_private_ca_certificate_authority_type::PrivateCaCertificateAuthorityType;
+
+pub use crate::types::_private_ca_certificate_authority_usage_mode::PrivateCaCertificateAuthorityUsageMode;
+
+pub use crate::types::_private_ca_key_storage_security_standard::PrivateCaKeyStorageSecurityStandard;
+
+pub use crate::types::_usage_target_resource_type::UsageTargetResourceType;
 
 pub use crate::types::_common_name_filter::CommonNameFilter;
 
@@ -173,15 +375,75 @@ pub use crate::types::_dns_name_filter::DnsNameFilter;
 
 pub use crate::types::_general_name::GeneralName;
 
+pub use crate::types::_acm_renewal_status::AcmRenewalStatus;
+
+pub use crate::types::_acm_failure_reason::AcmFailureReason;
+
+pub use crate::types::_acm_metadata_certificate_export::AcmMetadataCertificateExport;
+
+pub use crate::types::_acm_metadata_validation_method::AcmMetadataValidationMethod;
+
+pub use crate::types::_acm_update_status::AcmUpdateStatus;
+
+pub use crate::types::_acm_update_type::AcmUpdateType;
+
 pub use crate::types::_comparison_operator::ComparisonOperator;
 
 pub use crate::types::_custom_attribute::CustomAttribute;
 
 pub use crate::types::_other_name::OtherName;
 
+mod _account_scope;
+
+mod _account_scope_mode;
+
+mod _acm_certificate_arn_match;
+
+mod _acm_certificate_arn_predicate;
+
+mod _acm_certificate_export;
+
+mod _acm_certificate_key_pair_origin;
+
+mod _acm_certificate_managed_by;
+
 mod _acm_certificate_metadata;
 
 mod _acm_certificate_metadata_filter;
+
+mod _acm_certificate_options;
+
+mod _acm_certificate_status;
+
+mod _acm_certificate_type;
+
+mod _acm_failure_reason;
+
+mod _acm_metadata_certificate;
+
+mod _acm_metadata_certificate_export;
+
+mod _acm_metadata_certificate_options;
+
+mod _acm_metadata_revocation_reason;
+
+mod _acm_metadata_validation_method;
+
+mod _acm_renewal_eligibility;
+
+mod _acm_renewal_status;
+
+mod _acm_renewal_summary;
+
+mod _acm_revocation_reason;
+
+mod _acm_update_status;
+
+mod _acm_update_summary;
+
+mod _acm_update_type;
+
+mod _acm_validation_method;
 
 mod _acme_account;
 
@@ -211,6 +473,12 @@ mod _acme_external_account_binding;
 
 mod _acme_external_account_binding_summary;
 
+mod _agent_automation_detail;
+
+mod _agent_discovery_detail;
+
+mod _agent_usage_detail;
+
 mod _certificate_authority;
 
 mod _certificate_detail;
@@ -220,6 +488,8 @@ mod _certificate_export;
 mod _certificate_filter;
 
 mod _certificate_filter_statement;
+
+mod _certificate_health_severity;
 
 mod _certificate_key_pair_origin;
 
@@ -257,6 +527,10 @@ mod _dns_prevalidation_options;
 
 mod _dns_validation_challenge;
 
+mod _domain_match;
+
+mod _domain_predicate;
+
 mod _domain_scope;
 
 mod _domain_scope_option;
@@ -287,15 +561,113 @@ mod _failure_reason;
 
 mod _filters;
 
+mod _finding_counts;
+
+mod _finding_reason;
+
+mod _finding_rule_id;
+
+mod _finding_scope;
+
+mod _finding_severity;
+
 mod _general_name;
 
 mod _http_redirect;
+
+mod _inventory_aggregate;
+
+mod _inventory_aggregate_group;
+
+mod _inventory_aggregate_request;
+
+mod _inventory_aggregate_result;
+
+mod _inventory_aggregate_status;
+
+mod _inventory_association_status;
+
+mod _inventory_certificate;
+
+mod _inventory_certificate_identity;
+
+mod _inventory_certificate_type;
+
+mod _inventory_certificate_type_group;
+
+mod _inventory_configuration;
+
+mod _inventory_expiry_notification;
+
+mod _inventory_expiry_window_options;
+
+mod _inventory_filter_predicate;
+
+mod _inventory_filter_statement;
+
+mod _inventory_finding;
+
+mod _inventory_highest_finding_severity_group_by;
+
+mod _inventory_highest_finding_severity_options;
+
+mod _inventory_in_use_options;
+
+mod _inventory_issuance_type_options;
+
+mod _inventory_key_algorithm;
+
+mod _inventory_key_algorithm_options;
+
+mod _inventory_notification_channel;
+
+mod _inventory_notification_delivery_status;
+
+mod _inventory_notification_delivery_status_code;
+
+mod _inventory_notification_frequency;
+
+mod _inventory_region_options;
+
+mod _inventory_related_resource;
+
+mod _inventory_related_resource_metadata;
+
+mod _inventory_sort_order;
+
+mod _inventory_status;
+
+mod _inventory_tier;
+
+mod _inventory_tier_configuration;
+
+mod _inventory_tier_scheduled_change;
+
+mod _inventory_tier_status;
+
+mod _inventory_time_range;
+
+mod _inventory_usage;
+
+mod _inventory_usage_status;
+
+mod _inventory_x509_details;
+
+mod _issuance_type;
 
 mod _key_algorithm;
 
 mod _key_usage;
 
 mod _key_usage_name;
+
+mod _lifecycle_management;
+
+mod _lifecycle_management_configuration;
+
+mod _lifecycle_management_status;
+
+mod _material_type;
 
 mod _other_name;
 
@@ -305,17 +677,61 @@ mod _prevalidation_options;
 
 mod _prevalidation_type;
 
+mod _private_ca_certificate_authority_arn_predicate;
+
+mod _private_ca_certificate_authority_relationship;
+
+mod _private_ca_certificate_authority_status;
+
+mod _private_ca_certificate_authority_type;
+
+mod _private_ca_certificate_authority_usage_mode;
+
+mod _private_ca_crl_configuration;
+
+mod _private_ca_crl_distribution_point_extension_configuration;
+
+mod _private_ca_crl_type;
+
+mod _private_ca_key_storage_security_standard;
+
+mod _private_ca_metadata_certificate_authority;
+
+mod _private_ca_metadata_certificate_authority_status;
+
+mod _private_ca_ocsp_configuration;
+
+mod _private_ca_revocation_configuration;
+
+mod _private_ca_revocation_reason;
+
+mod _private_ca_s3_object_acl;
+
+mod _provisioning_status;
+
+mod _provisioning_status_reason;
+
+mod _provisioning_status_reason_code;
+
 mod _public_certificate_authority;
 
 mod _public_key_algorithm;
 
 mod _record_type;
 
+mod _regional_scope;
+
+mod _regional_scope_mode;
+
+mod _related_resource_type;
+
 mod _renewal_eligibility;
 
 mod _renewal_status;
 
 mod _renewal_summary;
+
+mod _resource_identifier;
 
 mod _resource_record;
 
@@ -327,7 +743,11 @@ mod _search_certificates_sort_by;
 
 mod _search_certificates_sort_order;
 
+mod _series_finding_context;
+
 mod _sort_by;
+
+mod _sort_field;
 
 mod _sort_order;
 
@@ -343,17 +763,25 @@ mod _time_type;
 
 mod _timestamp_range;
 
+mod _total_count_relation;
+
 mod _update_status;
 
 mod _update_summary;
 
 mod _update_type;
 
+mod _usage_target;
+
+mod _usage_target_resource_type;
+
 mod _validation_challenge;
 
 mod _validation_configuration;
 
 mod _validation_method;
+
+mod _validity_window;
 
 mod _x509_attribute_filter;
 

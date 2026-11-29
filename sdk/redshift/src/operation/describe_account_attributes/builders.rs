@@ -22,7 +22,7 @@ impl crate::operation::describe_account_attributes::builders::DescribeAccountAtt
 }
 /// Fluent builder constructing a request to `DescribeAccountAttributes`.
 ///
-/// <p>Returns a list of attributes attached to an account</p>
+/// <p>Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DescribeAccountAttributesFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

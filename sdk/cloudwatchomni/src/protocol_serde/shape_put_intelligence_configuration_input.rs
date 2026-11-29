@@ -4,14 +4,35 @@ pub fn ser_put_intelligence_configuration_input_input(
     #[allow(unused)] input: &crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationInput,
 ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::SerializationError> {
     encoder.begin_map();
-    if let Some(var_1) = &input.kms_key_arn {
-        encoder.str("kmsKeyArn").str(var_1.as_str());
+    if let Some(var_1) = &input.intelligence_enabled {
+        encoder.str("intelligenceEnabled").boolean(*var_1);
     }
-    if let Some(var_2) = &input.remove_kms_key {
-        encoder.str("removeKmsKey").boolean(*var_2);
+    if let Some(var_2) = &input.kms_key_arn {
+        encoder.str("kmsKeyArn").str(var_2.as_str());
     }
-    if let Some(var_3) = &input.client_token {
-        encoder.str("clientToken").str(var_3.as_str());
+    if let Some(var_3) = &input.remove_kms_key {
+        encoder.str("removeKmsKey").boolean(*var_3);
+    }
+    if let Some(var_4) = &input.client_token {
+        encoder.str("clientToken").str(var_4.as_str());
+    }
+    if let Some(var_5) = &input.notification_targets {
+        encoder.str("notificationTargets");
+        encoder.array((*var_5).len());
+        for item_6 in var_5 {
+            {
+                crate::protocol_serde::shape_intelligence_notification_target_entry::ser_intelligence_notification_target_entry(encoder, item_6)?;
+            }
+        }
+    }
+    if let Some(var_7) = &input.auto_investigations {
+        encoder.str("autoInvestigations");
+        encoder.array((*var_7).len());
+        for item_8 in var_7 {
+            {
+                crate::protocol_serde::shape_auto_investigation_entry::ser_auto_investigation_entry(encoder, item_8)?;
+            }
+        }
     }
     encoder.end();
     Ok(())

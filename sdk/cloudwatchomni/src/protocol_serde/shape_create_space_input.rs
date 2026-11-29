@@ -10,27 +10,31 @@ pub fn ser_create_space_input_input(
     if let Some(var_2) = &input.domain_id {
         encoder.str("domainId").str(var_2.as_str());
     }
-    if let Some(var_3) = &input.data_access_role_arn {
-        encoder.str("dataAccessRoleArn").str(var_3.as_str());
+    if let Some(var_3) = &input.identity_center_configuration {
+        encoder.str("identityCenterConfiguration");
+        crate::protocol_serde::shape_space_identity_center_configuration::ser_space_identity_center_configuration(encoder, var_3)?;
     }
-    if let Some(var_4) = &input.agent_core_evaluation_role_arn {
-        encoder.str("agentCoreEvaluationRoleArn").str(var_4.as_str());
+    if let Some(var_4) = &input.data_access_role_arn {
+        encoder.str("dataAccessRoleArn").str(var_4.as_str());
     }
-    if let Some(var_5) = &input.encryption_configuration {
+    if let Some(var_5) = &input.agent_core_evaluation_role_arn {
+        encoder.str("agentCoreEvaluationRoleArn").str(var_5.as_str());
+    }
+    if let Some(var_6) = &input.encryption_configuration {
         encoder.str("encryptionConfiguration");
-        crate::protocol_serde::shape_encryption_configuration::ser_encryption_configuration(encoder, var_5)?;
+        crate::protocol_serde::shape_encryption_configuration::ser_encryption_configuration(encoder, var_6)?;
     }
-    if let Some(var_6) = &input.tags {
+    if let Some(var_7) = &input.tags {
         encoder.str("tags");
-        encoder.map((*var_6).len());
-        for (key_7, value_8) in var_6 {
+        encoder.map((*var_7).len());
+        for (key_8, value_9) in var_7 {
             {
-                encoder.str(key_7.as_str()).str(value_8.as_str());
+                encoder.str(key_8.as_str()).str(value_9.as_str());
             }
         }
     }
-    if let Some(var_9) = &input.client_token {
-        encoder.str("clientToken").str(var_9.as_str());
+    if let Some(var_10) = &input.client_token {
+        encoder.str("clientToken").str(var_10.as_str());
     }
     encoder.end();
     Ok(())

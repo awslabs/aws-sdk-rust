@@ -8,6 +8,8 @@ pub struct FormTypeItem {
     pub id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the form type.</p>
     pub name: ::std::option::Option<::std::string::String>,
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl FormTypeItem {
     /// <p>The identifier of the form type.</p>
@@ -17,6 +19,10 @@ impl FormTypeItem {
     /// <p>The name of the form type.</p>
     pub fn name(&self) -> ::std::option::Option<&str> {
         self.name.as_deref()
+    }
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub fn updated_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.updated_at.as_ref()
     }
 }
 impl FormTypeItem {
@@ -32,6 +38,7 @@ impl FormTypeItem {
 pub struct FormTypeItemBuilder {
     pub(crate) id: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
+    pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl FormTypeItemBuilder {
     /// <p>The identifier of the form type.</p>
@@ -62,11 +69,26 @@ impl FormTypeItemBuilder {
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.updated_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.updated_at = input;
+        self
+    }
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.updated_at
+    }
     /// Consumes the builder and constructs a [`FormTypeItem`](crate::types::FormTypeItem).
     pub fn build(self) -> crate::types::FormTypeItem {
         crate::types::FormTypeItem {
             id: self.id,
             name: self.name,
+            updated_at: self.updated_at,
         }
     }
 }

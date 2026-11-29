@@ -25,6 +25,12 @@ pub mod delete_acme_external_account_binding;
 /// Types for the `DeleteCertificate` operation.
 pub mod delete_certificate;
 
+/// Types for the `DeleteMemberCertificate` operation.
+pub mod delete_member_certificate;
+
+/// Types for the `DeleteMemberCertificateAuthority` operation.
+pub mod delete_member_certificate_authority;
+
 /// Types for the `DescribeAcmeAccount` operation.
 pub mod describe_acme_account;
 
@@ -52,6 +58,12 @@ pub mod get_acme_external_account_binding_credentials;
 /// Types for the `GetCertificate` operation.
 pub mod get_certificate;
 
+/// Types for the `GetInventoryConfiguration` operation.
+pub mod get_inventory_configuration;
+
+/// Types for the `GetInventoryInsights` operation.
+pub mod get_inventory_insights;
+
 /// Types for the `ImportCertificate` operation.
 pub mod import_certificate;
 
@@ -73,6 +85,15 @@ pub mod list_certificate_domain_validations;
 /// Types for the `ListCertificates` operation.
 pub mod list_certificates;
 
+/// Types for the `ListInventoryFindings` operation.
+pub mod list_inventory_findings;
+
+/// Types for the `ListInventoryRelatedResources` operation.
+pub mod list_inventory_related_resources;
+
+/// Types for the `ListInventoryUsages` operation.
+pub mod list_inventory_usages;
+
 /// Types for the `ListTagsForCertificate` operation.
 pub mod list_tags_for_certificate;
 
@@ -82,17 +103,26 @@ pub mod list_tags_for_resource;
 /// Types for the `PutAccountConfiguration` operation.
 pub mod put_account_configuration;
 
+/// Types for the `PutInventoryConfiguration` operation.
+pub mod put_inventory_configuration;
+
 /// Types for the `RemoveTagsFromCertificate` operation.
 pub mod remove_tags_from_certificate;
 
 /// Types for the `RenewCertificate` operation.
 pub mod renew_certificate;
 
+/// Types for the `RenewMemberCertificate` operation.
+pub mod renew_member_certificate;
+
 /// Types for the `RequestCertificate` operation.
 pub mod request_certificate;
 
 /// Types for the `ResendValidationEmail` operation.
 pub mod resend_validation_email;
+
+/// Types for the `RestoreMemberCertificateAuthority` operation.
+pub mod restore_member_certificate_authority;
 
 /// Types for the `RevokeAcmeAccount` operation.
 pub mod revoke_acme_account;
@@ -103,8 +133,17 @@ pub mod revoke_acme_external_account_binding;
 /// Types for the `RevokeCertificate` operation.
 pub mod revoke_certificate;
 
+/// Types for the `RevokeMemberCertificate` operation.
+pub mod revoke_member_certificate;
+
+/// Types for the `RevokeMemberIssuedCertificate` operation.
+pub mod revoke_member_issued_certificate;
+
 /// Types for the `SearchCertificates` operation.
 pub mod search_certificates;
+
+/// Types for the `SearchInventory` operation.
+pub mod search_inventory;
 
 /// Types for the `TagResource` operation.
 pub mod tag_resource;
@@ -120,3 +159,9 @@ pub mod update_acme_endpoint;
 
 /// Types for the `UpdateCertificateOptions` operation.
 pub mod update_certificate_options;
+
+/// Types for the `UpdateMemberCertificateAuthority` operation.
+pub mod update_member_certificate_authority;
+
+/// Types for the `UpdateMemberCertificateOptions` operation.
+pub mod update_member_certificate_options;

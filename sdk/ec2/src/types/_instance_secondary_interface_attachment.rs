@@ -17,6 +17,8 @@ pub struct InstanceSecondaryInterfaceAttachment {
     pub status: ::std::option::Option<crate::types::AttachmentStatus>,
     /// <p>The index of the network card.</p>
     pub network_card_index: ::std::option::Option<i32>,
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub ena_queue_count: ::std::option::Option<i32>,
 }
 impl InstanceSecondaryInterfaceAttachment {
     /// <p>The timestamp when the attachment was created.</p>
@@ -44,6 +46,10 @@ impl InstanceSecondaryInterfaceAttachment {
     pub fn network_card_index(&self) -> ::std::option::Option<i32> {
         self.network_card_index
     }
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn ena_queue_count(&self) -> ::std::option::Option<i32> {
+        self.ena_queue_count
+    }
 }
 impl InstanceSecondaryInterfaceAttachment {
     /// Creates a new builder-style object to manufacture [`InstanceSecondaryInterfaceAttachment`](crate::types::InstanceSecondaryInterfaceAttachment).
@@ -62,6 +68,7 @@ pub struct InstanceSecondaryInterfaceAttachmentBuilder {
     pub(crate) device_index: ::std::option::Option<i32>,
     pub(crate) status: ::std::option::Option<crate::types::AttachmentStatus>,
     pub(crate) network_card_index: ::std::option::Option<i32>,
+    pub(crate) ena_queue_count: ::std::option::Option<i32>,
 }
 impl InstanceSecondaryInterfaceAttachmentBuilder {
     /// <p>The timestamp when the attachment was created.</p>
@@ -151,6 +158,20 @@ impl InstanceSecondaryInterfaceAttachmentBuilder {
     pub fn get_network_card_index(&self) -> &::std::option::Option<i32> {
         &self.network_card_index
     }
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn ena_queue_count(mut self, input: i32) -> Self {
+        self.ena_queue_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_ena_queue_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.ena_queue_count = input;
+        self
+    }
+    /// <p>The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_ena_queue_count(&self) -> &::std::option::Option<i32> {
+        &self.ena_queue_count
+    }
     /// Consumes the builder and constructs a [`InstanceSecondaryInterfaceAttachment`](crate::types::InstanceSecondaryInterfaceAttachment).
     pub fn build(self) -> crate::types::InstanceSecondaryInterfaceAttachment {
         crate::types::InstanceSecondaryInterfaceAttachment {
@@ -160,6 +181,7 @@ impl InstanceSecondaryInterfaceAttachmentBuilder {
             device_index: self.device_index,
             status: self.status,
             network_card_index: self.network_card_index,
+            ena_queue_count: self.ena_queue_count,
         }
     }
 }

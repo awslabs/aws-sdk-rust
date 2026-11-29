@@ -6,6 +6,8 @@
 pub struct Cluster {
     /// <p>The unique identifier of the cluster.</p>
     pub cluster_identifier: ::std::option::Option<::std::string::String>,
+    /// <p>The identity configuration of the cluster.</p>
+    pub identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
     /// <p>The node type for the nodes in the cluster.</p>
     pub node_type: ::std::option::Option<::std::string::String>,
     /// <p>The current state of the cluster. Possible values are the following:</p>
@@ -210,6 +212,10 @@ impl Cluster {
     /// <p>The unique identifier of the cluster.</p>
     pub fn cluster_identifier(&self) -> ::std::option::Option<&str> {
         self.cluster_identifier.as_deref()
+    }
+    /// <p>The identity configuration of the cluster.</p>
+    pub fn identity_configuration(&self) -> ::std::option::Option<&crate::types::IdentityConfiguration> {
+        self.identity_configuration.as_ref()
     }
     /// <p>The node type for the nodes in the cluster.</p>
     pub fn node_type(&self) -> ::std::option::Option<&str> {
@@ -565,6 +571,7 @@ impl Cluster {
 #[non_exhaustive]
 pub struct ClusterBuilder {
     pub(crate) cluster_identifier: ::std::option::Option<::std::string::String>,
+    pub(crate) identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
     pub(crate) node_type: ::std::option::Option<::std::string::String>,
     pub(crate) cluster_status: ::std::option::Option<::std::string::String>,
     pub(crate) cluster_availability_status: ::std::option::Option<::std::string::String>,
@@ -643,6 +650,20 @@ impl ClusterBuilder {
     /// <p>The unique identifier of the cluster.</p>
     pub fn get_cluster_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.cluster_identifier
+    }
+    /// <p>The identity configuration of the cluster.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.identity_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The identity configuration of the cluster.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.identity_configuration = input;
+        self
+    }
+    /// <p>The identity configuration of the cluster.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        &self.identity_configuration
     }
     /// <p>The node type for the nodes in the cluster.</p>
     pub fn node_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -1803,6 +1824,7 @@ impl ClusterBuilder {
     pub fn build(self) -> crate::types::Cluster {
         crate::types::Cluster {
             cluster_identifier: self.cluster_identifier,
+            identity_configuration: self.identity_configuration,
             node_type: self.node_type,
             cluster_status: self.cluster_status,
             cluster_availability_status: self.cluster_availability_status,

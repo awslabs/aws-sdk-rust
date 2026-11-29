@@ -79,6 +79,10 @@ pub(crate) mod shape_create_legal_hold_input_input;
 
 pub(crate) mod shape_create_legal_hold_output_output;
 
+pub(crate) mod shape_create_local_backup_vault_input_input;
+
+pub(crate) mod shape_create_local_backup_vault_output_output;
+
 pub(crate) mod shape_create_logically_air_gapped_backup_vault_input_input;
 
 pub(crate) mod shape_create_logically_air_gapped_backup_vault_output_output;
@@ -447,6 +451,8 @@ pub(crate) mod shape_list_tiering_configurations_input_input;
 
 pub(crate) mod shape_list_tiering_configurations_output_output;
 
+pub(crate) mod shape_local_backup_configuration;
+
 pub(crate) mod shape_missing_parameter_value_exception;
 
 pub(crate) mod shape_protected_resource;
@@ -488,6 +494,8 @@ pub(crate) mod shape_report_job;
 pub(crate) mod shape_report_plan;
 
 pub(crate) mod shape_report_setting;
+
+pub(crate) mod shape_reports_in_s3_configuration;
 
 pub(crate) mod shape_resource_not_found_exception;
 

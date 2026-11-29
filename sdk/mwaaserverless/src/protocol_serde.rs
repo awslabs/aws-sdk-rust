@@ -121,11 +121,15 @@ pub(crate) mod shape_environment;
 
 pub(crate) mod shape_generic_map;
 
+pub(crate) mod shape_identity_context_status;
+
 pub(crate) mod shape_logging_configuration;
 
 pub(crate) mod shape_network_configuration;
 
 pub(crate) mod shape_object_map;
+
+pub(crate) mod shape_on_behalf_of_details;
 
 pub(crate) mod shape_schedule_configuration;
 

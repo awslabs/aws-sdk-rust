@@ -149,6 +149,16 @@ pub(crate) fn reflens_get_sites_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_get_sse_connect_routes_output_output_next_token(
+    input: &crate::operation::get_sse_connect_routes::GetSseConnectRoutesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_get_transit_gateway_connect_peer_associations_output_output_next_token(
     input: &crate::operation::get_transit_gateway_connect_peer_associations::GetTransitGatewayConnectPeerAssociationsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -299,6 +309,36 @@ pub(crate) fn reflens_list_peerings_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_sse_connect_transit_gateway_attachments_output_output_next_token(
+    input: &crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_sse_connects_output_output_next_token(
+    input: &crate::operation::list_sse_connects::ListSseConnectsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_sse_regions_output_output_next_token(
+    input: &crate::operation::list_sse_regions::ListSseRegionsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_describe_global_networks_output_output_global_networks(
     input: crate::operation::describe_global_networks::DescribeGlobalNetworksOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::GlobalNetwork>> {
@@ -404,6 +444,13 @@ pub(crate) fn lens_get_sites_output_output_sites(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_get_sse_connect_routes_output_output_routes(
+    input: crate::operation::get_sse_connect_routes::GetSseConnectRoutesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::SseConnectRoute>> {
+    let input = input.routes;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_get_transit_gateway_connect_peer_associations_output_output_transit_gateway_connect_peer_associations(
     input: crate::operation::get_transit_gateway_connect_peer_associations::GetTransitGatewayConnectPeerAssociationsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::TransitGatewayConnectPeerAssociation>> {
@@ -506,5 +553,26 @@ pub(crate) fn lens_list_peerings_output_output_peerings(
     input: crate::operation::list_peerings::ListPeeringsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::Peering>> {
     let input = input.peerings?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_sse_connect_transit_gateway_attachments_output_output_sse_connect_transit_gateway_attachments(
+    input: crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::SseConnectTransitGatewayAttachment>> {
+    let input = input.sse_connect_transit_gateway_attachments;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_sse_connects_output_output_sse_connects(
+    input: crate::operation::list_sse_connects::ListSseConnectsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::SseConnect>> {
+    let input = input.sse_connects;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_sse_regions_output_output_regions(
+    input: crate::operation::list_sse_regions::ListSseRegionsOutput,
+) -> ::std::option::Option<::std::vec::Vec<::std::string::String>> {
+    let input = input.regions;
     ::std::option::Option::Some(input)
 }

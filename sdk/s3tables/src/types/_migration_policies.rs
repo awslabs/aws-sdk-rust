@@ -7,7 +7,7 @@ pub struct MigrationPolicies {
     /// <p>The migration policy for a source field that has no matching column in the destination schema. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
+    /// <p><code>fail</code> - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.</p></li>
     /// <li>
     /// <p><code>drop</code> - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.</p></li>
     /// </ul>
@@ -18,16 +18,16 @@ pub struct MigrationPolicies {
     /// <li>
     /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
     /// <li>
-    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's type in a source object is incompatible with the destination column's type, the column is null for that whole object.</p></li>
+    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.</p></li>
     /// </ul>
-    /// <p>A required column, or a type that migration doesn't support, fails the migration under either value.</p>
+    /// <p>A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value.</p>
     pub incompatible_values_policy: crate::types::IncompatibleValuesPolicy,
 }
 impl MigrationPolicies {
     /// <p>The migration policy for a source field that has no matching column in the destination schema. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
+    /// <p><code>fail</code> - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.</p></li>
     /// <li>
     /// <p><code>drop</code> - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.</p></li>
     /// </ul>
@@ -40,9 +40,9 @@ impl MigrationPolicies {
     /// <li>
     /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
     /// <li>
-    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's type in a source object is incompatible with the destination column's type, the column is null for that whole object.</p></li>
+    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.</p></li>
     /// </ul>
-    /// <p>A required column, or a type that migration doesn't support, fails the migration under either value.</p>
+    /// <p>A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value.</p>
     pub fn incompatible_values_policy(&self) -> &crate::types::IncompatibleValuesPolicy {
         &self.incompatible_values_policy
     }
@@ -65,7 +65,7 @@ impl MigrationPoliciesBuilder {
     /// <p>The migration policy for a source field that has no matching column in the destination schema. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
+    /// <p><code>fail</code> - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.</p></li>
     /// <li>
     /// <p><code>drop</code> - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.</p></li>
     /// </ul>
@@ -77,7 +77,7 @@ impl MigrationPoliciesBuilder {
     /// <p>The migration policy for a source field that has no matching column in the destination schema. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
+    /// <p><code>fail</code> - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.</p></li>
     /// <li>
     /// <p><code>drop</code> - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.</p></li>
     /// </ul>
@@ -89,7 +89,7 @@ impl MigrationPoliciesBuilder {
     /// <p>The migration policy for a source field that has no matching column in the destination schema. Valid values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
+    /// <p><code>fail</code> - Fails the migration. Source objects under the table location that no Amazon Web Services Glue partition references, including objects in a subdirectory of an unpartitioned table, also fail the migration. This is the default.</p></li>
     /// <li>
     /// <p><code>drop</code> - Leaves source columns that the destination schema doesn't have out of the destination table, and doesn't migrate source objects outside the Amazon Web Services Glue table's partition locations.</p></li>
     /// </ul>
@@ -102,9 +102,9 @@ impl MigrationPoliciesBuilder {
     /// <li>
     /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
     /// <li>
-    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's type in a source object is incompatible with the destination column's type, the column is null for that whole object.</p></li>
+    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.</p></li>
     /// </ul>
-    /// <p>A required column, or a type that migration doesn't support, fails the migration under either value.</p>
+    /// <p>A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value.</p>
     pub fn incompatible_values_policy(mut self, input: crate::types::IncompatibleValuesPolicy) -> Self {
         self.incompatible_values_policy = ::std::option::Option::Some(input);
         self
@@ -114,9 +114,9 @@ impl MigrationPoliciesBuilder {
     /// <li>
     /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
     /// <li>
-    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's type in a source object is incompatible with the destination column's type, the column is null for that whole object.</p></li>
+    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.</p></li>
     /// </ul>
-    /// <p>A required column, or a type that migration doesn't support, fails the migration under either value.</p>
+    /// <p>A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value.</p>
     pub fn set_incompatible_values_policy(mut self, input: ::std::option::Option<crate::types::IncompatibleValuesPolicy>) -> Self {
         self.incompatible_values_policy = input;
         self
@@ -126,9 +126,9 @@ impl MigrationPoliciesBuilder {
     /// <li>
     /// <p><code>fail</code> - Fails the migration. This is the default.</p></li>
     /// <li>
-    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's type in a source object is incompatible with the destination column's type, the column is null for that whole object.</p></li>
+    /// <p><code>setNull</code> - Writes null for a value that the destination column's type can't hold. If a column's or nested field's type in a source object is incompatible with the destination type, that column or field is null for that whole object.</p></li>
     /// </ul>
-    /// <p>A required column, or a type that migration doesn't support, fails the migration under either value.</p>
+    /// <p>A value that would be written as null in a required column, or a type that migration doesn't support, fails the migration under either value.</p>
     pub fn get_incompatible_values_policy(&self) -> &::std::option::Option<crate::types::IncompatibleValuesPolicy> {
         &self.incompatible_values_policy
     }

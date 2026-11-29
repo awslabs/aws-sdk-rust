@@ -12,6 +12,7 @@
 /// ```text
 /// # let organizationcredentialtype = unimplemented!();
 /// match organizationcredentialtype {
+///     OrganizationCredentialType::Provisioning => { /* ... */ },
 ///     OrganizationCredentialType::SpaceOperation => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -42,6 +43,8 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum OrganizationCredentialType {
+    /// Credentials for setting up the service in the target member account.
+    Provisioning,
     /// Credentials for operating on the space.
     SpaceOperation,
     /// `Unknown` contains new variants that have been added since this code was generated.
@@ -51,6 +54,7 @@ pub enum OrganizationCredentialType {
 impl ::std::convert::From<&str> for OrganizationCredentialType {
     fn from(s: &str) -> Self {
         match s {
+            "PROVISIONING" => OrganizationCredentialType::Provisioning,
             "SPACE_OPERATION" => OrganizationCredentialType::SpaceOperation,
             other => OrganizationCredentialType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -67,13 +71,14 @@ impl OrganizationCredentialType {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            OrganizationCredentialType::Provisioning => "PROVISIONING",
             OrganizationCredentialType::SpaceOperation => "SPACE_OPERATION",
             OrganizationCredentialType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["SPACE_OPERATION"]
+        &["PROVISIONING", "SPACE_OPERATION"]
     }
 }
 impl ::std::convert::AsRef<str> for OrganizationCredentialType {
@@ -96,6 +101,7 @@ impl OrganizationCredentialType {
 impl ::std::fmt::Display for OrganizationCredentialType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            OrganizationCredentialType::Provisioning => write!(f, "PROVISIONING"),
             OrganizationCredentialType::SpaceOperation => write!(f, "SPACE_OPERATION"),
             OrganizationCredentialType::Unknown(value) => write!(f, "{value}"),
         }

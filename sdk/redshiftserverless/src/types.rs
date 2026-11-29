@@ -5,6 +5,8 @@ pub use crate::types::_serverless_track::ServerlessTrack;
 
 pub use crate::types::_endpoint_access::EndpointAccess;
 
+pub use crate::types::_identity_configuration::IdentityConfiguration;
+
 pub use crate::types::_namespace::Namespace;
 
 pub use crate::types::_log_destination_type::LogDestinationType;
@@ -57,6 +59,10 @@ pub use crate::types::_managed_workgroup_list_item::ManagedWorkgroupListItem;
 
 pub use crate::types::_log_export::LogExport;
 
+pub use crate::types::_identity_federation_setting::IdentityFederationSetting;
+
+pub use crate::types::_system_roles_federation_setting::SystemRolesFederationSetting;
+
 pub use crate::types::_namespace_status::NamespaceStatus;
 
 pub use crate::types::_s3_table_publish_status::S3TablePublishStatus;
@@ -85,6 +91,8 @@ pub use crate::types::_vpc_security_group_membership::VpcSecurityGroupMembership
 
 pub use crate::types::_managed_workgroup_status::ManagedWorkgroupStatus;
 
+pub use crate::types::_identity_federation_mode::IdentityFederationMode;
+
 pub use crate::types::_network_interface::NetworkInterface;
 
 mod _association;
@@ -96,6 +104,12 @@ mod _create_snapshot_schedule_action_parameters;
 mod _endpoint;
 
 mod _endpoint_access;
+
+mod _identity_configuration;
+
+mod _identity_federation_mode;
+
+mod _identity_federation_setting;
 
 mod _lakehouse_idc_registration;
 
@@ -150,6 +164,8 @@ mod _snapshot_copy_configuration;
 mod _snapshot_status;
 
 mod _state;
+
+mod _system_roles_federation_setting;
 
 mod _table_restore_status;
 

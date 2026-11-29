@@ -23,7 +23,6 @@ impl crate::operation::create_secondary_network::builders::CreateSecondaryNetwor
 /// Fluent builder constructing a request to `CreateSecondaryNetwork`.
 ///
 /// <p>Creates a secondary network.</p>
-/// <p>The allowed size for a secondary network CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses).</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateSecondaryNetworkFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -137,33 +136,47 @@ impl CreateSecondaryNetworkFluentBuilder {
     pub fn get_dry_run(&self) -> &::std::option::Option<bool> {
         self.inner.get_dry_run()
     }
-    /// <p>The IPv4 CIDR block for the secondary network. The CIDR block size must be between /12 and /28.</p>
+    /// <p>The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Required for <code>rdma</code> secondary networks, and not supported for <code>virtual-edge</code> secondary networks.</p>
     pub fn ipv4_cidr_block(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.ipv4_cidr_block(input.into());
         self
     }
-    /// <p>The IPv4 CIDR block for the secondary network. The CIDR block size must be between /12 and /28.</p>
+    /// <p>The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Required for <code>rdma</code> secondary networks, and not supported for <code>virtual-edge</code> secondary networks.</p>
     pub fn set_ipv4_cidr_block(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_ipv4_cidr_block(input);
         self
     }
-    /// <p>The IPv4 CIDR block for the secondary network. The CIDR block size must be between /12 and /28.</p>
+    /// <p>The IPv4 CIDR block for the secondary network. The allowed size for the CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Required for <code>rdma</code> secondary networks, and not supported for <code>virtual-edge</code> secondary networks.</p>
     pub fn get_ipv4_cidr_block(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_ipv4_cidr_block()
     }
-    /// <p>The type of secondary network.</p>
+    /// <p>The type of secondary network. To create a virtual edge network, specify <code>virtual-edge</code>.</p>
     pub fn network_type(mut self, input: crate::types::SecondaryNetworkType) -> Self {
         self.inner = self.inner.network_type(input);
         self
     }
-    /// <p>The type of secondary network.</p>
+    /// <p>The type of secondary network. To create a virtual edge network, specify <code>virtual-edge</code>.</p>
     pub fn set_network_type(mut self, input: ::std::option::Option<crate::types::SecondaryNetworkType>) -> Self {
         self.inner = self.inner.set_network_type(input);
         self
     }
-    /// <p>The type of secondary network.</p>
+    /// <p>The type of secondary network. To create a virtual edge network, specify <code>virtual-edge</code>.</p>
     pub fn get_network_type(&self) -> &::std::option::Option<crate::types::SecondaryNetworkType> {
         self.inner.get_network_type()
+    }
+    /// <p>The VLAN mode of the secondary network. Required for <code>virtual-edge</code> secondary networks, and not supported for <code>rdma</code> secondary networks.</p>
+    pub fn vlan_mode(mut self, input: crate::types::SecondaryNetworkVlanMode) -> Self {
+        self.inner = self.inner.vlan_mode(input);
+        self
+    }
+    /// <p>The VLAN mode of the secondary network. Required for <code>virtual-edge</code> secondary networks, and not supported for <code>rdma</code> secondary networks.</p>
+    pub fn set_vlan_mode(mut self, input: ::std::option::Option<crate::types::SecondaryNetworkVlanMode>) -> Self {
+        self.inner = self.inner.set_vlan_mode(input);
+        self
+    }
+    /// <p>The VLAN mode of the secondary network. Required for <code>virtual-edge</code> secondary networks, and not supported for <code>rdma</code> secondary networks.</p>
+    pub fn get_vlan_mode(&self) -> &::std::option::Option<crate::types::SecondaryNetworkVlanMode> {
+        self.inner.get_vlan_mode()
     }
     ///
     /// Appends an item to `TagSpecifications`.
@@ -183,5 +196,47 @@ impl CreateSecondaryNetworkFluentBuilder {
     /// <p>The tags to assign to the secondary network.</p>
     pub fn get_tag_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>> {
         self.inner.get_tag_specifications()
+    }
+    /// <p>The Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn availability_zone(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.availability_zone(input.into());
+        self
+    }
+    /// <p>The Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_availability_zone(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_availability_zone(input);
+        self
+    }
+    /// <p>The Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_availability_zone(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_availability_zone()
+    }
+    /// <p>The ID of the Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn availability_zone_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.availability_zone_id(input.into());
+        self
+    }
+    /// <p>The ID of the Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_availability_zone_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_availability_zone_id(input);
+        self
+    }
+    /// <p>The ID of the Availability Zone or Local Zone where you run the secondary network. You must specify either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code>, but not both. This option is preferred over <code>AvailabilityZone</code> because it provides a consistent identifier across Amazon Web Services accounts. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_availability_zone_id(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_availability_zone_id()
+    }
+    /// <p>The default native VLAN ID for the secondary network. Secondary subnets that you create in the secondary network use this VLAN. Valid values are from 1 to 4094. The default is 1. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn default_native_vlan(mut self, input: i32) -> Self {
+        self.inner = self.inner.default_native_vlan(input);
+        self
+    }
+    /// <p>The default native VLAN ID for the secondary network. Secondary subnets that you create in the secondary network use this VLAN. Valid values are from 1 to 4094. The default is 1. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_default_native_vlan(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.inner = self.inner.set_default_native_vlan(input);
+        self
+    }
+    /// <p>The default native VLAN ID for the secondary network. Secondary subnets that you create in the secondary network use this VLAN. Valid values are from 1 to 4094. The default is 1. Supported only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_default_native_vlan(&self) -> &::std::option::Option<i32> {
+        self.inner.get_default_native_vlan()
     }
 }

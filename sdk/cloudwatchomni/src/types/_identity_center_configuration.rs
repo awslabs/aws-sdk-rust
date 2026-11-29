@@ -6,11 +6,17 @@
 pub struct IdentityCenterConfiguration {
     /// Identity Center instance ARN
     pub identity_center_instance_arn: ::std::option::Option<::std::string::String>,
+    /// Cross-Region Identity Center access for Spaces in this domain.
+    pub cross_region_configuration: ::std::option::Option<crate::types::IdentityCenterCrossRegionConfiguration>,
 }
 impl IdentityCenterConfiguration {
     /// Identity Center instance ARN
     pub fn identity_center_instance_arn(&self) -> ::std::option::Option<&str> {
         self.identity_center_instance_arn.as_deref()
+    }
+    /// Cross-Region Identity Center access for Spaces in this domain.
+    pub fn cross_region_configuration(&self) -> ::std::option::Option<&crate::types::IdentityCenterCrossRegionConfiguration> {
+        self.cross_region_configuration.as_ref()
     }
 }
 impl IdentityCenterConfiguration {
@@ -25,6 +31,7 @@ impl IdentityCenterConfiguration {
 #[non_exhaustive]
 pub struct IdentityCenterConfigurationBuilder {
     pub(crate) identity_center_instance_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) cross_region_configuration: ::std::option::Option<crate::types::IdentityCenterCrossRegionConfiguration>,
 }
 impl IdentityCenterConfigurationBuilder {
     /// Identity Center instance ARN
@@ -41,10 +48,25 @@ impl IdentityCenterConfigurationBuilder {
     pub fn get_identity_center_instance_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.identity_center_instance_arn
     }
+    /// Cross-Region Identity Center access for Spaces in this domain.
+    pub fn cross_region_configuration(mut self, input: crate::types::IdentityCenterCrossRegionConfiguration) -> Self {
+        self.cross_region_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// Cross-Region Identity Center access for Spaces in this domain.
+    pub fn set_cross_region_configuration(mut self, input: ::std::option::Option<crate::types::IdentityCenterCrossRegionConfiguration>) -> Self {
+        self.cross_region_configuration = input;
+        self
+    }
+    /// Cross-Region Identity Center access for Spaces in this domain.
+    pub fn get_cross_region_configuration(&self) -> &::std::option::Option<crate::types::IdentityCenterCrossRegionConfiguration> {
+        &self.cross_region_configuration
+    }
     /// Consumes the builder and constructs a [`IdentityCenterConfiguration`](crate::types::IdentityCenterConfiguration).
     pub fn build(self) -> crate::types::IdentityCenterConfiguration {
         crate::types::IdentityCenterConfiguration {
             identity_center_instance_arn: self.identity_center_instance_arn,
+            cross_region_configuration: self.cross_region_configuration,
         }
     }
 }

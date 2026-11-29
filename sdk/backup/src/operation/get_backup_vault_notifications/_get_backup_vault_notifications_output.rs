@@ -11,6 +11,8 @@ pub struct GetBackupVaultNotificationsOutput {
     pub sns_topic_arn: ::std::option::Option<::std::string::String>,
     /// <p>An array of events that indicate the status of jobs to back up resources to the backup vault.</p>
     pub backup_vault_events: ::std::option::Option<::std::vec::Vec<crate::types::BackupVaultEvent>>,
+    /// <p>The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.</p>
+    pub reports_in_s3: ::std::option::Option<crate::types::ReportsInS3Configuration>,
     _request_id: Option<String>,
 }
 impl GetBackupVaultNotificationsOutput {
@@ -31,6 +33,10 @@ impl GetBackupVaultNotificationsOutput {
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.backup_vault_events.is_none()`.
     pub fn backup_vault_events(&self) -> &[crate::types::BackupVaultEvent] {
         self.backup_vault_events.as_deref().unwrap_or_default()
+    }
+    /// <p>The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.</p>
+    pub fn reports_in_s3(&self) -> ::std::option::Option<&crate::types::ReportsInS3Configuration> {
+        self.reports_in_s3.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for GetBackupVaultNotificationsOutput {
@@ -53,6 +59,7 @@ pub struct GetBackupVaultNotificationsOutputBuilder {
     pub(crate) backup_vault_arn: ::std::option::Option<::std::string::String>,
     pub(crate) sns_topic_arn: ::std::option::Option<::std::string::String>,
     pub(crate) backup_vault_events: ::std::option::Option<::std::vec::Vec<crate::types::BackupVaultEvent>>,
+    pub(crate) reports_in_s3: ::std::option::Option<crate::types::ReportsInS3Configuration>,
     _request_id: Option<String>,
 }
 impl GetBackupVaultNotificationsOutputBuilder {
@@ -118,6 +125,20 @@ impl GetBackupVaultNotificationsOutputBuilder {
     pub fn get_backup_vault_events(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::BackupVaultEvent>> {
         &self.backup_vault_events
     }
+    /// <p>The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.</p>
+    pub fn reports_in_s3(mut self, input: crate::types::ReportsInS3Configuration) -> Self {
+        self.reports_in_s3 = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.</p>
+    pub fn set_reports_in_s3(mut self, input: ::std::option::Option<crate::types::ReportsInS3Configuration>) -> Self {
+        self.reports_in_s3 = input;
+        self
+    }
+    /// <p>The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.</p>
+    pub fn get_reports_in_s3(&self) -> &::std::option::Option<crate::types::ReportsInS3Configuration> {
+        &self.reports_in_s3
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -134,6 +155,7 @@ impl GetBackupVaultNotificationsOutputBuilder {
             backup_vault_arn: self.backup_vault_arn,
             sns_topic_arn: self.sns_topic_arn,
             backup_vault_events: self.backup_vault_events,
+            reports_in_s3: self.reports_in_s3,
             _request_id: self._request_id,
         }
     }

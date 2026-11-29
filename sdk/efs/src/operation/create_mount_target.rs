@@ -322,7 +322,7 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateMountTa
 #[non_exhaustive]
 #[derive(::std::fmt::Debug)]
 pub enum CreateMountTargetError {
-    /// <p>Returned if the Availability Zone that was specified for a mount target is different from the Availability Zone that was specified for One Zone storage. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html">Regional and One Zone storage redundancy</a>.</p>
+    /// <p>Returned if the Availability Zone that was specified for the mount target is different from the file system's Availability Zone. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs">Regional and One Zone storage redundancy</a>.</p>
     AvailabilityZonesMismatch(crate::types::error::AvailabilityZonesMismatch),
     /// <p>Returned if the request is malformed or contains an error such as an invalid parameter value or a missing required parameter.</p>
     BadRequest(crate::types::error::BadRequest),
@@ -332,13 +332,13 @@ pub enum CreateMountTargetError {
     IncorrectFileSystemLifeCycleState(crate::types::error::IncorrectFileSystemLifeCycleState),
     /// <p>Returned if an error occurred on the server side.</p>
     InternalServerError(crate::types::error::InternalServerError),
-    /// <p>Returned if the request specified an <code>IpAddress</code> that is already in use in the subnet.</p>
+    /// <p>Returned if the request specified an IP address (<code>IpAddress</code> or <code>Ipv6Address</code>) that is already in use in the subnet.</p>
     IpAddressInUse(crate::types::error::IpAddressInUse),
     /// <p>Returned if the mount target would violate one of the specified restrictions based on the file system's existing mount targets.</p>
     MountTargetConflict(crate::types::error::MountTargetConflict),
     /// <p>The calling account has reached the limit for elastic network interfaces for the specific Amazon Web Services Region. Either delete some network interfaces or request that the account quota be raised. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html">Amazon VPC Quotas</a> in the <i>Amazon VPC User Guide</i> (see the <b>Network interfaces per Region</b> entry in the <b>Network interfaces</b> table).</p>
     NetworkInterfaceLimitExceeded(crate::types::error::NetworkInterfaceLimitExceeded),
-    /// <p>Returned if <code>IpAddress</code> was not specified in the request and there are no free IP addresses in the subnet.</p>
+    /// <p>Returned no <code>IpAddress</code> or <code>Ipv6Address</code> was provided in the request and there are no free IP addresses in the specified subnet.</p>
     NoFreeAddressesInSubnet(crate::types::error::NoFreeAddressesInSubnet),
     /// <p>Returned if the number of <code>SecurityGroups</code> specified in the request is greater than the limit, which is based on account quota. Either delete some security groups or request that the account quota be raised. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html">Amazon VPC Quotas</a> in the <i>Amazon VPC User Guide</i> (see the <b>Security Groups</b> table).</p>
     SecurityGroupLimitExceeded(crate::types::error::SecurityGroupLimitExceeded),
@@ -346,6 +346,8 @@ pub enum CreateMountTargetError {
     SecurityGroupNotFound(crate::types::error::SecurityGroupNotFound),
     /// <p>Returned if there is no subnet with ID <code>SubnetId</code> provided in the request.</p>
     SubnetNotFound(crate::types::error::SubnetNotFound),
+    /// <p>Returned when the <code>CreateAccessPoint</code> API action is called too quickly and the number of Access Points on the file system is nearing the <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit of 120</a>.</p>
+    ThrottlingException(crate::types::error::ThrottlingException),
     /// <p>Returned if the requested Amazon EFS functionality is not available in the specified Availability Zone.</p>
     UnsupportedAvailabilityZone(crate::types::error::UnsupportedAvailabilityZone),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
@@ -393,6 +395,7 @@ impl CreateMountTargetError {
             Self::SecurityGroupLimitExceeded(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::SecurityGroupNotFound(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::SubnetNotFound(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::ThrottlingException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::UnsupportedAvailabilityZone(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
         }
@@ -445,6 +448,10 @@ impl CreateMountTargetError {
     pub fn is_subnet_not_found(&self) -> bool {
         matches!(self, Self::SubnetNotFound(_))
     }
+    /// Returns `true` if the error kind is `CreateMountTargetError::ThrottlingException`.
+    pub fn is_throttling_exception(&self) -> bool {
+        matches!(self, Self::ThrottlingException(_))
+    }
     /// Returns `true` if the error kind is `CreateMountTargetError::UnsupportedAvailabilityZone`.
     pub fn is_unsupported_availability_zone(&self) -> bool {
         matches!(self, Self::UnsupportedAvailabilityZone(_))
@@ -465,6 +472,7 @@ impl ::std::error::Error for CreateMountTargetError {
             Self::SecurityGroupLimitExceeded(_inner) => ::std::option::Option::Some(_inner),
             Self::SecurityGroupNotFound(_inner) => ::std::option::Option::Some(_inner),
             Self::SubnetNotFound(_inner) => ::std::option::Option::Some(_inner),
+            Self::ThrottlingException(_inner) => ::std::option::Option::Some(_inner),
             Self::UnsupportedAvailabilityZone(_inner) => ::std::option::Option::Some(_inner),
             Self::Unhandled(_inner) => ::std::option::Option::Some(&*_inner.source),
         }
@@ -485,6 +493,7 @@ impl ::std::fmt::Display for CreateMountTargetError {
             Self::SecurityGroupLimitExceeded(_inner) => _inner.fmt(f),
             Self::SecurityGroupNotFound(_inner) => _inner.fmt(f),
             Self::SubnetNotFound(_inner) => _inner.fmt(f),
+            Self::ThrottlingException(_inner) => _inner.fmt(f),
             Self::UnsupportedAvailabilityZone(_inner) => _inner.fmt(f),
             Self::Unhandled(_inner) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
@@ -519,6 +528,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for CreateMountTa
             Self::SecurityGroupLimitExceeded(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::SecurityGroupNotFound(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::SubnetNotFound(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::ThrottlingException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::UnsupportedAvailabilityZone(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::Unhandled(_inner) => &_inner.meta,
         }

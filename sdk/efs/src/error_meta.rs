@@ -9,7 +9,7 @@ pub enum Error {
     AccessPointLimitExceeded(crate::types::error::AccessPointLimitExceeded),
     /// <p>Returned if the specified <code>AccessPointId</code> value doesn't exist in the requester's Amazon Web Services account.</p>
     AccessPointNotFound(crate::types::error::AccessPointNotFound),
-    /// <p>Returned if the Availability Zone that was specified for a mount target is different from the Availability Zone that was specified for One Zone storage. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html">Regional and One Zone storage redundancy</a>.</p>
+    /// <p>Returned if the Availability Zone that was specified for the mount target is different from the file system's Availability Zone. For more information, see <a href="https://docs.aws.amazon.com/efs/latest/ug/accessing-fs">Regional and One Zone storage redundancy</a>.</p>
     AvailabilityZonesMismatch(crate::types::error::AvailabilityZonesMismatch),
     /// <p>Returned if the request is malformed or contains an error such as an invalid parameter value or a missing required parameter.</p>
     BadRequest(crate::types::error::BadRequest),
@@ -35,7 +35,7 @@ pub enum Error {
     InternalServerError(crate::types::error::InternalServerError),
     /// <p>Returned if the <code>FileSystemPolicy</code> is malformed or contains an error such as a parameter value that is not valid or a missing required parameter. Returned in the case of a policy lockout safety check error.</p>
     InvalidPolicyException(crate::types::error::InvalidPolicyException),
-    /// <p>Returned if the request specified an <code>IpAddress</code> that is already in use in the subnet.</p>
+    /// <p>Returned if the request specified an IP address (<code>IpAddress</code> or <code>Ipv6Address</code>) that is already in use in the subnet.</p>
     IpAddressInUse(crate::types::error::IpAddressInUse),
     /// <p>Returned if the mount target would violate one of the specified restrictions based on the file system's existing mount targets.</p>
     MountTargetConflict(crate::types::error::MountTargetConflict),
@@ -43,9 +43,9 @@ pub enum Error {
     MountTargetNotFound(crate::types::error::MountTargetNotFound),
     /// <p>The calling account has reached the limit for elastic network interfaces for the specific Amazon Web Services Region. Either delete some network interfaces or request that the account quota be raised. For more information, see <a href="https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html">Amazon VPC Quotas</a> in the <i>Amazon VPC User Guide</i> (see the <b>Network interfaces per Region</b> entry in the <b>Network interfaces</b> table).</p>
     NetworkInterfaceLimitExceeded(crate::types::error::NetworkInterfaceLimitExceeded),
-    /// <p>Returned if <code>IpAddress</code> was not specified in the request and there are no free IP addresses in the subnet.</p>
+    /// <p>Returned no <code>IpAddress</code> or <code>Ipv6Address</code> was provided in the request and there are no free IP addresses in the specified subnet.</p>
     NoFreeAddressesInSubnet(crate::types::error::NoFreeAddressesInSubnet),
-    /// <p>Returned if <code>no backup</code> is specified for a One Zone EFS file system.</p>
+    /// <p>Returned if the specified IAM policy or resource policy cannot be located or accessed. Depending on the action being performed, the error may also be returned if the default file system policy is in effect for the EFS file system or if no backup policy is specified.</p>
     PolicyNotFound(crate::types::error::PolicyNotFound),
     /// <p>Returned if the file system is already included in a replication configuration.&gt;</p>
     ReplicationAlreadyExists(crate::types::error::ReplicationAlreadyExists),
@@ -222,11 +222,40 @@ impl From<crate::operation::create_file_system::CreateFileSystemError> for Error
                 Error::InsufficientThroughputCapacity(inner)
             }
             crate::operation::create_file_system::CreateFileSystemError::InternalServerError(inner) => Error::InternalServerError(inner),
+            crate::operation::create_file_system::CreateFileSystemError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::create_file_system::CreateFileSystemError::ThroughputLimitExceeded(inner) => Error::ThroughputLimitExceeded(inner),
             crate::operation::create_file_system::CreateFileSystemError::UnsupportedAvailabilityZone(inner) => {
                 Error::UnsupportedAvailabilityZone(inner)
             }
             crate::operation::create_file_system::CreateFileSystemError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_mount_session::CreateMountSessionError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_mount_session::CreateMountSessionError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_mount_session::CreateMountSessionError> for Error {
+    fn from(err: crate::operation::create_mount_session::CreateMountSessionError) -> Self {
+        match err {
+            crate::operation::create_mount_session::CreateMountSessionError::BadRequest(inner) => Error::BadRequest(inner),
+            crate::operation::create_mount_session::CreateMountSessionError::FileSystemNotFound(inner) => Error::FileSystemNotFound(inner),
+            crate::operation::create_mount_session::CreateMountSessionError::IncorrectFileSystemLifeCycleState(inner) => {
+                Error::IncorrectFileSystemLifeCycleState(inner)
+            }
+            crate::operation::create_mount_session::CreateMountSessionError::InternalServerError(inner) => Error::InternalServerError(inner),
+            crate::operation::create_mount_session::CreateMountSessionError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_mount_session::CreateMountSessionError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -267,6 +296,7 @@ impl From<crate::operation::create_mount_target::CreateMountTargetError> for Err
             }
             crate::operation::create_mount_target::CreateMountTargetError::SecurityGroupNotFound(inner) => Error::SecurityGroupNotFound(inner),
             crate::operation::create_mount_target::CreateMountTargetError::SubnetNotFound(inner) => Error::SubnetNotFound(inner),
+            crate::operation::create_mount_target::CreateMountTargetError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::create_mount_target::CreateMountTargetError::UnsupportedAvailabilityZone(inner) => {
                 Error::UnsupportedAvailabilityZone(inner)
             }
@@ -461,6 +491,7 @@ impl From<crate::operation::delete_mount_target::DeleteMountTargetError> for Err
             crate::operation::delete_mount_target::DeleteMountTargetError::DependencyTimeout(inner) => Error::DependencyTimeout(inner),
             crate::operation::delete_mount_target::DeleteMountTargetError::InternalServerError(inner) => Error::InternalServerError(inner),
             crate::operation::delete_mount_target::DeleteMountTargetError::MountTargetNotFound(inner) => Error::MountTargetNotFound(inner),
+            crate::operation::delete_mount_target::DeleteMountTargetError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::delete_mount_target::DeleteMountTargetError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
@@ -502,6 +533,9 @@ impl From<crate::operation::delete_replication_configuration::DeleteReplicationC
             }
             crate::operation::delete_replication_configuration::DeleteReplicationConfigurationError::ReplicationNotFound(inner) => {
                 Error::ReplicationNotFound(inner)
+            }
+            crate::operation::delete_replication_configuration::DeleteReplicationConfigurationError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
             }
             crate::operation::delete_replication_configuration::DeleteReplicationConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
@@ -919,6 +953,9 @@ impl From<crate::operation::modify_mount_target_security_groups::ModifyMountTarg
             }
             crate::operation::modify_mount_target_security_groups::ModifyMountTargetSecurityGroupsError::SecurityGroupNotFound(inner) => {
                 Error::SecurityGroupNotFound(inner)
+            }
+            crate::operation::modify_mount_target_security_groups::ModifyMountTargetSecurityGroupsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
             }
             crate::operation::modify_mount_target_security_groups::ModifyMountTargetSecurityGroupsError::Unhandled(inner) => Error::Unhandled(inner),
         }

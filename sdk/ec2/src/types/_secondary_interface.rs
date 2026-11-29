@@ -34,6 +34,10 @@ pub struct SecondaryInterface {
     pub status: ::std::option::Option<crate::types::SecondaryInterfaceStatus>,
     /// <p>The tags assigned to the secondary interface.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    /// <p>The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.</p>
+    pub ipv6_addresses: ::std::option::Option<::std::vec::Vec<crate::types::SecondaryInterfaceIpv6Address>>,
+    /// <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub vlan_mode: ::std::option::Option<crate::types::SecondaryInterfaceVlanMode>,
 }
 impl SecondaryInterface {
     /// <p>The Availability Zone of the secondary interface.</p>
@@ -100,6 +104,16 @@ impl SecondaryInterface {
     pub fn tags(&self) -> &[crate::types::Tag] {
         self.tags.as_deref().unwrap_or_default()
     }
+    /// <p>The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.ipv6_addresses.is_none()`.
+    pub fn ipv6_addresses(&self) -> &[crate::types::SecondaryInterfaceIpv6Address] {
+        self.ipv6_addresses.as_deref().unwrap_or_default()
+    }
+    /// <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn vlan_mode(&self) -> ::std::option::Option<&crate::types::SecondaryInterfaceVlanMode> {
+        self.vlan_mode.as_ref()
+    }
 }
 impl SecondaryInterface {
     /// Creates a new builder-style object to manufacture [`SecondaryInterface`](crate::types::SecondaryInterface).
@@ -127,6 +141,8 @@ pub struct SecondaryInterfaceBuilder {
     pub(crate) source_dest_check: ::std::option::Option<bool>,
     pub(crate) status: ::std::option::Option<crate::types::SecondaryInterfaceStatus>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    pub(crate) ipv6_addresses: ::std::option::Option<::std::vec::Vec<crate::types::SecondaryInterfaceIpv6Address>>,
+    pub(crate) vlan_mode: ::std::option::Option<crate::types::SecondaryInterfaceVlanMode>,
 }
 impl SecondaryInterfaceBuilder {
     /// <p>The Availability Zone of the secondary interface.</p>
@@ -351,6 +367,40 @@ impl SecondaryInterfaceBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         &self.tags
     }
+    /// Appends an item to `ipv6_addresses`.
+    ///
+    /// To override the contents of this collection use [`set_ipv6_addresses`](Self::set_ipv6_addresses).
+    ///
+    /// <p>The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.</p>
+    pub fn ipv6_addresses(mut self, input: crate::types::SecondaryInterfaceIpv6Address) -> Self {
+        let mut v = self.ipv6_addresses.unwrap_or_default();
+        v.push(input);
+        self.ipv6_addresses = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.</p>
+    pub fn set_ipv6_addresses(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::SecondaryInterfaceIpv6Address>>) -> Self {
+        self.ipv6_addresses = input;
+        self
+    }
+    /// <p>The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.</p>
+    pub fn get_ipv6_addresses(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SecondaryInterfaceIpv6Address>> {
+        &self.ipv6_addresses
+    }
+    /// <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn vlan_mode(mut self, input: crate::types::SecondaryInterfaceVlanMode) -> Self {
+        self.vlan_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_vlan_mode(mut self, input: ::std::option::Option<crate::types::SecondaryInterfaceVlanMode>) -> Self {
+        self.vlan_mode = input;
+        self
+    }
+    /// <p>The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_vlan_mode(&self) -> &::std::option::Option<crate::types::SecondaryInterfaceVlanMode> {
+        &self.vlan_mode
+    }
     /// Consumes the builder and constructs a [`SecondaryInterface`](crate::types::SecondaryInterface).
     pub fn build(self) -> crate::types::SecondaryInterface {
         crate::types::SecondaryInterface {
@@ -369,6 +419,8 @@ impl SecondaryInterfaceBuilder {
             source_dest_check: self.source_dest_check,
             status: self.status,
             tags: self.tags,
+            ipv6_addresses: self.ipv6_addresses,
+            vlan_mode: self.vlan_mode,
         }
     }
 }

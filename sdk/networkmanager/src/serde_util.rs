@@ -89,11 +89,56 @@ pub(crate) fn core_network_policy_exception_correct_errors(
     builder
 }
 
+pub(crate) fn dry_run_operation_correct_errors(
+    mut builder: crate::types::error::builders::DryRunOperationBuilder,
+) -> crate::types::error::builders::DryRunOperationBuilder {
+    if builder.message.is_none() {
+        builder.message = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_sse_connect_routes_output_output_correct_errors(
+    mut builder: crate::operation::get_sse_connect_routes::builders::GetSseConnectRoutesOutputBuilder,
+) -> crate::operation::get_sse_connect_routes::builders::GetSseConnectRoutesOutputBuilder {
+    if builder.routes.is_none() {
+        builder.routes = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_attachment_nat_configurations_output_output_correct_errors(
     mut builder: crate::operation::list_attachment_nat_configurations::builders::ListAttachmentNatConfigurationsOutputBuilder,
 ) -> crate::operation::list_attachment_nat_configurations::builders::ListAttachmentNatConfigurationsOutputBuilder {
     if builder.attachment_nat_configurations.is_none() {
         builder.attachment_nat_configurations = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_sse_connect_transit_gateway_attachments_output_output_correct_errors(
+    mut builder: crate::operation::list_sse_connect_transit_gateway_attachments::builders::ListSseConnectTransitGatewayAttachmentsOutputBuilder,
+) -> crate::operation::list_sse_connect_transit_gateway_attachments::builders::ListSseConnectTransitGatewayAttachmentsOutputBuilder {
+    if builder.sse_connect_transit_gateway_attachments.is_none() {
+        builder.sse_connect_transit_gateway_attachments = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_sse_connects_output_output_correct_errors(
+    mut builder: crate::operation::list_sse_connects::builders::ListSseConnectsOutputBuilder,
+) -> crate::operation::list_sse_connects::builders::ListSseConnectsOutputBuilder {
+    if builder.sse_connects.is_none() {
+        builder.sse_connects = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_sse_regions_output_output_correct_errors(
+    mut builder: crate::operation::list_sse_regions::builders::ListSseRegionsOutputBuilder,
+) -> crate::operation::list_sse_regions::builders::ListSseRegionsOutputBuilder {
+    if builder.regions.is_none() {
+        builder.regions = Some(Default::default())
     }
     builder
 }

@@ -5,6 +5,8 @@ pub use crate::types::_cluster_security_group::ClusterSecurityGroupBuilder;
 
 pub use crate::types::_snapshot::SnapshotBuilder;
 
+pub use crate::types::_identity_configuration::IdentityConfigurationBuilder;
+
 pub use crate::types::_cluster::ClusterBuilder;
 
 pub use crate::types::_cluster_parameter_group::ClusterParameterGroupBuilder;
@@ -27,6 +29,8 @@ pub use crate::types::_scheduled_action_type::ScheduledActionTypeBuilder;
 
 pub use crate::types::_snapshot_copy_grant::SnapshotCopyGrantBuilder;
 
+pub use crate::types::_account_identity_configuration::AccountIdentityConfigurationBuilder;
+
 pub use crate::types::_default_cluster_parameters::DefaultClusterParametersBuilder;
 
 pub use crate::types::_s3_table_publish_status::S3TablePublishStatusBuilder;
@@ -44,6 +48,10 @@ pub use crate::types::_delete_cluster_snapshot_message::DeleteClusterSnapshotMes
 pub use crate::types::_snapshot_error_message::SnapshotErrorMessageBuilder;
 
 pub use crate::types::_tag::TagBuilder;
+
+pub use crate::types::_identity_federation_setting::IdentityFederationSettingBuilder;
+
+pub use crate::types::_system_roles_federation_setting::SystemRolesFederationSettingBuilder;
 
 pub use crate::types::_endpoint::EndpointBuilder;
 
@@ -86,6 +94,10 @@ pub use crate::types::_serverless_identifier::ServerlessIdentifierBuilder;
 pub use crate::types::_provisioned_identifier::ProvisionedIdentifierBuilder;
 
 pub use crate::types::_account_attribute::AccountAttributeBuilder;
+
+pub use crate::types::_account_identity_federation::AccountIdentityFederationBuilder;
+
+pub use crate::types::_account_system_roles_federation::AccountSystemRolesFederationBuilder;
 
 pub use crate::types::_authentication_profile::AuthenticationProfileBuilder;
 

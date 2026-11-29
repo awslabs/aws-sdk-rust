@@ -72,6 +72,75 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError> for Error {
+    fn from(err: crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError) -> Self {
+        match err {
+            crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReportError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::complete_experiment_run::CompleteExperimentRunError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::complete_experiment_run::CompleteExperimentRunError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::complete_experiment_run::CompleteExperimentRunError> for Error {
+    fn from(err: crate::operation::complete_experiment_run::CompleteExperimentRunError) -> Self {
+        match err {
+            crate::operation::complete_experiment_run::CompleteExperimentRunError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::complete_experiment_run::CompleteExperimentRunError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::complete_experiment_run::CompleteExperimentRunError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::complete_experiment_run::CompleteExperimentRunError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::complete_experiment_run::CompleteExperimentRunError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::complete_experiment_run::CompleteExperimentRunError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::complete_experiment_run::CompleteExperimentRunError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_access_grant::CreateAccessGrantError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -275,6 +344,35 @@ impl From<crate::operation::create_domain_for_organization::CreateDomainForOrgan
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_experiment::CreateExperimentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_experiment::CreateExperimentError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_experiment::CreateExperimentError> for Error {
+    fn from(err: crate::operation::create_experiment::CreateExperimentError) -> Self {
+        match err {
+            crate::operation::create_experiment::CreateExperimentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_experiment::CreateExperimentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_experiment::CreateExperimentError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_experiment::CreateExperimentError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_experiment::CreateExperimentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_experiment::CreateExperimentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_experiment::CreateExperimentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_integration::CreateIntegrationError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -299,6 +397,33 @@ impl From<crate::operation::create_integration::CreateIntegrationError> for Erro
             crate::operation::create_integration::CreateIntegrationError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::create_integration::CreateIntegrationError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::create_integration::CreateIntegrationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_lookup::CreateLookupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_lookup::CreateLookupError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_lookup::CreateLookupError> for Error {
+    fn from(err: crate::operation::create_lookup::CreateLookupError) -> Self {
+        match err {
+            crate::operation::create_lookup::CreateLookupError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_lookup::CreateLookupError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_lookup::CreateLookupError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_lookup::CreateLookupError::ServiceQuotaExceededException(inner) => Error::ServiceQuotaExceededException(inner),
+            crate::operation::create_lookup::CreateLookupError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_lookup::CreateLookupError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_lookup::CreateLookupError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -333,6 +458,36 @@ impl From<crate::operation::create_omni_dashboard::CreateOmniDashboardError> for
             crate::operation::create_omni_dashboard::CreateOmniDashboardError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::create_omni_dashboard::CreateOmniDashboardError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::create_omni_dashboard::CreateOmniDashboardError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_omni_slo::CreateOmniSloError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_omni_slo::CreateOmniSloError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_omni_slo::CreateOmniSloError> for Error {
+    fn from(err: crate::operation::create_omni_slo::CreateOmniSloError) -> Self {
+        match err {
+            crate::operation::create_omni_slo::CreateOmniSloError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_omni_slo::CreateOmniSloError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_omni_slo::CreateOmniSloError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_omni_slo::CreateOmniSloError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::create_omni_slo::CreateOmniSloError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_omni_slo::CreateOmniSloError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_omni_slo::CreateOmniSloError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_omni_slo::CreateOmniSloError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -372,6 +527,45 @@ impl From<crate::operation::create_one_time_deep_link_code::CreateOneTimeDeepLin
                 Error::ValidationException(inner)
             }
             crate::operation::create_one_time_deep_link_code::CreateOneTimeDeepLinkCodeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError> for Error {
+    fn from(err: crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError) -> Self {
+        match err {
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError::ServiceQuotaExceededException(inner) => Error::ServiceQuotaExceededException(inner),
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_provisioning_roles_for_organization::CreateProvisioningRolesForOrganizationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -626,6 +820,63 @@ impl From<crate::operation::delete_domain_for_organization::DeleteDomainForOrgan
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_experiment::DeleteExperimentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_experiment::DeleteExperimentError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_experiment::DeleteExperimentError> for Error {
+    fn from(err: crate::operation::delete_experiment::DeleteExperimentError) -> Self {
+        match err {
+            crate::operation::delete_experiment::DeleteExperimentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_experiment::DeleteExperimentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_experiment::DeleteExperimentError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::delete_experiment::DeleteExperimentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_experiment::DeleteExperimentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_experiment::DeleteExperimentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_experiment_run::DeleteExperimentRunError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_experiment_run::DeleteExperimentRunError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_experiment_run::DeleteExperimentRunError> for Error {
+    fn from(err: crate::operation::delete_experiment_run::DeleteExperimentRunError) -> Self {
+        match err {
+            crate::operation::delete_experiment_run::DeleteExperimentRunError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_experiment_run::DeleteExperimentRunError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_experiment_run::DeleteExperimentRunError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_experiment_run::DeleteExperimentRunError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_experiment_run::DeleteExperimentRunError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_experiment_run::DeleteExperimentRunError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_experiment_run::DeleteExperimentRunError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_integration::DeleteIntegrationError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -648,6 +899,32 @@ impl From<crate::operation::delete_integration::DeleteIntegrationError> for Erro
             crate::operation::delete_integration::DeleteIntegrationError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::delete_integration::DeleteIntegrationError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::delete_integration::DeleteIntegrationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_lookup::DeleteLookupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_lookup::DeleteLookupError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_lookup::DeleteLookupError> for Error {
+    fn from(err: crate::operation::delete_lookup::DeleteLookupError) -> Self {
+        match err {
+            crate::operation::delete_lookup::DeleteLookupError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_lookup::DeleteLookupError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::delete_lookup::DeleteLookupError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::delete_lookup::DeleteLookupError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_lookup::DeleteLookupError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_lookup::DeleteLookupError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -676,6 +953,32 @@ impl From<crate::operation::delete_omni_dashboard::DeleteOmniDashboardError> for
             crate::operation::delete_omni_dashboard::DeleteOmniDashboardError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::delete_omni_dashboard::DeleteOmniDashboardError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::delete_omni_dashboard::DeleteOmniDashboardError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_omni_slo::DeleteOmniSloError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_omni_slo::DeleteOmniSloError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_omni_slo::DeleteOmniSloError> for Error {
+    fn from(err: crate::operation::delete_omni_slo::DeleteOmniSloError) -> Self {
+        match err {
+            crate::operation::delete_omni_slo::DeleteOmniSloError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_omni_slo::DeleteOmniSloError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_omni_slo::DeleteOmniSloError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::delete_omni_slo::DeleteOmniSloError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_omni_slo::DeleteOmniSloError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_omni_slo::DeleteOmniSloError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -948,6 +1251,58 @@ impl From<crate::operation::get_domain_for_organization::GetDomainForOrganizatio
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_experiment::GetExperimentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_experiment::GetExperimentError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_experiment::GetExperimentError> for Error {
+    fn from(err: crate::operation::get_experiment::GetExperimentError) -> Self {
+        match err {
+            crate::operation::get_experiment::GetExperimentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_experiment::GetExperimentError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_experiment::GetExperimentError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_experiment::GetExperimentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_experiment::GetExperimentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_experiment::GetExperimentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_experiment_run::GetExperimentRunError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_experiment_run::GetExperimentRunError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_experiment_run::GetExperimentRunError> for Error {
+    fn from(err: crate::operation::get_experiment_run::GetExperimentRunError) -> Self {
+        match err {
+            crate::operation::get_experiment_run::GetExperimentRunError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_experiment_run::GetExperimentRunError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_experiment_run::GetExperimentRunError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_experiment_run::GetExperimentRunError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_experiment_run::GetExperimentRunError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_experiment_run::GetExperimentRunError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_integration::GetIntegrationError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1014,6 +1369,58 @@ impl From<crate::operation::get_intelligence_configuration::GetIntelligenceConfi
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_lookup::GetLookupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_lookup::GetLookupError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_lookup::GetLookupError> for Error {
+    fn from(err: crate::operation::get_lookup::GetLookupError) -> Self {
+        match err {
+            crate::operation::get_lookup::GetLookupError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_lookup::GetLookupError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_lookup::GetLookupError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_lookup::GetLookupError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_lookup::GetLookupError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_lookup::GetLookupError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_lookup_data::GetLookupDataError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_lookup_data::GetLookupDataError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_lookup_data::GetLookupDataError> for Error {
+    fn from(err: crate::operation::get_lookup_data::GetLookupDataError) -> Self {
+        match err {
+            crate::operation::get_lookup_data::GetLookupDataError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_lookup_data::GetLookupDataError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_lookup_data::GetLookupDataError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_lookup_data::GetLookupDataError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_lookup_data::GetLookupDataError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_lookup_data::GetLookupDataError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_omni_dashboard::GetOmniDashboardError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1037,6 +1444,32 @@ impl From<crate::operation::get_omni_dashboard::GetOmniDashboardError> for Error
             crate::operation::get_omni_dashboard::GetOmniDashboardError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::get_omni_dashboard::GetOmniDashboardError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::get_omni_dashboard::GetOmniDashboardError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_omni_slo::GetOmniSloError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_omni_slo::GetOmniSloError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_omni_slo::GetOmniSloError> for Error {
+    fn from(err: crate::operation::get_omni_slo::GetOmniSloError) -> Self {
+        match err {
+            crate::operation::get_omni_slo::GetOmniSloError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_omni_slo::GetOmniSloError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_omni_slo::GetOmniSloError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_omni_slo::GetOmniSloError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_omni_slo::GetOmniSloError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_omni_slo::GetOmniSloError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1288,6 +1721,31 @@ impl From<crate::operation::list_alerts::ListAlertsError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_anomalies::ListAnomaliesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_anomalies::ListAnomaliesError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_anomalies::ListAnomaliesError> for Error {
+    fn from(err: crate::operation::list_anomalies::ListAnomaliesError) -> Self {
+        match err {
+            crate::operation::list_anomalies::ListAnomaliesError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_anomalies::ListAnomaliesError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_anomalies::ListAnomaliesError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_anomalies::ListAnomaliesError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_anomalies::ListAnomaliesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
@@ -1362,6 +1820,59 @@ impl From<crate::operation::list_domains::ListDomainsError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_experiment_runs::ListExperimentRunsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_experiment_runs::ListExperimentRunsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_experiment_runs::ListExperimentRunsError> for Error {
+    fn from(err: crate::operation::list_experiment_runs::ListExperimentRunsError) -> Self {
+        match err {
+            crate::operation::list_experiment_runs::ListExperimentRunsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_experiment_runs::ListExperimentRunsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_experiment_runs::ListExperimentRunsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_experiment_runs::ListExperimentRunsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_experiment_runs::ListExperimentRunsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_experiment_runs::ListExperimentRunsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_experiments::ListExperimentsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_experiments::ListExperimentsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_experiments::ListExperimentsError> for Error {
+    fn from(err: crate::operation::list_experiments::ListExperimentsError) -> Self {
+        match err {
+            crate::operation::list_experiments::ListExperimentsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_experiments::ListExperimentsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_experiments::ListExperimentsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_experiments::ListExperimentsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_experiments::ListExperimentsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_integrations::ListIntegrationsError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1384,6 +1895,55 @@ impl From<crate::operation::list_integrations::ListIntegrationsError> for Error 
             crate::operation::list_integrations::ListIntegrationsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::list_integrations::ListIntegrationsError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::list_integrations::ListIntegrationsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_lookups::ListLookupsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_lookups::ListLookupsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_lookups::ListLookupsError> for Error {
+    fn from(err: crate::operation::list_lookups::ListLookupsError) -> Self {
+        match err {
+            crate::operation::list_lookups::ListLookupsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_lookups::ListLookupsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_lookups::ListLookupsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_lookups::ListLookupsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_observations::ListObservationsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_observations::ListObservationsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_observations::ListObservationsError> for Error {
+    fn from(err: crate::operation::list_observations::ListObservationsError) -> Self {
+        match err {
+            crate::operation::list_observations::ListObservationsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_observations::ListObservationsError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_observations::ListObservationsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_observations::ListObservationsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_observations::ListObservationsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1412,6 +1972,32 @@ impl From<crate::operation::list_omni_dashboards::ListOmniDashboardsError> for E
             crate::operation::list_omni_dashboards::ListOmniDashboardsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::list_omni_dashboards::ListOmniDashboardsError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::list_omni_dashboards::ListOmniDashboardsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_omni_slos::ListOmniSlosError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_omni_slos::ListOmniSlosError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_omni_slos::ListOmniSlosError> for Error {
+    fn from(err: crate::operation::list_omni_slos::ListOmniSlosError) -> Self {
+        match err {
+            crate::operation::list_omni_slos::ListOmniSlosError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_omni_slos::ListOmniSlosError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_omni_slos::ListOmniSlosError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::list_omni_slos::ListOmniSlosError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_omni_slos::ListOmniSlosError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_omni_slos::ListOmniSlosError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1566,6 +2152,49 @@ impl From<crate::operation::list_views::ListViewsError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_experiment_run_results::PutExperimentRunResultsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_experiment_run_results::PutExperimentRunResultsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_experiment_run_results::PutExperimentRunResultsError> for Error {
+    fn from(err: crate::operation::put_experiment_run_results::PutExperimentRunResultsError) -> Self {
+        match err {
+            crate::operation::put_experiment_run_results::PutExperimentRunResultsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::put_experiment_run_results::PutExperimentRunResultsError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::put_experiment_run_results::PutExperimentRunResultsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::put_experiment_run_results::PutExperimentRunResultsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::put_experiment_run_results::PutExperimentRunResultsError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::put_experiment_run_results::PutExperimentRunResultsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::put_experiment_run_results::PutExperimentRunResultsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::put_experiment_run_results::PutExperimentRunResultsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationError, R>>
     for Error
@@ -1592,6 +2221,9 @@ impl From<crate::operation::put_intelligence_configuration::PutIntelligenceConfi
         match err {
             crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationError::AccessDeniedException(inner) => {
                 Error::AccessDeniedException(inner)
+            }
+            crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
             }
             crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationError::InternalServerException(inner) => {
                 Error::InternalServerException(inner)
@@ -1629,6 +2261,38 @@ impl From<crate::operation::search_principals::SearchPrincipalsError> for Error 
             crate::operation::search_principals::SearchPrincipalsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::search_principals::SearchPrincipalsError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::search_principals::SearchPrincipalsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_experiment_run::StartExperimentRunError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_experiment_run::StartExperimentRunError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_experiment_run::StartExperimentRunError> for Error {
+    fn from(err: crate::operation::start_experiment_run::StartExperimentRunError) -> Self {
+        match err {
+            crate::operation::start_experiment_run::StartExperimentRunError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::start_experiment_run::StartExperimentRunError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::start_experiment_run::StartExperimentRunError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::start_experiment_run::StartExperimentRunError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::start_experiment_run::StartExperimentRunError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::start_experiment_run::StartExperimentRunError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::start_experiment_run::StartExperimentRunError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::start_experiment_run::StartExperimentRunError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1698,6 +2362,35 @@ impl From<crate::operation::start_telemetry_query_session::StartTelemetryQuerySe
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_experiment_run::StopExperimentRunError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_experiment_run::StopExperimentRunError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::stop_experiment_run::StopExperimentRunError> for Error {
+    fn from(err: crate::operation::stop_experiment_run::StopExperimentRunError) -> Self {
+        match err {
+            crate::operation::stop_experiment_run::StopExperimentRunError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::stop_experiment_run::StopExperimentRunError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::stop_experiment_run::StopExperimentRunError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::stop_experiment_run::StopExperimentRunError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::stop_experiment_run::StopExperimentRunError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::stop_experiment_run::StopExperimentRunError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::stop_experiment_run::StopExperimentRunError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_telemetry_query::StopTelemetryQueryError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1759,6 +2452,31 @@ impl From<crate::operation::stop_telemetry_query_session::StopTelemetryQuerySess
                 Error::ValidationException(inner)
             }
             crate::operation::stop_telemetry_query_session::StopTelemetryQuerySessionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::submit_feedback::SubmitFeedbackError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::submit_feedback::SubmitFeedbackError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::submit_feedback::SubmitFeedbackError> for Error {
+    fn from(err: crate::operation::submit_feedback::SubmitFeedbackError) -> Self {
+        match err {
+            crate::operation::submit_feedback::SubmitFeedbackError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::submit_feedback::SubmitFeedbackError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::submit_feedback::SubmitFeedbackError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::submit_feedback::SubmitFeedbackError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::submit_feedback::SubmitFeedbackError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1897,6 +2615,33 @@ impl From<crate::operation::update_domain_for_organization::UpdateDomainForOrgan
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_experiment::UpdateExperimentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_experiment::UpdateExperimentError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_experiment::UpdateExperimentError> for Error {
+    fn from(err: crate::operation::update_experiment::UpdateExperimentError) -> Self {
+        match err {
+            crate::operation::update_experiment::UpdateExperimentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_experiment::UpdateExperimentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_experiment::UpdateExperimentError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_experiment::UpdateExperimentError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::update_experiment::UpdateExperimentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_experiment::UpdateExperimentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_experiment::UpdateExperimentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_integration::UpdateIntegrationError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1920,6 +2665,33 @@ impl From<crate::operation::update_integration::UpdateIntegrationError> for Erro
             crate::operation::update_integration::UpdateIntegrationError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::update_integration::UpdateIntegrationError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::update_integration::UpdateIntegrationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_lookup::UpdateLookupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_lookup::UpdateLookupError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_lookup::UpdateLookupError> for Error {
+    fn from(err: crate::operation::update_lookup::UpdateLookupError) -> Self {
+        match err {
+            crate::operation::update_lookup::UpdateLookupError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_lookup::UpdateLookupError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_lookup::UpdateLookupError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_lookup::UpdateLookupError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::update_lookup::UpdateLookupError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_lookup::UpdateLookupError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_lookup::UpdateLookupError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1954,6 +2726,33 @@ impl From<crate::operation::update_omni_dashboard::UpdateOmniDashboardError> for
             crate::operation::update_omni_dashboard::UpdateOmniDashboardError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::update_omni_dashboard::UpdateOmniDashboardError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::update_omni_dashboard::UpdateOmniDashboardError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_omni_slo::UpdateOmniSloError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_omni_slo::UpdateOmniSloError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_omni_slo::UpdateOmniSloError> for Error {
+    fn from(err: crate::operation::update_omni_slo::UpdateOmniSloError) -> Self {
+        match err {
+            crate::operation::update_omni_slo::UpdateOmniSloError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_omni_slo::UpdateOmniSloError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_omni_slo::UpdateOmniSloError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_omni_slo::UpdateOmniSloError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::update_omni_slo::UpdateOmniSloError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_omni_slo::UpdateOmniSloError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_omni_slo::UpdateOmniSloError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

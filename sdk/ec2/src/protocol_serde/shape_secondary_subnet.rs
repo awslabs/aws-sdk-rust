@@ -150,6 +150,16 @@ pub fn de_secondary_subnet(
                 builder = builder.set_tags(var_11);
             }
             ,
+            s if s.matches("ipv6CidrBlockAssociationSet") /* Ipv6CidrBlockAssociations com.amazonaws.ec2#SecondarySubnet$Ipv6CidrBlockAssociations */ =>  {
+                let var_12 =
+                    Some(
+                        crate::protocol_serde::shape_secondary_subnet_ipv6_cidr_block_association_list::de_secondary_subnet_ipv6_cidr_block_association_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_ipv6_cidr_block_associations(var_12);
+            }
+            ,
             _ => {}
         }
     }

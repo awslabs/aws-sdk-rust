@@ -8,6 +8,8 @@ impl super::Client {
     ///   - [`updated_at(Option<DateTime>)`](crate::operation::get_data_catalog_export_configuration::GetDataCatalogExportConfigurationOutput::updated_at): <p>The timestamp at which the export configuration was last updated.</p>
     ///   - [`s3_tables_configuration(Option<S3TablesConfigurationResult>)`](crate::operation::get_data_catalog_export_configuration::GetDataCatalogExportConfigurationOutput::s3_tables_configuration): <p>The S3 Tables configuration for the export, including the table bucket that holds the exported catalog metadata and its encryption configuration.</p>
     ///   - [`assets(Option<AssetsExportResult>)`](crate::operation::get_data_catalog_export_configuration::GetDataCatalogExportConfigurationOutput::assets): <p>The export setting and current export state for asset metadata.</p>
+    ///   - [`lineage(Option<LineageExportResult>)`](crate::operation::get_data_catalog_export_configuration::GetDataCatalogExportConfigurationOutput::lineage): <p>The export setting and current export state for lineage events.</p>
+    ///   - [`data_quality(Option<DataQualityExportResult>)`](crate::operation::get_data_catalog_export_configuration::GetDataCatalogExportConfigurationOutput::data_quality): <p>The export setting and current export state for data quality results.</p>
     /// - On failure, responds with [`SdkError<GetDataCatalogExportConfigurationError>`](crate::operation::get_data_catalog_export_configuration::GetDataCatalogExportConfigurationError)
     pub fn get_data_catalog_export_configuration(
         &self,

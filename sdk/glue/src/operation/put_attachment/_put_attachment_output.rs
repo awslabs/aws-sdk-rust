@@ -11,6 +11,8 @@ pub struct PutAttachmentOutput {
     pub item_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the attachment.</p>
     pub attachment_name: ::std::option::Option<::std::string::String>,
+    /// <p>The JSON content of the form that was attached.</p>
+    pub content: ::std::option::Option<::std::string::String>,
     /// <p>The identifier of the form type for this attachment.</p>
     pub form_type_id: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
@@ -31,6 +33,10 @@ impl PutAttachmentOutput {
     /// <p>The name of the attachment.</p>
     pub fn attachment_name(&self) -> ::std::option::Option<&str> {
         self.attachment_name.as_deref()
+    }
+    /// <p>The JSON content of the form that was attached.</p>
+    pub fn content(&self) -> ::std::option::Option<&str> {
+        self.content.as_deref()
     }
     /// <p>The identifier of the form type for this attachment.</p>
     pub fn form_type_id(&self) -> ::std::option::Option<&str> {
@@ -57,6 +63,7 @@ pub struct PutAttachmentOutputBuilder {
     pub(crate) iterable_form_name: ::std::option::Option<::std::string::String>,
     pub(crate) item_id: ::std::option::Option<::std::string::String>,
     pub(crate) attachment_name: ::std::option::Option<::std::string::String>,
+    pub(crate) content: ::std::option::Option<::std::string::String>,
     pub(crate) form_type_id: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
@@ -117,6 +124,20 @@ impl PutAttachmentOutputBuilder {
     pub fn get_attachment_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.attachment_name
     }
+    /// <p>The JSON content of the form that was attached.</p>
+    pub fn content(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.content = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The JSON content of the form that was attached.</p>
+    pub fn set_content(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.content = input;
+        self
+    }
+    /// <p>The JSON content of the form that was attached.</p>
+    pub fn get_content(&self) -> &::std::option::Option<::std::string::String> {
+        &self.content
+    }
     /// <p>The identifier of the form type for this attachment.</p>
     pub fn form_type_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.form_type_id = ::std::option::Option::Some(input.into());
@@ -147,6 +168,7 @@ impl PutAttachmentOutputBuilder {
             iterable_form_name: self.iterable_form_name,
             item_id: self.item_id,
             attachment_name: self.attachment_name,
+            content: self.content,
             form_type_id: self.form_type_id,
             _request_id: self._request_id,
         }

@@ -41,6 +41,10 @@ pub struct GetWorkflowOutput {
     pub trigger_mode: ::std::option::Option<::std::string::String>,
     /// <p>The workflow definition content.</p>
     pub workflow_definition: ::std::option::Option<::std::string::String>,
+    /// <p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub on_behalf_of: ::std::option::Option<crate::types::OnBehalfOfDetails>,
+    /// <p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub identity_context_status: ::std::option::Option<crate::types::IdentityContextStatus>,
     _request_id: Option<String>,
 }
 impl GetWorkflowOutput {
@@ -121,6 +125,14 @@ impl GetWorkflowOutput {
     pub fn workflow_definition(&self) -> ::std::option::Option<&str> {
         self.workflow_definition.as_deref()
     }
+    /// <p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub fn on_behalf_of(&self) -> ::std::option::Option<&crate::types::OnBehalfOfDetails> {
+        self.on_behalf_of.as_ref()
+    }
+    /// <p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub fn identity_context_status(&self) -> ::std::option::Option<&crate::types::IdentityContextStatus> {
+        self.identity_context_status.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetWorkflowOutput {
     fn request_id(&self) -> Option<&str> {
@@ -157,6 +169,8 @@ pub struct GetWorkflowOutputBuilder {
     pub(crate) environment: ::std::option::Option<crate::types::Environment>,
     pub(crate) trigger_mode: ::std::option::Option<::std::string::String>,
     pub(crate) workflow_definition: ::std::option::Option<::std::string::String>,
+    pub(crate) on_behalf_of: ::std::option::Option<crate::types::OnBehalfOfDetails>,
+    pub(crate) identity_context_status: ::std::option::Option<crate::types::IdentityContextStatus>,
     _request_id: Option<String>,
 }
 impl GetWorkflowOutputBuilder {
@@ -427,6 +441,34 @@ impl GetWorkflowOutputBuilder {
     pub fn get_workflow_definition(&self) -> &::std::option::Option<::std::string::String> {
         &self.workflow_definition
     }
+    /// <p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub fn on_behalf_of(mut self, input: crate::types::OnBehalfOfDetails) -> Self {
+        self.on_behalf_of = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub fn set_on_behalf_of(mut self, input: ::std::option::Option<crate::types::OnBehalfOfDetails>) -> Self {
+        self.on_behalf_of = input;
+        self
+    }
+    /// <p>Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub fn get_on_behalf_of(&self) -> &::std::option::Option<crate::types::OnBehalfOfDetails> {
+        &self.on_behalf_of
+    }
+    /// <p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub fn identity_context_status(mut self, input: crate::types::IdentityContextStatus) -> Self {
+        self.identity_context_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub fn set_identity_context_status(mut self, input: ::std::option::Option<crate::types::IdentityContextStatus>) -> Self {
+        self.identity_context_status = input;
+        self
+    }
+    /// <p>The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>.</p>
+    pub fn get_identity_context_status(&self) -> &::std::option::Option<crate::types::IdentityContextStatus> {
+        &self.identity_context_status
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -465,6 +507,8 @@ impl GetWorkflowOutputBuilder {
             environment: self.environment,
             trigger_mode: self.trigger_mode,
             workflow_definition: self.workflow_definition,
+            on_behalf_of: self.on_behalf_of,
+            identity_context_status: self.identity_context_status,
             _request_id: self._request_id,
         })
     }

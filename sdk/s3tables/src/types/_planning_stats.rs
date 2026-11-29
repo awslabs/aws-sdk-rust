@@ -6,7 +6,7 @@
 pub struct PlanningStats {
     /// <p>The number of source objects that the migration found under the source table's location, whether or not it migrates them. The object compatibility report has one row for each.</p>
     pub objects_scanned: ::std::option::Option<i64>,
-    /// <p>The number of source objects in the migration. For a start, these are the data files in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the data files of the table after the sync, including files that earlier migrations migrated.</p>
+    /// <p>The number of source objects in the migration. For a start, these are the source objects in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the source objects of the table after the sync, including objects that earlier migrations migrated.</p>
     pub objects_planned: ::std::option::Option<i64>,
     /// <p>The number of partitions in the destination table after this migration, or 0 if the source table isn't partitioned. This value is returned when planning produces a valid plan.</p>
     pub partition_count: ::std::option::Option<i64>,
@@ -16,7 +16,7 @@ impl PlanningStats {
     pub fn objects_scanned(&self) -> ::std::option::Option<i64> {
         self.objects_scanned
     }
-    /// <p>The number of source objects in the migration. For a start, these are the data files in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the data files of the table after the sync, including files that earlier migrations migrated.</p>
+    /// <p>The number of source objects in the migration. For a start, these are the source objects in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the source objects of the table after the sync, including objects that earlier migrations migrated.</p>
     pub fn objects_planned(&self) -> ::std::option::Option<i64> {
         self.objects_planned
     }
@@ -55,17 +55,17 @@ impl PlanningStatsBuilder {
     pub fn get_objects_scanned(&self) -> &::std::option::Option<i64> {
         &self.objects_scanned
     }
-    /// <p>The number of source objects in the migration. For a start, these are the data files in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the data files of the table after the sync, including files that earlier migrations migrated.</p>
+    /// <p>The number of source objects in the migration. For a start, these are the source objects in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the source objects of the table after the sync, including objects that earlier migrations migrated.</p>
     pub fn objects_planned(mut self, input: i64) -> Self {
         self.objects_planned = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The number of source objects in the migration. For a start, these are the data files in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the data files of the table after the sync, including files that earlier migrations migrated.</p>
+    /// <p>The number of source objects in the migration. For a start, these are the source objects in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the source objects of the table after the sync, including objects that earlier migrations migrated.</p>
     pub fn set_objects_planned(mut self, input: ::std::option::Option<i64>) -> Self {
         self.objects_planned = input;
         self
     }
-    /// <p>The number of source objects in the migration. For a start, these are the data files in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the data files of the table after the sync, including files that earlier migrations migrated.</p>
+    /// <p>The number of source objects in the migration. For a start, these are the source objects in the Amazon Web Services Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the source objects of the table after the sync, including objects that earlier migrations migrated.</p>
     pub fn get_objects_planned(&self) -> &::std::option::Option<i64> {
         &self.objects_planned
     }

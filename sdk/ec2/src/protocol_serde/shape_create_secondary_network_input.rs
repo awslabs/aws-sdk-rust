@@ -26,17 +26,40 @@ pub fn ser_create_secondary_network_input_input_input(
         scope_7.string(var_8.as_str());
     }
     #[allow(unused_mut)]
-    let mut scope_9 = writer.prefix("TagSpecification");
-    if let Some(var_10) = &input.tag_specifications {
-        if !var_10.is_empty() {
-            let mut list_12 = scope_9.start_list(true, Some("item"));
-            for item_11 in var_10 {
+    let mut scope_9 = writer.prefix("VlanMode");
+    if let Some(var_10) = &input.vlan_mode {
+        scope_9.string(var_10.as_str());
+    }
+    #[allow(unused_mut)]
+    let mut scope_11 = writer.prefix("TagSpecification");
+    if let Some(var_12) = &input.tag_specifications {
+        if !var_12.is_empty() {
+            let mut list_14 = scope_11.start_list(true, Some("item"));
+            for item_13 in var_12 {
                 #[allow(unused_mut)]
-                let mut entry_13 = list_12.entry();
-                crate::protocol_serde::shape_tag_specification::ser_tag_specification(entry_13, item_11)?;
+                let mut entry_15 = list_14.entry();
+                crate::protocol_serde::shape_tag_specification::ser_tag_specification(entry_15, item_13)?;
             }
-            list_12.finish();
+            list_14.finish();
         }
+    }
+    #[allow(unused_mut)]
+    let mut scope_16 = writer.prefix("AvailabilityZone");
+    if let Some(var_17) = &input.availability_zone {
+        scope_16.string(var_17);
+    }
+    #[allow(unused_mut)]
+    let mut scope_18 = writer.prefix("AvailabilityZoneId");
+    if let Some(var_19) = &input.availability_zone_id {
+        scope_18.string(var_19);
+    }
+    #[allow(unused_mut)]
+    let mut scope_20 = writer.prefix("DefaultNativeVlan");
+    if let Some(var_21) = &input.default_native_vlan {
+        scope_20.number(
+            #[allow(clippy::useless_conversion)]
+            ::aws_smithy_types::Number::NegInt((*var_21).into()),
+        );
     }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))

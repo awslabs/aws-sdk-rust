@@ -59,6 +59,76 @@ pub(crate) fn reflens_list_account_links_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_account_models_output_output_next_token(
+    input: &crate::operation::list_account_models::ListAccountModelsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_agent_enforced_policies_output_output_next_token(
+    input: &crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_agentic_connectors_output_output_next_token(
+    input: &crate::operation::list_agentic_connectors::ListAgenticConnectorsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_agentic_contexts_output_output_next_token(
+    input: &crate::operation::list_agentic_contexts::ListAgenticContextsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_agentic_persona_configurations_output_output_next_token(
+    input: &crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_supported_models_output_output_next_token(
+    input: &crate::operation::list_supported_models::ListSupportedModelsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_workspace_enforced_policies_output_output_next_token(
+    input: &crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_describe_workspace_bundles_output_output_bundles(
     input: crate::operation::describe_workspace_bundles::DescribeWorkspaceBundlesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::WorkspaceBundle>> {
@@ -84,5 +154,54 @@ pub(crate) fn lens_list_account_links_output_output_account_links(
     input: crate::operation::list_account_links::ListAccountLinksOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::AccountLink>> {
     let input = input.account_links?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_account_models_output_output_models(
+    input: crate::operation::list_account_models::ListAccountModelsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AccountModel>> {
+    let input = input.models;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_agent_enforced_policies_output_output_policy_summaries(
+    input: crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AgentEnforcedPolicyListSummary>> {
+    let input = input.policy_summaries;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_agentic_connectors_output_output_agentic_connector_summaries(
+    input: crate::operation::list_agentic_connectors::ListAgenticConnectorsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AgenticConnectorSummary>> {
+    let input = input.agentic_connector_summaries;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_agentic_contexts_output_output_agentic_context_summaries(
+    input: crate::operation::list_agentic_contexts::ListAgenticContextsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AgenticContextSummary>> {
+    let input = input.agentic_context_summaries;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_agentic_persona_configurations_output_output_agentic_persona_configuration_summaries(
+    input: crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::AgenticPersonaConfigurationSummary>> {
+    let input = input.agentic_persona_configuration_summaries;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_supported_models_output_output_model_summaries(
+    input: crate::operation::list_supported_models::ListSupportedModelsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::ModelSummary>> {
+    let input = input.model_summaries;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_workspace_enforced_policies_output_output_policy_summaries(
+    input: crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::WorkspaceEnforcedPolicyListSummary>> {
+    let input = input.policy_summaries;
     ::std::option::Option::Some(input)
 }

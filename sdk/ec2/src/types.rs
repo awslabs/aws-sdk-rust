@@ -7,6 +7,8 @@ pub use crate::types::_transit_gateway_multicast_domain_associations::TransitGat
 
 pub use crate::types::_transit_gateway_peering_attachment::TransitGatewayPeeringAttachment;
 
+pub use crate::types::_transit_gateway_attachment::TransitGatewayAttachment;
+
 pub use crate::types::_transit_gateway_vpc_attachment::TransitGatewayVpcAttachment;
 
 pub use crate::types::_vpc_peering_connection::VpcPeeringConnection;
@@ -341,7 +343,15 @@ pub use crate::types::_route_table::RouteTable;
 
 pub use crate::types::_secondary_network_type::SecondaryNetworkType;
 
+pub use crate::types::_secondary_network_vlan_mode::SecondaryNetworkVlanMode;
+
 pub use crate::types::_secondary_network::SecondaryNetwork;
+
+pub use crate::types::_secondary_network_acl_address_type::SecondaryNetworkAclAddressType;
+
+pub use crate::types::_secondary_network_acl::SecondaryNetworkAcl;
+
+pub use crate::types::_secondary_network_acl_association::SecondaryNetworkAclAssociation;
 
 pub use crate::types::_secondary_subnet::SecondarySubnet;
 
@@ -450,6 +460,24 @@ pub use crate::types::_create_verified_access_trust_provider_oidc_options::Creat
 pub use crate::types::_create_verified_access_trust_provider_device_options::CreateVerifiedAccessTrustProviderDeviceOptions;
 
 pub use crate::types::_create_verified_access_native_application_oidc_options::CreateVerifiedAccessNativeApplicationOidcOptions;
+
+pub use crate::types::_virtual_edge_network_gateway::VirtualEdgeNetworkGateway;
+
+pub use crate::types::_virtual_edge_network_gateway_allowed_advertisement::VirtualEdgeNetworkGatewayAllowedAdvertisement;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_address_type::VirtualEdgeNetworkGatewayRouteTableAddressType;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table::VirtualEdgeNetworkGatewayRouteTable;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_bgp_options_request::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association::VirtualEdgeNetworkGatewayRouteTableAssociation;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_bgp_options_request::VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_endpoint::VirtualEdgeNetworkRouteServerPeerEndpoint;
+
+pub use crate::types::_virtual_edge_network_route_server_peer::VirtualEdgeNetworkRouteServerPeer;
 
 pub use crate::types::_operator_response::OperatorResponse;
 
@@ -901,6 +929,8 @@ pub use crate::types::_peering_attachment_status::PeeringAttachmentStatus;
 
 pub use crate::types::_transit_gateway_attachment_state::TransitGatewayAttachmentState;
 
+pub use crate::types::_transit_gateway_attachment_association::TransitGatewayAttachmentAssociation;
+
 pub use crate::types::_transit_gateway_vpc_attachment_options::TransitGatewayVpcAttachmentOptions;
 
 pub use crate::types::_unsuccessful_item::UnsuccessfulItem;
@@ -1265,6 +1295,14 @@ pub use crate::types::_route_server_bfd_status::RouteServerBfdStatus;
 
 pub use crate::types::_secondary_network_state::SecondaryNetworkState;
 
+pub use crate::types::_secondary_network_acl_state::SecondaryNetworkAclState;
+
+pub use crate::types::_secondary_network_acl_association_state::SecondaryNetworkAclAssociationState;
+
+pub use crate::types::_secondary_network_acl_entry_request::SecondaryNetworkAclEntryRequest;
+
+pub use crate::types::_secondary_network_acl_entry::SecondaryNetworkAclEntry;
+
 pub use crate::types::_secondary_subnet_state::SecondarySubnetState;
 
 pub use crate::types::_associated_kms_key::AssociatedKmsKey;
@@ -1365,6 +1403,32 @@ pub use crate::types::_verified_access_endpoint_rds_options::VerifiedAccessEndpo
 
 pub use crate::types::_verified_access_endpoint_cidr_options::VerifiedAccessEndpointCidrOptions;
 
+pub use crate::types::_virtual_edge_network_gateway_state::VirtualEdgeNetworkGatewayState;
+
+pub use crate::types::_virtual_edge_network_gateway_allowed_advertisement_type::VirtualEdgeNetworkGatewayAllowedAdvertisementType;
+
+pub use crate::types::_virtual_edge_network_gateway_allowed_advertisement_state::VirtualEdgeNetworkGatewayAllowedAdvertisementState;
+
+pub use crate::types::_virtual_edge_network_gateway_route_request::VirtualEdgeNetworkGatewayRouteRequest;
+
+pub use crate::types::_virtual_edge_network_gateway_route::VirtualEdgeNetworkGatewayRoute;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_state::VirtualEdgeNetworkGatewayRouteTableState;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_route_filter_request::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_bgp_options::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_state::VirtualEdgeNetworkGatewayRouteTableAssociationState;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_liveness_detection::VirtualEdgeNetworkRouteServerPeerLivenessDetection;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_bfd_configuration_request::VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_bgp_options::VirtualEdgeNetworkRouteServerPeerBgpOptions;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_state::VirtualEdgeNetworkRouteServerPeerState;
+
 pub use crate::types::_volume_attachment::VolumeAttachment;
 
 pub use crate::types::_vpc_block_public_access_exclusion_state::VpcBlockPublicAccessExclusionState;
@@ -1412,6 +1476,8 @@ pub use crate::types::_delete_launch_template_versions_response_error_item::Dele
 pub use crate::types::_successful_queued_purchase_deletion::SuccessfulQueuedPurchaseDeletion;
 
 pub use crate::types::_failed_queued_purchase_deletion::FailedQueuedPurchaseDeletion;
+
+pub use crate::types::_secondary_network_acl_entry_key_request::SecondaryNetworkAclEntryKeyRequest;
 
 pub use crate::types::_asn_state::AsnState;
 
@@ -1603,7 +1669,9 @@ pub use crate::types::_store_image_task_result::StoreImageTaskResult;
 
 pub use crate::types::_tag_description::TagDescription;
 
-pub use crate::types::_transit_gateway_attachment::TransitGatewayAttachment;
+pub use crate::types::_virtual_edge_network_gateway_route_fib_entry::VirtualEdgeNetworkGatewayRouteFibEntry;
+
+pub use crate::types::_virtual_edge_network_gateway_route_rib_entry::VirtualEdgeNetworkGatewayRouteRibEntry;
 
 pub use crate::types::_volume_status_item::VolumeStatusItem;
 
@@ -2099,7 +2167,21 @@ pub use crate::types::_route::Route;
 
 pub use crate::types::_secondary_network_ipv4_cidr_block_association::SecondaryNetworkIpv4CidrBlockAssociation;
 
+pub use crate::types::_secondary_network_acl_entry_action::SecondaryNetworkAclEntryAction;
+
+pub use crate::types::_secondary_network_acl_entry_direction::SecondaryNetworkAclEntryDirection;
+
+pub use crate::types::_secondary_network_acl_entry_icmp_type_code_request::SecondaryNetworkAclEntryIcmpTypeCodeRequest;
+
+pub use crate::types::_secondary_network_acl_entry_port_range_request::SecondaryNetworkAclEntryPortRangeRequest;
+
+pub use crate::types::_secondary_network_acl_entry_port_range::SecondaryNetworkAclEntryPortRange;
+
+pub use crate::types::_secondary_network_acl_entry_icmp_type_code::SecondaryNetworkAclEntryIcmpTypeCode;
+
 pub use crate::types::_secondary_subnet_ipv4_cidr_block_association::SecondarySubnetIpv4CidrBlockAssociation;
+
+pub use crate::types::_secondary_subnet_ipv6_cidr_block_association::SecondarySubnetIpv6CidrBlockAssociation;
 
 pub use crate::types::_encryption_support::EncryptionSupport;
 
@@ -2110,6 +2192,12 @@ pub use crate::types::_transit_gateway_route_attachment::TransitGatewayRouteAtta
 pub use crate::types::_create_verified_access_endpoint_port_range::CreateVerifiedAccessEndpointPortRange;
 
 pub use crate::types::_verified_access_endpoint_status_code::VerifiedAccessEndpointStatusCode;
+
+pub use crate::types::_virtual_edge_network_gateway_route_target_type::VirtualEdgeNetworkGatewayRouteTargetType;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_route_filter::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_bfd_configuration::VirtualEdgeNetworkRouteServerPeerBfdConfiguration;
 
 pub use crate::types::_vpc_encryption_control_exclusion::VpcEncryptionControlExclusion;
 
@@ -2319,6 +2407,8 @@ pub use crate::types::_secondary_interface_type::SecondaryInterfaceType;
 
 pub use crate::types::_secondary_interface_status::SecondaryInterfaceStatus;
 
+pub use crate::types::_secondary_interface_vlan_mode::SecondaryInterfaceVlanMode;
+
 pub use crate::types::_service_link_virtual_interface_configuration_state::ServiceLinkVirtualInterfaceConfigurationState;
 
 pub use crate::types::_tiering_operation_status::TieringOperationStatus;
@@ -2331,7 +2421,17 @@ pub use crate::types::_spot_instance_state::SpotInstanceState;
 
 pub use crate::types::_spot_instance_status::SpotInstanceStatus;
 
-pub use crate::types::_transit_gateway_attachment_association::TransitGatewayAttachmentAssociation;
+pub use crate::types::_virtual_edge_network_gateway_route_announcement_target::VirtualEdgeNetworkGatewayRouteAnnouncementTarget;
+
+pub use crate::types::_virtual_edge_network_gateway_route_border_scope::VirtualEdgeNetworkGatewayRouteBorderScope;
+
+pub use crate::types::_virtual_edge_network_gateway_route_internet_scope::VirtualEdgeNetworkGatewayRouteInternetScope;
+
+pub use crate::types::_virtual_edge_network_gateway_route_origin::VirtualEdgeNetworkGatewayRouteOrigin;
+
+pub use crate::types::_virtual_edge_network_gateway_route_status::VirtualEdgeNetworkGatewayRouteStatus;
+
+pub use crate::types::_virtual_edge_network_gateway_route_filtered_reason::VirtualEdgeNetworkGatewayRouteFilteredReason;
 
 pub use crate::types::_volume_status_info::VolumeStatusInfo;
 
@@ -2599,6 +2699,12 @@ pub use crate::types::_transit_gateway_attachment_bgp_configuration::TransitGate
 
 pub use crate::types::_verified_access_endpoint_port_range::VerifiedAccessEndpointPortRange;
 
+pub use crate::types::_virtual_edge_network_gateway_route_target_request::VirtualEdgeNetworkGatewayRouteTargetRequest;
+
+pub use crate::types::_virtual_edge_network_gateway_route_reachability_scope::VirtualEdgeNetworkGatewayRouteReachabilityScope;
+
+pub use crate::types::_virtual_edge_network_gateway_route_target::VirtualEdgeNetworkGatewayRouteTarget;
+
 pub use crate::types::_service_type::ServiceType;
 
 pub use crate::types::_tunnel_option::TunnelOption;
@@ -2707,6 +2813,8 @@ pub use crate::types::_pricing_detail::PricingDetail;
 
 pub use crate::types::_secondary_interface_ipv4_address::SecondaryInterfaceIpv4Address;
 
+pub use crate::types::_secondary_interface_ipv6_address::SecondaryInterfaceIpv6Address;
+
 pub use crate::types::_stale_ip_permission::StaleIpPermission;
 
 pub use crate::types::_volume_status_action::VolumeStatusAction;
@@ -2783,6 +2891,8 @@ pub use crate::types::_spot_fleet_monitoring::SpotFleetMonitoring;
 
 pub use crate::types::_instance_secondary_interface_private_ip_address_request::InstanceSecondaryInterfacePrivateIpAddressRequest;
 
+pub use crate::types::_instance_secondary_interface_ipv6_address_request::InstanceSecondaryInterfaceIpv6AddressRequest;
+
 pub use crate::types::_ena_srd_udp_specification_request::EnaSrdUdpSpecificationRequest;
 
 pub use crate::types::_elastic_gpu_association::ElasticGpuAssociation;
@@ -2838,6 +2948,8 @@ pub use crate::types::_ipam_prefix_list_resolver_rule_condition_operation::IpamP
 pub use crate::types::_instance_ipv6_address_request::InstanceIpv6AddressRequest;
 
 pub use crate::types::_secondary_interface_private_ip_address_specification_request::SecondaryInterfacePrivateIpAddressSpecificationRequest;
+
+pub use crate::types::_launch_template_secondary_interface_ipv6_address_request::LaunchTemplateSecondaryInterfaceIpv6AddressRequest;
 
 pub use crate::types::_packet_header_statement::PacketHeaderStatement;
 
@@ -2914,6 +3026,8 @@ pub use crate::types::_ipv6_prefix_specification_response::Ipv6PrefixSpecificati
 pub use crate::types::_launch_template_ena_srd_udp_specification::LaunchTemplateEnaSrdUdpSpecification;
 
 pub use crate::types::_secondary_interface_private_ip_address_specification::SecondaryInterfacePrivateIpAddressSpecification;
+
+pub use crate::types::_launch_template_secondary_interface_ipv6_address::LaunchTemplateSecondaryInterfaceIpv6Address;
 
 pub use crate::types::_route_server_route_installation_status::RouteServerRouteInstallationStatus;
 
@@ -3002,6 +3116,8 @@ pub use crate::types::_instance_ipv4_prefix::InstanceIpv4Prefix;
 pub use crate::types::_instance_ipv6_prefix::InstanceIpv6Prefix;
 
 pub use crate::types::_instance_secondary_interface_private_ip_address::InstanceSecondaryInterfacePrivateIpAddress;
+
+pub use crate::types::_instance_secondary_interface_ipv6_address::InstanceSecondaryInterfaceIpv6Address;
 
 pub use crate::types::_fleet_ebs_block_device_request::FleetEbsBlockDeviceRequest;
 
@@ -4251,6 +4367,10 @@ mod _instance_secondary_interface;
 
 mod _instance_secondary_interface_attachment;
 
+mod _instance_secondary_interface_ipv6_address;
+
+mod _instance_secondary_interface_ipv6_address_request;
+
 mod _instance_secondary_interface_private_ip_address;
 
 mod _instance_secondary_interface_private_ip_address_request;
@@ -4646,6 +4766,10 @@ mod _launch_template_placement_request;
 mod _launch_template_private_dns_name_options;
 
 mod _launch_template_private_dns_name_options_request;
+
+mod _launch_template_secondary_interface_ipv6_address;
+
+mod _launch_template_secondary_interface_ipv6_address_request;
 
 mod _launch_template_specification;
 
@@ -5329,6 +5453,8 @@ mod _secondary_interface_attachment;
 
 mod _secondary_interface_ipv4_address;
 
+mod _secondary_interface_ipv6_address;
+
 mod _secondary_interface_private_ip_address_specification;
 
 mod _secondary_interface_private_ip_address_specification_request;
@@ -5337,7 +5463,37 @@ mod _secondary_interface_status;
 
 mod _secondary_interface_type;
 
+mod _secondary_interface_vlan_mode;
+
 mod _secondary_network;
+
+mod _secondary_network_acl;
+
+mod _secondary_network_acl_address_type;
+
+mod _secondary_network_acl_association;
+
+mod _secondary_network_acl_association_state;
+
+mod _secondary_network_acl_entry;
+
+mod _secondary_network_acl_entry_action;
+
+mod _secondary_network_acl_entry_direction;
+
+mod _secondary_network_acl_entry_icmp_type_code;
+
+mod _secondary_network_acl_entry_icmp_type_code_request;
+
+mod _secondary_network_acl_entry_key_request;
+
+mod _secondary_network_acl_entry_port_range;
+
+mod _secondary_network_acl_entry_port_range_request;
+
+mod _secondary_network_acl_entry_request;
+
+mod _secondary_network_acl_state;
 
 mod _secondary_network_cidr_block_association_state;
 
@@ -5347,11 +5503,15 @@ mod _secondary_network_state;
 
 mod _secondary_network_type;
 
+mod _secondary_network_vlan_mode;
+
 mod _secondary_subnet;
 
 mod _secondary_subnet_cidr_block_association_state;
 
 mod _secondary_subnet_ipv4_cidr_block_association;
+
+mod _secondary_subnet_ipv6_cidr_block_association;
 
 mod _secondary_subnet_state;
 
@@ -5900,6 +6060,78 @@ mod _verified_access_trust_provider;
 mod _verified_access_trust_provider_condensed;
 
 mod _vgw_telemetry;
+
+mod _virtual_edge_network_gateway;
+
+mod _virtual_edge_network_gateway_allowed_advertisement;
+
+mod _virtual_edge_network_gateway_allowed_advertisement_state;
+
+mod _virtual_edge_network_gateway_allowed_advertisement_type;
+
+mod _virtual_edge_network_gateway_route;
+
+mod _virtual_edge_network_gateway_route_announcement_target;
+
+mod _virtual_edge_network_gateway_route_border_scope;
+
+mod _virtual_edge_network_gateway_route_fib_entry;
+
+mod _virtual_edge_network_gateway_route_filtered_reason;
+
+mod _virtual_edge_network_gateway_route_internet_scope;
+
+mod _virtual_edge_network_gateway_route_origin;
+
+mod _virtual_edge_network_gateway_route_reachability_scope;
+
+mod _virtual_edge_network_gateway_route_request;
+
+mod _virtual_edge_network_gateway_route_rib_entry;
+
+mod _virtual_edge_network_gateway_route_status;
+
+mod _virtual_edge_network_gateway_route_table;
+
+mod _virtual_edge_network_gateway_route_table_address_type;
+
+mod _virtual_edge_network_gateway_route_table_association;
+
+mod _virtual_edge_network_gateway_route_table_association_bgp_options;
+
+mod _virtual_edge_network_gateway_route_table_association_bgp_options_request;
+
+mod _virtual_edge_network_gateway_route_table_association_route_filter;
+
+mod _virtual_edge_network_gateway_route_table_association_route_filter_request;
+
+mod _virtual_edge_network_gateway_route_table_association_state;
+
+mod _virtual_edge_network_gateway_route_table_state;
+
+mod _virtual_edge_network_gateway_route_target;
+
+mod _virtual_edge_network_gateway_route_target_request;
+
+mod _virtual_edge_network_gateway_route_target_type;
+
+mod _virtual_edge_network_gateway_state;
+
+mod _virtual_edge_network_route_server_peer;
+
+mod _virtual_edge_network_route_server_peer_bfd_configuration;
+
+mod _virtual_edge_network_route_server_peer_bfd_configuration_request;
+
+mod _virtual_edge_network_route_server_peer_bgp_options;
+
+mod _virtual_edge_network_route_server_peer_bgp_options_request;
+
+mod _virtual_edge_network_route_server_peer_endpoint;
+
+mod _virtual_edge_network_route_server_peer_liveness_detection;
+
+mod _virtual_edge_network_route_server_peer_state;
 
 mod _virtualization_type;
 

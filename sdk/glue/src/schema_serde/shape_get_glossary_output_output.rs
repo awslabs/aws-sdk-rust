@@ -29,6 +29,26 @@ static GETGLOSSARYOUTPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static
     "Description",
     2,
 );
+static GETGLOSSARYOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.glue.synthetic#GetGlossaryOutput$CreatedAt",
+        "com.amazonaws.glue.synthetic",
+        "GetGlossaryOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "CreatedAt",
+    3,
+);
+static GETGLOSSARYOUTPUT_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.glue.synthetic#GetGlossaryOutput$UpdatedAt",
+        "com.amazonaws.glue.synthetic",
+        "GetGlossaryOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "UpdatedAt",
+    4,
+);
 static GETGLOSSARYOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue.synthetic#GetGlossaryOutput",
@@ -40,6 +60,8 @@ static GETGLOSSARYOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &GETGLOSSARYOUTPUT_MEMBER_ID,
         &GETGLOSSARYOUTPUT_MEMBER_NAME,
         &GETGLOSSARYOUTPUT_MEMBER_DESCRIPTION,
+        &GETGLOSSARYOUTPUT_MEMBER_CREATED_AT,
+        &GETGLOSSARYOUTPUT_MEMBER_UPDATED_AT,
     ],
 )
 .with_original_name("GetGlossaryResponse");
@@ -65,6 +87,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_gl
         }
         if let Some(ref val) = self.description {
             ser.write_string(&GETGLOSSARYOUTPUT_MEMBER_DESCRIPTION, val)?;
+        }
+        if let Some(ref val) = self.created_at {
+            ser.write_timestamp(&GETGLOSSARYOUTPUT_MEMBER_CREATED_AT, val)?;
+        }
+        if let Some(ref val) = self.updated_at {
+            ser.write_timestamp(&GETGLOSSARYOUTPUT_MEMBER_UPDATED_AT, val)?;
         }
         Ok(())
     }
@@ -102,6 +130,20 @@ impl crate::operation::get_glossary::builders::GetGlossaryOutputBuilder {
                         deser.read_null()?;
                     } else {
                         self.description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.created_at = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.updated_at = Some(deser.read_timestamp(member)?);
                     }
                 }
                 _ => {}

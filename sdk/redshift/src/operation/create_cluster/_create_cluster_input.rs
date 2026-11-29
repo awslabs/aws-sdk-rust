@@ -205,6 +205,8 @@ pub struct CreateClusterInput {
     /// <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p>
     /// <p>Default: false</p>
     pub extra_compute_for_automatic_optimization: ::std::option::Option<bool>,
+    /// <p>The identity configuration for the cluster.</p>
+    pub identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl CreateClusterInput {
     /// <p>The name of the first database to be created when the cluster is created.</p>
@@ -498,6 +500,10 @@ impl CreateClusterInput {
     pub fn extra_compute_for_automatic_optimization(&self) -> ::std::option::Option<bool> {
         self.extra_compute_for_automatic_optimization
     }
+    /// <p>The identity configuration for the cluster.</p>
+    pub fn identity_configuration(&self) -> ::std::option::Option<&crate::types::IdentityConfiguration> {
+        self.identity_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for CreateClusterInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -543,6 +549,7 @@ impl ::std::fmt::Debug for CreateClusterInput {
         formatter.field("redshift_idc_application_arn", &self.redshift_idc_application_arn);
         formatter.field("catalog_name", &self.catalog_name);
         formatter.field("extra_compute_for_automatic_optimization", &self.extra_compute_for_automatic_optimization);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }
@@ -598,6 +605,7 @@ pub struct CreateClusterInputBuilder {
     pub(crate) redshift_idc_application_arn: ::std::option::Option<::std::string::String>,
     pub(crate) catalog_name: ::std::option::Option<::std::string::String>,
     pub(crate) extra_compute_for_automatic_optimization: ::std::option::Option<bool>,
+    pub(crate) identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl CreateClusterInputBuilder {
     /// <p>The name of the first database to be created when the cluster is created.</p>
@@ -1558,6 +1566,20 @@ impl CreateClusterInputBuilder {
     pub fn get_extra_compute_for_automatic_optimization(&self) -> &::std::option::Option<bool> {
         &self.extra_compute_for_automatic_optimization
     }
+    /// <p>The identity configuration for the cluster.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.identity_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The identity configuration for the cluster.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.identity_configuration = input;
+        self
+    }
+    /// <p>The identity configuration for the cluster.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        &self.identity_configuration
+    }
     /// Consumes the builder and constructs a [`CreateClusterInput`](crate::operation::create_cluster::CreateClusterInput).
     pub fn build(
         self,
@@ -1604,6 +1626,7 @@ impl CreateClusterInputBuilder {
             redshift_idc_application_arn: self.redshift_idc_application_arn,
             catalog_name: self.catalog_name,
             extra_compute_for_automatic_optimization: self.extra_compute_for_automatic_optimization,
+            identity_configuration: self.identity_configuration,
         })
     }
 }
@@ -1651,6 +1674,7 @@ impl ::std::fmt::Debug for CreateClusterInputBuilder {
         formatter.field("redshift_idc_application_arn", &self.redshift_idc_application_arn);
         formatter.field("catalog_name", &self.catalog_name);
         formatter.field("extra_compute_for_automatic_optimization", &self.extra_compute_for_automatic_optimization);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }

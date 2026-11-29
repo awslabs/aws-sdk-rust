@@ -18,6 +18,8 @@ pub struct MetricMetadata {
     pub aggregation_temporality: ::std::option::Option<crate::types::MetricAggregationTemporality>,
     /// Whether the selected Sum metric stream represented by this metadata entry is a non-negative accumulation. Absent for metrics other than Sum or when the information is unavailable.
     pub monotonicity: ::std::option::Option<crate::types::MetricMonotonicity>,
+    /// Names of the operations this metric measures. Each is a key in the node's `operationDetails`, whose identifier sets select that operation on this metric. Absent when the metric measures no operation or when the association is unknown.
+    pub operations: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl MetricMetadata {
     /// The metric name as emitted, such as "Duration".
@@ -48,6 +50,12 @@ impl MetricMetadata {
     pub fn monotonicity(&self) -> ::std::option::Option<&crate::types::MetricMonotonicity> {
         self.monotonicity.as_ref()
     }
+    /// Names of the operations this metric measures. Each is a key in the node's `operationDetails`, whose identifier sets select that operation on this metric. Absent when the metric measures no operation or when the association is unknown.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.operations.is_none()`.
+    pub fn operations(&self) -> &[::std::string::String] {
+        self.operations.as_deref().unwrap_or_default()
+    }
 }
 impl MetricMetadata {
     /// Creates a new builder-style object to manufacture [`MetricMetadata`](crate::types::MetricMetadata).
@@ -67,6 +75,7 @@ pub struct MetricMetadataBuilder {
     pub(crate) semantics: ::std::option::Option<crate::types::MetricSemantics>,
     pub(crate) aggregation_temporality: ::std::option::Option<crate::types::MetricAggregationTemporality>,
     pub(crate) monotonicity: ::std::option::Option<crate::types::MetricMonotonicity>,
+    pub(crate) operations: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl MetricMetadataBuilder {
     /// The metric name as emitted, such as "Duration".
@@ -173,6 +182,26 @@ impl MetricMetadataBuilder {
     pub fn get_monotonicity(&self) -> &::std::option::Option<crate::types::MetricMonotonicity> {
         &self.monotonicity
     }
+    /// Appends an item to `operations`.
+    ///
+    /// To override the contents of this collection use [`set_operations`](Self::set_operations).
+    ///
+    /// Names of the operations this metric measures. Each is a key in the node's `operationDetails`, whose identifier sets select that operation on this metric. Absent when the metric measures no operation or when the association is unknown.
+    pub fn operations(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.operations.unwrap_or_default();
+        v.push(input.into());
+        self.operations = ::std::option::Option::Some(v);
+        self
+    }
+    /// Names of the operations this metric measures. Each is a key in the node's `operationDetails`, whose identifier sets select that operation on this metric. Absent when the metric measures no operation or when the association is unknown.
+    pub fn set_operations(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.operations = input;
+        self
+    }
+    /// Names of the operations this metric measures. Each is a key in the node's `operationDetails`, whose identifier sets select that operation on this metric. Absent when the metric measures no operation or when the association is unknown.
+    pub fn get_operations(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.operations
+    }
     /// Consumes the builder and constructs a [`MetricMetadata`](crate::types::MetricMetadata).
     pub fn build(self) -> crate::types::MetricMetadata {
         crate::types::MetricMetadata {
@@ -183,6 +212,7 @@ impl MetricMetadataBuilder {
             semantics: self.semantics,
             aggregation_temporality: self.aggregation_temporality,
             monotonicity: self.monotonicity,
+            operations: self.operations,
         }
     }
 }

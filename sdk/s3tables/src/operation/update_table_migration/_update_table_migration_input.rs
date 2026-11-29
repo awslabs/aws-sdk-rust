@@ -7,7 +7,7 @@ pub struct UpdateTableMigrationInput {
     pub table_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the migration to update. Specify either <code>migrationId</code> or <code>tableARN</code>, not both.</p>
     pub migration_id: ::std::option::Option<::std::string::String>,
-    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
     pub requested_state: ::std::option::Option<crate::types::MigrationRequestedState>,
     /// <p>A description of the update, up to 1,024 characters, with no control characters. <code>GetTableMigration</code> doesn't return it.</p>
     pub update_description: ::std::option::Option<::std::string::String>,
@@ -21,7 +21,7 @@ impl UpdateTableMigrationInput {
     pub fn migration_id(&self) -> ::std::option::Option<&str> {
         self.migration_id.as_deref()
     }
-    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
     pub fn requested_state(&self) -> ::std::option::Option<&crate::types::MigrationRequestedState> {
         self.requested_state.as_ref()
     }
@@ -75,18 +75,18 @@ impl UpdateTableMigrationInputBuilder {
     pub fn get_migration_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.migration_id
     }
-    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
     /// This field is required.
     pub fn requested_state(mut self, input: crate::types::MigrationRequestedState) -> Self {
         self.requested_state = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
     pub fn set_requested_state(mut self, input: ::std::option::Option<crate::types::MigrationRequestedState>) -> Self {
         self.requested_state = input;
         self
     }
-    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
     pub fn get_requested_state(&self) -> &::std::option::Option<crate::types::MigrationRequestedState> {
         &self.requested_state
     }

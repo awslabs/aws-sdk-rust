@@ -23,7 +23,8 @@ impl crate::operation::update_table_migration::builders::UpdateTableMigrationInp
 /// Fluent builder constructing a request to `UpdateTableMigration`.
 ///
 /// <p>Requests a state change for a migration. Identify the migration by its <code>migrationId</code> or by the <code>tableARN</code> of its destination table.</p>
-/// <p>Set <code>requestedState</code> to <code>queued</code> to continue a migration in the <code>pendingReview</code> state; the migration moves to <code>queued</code> or <code>migrating</code>. Set it to <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state; the migration moves to <code>cancelling</code>, finishes the work in progress, and then ends in the <code>cancelled</code> state, or in the <code>failed</code> state if any objects failed to migrate. Data that the migration already committed stays in the destination table.</p>
+/// <p>Set <code>requestedState</code> to <code>queued</code> to continue a migration in the <code>pendingReview</code> state. The migration then moves to <code>queued</code> or <code>migrating</code>. Set it to <code>cancelled</code> to cancel a migration that's <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code>. A migration in the <code>new</code> state moves directly to <code>cancelled</code>. From the other states, the migration moves to <code>cancelling</code> and finishes the work in progress. It then ends in the <code>cancelled</code> state, or in the <code>failed</code> state if any objects failed to migrate. Data that the migration already committed stays in the destination table.</p>
+/// <p>If you request <code>queued</code> for a migration that's already <code>queued</code> or <code>migrating</code>, the request fails with a <code>ConflictException</code>. From any other state except <code>pendingReview</code>, it fails with a <code>BadRequestException</code>.</p>
 /// <dl>
 /// <dt>
 /// Permissions
@@ -148,17 +149,17 @@ impl UpdateTableMigrationFluentBuilder {
     pub fn get_migration_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_migration_id()
     }
-    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
     pub fn requested_state(mut self, input: crate::types::MigrationRequestedState) -> Self {
         self.inner = self.inner.requested_state(input);
         self
     }
-    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
     pub fn set_requested_state(mut self, input: ::std::option::Option<crate::types::MigrationRequestedState>) -> Self {
         self.inner = self.inner.set_requested_state(input);
         self
     }
-    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code> or <code>migrating</code> state.</p>
+    /// <p>The state to move the migration to: <code>queued</code> to continue a migration in the <code>pendingReview</code> state, or <code>cancelled</code> to cancel a migration in the <code>new</code>, <code>planning</code>, <code>pendingReview</code>, <code>queued</code>, or <code>migrating</code> state.</p>
     pub fn get_requested_state(&self) -> &::std::option::Option<crate::types::MigrationRequestedState> {
         self.inner.get_requested_state()
     }

@@ -11,6 +11,9 @@ pub(crate) fn de_access_denied_exception_cbor_err(
     ) -> ::std::result::Result<crate::types::error::builders::AccessDeniedExceptionBuilder, ::aws_smithy_cbor::decode::DeserializeError> {
         builder = match decoder.str()?.as_ref() {
             "message" => builder.set_message(Some(decoder.string()?)),
+            "errorCode" => {
+                ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_error_code(Some(decoder.string()?))))?
+            }
             _ => {
                 decoder.skip()?;
                 builder

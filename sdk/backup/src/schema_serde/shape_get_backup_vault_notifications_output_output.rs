@@ -51,6 +51,16 @@ static GETBACKUPVAULTNOTIFICATIONSOUTPUT_MEMBER_BACKUP_VAULT_EVENTS: ::aws_smith
     3,
 )
 .with_list_member(&GETBACKUPVAULTNOTIFICATIONSOUTPUT_MEMBER_BACKUP_VAULT_EVENTS_MEMBER);
+static GETBACKUPVAULTNOTIFICATIONSOUTPUT_MEMBER_REPORTS_IN_S3: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.backup.synthetic#GetBackupVaultNotificationsOutput$ReportsInS3",
+        "com.amazonaws.backup.synthetic",
+        "GetBackupVaultNotificationsOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ReportsInS3",
+    4,
+);
 static GETBACKUPVAULTNOTIFICATIONSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backup.synthetic#GetBackupVaultNotificationsOutput",
@@ -63,6 +73,7 @@ static GETBACKUPVAULTNOTIFICATIONSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'st
         &GETBACKUPVAULTNOTIFICATIONSOUTPUT_MEMBER_BACKUP_VAULT_ARN,
         &GETBACKUPVAULTNOTIFICATIONSOUTPUT_MEMBER_SNS_TOPIC_ARN,
         &GETBACKUPVAULTNOTIFICATIONSOUTPUT_MEMBER_BACKUP_VAULT_EVENTS,
+        &GETBACKUPVAULTNOTIFICATIONSOUTPUT_MEMBER_REPORTS_IN_S3,
     ],
 )
 .with_original_name("GetBackupVaultNotificationsOutput");
@@ -99,6 +110,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_ba
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.reports_in_s3 {
+            ser.write_struct(&GETBACKUPVAULTNOTIFICATIONSOUTPUT_MEMBER_REPORTS_IN_S3, val)?;
         }
         Ok(())
     }
@@ -152,6 +166,13 @@ impl crate::operation::get_backup_vault_notifications::builders::GetBackupVaultN
                             })?;
                             container
                         });
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.reports_in_s3 = Some(crate::types::ReportsInS3Configuration::deserialize(deser)?);
                     }
                 }
                 _ => {}

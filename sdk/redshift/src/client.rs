@@ -423,6 +423,8 @@ mod get_resource_policy;
 
 mod list_recommendations;
 
+mod modify_account_attributes;
+
 mod modify_aqua_configuration;
 
 mod modify_authentication_profile;

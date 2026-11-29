@@ -359,6 +359,16 @@ static DESCRIBEBACKUPJOBOUTPUT_MEMBER_MESSAGE_CATEGORY: ::aws_smithy_schema::Sch
     "MessageCategory",
     31,
 );
+static DESCRIBEBACKUPJOBOUTPUT_MEMBER_JOB_STATUS_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.backup.synthetic#DescribeBackupJobOutput$JobStatusCode",
+        "com.amazonaws.backup.synthetic",
+        "DescribeBackupJobOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "JobStatusCode",
+    32,
+);
 static DESCRIBEBACKUPJOBOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backup.synthetic#DescribeBackupJobOutput",
@@ -399,6 +409,7 @@ static DESCRIBEBACKUPJOBOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &DESCRIBEBACKUPJOBOUTPUT_MEMBER_RESOURCE_NAME,
         &DESCRIBEBACKUPJOBOUTPUT_MEMBER_INITIATION_DATE,
         &DESCRIBEBACKUPJOBOUTPUT_MEMBER_MESSAGE_CATEGORY,
+        &DESCRIBEBACKUPJOBOUTPUT_MEMBER_JOB_STATUS_CODE,
     ],
 )
 .with_original_name("DescribeBackupJobOutput");
@@ -531,6 +542,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.message_category {
             ser.write_string(&DESCRIBEBACKUPJOBOUTPUT_MEMBER_MESSAGE_CATEGORY, val)?;
+        }
+        if let Some(ref val) = self.job_status_code {
+            ser.write_string(&DESCRIBEBACKUPJOBOUTPUT_MEMBER_JOB_STATUS_CODE, val)?;
         }
         Ok(())
     }
@@ -773,6 +787,13 @@ impl crate::operation::describe_backup_job::builders::DescribeBackupJobOutputBui
                         deser.read_null()?;
                     } else {
                         self.message_category = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(32) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.job_status_code = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

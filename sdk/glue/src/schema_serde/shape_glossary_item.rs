@@ -17,10 +17,28 @@ static GLOSSARYITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = :
     "Description",
     2,
 );
+static GLOSSARYITEM_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#GlossaryItem$CreatedAt", "com.amazonaws.glue", "GlossaryItem"),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "CreatedAt",
+    3,
+);
+static GLOSSARYITEM_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#GlossaryItem$UpdatedAt", "com.amazonaws.glue", "GlossaryItem"),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "UpdatedAt",
+    4,
+);
 static GLOSSARYITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#GlossaryItem", "com.amazonaws.glue", "GlossaryItem"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&GLOSSARYITEM_MEMBER_ID, &GLOSSARYITEM_MEMBER_NAME, &GLOSSARYITEM_MEMBER_DESCRIPTION],
+    &[
+        &GLOSSARYITEM_MEMBER_ID,
+        &GLOSSARYITEM_MEMBER_NAME,
+        &GLOSSARYITEM_MEMBER_DESCRIPTION,
+        &GLOSSARYITEM_MEMBER_CREATED_AT,
+        &GLOSSARYITEM_MEMBER_UPDATED_AT,
+    ],
 );
 impl crate::types::GlossaryItem {
     /// The schema for this shape.
@@ -44,6 +62,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::GlossaryIt
         }
         if let Some(ref val) = self.description {
             ser.write_string(&GLOSSARYITEM_MEMBER_DESCRIPTION, val)?;
+        }
+        if let Some(ref val) = self.created_at {
+            ser.write_timestamp(&GLOSSARYITEM_MEMBER_CREATED_AT, val)?;
+        }
+        if let Some(ref val) = self.updated_at {
+            ser.write_timestamp(&GLOSSARYITEM_MEMBER_UPDATED_AT, val)?;
         }
         Ok(())
     }
@@ -81,6 +105,20 @@ impl crate::types::builders::GlossaryItemBuilder {
                         deser.read_null()?;
                     } else {
                         self.description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.created_at = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.updated_at = Some(deser.read_timestamp(member)?);
                     }
                 }
                 _ => {}

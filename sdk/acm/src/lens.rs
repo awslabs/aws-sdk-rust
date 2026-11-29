@@ -59,8 +59,48 @@ pub(crate) fn reflens_list_certificates_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_inventory_findings_output_output_next_token(
+    input: &crate::operation::list_inventory_findings::ListInventoryFindingsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_inventory_related_resources_output_output_next_token(
+    input: &crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_inventory_usages_output_output_next_token(
+    input: &crate::operation::list_inventory_usages::ListInventoryUsagesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_search_certificates_output_output_next_token(
     input: &crate::operation::search_certificates::SearchCertificatesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_search_inventory_output_output_next_token(
+    input: &crate::operation::search_inventory::SearchInventoryOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.next_token {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -111,9 +151,37 @@ pub(crate) fn lens_list_certificates_output_output_certificate_summary_list(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_inventory_findings_output_output_findings(
+    input: crate::operation::list_inventory_findings::ListInventoryFindingsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::InventoryFinding>> {
+    let input = input.findings;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_inventory_related_resources_output_output_related_resources(
+    input: crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::InventoryRelatedResource>> {
+    let input = input.related_resources;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_inventory_usages_output_output_usages(
+    input: crate::operation::list_inventory_usages::ListInventoryUsagesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::InventoryUsage>> {
+    let input = input.usages;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_search_certificates_output_output_results(
     input: crate::operation::search_certificates::SearchCertificatesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::CertificateSearchResult>> {
     let input = input.results?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_search_inventory_output_output_certificates(
+    input: crate::operation::search_inventory::SearchInventoryOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::InventoryCertificate>> {
+    let input = input.certificates;
     ::std::option::Option::Some(input)
 }

@@ -13,6 +13,7 @@
 /// # let lifecycledeleteafterevent = unimplemented!();
 /// match lifecycledeleteafterevent {
 ///     LifecycleDeleteAfterEvent::DeleteAfterCopy => { /* ... */ },
+///     LifecycleDeleteAfterEvent::DeleteAfterNextBackup => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -43,6 +44,8 @@
 pub enum LifecycleDeleteAfterEvent {
     #[allow(missing_docs)] // documentation missing in model
     DeleteAfterCopy,
+    #[allow(missing_docs)] // documentation missing in model
+    DeleteAfterNextBackup,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -51,6 +54,7 @@ impl ::std::convert::From<&str> for LifecycleDeleteAfterEvent {
     fn from(s: &str) -> Self {
         match s {
             "DELETE_AFTER_COPY" => LifecycleDeleteAfterEvent::DeleteAfterCopy,
+            "DELETE_AFTER_NEXT_BACKUP" => LifecycleDeleteAfterEvent::DeleteAfterNextBackup,
             other => LifecycleDeleteAfterEvent::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -67,12 +71,13 @@ impl LifecycleDeleteAfterEvent {
     pub fn as_str(&self) -> &str {
         match self {
             LifecycleDeleteAfterEvent::DeleteAfterCopy => "DELETE_AFTER_COPY",
+            LifecycleDeleteAfterEvent::DeleteAfterNextBackup => "DELETE_AFTER_NEXT_BACKUP",
             LifecycleDeleteAfterEvent::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["DELETE_AFTER_COPY"]
+        &["DELETE_AFTER_COPY", "DELETE_AFTER_NEXT_BACKUP"]
     }
 }
 impl ::std::convert::AsRef<str> for LifecycleDeleteAfterEvent {
@@ -96,6 +101,7 @@ impl ::std::fmt::Display for LifecycleDeleteAfterEvent {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             LifecycleDeleteAfterEvent::DeleteAfterCopy => write!(f, "DELETE_AFTER_COPY"),
+            LifecycleDeleteAfterEvent::DeleteAfterNextBackup => write!(f, "DELETE_AFTER_NEXT_BACKUP"),
             LifecycleDeleteAfterEvent::Unknown(value) => write!(f, "{value}"),
         }
     }

@@ -138,17 +138,49 @@ impl Client {
 
 mod accept_account_link_invitation;
 
+mod associate_account_models;
+
+mod associate_agent_enforced_policy;
+
 mod associate_connection_alias;
 
 mod associate_ip_groups;
 
+mod associate_workspace_agentic_connectors;
+
+mod associate_workspace_agentic_contexts;
+
 mod associate_workspace_application;
 
+mod associate_workspace_enforced_policy;
+
+mod associate_workspace_models;
+
 mod authorize_ip_rules;
+
+mod batch_get_agent_enforced_policy;
+
+mod batch_get_agent_runtime;
+
+mod batch_get_agentic_connector;
+
+mod batch_get_agentic_context_metadata;
+
+mod batch_get_agentic_persona_configuration;
+
+mod batch_get_model;
+
+mod batch_get_workspace_enforced_policy;
 
 mod copy_workspace_image;
 
 mod create_account_link_invitation;
+
+mod create_agent_enforced_policy;
+
+mod create_agentic_context;
+
+mod create_agentic_persona_configuration;
 
 mod create_connect_client_add_in;
 
@@ -163,6 +195,8 @@ mod create_tags;
 mod create_updated_workspace_image;
 
 mod create_workspace_bundle;
+
+mod create_workspace_enforced_policy;
 
 mod create_workspace_image;
 
@@ -199,6 +233,12 @@ pub mod customize;
 
 mod delete_account_link_invitation;
 
+mod delete_agent_enforced_policy;
+
+mod delete_agentic_context;
+
+mod delete_agentic_persona_configuration;
+
 mod delete_client_branding;
 
 mod delete_connect_client_add_in;
@@ -210,6 +250,8 @@ mod delete_ip_group;
 mod delete_tags;
 
 mod delete_workspace_bundle;
+
+mod delete_workspace_enforced_policy;
 
 mod delete_workspace_image;
 
@@ -265,13 +307,27 @@ mod describe_workspaces_pool_sessions;
 
 mod describe_workspaces_pools;
 
+mod disassociate_account_models;
+
 mod disassociate_connection_alias;
 
 mod disassociate_ip_groups;
 
+mod disassociate_workspace_agentic_connectors;
+
+mod disassociate_workspace_agentic_contexts;
+
 mod disassociate_workspace_application;
 
+mod disassociate_workspace_models;
+
 mod get_account_link;
+
+mod get_agentic_account_setup;
+
+mod get_agentic_context;
+
+mod get_agentic_workspace_configuration;
 
 mod import_client_branding;
 
@@ -281,7 +337,21 @@ mod import_workspace_image;
 
 mod list_account_links;
 
+mod list_account_models;
+
+mod list_agent_enforced_policies;
+
+mod list_agentic_connectors;
+
+mod list_agentic_contexts;
+
+mod list_agentic_persona_configurations;
+
 mod list_available_management_cidr_ranges;
+
+mod list_supported_models;
+
+mod list_workspace_enforced_policies;
 
 mod migrate_workspace;
 
@@ -319,6 +389,8 @@ mod restore_workspace;
 
 mod revoke_ip_rules;
 
+mod start_agentic_account_setup;
+
 mod start_workspaces;
 
 mod start_workspaces_pool;
@@ -332,6 +404,8 @@ mod terminate_workspaces;
 mod terminate_workspaces_pool;
 
 mod terminate_workspaces_pool_session;
+
+mod update_agentic_connector_activation_status;
 
 mod update_connect_client_add_in;
 

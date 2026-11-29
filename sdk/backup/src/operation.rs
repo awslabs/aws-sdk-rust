@@ -25,6 +25,9 @@ pub mod create_framework;
 /// Types for the `CreateLegalHold` operation.
 pub mod create_legal_hold;
 
+/// Types for the `CreateLocalBackupVault` operation.
+pub mod create_local_backup_vault;
+
 /// Types for the `CreateLogicallyAirGappedBackupVault` operation.
 pub mod create_logically_air_gapped_backup_vault;
 

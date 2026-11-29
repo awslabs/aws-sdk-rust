@@ -137,6 +137,16 @@ static BACKUPRULE_MEMBER_SCAN_ACTIONS: ::aws_smithy_schema::Schema<'static> = ::
     13,
 )
 .with_list_member(&BACKUPRULE_MEMBER_SCAN_ACTIONS_MEMBER);
+static BACKUPRULE_MEMBER_LOCAL_BACKUP_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.backup#BackupRule$LocalBackupConfiguration",
+        "com.amazonaws.backup",
+        "BackupRule",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "LocalBackupConfiguration",
+    14,
+);
 static BACKUPRULE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.backup#BackupRule", "com.amazonaws.backup", "BackupRule"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -155,6 +165,7 @@ static BACKUPRULE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
         &BACKUPRULE_MEMBER_SCHEDULE_EXPRESSION_TIMEZONE,
         &BACKUPRULE_MEMBER_INDEX_ACTIONS,
         &BACKUPRULE_MEMBER_SCAN_ACTIONS,
+        &BACKUPRULE_MEMBER_LOCAL_BACKUP_CONFIGURATION,
     ],
 );
 impl crate::types::BackupRule {
@@ -247,6 +258,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::BackupRule
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.local_backup_configuration {
+            ser.write_struct(&BACKUPRULE_MEMBER_LOCAL_BACKUP_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -374,6 +388,13 @@ impl crate::types::builders::BackupRuleBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(14) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.local_backup_configuration = Some(crate::types::LocalBackupConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

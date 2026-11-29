@@ -6,7 +6,15 @@
 pub struct AccessDeniedException {
     #[allow(missing_docs)] // documentation missing in model
     pub message: ::std::string::String,
+    /// The error code associated with the access denial. Not always present.
+    pub error_code: ::std::option::Option<::std::string::String>,
     pub(crate) meta: ::aws_smithy_types::error::ErrorMetadata,
+}
+impl AccessDeniedException {
+    /// The error code associated with the access denial. Not always present.
+    pub fn error_code(&self) -> ::std::option::Option<&str> {
+        self.error_code.as_deref()
+    }
 }
 impl AccessDeniedException {
     /// Returns the error message.
@@ -47,6 +55,7 @@ impl AccessDeniedException {
 #[non_exhaustive]
 pub struct AccessDeniedExceptionBuilder {
     pub(crate) message: ::std::option::Option<::std::string::String>,
+    pub(crate) error_code: ::std::option::Option<::std::string::String>,
     meta: std::option::Option<::aws_smithy_types::error::ErrorMetadata>,
 }
 impl AccessDeniedExceptionBuilder {
@@ -64,6 +73,20 @@ impl AccessDeniedExceptionBuilder {
     #[allow(missing_docs)] // documentation missing in model
     pub fn get_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.message
+    }
+    /// The error code associated with the access denial. Not always present.
+    pub fn error_code(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.error_code = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// The error code associated with the access denial. Not always present.
+    pub fn set_error_code(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.error_code = input;
+        self
+    }
+    /// The error code associated with the access denial. Not always present.
+    pub fn get_error_code(&self) -> &::std::option::Option<::std::string::String> {
+        &self.error_code
     }
     /// Sets error metadata
     pub fn meta(mut self, meta: ::aws_smithy_types::error::ErrorMetadata) -> Self {
@@ -87,6 +110,7 @@ impl AccessDeniedExceptionBuilder {
                     "message was not specified but it is required when building AccessDeniedException",
                 )
             })?,
+            error_code: self.error_code,
             meta: self.meta.unwrap_or_default(),
         })
     }

@@ -5,11 +5,15 @@ pub use crate::types::_root_directory::RootDirectory;
 
 pub use crate::types::_life_cycle_state::LifeCycleState;
 
+pub use crate::types::_network_origin::NetworkOrigin;
+
 pub use crate::types::_ip_address_type::IpAddressType;
 
 pub use crate::types::_tag::Tag;
 
 pub use crate::types::_creation_permissions::CreationPermissions;
+
+pub use crate::types::_mount_session_endpoint::MountSessionEndpoint;
 
 pub use crate::types::_import_data_rule::ImportDataRule;
 
@@ -40,6 +44,10 @@ mod _list_access_points_description;
 mod _list_file_systems_description;
 
 mod _list_mount_targets_description;
+
+mod _mount_session_endpoint;
+
+mod _network_origin;
 
 mod _posix_user;
 

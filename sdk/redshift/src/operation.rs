@@ -325,6 +325,9 @@ pub mod get_resource_policy;
 /// Types for the `ListRecommendations` operation.
 pub mod list_recommendations;
 
+/// Types for the `ModifyAccountAttributes` operation.
+pub mod modify_account_attributes;
+
 /// Types for the `ModifyAquaConfiguration` operation.
 pub mod modify_aqua_configuration;
 

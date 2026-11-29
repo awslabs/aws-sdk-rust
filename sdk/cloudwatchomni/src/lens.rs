@@ -49,6 +49,16 @@ pub(crate) fn reflens_list_alerts_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_anomalies_output_output_next_token(
+    input: &crate::operation::list_anomalies::ListAnomaliesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_domain_access_grants_for_organization_output_output_next_token(
     input: &crate::operation::list_domain_access_grants_for_organization::ListDomainAccessGrantsForOrganizationOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -69,6 +79,26 @@ pub(crate) fn reflens_list_domains_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_experiment_runs_output_output_next_token(
+    input: &crate::operation::list_experiment_runs::ListExperimentRunsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_experiments_output_output_next_token(
+    input: &crate::operation::list_experiments::ListExperimentsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_integrations_output_output_next_token(
     input: &crate::operation::list_integrations::ListIntegrationsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -79,8 +109,38 @@ pub(crate) fn reflens_list_integrations_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_lookups_output_output_next_token(
+    input: &crate::operation::list_lookups::ListLookupsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_observations_output_output_next_token(
+    input: &crate::operation::list_observations::ListObservationsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_omni_dashboards_output_output_next_token(
     input: &crate::operation::list_omni_dashboards::ListOmniDashboardsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_omni_slos_output_output_next_token(
+    input: &crate::operation::list_omni_slos::ListOmniSlosOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.next_token {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -184,6 +244,13 @@ pub(crate) fn lens_list_alerts_output_output_items(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_anomalies_output_output_items(
+    input: crate::operation::list_anomalies::ListAnomaliesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::Anomaly>> {
+    let input = input.items;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_domain_access_grants_for_organization_output_output_items(
     input: crate::operation::list_domain_access_grants_for_organization::ListDomainAccessGrantsForOrganizationOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::OrganizationAccessGrantSummary>> {
@@ -198,6 +265,20 @@ pub(crate) fn lens_list_domains_output_output_items(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_experiment_runs_output_output_items(
+    input: crate::operation::list_experiment_runs::ListExperimentRunsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::ExperimentRunSummary>> {
+    let input = input.items;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_experiments_output_output_items(
+    input: crate::operation::list_experiments::ListExperimentsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::ExperimentSummary>> {
+    let input = input.items;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_integrations_output_output_items(
     input: crate::operation::list_integrations::ListIntegrationsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::Integration>> {
@@ -205,9 +286,30 @@ pub(crate) fn lens_list_integrations_output_output_items(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_lookups_output_output_items(
+    input: crate::operation::list_lookups::ListLookupsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::LookupSummary>> {
+    let input = input.items;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_observations_output_output_items(
+    input: crate::operation::list_observations::ListObservationsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::Observation>> {
+    let input = input.items;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_omni_dashboards_output_output_items(
     input: crate::operation::list_omni_dashboards::ListOmniDashboardsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::OmniDashboardSummary>> {
+    let input = input.items;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_omni_slos_output_output_items(
+    input: crate::operation::list_omni_slos::ListOmniSlosOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::OmniSloSummary>> {
     let input = input.items;
     ::std::option::Option::Some(input)
 }

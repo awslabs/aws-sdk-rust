@@ -68,34 +68,8 @@ pub fn de_secondary_interface_attachment(
                 builder = builder.set_device_index(var_4);
             }
             ,
-            s if s.matches("instanceId") /* InstanceId com.amazonaws.ec2#SecondaryInterfaceAttachment$InstanceId */ =>  {
+            s if s.matches("enaQueueCount") /* EnaQueueCount com.amazonaws.ec2#SecondaryInterfaceAttachment$EnaQueueCount */ =>  {
                 let var_5 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_instance_id(var_5);
-            }
-            ,
-            s if s.matches("instanceOwnerId") /* InstanceOwnerId com.amazonaws.ec2#SecondaryInterfaceAttachment$InstanceOwnerId */ =>  {
-                let var_6 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_instance_owner_id(var_6);
-            }
-            ,
-            s if s.matches("networkCardIndex") /* NetworkCardIndex com.amazonaws.ec2#SecondaryInterfaceAttachment$NetworkCardIndex */ =>  {
-                let var_7 =
                     Some(
                          {
                             <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -106,11 +80,52 @@ pub fn de_secondary_interface_attachment(
                         ?
                     )
                 ;
-                builder = builder.set_network_card_index(var_7);
+                builder = builder.set_ena_queue_count(var_5);
+            }
+            ,
+            s if s.matches("instanceId") /* InstanceId com.amazonaws.ec2#SecondaryInterfaceAttachment$InstanceId */ =>  {
+                let var_6 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_instance_id(var_6);
+            }
+            ,
+            s if s.matches("instanceOwnerId") /* InstanceOwnerId com.amazonaws.ec2#SecondaryInterfaceAttachment$InstanceOwnerId */ =>  {
+                let var_7 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_instance_owner_id(var_7);
+            }
+            ,
+            s if s.matches("networkCardIndex") /* NetworkCardIndex com.amazonaws.ec2#SecondaryInterfaceAttachment$NetworkCardIndex */ =>  {
+                let var_8 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#Integer`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_network_card_index(var_8);
             }
             ,
             s if s.matches("status") /* Status com.amazonaws.ec2#SecondaryInterfaceAttachment$Status */ =>  {
-                let var_8 =
+                let var_9 =
                     Some(
                         Result::<crate::types::AttachmentStatus, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::AttachmentStatus::from(
@@ -120,7 +135,7 @@ pub fn de_secondary_interface_attachment(
                         ?
                     )
                 ;
-                builder = builder.set_status(var_8);
+                builder = builder.set_status(var_9);
             }
             ,
             _ => {}

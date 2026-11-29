@@ -13,6 +13,9 @@ pub(crate) fn de_conflict_exception_cbor_err(
             "message" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_message(Some(decoder.string()?))))?
             }
+            "ResourceId" => {
+                ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_resource_id(Some(decoder.string()?))))?
+            }
             _ => {
                 decoder.skip()?;
                 builder

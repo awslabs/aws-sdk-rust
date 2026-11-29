@@ -8,6 +8,10 @@ pub struct PutDataCatalogExportConfigurationOutput {
     pub s3_tables_configuration: ::std::option::Option<crate::types::S3TablesConfiguration>,
     /// <p>The export setting for asset metadata.</p>
     pub assets: ::std::option::Option<crate::types::AssetsExport>,
+    /// <p>The export setting for lineage events.</p>
+    pub lineage: ::std::option::Option<crate::types::LineageExport>,
+    /// <p>The export setting for data quality results.</p>
+    pub data_quality: ::std::option::Option<crate::types::DataQualityExport>,
     _request_id: Option<String>,
 }
 impl PutDataCatalogExportConfigurationOutput {
@@ -18,6 +22,14 @@ impl PutDataCatalogExportConfigurationOutput {
     /// <p>The export setting for asset metadata.</p>
     pub fn assets(&self) -> ::std::option::Option<&crate::types::AssetsExport> {
         self.assets.as_ref()
+    }
+    /// <p>The export setting for lineage events.</p>
+    pub fn lineage(&self) -> ::std::option::Option<&crate::types::LineageExport> {
+        self.lineage.as_ref()
+    }
+    /// <p>The export setting for data quality results.</p>
+    pub fn data_quality(&self) -> ::std::option::Option<&crate::types::DataQualityExport> {
+        self.data_quality.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for PutDataCatalogExportConfigurationOutput {
@@ -38,6 +50,8 @@ impl PutDataCatalogExportConfigurationOutput {
 pub struct PutDataCatalogExportConfigurationOutputBuilder {
     pub(crate) s3_tables_configuration: ::std::option::Option<crate::types::S3TablesConfiguration>,
     pub(crate) assets: ::std::option::Option<crate::types::AssetsExport>,
+    pub(crate) lineage: ::std::option::Option<crate::types::LineageExport>,
+    pub(crate) data_quality: ::std::option::Option<crate::types::DataQualityExport>,
     _request_id: Option<String>,
 }
 impl PutDataCatalogExportConfigurationOutputBuilder {
@@ -69,6 +83,34 @@ impl PutDataCatalogExportConfigurationOutputBuilder {
     pub fn get_assets(&self) -> &::std::option::Option<crate::types::AssetsExport> {
         &self.assets
     }
+    /// <p>The export setting for lineage events.</p>
+    pub fn lineage(mut self, input: crate::types::LineageExport) -> Self {
+        self.lineage = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The export setting for lineage events.</p>
+    pub fn set_lineage(mut self, input: ::std::option::Option<crate::types::LineageExport>) -> Self {
+        self.lineage = input;
+        self
+    }
+    /// <p>The export setting for lineage events.</p>
+    pub fn get_lineage(&self) -> &::std::option::Option<crate::types::LineageExport> {
+        &self.lineage
+    }
+    /// <p>The export setting for data quality results.</p>
+    pub fn data_quality(mut self, input: crate::types::DataQualityExport) -> Self {
+        self.data_quality = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The export setting for data quality results.</p>
+    pub fn set_data_quality(mut self, input: ::std::option::Option<crate::types::DataQualityExport>) -> Self {
+        self.data_quality = input;
+        self
+    }
+    /// <p>The export setting for data quality results.</p>
+    pub fn get_data_quality(&self) -> &::std::option::Option<crate::types::DataQualityExport> {
+        &self.data_quality
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -83,6 +125,8 @@ impl PutDataCatalogExportConfigurationOutputBuilder {
         crate::operation::put_data_catalog_export_configuration::PutDataCatalogExportConfigurationOutput {
             s3_tables_configuration: self.s3_tables_configuration,
             assets: self.assets,
+            lineage: self.lineage,
+            data_quality: self.data_quality,
             _request_id: self._request_id,
         }
     }

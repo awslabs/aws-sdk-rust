@@ -151,6 +151,10 @@ pub(crate) mod shape_get_workgroup_input_input;
 
 pub(crate) mod shape_get_workgroup_output_output;
 
+pub(crate) mod shape_identity_configuration;
+
+pub(crate) mod shape_identity_federation_setting;
+
 pub(crate) mod shape_insufficient_capacity_exception;
 
 pub(crate) mod shape_internal_server_exception;
@@ -272,6 +276,8 @@ pub(crate) mod shape_service_quota_exceeded_exception;
 pub(crate) mod shape_snapshot;
 
 pub(crate) mod shape_snapshot_copy_configuration;
+
+pub(crate) mod shape_system_roles_federation_setting;
 
 pub(crate) mod shape_table_restore_status;
 

@@ -135,6 +135,8 @@ pub use crate::types::_blueprint_run::BlueprintRun;
 
 pub use crate::types::_catalog::Catalog;
 
+pub use crate::types::_catalog_discovery_mode::CatalogDiscoveryMode;
+
 pub use crate::types::_catalog_import_status::CatalogImportStatus;
 
 pub use crate::types::_classifier::Classifier;
@@ -162,6 +164,10 @@ pub use crate::types::_data_catalog_encryption_settings::DataCatalogEncryptionSe
 pub use crate::types::_s3_tables_configuration_result::S3TablesConfigurationResult;
 
 pub use crate::types::_assets_export_result::AssetsExportResult;
+
+pub use crate::types::_lineage_export_result::LineageExportResult;
+
+pub use crate::types::_data_quality_export_result::DataQualityExportResult;
 
 pub use crate::types::_data_quality_model_status::DataQualityModelStatus;
 
@@ -221,6 +227,8 @@ pub use crate::types::_session_endpoint::SessionEndpoint;
 
 pub use crate::types::_statement::Statement;
 
+pub use crate::types::_system_table_encryption_configuration::SystemTableEncryptionConfiguration;
+
 pub use crate::types::_table::Table;
 
 pub use crate::types::_table_optimizer::TableOptimizer;
@@ -260,6 +268,10 @@ pub use crate::types::_data_quality_telemetry::DataQualityTelemetry;
 pub use crate::types::_s3_tables_configuration::S3TablesConfiguration;
 
 pub use crate::types::_assets_export::AssetsExport;
+
+pub use crate::types::_lineage_export::LineageExport;
+
+pub use crate::types::_data_quality_export::DataQualityExport;
 
 pub use crate::types::_inclusion_annotation_value::InclusionAnnotationValue;
 
@@ -479,6 +491,8 @@ pub use crate::types::_blueprint_run_state::BlueprintRunState;
 
 pub use crate::types::_catalog_properties_output::CatalogPropertiesOutput;
 
+pub use crate::types::_catalog_discovery_error::CatalogDiscoveryError;
+
 pub use crate::types::_grok_classifier::GrokClassifier;
 
 pub use crate::types::_xml_classifier::XmlClassifier;
@@ -536,6 +550,10 @@ pub use crate::types::_data_quality_observation::DataQualityObservation;
 pub use crate::types::_auto_upgrade_metadata::AutoUpgradeMetadata;
 
 pub use crate::types::_job_run_state::JobRunState;
+
+pub use crate::types::_lineage_node_reference::LineageNodeReference;
+
+pub use crate::types::_lineage_form::LineageForm;
 
 pub use crate::types::_mapping_entry::MappingEntry;
 
@@ -691,6 +709,8 @@ pub use crate::types::_column_statistics_error::ColumnStatisticsError;
 
 pub use crate::types::_update_iceberg_input::UpdateIcebergInput;
 
+pub use crate::types::_sync_configuration::SyncConfiguration;
+
 pub use crate::types::_data_lake_access_properties::DataLakeAccessProperties;
 
 pub use crate::types::_iceberg_optimization_properties::IcebergOptimizationProperties;
@@ -702,6 +722,8 @@ pub use crate::types::_connection_property_key::ConnectionPropertyKey;
 pub use crate::types::_authentication_type::AuthenticationType;
 
 pub use crate::types::_o_auth2_properties_input::OAuth2PropertiesInput;
+
+pub use crate::types::_credential_broker_properties::CredentialBrokerProperties;
 
 pub use crate::types::_basic_authentication_credentials::BasicAuthenticationCredentials;
 
@@ -720,6 +742,8 @@ pub use crate::types::_delta_target::DeltaTarget;
 pub use crate::types::_iceberg_target::IcebergTarget;
 
 pub use crate::types::_hudi_target::HudiTarget;
+
+pub use crate::types::_lineage_target::LineageTarget;
 
 pub use crate::types::_result_type_enum::ResultTypeEnum;
 
@@ -1031,6 +1055,10 @@ pub use crate::types::_sort::Sort;
 
 pub use crate::types::_update_iceberg_table_input::UpdateIcebergTableInput;
 
+pub use crate::types::_assets_sync_configuration::AssetsSyncConfiguration;
+
+pub use crate::types::_lineage_sync_configuration::LineageSyncConfiguration;
+
 pub use crate::types::_data_lake_principal::DataLakePrincipal;
 
 pub use crate::types::_o_auth2_grant_type::OAuth2GrantType;
@@ -1185,6 +1213,10 @@ pub use crate::types::_other_metadata_value_list_item::OtherMetadataValueListIte
 
 pub use crate::types::_content_type::ContentType;
 
+pub use crate::types::_sync_status::SyncStatus;
+
+pub use crate::types::_managed_crawler_details::ManagedCrawlerDetails;
+
 pub use crate::types::_jdbc_metadata_entry::JdbcMetadataEntry;
 
 pub use crate::types::_glue_schema::GlueSchema;
@@ -1242,6 +1274,8 @@ pub use crate::types::_job_node_details::JobNodeDetails;
 pub use crate::types::_crawler_node_details::CrawlerNodeDetails;
 
 pub use crate::types::_iceberg_table_update::IcebergTableUpdate;
+
+pub use crate::types::_crawler_provisioning_status::CrawlerProvisioningStatus;
 
 pub use crate::types::_jdbc_data_type::JdbcDataType;
 
@@ -1327,6 +1361,8 @@ mod _assets_export;
 
 mod _assets_export_result;
 
+mod _assets_sync_configuration;
+
 mod _athena_connector_source;
 
 mod _audit_context;
@@ -1392,6 +1428,10 @@ mod _capabilities;
 mod _catalog;
 
 mod _catalog_delta_source;
+
+mod _catalog_discovery_error;
+
+mod _catalog_discovery_mode;
 
 mod _catalog_encryption_mode;
 
@@ -1539,6 +1579,8 @@ mod _crawler_metrics;
 
 mod _crawler_node_details;
 
+mod _crawler_provisioning_status;
+
 mod _crawler_state;
 
 mod _crawler_targets;
@@ -1554,6 +1596,8 @@ mod _create_iceberg_table_input;
 mod _create_json_classifier_request;
 
 mod _create_xml_classifier_request;
+
+mod _credential_broker_properties;
 
 mod _csv_classifier;
 
@@ -1614,6 +1658,10 @@ mod _data_quality_evaluation_config_trigger;
 mod _data_quality_evaluation_run_additional_run_options;
 
 mod _data_quality_evaluation_run_mode;
+
+mod _data_quality_export;
+
+mod _data_quality_export_result;
 
 mod _data_quality_glue_table;
 
@@ -2017,6 +2065,18 @@ mod _last_refresh_type;
 
 mod _lineage_configuration;
 
+mod _lineage_export;
+
+mod _lineage_export_result;
+
+mod _lineage_form;
+
+mod _lineage_node_reference;
+
+mod _lineage_sync_configuration;
+
+mod _lineage_target;
+
 mod _location;
 
 mod _logical;
@@ -2024,6 +2084,8 @@ mod _logical;
 mod _logical_operator;
 
 mod _long_column_statistics_data;
+
+mod _managed_crawler_details;
 
 mod _mapping;
 
@@ -2424,6 +2486,12 @@ mod _sub_object_source_type;
 mod _sub_object_statistics;
 
 mod _supported_dialect;
+
+mod _sync_configuration;
+
+mod _sync_status;
+
+mod _system_table_encryption_configuration;
 
 mod _table;
 

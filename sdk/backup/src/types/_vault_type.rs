@@ -13,6 +13,7 @@
 /// # let vaulttype = unimplemented!();
 /// match vaulttype {
 ///     VaultType::BackupVault => { /* ... */ },
+///     VaultType::LocalBackupVault => { /* ... */ },
 ///     VaultType::LogicallyAirGappedBackupVault => { /* ... */ },
 ///     VaultType::RestoreAccessBackupVault => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -46,6 +47,8 @@ pub enum VaultType {
     #[allow(missing_docs)] // documentation missing in model
     BackupVault,
     #[allow(missing_docs)] // documentation missing in model
+    LocalBackupVault,
+    #[allow(missing_docs)] // documentation missing in model
     LogicallyAirGappedBackupVault,
     #[allow(missing_docs)] // documentation missing in model
     RestoreAccessBackupVault,
@@ -57,6 +60,7 @@ impl ::std::convert::From<&str> for VaultType {
     fn from(s: &str) -> Self {
         match s {
             "BACKUP_VAULT" => VaultType::BackupVault,
+            "LOCAL_BACKUP_VAULT" => VaultType::LocalBackupVault,
             "LOGICALLY_AIR_GAPPED_BACKUP_VAULT" => VaultType::LogicallyAirGappedBackupVault,
             "RESTORE_ACCESS_BACKUP_VAULT" => VaultType::RestoreAccessBackupVault,
             other => VaultType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -75,6 +79,7 @@ impl VaultType {
     pub fn as_str(&self) -> &str {
         match self {
             VaultType::BackupVault => "BACKUP_VAULT",
+            VaultType::LocalBackupVault => "LOCAL_BACKUP_VAULT",
             VaultType::LogicallyAirGappedBackupVault => "LOGICALLY_AIR_GAPPED_BACKUP_VAULT",
             VaultType::RestoreAccessBackupVault => "RESTORE_ACCESS_BACKUP_VAULT",
             VaultType::Unknown(value) => value.as_str(),
@@ -82,7 +87,12 @@ impl VaultType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["BACKUP_VAULT", "LOGICALLY_AIR_GAPPED_BACKUP_VAULT", "RESTORE_ACCESS_BACKUP_VAULT"]
+        &[
+            "BACKUP_VAULT",
+            "LOCAL_BACKUP_VAULT",
+            "LOGICALLY_AIR_GAPPED_BACKUP_VAULT",
+            "RESTORE_ACCESS_BACKUP_VAULT",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for VaultType {
@@ -106,6 +116,7 @@ impl ::std::fmt::Display for VaultType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             VaultType::BackupVault => write!(f, "BACKUP_VAULT"),
+            VaultType::LocalBackupVault => write!(f, "LOCAL_BACKUP_VAULT"),
             VaultType::LogicallyAirGappedBackupVault => write!(f, "LOGICALLY_AIR_GAPPED_BACKUP_VAULT"),
             VaultType::RestoreAccessBackupVault => write!(f, "RESTORE_ACCESS_BACKUP_VAULT"),
             VaultType::Unknown(value) => write!(f, "{value}"),

@@ -39,6 +39,16 @@ static PUTATTACHMENTOUTPUT_MEMBER_ATTACHMENT_NAME: ::aws_smithy_schema::Schema<'
     "AttachmentName",
     3,
 );
+static PUTATTACHMENTOUTPUT_MEMBER_CONTENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.glue.synthetic#PutAttachmentOutput$Content",
+        "com.amazonaws.glue.synthetic",
+        "PutAttachmentOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "Content",
+    4,
+);
 static PUTATTACHMENTOUTPUT_MEMBER_FORM_TYPE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue.synthetic#PutAttachmentOutput$FormTypeId",
@@ -47,7 +57,7 @@ static PUTATTACHMENTOUTPUT_MEMBER_FORM_TYPE_ID: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "FormTypeId",
-    4,
+    5,
 );
 static PUTATTACHMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -61,6 +71,7 @@ static PUTATTACHMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &PUTATTACHMENTOUTPUT_MEMBER_ITERABLE_FORM_NAME,
         &PUTATTACHMENTOUTPUT_MEMBER_ITEM_ID,
         &PUTATTACHMENTOUTPUT_MEMBER_ATTACHMENT_NAME,
+        &PUTATTACHMENTOUTPUT_MEMBER_CONTENT,
         &PUTATTACHMENTOUTPUT_MEMBER_FORM_TYPE_ID,
     ],
 )
@@ -90,6 +101,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::put_at
         }
         if let Some(ref val) = self.attachment_name {
             ser.write_string(&PUTATTACHMENTOUTPUT_MEMBER_ATTACHMENT_NAME, val)?;
+        }
+        if let Some(ref val) = self.content {
+            ser.write_string(&PUTATTACHMENTOUTPUT_MEMBER_CONTENT, val)?;
         }
         if let Some(ref val) = self.form_type_id {
             ser.write_string(&PUTATTACHMENTOUTPUT_MEMBER_FORM_TYPE_ID, val)?;
@@ -140,6 +154,13 @@ impl crate::operation::put_attachment::builders::PutAttachmentOutputBuilder {
                     }
                 }
                 Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.content = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

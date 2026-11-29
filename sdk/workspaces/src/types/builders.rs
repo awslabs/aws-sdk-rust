@@ -3,6 +3,8 @@ pub use crate::types::_account_link::AccountLinkBuilder;
 
 pub use crate::types::_workspace_resource_association::WorkspaceResourceAssociationBuilder;
 
+pub use crate::types::_agent_enforced_policy_summary::AgentEnforcedPolicySummaryBuilder;
+
 pub use crate::types::_compute_type::ComputeTypeBuilder;
 
 pub use crate::types::_user_storage::UserStorageBuilder;
@@ -10,6 +12,8 @@ pub use crate::types::_user_storage::UserStorageBuilder;
 pub use crate::types::_root_storage::RootStorageBuilder;
 
 pub use crate::types::_workspace_bundle::WorkspaceBundleBuilder;
+
+pub use crate::types::_workspace_enforced_policy_summary::WorkspaceEnforcedPolicySummaryBuilder;
 
 pub use crate::types::_operating_system::OperatingSystemBuilder;
 
@@ -26,6 +30,12 @@ pub use crate::types::_work_space_application_deployment::WorkSpaceApplicationDe
 pub use crate::types::_default_client_branding_attributes::DefaultClientBrandingAttributesBuilder;
 
 pub use crate::types::_ios_client_branding_attributes::IosClientBrandingAttributesBuilder;
+
+pub use crate::types::_agentic_account_setup::AgenticAccountSetupBuilder;
+
+pub use crate::types::_agentic_context::AgenticContextBuilder;
+
+pub use crate::types::_agentic_workspace_configuration::AgenticWorkspaceConfigurationBuilder;
 
 pub use crate::types::_default_import_client_branding_attributes::DefaultImportClientBrandingAttributesBuilder;
 
@@ -51,11 +61,39 @@ pub use crate::types::_microsoft_entra_config::MicrosoftEntraConfigBuilder;
 
 pub use crate::types::_active_directory_config::ActiveDirectoryConfigBuilder;
 
+pub use crate::types::_agentic_connector::AgenticConnectorBuilder;
+
 pub use crate::types::_connection_alias_permission::ConnectionAliasPermissionBuilder;
 
 pub use crate::types::_association_state_reason::AssociationStateReasonBuilder;
 
 pub use crate::types::_ip_rule_item::IpRuleItemBuilder;
+
+pub use crate::types::_agent_enforced_policy::AgentEnforcedPolicyBuilder;
+
+pub use crate::types::_agent_enforced_policy_error::AgentEnforcedPolicyErrorBuilder;
+
+pub use crate::types::_agentic_connector_error::AgenticConnectorErrorBuilder;
+
+pub use crate::types::_agentic_context_metadata::AgenticContextMetadataBuilder;
+
+pub use crate::types::_agentic_context_error::AgenticContextErrorBuilder;
+
+pub use crate::types::_agentic_persona_configuration::AgenticPersonaConfigurationBuilder;
+
+pub use crate::types::_agentic_persona_configuration_error::AgenticPersonaConfigurationErrorBuilder;
+
+pub use crate::types::_agent_runtime::AgentRuntimeBuilder;
+
+pub use crate::types::_agent_runtime_error::AgentRuntimeErrorBuilder;
+
+pub use crate::types::_model::ModelBuilder;
+
+pub use crate::types::_model_error::ModelErrorBuilder;
+
+pub use crate::types::_workspace_enforced_policy::WorkspaceEnforcedPolicyBuilder;
+
+pub use crate::types::_workspace_enforced_policy_error::WorkspaceEnforcedPolicyErrorBuilder;
 
 pub use crate::types::_tag::TagBuilder;
 
@@ -111,6 +149,28 @@ pub use crate::types::_describe_workspaces_pools_filter::DescribeWorkspacesPools
 
 pub use crate::types::_workspaces_pool_session::WorkspacesPoolSessionBuilder;
 
+pub use crate::types::_workspace_agent_runtime::WorkspaceAgentRuntimeBuilder;
+
+pub use crate::types::_workspace_enforced_policy_association::WorkspaceEnforcedPolicyAssociationBuilder;
+
+pub use crate::types::_agent_enforced_policy_association::AgentEnforcedPolicyAssociationBuilder;
+
+pub use crate::types::_agentic_runtime_state::AgenticRuntimeStateBuilder;
+
+pub use crate::types::_account_model::AccountModelBuilder;
+
+pub use crate::types::_agent_enforced_policy_list_summary::AgentEnforcedPolicyListSummaryBuilder;
+
+pub use crate::types::_agentic_connector_summary::AgenticConnectorSummaryBuilder;
+
+pub use crate::types::_agentic_context_summary::AgenticContextSummaryBuilder;
+
+pub use crate::types::_agentic_persona_configuration_summary::AgenticPersonaConfigurationSummaryBuilder;
+
+pub use crate::types::_model_summary::ModelSummaryBuilder;
+
+pub use crate::types::_workspace_enforced_policy_list_summary::WorkspaceEnforcedPolicyListSummaryBuilder;
+
 pub use crate::types::_global_accelerator_for_directory::GlobalAcceleratorForDirectoryBuilder;
 
 pub use crate::types::_access_endpoint_config::AccessEndpointConfigBuilder;
@@ -129,6 +189,8 @@ pub use crate::types::_stop_request::StopRequestBuilder;
 
 pub use crate::types::_terminate_request::TerminateRequestBuilder;
 
+pub use crate::types::_agentic_connector_o_auth_config::AgenticConnectorOAuthConfigBuilder;
+
 pub use crate::types::_data_replication_settings::DataReplicationSettingsBuilder;
 
 pub use crate::types::_workspaces_pool_error::WorkspacesPoolErrorBuilder;
@@ -140,6 +202,12 @@ pub use crate::types::_idc_config::IdcConfigBuilder;
 pub use crate::types::_update_result::UpdateResultBuilder;
 
 pub use crate::types::_network_access_configuration::NetworkAccessConfigurationBuilder;
+
+pub use crate::types::_workspace_model::WorkspaceModelBuilder;
+
+pub use crate::types::_workspace_agentic_connector::WorkspaceAgenticConnectorBuilder;
+
+pub use crate::types::_workspace_agentic_context::WorkspaceAgenticContextBuilder;
 
 pub use crate::types::_user_setting::UserSettingBuilder;
 

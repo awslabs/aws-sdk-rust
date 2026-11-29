@@ -28,6 +28,22 @@ pub struct WorkspaceRequest {
     pub workspace_name: ::std::option::Option<::std::string::String>,
     /// <p>The IPv6 address for the WorkSpace.</p>
     pub ipv6_address: ::std::option::Option<::std::string::String>,
+    /// <p>The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.</p>
+    /// <p>The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.</p>
+    /// <p>The bundle must meet all of these requirements:</p>
+    /// <ul>
+    /// <li>
+    /// <p>It runs Windows Server 2025.</p></li>
+    /// <li>
+    /// <p>It uses the DCV (formerly WSP) protocol.</p></li>
+    /// <li>
+    /// <p>It isn't a Bring Your Own License or Bring Your Own Protocol bundle.</p></li>
+    /// <li>
+    /// <p>It doesn't use the Value, Standard, or Performance compute type.</p></li>
+    /// </ul>
+    /// <p>If the persona configuration isn't found or your account can't use it, the request is listed in <code>FailedRequests</code> with the error code <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An unsupported bundle is also listed in <code>FailedRequests</code>, and the WorkSpace isn't created.</p>
+    /// <p>A WorkSpace that you create with a persona configuration has the <code>AGENTIC</code> category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the <code>ERROR</code> state with the error code <code>AgenticConfiguration.PersonaNotFound</code>.</p>
+    pub agentic_persona_configuration_id: ::std::option::Option<::std::string::String>,
 }
 impl WorkspaceRequest {
     /// <p>The identifier of the Directory Service directory for the WorkSpace. You can use <code>DescribeWorkspaceDirectories</code> to list the available directories.</p>
@@ -79,6 +95,24 @@ impl WorkspaceRequest {
     pub fn ipv6_address(&self) -> ::std::option::Option<&str> {
         self.ipv6_address.as_deref()
     }
+    /// <p>The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.</p>
+    /// <p>The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.</p>
+    /// <p>The bundle must meet all of these requirements:</p>
+    /// <ul>
+    /// <li>
+    /// <p>It runs Windows Server 2025.</p></li>
+    /// <li>
+    /// <p>It uses the DCV (formerly WSP) protocol.</p></li>
+    /// <li>
+    /// <p>It isn't a Bring Your Own License or Bring Your Own Protocol bundle.</p></li>
+    /// <li>
+    /// <p>It doesn't use the Value, Standard, or Performance compute type.</p></li>
+    /// </ul>
+    /// <p>If the persona configuration isn't found or your account can't use it, the request is listed in <code>FailedRequests</code> with the error code <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An unsupported bundle is also listed in <code>FailedRequests</code>, and the WorkSpace isn't created.</p>
+    /// <p>A WorkSpace that you create with a persona configuration has the <code>AGENTIC</code> category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the <code>ERROR</code> state with the error code <code>AgenticConfiguration.PersonaNotFound</code>.</p>
+    pub fn agentic_persona_configuration_id(&self) -> ::std::option::Option<&str> {
+        self.agentic_persona_configuration_id.as_deref()
+    }
 }
 impl WorkspaceRequest {
     /// Creates a new builder-style object to manufacture [`WorkspaceRequest`](crate::types::WorkspaceRequest).
@@ -101,6 +135,7 @@ pub struct WorkspaceRequestBuilder {
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     pub(crate) workspace_name: ::std::option::Option<::std::string::String>,
     pub(crate) ipv6_address: ::std::option::Option<::std::string::String>,
+    pub(crate) agentic_persona_configuration_id: ::std::option::Option<::std::string::String>,
 }
 impl WorkspaceRequestBuilder {
     /// <p>The identifier of the Directory Service directory for the WorkSpace. You can use <code>DescribeWorkspaceDirectories</code> to list the available directories.</p>
@@ -264,6 +299,62 @@ impl WorkspaceRequestBuilder {
     pub fn get_ipv6_address(&self) -> &::std::option::Option<::std::string::String> {
         &self.ipv6_address
     }
+    /// <p>The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.</p>
+    /// <p>The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.</p>
+    /// <p>The bundle must meet all of these requirements:</p>
+    /// <ul>
+    /// <li>
+    /// <p>It runs Windows Server 2025.</p></li>
+    /// <li>
+    /// <p>It uses the DCV (formerly WSP) protocol.</p></li>
+    /// <li>
+    /// <p>It isn't a Bring Your Own License or Bring Your Own Protocol bundle.</p></li>
+    /// <li>
+    /// <p>It doesn't use the Value, Standard, or Performance compute type.</p></li>
+    /// </ul>
+    /// <p>If the persona configuration isn't found or your account can't use it, the request is listed in <code>FailedRequests</code> with the error code <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An unsupported bundle is also listed in <code>FailedRequests</code>, and the WorkSpace isn't created.</p>
+    /// <p>A WorkSpace that you create with a persona configuration has the <code>AGENTIC</code> category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the <code>ERROR</code> state with the error code <code>AgenticConfiguration.PersonaNotFound</code>.</p>
+    pub fn agentic_persona_configuration_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.agentic_persona_configuration_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.</p>
+    /// <p>The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.</p>
+    /// <p>The bundle must meet all of these requirements:</p>
+    /// <ul>
+    /// <li>
+    /// <p>It runs Windows Server 2025.</p></li>
+    /// <li>
+    /// <p>It uses the DCV (formerly WSP) protocol.</p></li>
+    /// <li>
+    /// <p>It isn't a Bring Your Own License or Bring Your Own Protocol bundle.</p></li>
+    /// <li>
+    /// <p>It doesn't use the Value, Standard, or Performance compute type.</p></li>
+    /// </ul>
+    /// <p>If the persona configuration isn't found or your account can't use it, the request is listed in <code>FailedRequests</code> with the error code <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An unsupported bundle is also listed in <code>FailedRequests</code>, and the WorkSpace isn't created.</p>
+    /// <p>A WorkSpace that you create with a persona configuration has the <code>AGENTIC</code> category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the <code>ERROR</code> state with the error code <code>AgenticConfiguration.PersonaNotFound</code>.</p>
+    pub fn set_agentic_persona_configuration_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.agentic_persona_configuration_id = input;
+        self
+    }
+    /// <p>The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.</p>
+    /// <p>The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.</p>
+    /// <p>The bundle must meet all of these requirements:</p>
+    /// <ul>
+    /// <li>
+    /// <p>It runs Windows Server 2025.</p></li>
+    /// <li>
+    /// <p>It uses the DCV (formerly WSP) protocol.</p></li>
+    /// <li>
+    /// <p>It isn't a Bring Your Own License or Bring Your Own Protocol bundle.</p></li>
+    /// <li>
+    /// <p>It doesn't use the Value, Standard, or Performance compute type.</p></li>
+    /// </ul>
+    /// <p>If the persona configuration isn't found or your account can't use it, the request is listed in <code>FailedRequests</code> with the error code <code>AgenticWorkspaceInvalidPersona</code>, and the WorkSpace isn't created. An unsupported bundle is also listed in <code>FailedRequests</code>, and the WorkSpace isn't created.</p>
+    /// <p>A WorkSpace that you create with a persona configuration has the <code>AGENTIC</code> category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the <code>ERROR</code> state with the error code <code>AgenticConfiguration.PersonaNotFound</code>.</p>
+    pub fn get_agentic_persona_configuration_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.agentic_persona_configuration_id
+    }
     /// Consumes the builder and constructs a [`WorkspaceRequest`](crate::types::WorkspaceRequest).
     /// This method will fail if any of the following fields are not set:
     /// - [`directory_id`](crate::types::builders::WorkspaceRequestBuilder::directory_id)
@@ -296,6 +387,7 @@ impl WorkspaceRequestBuilder {
             tags: self.tags,
             workspace_name: self.workspace_name,
             ipv6_address: self.ipv6_address,
+            agentic_persona_configuration_id: self.agentic_persona_configuration_id,
         })
     }
 }

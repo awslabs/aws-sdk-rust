@@ -13,8 +13,11 @@
 /// # let virtualclusterstate = unimplemented!();
 /// match virtualclusterstate {
 ///     VirtualClusterState::Arrested => { /* ... */ },
+///     VirtualClusterState::Bootstrapping => { /* ... */ },
 ///     VirtualClusterState::Running => { /* ... */ },
+///     VirtualClusterState::Submitted => { /* ... */ },
 ///     VirtualClusterState::Terminated => { /* ... */ },
+///     VirtualClusterState::TerminatedWithErrors => { /* ... */ },
 ///     VirtualClusterState::Terminating => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -47,9 +50,15 @@ pub enum VirtualClusterState {
     #[allow(missing_docs)] // documentation missing in model
     Arrested,
     #[allow(missing_docs)] // documentation missing in model
+    Bootstrapping,
+    #[allow(missing_docs)] // documentation missing in model
     Running,
     #[allow(missing_docs)] // documentation missing in model
+    Submitted,
+    #[allow(missing_docs)] // documentation missing in model
     Terminated,
+    #[allow(missing_docs)] // documentation missing in model
+    TerminatedWithErrors,
     #[allow(missing_docs)] // documentation missing in model
     Terminating,
     /// `Unknown` contains new variants that have been added since this code was generated.
@@ -60,8 +69,11 @@ impl ::std::convert::From<&str> for VirtualClusterState {
     fn from(s: &str) -> Self {
         match s {
             "ARRESTED" => VirtualClusterState::Arrested,
+            "BOOTSTRAPPING" => VirtualClusterState::Bootstrapping,
             "RUNNING" => VirtualClusterState::Running,
+            "SUBMITTED" => VirtualClusterState::Submitted,
             "TERMINATED" => VirtualClusterState::Terminated,
+            "TERMINATED_WITH_ERRORS" => VirtualClusterState::TerminatedWithErrors,
             "TERMINATING" => VirtualClusterState::Terminating,
             other => VirtualClusterState::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -79,15 +91,26 @@ impl VirtualClusterState {
     pub fn as_str(&self) -> &str {
         match self {
             VirtualClusterState::Arrested => "ARRESTED",
+            VirtualClusterState::Bootstrapping => "BOOTSTRAPPING",
             VirtualClusterState::Running => "RUNNING",
+            VirtualClusterState::Submitted => "SUBMITTED",
             VirtualClusterState::Terminated => "TERMINATED",
+            VirtualClusterState::TerminatedWithErrors => "TERMINATED_WITH_ERRORS",
             VirtualClusterState::Terminating => "TERMINATING",
             VirtualClusterState::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ARRESTED", "RUNNING", "TERMINATED", "TERMINATING"]
+        &[
+            "ARRESTED",
+            "BOOTSTRAPPING",
+            "RUNNING",
+            "SUBMITTED",
+            "TERMINATED",
+            "TERMINATED_WITH_ERRORS",
+            "TERMINATING",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for VirtualClusterState {
@@ -111,8 +134,11 @@ impl ::std::fmt::Display for VirtualClusterState {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             VirtualClusterState::Arrested => write!(f, "ARRESTED"),
+            VirtualClusterState::Bootstrapping => write!(f, "BOOTSTRAPPING"),
             VirtualClusterState::Running => write!(f, "RUNNING"),
+            VirtualClusterState::Submitted => write!(f, "SUBMITTED"),
             VirtualClusterState::Terminated => write!(f, "TERMINATED"),
+            VirtualClusterState::TerminatedWithErrors => write!(f, "TERMINATED_WITH_ERRORS"),
             VirtualClusterState::Terminating => write!(f, "TERMINATING"),
             VirtualClusterState::Unknown(value) => write!(f, "{value}"),
         }

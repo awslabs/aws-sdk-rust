@@ -10,6 +10,10 @@ pub struct GlossaryTermItem {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The short description of the glossary term.</p>
     pub short_description: ::std::option::Option<::std::string::String>,
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl GlossaryTermItem {
     /// <p>The unique identifier of the glossary term.</p>
@@ -23,6 +27,14 @@ impl GlossaryTermItem {
     /// <p>The short description of the glossary term.</p>
     pub fn short_description(&self) -> ::std::option::Option<&str> {
         self.short_description.as_deref()
+    }
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.created_at.as_ref()
+    }
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub fn updated_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.updated_at.as_ref()
     }
 }
 impl GlossaryTermItem {
@@ -39,6 +51,8 @@ pub struct GlossaryTermItemBuilder {
     pub(crate) id: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) short_description: ::std::option::Option<::std::string::String>,
+    pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl GlossaryTermItemBuilder {
     /// <p>The unique identifier of the glossary term.</p>
@@ -83,12 +97,42 @@ impl GlossaryTermItemBuilder {
     pub fn get_short_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.short_description
     }
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.created_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.created_at = input;
+        self
+    }
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.created_at
+    }
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.updated_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.updated_at = input;
+        self
+    }
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.updated_at
+    }
     /// Consumes the builder and constructs a [`GlossaryTermItem`](crate::types::GlossaryTermItem).
     pub fn build(self) -> crate::types::GlossaryTermItem {
         crate::types::GlossaryTermItem {
             id: self.id,
             name: self.name,
             short_description: self.short_description,
+            created_at: self.created_at,
+            updated_at: self.updated_at,
         }
     }
 }

@@ -5,7 +5,7 @@
 pub struct GetSpaceCredentialsForOrganizationInput {
     /// Context for credential resolution.
     pub context: ::std::option::Option<crate::types::SpaceCredentialRequestContext>,
-    /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    /// Selects which member-account credential to return.
     pub credential_type: ::std::option::Option<crate::types::OrganizationCredentialType>,
 }
 impl GetSpaceCredentialsForOrganizationInput {
@@ -13,7 +13,7 @@ impl GetSpaceCredentialsForOrganizationInput {
     pub fn context(&self) -> ::std::option::Option<&crate::types::SpaceCredentialRequestContext> {
         self.context.as_ref()
     }
-    /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    /// Selects which member-account credential to return.
     pub fn credential_type(&self) -> ::std::option::Option<&crate::types::OrganizationCredentialType> {
         self.credential_type.as_ref()
     }
@@ -48,18 +48,18 @@ impl GetSpaceCredentialsForOrganizationInputBuilder {
     pub fn get_context(&self) -> &::std::option::Option<crate::types::SpaceCredentialRequestContext> {
         &self.context
     }
-    /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    /// Selects which member-account credential to return.
     /// This field is required.
     pub fn credential_type(mut self, input: crate::types::OrganizationCredentialType) -> Self {
         self.credential_type = ::std::option::Option::Some(input);
         self
     }
-    /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    /// Selects which member-account credential to return.
     pub fn set_credential_type(mut self, input: ::std::option::Option<crate::types::OrganizationCredentialType>) -> Self {
         self.credential_type = input;
         self
     }
-    /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    /// Selects which member-account credential to return.
     pub fn get_credential_type(&self) -> &::std::option::Option<crate::types::OrganizationCredentialType> {
         &self.credential_type
     }

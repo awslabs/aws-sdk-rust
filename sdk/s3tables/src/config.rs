@@ -146,6 +146,14 @@ impl Config {
     pub fn new(config: &::aws_types::sdk_config::SdkConfig) -> Self {
         Builder::from(config).build()
     }
+    /// Return a reference to the response_checksum_validation value contained in this config, if any.
+    pub fn response_checksum_validation(&self) -> ::std::option::Option<&crate::config::ResponseChecksumValidation> {
+        self.config.load::<crate::config::ResponseChecksumValidation>()
+    }
+    /// Return a reference to the request_checksum_calculation value contained in this config, if any.
+    pub fn request_checksum_calculation(&self) -> ::std::option::Option<&crate::config::RequestChecksumCalculation> {
+        self.config.load::<crate::config::RequestChecksumCalculation>()
+    }
     /// The signature version 4 service signing name to use in the credential scope when signing requests.
     ///
     /// The signing service may be overridden by the `Endpoint`, or by specifying a custom
@@ -216,6 +224,8 @@ impl Builder {
         builder.set_endpoint_url(config_bag.load::<::aws_types::endpoint_config::EndpointUrl>().map(|ty| ty.0.clone()));
         builder.set_use_dual_stack(config_bag.load::<::aws_types::endpoint_config::UseDualStack>().map(|ty| ty.0));
         builder.set_use_fips(config_bag.load::<::aws_types::endpoint_config::UseFips>().map(|ty| ty.0));
+        builder.set_response_checksum_validation(config_bag.load::<crate::config::ResponseChecksumValidation>().cloned());
+        builder.set_request_checksum_calculation(config_bag.load::<crate::config::RequestChecksumCalculation>().cloned());
         builder.set_region(config_bag.load::<crate::config::Region>().cloned());
         builder
     }
@@ -1236,6 +1246,36 @@ impl Builder {
         self.config.store_or_unset(use_fips.map(::aws_types::endpoint_config::UseFips));
         self
     }
+    /// Set the [`ResponseChecksumValidation`](crate::config::ResponseChecksumValidation)
+    /// to determine when checksum validation will be performed on response payloads.
+    pub fn response_checksum_validation(mut self, response_checksum_validation: crate::config::ResponseChecksumValidation) -> Self {
+        self.set_response_checksum_validation(::std::option::Option::Some(response_checksum_validation));
+        self
+    }
+    /// Set the [`ResponseChecksumValidation`](crate::config::ResponseChecksumValidation)
+    /// to determine when checksum validation will be performed on response payloads.
+    pub fn set_response_checksum_validation(
+        &mut self,
+        response_checksum_validation: ::std::option::Option<crate::config::ResponseChecksumValidation>,
+    ) -> &mut Self {
+        self.config.store_or_unset(response_checksum_validation);
+        self
+    }
+    /// Set the [`RequestChecksumCalculation`](crate::config::RequestChecksumCalculation)
+    /// to determine when a checksum will be calculated for request payloads.
+    pub fn request_checksum_calculation(mut self, request_checksum_calculation: crate::config::RequestChecksumCalculation) -> Self {
+        self.set_request_checksum_calculation(::std::option::Option::Some(request_checksum_calculation));
+        self
+    }
+    /// Set the [`RequestChecksumCalculation`](crate::config::RequestChecksumCalculation)
+    /// to determine when a checksum will be calculated for request payloads.
+    pub fn set_request_checksum_calculation(
+        &mut self,
+        request_checksum_calculation: ::std::option::Option<crate::config::RequestChecksumCalculation>,
+    ) -> &mut Self {
+        self.config.store_or_unset(request_checksum_calculation);
+        self
+    }
     /// Sets the AWS region to use when making requests.
     ///
     /// # Examples
@@ -1578,6 +1618,8 @@ impl From<&::aws_types::sdk_config::SdkConfig> for Builder {
         let mut builder = Builder::default();
         builder.set_credentials_provider(input.credentials_provider());
         builder = builder.region(input.region().cloned());
+        builder.set_request_checksum_calculation(input.request_checksum_calculation());
+        builder.set_response_checksum_validation(input.response_checksum_validation());
         builder.set_use_fips(input.use_fips());
         builder.set_use_dual_stack(input.use_dual_stack());
         if input.get_origin("endpoint_url").is_client_config() {
@@ -1708,6 +1750,10 @@ pub use ::aws_smithy_async::rt::sleep::SharedAsyncSleep;
 pub use ::aws_smithy_runtime_api::client::identity::SharedIdentityCache;
 
 pub use ::aws_smithy_runtime_api::client::interceptors::SharedInterceptor;
+
+pub use ::aws_smithy_types::checksum_config::ResponseChecksumValidation;
+
+pub use ::aws_smithy_types::checksum_config::RequestChecksumCalculation;
 
 pub use ::aws_types::region::Region;
 

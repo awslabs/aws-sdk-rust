@@ -21,6 +21,18 @@ static GLOSSARYTERMITEM_MEMBER_SHORT_DESCRIPTION: ::aws_smithy_schema::Schema<'s
     "ShortDescription",
     2,
 );
+static GLOSSARYTERMITEM_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#GlossaryTermItem$CreatedAt", "com.amazonaws.glue", "GlossaryTermItem"),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "CreatedAt",
+    3,
+);
+static GLOSSARYTERMITEM_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#GlossaryTermItem$UpdatedAt", "com.amazonaws.glue", "GlossaryTermItem"),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "UpdatedAt",
+    4,
+);
 static GLOSSARYTERMITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#GlossaryTermItem", "com.amazonaws.glue", "GlossaryTermItem"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -28,6 +40,8 @@ static GLOSSARYTERMITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &GLOSSARYTERMITEM_MEMBER_ID,
         &GLOSSARYTERMITEM_MEMBER_NAME,
         &GLOSSARYTERMITEM_MEMBER_SHORT_DESCRIPTION,
+        &GLOSSARYTERMITEM_MEMBER_CREATED_AT,
+        &GLOSSARYTERMITEM_MEMBER_UPDATED_AT,
     ],
 );
 impl crate::types::GlossaryTermItem {
@@ -52,6 +66,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::GlossaryTe
         }
         if let Some(ref val) = self.short_description {
             ser.write_string(&GLOSSARYTERMITEM_MEMBER_SHORT_DESCRIPTION, val)?;
+        }
+        if let Some(ref val) = self.created_at {
+            ser.write_timestamp(&GLOSSARYTERMITEM_MEMBER_CREATED_AT, val)?;
+        }
+        if let Some(ref val) = self.updated_at {
+            ser.write_timestamp(&GLOSSARYTERMITEM_MEMBER_UPDATED_AT, val)?;
         }
         Ok(())
     }
@@ -89,6 +109,20 @@ impl crate::types::builders::GlossaryTermItemBuilder {
                         deser.read_null()?;
                     } else {
                         self.short_description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.created_at = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.updated_at = Some(deser.read_timestamp(member)?);
                     }
                 }
                 _ => {}

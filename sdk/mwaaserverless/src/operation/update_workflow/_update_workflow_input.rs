@@ -25,6 +25,16 @@ pub struct UpdateWorkflowInput {
     pub environment: ::std::option::Option<crate::types::Environment>,
     /// <p>The trigger mode for the workflow execution.</p>
     pub trigger_mode: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p></li>
+    /// <li>
+    /// <p><code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p></li>
+    /// </ul><important>
+    /// <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p>
+    /// </important>
+    pub on_behalf_of: ::std::option::Option<crate::types::OnBehalfOfIdentity>,
 }
 impl UpdateWorkflowInput {
     /// <p>The Amazon Resource Name (ARN) of the workflow you want to update.</p>
@@ -69,6 +79,18 @@ impl UpdateWorkflowInput {
     pub fn trigger_mode(&self) -> ::std::option::Option<&str> {
         self.trigger_mode.as_deref()
     }
+    /// <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p></li>
+    /// <li>
+    /// <p><code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p></li>
+    /// </ul><important>
+    /// <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p>
+    /// </important>
+    pub fn on_behalf_of(&self) -> ::std::option::Option<&crate::types::OnBehalfOfIdentity> {
+        self.on_behalf_of.as_ref()
+    }
 }
 impl UpdateWorkflowInput {
     /// Creates a new builder-style object to manufacture [`UpdateWorkflowInput`](crate::operation::update_workflow::UpdateWorkflowInput).
@@ -91,6 +113,7 @@ pub struct UpdateWorkflowInputBuilder {
     pub(crate) network_configuration: ::std::option::Option<crate::types::NetworkConfiguration>,
     pub(crate) environment: ::std::option::Option<crate::types::Environment>,
     pub(crate) trigger_mode: ::std::option::Option<::std::string::String>,
+    pub(crate) on_behalf_of: ::std::option::Option<crate::types::OnBehalfOfIdentity>,
 }
 impl UpdateWorkflowInputBuilder {
     /// <p>The Amazon Resource Name (ARN) of the workflow you want to update.</p>
@@ -242,6 +265,44 @@ impl UpdateWorkflowInputBuilder {
     pub fn get_trigger_mode(&self) -> &::std::option::Option<::std::string::String> {
         &self.trigger_mode
     }
+    /// <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p></li>
+    /// <li>
+    /// <p><code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p></li>
+    /// </ul><important>
+    /// <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p>
+    /// </important>
+    pub fn on_behalf_of(mut self, input: crate::types::OnBehalfOfIdentity) -> Self {
+        self.on_behalf_of = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p></li>
+    /// <li>
+    /// <p><code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p></li>
+    /// </ul><important>
+    /// <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p>
+    /// </important>
+    pub fn set_on_behalf_of(mut self, input: ::std::option::Option<crate::types::OnBehalfOfIdentity>) -> Self {
+        self.on_behalf_of = input;
+        self
+    }
+    /// <p>Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>.</p></li>
+    /// <li>
+    /// <p><code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p></li>
+    /// </ul><important>
+    /// <p>If you don't specify this parameter, the new workflow version uses <code>EXECUTION_ROLE</code>, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify <code>ORIGIN_IDENTITY</code> again. Scheduled runs of the new version then carry the identity context from your update request.</p>
+    /// </important>
+    pub fn get_on_behalf_of(&self) -> &::std::option::Option<crate::types::OnBehalfOfIdentity> {
+        &self.on_behalf_of
+    }
     /// Consumes the builder and constructs a [`UpdateWorkflowInput`](crate::operation::update_workflow::UpdateWorkflowInput).
     pub fn build(
         self,
@@ -257,6 +318,7 @@ impl UpdateWorkflowInputBuilder {
             network_configuration: self.network_configuration,
             environment: self.environment,
             trigger_mode: self.trigger_mode,
+            on_behalf_of: self.on_behalf_of,
         })
     }
 }

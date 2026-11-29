@@ -9,6 +9,8 @@ pub struct DeleteAttachmentOutput {
     pub iterable_form_name: ::std::option::Option<::std::string::String>,
     /// <p>The identifier of the item within the iterable form, if applicable.</p>
     pub item_id: ::std::option::Option<::std::string::String>,
+    /// <p>The name of the attachment that was deleted.</p>
+    pub attachment_name: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl DeleteAttachmentOutput {
@@ -23,6 +25,10 @@ impl DeleteAttachmentOutput {
     /// <p>The identifier of the item within the iterable form, if applicable.</p>
     pub fn item_id(&self) -> ::std::option::Option<&str> {
         self.item_id.as_deref()
+    }
+    /// <p>The name of the attachment that was deleted.</p>
+    pub fn attachment_name(&self) -> ::std::option::Option<&str> {
+        self.attachment_name.as_deref()
     }
 }
 impl ::aws_types::request_id::RequestId for DeleteAttachmentOutput {
@@ -44,6 +50,7 @@ pub struct DeleteAttachmentOutputBuilder {
     pub(crate) asset_id: ::std::option::Option<::std::string::String>,
     pub(crate) iterable_form_name: ::std::option::Option<::std::string::String>,
     pub(crate) item_id: ::std::option::Option<::std::string::String>,
+    pub(crate) attachment_name: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl DeleteAttachmentOutputBuilder {
@@ -89,6 +96,20 @@ impl DeleteAttachmentOutputBuilder {
     pub fn get_item_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.item_id
     }
+    /// <p>The name of the attachment that was deleted.</p>
+    pub fn attachment_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.attachment_name = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The name of the attachment that was deleted.</p>
+    pub fn set_attachment_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.attachment_name = input;
+        self
+    }
+    /// <p>The name of the attachment that was deleted.</p>
+    pub fn get_attachment_name(&self) -> &::std::option::Option<::std::string::String> {
+        &self.attachment_name
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -104,6 +125,7 @@ impl DeleteAttachmentOutputBuilder {
             asset_id: self.asset_id,
             iterable_form_name: self.iterable_form_name,
             item_id: self.item_id,
+            attachment_name: self.attachment_name,
             _request_id: self._request_id,
         }
     }

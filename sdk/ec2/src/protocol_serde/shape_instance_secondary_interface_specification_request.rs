@@ -39,22 +39,56 @@ pub fn ser_instance_secondary_interface_specification_request(
         );
     }
     #[allow(unused_mut)]
-    let mut scope_12 = writer.prefix("SecondarySubnetId");
-    if let Some(var_13) = &input.secondary_subnet_id {
-        scope_12.string(var_13);
+    let mut scope_12 = writer.prefix("Ipv6Address");
+    if let Some(var_13) = &input.ipv6_addresses {
+        if !var_13.is_empty() {
+            let mut list_15 = scope_12.start_list(true, Some("item"));
+            for item_14 in var_13 {
+                #[allow(unused_mut)]
+                let mut entry_16 = list_15.entry();
+                crate::protocol_serde::shape_instance_secondary_interface_ipv6_address_request::ser_instance_secondary_interface_ipv6_address_request(entry_16, item_14)?;
+            }
+            list_15.finish();
+        }
     }
     #[allow(unused_mut)]
-    let mut scope_14 = writer.prefix("InterfaceType");
-    if let Some(var_15) = &input.interface_type {
-        scope_14.string(var_15.as_str());
-    }
-    #[allow(unused_mut)]
-    let mut scope_16 = writer.prefix("NetworkCardIndex");
-    if let Some(var_17) = &input.network_card_index {
-        scope_16.number(
+    let mut scope_17 = writer.prefix("Ipv6AddressCount");
+    if let Some(var_18) = &input.ipv6_address_count {
+        scope_17.number(
             #[allow(clippy::useless_conversion)]
-            ::aws_smithy_types::Number::NegInt((*var_17).into()),
+            ::aws_smithy_types::Number::NegInt((*var_18).into()),
         );
+    }
+    #[allow(unused_mut)]
+    let mut scope_19 = writer.prefix("SecondarySubnetId");
+    if let Some(var_20) = &input.secondary_subnet_id {
+        scope_19.string(var_20);
+    }
+    #[allow(unused_mut)]
+    let mut scope_21 = writer.prefix("InterfaceType");
+    if let Some(var_22) = &input.interface_type {
+        scope_21.string(var_22.as_str());
+    }
+    #[allow(unused_mut)]
+    let mut scope_23 = writer.prefix("NetworkCardIndex");
+    if let Some(var_24) = &input.network_card_index {
+        scope_23.number(
+            #[allow(clippy::useless_conversion)]
+            ::aws_smithy_types::Number::NegInt((*var_24).into()),
+        );
+    }
+    #[allow(unused_mut)]
+    let mut scope_25 = writer.prefix("EnaQueueCount");
+    if let Some(var_26) = &input.ena_queue_count {
+        scope_25.number(
+            #[allow(clippy::useless_conversion)]
+            ::aws_smithy_types::Number::NegInt((*var_26).into()),
+        );
+    }
+    #[allow(unused_mut)]
+    let mut scope_27 = writer.prefix("VlanMode");
+    if let Some(var_28) = &input.vlan_mode {
+        scope_27.string(var_28.as_str());
     }
     Ok(())
 }

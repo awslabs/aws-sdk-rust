@@ -7,6 +7,8 @@ pub use crate::types::_transit_gateway_multicast_domain_associations::TransitGat
 
 pub use crate::types::_transit_gateway_peering_attachment::TransitGatewayPeeringAttachmentBuilder;
 
+pub use crate::types::_transit_gateway_attachment::TransitGatewayAttachmentBuilder;
+
 pub use crate::types::_transit_gateway_vpc_attachment::TransitGatewayVpcAttachmentBuilder;
 
 pub use crate::types::_vpc_peering_connection::VpcPeeringConnectionBuilder;
@@ -223,6 +225,10 @@ pub use crate::types::_route_table::RouteTableBuilder;
 
 pub use crate::types::_secondary_network::SecondaryNetworkBuilder;
 
+pub use crate::types::_secondary_network_acl::SecondaryNetworkAclBuilder;
+
+pub use crate::types::_secondary_network_acl_association::SecondaryNetworkAclAssociationBuilder;
+
 pub use crate::types::_secondary_subnet::SecondarySubnetBuilder;
 
 pub use crate::types::_instance_specification::InstanceSpecificationBuilder;
@@ -300,6 +306,20 @@ pub use crate::types::_create_verified_access_trust_provider_oidc_options::Creat
 pub use crate::types::_create_verified_access_trust_provider_device_options::CreateVerifiedAccessTrustProviderDeviceOptionsBuilder;
 
 pub use crate::types::_create_verified_access_native_application_oidc_options::CreateVerifiedAccessNativeApplicationOidcOptionsBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway::VirtualEdgeNetworkGatewayBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_allowed_advertisement::VirtualEdgeNetworkGatewayAllowedAdvertisementBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table::VirtualEdgeNetworkGatewayRouteTableBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_bgp_options_request::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequestBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association::VirtualEdgeNetworkGatewayRouteTableAssociationBuilder;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_bgp_options_request::VirtualEdgeNetworkRouteServerPeerBgpOptionsRequestBuilder;
+
+pub use crate::types::_virtual_edge_network_route_server_peer::VirtualEdgeNetworkRouteServerPeerBuilder;
 
 pub use crate::types::_operator_response::OperatorResponseBuilder;
 
@@ -545,6 +565,8 @@ pub use crate::types::_transit_gateway_peering_attachment_options::TransitGatewa
 
 pub use crate::types::_peering_attachment_status::PeeringAttachmentStatusBuilder;
 
+pub use crate::types::_transit_gateway_attachment_association::TransitGatewayAttachmentAssociationBuilder;
+
 pub use crate::types::_transit_gateway_vpc_attachment_options::TransitGatewayVpcAttachmentOptionsBuilder;
 
 pub use crate::types::_unsuccessful_item::UnsuccessfulItemBuilder;
@@ -755,6 +777,10 @@ pub use crate::types::_route_server_bgp_status::RouteServerBgpStatusBuilder;
 
 pub use crate::types::_route_server_bfd_status::RouteServerBfdStatusBuilder;
 
+pub use crate::types::_secondary_network_acl_entry_request::SecondaryNetworkAclEntryRequestBuilder;
+
+pub use crate::types::_secondary_network_acl_entry::SecondaryNetworkAclEntryBuilder;
+
 pub use crate::types::_associated_kms_key::AssociatedKmsKeyBuilder;
 
 pub use crate::types::_snapshot_info::SnapshotInfoBuilder;
@@ -791,6 +817,18 @@ pub use crate::types::_verified_access_endpoint_rds_options::VerifiedAccessEndpo
 
 pub use crate::types::_verified_access_endpoint_cidr_options::VerifiedAccessEndpointCidrOptionsBuilder;
 
+pub use crate::types::_virtual_edge_network_gateway_route_request::VirtualEdgeNetworkGatewayRouteRequestBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route::VirtualEdgeNetworkGatewayRouteBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_route_filter_request::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequestBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_bgp_options::VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsBuilder;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_bfd_configuration_request::VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequestBuilder;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_bgp_options::VirtualEdgeNetworkRouteServerPeerBgpOptionsBuilder;
+
 pub use crate::types::_volume_attachment::VolumeAttachmentBuilder;
 
 pub use crate::types::_vpc_encryption_control_exclusions::VpcEncryptionControlExclusionsBuilder;
@@ -816,6 +854,8 @@ pub use crate::types::_delete_launch_template_versions_response_error_item::Dele
 pub use crate::types::_successful_queued_purchase_deletion::SuccessfulQueuedPurchaseDeletionBuilder;
 
 pub use crate::types::_failed_queued_purchase_deletion::FailedQueuedPurchaseDeletionBuilder;
+
+pub use crate::types::_secondary_network_acl_entry_key_request::SecondaryNetworkAclEntryKeyRequestBuilder;
 
 pub use crate::types::_ipam_pool_cidr_failure_reason::IpamPoolCidrFailureReasonBuilder;
 
@@ -999,7 +1039,9 @@ pub use crate::types::_store_image_task_result::StoreImageTaskResultBuilder;
 
 pub use crate::types::_tag_description::TagDescriptionBuilder;
 
-pub use crate::types::_transit_gateway_attachment::TransitGatewayAttachmentBuilder;
+pub use crate::types::_virtual_edge_network_gateway_route_fib_entry::VirtualEdgeNetworkGatewayRouteFibEntryBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route_rib_entry::VirtualEdgeNetworkGatewayRouteRibEntryBuilder;
 
 pub use crate::types::_volume_status_item::VolumeStatusItemBuilder;
 
@@ -1369,7 +1411,17 @@ pub use crate::types::_route::RouteBuilder;
 
 pub use crate::types::_secondary_network_ipv4_cidr_block_association::SecondaryNetworkIpv4CidrBlockAssociationBuilder;
 
+pub use crate::types::_secondary_network_acl_entry_icmp_type_code_request::SecondaryNetworkAclEntryIcmpTypeCodeRequestBuilder;
+
+pub use crate::types::_secondary_network_acl_entry_port_range_request::SecondaryNetworkAclEntryPortRangeRequestBuilder;
+
+pub use crate::types::_secondary_network_acl_entry_port_range::SecondaryNetworkAclEntryPortRangeBuilder;
+
+pub use crate::types::_secondary_network_acl_entry_icmp_type_code::SecondaryNetworkAclEntryIcmpTypeCodeBuilder;
+
 pub use crate::types::_secondary_subnet_ipv4_cidr_block_association::SecondarySubnetIpv4CidrBlockAssociationBuilder;
+
+pub use crate::types::_secondary_subnet_ipv6_cidr_block_association::SecondarySubnetIpv6CidrBlockAssociationBuilder;
 
 pub use crate::types::_encryption_support::EncryptionSupportBuilder;
 
@@ -1378,6 +1430,10 @@ pub use crate::types::_transit_gateway_policy_rule_meta_data::TransitGatewayPoli
 pub use crate::types::_transit_gateway_route_attachment::TransitGatewayRouteAttachmentBuilder;
 
 pub use crate::types::_create_verified_access_endpoint_port_range::CreateVerifiedAccessEndpointPortRangeBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route_table_association_route_filter::VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterBuilder;
+
+pub use crate::types::_virtual_edge_network_route_server_peer_bfd_configuration::VirtualEdgeNetworkRouteServerPeerBfdConfigurationBuilder;
 
 pub use crate::types::_vpc_encryption_control_exclusion::VpcEncryptionControlExclusionBuilder;
 
@@ -1500,8 +1556,6 @@ pub use crate::types::_secondary_interface_attachment::SecondaryInterfaceAttachm
 pub use crate::types::_launch_specification::LaunchSpecificationBuilder;
 
 pub use crate::types::_spot_instance_status::SpotInstanceStatusBuilder;
-
-pub use crate::types::_transit_gateway_attachment_association::TransitGatewayAttachmentAssociationBuilder;
 
 pub use crate::types::_volume_status_info::VolumeStatusInfoBuilder;
 
@@ -1691,6 +1745,10 @@ pub use crate::types::_transit_gateway_attachment_bgp_configuration::TransitGate
 
 pub use crate::types::_verified_access_endpoint_port_range::VerifiedAccessEndpointPortRangeBuilder;
 
+pub use crate::types::_virtual_edge_network_gateway_route_target_request::VirtualEdgeNetworkGatewayRouteTargetRequestBuilder;
+
+pub use crate::types::_virtual_edge_network_gateway_route_target::VirtualEdgeNetworkGatewayRouteTargetBuilder;
+
 pub use crate::types::_tunnel_option::TunnelOptionBuilder;
 
 pub use crate::types::_account_attribute_value::AccountAttributeValueBuilder;
@@ -1755,6 +1813,8 @@ pub use crate::types::_pricing_detail::PricingDetailBuilder;
 
 pub use crate::types::_secondary_interface_ipv4_address::SecondaryInterfaceIpv4AddressBuilder;
 
+pub use crate::types::_secondary_interface_ipv6_address::SecondaryInterfaceIpv6AddressBuilder;
+
 pub use crate::types::_stale_ip_permission::StaleIpPermissionBuilder;
 
 pub use crate::types::_volume_status_action::VolumeStatusActionBuilder;
@@ -1811,6 +1871,8 @@ pub use crate::types::_spot_fleet_monitoring::SpotFleetMonitoringBuilder;
 
 pub use crate::types::_instance_secondary_interface_private_ip_address_request::InstanceSecondaryInterfacePrivateIpAddressRequestBuilder;
 
+pub use crate::types::_instance_secondary_interface_ipv6_address_request::InstanceSecondaryInterfaceIpv6AddressRequestBuilder;
+
 pub use crate::types::_ena_srd_udp_specification_request::EnaSrdUdpSpecificationRequestBuilder;
 
 pub use crate::types::_elastic_gpu_association::ElasticGpuAssociationBuilder;
@@ -1862,6 +1924,8 @@ pub use crate::types::_placement_response::PlacementResponseBuilder;
 pub use crate::types::_instance_ipv6_address_request::InstanceIpv6AddressRequestBuilder;
 
 pub use crate::types::_secondary_interface_private_ip_address_specification_request::SecondaryInterfacePrivateIpAddressSpecificationRequestBuilder;
+
+pub use crate::types::_launch_template_secondary_interface_ipv6_address_request::LaunchTemplateSecondaryInterfaceIpv6AddressRequestBuilder;
 
 pub use crate::types::_packet_header_statement::PacketHeaderStatementBuilder;
 
@@ -1920,6 +1984,8 @@ pub use crate::types::_ipv6_prefix_specification_response::Ipv6PrefixSpecificati
 pub use crate::types::_launch_template_ena_srd_udp_specification::LaunchTemplateEnaSrdUdpSpecificationBuilder;
 
 pub use crate::types::_secondary_interface_private_ip_address_specification::SecondaryInterfacePrivateIpAddressSpecificationBuilder;
+
+pub use crate::types::_launch_template_secondary_interface_ipv6_address::LaunchTemplateSecondaryInterfaceIpv6AddressBuilder;
 
 pub use crate::types::_additional_key_exchange_methods_request_list_value::AdditionalKeyExchangeMethodsRequestListValueBuilder;
 
@@ -1992,6 +2058,8 @@ pub use crate::types::_instance_ipv4_prefix::InstanceIpv4PrefixBuilder;
 pub use crate::types::_instance_ipv6_prefix::InstanceIpv6PrefixBuilder;
 
 pub use crate::types::_instance_secondary_interface_private_ip_address::InstanceSecondaryInterfacePrivateIpAddressBuilder;
+
+pub use crate::types::_instance_secondary_interface_ipv6_address::InstanceSecondaryInterfaceIpv6AddressBuilder;
 
 pub use crate::types::_fleet_ebs_block_device_request::FleetEbsBlockDeviceRequestBuilder;
 

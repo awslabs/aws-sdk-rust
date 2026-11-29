@@ -47,6 +47,14 @@ pub use crate::types::_site::Site;
 
 pub use crate::types::_site_to_site_vpn_attachment::SiteToSiteVpnAttachment;
 
+pub use crate::types::_sse_license_model::SseLicenseModel;
+
+pub use crate::types::_sse_connect::SseConnect;
+
+pub use crate::types::_sse_connect_attachment::SseConnectAttachment;
+
+pub use crate::types::_sse_connect_transit_gateway_attachment::SseConnectTransitGatewayAttachment;
+
 pub use crate::types::_transit_gateway_peering::TransitGatewayPeering;
 
 pub use crate::types::_transit_gateway_route_table_attachment::TransitGatewayRouteTableAttachment;
@@ -129,6 +137,14 @@ pub use crate::types::_link_state::LinkState;
 
 pub use crate::types::_site_state::SiteState;
 
+pub use crate::types::_sse_connect_state::SseConnectState;
+
+pub use crate::types::_sse_connect_partner_link_status::SseConnectPartnerLinkStatus;
+
+pub use crate::types::_sse_connect_transit_gateway_attachment_state::SseConnectTransitGatewayAttachmentState;
+
+pub use crate::types::_sse_connect_transit_gateway_attachment_state_reason::SseConnectTransitGatewayAttachmentStateReason;
+
 pub use crate::types::_change_set_state::ChangeSetState;
 
 pub use crate::types::_transit_gateway_registration_state_reason::TransitGatewayRegistrationStateReason;
@@ -156,6 +172,8 @@ pub use crate::types::_route_analysis_status::RouteAnalysisStatus;
 pub use crate::types::_route_analysis_endpoint_options::RouteAnalysisEndpointOptions;
 
 pub use crate::types::_route_analysis_path::RouteAnalysisPath;
+
+pub use crate::types::_sse_connect_route::SseConnectRoute;
 
 pub use crate::types::_attachment_nat_configuration::AttachmentNatConfiguration;
 
@@ -187,6 +205,12 @@ pub use crate::types::_core_network_network_function_group::CoreNetworkNetworkFu
 
 pub use crate::types::_core_network_edge::CoreNetworkEdge;
 
+pub use crate::types::_sse_connect_sse_region::SseConnectSseRegion;
+
+pub use crate::types::_sse_connect_attachment_region::SseConnectAttachmentRegion;
+
+pub use crate::types::_sse_connect_transit_gateway_attachment_state_reason_code::SseConnectTransitGatewayAttachmentStateReasonCode;
+
 pub use crate::types::_peering_error::PeeringError;
 
 pub use crate::types::_transit_gateway_registration_state::TransitGatewayRegistrationState;
@@ -205,6 +229,8 @@ pub use crate::types::_connection_health::ConnectionHealth;
 
 pub use crate::types::_route_analysis_completion::RouteAnalysisCompletion;
 
+pub use crate::types::_sse_connect_route_source::SseConnectRouteSource;
+
 pub use crate::types::_context_change_type::ContextChangeType;
 
 pub use crate::types::_routing_information_next_hop::RoutingInformationNextHop;
@@ -220,6 +246,8 @@ pub use crate::types::_connect_peer_bgp_configuration::ConnectPeerBgpConfigurati
 pub use crate::types::_connect_peer_error_code::ConnectPeerErrorCode;
 
 pub use crate::types::_service_insertion_segments::ServiceInsertionSegments;
+
+pub use crate::types::_sse_connect_peer_health_status::SseConnectPeerHealthStatus;
 
 pub use crate::types::_peering_error_code::PeeringErrorCode;
 
@@ -241,6 +269,8 @@ pub use crate::types::_route_analysis_completion_reason_code::RouteAnalysisCompl
 
 pub use crate::types::_path_component::PathComponent;
 
+pub use crate::types::_sse_connect_route_destination::SseConnectRouteDestination;
+
 pub use crate::types::_routing_policy_association_detail::RoutingPolicyAssociationDetail;
 
 pub use crate::types::_service_insertion_action::ServiceInsertionAction;
@@ -249,6 +279,12 @@ pub use crate::types::_multipath_resilience_mode::MultipathResilienceMode;
 
 pub use crate::types::_network_resource_summary::NetworkResourceSummary;
 
+pub use crate::types::_sse_route_sse_destination::SseRouteSseDestination;
+
+pub use crate::types::_sse_route_transit_gateway_destination::SseRouteTransitGatewayDestination;
+
+pub use crate::types::_sse_route_core_network_destination::SseRouteCoreNetworkDestination;
+
 pub use crate::types::_segment_action_service_insertion::SegmentActionServiceInsertion;
 
 pub use crate::types::_send_via_mode::SendViaMode;
@@ -256,6 +292,8 @@ pub use crate::types::_send_via_mode::SendViaMode;
 pub use crate::types::_when_sent_to::WhenSentTo;
 
 pub use crate::types::_via::Via;
+
+pub use crate::types::_sse_route_type::SseRouteType;
 
 pub use crate::types::_network_function_group::NetworkFunctionGroup;
 
@@ -492,6 +530,44 @@ mod _site;
 mod _site_state;
 
 mod _site_to_site_vpn_attachment;
+
+mod _sse_connect;
+
+mod _sse_connect_attachment;
+
+mod _sse_connect_attachment_region;
+
+mod _sse_connect_partner_link_status;
+
+mod _sse_connect_peer_health_status;
+
+mod _sse_connect_route;
+
+mod _sse_connect_route_destination;
+
+mod _sse_connect_route_source;
+
+mod _sse_connect_sse_region;
+
+mod _sse_connect_state;
+
+mod _sse_connect_transit_gateway_attachment;
+
+mod _sse_connect_transit_gateway_attachment_state;
+
+mod _sse_connect_transit_gateway_attachment_state_reason;
+
+mod _sse_connect_transit_gateway_attachment_state_reason_code;
+
+mod _sse_license_model;
+
+mod _sse_route_core_network_destination;
+
+mod _sse_route_sse_destination;
+
+mod _sse_route_transit_gateway_destination;
+
+mod _sse_route_type;
 
 mod _tag;
 

@@ -851,4 +851,18 @@ impl RestoreFromClusterSnapshotFluentBuilder {
     pub fn get_redshift_idc_application_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_redshift_idc_application_arn()
     }
+    /// <p>The identity configuration for the restored cluster.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.inner = self.inner.identity_configuration(input);
+        self
+    }
+    /// <p>The identity configuration for the restored cluster.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.inner = self.inner.set_identity_configuration(input);
+        self
+    }
+    /// <p>The identity configuration for the restored cluster.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        self.inner.get_identity_configuration()
+    }
 }

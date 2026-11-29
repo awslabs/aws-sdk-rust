@@ -24,20 +24,17 @@ pub fn de_cluster(
                 builder = builder.set_cluster_identifier(var_1);
             }
             ,
-            s if s.matches("NodeType") /* NodeType com.amazonaws.redshift#Cluster$NodeType */ =>  {
+            s if s.matches("IdentityConfiguration") /* IdentityConfiguration com.amazonaws.redshift#Cluster$IdentityConfiguration */ =>  {
                 let var_2 =
                     Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
+                        crate::protocol_serde::shape_identity_configuration::de_identity_configuration(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_node_type(var_2);
+                builder = builder.set_identity_configuration(var_2);
             }
             ,
-            s if s.matches("ClusterStatus") /* ClusterStatus com.amazonaws.redshift#Cluster$ClusterStatus */ =>  {
+            s if s.matches("NodeType") /* NodeType com.amazonaws.redshift#Cluster$NodeType */ =>  {
                 let var_3 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -47,10 +44,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_cluster_status(var_3);
+                builder = builder.set_node_type(var_3);
             }
             ,
-            s if s.matches("ClusterAvailabilityStatus") /* ClusterAvailabilityStatus com.amazonaws.redshift#Cluster$ClusterAvailabilityStatus */ =>  {
+            s if s.matches("ClusterStatus") /* ClusterStatus com.amazonaws.redshift#Cluster$ClusterStatus */ =>  {
                 let var_4 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -60,10 +57,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_cluster_availability_status(var_4);
+                builder = builder.set_cluster_status(var_4);
             }
             ,
-            s if s.matches("ModifyStatus") /* ModifyStatus com.amazonaws.redshift#Cluster$ModifyStatus */ =>  {
+            s if s.matches("ClusterAvailabilityStatus") /* ClusterAvailabilityStatus com.amazonaws.redshift#Cluster$ClusterAvailabilityStatus */ =>  {
                 let var_5 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -73,10 +70,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_modify_status(var_5);
+                builder = builder.set_cluster_availability_status(var_5);
             }
             ,
-            s if s.matches("MasterUsername") /* MasterUsername com.amazonaws.redshift#Cluster$MasterUsername */ =>  {
+            s if s.matches("ModifyStatus") /* ModifyStatus com.amazonaws.redshift#Cluster$ModifyStatus */ =>  {
                 let var_6 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -86,10 +83,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_master_username(var_6);
+                builder = builder.set_modify_status(var_6);
             }
             ,
-            s if s.matches("DBName") /* DBName com.amazonaws.redshift#Cluster$DBName */ =>  {
+            s if s.matches("MasterUsername") /* MasterUsername com.amazonaws.redshift#Cluster$MasterUsername */ =>  {
                 let var_7 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -99,21 +96,34 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_db_name(var_7);
+                builder = builder.set_master_username(var_7);
+            }
+            ,
+            s if s.matches("DBName") /* DBName com.amazonaws.redshift#Cluster$DBName */ =>  {
+                let var_8 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_db_name(var_8);
             }
             ,
             s if s.matches("Endpoint") /* Endpoint com.amazonaws.redshift#Cluster$Endpoint */ =>  {
-                let var_8 =
+                let var_9 =
                     Some(
                         crate::protocol_serde::shape_endpoint::de_endpoint(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_endpoint(var_8);
+                builder = builder.set_endpoint(var_9);
             }
             ,
             s if s.matches("ClusterCreateTime") /* ClusterCreateTime com.amazonaws.redshift#Cluster$ClusterCreateTime */ =>  {
-                let var_9 =
+                let var_10 =
                     Some(
                         ::aws_smithy_types::DateTime::from_str(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -123,25 +133,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_cluster_create_time(var_9);
+                builder = builder.set_cluster_create_time(var_10);
             }
             ,
             s if s.matches("AutomatedSnapshotRetentionPeriod") /* AutomatedSnapshotRetentionPeriod com.amazonaws.redshift#Cluster$AutomatedSnapshotRetentionPeriod */ =>  {
-                let var_10 =
-                    Some(
-                         {
-                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
-                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            )
-                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.redshift#Integer`)"))
-                        }
-                        ?
-                    )
-                ;
-                builder = builder.set_automated_snapshot_retention_period(var_10);
-            }
-            ,
-            s if s.matches("ManualSnapshotRetentionPeriod") /* ManualSnapshotRetentionPeriod com.amazonaws.redshift#Cluster$ManualSnapshotRetentionPeriod */ =>  {
                 let var_11 =
                     Some(
                          {
@@ -153,131 +148,11 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_manual_snapshot_retention_period(var_11);
+                builder = builder.set_automated_snapshot_retention_period(var_11);
             }
             ,
-            s if s.matches("ClusterSecurityGroups") /* ClusterSecurityGroups com.amazonaws.redshift#Cluster$ClusterSecurityGroups */ =>  {
+            s if s.matches("ManualSnapshotRetentionPeriod") /* ManualSnapshotRetentionPeriod com.amazonaws.redshift#Cluster$ManualSnapshotRetentionPeriod */ =>  {
                 let var_12 =
-                    Some(
-                        crate::protocol_serde::shape_cluster_security_group_membership_list::de_cluster_security_group_membership_list(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_cluster_security_groups(var_12);
-            }
-            ,
-            s if s.matches("VpcSecurityGroups") /* VpcSecurityGroups com.amazonaws.redshift#Cluster$VpcSecurityGroups */ =>  {
-                let var_13 =
-                    Some(
-                        crate::protocol_serde::shape_vpc_security_group_membership_list::de_vpc_security_group_membership_list(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_vpc_security_groups(var_13);
-            }
-            ,
-            s if s.matches("ClusterParameterGroups") /* ClusterParameterGroups com.amazonaws.redshift#Cluster$ClusterParameterGroups */ =>  {
-                let var_14 =
-                    Some(
-                        crate::protocol_serde::shape_cluster_parameter_group_status_list::de_cluster_parameter_group_status_list(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_cluster_parameter_groups(var_14);
-            }
-            ,
-            s if s.matches("ClusterSubnetGroupName") /* ClusterSubnetGroupName com.amazonaws.redshift#Cluster$ClusterSubnetGroupName */ =>  {
-                let var_15 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_cluster_subnet_group_name(var_15);
-            }
-            ,
-            s if s.matches("VpcId") /* VpcId com.amazonaws.redshift#Cluster$VpcId */ =>  {
-                let var_16 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_vpc_id(var_16);
-            }
-            ,
-            s if s.matches("AvailabilityZone") /* AvailabilityZone com.amazonaws.redshift#Cluster$AvailabilityZone */ =>  {
-                let var_17 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_availability_zone(var_17);
-            }
-            ,
-            s if s.matches("PreferredMaintenanceWindow") /* PreferredMaintenanceWindow com.amazonaws.redshift#Cluster$PreferredMaintenanceWindow */ =>  {
-                let var_18 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_preferred_maintenance_window(var_18);
-            }
-            ,
-            s if s.matches("PendingModifiedValues") /* PendingModifiedValues com.amazonaws.redshift#Cluster$PendingModifiedValues */ =>  {
-                let var_19 =
-                    Some(
-                        crate::protocol_serde::shape_pending_modified_values::de_pending_modified_values(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_pending_modified_values(var_19);
-            }
-            ,
-            s if s.matches("ClusterVersion") /* ClusterVersion com.amazonaws.redshift#Cluster$ClusterVersion */ =>  {
-                let var_20 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_cluster_version(var_20);
-            }
-            ,
-            s if s.matches("AllowVersionUpgrade") /* AllowVersionUpgrade com.amazonaws.redshift#Cluster$AllowVersionUpgrade */ =>  {
-                let var_21 =
-                    Some(
-                         {
-                            <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
-                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            )
-                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (boolean: `com.amazonaws.redshift#Boolean`)"))
-                        }
-                        ?
-                    )
-                ;
-                builder = builder.set_allow_version_upgrade(var_21);
-            }
-            ,
-            s if s.matches("NumberOfNodes") /* NumberOfNodes com.amazonaws.redshift#Cluster$NumberOfNodes */ =>  {
-                let var_22 =
                     Some(
                          {
                             <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -288,11 +163,116 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_number_of_nodes(var_22);
+                builder = builder.set_manual_snapshot_retention_period(var_12);
             }
             ,
-            s if s.matches("PubliclyAccessible") /* PubliclyAccessible com.amazonaws.redshift#Cluster$PubliclyAccessible */ =>  {
-                let var_23 =
+            s if s.matches("ClusterSecurityGroups") /* ClusterSecurityGroups com.amazonaws.redshift#Cluster$ClusterSecurityGroups */ =>  {
+                let var_13 =
+                    Some(
+                        crate::protocol_serde::shape_cluster_security_group_membership_list::de_cluster_security_group_membership_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_cluster_security_groups(var_13);
+            }
+            ,
+            s if s.matches("VpcSecurityGroups") /* VpcSecurityGroups com.amazonaws.redshift#Cluster$VpcSecurityGroups */ =>  {
+                let var_14 =
+                    Some(
+                        crate::protocol_serde::shape_vpc_security_group_membership_list::de_vpc_security_group_membership_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_vpc_security_groups(var_14);
+            }
+            ,
+            s if s.matches("ClusterParameterGroups") /* ClusterParameterGroups com.amazonaws.redshift#Cluster$ClusterParameterGroups */ =>  {
+                let var_15 =
+                    Some(
+                        crate::protocol_serde::shape_cluster_parameter_group_status_list::de_cluster_parameter_group_status_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_cluster_parameter_groups(var_15);
+            }
+            ,
+            s if s.matches("ClusterSubnetGroupName") /* ClusterSubnetGroupName com.amazonaws.redshift#Cluster$ClusterSubnetGroupName */ =>  {
+                let var_16 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_cluster_subnet_group_name(var_16);
+            }
+            ,
+            s if s.matches("VpcId") /* VpcId com.amazonaws.redshift#Cluster$VpcId */ =>  {
+                let var_17 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_vpc_id(var_17);
+            }
+            ,
+            s if s.matches("AvailabilityZone") /* AvailabilityZone com.amazonaws.redshift#Cluster$AvailabilityZone */ =>  {
+                let var_18 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_availability_zone(var_18);
+            }
+            ,
+            s if s.matches("PreferredMaintenanceWindow") /* PreferredMaintenanceWindow com.amazonaws.redshift#Cluster$PreferredMaintenanceWindow */ =>  {
+                let var_19 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_preferred_maintenance_window(var_19);
+            }
+            ,
+            s if s.matches("PendingModifiedValues") /* PendingModifiedValues com.amazonaws.redshift#Cluster$PendingModifiedValues */ =>  {
+                let var_20 =
+                    Some(
+                        crate::protocol_serde::shape_pending_modified_values::de_pending_modified_values(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_pending_modified_values(var_20);
+            }
+            ,
+            s if s.matches("ClusterVersion") /* ClusterVersion com.amazonaws.redshift#Cluster$ClusterVersion */ =>  {
+                let var_21 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_cluster_version(var_21);
+            }
+            ,
+            s if s.matches("AllowVersionUpgrade") /* AllowVersionUpgrade com.amazonaws.redshift#Cluster$AllowVersionUpgrade */ =>  {
+                let var_22 =
                     Some(
                          {
                             <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -303,10 +283,25 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_publicly_accessible(var_23);
+                builder = builder.set_allow_version_upgrade(var_22);
             }
             ,
-            s if s.matches("Encrypted") /* Encrypted com.amazonaws.redshift#Cluster$Encrypted */ =>  {
+            s if s.matches("NumberOfNodes") /* NumberOfNodes com.amazonaws.redshift#Cluster$NumberOfNodes */ =>  {
+                let var_23 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.redshift#Integer`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_number_of_nodes(var_23);
+            }
+            ,
+            s if s.matches("PubliclyAccessible") /* PubliclyAccessible com.amazonaws.redshift#Cluster$PubliclyAccessible */ =>  {
                 let var_24 =
                     Some(
                          {
@@ -318,120 +313,11 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_encrypted(var_24);
+                builder = builder.set_publicly_accessible(var_24);
             }
             ,
-            s if s.matches("RestoreStatus") /* RestoreStatus com.amazonaws.redshift#Cluster$RestoreStatus */ =>  {
+            s if s.matches("Encrypted") /* Encrypted com.amazonaws.redshift#Cluster$Encrypted */ =>  {
                 let var_25 =
-                    Some(
-                        crate::protocol_serde::shape_restore_status::de_restore_status(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_restore_status(var_25);
-            }
-            ,
-            s if s.matches("DataTransferProgress") /* DataTransferProgress com.amazonaws.redshift#Cluster$DataTransferProgress */ =>  {
-                let var_26 =
-                    Some(
-                        crate::protocol_serde::shape_data_transfer_progress::de_data_transfer_progress(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_data_transfer_progress(var_26);
-            }
-            ,
-            s if s.matches("HsmStatus") /* HsmStatus com.amazonaws.redshift#Cluster$HsmStatus */ =>  {
-                let var_27 =
-                    Some(
-                        crate::protocol_serde::shape_hsm_status::de_hsm_status(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_hsm_status(var_27);
-            }
-            ,
-            s if s.matches("ClusterSnapshotCopyStatus") /* ClusterSnapshotCopyStatus com.amazonaws.redshift#Cluster$ClusterSnapshotCopyStatus */ =>  {
-                let var_28 =
-                    Some(
-                        crate::protocol_serde::shape_cluster_snapshot_copy_status::de_cluster_snapshot_copy_status(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_cluster_snapshot_copy_status(var_28);
-            }
-            ,
-            s if s.matches("ClusterPublicKey") /* ClusterPublicKey com.amazonaws.redshift#Cluster$ClusterPublicKey */ =>  {
-                let var_29 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_cluster_public_key(var_29);
-            }
-            ,
-            s if s.matches("ClusterNodes") /* ClusterNodes com.amazonaws.redshift#Cluster$ClusterNodes */ =>  {
-                let var_30 =
-                    Some(
-                        crate::protocol_serde::shape_cluster_nodes_list::de_cluster_nodes_list(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_cluster_nodes(var_30);
-            }
-            ,
-            s if s.matches("ElasticIpStatus") /* ElasticIpStatus com.amazonaws.redshift#Cluster$ElasticIpStatus */ =>  {
-                let var_31 =
-                    Some(
-                        crate::protocol_serde::shape_elastic_ip_status::de_elastic_ip_status(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_elastic_ip_status(var_31);
-            }
-            ,
-            s if s.matches("ClusterRevisionNumber") /* ClusterRevisionNumber com.amazonaws.redshift#Cluster$ClusterRevisionNumber */ =>  {
-                let var_32 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_cluster_revision_number(var_32);
-            }
-            ,
-            s if s.matches("Tags") /* Tags com.amazonaws.redshift#Cluster$Tags */ =>  {
-                let var_33 =
-                    Some(
-                        crate::protocol_serde::shape_tag_list::de_tag_list(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_tags(var_33);
-            }
-            ,
-            s if s.matches("KmsKeyId") /* KmsKeyId com.amazonaws.redshift#Cluster$KmsKeyId */ =>  {
-                let var_34 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_kms_key_id(var_34);
-            }
-            ,
-            s if s.matches("EnhancedVpcRouting") /* EnhancedVpcRouting com.amazonaws.redshift#Cluster$EnhancedVpcRouting */ =>  {
-                let var_35 =
                     Some(
                          {
                             <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -442,31 +328,51 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_enhanced_vpc_routing(var_35);
+                builder = builder.set_encrypted(var_25);
             }
             ,
-            s if s.matches("IamRoles") /* IamRoles com.amazonaws.redshift#Cluster$IamRoles */ =>  {
-                let var_36 =
+            s if s.matches("RestoreStatus") /* RestoreStatus com.amazonaws.redshift#Cluster$RestoreStatus */ =>  {
+                let var_26 =
                     Some(
-                        crate::protocol_serde::shape_cluster_iam_role_list::de_cluster_iam_role_list(&mut tag, depth + 1)
+                        crate::protocol_serde::shape_restore_status::de_restore_status(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_iam_roles(var_36);
+                builder = builder.set_restore_status(var_26);
             }
             ,
-            s if s.matches("PendingActions") /* PendingActions com.amazonaws.redshift#Cluster$PendingActions */ =>  {
-                let var_37 =
+            s if s.matches("DataTransferProgress") /* DataTransferProgress com.amazonaws.redshift#Cluster$DataTransferProgress */ =>  {
+                let var_27 =
                     Some(
-                        crate::protocol_serde::shape_pending_actions_list::de_pending_actions_list(&mut tag, depth + 1)
+                        crate::protocol_serde::shape_data_transfer_progress::de_data_transfer_progress(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_pending_actions(var_37);
+                builder = builder.set_data_transfer_progress(var_27);
             }
             ,
-            s if s.matches("MaintenanceTrackName") /* MaintenanceTrackName com.amazonaws.redshift#Cluster$MaintenanceTrackName */ =>  {
-                let var_38 =
+            s if s.matches("HsmStatus") /* HsmStatus com.amazonaws.redshift#Cluster$HsmStatus */ =>  {
+                let var_28 =
+                    Some(
+                        crate::protocol_serde::shape_hsm_status::de_hsm_status(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_hsm_status(var_28);
+            }
+            ,
+            s if s.matches("ClusterSnapshotCopyStatus") /* ClusterSnapshotCopyStatus com.amazonaws.redshift#Cluster$ClusterSnapshotCopyStatus */ =>  {
+                let var_29 =
+                    Some(
+                        crate::protocol_serde::shape_cluster_snapshot_copy_status::de_cluster_snapshot_copy_status(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_cluster_snapshot_copy_status(var_29);
+            }
+            ,
+            s if s.matches("ClusterPublicKey") /* ClusterPublicKey com.amazonaws.redshift#Cluster$ClusterPublicKey */ =>  {
+                let var_30 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -475,10 +381,101 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_maintenance_track_name(var_38);
+                builder = builder.set_cluster_public_key(var_30);
             }
             ,
-            s if s.matches("ElasticResizeNumberOfNodeOptions") /* ElasticResizeNumberOfNodeOptions com.amazonaws.redshift#Cluster$ElasticResizeNumberOfNodeOptions */ =>  {
+            s if s.matches("ClusterNodes") /* ClusterNodes com.amazonaws.redshift#Cluster$ClusterNodes */ =>  {
+                let var_31 =
+                    Some(
+                        crate::protocol_serde::shape_cluster_nodes_list::de_cluster_nodes_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_cluster_nodes(var_31);
+            }
+            ,
+            s if s.matches("ElasticIpStatus") /* ElasticIpStatus com.amazonaws.redshift#Cluster$ElasticIpStatus */ =>  {
+                let var_32 =
+                    Some(
+                        crate::protocol_serde::shape_elastic_ip_status::de_elastic_ip_status(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_elastic_ip_status(var_32);
+            }
+            ,
+            s if s.matches("ClusterRevisionNumber") /* ClusterRevisionNumber com.amazonaws.redshift#Cluster$ClusterRevisionNumber */ =>  {
+                let var_33 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_cluster_revision_number(var_33);
+            }
+            ,
+            s if s.matches("Tags") /* Tags com.amazonaws.redshift#Cluster$Tags */ =>  {
+                let var_34 =
+                    Some(
+                        crate::protocol_serde::shape_tag_list::de_tag_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_tags(var_34);
+            }
+            ,
+            s if s.matches("KmsKeyId") /* KmsKeyId com.amazonaws.redshift#Cluster$KmsKeyId */ =>  {
+                let var_35 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_kms_key_id(var_35);
+            }
+            ,
+            s if s.matches("EnhancedVpcRouting") /* EnhancedVpcRouting com.amazonaws.redshift#Cluster$EnhancedVpcRouting */ =>  {
+                let var_36 =
+                    Some(
+                         {
+                            <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (boolean: `com.amazonaws.redshift#Boolean`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_enhanced_vpc_routing(var_36);
+            }
+            ,
+            s if s.matches("IamRoles") /* IamRoles com.amazonaws.redshift#Cluster$IamRoles */ =>  {
+                let var_37 =
+                    Some(
+                        crate::protocol_serde::shape_cluster_iam_role_list::de_cluster_iam_role_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_iam_roles(var_37);
+            }
+            ,
+            s if s.matches("PendingActions") /* PendingActions com.amazonaws.redshift#Cluster$PendingActions */ =>  {
+                let var_38 =
+                    Some(
+                        crate::protocol_serde::shape_pending_actions_list::de_pending_actions_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_pending_actions(var_38);
+            }
+            ,
+            s if s.matches("MaintenanceTrackName") /* MaintenanceTrackName com.amazonaws.redshift#Cluster$MaintenanceTrackName */ =>  {
                 let var_39 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -488,21 +485,11 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_elastic_resize_number_of_node_options(var_39);
+                builder = builder.set_maintenance_track_name(var_39);
             }
             ,
-            s if s.matches("DeferredMaintenanceWindows") /* DeferredMaintenanceWindows com.amazonaws.redshift#Cluster$DeferredMaintenanceWindows */ =>  {
+            s if s.matches("ElasticResizeNumberOfNodeOptions") /* ElasticResizeNumberOfNodeOptions com.amazonaws.redshift#Cluster$ElasticResizeNumberOfNodeOptions */ =>  {
                 let var_40 =
-                    Some(
-                        crate::protocol_serde::shape_deferred_maintenance_windows_list::de_deferred_maintenance_windows_list(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_deferred_maintenance_windows(var_40);
-            }
-            ,
-            s if s.matches("SnapshotScheduleIdentifier") /* SnapshotScheduleIdentifier com.amazonaws.redshift#Cluster$SnapshotScheduleIdentifier */ =>  {
-                let var_41 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -511,11 +498,34 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_snapshot_schedule_identifier(var_41);
+                builder = builder.set_elastic_resize_number_of_node_options(var_40);
+            }
+            ,
+            s if s.matches("DeferredMaintenanceWindows") /* DeferredMaintenanceWindows com.amazonaws.redshift#Cluster$DeferredMaintenanceWindows */ =>  {
+                let var_41 =
+                    Some(
+                        crate::protocol_serde::shape_deferred_maintenance_windows_list::de_deferred_maintenance_windows_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_deferred_maintenance_windows(var_41);
+            }
+            ,
+            s if s.matches("SnapshotScheduleIdentifier") /* SnapshotScheduleIdentifier com.amazonaws.redshift#Cluster$SnapshotScheduleIdentifier */ =>  {
+                let var_42 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_snapshot_schedule_identifier(var_42);
             }
             ,
             s if s.matches("SnapshotScheduleState") /* SnapshotScheduleState com.amazonaws.redshift#Cluster$SnapshotScheduleState */ =>  {
-                let var_42 =
+                let var_43 =
                     Some(
                         Result::<crate::types::ScheduleState, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::ScheduleState::from(
@@ -525,11 +535,11 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_snapshot_schedule_state(var_42);
+                builder = builder.set_snapshot_schedule_state(var_43);
             }
             ,
             s if s.matches("ExpectedNextSnapshotScheduleTime") /* ExpectedNextSnapshotScheduleTime com.amazonaws.redshift#Cluster$ExpectedNextSnapshotScheduleTime */ =>  {
-                let var_43 =
+                let var_44 =
                     Some(
                         ::aws_smithy_types::DateTime::from_str(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -539,11 +549,11 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_expected_next_snapshot_schedule_time(var_43);
+                builder = builder.set_expected_next_snapshot_schedule_time(var_44);
             }
             ,
             s if s.matches("ExpectedNextSnapshotScheduleTimeStatus") /* ExpectedNextSnapshotScheduleTimeStatus com.amazonaws.redshift#Cluster$ExpectedNextSnapshotScheduleTimeStatus */ =>  {
-                let var_44 =
+                let var_45 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -552,11 +562,11 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_expected_next_snapshot_schedule_time_status(var_44);
+                builder = builder.set_expected_next_snapshot_schedule_time_status(var_45);
             }
             ,
             s if s.matches("NextMaintenanceWindowStartTime") /* NextMaintenanceWindowStartTime com.amazonaws.redshift#Cluster$NextMaintenanceWindowStartTime */ =>  {
-                let var_45 =
+                let var_46 =
                     Some(
                         ::aws_smithy_types::DateTime::from_str(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -566,33 +576,20 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_next_maintenance_window_start_time(var_45);
+                builder = builder.set_next_maintenance_window_start_time(var_46);
             }
             ,
             s if s.matches("ResizeInfo") /* ResizeInfo com.amazonaws.redshift#Cluster$ResizeInfo */ =>  {
-                let var_46 =
+                let var_47 =
                     Some(
                         crate::protocol_serde::shape_resize_info::de_resize_info(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_resize_info(var_46);
+                builder = builder.set_resize_info(var_47);
             }
             ,
             s if s.matches("AvailabilityZoneRelocationStatus") /* AvailabilityZoneRelocationStatus com.amazonaws.redshift#Cluster$AvailabilityZoneRelocationStatus */ =>  {
-                let var_47 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_availability_zone_relocation_status(var_47);
-            }
-            ,
-            s if s.matches("ClusterNamespaceArn") /* ClusterNamespaceArn com.amazonaws.redshift#Cluster$ClusterNamespaceArn */ =>  {
                 let var_48 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -602,11 +599,24 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_cluster_namespace_arn(var_48);
+                builder = builder.set_availability_zone_relocation_status(var_48);
+            }
+            ,
+            s if s.matches("ClusterNamespaceArn") /* ClusterNamespaceArn com.amazonaws.redshift#Cluster$ClusterNamespaceArn */ =>  {
+                let var_49 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_cluster_namespace_arn(var_49);
             }
             ,
             s if s.matches("TotalStorageCapacityInMegaBytes") /* TotalStorageCapacityInMegaBytes com.amazonaws.redshift#Cluster$TotalStorageCapacityInMegaBytes */ =>  {
-                let var_49 =
+                let var_50 =
                     Some(
                          {
                             <i64 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -617,21 +627,21 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_total_storage_capacity_in_mega_bytes(var_49);
+                builder = builder.set_total_storage_capacity_in_mega_bytes(var_50);
             }
             ,
             s if s.matches("AquaConfiguration") /* AquaConfiguration com.amazonaws.redshift#Cluster$AquaConfiguration */ =>  {
-                let var_50 =
+                let var_51 =
                     Some(
                         crate::protocol_serde::shape_aqua_configuration::de_aqua_configuration(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_aqua_configuration(var_50);
+                builder = builder.set_aqua_configuration(var_51);
             }
             ,
             s if s.matches("DefaultIamRoleArn") /* DefaultIamRoleArn com.amazonaws.redshift#Cluster$DefaultIamRoleArn */ =>  {
-                let var_51 =
+                let var_52 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -640,33 +650,20 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_default_iam_role_arn(var_51);
+                builder = builder.set_default_iam_role_arn(var_52);
             }
             ,
             s if s.matches("ReservedNodeExchangeStatus") /* ReservedNodeExchangeStatus com.amazonaws.redshift#Cluster$ReservedNodeExchangeStatus */ =>  {
-                let var_52 =
+                let var_53 =
                     Some(
                         crate::protocol_serde::shape_reserved_node_exchange_status::de_reserved_node_exchange_status(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_reserved_node_exchange_status(var_52);
+                builder = builder.set_reserved_node_exchange_status(var_53);
             }
             ,
             s if s.matches("CustomDomainName") /* CustomDomainName com.amazonaws.redshift#Cluster$CustomDomainName */ =>  {
-                let var_53 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_custom_domain_name(var_53);
-            }
-            ,
-            s if s.matches("CustomDomainCertificateArn") /* CustomDomainCertificateArn com.amazonaws.redshift#Cluster$CustomDomainCertificateArn */ =>  {
                 let var_54 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -676,11 +673,24 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_custom_domain_certificate_arn(var_54);
+                builder = builder.set_custom_domain_name(var_54);
+            }
+            ,
+            s if s.matches("CustomDomainCertificateArn") /* CustomDomainCertificateArn com.amazonaws.redshift#Cluster$CustomDomainCertificateArn */ =>  {
+                let var_55 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_custom_domain_certificate_arn(var_55);
             }
             ,
             s if s.matches("CustomDomainCertificateExpiryDate") /* CustomDomainCertificateExpiryDate com.amazonaws.redshift#Cluster$CustomDomainCertificateExpiryDate */ =>  {
-                let var_55 =
+                let var_56 =
                     Some(
                         ::aws_smithy_types::DateTime::from_str(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -690,23 +700,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_custom_domain_certificate_expiry_date(var_55);
+                builder = builder.set_custom_domain_certificate_expiry_date(var_56);
             }
             ,
             s if s.matches("MasterPasswordSecretArn") /* MasterPasswordSecretArn com.amazonaws.redshift#Cluster$MasterPasswordSecretArn */ =>  {
-                let var_56 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_master_password_secret_arn(var_56);
-            }
-            ,
-            s if s.matches("MasterPasswordSecretKmsKeyId") /* MasterPasswordSecretKmsKeyId com.amazonaws.redshift#Cluster$MasterPasswordSecretKmsKeyId */ =>  {
                 let var_57 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -716,10 +713,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_master_password_secret_kms_key_id(var_57);
+                builder = builder.set_master_password_secret_arn(var_57);
             }
             ,
-            s if s.matches("IpAddressType") /* IpAddressType com.amazonaws.redshift#Cluster$IpAddressType */ =>  {
+            s if s.matches("MasterPasswordSecretKmsKeyId") /* MasterPasswordSecretKmsKeyId com.amazonaws.redshift#Cluster$MasterPasswordSecretKmsKeyId */ =>  {
                 let var_58 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -729,10 +726,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_ip_address_type(var_58);
+                builder = builder.set_master_password_secret_kms_key_id(var_58);
             }
             ,
-            s if s.matches("MultiAZ") /* MultiAZ com.amazonaws.redshift#Cluster$MultiAZ */ =>  {
+            s if s.matches("IpAddressType") /* IpAddressType com.amazonaws.redshift#Cluster$IpAddressType */ =>  {
                 let var_59 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -742,21 +739,11 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_multi_az(var_59);
+                builder = builder.set_ip_address_type(var_59);
             }
             ,
-            s if s.matches("MultiAZSecondary") /* MultiAZSecondary com.amazonaws.redshift#Cluster$MultiAZSecondary */ =>  {
+            s if s.matches("MultiAZ") /* MultiAZ com.amazonaws.redshift#Cluster$MultiAZ */ =>  {
                 let var_60 =
-                    Some(
-                        crate::protocol_serde::shape_secondary_cluster_info::de_secondary_cluster_info(&mut tag, depth + 1)
-                        ?
-                    )
-                ;
-                builder = builder.set_multi_az_secondary(var_60);
-            }
-            ,
-            s if s.matches("LakehouseRegistrationStatus") /* LakehouseRegistrationStatus com.amazonaws.redshift#Cluster$LakehouseRegistrationStatus */ =>  {
-                let var_61 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -765,10 +752,20 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_lakehouse_registration_status(var_61);
+                builder = builder.set_multi_az(var_60);
             }
             ,
-            s if s.matches("CatalogArn") /* CatalogArn com.amazonaws.redshift#Cluster$CatalogArn */ =>  {
+            s if s.matches("MultiAZSecondary") /* MultiAZSecondary com.amazonaws.redshift#Cluster$MultiAZSecondary */ =>  {
+                let var_61 =
+                    Some(
+                        crate::protocol_serde::shape_secondary_cluster_info::de_secondary_cluster_info(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_multi_az_secondary(var_61);
+            }
+            ,
+            s if s.matches("LakehouseRegistrationStatus") /* LakehouseRegistrationStatus com.amazonaws.redshift#Cluster$LakehouseRegistrationStatus */ =>  {
                 let var_62 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -778,10 +775,10 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_catalog_arn(var_62);
+                builder = builder.set_lakehouse_registration_status(var_62);
             }
             ,
-            s if s.matches("ExtraComputeForAutomaticOptimization") /* ExtraComputeForAutomaticOptimization com.amazonaws.redshift#Cluster$ExtraComputeForAutomaticOptimization */ =>  {
+            s if s.matches("CatalogArn") /* CatalogArn com.amazonaws.redshift#Cluster$CatalogArn */ =>  {
                 let var_63 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -791,17 +788,30 @@ pub fn de_cluster(
                         ?
                     )
                 ;
-                builder = builder.set_extra_compute_for_automatic_optimization(var_63);
+                builder = builder.set_catalog_arn(var_63);
+            }
+            ,
+            s if s.matches("ExtraComputeForAutomaticOptimization") /* ExtraComputeForAutomaticOptimization com.amazonaws.redshift#Cluster$ExtraComputeForAutomaticOptimization */ =>  {
+                let var_64 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_extra_compute_for_automatic_optimization(var_64);
             }
             ,
             s if s.matches("LoggingPublishStatus") /* LoggingPublishStatus com.amazonaws.redshift#Cluster$LoggingPublishStatus */ =>  {
-                let var_64 =
+                let var_65 =
                     Some(
                         crate::protocol_serde::shape_logging_publish_status::de_logging_publish_status(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_logging_publish_status(var_64);
+                builder = builder.set_logging_publish_status(var_65);
             }
             ,
             _ => {}

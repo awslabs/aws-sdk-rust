@@ -20,6 +20,8 @@ pub struct CrawlerTargets {
     pub iceberg_targets: ::std::option::Option<::std::vec::Vec<crate::types::IcebergTarget>>,
     /// <p>Specifies Apache Hudi data store targets.</p>
     pub hudi_targets: ::std::option::Option<::std::vec::Vec<crate::types::HudiTarget>>,
+    /// <p>Specifies lineage targets.</p>
+    pub lineage_targets: ::std::option::Option<::std::vec::Vec<crate::types::LineageTarget>>,
 }
 impl CrawlerTargets {
     /// <p>Specifies Amazon Simple Storage Service (Amazon S3) targets.</p>
@@ -70,6 +72,12 @@ impl CrawlerTargets {
     pub fn hudi_targets(&self) -> &[crate::types::HudiTarget] {
         self.hudi_targets.as_deref().unwrap_or_default()
     }
+    /// <p>Specifies lineage targets.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.lineage_targets.is_none()`.
+    pub fn lineage_targets(&self) -> &[crate::types::LineageTarget] {
+        self.lineage_targets.as_deref().unwrap_or_default()
+    }
 }
 impl CrawlerTargets {
     /// Creates a new builder-style object to manufacture [`CrawlerTargets`](crate::types::CrawlerTargets).
@@ -90,6 +98,7 @@ pub struct CrawlerTargetsBuilder {
     pub(crate) delta_targets: ::std::option::Option<::std::vec::Vec<crate::types::DeltaTarget>>,
     pub(crate) iceberg_targets: ::std::option::Option<::std::vec::Vec<crate::types::IcebergTarget>>,
     pub(crate) hudi_targets: ::std::option::Option<::std::vec::Vec<crate::types::HudiTarget>>,
+    pub(crate) lineage_targets: ::std::option::Option<::std::vec::Vec<crate::types::LineageTarget>>,
 }
 impl CrawlerTargetsBuilder {
     /// Appends an item to `s3_targets`.
@@ -252,6 +261,26 @@ impl CrawlerTargetsBuilder {
     pub fn get_hudi_targets(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::HudiTarget>> {
         &self.hudi_targets
     }
+    /// Appends an item to `lineage_targets`.
+    ///
+    /// To override the contents of this collection use [`set_lineage_targets`](Self::set_lineage_targets).
+    ///
+    /// <p>Specifies lineage targets.</p>
+    pub fn lineage_targets(mut self, input: crate::types::LineageTarget) -> Self {
+        let mut v = self.lineage_targets.unwrap_or_default();
+        v.push(input);
+        self.lineage_targets = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>Specifies lineage targets.</p>
+    pub fn set_lineage_targets(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::LineageTarget>>) -> Self {
+        self.lineage_targets = input;
+        self
+    }
+    /// <p>Specifies lineage targets.</p>
+    pub fn get_lineage_targets(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::LineageTarget>> {
+        &self.lineage_targets
+    }
     /// Consumes the builder and constructs a [`CrawlerTargets`](crate::types::CrawlerTargets).
     pub fn build(self) -> crate::types::CrawlerTargets {
         crate::types::CrawlerTargets {
@@ -263,6 +292,7 @@ impl CrawlerTargetsBuilder {
             delta_targets: self.delta_targets,
             iceberg_targets: self.iceberg_targets,
             hudi_targets: self.hudi_targets,
+            lineage_targets: self.lineage_targets,
         }
     }
 }

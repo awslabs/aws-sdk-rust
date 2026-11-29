@@ -138,6 +138,8 @@ pub struct RestoreFromClusterSnapshotInput {
     pub catalog_name: ::std::option::Option<::std::string::String>,
     /// <p>The Amazon Resource Name (ARN) of the IAM Identity Center application used for enabling Amazon Web Services IAM Identity Center trusted identity propagation on a cluster enabled with Amazon Redshift federated permissions.</p>
     pub redshift_idc_application_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The identity configuration for the restored cluster.</p>
+    pub identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl RestoreFromClusterSnapshotInput {
     /// <p>The identifier of the cluster that will be created from restoring the snapshot.</p>
@@ -358,6 +360,10 @@ impl RestoreFromClusterSnapshotInput {
     pub fn redshift_idc_application_arn(&self) -> ::std::option::Option<&str> {
         self.redshift_idc_application_arn.as_deref()
     }
+    /// <p>The identity configuration for the restored cluster.</p>
+    pub fn identity_configuration(&self) -> ::std::option::Option<&crate::types::IdentityConfiguration> {
+        self.identity_configuration.as_ref()
+    }
 }
 impl RestoreFromClusterSnapshotInput {
     /// Creates a new builder-style object to manufacture [`RestoreFromClusterSnapshotInput`](crate::operation::restore_from_cluster_snapshot::RestoreFromClusterSnapshotInput).
@@ -409,6 +415,7 @@ pub struct RestoreFromClusterSnapshotInputBuilder {
     pub(crate) multi_az: ::std::option::Option<bool>,
     pub(crate) catalog_name: ::std::option::Option<::std::string::String>,
     pub(crate) redshift_idc_application_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl RestoreFromClusterSnapshotInputBuilder {
     /// <p>The identifier of the cluster that will be created from restoring the snapshot.</p>
@@ -1144,6 +1151,20 @@ impl RestoreFromClusterSnapshotInputBuilder {
     pub fn get_redshift_idc_application_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.redshift_idc_application_arn
     }
+    /// <p>The identity configuration for the restored cluster.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.identity_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The identity configuration for the restored cluster.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.identity_configuration = input;
+        self
+    }
+    /// <p>The identity configuration for the restored cluster.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        &self.identity_configuration
+    }
     /// Consumes the builder and constructs a [`RestoreFromClusterSnapshotInput`](crate::operation::restore_from_cluster_snapshot::RestoreFromClusterSnapshotInput).
     pub fn build(
         self,
@@ -1191,6 +1212,7 @@ impl RestoreFromClusterSnapshotInputBuilder {
             multi_az: self.multi_az,
             catalog_name: self.catalog_name,
             redshift_idc_application_arn: self.redshift_idc_application_arn,
+            identity_configuration: self.identity_configuration,
         })
     }
 }

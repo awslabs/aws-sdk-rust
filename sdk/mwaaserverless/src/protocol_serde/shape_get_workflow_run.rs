@@ -188,6 +188,13 @@ pub(crate) fn de_get_workflow_run(
                         depth + 1,
                     )?);
                 }
+                "OnBehalfOf" => {
+                    builder = builder.set_on_behalf_of(crate::protocol_serde::shape_on_behalf_of_details::de_on_behalf_of_details(
+                        tokens,
+                        _value,
+                        depth + 1,
+                    )?);
+                }
                 _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
             },
             other => {

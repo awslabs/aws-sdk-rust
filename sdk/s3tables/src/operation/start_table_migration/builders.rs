@@ -23,8 +23,9 @@ impl crate::operation::start_table_migration::builders::StartTableMigrationInput
 /// Fluent builder constructing a request to `StartTableMigration`.
 ///
 /// <p>Starts migrating an Amazon Web Services Glue Data Catalog table into a new table in a table bucket. The migration runs asynchronously: this operation returns the migration ID and its initial state, and you track progress with <code>GetTableMigration</code>.</p>
-/// <p>The namespace must already exist, and a table with the specified name must not. The migration creates the table during planning and commits data to it as it runs. Until you call <code>CompleteTableMigration</code>, you can read the table but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain.</p>
-/// <p>The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in <code>migrationOutput</code>. If you set <code>reviewMigrationPlan</code> to <code>true</code>, the migration waits in the <code>pendingReview</code> state so that you can review the reports, and continues only when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. Otherwise it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.</p>
+/// <p>The namespace must already exist. If a table with the specified name already exists, the request fails with a <code>ConflictException</code>. The request has no client token. If a request times out, call <code>ListTableMigrations</code> to check whether the migration started before you retry.</p>
+/// <p>The migration creates the table during planning and commits data to it as it runs. Until you call <code>CompleteTableMigration</code>, you can read the table, but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain.</p>
+/// <p>The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in <code>migrationOutput</code>. If you set <code>reviewMigrationPlan</code> to <code>true</code>, the migration waits in the <code>pendingReview</code> state so that you can review the reports, and continues only when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. Otherwise, it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.</p>
 /// <dl>
 /// <dt>
 /// Permissions
@@ -34,7 +35,7 @@ impl crate::operation::start_table_migration::builders::StartTableMigrationInput
 /// <li>
 /// <p>You must have the <code>s3tables:StartTableMigration</code> permission to use this operation.</p></li>
 /// <li>
-/// <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. The associated resource is the table bucket.</p></li>
+/// <p>You must have the <code>iam:PassRole</code> permission on the role that you specify in <code>roleARN</code>, with a condition that allows passing it to <code>migration.s3tables.amazonaws.com</code>. Set the <code>iam:AssociatedResourceArn</code> condition key to the table bucket ARN.</p></li>
 /// <li>
 /// <p>If <code>destinationTable</code> specifies SSE-KMS encryption, you must have the <code>kms:DescribeKey</code> and <code>kms:GenerateDataKey</code> permissions on the KMS key. You must also grant the S3 Tables maintenance principal access to the key. For more information, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html">Permissions requirements for S3 Tables SSE-KMS encryption</a>.</p></li>
 /// </ul>
@@ -195,17 +196,35 @@ impl StartTableMigrationFluentBuilder {
     pub fn get_data_migration(&self) -> &::std::option::Option<crate::types::DataMigrationSettings> {
         self.inner.get_data_migration()
     }
-    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The migration continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn review_migration_plan(mut self, input: bool) -> Self {
         self.inner = self.inner.review_migration_plan(input);
         self
     }
-    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The migration continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn set_review_migration_plan(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_review_migration_plan(input);
         self
     }
-    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The migration continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn get_review_migration_plan(&self) -> &::std::option::Option<bool> {
         self.inner.get_review_migration_plan()
     }

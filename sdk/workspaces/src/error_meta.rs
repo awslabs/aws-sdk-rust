@@ -9,11 +9,11 @@ pub enum Error {
     ApplicationNotSupportedException(crate::types::error::ApplicationNotSupportedException),
     /// <p>The compute type of the WorkSpace is not compatible with the application.</p>
     ComputeNotCompatibleException(crate::types::error::ComputeNotCompatibleException),
-    /// <p>The <code>TargetAccountId</code> is already linked or invited.</p>
+    /// <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
     ConflictException(crate::types::error::ConflictException),
     /// <p>The specified application is not compatible with the resource.</p>
     IncompatibleApplicationsException(crate::types::error::IncompatibleApplicationsException),
-    /// <p>Unexpected server error occured.</p>
+    /// <p>An unexpected server error occurred. Retry your request.</p>
     InternalServerException(crate::types::error::InternalServerException),
     /// <p>Two or more of the selected parameter values cannot be used together.</p>
     InvalidParameterCombinationException(crate::types::error::InvalidParameterCombinationException),
@@ -27,6 +27,8 @@ pub enum Error {
     OperationInProgressException(crate::types::error::OperationInProgressException),
     /// <p>This operation is not supported.</p>
     OperationNotSupportedException(crate::types::error::OperationNotSupportedException),
+    /// <p>The service associated the enforced policy, but it couldn't apply it: the WorkSpace or its agent rejected it, or the service couldn't deliver it to the WorkSpace. Don't retry. Fix the policy and associate it again. To see why, call <code>GetAgenticWorkspaceConfiguration</code>.</p>
+    PolicyApplyFailedException(crate::types::error::PolicyApplyFailedException),
     /// <p>The specified resource already exists.</p>
     ResourceAlreadyExistsException(crate::types::error::ResourceAlreadyExistsException),
     /// <p>The resource is associated with a directory.</p>
@@ -41,11 +43,15 @@ pub enum Error {
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
     /// <p>The specified resource is not available.</p>
     ResourceUnavailableException(crate::types::error::ResourceUnavailableException),
+    /// <p>The request would exceed a service quota. Request a quota increase or reduce the number of resources in your request.</p>
+    ServiceQuotaExceededException(crate::types::error::ServiceQuotaExceededException),
+    /// <p>The request was throttled. Retry the request with exponential backoff.</p>
+    ThrottlingException(crate::types::error::ThrottlingException),
     /// <p>The configuration of this network is not supported for this operation, or your network configuration conflicts with the Amazon WorkSpaces management network IP range. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces-vpc.html"> Configure a VPC for Amazon WorkSpaces</a>.</p>
     UnsupportedNetworkConfigurationException(crate::types::error::UnsupportedNetworkConfigurationException),
     /// <p>The configuration of this WorkSpace is not supported for this operation. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/required-service-components.html">Required Configuration and Service Components for WorkSpaces </a>.</p>
     UnsupportedWorkspaceConfigurationException(crate::types::error::UnsupportedWorkspaceConfigurationException),
-    /// <p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+    /// <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
     ValidationException(crate::types::error::ValidationException),
     /// <p>The workspaces_DefaultRole role could not be found. If this is the first time you are registering a directory, you will need to create the workspaces_DefaultRole role before you can register a directory. For more information, see <a href="https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html#create-default-role">Creating the workspaces_DefaultRole Role</a>.</p>
     WorkspacesDefaultRoleNotFoundException(crate::types::error::WorkspacesDefaultRoleNotFoundException),
@@ -73,6 +79,7 @@ impl ::std::fmt::Display for Error {
             Error::OperatingSystemNotCompatibleException(inner) => inner.fmt(f),
             Error::OperationInProgressException(inner) => inner.fmt(f),
             Error::OperationNotSupportedException(inner) => inner.fmt(f),
+            Error::PolicyApplyFailedException(inner) => inner.fmt(f),
             Error::ResourceAlreadyExistsException(inner) => inner.fmt(f),
             Error::ResourceAssociatedException(inner) => inner.fmt(f),
             Error::ResourceCreationFailedException(inner) => inner.fmt(f),
@@ -80,6 +87,8 @@ impl ::std::fmt::Display for Error {
             Error::ResourceLimitExceededException(inner) => inner.fmt(f),
             Error::ResourceNotFoundException(inner) => inner.fmt(f),
             Error::ResourceUnavailableException(inner) => inner.fmt(f),
+            Error::ServiceQuotaExceededException(inner) => inner.fmt(f),
+            Error::ThrottlingException(inner) => inner.fmt(f),
             Error::UnsupportedNetworkConfigurationException(inner) => inner.fmt(f),
             Error::UnsupportedWorkspaceConfigurationException(inner) => inner.fmt(f),
             Error::ValidationException(inner) => inner.fmt(f),
@@ -117,6 +126,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::OperatingSystemNotCompatibleException(inner) => inner.meta(),
             Self::OperationInProgressException(inner) => inner.meta(),
             Self::OperationNotSupportedException(inner) => inner.meta(),
+            Self::PolicyApplyFailedException(inner) => inner.meta(),
             Self::ResourceAlreadyExistsException(inner) => inner.meta(),
             Self::ResourceAssociatedException(inner) => inner.meta(),
             Self::ResourceCreationFailedException(inner) => inner.meta(),
@@ -124,6 +134,8 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::ResourceLimitExceededException(inner) => inner.meta(),
             Self::ResourceNotFoundException(inner) => inner.meta(),
             Self::ResourceUnavailableException(inner) => inner.meta(),
+            Self::ServiceQuotaExceededException(inner) => inner.meta(),
+            Self::ThrottlingException(inner) => inner.meta(),
             Self::UnsupportedNetworkConfigurationException(inner) => inner.meta(),
             Self::UnsupportedWorkspaceConfigurationException(inner) => inner.meta(),
             Self::ValidationException(inner) => inner.meta(),
@@ -172,6 +184,87 @@ impl From<crate::operation::accept_account_link_invitation::AcceptAccountLinkInv
                 Error::ValidationException(inner)
             }
             crate::operation::accept_account_link_invitation::AcceptAccountLinkInvitationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_account_models::AssociateAccountModelsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_account_models::AssociateAccountModelsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_account_models::AssociateAccountModelsError> for Error {
+    fn from(err: crate::operation::associate_account_models::AssociateAccountModelsError) -> Self {
+        match err {
+            crate::operation::associate_account_models::AssociateAccountModelsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::associate_account_models::AssociateAccountModelsError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::associate_account_models::AssociateAccountModelsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_account_models::AssociateAccountModelsError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::associate_account_models::AssociateAccountModelsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::associate_account_models::AssociateAccountModelsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::associate_account_models::AssociateAccountModelsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError> for Error {
+    fn from(err: crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError) -> Self {
+        match err {
+            crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError::PolicyApplyFailedException(inner) => {
+                Error::PolicyApplyFailedException(inner)
+            }
+            crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::associate_agent_enforced_policy::AssociateAgentEnforcedPolicyError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -255,6 +348,110 @@ impl From<crate::operation::associate_ip_groups::AssociateIpGroupsError> for Err
     }
 }
 impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError> for Error {
+    fn from(err: crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError) -> Self {
+        match err {
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError::ServiceQuotaExceededException(
+                inner,
+            ) => Error::ServiceQuotaExceededException(inner),
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::associate_workspace_agentic_connectors::AssociateWorkspaceAgenticConnectorsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError> for Error {
+    fn from(err: crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError) -> Self {
+        match err {
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContextsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
     From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_workspace_application::AssociateWorkspaceApplicationError, R>>
     for Error
 where
@@ -312,6 +509,96 @@ impl From<crate::operation::associate_workspace_application::AssociateWorkspaceA
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError> for Error {
+    fn from(err: crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError) -> Self {
+        match err {
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError::PolicyApplyFailedException(inner) => {
+                Error::PolicyApplyFailedException(inner)
+            }
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::associate_workspace_enforced_policy::AssociateWorkspaceEnforcedPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_workspace_models::AssociateWorkspaceModelsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_workspace_models::AssociateWorkspaceModelsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_workspace_models::AssociateWorkspaceModelsError> for Error {
+    fn from(err: crate::operation::associate_workspace_models::AssociateWorkspaceModelsError) -> Self {
+        match err {
+            crate::operation::associate_workspace_models::AssociateWorkspaceModelsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::associate_workspace_models::AssociateWorkspaceModelsError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::associate_workspace_models::AssociateWorkspaceModelsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_workspace_models::AssociateWorkspaceModelsError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::associate_workspace_models::AssociateWorkspaceModelsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::associate_workspace_models::AssociateWorkspaceModelsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::associate_workspace_models::AssociateWorkspaceModelsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::authorize_ip_rules::AuthorizeIpRulesError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -341,6 +628,251 @@ impl From<crate::operation::authorize_ip_rules::AuthorizeIpRulesError> for Error
             }
             crate::operation::authorize_ip_rules::AuthorizeIpRulesError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::authorize_ip_rules::AuthorizeIpRulesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicyError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicyError> for Error {
+    fn from(err: crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicyError) -> Self {
+        match err {
+            crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicyError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicyError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicyError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_agentic_connector::BatchGetAgenticConnectorError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_agentic_connector::BatchGetAgenticConnectorError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_agentic_connector::BatchGetAgenticConnectorError> for Error {
+    fn from(err: crate::operation::batch_get_agentic_connector::BatchGetAgenticConnectorError) -> Self {
+        match err {
+            crate::operation::batch_get_agentic_connector::BatchGetAgenticConnectorError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_agentic_connector::BatchGetAgenticConnectorError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_agentic_connector::BatchGetAgenticConnectorError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::batch_get_agentic_connector::BatchGetAgenticConnectorError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadataError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadataError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadataError> for Error {
+    fn from(err: crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadataError) -> Self {
+        match err {
+            crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadataError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadataError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadataError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadataError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfigurationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfigurationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfigurationError> for Error {
+    fn from(err: crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfigurationError) -> Self {
+        match err {
+            crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfigurationError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfigurationError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_agent_runtime::BatchGetAgentRuntimeError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_agent_runtime::BatchGetAgentRuntimeError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_agent_runtime::BatchGetAgentRuntimeError> for Error {
+    fn from(err: crate::operation::batch_get_agent_runtime::BatchGetAgentRuntimeError) -> Self {
+        match err {
+            crate::operation::batch_get_agent_runtime::BatchGetAgentRuntimeError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::batch_get_agent_runtime::BatchGetAgentRuntimeError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_agent_runtime::BatchGetAgentRuntimeError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_agent_runtime::BatchGetAgentRuntimeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_model::BatchGetModelError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_model::BatchGetModelError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_model::BatchGetModelError> for Error {
+    fn from(err: crate::operation::batch_get_model::BatchGetModelError) -> Self {
+        match err {
+            crate::operation::batch_get_model::BatchGetModelError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::batch_get_model::BatchGetModelError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::batch_get_model::BatchGetModelError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::batch_get_model::BatchGetModelError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_workspace_enforced_policy::BatchGetWorkspaceEnforcedPolicyError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_get_workspace_enforced_policy::BatchGetWorkspaceEnforcedPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_workspace_enforced_policy::BatchGetWorkspaceEnforcedPolicyError> for Error {
+    fn from(err: crate::operation::batch_get_workspace_enforced_policy::BatchGetWorkspaceEnforcedPolicyError) -> Self {
+        match err {
+            crate::operation::batch_get_workspace_enforced_policy::BatchGetWorkspaceEnforcedPolicyError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_workspace_enforced_policy::BatchGetWorkspaceEnforcedPolicyError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_workspace_enforced_policy::BatchGetWorkspaceEnforcedPolicyError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::batch_get_workspace_enforced_policy::BatchGetWorkspaceEnforcedPolicyError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -421,6 +953,128 @@ impl From<crate::operation::create_account_link_invitation::CreateAccountLinkInv
                 Error::ValidationException(inner)
             }
             crate::operation::create_account_link_invitation::CreateAccountLinkInvitationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError> for Error {
+    fn from(err: crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError) -> Self {
+        match err {
+            crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::create_agent_enforced_policy::CreateAgentEnforcedPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_agentic_context::CreateAgenticContextError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_agentic_context::CreateAgenticContextError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_agentic_context::CreateAgenticContextError> for Error {
+    fn from(err: crate::operation::create_agentic_context::CreateAgenticContextError) -> Self {
+        match err {
+            crate::operation::create_agentic_context::CreateAgenticContextError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_agentic_context::CreateAgenticContextError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_agentic_context::CreateAgenticContextError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_agentic_context::CreateAgenticContextError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_agentic_context::CreateAgenticContextError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_agentic_context::CreateAgenticContextError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_agentic_context::CreateAgenticContextError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError> for Error {
+    fn from(err: crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError) -> Self {
+        match err {
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::create_agentic_persona_configuration::CreateAgenticPersonaConfigurationError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
         }
     }
 }
@@ -691,6 +1345,50 @@ impl From<crate::operation::create_workspace_bundle::CreateWorkspaceBundleError>
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError> for Error {
+    fn from(err: crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError) -> Self {
+        match err {
+            crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::create_workspace_enforced_policy::CreateWorkspaceEnforcedPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_workspace_image::CreateWorkspaceImageError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -835,6 +1533,122 @@ impl From<crate::operation::delete_account_link_invitation::DeleteAccountLinkInv
                 Error::ValidationException(inner)
             }
             crate::operation::delete_account_link_invitation::DeleteAccountLinkInvitationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError> for Error {
+    fn from(err: crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError) -> Self {
+        match err {
+            crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::delete_agent_enforced_policy::DeleteAgentEnforcedPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_agentic_context::DeleteAgenticContextError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_agentic_context::DeleteAgenticContextError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_agentic_context::DeleteAgenticContextError> for Error {
+    fn from(err: crate::operation::delete_agentic_context::DeleteAgenticContextError) -> Self {
+        match err {
+            crate::operation::delete_agentic_context::DeleteAgenticContextError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_agentic_context::DeleteAgenticContextError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_agentic_context::DeleteAgenticContextError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_agentic_context::DeleteAgenticContextError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_agentic_context::DeleteAgenticContextError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_agentic_context::DeleteAgenticContextError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError> for Error {
+    fn from(err: crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError) -> Self {
+        match err {
+            crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfigurationError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
         }
     }
 }
@@ -1022,6 +1836,50 @@ impl From<crate::operation::delete_workspace_bundle::DeleteWorkspaceBundleError>
                 Error::ResourceNotFoundException(inner)
             }
             crate::operation::delete_workspace_bundle::DeleteWorkspaceBundleError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError> for Error {
+    fn from(err: crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError) -> Self {
+        match err {
+            crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::delete_workspace_enforced_policy::DeleteWorkspaceEnforcedPolicyError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1945,6 +2803,42 @@ impl From<crate::operation::describe_workspaces_pool_sessions::DescribeWorkspace
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_account_models::DisassociateAccountModelsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_account_models::DisassociateAccountModelsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_account_models::DisassociateAccountModelsError> for Error {
+    fn from(err: crate::operation::disassociate_account_models::DisassociateAccountModelsError) -> Self {
+        match err {
+            crate::operation::disassociate_account_models::DisassociateAccountModelsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::disassociate_account_models::DisassociateAccountModelsError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::disassociate_account_models::DisassociateAccountModelsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::disassociate_account_models::DisassociateAccountModelsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::disassociate_account_models::DisassociateAccountModelsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_connection_alias::DisassociateConnectionAliasError, R>>
     for Error
 where
@@ -2021,6 +2915,104 @@ impl From<crate::operation::disassociate_ip_groups::DisassociateIpGroupsError> f
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError> for Error {
+    fn from(err: crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError) -> Self {
+        match err {
+            crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError::AccessDeniedException(
+                inner,
+            ) => Error::AccessDeniedException(inner),
+            crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::disassociate_workspace_agentic_connectors::DisassociateWorkspaceAgenticConnectorsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError> for Error {
+    fn from(err: crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError) -> Self {
+        match err {
+            crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::disassociate_workspace_agentic_contexts::DisassociateWorkspaceAgenticContextsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::disassociate_workspace_application::DisassociateWorkspaceApplicationError,
             R,
         >,
@@ -2065,6 +3057,45 @@ impl From<crate::operation::disassociate_workspace_application::DisassociateWork
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError> for Error {
+    fn from(err: crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError) -> Self {
+        match err {
+            crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::disassociate_workspace_models::DisassociateWorkspaceModelsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_account_link::GetAccountLinkError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -2087,6 +3118,105 @@ impl From<crate::operation::get_account_link::GetAccountLinkError> for Error {
             crate::operation::get_account_link::GetAccountLinkError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::get_account_link::GetAccountLinkError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::get_account_link::GetAccountLinkError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_agentic_account_setup::GetAgenticAccountSetupError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_agentic_account_setup::GetAgenticAccountSetupError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_agentic_account_setup::GetAgenticAccountSetupError> for Error {
+    fn from(err: crate::operation::get_agentic_account_setup::GetAgenticAccountSetupError) -> Self {
+        match err {
+            crate::operation::get_agentic_account_setup::GetAgenticAccountSetupError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_agentic_account_setup::GetAgenticAccountSetupError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_agentic_account_setup::GetAgenticAccountSetupError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_agentic_context::GetAgenticContextError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_agentic_context::GetAgenticContextError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_agentic_context::GetAgenticContextError> for Error {
+    fn from(err: crate::operation::get_agentic_context::GetAgenticContextError) -> Self {
+        match err {
+            crate::operation::get_agentic_context::GetAgenticContextError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_agentic_context::GetAgenticContextError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_agentic_context::GetAgenticContextError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_agentic_context::GetAgenticContextError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_agentic_context::GetAgenticContextError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError> for Error {
+    fn from(err: crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError) -> Self {
+        match err {
+            crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2224,6 +3354,156 @@ impl From<crate::operation::list_account_links::ListAccountLinksError> for Error
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_account_models::ListAccountModelsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_account_models::ListAccountModelsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_account_models::ListAccountModelsError> for Error {
+    fn from(err: crate::operation::list_account_models::ListAccountModelsError) -> Self {
+        match err {
+            crate::operation::list_account_models::ListAccountModelsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_account_models::ListAccountModelsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_account_models::ListAccountModelsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_account_models::ListAccountModelsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesError> for Error {
+    fn from(err: crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesError) -> Self {
+        match err {
+            crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_agent_enforced_policies::ListAgentEnforcedPoliciesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agentic_connectors::ListAgenticConnectorsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agentic_connectors::ListAgenticConnectorsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_agentic_connectors::ListAgenticConnectorsError> for Error {
+    fn from(err: crate::operation::list_agentic_connectors::ListAgenticConnectorsError) -> Self {
+        match err {
+            crate::operation::list_agentic_connectors::ListAgenticConnectorsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_agentic_connectors::ListAgenticConnectorsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_agentic_connectors::ListAgenticConnectorsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_agentic_connectors::ListAgenticConnectorsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agentic_contexts::ListAgenticContextsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_agentic_contexts::ListAgenticContextsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_agentic_contexts::ListAgenticContextsError> for Error {
+    fn from(err: crate::operation::list_agentic_contexts::ListAgenticContextsError) -> Self {
+        match err {
+            crate::operation::list_agentic_contexts::ListAgenticContextsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_agentic_contexts::ListAgenticContextsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_agentic_contexts::ListAgenticContextsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_agentic_contexts::ListAgenticContextsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsError> for Error {
+    fn from(err: crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsError) -> Self {
+        match err {
+            crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
@@ -2261,6 +3541,68 @@ impl From<crate::operation::list_available_management_cidr_ranges::ListAvailable
             crate::operation::list_available_management_cidr_ranges::ListAvailableManagementCidrRangesError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_supported_models::ListSupportedModelsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_supported_models::ListSupportedModelsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_supported_models::ListSupportedModelsError> for Error {
+    fn from(err: crate::operation::list_supported_models::ListSupportedModelsError) -> Self {
+        match err {
+            crate::operation::list_supported_models::ListSupportedModelsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_supported_models::ListSupportedModelsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_supported_models::ListSupportedModelsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_supported_models::ListSupportedModelsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesError> for Error {
+    fn from(err: crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesError) -> Self {
+        match err {
+            crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_workspace_enforced_policies::ListWorkspaceEnforcedPoliciesError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2913,6 +4255,39 @@ impl From<crate::operation::revoke_ip_rules::RevokeIpRulesError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_agentic_account_setup::StartAgenticAccountSetupError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_agentic_account_setup::StartAgenticAccountSetupError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_agentic_account_setup::StartAgenticAccountSetupError> for Error {
+    fn from(err: crate::operation::start_agentic_account_setup::StartAgenticAccountSetupError) -> Self {
+        match err {
+            crate::operation::start_agentic_account_setup::StartAgenticAccountSetupError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::start_agentic_account_setup::StartAgenticAccountSetupError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::start_agentic_account_setup::StartAgenticAccountSetupError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::start_agentic_account_setup::StartAgenticAccountSetupError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_workspaces::StartWorkspacesError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -3133,6 +4508,44 @@ impl From<crate::operation::terminate_workspaces_pool_session::TerminateWorkspac
                 Error::ResourceNotFoundException(inner)
             }
             crate::operation::terminate_workspaces_pool_session::TerminateWorkspacesPoolSessionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError> for Error {
+    fn from(err: crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError) -> Self {
+        match err {
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError::ServiceQuotaExceededException(inner) => Error::ServiceQuotaExceededException(inner),
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatusError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3400,6 +4813,7 @@ impl ::std::error::Error for Error {
             Error::OperatingSystemNotCompatibleException(inner) => inner.source(),
             Error::OperationInProgressException(inner) => inner.source(),
             Error::OperationNotSupportedException(inner) => inner.source(),
+            Error::PolicyApplyFailedException(inner) => inner.source(),
             Error::ResourceAlreadyExistsException(inner) => inner.source(),
             Error::ResourceAssociatedException(inner) => inner.source(),
             Error::ResourceCreationFailedException(inner) => inner.source(),
@@ -3407,6 +4821,8 @@ impl ::std::error::Error for Error {
             Error::ResourceLimitExceededException(inner) => inner.source(),
             Error::ResourceNotFoundException(inner) => inner.source(),
             Error::ResourceUnavailableException(inner) => inner.source(),
+            Error::ServiceQuotaExceededException(inner) => inner.source(),
+            Error::ThrottlingException(inner) => inner.source(),
             Error::UnsupportedNetworkConfigurationException(inner) => inner.source(),
             Error::UnsupportedWorkspaceConfigurationException(inner) => inner.source(),
             Error::ValidationException(inner) => inner.source(),
@@ -3430,6 +4846,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::OperatingSystemNotCompatibleException(e) => e.request_id(),
             Self::OperationInProgressException(e) => e.request_id(),
             Self::OperationNotSupportedException(e) => e.request_id(),
+            Self::PolicyApplyFailedException(e) => e.request_id(),
             Self::ResourceAlreadyExistsException(e) => e.request_id(),
             Self::ResourceAssociatedException(e) => e.request_id(),
             Self::ResourceCreationFailedException(e) => e.request_id(),
@@ -3437,6 +4854,8 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::ResourceLimitExceededException(e) => e.request_id(),
             Self::ResourceNotFoundException(e) => e.request_id(),
             Self::ResourceUnavailableException(e) => e.request_id(),
+            Self::ServiceQuotaExceededException(e) => e.request_id(),
+            Self::ThrottlingException(e) => e.request_id(),
             Self::UnsupportedNetworkConfigurationException(e) => e.request_id(),
             Self::UnsupportedWorkspaceConfigurationException(e) => e.request_id(),
             Self::ValidationException(e) => e.request_id(),

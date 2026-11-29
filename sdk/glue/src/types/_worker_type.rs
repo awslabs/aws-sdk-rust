@@ -14,15 +14,25 @@
 /// match workertype {
 ///     WorkerType::G025X => { /* ... */ },
 ///     WorkerType::G12X => { /* ... */ },
+///     WorkerType::G12XGraviton => { /* ... */ },
 ///     WorkerType::G16X => { /* ... */ },
+///     WorkerType::G16XGraviton => { /* ... */ },
 ///     WorkerType::G1X => { /* ... */ },
+///     WorkerType::G1XGraviton => { /* ... */ },
 ///     WorkerType::G2X => { /* ... */ },
+///     WorkerType::G2XGraviton => { /* ... */ },
 ///     WorkerType::G4X => { /* ... */ },
+///     WorkerType::G4XGraviton => { /* ... */ },
 ///     WorkerType::G8X => { /* ... */ },
+///     WorkerType::G8XGraviton => { /* ... */ },
 ///     WorkerType::R1X => { /* ... */ },
+///     WorkerType::R1XGraviton => { /* ... */ },
 ///     WorkerType::R2X => { /* ... */ },
+///     WorkerType::R2XGraviton => { /* ... */ },
 ///     WorkerType::R4X => { /* ... */ },
+///     WorkerType::R4XGraviton => { /* ... */ },
 ///     WorkerType::R8X => { /* ... */ },
+///     WorkerType::R8XGraviton => { /* ... */ },
 ///     WorkerType::Standard => { /* ... */ },
 ///     WorkerType::Z2X => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -58,23 +68,43 @@ pub enum WorkerType {
     #[allow(missing_docs)] // documentation missing in model
     G12X,
     #[allow(missing_docs)] // documentation missing in model
+    G12XGraviton,
+    #[allow(missing_docs)] // documentation missing in model
     G16X,
+    #[allow(missing_docs)] // documentation missing in model
+    G16XGraviton,
     #[allow(missing_docs)] // documentation missing in model
     G1X,
     #[allow(missing_docs)] // documentation missing in model
+    G1XGraviton,
+    #[allow(missing_docs)] // documentation missing in model
     G2X,
+    #[allow(missing_docs)] // documentation missing in model
+    G2XGraviton,
     #[allow(missing_docs)] // documentation missing in model
     G4X,
     #[allow(missing_docs)] // documentation missing in model
+    G4XGraviton,
+    #[allow(missing_docs)] // documentation missing in model
     G8X,
+    #[allow(missing_docs)] // documentation missing in model
+    G8XGraviton,
     #[allow(missing_docs)] // documentation missing in model
     R1X,
     #[allow(missing_docs)] // documentation missing in model
+    R1XGraviton,
+    #[allow(missing_docs)] // documentation missing in model
     R2X,
+    #[allow(missing_docs)] // documentation missing in model
+    R2XGraviton,
     #[allow(missing_docs)] // documentation missing in model
     R4X,
     #[allow(missing_docs)] // documentation missing in model
+    R4XGraviton,
+    #[allow(missing_docs)] // documentation missing in model
     R8X,
+    #[allow(missing_docs)] // documentation missing in model
+    R8XGraviton,
     #[allow(missing_docs)] // documentation missing in model
     Standard,
     #[allow(missing_docs)] // documentation missing in model
@@ -88,15 +118,25 @@ impl ::std::convert::From<&str> for WorkerType {
         match s {
             "G.025X" => WorkerType::G025X,
             "G.12X" => WorkerType::G12X,
+            "G.12X.GRAVITON" => WorkerType::G12XGraviton,
             "G.16X" => WorkerType::G16X,
+            "G.16X.GRAVITON" => WorkerType::G16XGraviton,
             "G.1X" => WorkerType::G1X,
+            "G.1X.GRAVITON" => WorkerType::G1XGraviton,
             "G.2X" => WorkerType::G2X,
+            "G.2X.GRAVITON" => WorkerType::G2XGraviton,
             "G.4X" => WorkerType::G4X,
+            "G.4X.GRAVITON" => WorkerType::G4XGraviton,
             "G.8X" => WorkerType::G8X,
+            "G.8X.GRAVITON" => WorkerType::G8XGraviton,
             "R.1X" => WorkerType::R1X,
+            "R.1X.GRAVITON" => WorkerType::R1XGraviton,
             "R.2X" => WorkerType::R2X,
+            "R.2X.GRAVITON" => WorkerType::R2XGraviton,
             "R.4X" => WorkerType::R4X,
+            "R.4X.GRAVITON" => WorkerType::R4XGraviton,
             "R.8X" => WorkerType::R8X,
+            "R.8X.GRAVITON" => WorkerType::R8XGraviton,
             "Standard" => WorkerType::Standard,
             "Z.2X" => WorkerType::Z2X,
             other => WorkerType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -116,15 +156,25 @@ impl WorkerType {
         match self {
             WorkerType::G025X => "G.025X",
             WorkerType::G12X => "G.12X",
+            WorkerType::G12XGraviton => "G.12X.GRAVITON",
             WorkerType::G16X => "G.16X",
+            WorkerType::G16XGraviton => "G.16X.GRAVITON",
             WorkerType::G1X => "G.1X",
+            WorkerType::G1XGraviton => "G.1X.GRAVITON",
             WorkerType::G2X => "G.2X",
+            WorkerType::G2XGraviton => "G.2X.GRAVITON",
             WorkerType::G4X => "G.4X",
+            WorkerType::G4XGraviton => "G.4X.GRAVITON",
             WorkerType::G8X => "G.8X",
+            WorkerType::G8XGraviton => "G.8X.GRAVITON",
             WorkerType::R1X => "R.1X",
+            WorkerType::R1XGraviton => "R.1X.GRAVITON",
             WorkerType::R2X => "R.2X",
+            WorkerType::R2XGraviton => "R.2X.GRAVITON",
             WorkerType::R4X => "R.4X",
+            WorkerType::R4XGraviton => "R.4X.GRAVITON",
             WorkerType::R8X => "R.8X",
+            WorkerType::R8XGraviton => "R.8X.GRAVITON",
             WorkerType::Standard => "Standard",
             WorkerType::Z2X => "Z.2X",
             WorkerType::Unknown(value) => value.as_str(),
@@ -133,7 +183,29 @@ impl WorkerType {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
-            "G.025X", "G.12X", "G.16X", "G.1X", "G.2X", "G.4X", "G.8X", "R.1X", "R.2X", "R.4X", "R.8X", "Standard", "Z.2X",
+            "G.025X",
+            "G.12X",
+            "G.12X.GRAVITON",
+            "G.16X",
+            "G.16X.GRAVITON",
+            "G.1X",
+            "G.1X.GRAVITON",
+            "G.2X",
+            "G.2X.GRAVITON",
+            "G.4X",
+            "G.4X.GRAVITON",
+            "G.8X",
+            "G.8X.GRAVITON",
+            "R.1X",
+            "R.1X.GRAVITON",
+            "R.2X",
+            "R.2X.GRAVITON",
+            "R.4X",
+            "R.4X.GRAVITON",
+            "R.8X",
+            "R.8X.GRAVITON",
+            "Standard",
+            "Z.2X",
         ]
     }
 }
@@ -159,15 +231,25 @@ impl ::std::fmt::Display for WorkerType {
         match self {
             WorkerType::G025X => write!(f, "G.025X"),
             WorkerType::G12X => write!(f, "G.12X"),
+            WorkerType::G12XGraviton => write!(f, "G.12X.GRAVITON"),
             WorkerType::G16X => write!(f, "G.16X"),
+            WorkerType::G16XGraviton => write!(f, "G.16X.GRAVITON"),
             WorkerType::G1X => write!(f, "G.1X"),
+            WorkerType::G1XGraviton => write!(f, "G.1X.GRAVITON"),
             WorkerType::G2X => write!(f, "G.2X"),
+            WorkerType::G2XGraviton => write!(f, "G.2X.GRAVITON"),
             WorkerType::G4X => write!(f, "G.4X"),
+            WorkerType::G4XGraviton => write!(f, "G.4X.GRAVITON"),
             WorkerType::G8X => write!(f, "G.8X"),
+            WorkerType::G8XGraviton => write!(f, "G.8X.GRAVITON"),
             WorkerType::R1X => write!(f, "R.1X"),
+            WorkerType::R1XGraviton => write!(f, "R.1X.GRAVITON"),
             WorkerType::R2X => write!(f, "R.2X"),
+            WorkerType::R2XGraviton => write!(f, "R.2X.GRAVITON"),
             WorkerType::R4X => write!(f, "R.4X"),
+            WorkerType::R4XGraviton => write!(f, "R.4X.GRAVITON"),
             WorkerType::R8X => write!(f, "R.8X"),
+            WorkerType::R8XGraviton => write!(f, "R.8X.GRAVITON"),
             WorkerType::Standard => write!(f, "Standard"),
             WorkerType::Z2X => write!(f, "Z.2X"),
             WorkerType::Unknown(value) => write!(f, "{value}"),

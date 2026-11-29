@@ -48,9 +48,10 @@
 pub enum AlertState {
     /// The alert is breaching its critical threshold.
     Critical,
-    /// The evaluation produced no data. Reported only when
+    /// The evaluation produced no data. For a telemetry alert, reported only when
     /// {@code rule.telemetryRule.noData.treatAs} resolves to {@code NODATA},
-    /// which is also the behaviour when {@code noData} is omitted.
+    /// which is also the behaviour when {@code noData} is omitted. An SLO alert
+    /// reports NODATA while the SLO has no published measurement for the window.
     Nodata,
     /// The alert is within its normal threshold.
     Ok,

@@ -151,6 +151,18 @@ pub(crate) mod shape_create_site_to_site_vpn_attachment_input_input;
 
 pub(crate) mod shape_create_site_to_site_vpn_attachment_output_output;
 
+pub(crate) mod shape_create_sse_connect_attachment_input_input;
+
+pub(crate) mod shape_create_sse_connect_attachment_output_output;
+
+pub(crate) mod shape_create_sse_connect_input_input;
+
+pub(crate) mod shape_create_sse_connect_output_output;
+
+pub(crate) mod shape_create_sse_connect_transit_gateway_attachment_input_input;
+
+pub(crate) mod shape_create_sse_connect_transit_gateway_attachment_output_output;
+
 pub(crate) mod shape_create_transit_gateway_peering_input_input;
 
 pub(crate) mod shape_create_transit_gateway_peering_output_output;
@@ -217,6 +229,14 @@ pub(crate) mod shape_delete_site_input_input;
 
 pub(crate) mod shape_delete_site_output_output;
 
+pub(crate) mod shape_delete_sse_connect_input_input;
+
+pub(crate) mod shape_delete_sse_connect_output_output;
+
+pub(crate) mod shape_delete_sse_connect_transit_gateway_attachment_input_input;
+
+pub(crate) mod shape_delete_sse_connect_transit_gateway_attachment_output_output;
+
 pub(crate) mod shape_deregister_transit_gateway_input_input;
 
 pub(crate) mod shape_deregister_transit_gateway_output_output;
@@ -248,6 +268,8 @@ pub(crate) mod shape_disassociate_link_output_output;
 pub(crate) mod shape_disassociate_transit_gateway_connect_peer_input_input;
 
 pub(crate) mod shape_disassociate_transit_gateway_connect_peer_output_output;
+
+pub(crate) mod shape_dry_run_operation;
 
 pub(crate) mod shape_edge_override;
 
@@ -355,6 +377,22 @@ pub(crate) mod shape_get_sites_input_input;
 
 pub(crate) mod shape_get_sites_output_output;
 
+pub(crate) mod shape_get_sse_connect_attachment_input_input;
+
+pub(crate) mod shape_get_sse_connect_attachment_output_output;
+
+pub(crate) mod shape_get_sse_connect_input_input;
+
+pub(crate) mod shape_get_sse_connect_output_output;
+
+pub(crate) mod shape_get_sse_connect_routes_input_input;
+
+pub(crate) mod shape_get_sse_connect_routes_output_output;
+
+pub(crate) mod shape_get_sse_connect_transit_gateway_attachment_input_input;
+
+pub(crate) mod shape_get_sse_connect_transit_gateway_attachment_output_output;
+
 pub(crate) mod shape_get_transit_gateway_connect_peer_associations_input_input;
 
 pub(crate) mod shape_get_transit_gateway_connect_peer_associations_output_output;
@@ -438,6 +476,18 @@ pub(crate) mod shape_list_organization_service_access_status_output_output;
 pub(crate) mod shape_list_peerings_input_input;
 
 pub(crate) mod shape_list_peerings_output_output;
+
+pub(crate) mod shape_list_sse_connect_transit_gateway_attachments_input_input;
+
+pub(crate) mod shape_list_sse_connect_transit_gateway_attachments_output_output;
+
+pub(crate) mod shape_list_sse_connects_input_input;
+
+pub(crate) mod shape_list_sse_connects_output_output;
+
+pub(crate) mod shape_list_sse_regions_input_input;
+
+pub(crate) mod shape_list_sse_regions_output_output;
 
 pub(crate) mod shape_list_tags_for_resource_input_input;
 
@@ -539,6 +589,28 @@ pub(crate) mod shape_site;
 
 pub(crate) mod shape_site_to_site_vpn_attachment;
 
+pub(crate) mod shape_sse_connect;
+
+pub(crate) mod shape_sse_connect_attachment;
+
+pub(crate) mod shape_sse_connect_attachment_region;
+
+pub(crate) mod shape_sse_connect_route;
+
+pub(crate) mod shape_sse_connect_route_destination;
+
+pub(crate) mod shape_sse_connect_sse_region;
+
+pub(crate) mod shape_sse_connect_transit_gateway_attachment;
+
+pub(crate) mod shape_sse_connect_transit_gateway_attachment_state_reason;
+
+pub(crate) mod shape_sse_route_core_network_destination;
+
+pub(crate) mod shape_sse_route_sse_destination;
+
+pub(crate) mod shape_sse_route_transit_gateway_destination;
+
 pub(crate) mod shape_start_organization_service_access_update_input_input;
 
 pub(crate) mod shape_start_organization_service_access_update_output_output;
@@ -608,6 +680,10 @@ pub(crate) mod shape_update_network_resource_metadata_output_output;
 pub(crate) mod shape_update_site_input_input;
 
 pub(crate) mod shape_update_site_output_output;
+
+pub(crate) mod shape_update_sse_connect_input_input;
+
+pub(crate) mod shape_update_sse_connect_output_output;
 
 pub(crate) mod shape_update_vpc_attachment_input_input;
 

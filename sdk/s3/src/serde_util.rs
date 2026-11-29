@@ -222,6 +222,15 @@ pub(crate) fn annotation_entry_correct_errors(
     builder
 }
 
+pub(crate) fn default_storage_class_configuration_correct_errors(
+    mut builder: crate::types::builders::DefaultStorageClassConfigurationBuilder,
+) -> crate::types::builders::DefaultStorageClassConfigurationBuilder {
+    if builder.default_storage_class.is_none() {
+        builder.default_storage_class = "no value was set".parse::<crate::types::BucketDefaultStorageClass>().ok()
+    }
+    builder
+}
+
 pub(crate) fn get_bucket_metadata_configuration_result_correct_errors(
     mut builder: crate::types::builders::GetBucketMetadataConfigurationResultBuilder,
 ) -> crate::types::builders::GetBucketMetadataConfigurationResultBuilder {

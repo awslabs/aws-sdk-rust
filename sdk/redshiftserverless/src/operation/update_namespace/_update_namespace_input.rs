@@ -39,6 +39,8 @@ pub struct UpdateNamespaceInput {
     /// <p>The scope of the Amazon S3 Tables destination. Valid values are <code>namespace</code> and <code>account</code>, matched case-insensitively. <code>namespace</code> scopes the published tables to this namespace; <code>account</code> scopes them to the Amazon Web Services account.</p>
     /// <p>Required when enabling. Omitting this parameter or passing a blank value fails with <code>ValidationException</code>. Valid only when <code>logDestinationType</code> is <code>s3table</code>.</p>
     pub s3_table_granularity: ::std::option::Option<crate::types::S3TableGranularity>,
+    /// <p>The identity configuration for the namespace.</p>
+    pub identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl UpdateNamespaceInput {
     /// <p>The name of the namespace to update. You can't update the name of a namespace once it is created.</p>
@@ -111,6 +113,10 @@ impl UpdateNamespaceInput {
     pub fn s3_table_granularity(&self) -> ::std::option::Option<&crate::types::S3TableGranularity> {
         self.s3_table_granularity.as_ref()
     }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn identity_configuration(&self) -> ::std::option::Option<&crate::types::IdentityConfiguration> {
+        self.identity_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for UpdateNamespaceInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -129,6 +135,7 @@ impl ::std::fmt::Debug for UpdateNamespaceInput {
         formatter.field("s3_table_names", &self.s3_table_names);
         formatter.field("s3_table_kms_key_id", &self.s3_table_kms_key_id);
         formatter.field("s3_table_granularity", &self.s3_table_granularity);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }
@@ -157,6 +164,7 @@ pub struct UpdateNamespaceInputBuilder {
     pub(crate) s3_table_names: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) s3_table_kms_key_id: ::std::option::Option<::std::string::String>,
     pub(crate) s3_table_granularity: ::std::option::Option<crate::types::S3TableGranularity>,
+    pub(crate) identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl UpdateNamespaceInputBuilder {
     /// <p>The name of the namespace to update. You can't update the name of a namespace once it is created.</p>
@@ -398,6 +406,20 @@ impl UpdateNamespaceInputBuilder {
     pub fn get_s3_table_granularity(&self) -> &::std::option::Option<crate::types::S3TableGranularity> {
         &self.s3_table_granularity
     }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.identity_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.identity_configuration = input;
+        self
+    }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        &self.identity_configuration
+    }
     /// Consumes the builder and constructs a [`UpdateNamespaceInput`](crate::operation::update_namespace::UpdateNamespaceInput).
     pub fn build(
         self,
@@ -417,6 +439,7 @@ impl UpdateNamespaceInputBuilder {
             s3_table_names: self.s3_table_names,
             s3_table_kms_key_id: self.s3_table_kms_key_id,
             s3_table_granularity: self.s3_table_granularity,
+            identity_configuration: self.identity_configuration,
         })
     }
 }
@@ -437,6 +460,7 @@ impl ::std::fmt::Debug for UpdateNamespaceInputBuilder {
         formatter.field("s3_table_names", &self.s3_table_names);
         formatter.field("s3_table_kms_key_id", &self.s3_table_kms_key_id);
         formatter.field("s3_table_granularity", &self.s3_table_granularity);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }

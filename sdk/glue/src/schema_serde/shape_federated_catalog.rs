@@ -25,6 +25,16 @@ static FEDERATEDCATALOG_MEMBER_CONNECTION_TYPE: ::aws_smithy_schema::Schema<'sta
     "ConnectionType",
     2,
 );
+static FEDERATEDCATALOG_MEMBER_SYNC_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.glue#FederatedCatalog$SyncConfiguration",
+        "com.amazonaws.glue",
+        "FederatedCatalog",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "SyncConfiguration",
+    3,
+);
 static FEDERATEDCATALOG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#FederatedCatalog", "com.amazonaws.glue", "FederatedCatalog"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -32,6 +42,7 @@ static FEDERATEDCATALOG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &FEDERATEDCATALOG_MEMBER_IDENTIFIER,
         &FEDERATEDCATALOG_MEMBER_CONNECTION_NAME,
         &FEDERATEDCATALOG_MEMBER_CONNECTION_TYPE,
+        &FEDERATEDCATALOG_MEMBER_SYNC_CONFIGURATION,
     ],
 );
 impl crate::types::FederatedCatalog {
@@ -56,6 +67,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::FederatedC
         }
         if let Some(ref val) = self.connection_type {
             ser.write_string(&FEDERATEDCATALOG_MEMBER_CONNECTION_TYPE, val)?;
+        }
+        if let Some(ref val) = self.sync_configuration {
+            ser.write_struct(&FEDERATEDCATALOG_MEMBER_SYNC_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -93,6 +107,13 @@ impl crate::types::builders::FederatedCatalogBuilder {
                         deser.read_null()?;
                     } else {
                         self.connection_type = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.sync_configuration = Some(crate::types::SyncConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

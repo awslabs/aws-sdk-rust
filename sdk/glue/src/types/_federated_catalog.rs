@@ -10,6 +10,8 @@ pub struct FederatedCatalog {
     pub connection_name: ::std::option::Option<::std::string::String>,
     /// <p>The type of connection used to access the federated catalog, specifying the protocol or method for connection to the external data source.</p>
     pub connection_type: ::std::option::Option<::std::string::String>,
+    /// <p>Configuration for synchronizing assets and lineage from the external data source into the federated catalog.</p>
+    pub sync_configuration: ::std::option::Option<crate::types::SyncConfiguration>,
 }
 impl FederatedCatalog {
     /// <p>A unique identifier for the federated catalog.</p>
@@ -23,6 +25,10 @@ impl FederatedCatalog {
     /// <p>The type of connection used to access the federated catalog, specifying the protocol or method for connection to the external data source.</p>
     pub fn connection_type(&self) -> ::std::option::Option<&str> {
         self.connection_type.as_deref()
+    }
+    /// <p>Configuration for synchronizing assets and lineage from the external data source into the federated catalog.</p>
+    pub fn sync_configuration(&self) -> ::std::option::Option<&crate::types::SyncConfiguration> {
+        self.sync_configuration.as_ref()
     }
 }
 impl FederatedCatalog {
@@ -39,6 +45,7 @@ pub struct FederatedCatalogBuilder {
     pub(crate) identifier: ::std::option::Option<::std::string::String>,
     pub(crate) connection_name: ::std::option::Option<::std::string::String>,
     pub(crate) connection_type: ::std::option::Option<::std::string::String>,
+    pub(crate) sync_configuration: ::std::option::Option<crate::types::SyncConfiguration>,
 }
 impl FederatedCatalogBuilder {
     /// <p>A unique identifier for the federated catalog.</p>
@@ -83,12 +90,27 @@ impl FederatedCatalogBuilder {
     pub fn get_connection_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.connection_type
     }
+    /// <p>Configuration for synchronizing assets and lineage from the external data source into the federated catalog.</p>
+    pub fn sync_configuration(mut self, input: crate::types::SyncConfiguration) -> Self {
+        self.sync_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Configuration for synchronizing assets and lineage from the external data source into the federated catalog.</p>
+    pub fn set_sync_configuration(mut self, input: ::std::option::Option<crate::types::SyncConfiguration>) -> Self {
+        self.sync_configuration = input;
+        self
+    }
+    /// <p>Configuration for synchronizing assets and lineage from the external data source into the federated catalog.</p>
+    pub fn get_sync_configuration(&self) -> &::std::option::Option<crate::types::SyncConfiguration> {
+        &self.sync_configuration
+    }
     /// Consumes the builder and constructs a [`FederatedCatalog`](crate::types::FederatedCatalog).
     pub fn build(self) -> crate::types::FederatedCatalog {
         crate::types::FederatedCatalog {
             identifier: self.identifier,
             connection_name: self.connection_name,
             connection_type: self.connection_type,
+            sync_configuration: self.sync_configuration,
         }
     }
 }

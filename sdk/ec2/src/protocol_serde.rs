@@ -47,6 +47,10 @@ pub(crate) mod shape_accept_transit_gateway_peering_attachment;
 
 pub(crate) mod shape_accept_transit_gateway_peering_attachment_input;
 
+pub(crate) mod shape_accept_transit_gateway_sse_connect_attachment;
+
+pub(crate) mod shape_accept_transit_gateway_sse_connect_attachment_input;
+
 pub(crate) mod shape_accept_transit_gateway_vpc_attachment;
 
 pub(crate) mod shape_accept_transit_gateway_vpc_attachment_input;
@@ -565,6 +569,18 @@ pub(crate) mod shape_create_route_table_input;
 
 pub(crate) mod shape_create_secondary_network;
 
+pub(crate) mod shape_create_secondary_network_acl;
+
+pub(crate) mod shape_create_secondary_network_acl_association;
+
+pub(crate) mod shape_create_secondary_network_acl_association_input;
+
+pub(crate) mod shape_create_secondary_network_acl_entries;
+
+pub(crate) mod shape_create_secondary_network_acl_entries_input;
+
+pub(crate) mod shape_create_secondary_network_acl_input;
+
 pub(crate) mod shape_create_secondary_network_input;
 
 pub(crate) mod shape_create_secondary_subnet;
@@ -694,6 +710,30 @@ pub(crate) mod shape_create_verified_access_instance_input;
 pub(crate) mod shape_create_verified_access_trust_provider;
 
 pub(crate) mod shape_create_verified_access_trust_provider_input;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_allowed_advertisement;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_allowed_advertisement_input;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_input;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_route_table;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_route_table_association;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_route_table_association_input;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_route_table_input;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_routes;
+
+pub(crate) mod shape_create_virtual_edge_network_gateway_routes_input;
+
+pub(crate) mod shape_create_virtual_edge_network_route_server_peer;
+
+pub(crate) mod shape_create_virtual_edge_network_route_server_peer_input;
 
 pub(crate) mod shape_create_volume;
 
@@ -973,6 +1013,18 @@ pub(crate) mod shape_delete_route_table_input;
 
 pub(crate) mod shape_delete_secondary_network;
 
+pub(crate) mod shape_delete_secondary_network_acl;
+
+pub(crate) mod shape_delete_secondary_network_acl_association;
+
+pub(crate) mod shape_delete_secondary_network_acl_association_input;
+
+pub(crate) mod shape_delete_secondary_network_acl_entries;
+
+pub(crate) mod shape_delete_secondary_network_acl_entries_input;
+
+pub(crate) mod shape_delete_secondary_network_acl_input;
+
 pub(crate) mod shape_delete_secondary_network_input;
 
 pub(crate) mod shape_delete_secondary_subnet;
@@ -1098,6 +1150,30 @@ pub(crate) mod shape_delete_verified_access_instance_input;
 pub(crate) mod shape_delete_verified_access_trust_provider;
 
 pub(crate) mod shape_delete_verified_access_trust_provider_input;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_allowed_advertisement;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_allowed_advertisement_input;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_input;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_route_table;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_route_table_association;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_route_table_association_input;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_route_table_input;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_routes;
+
+pub(crate) mod shape_delete_virtual_edge_network_gateway_routes_input;
+
+pub(crate) mod shape_delete_virtual_edge_network_route_server_peer;
+
+pub(crate) mod shape_delete_virtual_edge_network_route_server_peer_input;
 
 pub(crate) mod shape_delete_volume;
 
@@ -1711,6 +1787,18 @@ pub(crate) mod shape_describe_secondary_interfaces;
 
 pub(crate) mod shape_describe_secondary_interfaces_input;
 
+pub(crate) mod shape_describe_secondary_network_acl_associations;
+
+pub(crate) mod shape_describe_secondary_network_acl_associations_input;
+
+pub(crate) mod shape_describe_secondary_network_acl_entries;
+
+pub(crate) mod shape_describe_secondary_network_acl_entries_input;
+
+pub(crate) mod shape_describe_secondary_network_acls;
+
+pub(crate) mod shape_describe_secondary_network_acls_input;
+
 pub(crate) mod shape_describe_secondary_networks;
 
 pub(crate) mod shape_describe_secondary_networks_input;
@@ -1878,6 +1966,38 @@ pub(crate) mod shape_describe_verified_access_instances_input;
 pub(crate) mod shape_describe_verified_access_trust_providers;
 
 pub(crate) mod shape_describe_verified_access_trust_providers_input;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_allowed_advertisements;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_allowed_advertisements_input;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_route_table_associations;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_route_table_associations_input;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_route_table_fib;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_route_table_fib_input;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_route_table_rib;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_route_table_rib_input;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_route_tables;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_route_tables_input;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_routes;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateway_routes_input;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateways;
+
+pub(crate) mod shape_describe_virtual_edge_network_gateways_input;
+
+pub(crate) mod shape_describe_virtual_edge_network_route_server_peers;
+
+pub(crate) mod shape_describe_virtual_edge_network_route_server_peers_input;
 
 pub(crate) mod shape_describe_volume_attribute;
 
@@ -3103,6 +3223,10 @@ pub(crate) mod shape_reject_transit_gateway_peering_attachment;
 
 pub(crate) mod shape_reject_transit_gateway_peering_attachment_input;
 
+pub(crate) mod shape_reject_transit_gateway_sse_connect_attachment;
+
+pub(crate) mod shape_reject_transit_gateway_sse_connect_attachment_input;
+
 pub(crate) mod shape_reject_transit_gateway_vpc_attachment;
 
 pub(crate) mod shape_reject_transit_gateway_vpc_attachment_input;
@@ -3621,6 +3745,10 @@ pub(crate) mod shape_scheduled_instance_recurrence_request;
 
 pub(crate) mod shape_scheduled_instances_launch_specification;
 
+pub(crate) mod shape_secondary_network_acl_entry_key_request;
+
+pub(crate) mod shape_secondary_network_acl_entry_request;
+
 pub(crate) mod shape_secure_blob_attribute_value;
 
 pub(crate) mod shape_security_group_rule_description;
@@ -3668,6 +3796,12 @@ pub(crate) mod shape_transit_gateway_request_policy_rule;
 pub(crate) mod shape_verified_access_log_options;
 
 pub(crate) mod shape_verified_access_sse_specification_request;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_request;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_table_association_bgp_options_request;
+
+pub(crate) mod shape_virtual_edge_network_route_server_peer_bgp_options_request;
 
 pub(crate) mod shape_volume_detail;
 
@@ -4042,6 +4176,8 @@ pub(crate) mod shape_instance_metadata_defaults_response;
 pub(crate) mod shape_instance_metadata_options_response;
 
 pub(crate) mod shape_instance_monitoring_list;
+
+pub(crate) mod shape_instance_secondary_interface_ipv6_address_request;
 
 pub(crate) mod shape_instance_secondary_interface_private_ip_address_request;
 
@@ -4463,6 +4599,20 @@ pub(crate) mod shape_secondary_interface_list;
 
 pub(crate) mod shape_secondary_network;
 
+pub(crate) mod shape_secondary_network_acl;
+
+pub(crate) mod shape_secondary_network_acl_association;
+
+pub(crate) mod shape_secondary_network_acl_association_list;
+
+pub(crate) mod shape_secondary_network_acl_entry_icmp_type_code_request;
+
+pub(crate) mod shape_secondary_network_acl_entry_list;
+
+pub(crate) mod shape_secondary_network_acl_entry_port_range_request;
+
+pub(crate) mod shape_secondary_network_acl_list;
+
 pub(crate) mod shape_secondary_network_list;
 
 pub(crate) mod shape_secondary_subnet;
@@ -4576,6 +4726,8 @@ pub(crate) mod shape_traffic_mirror_target_set;
 pub(crate) mod shape_transit_gateway;
 
 pub(crate) mod shape_transit_gateway_association;
+
+pub(crate) mod shape_transit_gateway_attachment;
 
 pub(crate) mod shape_transit_gateway_attachment_list;
 
@@ -4728,6 +4880,38 @@ pub(crate) mod shape_verified_access_sse_specification_response;
 pub(crate) mod shape_verified_access_trust_provider;
 
 pub(crate) mod shape_verified_access_trust_provider_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway;
+
+pub(crate) mod shape_virtual_edge_network_gateway_allowed_advertisement;
+
+pub(crate) mod shape_virtual_edge_network_gateway_allowed_advertisement_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_fib_entry_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_rib_entry_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_table;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_table_association;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_table_association_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_table_association_route_filter_request;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_table_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_target_request;
+
+pub(crate) mod shape_virtual_edge_network_route_server_peer;
+
+pub(crate) mod shape_virtual_edge_network_route_server_peer_bfd_configuration_request;
+
+pub(crate) mod shape_virtual_edge_network_route_server_peer_list;
 
 pub(crate) mod shape_volume_attachment_list;
 
@@ -5169,6 +5353,8 @@ pub(crate) mod shape_launch_template_placement;
 
 pub(crate) mod shape_launch_template_private_dns_name_options;
 
+pub(crate) mod shape_launch_template_secondary_interface_ipv6_address_request;
+
 pub(crate) mod shape_launch_template_spot_market_options_request;
 
 pub(crate) mod shape_launch_template_tag_specification_list;
@@ -5307,9 +5493,13 @@ pub(crate) mod shape_secondary_interface;
 
 pub(crate) mod shape_secondary_interface_private_ip_address_specification_request;
 
+pub(crate) mod shape_secondary_network_acl_entry;
+
 pub(crate) mod shape_secondary_network_ipv4_cidr_block_association_list;
 
 pub(crate) mod shape_secondary_subnet_ipv4_cidr_block_association_list;
+
+pub(crate) mod shape_secondary_subnet_ipv6_cidr_block_association_list;
 
 pub(crate) mod shape_security_group;
 
@@ -5401,7 +5591,7 @@ pub(crate) mod shape_traffic_mirror_network_service_list;
 
 pub(crate) mod shape_traffic_mirror_port_range;
 
-pub(crate) mod shape_transit_gateway_attachment;
+pub(crate) mod shape_transit_gateway_attachment_association;
 
 pub(crate) mod shape_transit_gateway_attachment_propagation;
 
@@ -5466,6 +5656,18 @@ pub(crate) mod shape_verified_access_logs;
 pub(crate) mod shape_verified_access_trust_provider_condensed_list;
 
 pub(crate) mod shape_vgw_telemetry_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_allowed_advertisement_type_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_fib_entry;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_rib_entry;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_table_association_bgp_options;
+
+pub(crate) mod shape_virtual_edge_network_route_server_peer_bgp_options;
 
 pub(crate) mod shape_volume;
 
@@ -5895,9 +6097,17 @@ pub(crate) mod shape_secondary_interface_attachment;
 
 pub(crate) mod shape_secondary_interface_ipv4_address_list;
 
+pub(crate) mod shape_secondary_interface_ipv6_address_list;
+
+pub(crate) mod shape_secondary_network_acl_entry_icmp_type_code;
+
+pub(crate) mod shape_secondary_network_acl_entry_port_range;
+
 pub(crate) mod shape_secondary_network_ipv4_cidr_block_association;
 
 pub(crate) mod shape_secondary_subnet_ipv4_cidr_block_association;
+
+pub(crate) mod shape_secondary_subnet_ipv6_cidr_block_association;
 
 pub(crate) mod shape_security_group_identifier;
 
@@ -5926,8 +6136,6 @@ pub(crate) mod shape_target_configuration;
 pub(crate) mod shape_target_group;
 
 pub(crate) mod shape_total_local_storage_gb;
-
-pub(crate) mod shape_transit_gateway_attachment_association;
 
 pub(crate) mod shape_transit_gateway_attachment_bgp_configuration_list;
 
@@ -5970,6 +6178,14 @@ pub(crate) mod shape_verified_access_log_s3_destination;
 pub(crate) mod shape_verified_access_trust_provider_condensed;
 
 pub(crate) mod shape_vgw_telemetry;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_reachability_scope_list;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_table_association_route_filter;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_target_list;
+
+pub(crate) mod shape_virtual_edge_network_route_server_peer_bfd_configuration;
 
 pub(crate) mod shape_virtualization_type_list;
 
@@ -6151,6 +6367,8 @@ pub(crate) mod shape_launch_template_ebs_block_device;
 
 pub(crate) mod shape_launch_template_ena_srd_specification;
 
+pub(crate) mod shape_launch_template_secondary_interface_ipv6_address_list;
+
 pub(crate) mod shape_license_configuration;
 
 pub(crate) mod shape_media_device_info_list;
@@ -6201,6 +6419,8 @@ pub(crate) mod shape_route_server_route_installation_detail;
 
 pub(crate) mod shape_secondary_interface_ipv4_address;
 
+pub(crate) mod shape_secondary_interface_ipv6_address;
+
 pub(crate) mod shape_secondary_interface_private_ip_address_specification_list;
 
 pub(crate) mod shape_stale_ip_permission;
@@ -6232,6 +6452,8 @@ pub(crate) mod shape_verified_access_endpoint_port_range;
 pub(crate) mod shape_verified_access_instance_open_vpn_client_configuration_route;
 
 pub(crate) mod shape_verified_access_log_delivery_status;
+
+pub(crate) mod shape_virtual_edge_network_gateway_route_target;
 
 pub(crate) mod shape_volume_status_action;
 
@@ -6303,6 +6525,8 @@ pub(crate) mod shape_instance_private_ip_address_list;
 
 pub(crate) mod shape_instance_secondary_interface_attachment;
 
+pub(crate) mod shape_instance_secondary_interface_ipv6_address_list;
+
 pub(crate) mod shape_instance_secondary_interface_private_ip_address_list;
 
 pub(crate) mod shape_instance_status_details;
@@ -6318,6 +6542,8 @@ pub(crate) mod shape_ipv4_prefix_specification_response;
 pub(crate) mod shape_ipv6_prefix_specification_response;
 
 pub(crate) mod shape_launch_template_ena_srd_udp_specification;
+
+pub(crate) mod shape_launch_template_secondary_interface_ipv6_address;
 
 pub(crate) mod shape_media_device_info;
 
@@ -6390,6 +6616,8 @@ pub(crate) mod shape_instance_ipv4_prefix;
 pub(crate) mod shape_instance_ipv6_prefix;
 
 pub(crate) mod shape_instance_private_ip_address;
+
+pub(crate) mod shape_instance_secondary_interface_ipv6_address;
 
 pub(crate) mod shape_instance_secondary_interface_private_ip_address;
 

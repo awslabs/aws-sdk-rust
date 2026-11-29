@@ -19,6 +19,14 @@ pub struct LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest {
     pub interface_type: ::std::option::Option<crate::types::SecondaryInterfaceType>,
     /// <p>The index of the network card.</p>
     pub network_card_index: ::std::option::Option<i32>,
+    /// <p>The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6Addresses</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub ipv6_addresses: ::std::option::Option<::std::vec::Vec<crate::types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest>>,
+    /// <p>The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6AddressCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub ipv6_address_count: ::std::option::Option<i32>,
+    /// <p>The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>EnaQueueCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub ena_queue_count: ::std::option::Option<i32>,
+    /// <p>The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>VlanMode</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub vlan_mode: ::std::option::Option<crate::types::SecondaryInterfaceVlanMode>,
 }
 impl LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest {
     /// <p>Indicates whether the secondary interface is deleted when the instance is terminated.</p>
@@ -52,6 +60,24 @@ impl LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest {
     pub fn network_card_index(&self) -> ::std::option::Option<i32> {
         self.network_card_index
     }
+    /// <p>The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6Addresses</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.ipv6_addresses.is_none()`.
+    pub fn ipv6_addresses(&self) -> &[crate::types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest] {
+        self.ipv6_addresses.as_deref().unwrap_or_default()
+    }
+    /// <p>The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6AddressCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn ipv6_address_count(&self) -> ::std::option::Option<i32> {
+        self.ipv6_address_count
+    }
+    /// <p>The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>EnaQueueCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn ena_queue_count(&self) -> ::std::option::Option<i32> {
+        self.ena_queue_count
+    }
+    /// <p>The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>VlanMode</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn vlan_mode(&self) -> ::std::option::Option<&crate::types::SecondaryInterfaceVlanMode> {
+        self.vlan_mode.as_ref()
+    }
 }
 impl LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest {
     /// Creates a new builder-style object to manufacture [`LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest`](crate::types::LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest).
@@ -71,6 +97,10 @@ pub struct LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestBuilder {
     pub(crate) secondary_subnet_id: ::std::option::Option<::std::string::String>,
     pub(crate) interface_type: ::std::option::Option<crate::types::SecondaryInterfaceType>,
     pub(crate) network_card_index: ::std::option::Option<i32>,
+    pub(crate) ipv6_addresses: ::std::option::Option<::std::vec::Vec<crate::types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest>>,
+    pub(crate) ipv6_address_count: ::std::option::Option<i32>,
+    pub(crate) ena_queue_count: ::std::option::Option<i32>,
+    pub(crate) vlan_mode: ::std::option::Option<crate::types::SecondaryInterfaceVlanMode>,
 }
 impl LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestBuilder {
     /// <p>Indicates whether the secondary interface is deleted when the instance is terminated.</p>
@@ -185,6 +215,71 @@ impl LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestBuilder {
     pub fn get_network_card_index(&self) -> &::std::option::Option<i32> {
         &self.network_card_index
     }
+    /// Appends an item to `ipv6_addresses`.
+    ///
+    /// To override the contents of this collection use [`set_ipv6_addresses`](Self::set_ipv6_addresses).
+    ///
+    /// <p>The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6Addresses</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn ipv6_addresses(mut self, input: crate::types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest) -> Self {
+        let mut v = self.ipv6_addresses.unwrap_or_default();
+        v.push(input);
+        self.ipv6_addresses = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6Addresses</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn set_ipv6_addresses(
+        mut self,
+        input: ::std::option::Option<::std::vec::Vec<crate::types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest>>,
+    ) -> Self {
+        self.ipv6_addresses = input;
+        self
+    }
+    /// <p>The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6Addresses</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn get_ipv6_addresses(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::LaunchTemplateSecondaryInterfaceIpv6AddressRequest>> {
+        &self.ipv6_addresses
+    }
+    /// <p>The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6AddressCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn ipv6_address_count(mut self, input: i32) -> Self {
+        self.ipv6_address_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6AddressCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn set_ipv6_address_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.ipv6_address_count = input;
+        self
+    }
+    /// <p>The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>Ipv6AddressCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn get_ipv6_address_count(&self) -> &::std::option::Option<i32> {
+        &self.ipv6_address_count
+    }
+    /// <p>The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>EnaQueueCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn ena_queue_count(mut self, input: i32) -> Self {
+        self.ena_queue_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>EnaQueueCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn set_ena_queue_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.ena_queue_count = input;
+        self
+    }
+    /// <p>The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>EnaQueueCount</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn get_ena_queue_count(&self) -> &::std::option::Option<i32> {
+        &self.ena_queue_count
+    }
+    /// <p>The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>VlanMode</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn vlan_mode(mut self, input: crate::types::SecondaryInterfaceVlanMode) -> Self {
+        self.vlan_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>VlanMode</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn set_vlan_mode(mut self, input: ::std::option::Option<crate::types::SecondaryInterfaceVlanMode>) -> Self {
+        self.vlan_mode = input;
+        self
+    }
+    /// <p>The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for <code>VlanMode</code> in <code>InstanceSecondaryInterfaceSpecificationRequest</code>.</p>
+    pub fn get_vlan_mode(&self) -> &::std::option::Option<crate::types::SecondaryInterfaceVlanMode> {
+        &self.vlan_mode
+    }
     /// Consumes the builder and constructs a [`LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest`](crate::types::LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest).
     pub fn build(self) -> crate::types::LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest {
         crate::types::LaunchTemplateInstanceSecondaryInterfaceSpecificationRequest {
@@ -195,6 +290,10 @@ impl LaunchTemplateInstanceSecondaryInterfaceSpecificationRequestBuilder {
             secondary_subnet_id: self.secondary_subnet_id,
             interface_type: self.interface_type,
             network_card_index: self.network_card_index,
+            ipv6_addresses: self.ipv6_addresses,
+            ipv6_address_count: self.ipv6_address_count,
+            ena_queue_count: self.ena_queue_count,
+            vlan_mode: self.vlan_mode,
         }
     }
 }

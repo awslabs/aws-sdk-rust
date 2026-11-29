@@ -15,6 +15,7 @@
 ///     Signal::Config => { /* ... */ },
 ///     Signal::Logs => { /* ... */ },
 ///     Signal::Metrics => { /* ... */ },
+///     Signal::Profiles => { /* ... */ },
 ///     Signal::Traces => { /* ... */ },
 ///     Signal::UnknownValue => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -53,6 +54,8 @@ pub enum Signal {
     Logs,
     #[allow(missing_docs)] // documentation missing in model
     Metrics,
+    /// The element has observed profiling data. Recently ingested profiles may not be queryable yet.
+    Profiles,
     #[allow(missing_docs)] // documentation missing in model
     Traces,
     ///
@@ -68,6 +71,7 @@ impl ::std::convert::From<&str> for Signal {
             "CONFIG" => Signal::Config,
             "LOGS" => Signal::Logs,
             "METRICS" => Signal::Metrics,
+            "PROFILES" => Signal::Profiles,
             "TRACES" => Signal::Traces,
             "UNKNOWN" => Signal::UnknownValue,
             other => Signal::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -88,6 +92,7 @@ impl Signal {
             Signal::Config => "CONFIG",
             Signal::Logs => "LOGS",
             Signal::Metrics => "METRICS",
+            Signal::Profiles => "PROFILES",
             Signal::Traces => "TRACES",
             Signal::UnknownValue => "UNKNOWN",
             Signal::Unknown(value) => value.as_str(),
@@ -95,7 +100,7 @@ impl Signal {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["CONFIG", "LOGS", "METRICS", "TRACES", "UNKNOWN"]
+        &["CONFIG", "LOGS", "METRICS", "PROFILES", "TRACES", "UNKNOWN"]
     }
 }
 impl ::std::convert::AsRef<str> for Signal {
@@ -121,6 +126,7 @@ impl ::std::fmt::Display for Signal {
             Signal::Config => write!(f, "CONFIG"),
             Signal::Logs => write!(f, "LOGS"),
             Signal::Metrics => write!(f, "METRICS"),
+            Signal::Profiles => write!(f, "PROFILES"),
             Signal::Traces => write!(f, "TRACES"),
             Signal::UnknownValue => write!(f, "UNKNOWN"),
             Signal::Unknown(value) => write!(f, "{value}"),

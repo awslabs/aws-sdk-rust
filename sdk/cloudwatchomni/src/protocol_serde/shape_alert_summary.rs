@@ -23,6 +23,7 @@ pub(crate) fn de_alert_summary(
             "spaceId" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_space_id(Some(decoder.string()?))))?
             }
+            "sloId" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_slo_id(Some(decoder.string()?))))?,
             "profileId" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_profile_id(Some(decoder.string()?))))?
             }

@@ -163,6 +163,16 @@ static BACKUPRULEINPUT_MEMBER_SCAN_ACTIONS: ::aws_smithy_schema::Schema<'static>
     12,
 )
 .with_list_member(&BACKUPRULEINPUT_MEMBER_SCAN_ACTIONS_MEMBER);
+static BACKUPRULEINPUT_MEMBER_LOCAL_BACKUP_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.backup#BackupRuleInput$LocalBackupConfiguration",
+        "com.amazonaws.backup",
+        "BackupRuleInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "LocalBackupConfiguration",
+    13,
+);
 static BACKUPRULEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.backup#BackupRuleInput", "com.amazonaws.backup", "BackupRuleInput"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -180,6 +190,7 @@ static BACKUPRULEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smit
         &BACKUPRULEINPUT_MEMBER_SCHEDULE_EXPRESSION_TIMEZONE,
         &BACKUPRULEINPUT_MEMBER_INDEX_ACTIONS,
         &BACKUPRULEINPUT_MEMBER_SCAN_ACTIONS,
+        &BACKUPRULEINPUT_MEMBER_LOCAL_BACKUP_CONFIGURATION,
     ],
 );
 impl crate::types::BackupRuleInput {
@@ -269,6 +280,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::BackupRule
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.local_backup_configuration {
+            ser.write_struct(&BACKUPRULEINPUT_MEMBER_LOCAL_BACKUP_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -389,6 +403,13 @@ impl crate::types::builders::BackupRuleInputBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.local_backup_configuration = Some(crate::types::LocalBackupConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

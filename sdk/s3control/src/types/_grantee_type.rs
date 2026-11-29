@@ -12,6 +12,7 @@
 /// ```text
 /// # let granteetype = unimplemented!();
 /// match granteetype {
+///     GranteeType::Attribute => { /* ... */ },
 ///     GranteeType::DirectoryGroup => { /* ... */ },
 ///     GranteeType::DirectoryUser => { /* ... */ },
 ///     GranteeType::Iam => { /* ... */ },
@@ -44,6 +45,8 @@
 )]
 pub enum GranteeType {
     #[allow(missing_docs)] // documentation missing in model
+    Attribute,
+    #[allow(missing_docs)] // documentation missing in model
     DirectoryGroup,
     #[allow(missing_docs)] // documentation missing in model
     DirectoryUser,
@@ -56,6 +59,7 @@ pub enum GranteeType {
 impl ::std::convert::From<&str> for GranteeType {
     fn from(s: &str) -> Self {
         match s {
+            "ATTRIBUTE" => GranteeType::Attribute,
             "DIRECTORY_GROUP" => GranteeType::DirectoryGroup,
             "DIRECTORY_USER" => GranteeType::DirectoryUser,
             "IAM" => GranteeType::Iam,
@@ -74,6 +78,7 @@ impl GranteeType {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            GranteeType::Attribute => "ATTRIBUTE",
             GranteeType::DirectoryGroup => "DIRECTORY_GROUP",
             GranteeType::DirectoryUser => "DIRECTORY_USER",
             GranteeType::Iam => "IAM",
@@ -82,7 +87,7 @@ impl GranteeType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["DIRECTORY_GROUP", "DIRECTORY_USER", "IAM"]
+        &["ATTRIBUTE", "DIRECTORY_GROUP", "DIRECTORY_USER", "IAM"]
     }
 }
 impl ::std::convert::AsRef<str> for GranteeType {
@@ -105,6 +110,7 @@ impl GranteeType {
 impl ::std::fmt::Display for GranteeType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            GranteeType::Attribute => write!(f, "ATTRIBUTE"),
             GranteeType::DirectoryGroup => write!(f, "DIRECTORY_GROUP"),
             GranteeType::DirectoryUser => write!(f, "DIRECTORY_USER"),
             GranteeType::Iam => write!(f, "IAM"),

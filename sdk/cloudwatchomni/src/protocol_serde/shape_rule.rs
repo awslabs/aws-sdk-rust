@@ -9,6 +9,10 @@ pub fn ser_rule(
             encoder.str("telemetryRule");
             crate::protocol_serde::shape_telemetry_rule::ser_telemetry_rule(encoder, inner)?;
         }
+        crate::types::Rule::SloRule(inner) => {
+            encoder.str("sloRule");
+            crate::protocol_serde::shape_slo_rule::ser_slo_rule(encoder, inner)?;
+        }
         crate::types::Rule::Unknown => {
             return ::std::result::Result::Err(::aws_smithy_types::error::operation::SerializationError::unknown_variant("Rule"))
         }
@@ -34,6 +38,7 @@ pub(crate) fn de_rule(
     ) -> ::std::result::Result<crate::types::Rule, ::aws_smithy_cbor::decode::DeserializeError> {
         Ok(match decoder.str()?.as_ref() {
             "telemetryRule" => crate::types::Rule::TelemetryRule(crate::protocol_serde::shape_telemetry_rule::de_telemetry_rule(decoder, depth + 1)?),
+            "sloRule" => crate::types::Rule::SloRule(crate::protocol_serde::shape_slo_rule::de_slo_rule(decoder, depth + 1)?),
             _ => {
                 decoder.skip()?;
                 crate::types::Rule::Unknown

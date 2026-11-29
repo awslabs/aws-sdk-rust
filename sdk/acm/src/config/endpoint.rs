@@ -1084,6 +1084,217 @@ mod test {
             .expect_err("expected error: FIPS endpoints are not available for ACME operations [ACM-ACME FIPS in us-gov-west-1 returns error]");
         assert_eq!(format!("{}", error), "FIPS endpoints are not available for ACME operations")
     }
+
+    /// ACM-INVENTORY standard endpoint for us-east-1
+    #[test]
+    fn test_52() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory.us-east-1.api.aws")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY standard endpoint for us-west-2
+    #[test]
+    fn test_53() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-west-2".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory.us-west-2.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory.us-west-2.api.aws")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY with DualStack enabled for us-east-1
+    #[test]
+    fn test_54() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory.us-east-1.api.aws")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY FIPS endpoint for us-east-1
+    #[test]
+    fn test_55() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory-fips.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory-fips.us-east-1.api.aws")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY FIPS with DualStack enabled for us-east-1
+    #[test]
+    fn test_56() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory-fips.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory-fips.us-east-1.api.aws")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY custom endpoint
+    #[test]
+    fn test_57() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .service_type("ACM-INVENTORY".to_string())
+            .endpoint("https://custom.example.com".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://custom.example.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://custom.example.com")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY standard endpoint for us-gov-west-1
+    #[test]
+    fn test_58() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory.us-gov-west-1.api.aws")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY standard endpoint for cn-north-1
+    #[test]
+    fn test_59() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory.cn-north-1.api.amazonwebservices.com.cn");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory.cn-north-1.api.amazonwebservices.com.cn")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY FIPS endpoint for us-gov-west-1
+    #[test]
+    fn test_60() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory-fips.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory-fips.us-gov-west-1.api.aws")
+                .build()
+        );
+    }
+
+    /// ACM-INVENTORY standard endpoint for us-iso-east-1
+    #[test]
+    fn test_61() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-iso-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .service_type("ACM-INVENTORY".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://acm-inventory.us-iso-east-1.api.aws.ic.gov");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://acm-inventory.us-iso-east-1.api.aws.ic.gov")
+                .build()
+        );
+    }
 }
 
 /// Endpoint resolver trait specific to AWS Certificate Manager
@@ -1213,7 +1424,7 @@ impl DefaultResolver {
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
                                     .url({
                                         let mut out = String::new();
-                                        out.push_str("https://acm-fips.");
+                                        out.push_str("https://acm-inventory-fips.");
                                         #[allow(clippy::needless_borrow)]
                                         out.push_str(&region.as_ref());
                                         out.push_str(".");
@@ -1226,14 +1437,17 @@ impl DefaultResolver {
                         }
                         6 => {
                             let region = &params.region;
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
                                     .url({
                                         let mut out = String::new();
-                                        out.push_str("https://acm.");
+                                        out.push_str("https://acm-inventory.");
                                         #[allow(clippy::needless_borrow)]
                                         out.push_str(&region.as_ref());
-                                        out.push_str(".amazonaws.com");
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
                                         out
                                     })
                                     .build(),
@@ -1251,13 +1465,46 @@ impl DefaultResolver {
                                         out.push_str(&region.as_ref());
                                         out.push_str(".");
                                         #[allow(clippy::needless_borrow)]
-                                        out.push_str(&partition_result.dns_suffix());
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
                                         out
                                     })
                                     .build(),
                             )
                         }
                         8 => {
+                            let region = &params.region;
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://acm.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".amazonaws.com");
+                                        out
+                                    })
+                                    .build(),
+                            )
+                        }
+                        9 => {
+                            let region = &params.region;
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://acm-fips.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dns_suffix());
+                                        out
+                                    })
+                                    .build(),
+                            )
+                        }
+                        10 => {
                             let region = &params.region;
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
@@ -1275,7 +1522,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        9 => {
+                        11 => {
                             let region = &params.region;
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
@@ -1293,7 +1540,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        10 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                        12 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
                             "Region must be set to resolve an endpoint.".to_string(),
                         )) as ::aws_smithy_runtime_api::box_error::BoxError),
                         _ => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
@@ -1326,8 +1573,12 @@ impl DefaultResolver {
                             let partition_resolver = &self.partition_resolver;
                             (service_type) == ("ACM-ACME")
                         })(&mut _diagnostic_collector),
-                        3 => (use_fips) == (&true),
-                        4 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                        3 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let partition_resolver = &self.partition_resolver;
+                            (service_type) == ("ACM-INVENTORY")
+                        })(&mut _diagnostic_collector),
+                        4 => (use_fips) == (&true),
+                        5 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_result = &context.partition_result;
                             let partition_resolver = &self.partition_resolver;
                             (if let Some(inner) = partition_result {
@@ -1336,8 +1587,8 @@ impl DefaultResolver {
                                 return false;
                             }) == ("aws")
                         })(&mut _diagnostic_collector),
-                        5 => (use_dual_stack) == (&true),
-                        6 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                        6 => (use_dual_stack) == (&true),
+                        7 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_result = &context.partition_result;
                             let partition_resolver = &self.partition_resolver;
                             (if let Some(inner) = partition_result {
@@ -1372,7 +1623,7 @@ impl crate::config::endpoint::ResolveEndpoint for DefaultResolver {
         ::aws_smithy_runtime_api::client::endpoint::EndpointFuture::ready(result)
     }
 }
-const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 13] = [
+const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 15] = [
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: -1,
         high_ref: 1,
@@ -1386,55 +1637,65 @@ const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 13] = [
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 1,
         high_ref: 4,
-        low_ref: 100000010,
+        low_ref: 100000012,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 2,
-        high_ref: 9,
+        high_ref: 11,
         low_ref: 5,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 3,
-        high_ref: 7,
+        high_ref: 10,
         low_ref: 6,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
+        condition_index: 4,
+        high_ref: 8,
+        low_ref: 7,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 6,
+        high_ref: 100000010,
+        low_ref: 100000011,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 6,
+        high_ref: 100000007,
+        low_ref: 9,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 7,
         high_ref: 100000008,
         low_ref: 100000009,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
+        condition_index: 4,
         high_ref: 100000005,
-        low_ref: 8,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 6,
-        high_ref: 100000006,
-        low_ref: 100000007,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 3,
-        high_ref: 12,
-        low_ref: 10,
+        low_ref: 100000006,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 4,
-        high_ref: 100000003,
-        low_ref: 11,
+        high_ref: 14,
+        low_ref: 12,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 6,
+        condition_index: 5,
+        high_ref: 100000003,
+        low_ref: 13,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 7,
         high_ref: 100000003,
         low_ref: 100000004,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 4,
+        condition_index: 5,
         high_ref: 100000002,
-        low_ref: 13,
+        low_ref: 15,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 6,
+        condition_index: 7,
         high_ref: 100000002,
         low_ref: 100000004,
     },
@@ -1461,7 +1722,7 @@ pub struct Params {
     pub(crate) use_fips: bool,
     /// Use dual-stack endpoints.
     pub(crate) use_dual_stack: bool,
-    /// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+    /// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
     pub(crate) service_type: ::std::string::String,
 }
 impl Params {
@@ -1485,7 +1746,7 @@ impl Params {
     pub fn use_dual_stack(&self) -> ::std::option::Option<bool> {
         Some(self.use_dual_stack)
     }
-    /// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+    /// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
     pub fn service_type(&self) -> ::std::option::Option<&str> {
         Some(&self.service_type)
     }
@@ -1606,7 +1867,7 @@ impl ParamsBuilder {
     }
     /// Sets the value for service_type
     ///
-    /// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+    /// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
     pub fn service_type(mut self, value: impl Into<::std::string::String>) -> Self {
         self.service_type = Some(value.into());
         self
@@ -1614,7 +1875,7 @@ impl ParamsBuilder {
 
     /// Sets the value for service_type
     ///
-    /// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+    /// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
     pub fn set_service_type(mut self, param: Option<::std::string::String>) -> Self {
         self.service_type = param;
         self

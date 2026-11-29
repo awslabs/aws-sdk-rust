@@ -108,6 +108,60 @@ pub fn de_launch_template_instance_secondary_interface_specification(
                 builder = builder.set_network_card_index(var_7);
             }
             ,
+            s if s.matches("ipv6AddressSet") /* Ipv6Addresses com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$Ipv6Addresses */ =>  {
+                let var_8 =
+                    Some(
+                        crate::protocol_serde::shape_launch_template_secondary_interface_ipv6_address_list::de_launch_template_secondary_interface_ipv6_address_list(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_ipv6_addresses(var_8);
+            }
+            ,
+            s if s.matches("ipv6AddressCount") /* Ipv6AddressCount com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$Ipv6AddressCount */ =>  {
+                let var_9 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#Integer`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_ipv6_address_count(var_9);
+            }
+            ,
+            s if s.matches("enaQueueCount") /* EnaQueueCount com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$EnaQueueCount */ =>  {
+                let var_10 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#Integer`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_ena_queue_count(var_10);
+            }
+            ,
+            s if s.matches("vlanMode") /* VlanMode com.amazonaws.ec2#LaunchTemplateInstanceSecondaryInterfaceSpecification$VlanMode */ =>  {
+                let var_11 =
+                    Some(
+                        Result::<crate::types::SecondaryInterfaceVlanMode, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::SecondaryInterfaceVlanMode::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_vlan_mode(var_11);
+            }
+            ,
             _ => {}
         }
     }

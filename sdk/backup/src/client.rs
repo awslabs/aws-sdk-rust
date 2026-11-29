@@ -193,6 +193,8 @@ mod create_framework;
 
 mod create_legal_hold;
 
+mod create_local_backup_vault;
+
 mod create_logically_air_gapped_backup_vault;
 
 mod create_report_plan;

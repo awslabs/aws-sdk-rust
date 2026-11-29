@@ -41,6 +41,8 @@ pub use crate::types::_session::Session;
 
 pub use crate::types::_session_mapping_detail::SessionMappingDetail;
 
+pub use crate::types::_system_tables_platform::SystemTablesPlatform;
+
 pub use crate::types::_instance_fleet_type::InstanceFleetType;
 
 pub use crate::types::_notebook_execution_status::NotebookExecutionStatus;
@@ -119,6 +121,8 @@ pub use crate::types::_compute_limits::ComputeLimits;
 
 pub use crate::types::_scaling_strategy::ScalingStrategy;
 
+pub use crate::types::_system_tables_configuration_summary::SystemTablesConfigurationSummary;
+
 pub use crate::types::_command::Command;
 
 pub use crate::types::_cluster_state::ClusterState;
@@ -154,6 +158,8 @@ pub use crate::types::_instance_group_modify_config::InstanceGroupModifyConfig;
 pub use crate::types::_scaling_constraints::ScalingConstraints;
 
 pub use crate::types::_auto_scaling_policy_status::AutoScalingPolicyStatus;
+
+pub use crate::types::_system_tables_configuration::SystemTablesConfiguration;
 
 pub use crate::types::_placement_type::PlacementType;
 
@@ -219,6 +225,10 @@ pub use crate::types::_port_range::PortRange;
 
 pub use crate::types::_compute_limits_unit_type::ComputeLimitsUnitType;
 
+pub use crate::types::_system_tables_selection::SystemTablesSelection;
+
+pub use crate::types::_system_tables_encryption_configuration::SystemTablesEncryptionConfiguration;
+
 pub use crate::types::_instance_fleet_status::InstanceFleetStatus;
 
 pub use crate::types::_instance_group_status::InstanceGroupStatus;
@@ -258,6 +268,10 @@ pub use crate::types::_step_detail::StepDetail;
 pub use crate::types::_bootstrap_action_detail::BootstrapActionDetail;
 
 pub use crate::types::_step_state_change_reason_code::StepStateChangeReasonCode;
+
+pub use crate::types::_system_tables_mode::SystemTablesMode;
+
+pub use crate::types::_system_table::SystemTable;
 
 pub use crate::types::_instance_fleet_state::InstanceFleetState;
 
@@ -304,6 +318,10 @@ pub use crate::types::_key_value::KeyValue;
 pub use crate::types::_instance_group_detail::InstanceGroupDetail;
 
 pub use crate::types::_step_execution_status_detail::StepExecutionStatusDetail;
+
+pub use crate::types::_system_table_type::SystemTableType;
+
+pub use crate::types::_system_table_status::SystemTableStatus;
 
 pub use crate::types::_instance_fleet_state_change_reason_code::InstanceFleetStateChangeReasonCode;
 
@@ -650,6 +668,24 @@ mod _studio_summary;
 mod _supported_instance_type;
 
 mod _supported_product_config;
+
+mod _system_table;
+
+mod _system_table_status;
+
+mod _system_table_type;
+
+mod _system_tables_configuration;
+
+mod _system_tables_configuration_summary;
+
+mod _system_tables_encryption_configuration;
+
+mod _system_tables_mode;
+
+mod _system_tables_platform;
+
+mod _system_tables_selection;
 
 mod _tag;
 

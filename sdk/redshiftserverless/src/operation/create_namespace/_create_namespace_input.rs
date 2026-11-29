@@ -28,6 +28,8 @@ pub struct CreateNamespaceInput {
     pub admin_password_secret_kms_key_id: ::std::option::Option<::std::string::String>,
     /// <p>The ARN for the Redshift application that integrates with IAM Identity Center.</p>
     pub redshift_idc_application_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The identity configuration for the namespace.</p>
+    pub identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl CreateNamespaceInput {
     /// <p>The name of the namespace.</p>
@@ -85,6 +87,10 @@ impl CreateNamespaceInput {
     pub fn redshift_idc_application_arn(&self) -> ::std::option::Option<&str> {
         self.redshift_idc_application_arn.as_deref()
     }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn identity_configuration(&self) -> ::std::option::Option<&crate::types::IdentityConfiguration> {
+        self.identity_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for CreateNamespaceInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -101,6 +107,7 @@ impl ::std::fmt::Debug for CreateNamespaceInput {
         formatter.field("manage_admin_password", &self.manage_admin_password);
         formatter.field("admin_password_secret_kms_key_id", &self.admin_password_secret_kms_key_id);
         formatter.field("redshift_idc_application_arn", &self.redshift_idc_application_arn);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }
@@ -127,6 +134,7 @@ pub struct CreateNamespaceInputBuilder {
     pub(crate) manage_admin_password: ::std::option::Option<bool>,
     pub(crate) admin_password_secret_kms_key_id: ::std::option::Option<::std::string::String>,
     pub(crate) redshift_idc_application_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl CreateNamespaceInputBuilder {
     /// <p>The name of the namespace.</p>
@@ -319,6 +327,20 @@ impl CreateNamespaceInputBuilder {
     pub fn get_redshift_idc_application_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.redshift_idc_application_arn
     }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.identity_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.identity_configuration = input;
+        self
+    }
+    /// <p>The identity configuration for the namespace.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        &self.identity_configuration
+    }
     /// Consumes the builder and constructs a [`CreateNamespaceInput`](crate::operation::create_namespace::CreateNamespaceInput).
     pub fn build(
         self,
@@ -336,6 +358,7 @@ impl CreateNamespaceInputBuilder {
             manage_admin_password: self.manage_admin_password,
             admin_password_secret_kms_key_id: self.admin_password_secret_kms_key_id,
             redshift_idc_application_arn: self.redshift_idc_application_arn,
+            identity_configuration: self.identity_configuration,
         })
     }
 }
@@ -354,6 +377,7 @@ impl ::std::fmt::Debug for CreateNamespaceInputBuilder {
         formatter.field("manage_admin_password", &self.manage_admin_password);
         formatter.field("admin_password_secret_kms_key_id", &self.admin_password_secret_kms_key_id);
         formatter.field("redshift_idc_application_arn", &self.redshift_idc_application_arn);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }

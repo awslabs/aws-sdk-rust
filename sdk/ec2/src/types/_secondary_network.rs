@@ -12,14 +12,22 @@ pub struct SecondaryNetwork {
     pub owner_id: ::std::option::Option<::std::string::String>,
     /// <p>The type of the secondary network.</p>
     pub r#type: ::std::option::Option<crate::types::SecondaryNetworkType>,
+    /// <p>The VLAN mode of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub vlan_mode: ::std::option::Option<crate::types::SecondaryNetworkVlanMode>,
     /// <p>The state of the secondary network.</p>
     pub state: ::std::option::Option<crate::types::SecondaryNetworkState>,
     /// <p>The reason for the current state of the secondary network.</p>
     pub state_reason: ::std::option::Option<::std::string::String>,
-    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network.</p>
+    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for <code>rdma</code> secondary networks.</p>
     pub ipv4_cidr_block_associations: ::std::option::Option<::std::vec::Vec<crate::types::SecondaryNetworkIpv4CidrBlockAssociation>>,
     /// <p>The tags assigned to the secondary network.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    /// <p>The Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub availability_zone: ::std::option::Option<::std::string::String>,
+    /// <p>The ID of the Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub availability_zone_id: ::std::option::Option<::std::string::String>,
+    /// <p>The default native VLAN ID for the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub default_native_vlan: ::std::option::Option<i32>,
 }
 impl SecondaryNetwork {
     /// <p>The ID of the secondary network.</p>
@@ -38,6 +46,10 @@ impl SecondaryNetwork {
     pub fn r#type(&self) -> ::std::option::Option<&crate::types::SecondaryNetworkType> {
         self.r#type.as_ref()
     }
+    /// <p>The VLAN mode of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn vlan_mode(&self) -> ::std::option::Option<&crate::types::SecondaryNetworkVlanMode> {
+        self.vlan_mode.as_ref()
+    }
     /// <p>The state of the secondary network.</p>
     pub fn state(&self) -> ::std::option::Option<&crate::types::SecondaryNetworkState> {
         self.state.as_ref()
@@ -46,7 +58,7 @@ impl SecondaryNetwork {
     pub fn state_reason(&self) -> ::std::option::Option<&str> {
         self.state_reason.as_deref()
     }
-    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network.</p>
+    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for <code>rdma</code> secondary networks.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.ipv4_cidr_block_associations.is_none()`.
     pub fn ipv4_cidr_block_associations(&self) -> &[crate::types::SecondaryNetworkIpv4CidrBlockAssociation] {
@@ -57,6 +69,18 @@ impl SecondaryNetwork {
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.tags.is_none()`.
     pub fn tags(&self) -> &[crate::types::Tag] {
         self.tags.as_deref().unwrap_or_default()
+    }
+    /// <p>The Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn availability_zone(&self) -> ::std::option::Option<&str> {
+        self.availability_zone.as_deref()
+    }
+    /// <p>The ID of the Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn availability_zone_id(&self) -> ::std::option::Option<&str> {
+        self.availability_zone_id.as_deref()
+    }
+    /// <p>The default native VLAN ID for the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn default_native_vlan(&self) -> ::std::option::Option<i32> {
+        self.default_native_vlan
     }
 }
 impl SecondaryNetwork {
@@ -74,10 +98,14 @@ pub struct SecondaryNetworkBuilder {
     pub(crate) secondary_network_arn: ::std::option::Option<::std::string::String>,
     pub(crate) owner_id: ::std::option::Option<::std::string::String>,
     pub(crate) r#type: ::std::option::Option<crate::types::SecondaryNetworkType>,
+    pub(crate) vlan_mode: ::std::option::Option<crate::types::SecondaryNetworkVlanMode>,
     pub(crate) state: ::std::option::Option<crate::types::SecondaryNetworkState>,
     pub(crate) state_reason: ::std::option::Option<::std::string::String>,
     pub(crate) ipv4_cidr_block_associations: ::std::option::Option<::std::vec::Vec<crate::types::SecondaryNetworkIpv4CidrBlockAssociation>>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    pub(crate) availability_zone: ::std::option::Option<::std::string::String>,
+    pub(crate) availability_zone_id: ::std::option::Option<::std::string::String>,
+    pub(crate) default_native_vlan: ::std::option::Option<i32>,
 }
 impl SecondaryNetworkBuilder {
     /// <p>The ID of the secondary network.</p>
@@ -136,6 +164,20 @@ impl SecondaryNetworkBuilder {
     pub fn get_type(&self) -> &::std::option::Option<crate::types::SecondaryNetworkType> {
         &self.r#type
     }
+    /// <p>The VLAN mode of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn vlan_mode(mut self, input: crate::types::SecondaryNetworkVlanMode) -> Self {
+        self.vlan_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The VLAN mode of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_vlan_mode(mut self, input: ::std::option::Option<crate::types::SecondaryNetworkVlanMode>) -> Self {
+        self.vlan_mode = input;
+        self
+    }
+    /// <p>The VLAN mode of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_vlan_mode(&self) -> &::std::option::Option<crate::types::SecondaryNetworkVlanMode> {
+        &self.vlan_mode
+    }
     /// <p>The state of the secondary network.</p>
     pub fn state(mut self, input: crate::types::SecondaryNetworkState) -> Self {
         self.state = ::std::option::Option::Some(input);
@@ -168,14 +210,14 @@ impl SecondaryNetworkBuilder {
     ///
     /// To override the contents of this collection use [`set_ipv4_cidr_block_associations`](Self::set_ipv4_cidr_block_associations).
     ///
-    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network.</p>
+    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for <code>rdma</code> secondary networks.</p>
     pub fn ipv4_cidr_block_associations(mut self, input: crate::types::SecondaryNetworkIpv4CidrBlockAssociation) -> Self {
         let mut v = self.ipv4_cidr_block_associations.unwrap_or_default();
         v.push(input);
         self.ipv4_cidr_block_associations = ::std::option::Option::Some(v);
         self
     }
-    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network.</p>
+    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for <code>rdma</code> secondary networks.</p>
     pub fn set_ipv4_cidr_block_associations(
         mut self,
         input: ::std::option::Option<::std::vec::Vec<crate::types::SecondaryNetworkIpv4CidrBlockAssociation>>,
@@ -183,7 +225,7 @@ impl SecondaryNetworkBuilder {
         self.ipv4_cidr_block_associations = input;
         self
     }
-    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network.</p>
+    /// <p>Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for <code>rdma</code> secondary networks.</p>
     pub fn get_ipv4_cidr_block_associations(
         &self,
     ) -> &::std::option::Option<::std::vec::Vec<crate::types::SecondaryNetworkIpv4CidrBlockAssociation>> {
@@ -209,6 +251,48 @@ impl SecondaryNetworkBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         &self.tags
     }
+    /// <p>The Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn availability_zone(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.availability_zone = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_availability_zone(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.availability_zone = input;
+        self
+    }
+    /// <p>The Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_availability_zone(&self) -> &::std::option::Option<::std::string::String> {
+        &self.availability_zone
+    }
+    /// <p>The ID of the Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn availability_zone_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.availability_zone_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The ID of the Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_availability_zone_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.availability_zone_id = input;
+        self
+    }
+    /// <p>The ID of the Availability Zone of the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_availability_zone_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.availability_zone_id
+    }
+    /// <p>The default native VLAN ID for the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn default_native_vlan(mut self, input: i32) -> Self {
+        self.default_native_vlan = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The default native VLAN ID for the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn set_default_native_vlan(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.default_native_vlan = input;
+        self
+    }
+    /// <p>The default native VLAN ID for the secondary network. This value is returned only for <code>virtual-edge</code> secondary networks.</p>
+    pub fn get_default_native_vlan(&self) -> &::std::option::Option<i32> {
+        &self.default_native_vlan
+    }
     /// Consumes the builder and constructs a [`SecondaryNetwork`](crate::types::SecondaryNetwork).
     pub fn build(self) -> crate::types::SecondaryNetwork {
         crate::types::SecondaryNetwork {
@@ -216,10 +300,14 @@ impl SecondaryNetworkBuilder {
             secondary_network_arn: self.secondary_network_arn,
             owner_id: self.owner_id,
             r#type: self.r#type,
+            vlan_mode: self.vlan_mode,
             state: self.state,
             state_reason: self.state_reason,
             ipv4_cidr_block_associations: self.ipv4_cidr_block_associations,
             tags: self.tags,
+            availability_zone: self.availability_zone,
+            availability_zone_id: self.availability_zone_id,
+            default_native_vlan: self.default_native_vlan,
         }
     }
 }

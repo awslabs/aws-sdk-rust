@@ -13,7 +13,7 @@ pub struct ListTableMigrationsInput {
     pub table_arn: ::std::option::Option<::std::string::String>,
     /// <p>The state to filter the list by. For the valid values, see the <code>state</code> member of <code>GetTableMigration</code>.</p>
     pub state: ::std::option::Option<crate::types::MigrationState>,
-    /// <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+    /// <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
     pub has_valid_plan: ::std::option::Option<bool>,
     /// <p>The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.</p>
     pub max_results: ::std::option::Option<i32>,
@@ -41,7 +41,7 @@ impl ListTableMigrationsInput {
     pub fn state(&self) -> ::std::option::Option<&crate::types::MigrationState> {
         self.state.as_ref()
     }
-    /// <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+    /// <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
     pub fn has_valid_plan(&self) -> ::std::option::Option<bool> {
         self.has_valid_plan
     }
@@ -145,17 +145,17 @@ impl ListTableMigrationsInputBuilder {
     pub fn get_state(&self) -> &::std::option::Option<crate::types::MigrationState> {
         &self.state
     }
-    /// <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+    /// <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
     pub fn has_valid_plan(mut self, input: bool) -> Self {
         self.has_valid_plan = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+    /// <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
     pub fn set_has_valid_plan(mut self, input: ::std::option::Option<bool>) -> Self {
         self.has_valid_plan = input;
         self
     }
-    /// <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+    /// <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
     pub fn get_has_valid_plan(&self) -> &::std::option::Option<bool> {
         &self.has_valid_plan
     }

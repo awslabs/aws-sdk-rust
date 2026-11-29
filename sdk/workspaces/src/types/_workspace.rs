@@ -82,6 +82,8 @@ pub struct Workspace {
     pub data_replication_settings: ::std::option::Option<crate::types::DataReplicationSettings>,
     /// <p>The properties of the standby WorkSpace</p>
     pub standby_workspaces_properties: ::std::option::Option<::std::vec::Vec<crate::types::StandbyWorkspacesProperties>>,
+    /// <p>The category of the WorkSpace: <code>PERSONAL</code> or <code>AGENTIC</code>.</p>
+    pub workspace_category: crate::types::WorkspaceCategory,
 }
 impl Workspace {
     /// <p>The identifier of the WorkSpace.</p>
@@ -208,6 +210,10 @@ impl Workspace {
     pub fn standby_workspaces_properties(&self) -> &[crate::types::StandbyWorkspacesProperties] {
         self.standby_workspaces_properties.as_deref().unwrap_or_default()
     }
+    /// <p>The category of the WorkSpace: <code>PERSONAL</code> or <code>AGENTIC</code>.</p>
+    pub fn workspace_category(&self) -> &crate::types::WorkspaceCategory {
+        &self.workspace_category
+    }
 }
 impl Workspace {
     /// Creates a new builder-style object to manufacture [`Workspace`](crate::types::Workspace).
@@ -240,6 +246,7 @@ pub struct WorkspaceBuilder {
     pub(crate) related_workspaces: ::std::option::Option<::std::vec::Vec<crate::types::RelatedWorkspaceProperties>>,
     pub(crate) data_replication_settings: ::std::option::Option<crate::types::DataReplicationSettings>,
     pub(crate) standby_workspaces_properties: ::std::option::Option<::std::vec::Vec<crate::types::StandbyWorkspacesProperties>>,
+    pub(crate) workspace_category: ::std::option::Option<crate::types::WorkspaceCategory>,
 }
 impl WorkspaceBuilder {
     /// <p>The identifier of the WorkSpace.</p>
@@ -657,6 +664,20 @@ impl WorkspaceBuilder {
     pub fn get_standby_workspaces_properties(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::StandbyWorkspacesProperties>> {
         &self.standby_workspaces_properties
     }
+    /// <p>The category of the WorkSpace: <code>PERSONAL</code> or <code>AGENTIC</code>.</p>
+    pub fn workspace_category(mut self, input: crate::types::WorkspaceCategory) -> Self {
+        self.workspace_category = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The category of the WorkSpace: <code>PERSONAL</code> or <code>AGENTIC</code>.</p>
+    pub fn set_workspace_category(mut self, input: ::std::option::Option<crate::types::WorkspaceCategory>) -> Self {
+        self.workspace_category = input;
+        self
+    }
+    /// <p>The category of the WorkSpace: <code>PERSONAL</code> or <code>AGENTIC</code>.</p>
+    pub fn get_workspace_category(&self) -> &::std::option::Option<crate::types::WorkspaceCategory> {
+        &self.workspace_category
+    }
     /// Consumes the builder and constructs a [`Workspace`](crate::types::Workspace).
     pub fn build(self) -> crate::types::Workspace {
         crate::types::Workspace {
@@ -680,6 +701,11 @@ impl WorkspaceBuilder {
             related_workspaces: self.related_workspaces,
             data_replication_settings: self.data_replication_settings,
             standby_workspaces_properties: self.standby_workspaces_properties,
+            workspace_category: self.workspace_category.unwrap_or(
+                "PERSONAL"
+                    .parse::<crate::types::WorkspaceCategory>()
+                    .expect("static value validated to member"),
+            ),
         }
     }
 }

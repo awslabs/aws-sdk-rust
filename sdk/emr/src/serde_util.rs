@@ -50,6 +50,24 @@ pub(crate) fn get_session_endpoint_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_system_tables_configuration_output_output_correct_errors(
+    mut builder: crate::operation::get_system_tables_configuration::builders::GetSystemTablesConfigurationOutputBuilder,
+) -> crate::operation::get_system_tables_configuration::builders::GetSystemTablesConfigurationOutputBuilder {
+    if builder.configurations.is_none() {
+        builder.configurations = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn put_system_tables_configuration_output_output_correct_errors(
+    mut builder: crate::operation::put_system_tables_configuration::builders::PutSystemTablesConfigurationOutputBuilder,
+) -> crate::operation::put_system_tables_configuration::builders::PutSystemTablesConfigurationOutputBuilder {
+    if builder.configurations.is_none() {
+        builder.configurations = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn start_session_output_output_correct_errors(
     mut builder: crate::operation::start_session::builders::StartSessionOutputBuilder,
 ) -> crate::operation::start_session::builders::StartSessionOutputBuilder {

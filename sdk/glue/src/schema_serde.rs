@@ -35,6 +35,8 @@ pub(crate) mod shape_assets_export;
 
 pub(crate) mod shape_assets_export_result;
 
+pub(crate) mod shape_assets_sync_configuration;
+
 pub(crate) mod shape_associate_glossary_terms_input_input;
 
 pub(crate) mod shape_associate_glossary_terms_output_output;
@@ -194,6 +196,8 @@ pub(crate) mod shape_capabilities;
 pub(crate) mod shape_catalog;
 
 pub(crate) mod shape_catalog_delta_source;
+
+pub(crate) mod shape_catalog_discovery_error;
 
 pub(crate) mod shape_catalog_entry;
 
@@ -469,6 +473,8 @@ pub(crate) mod shape_create_workflow_output_output;
 
 pub(crate) mod shape_create_xml_classifier_request;
 
+pub(crate) mod shape_credential_broker_properties;
+
 pub(crate) mod shape_csv_classifier;
 
 pub(crate) mod shape_cursor_configuration;
@@ -508,6 +514,10 @@ pub(crate) mod shape_data_quality_evaluation_config_list_details;
 pub(crate) mod shape_data_quality_evaluation_config_list_glue_tables;
 
 pub(crate) mod shape_data_quality_evaluation_run_additional_run_options;
+
+pub(crate) mod shape_data_quality_export;
+
+pub(crate) mod shape_data_quality_export_result;
 
 pub(crate) mod shape_data_quality_glue_table;
 
@@ -883,6 +893,10 @@ pub(crate) mod shape_get_blueprint_runs_input_input;
 
 pub(crate) mod shape_get_blueprint_runs_output_output;
 
+pub(crate) mod shape_get_catalog_discovery_input_input;
+
+pub(crate) mod shape_get_catalog_discovery_output_output;
+
 pub(crate) mod shape_get_catalog_import_status_input_input;
 
 pub(crate) mod shape_get_catalog_import_status_output_output;
@@ -1065,6 +1079,10 @@ pub(crate) mod shape_get_jobs_input_input;
 
 pub(crate) mod shape_get_jobs_output_output;
 
+pub(crate) mod shape_get_lineage_node_input_input;
+
+pub(crate) mod shape_get_lineage_node_output_output;
+
 pub(crate) mod shape_get_mapping_input_input;
 
 pub(crate) mod shape_get_mapping_output_output;
@@ -1160,6 +1178,10 @@ pub(crate) mod shape_get_system_logs_for_job_run_output_output;
 pub(crate) mod shape_get_system_logs_for_session_input_input;
 
 pub(crate) mod shape_get_system_logs_for_session_output_output;
+
+pub(crate) mod shape_get_system_table_input_input;
+
+pub(crate) mod shape_get_system_table_output_output;
 
 pub(crate) mod shape_get_table_input_input;
 
@@ -1401,6 +1423,18 @@ pub(crate) mod shape_last_crawl_info;
 
 pub(crate) mod shape_lineage_configuration;
 
+pub(crate) mod shape_lineage_export;
+
+pub(crate) mod shape_lineage_export_result;
+
+pub(crate) mod shape_lineage_form;
+
+pub(crate) mod shape_lineage_node_reference;
+
+pub(crate) mod shape_lineage_sync_configuration;
+
+pub(crate) mod shape_lineage_target;
+
 pub(crate) mod shape_list_asset_types_input_input;
 
 pub(crate) mod shape_list_asset_types_output_output;
@@ -1545,6 +1579,8 @@ pub(crate) mod shape_location;
 
 pub(crate) mod shape_long_column_statistics_data;
 
+pub(crate) mod shape_managed_crawler_details;
+
 pub(crate) mod shape_mapping;
 
 pub(crate) mod shape_mapping_entry;
@@ -1647,6 +1683,10 @@ pub(crate) mod shape_physical_connection_requirements;
 
 pub(crate) mod shape_pii_detection;
 
+pub(crate) mod shape_post_lineage_event_input_input;
+
+pub(crate) mod shape_post_lineage_event_output_output;
+
 pub(crate) mod shape_postgre_sql_catalog_source;
 
 pub(crate) mod shape_postgre_sql_catalog_target;
@@ -1676,6 +1716,10 @@ pub(crate) mod shape_put_asset_output_output;
 pub(crate) mod shape_put_attachment_input_input;
 
 pub(crate) mod shape_put_attachment_output_output;
+
+pub(crate) mod shape_put_catalog_discovery_input_input;
+
+pub(crate) mod shape_put_catalog_discovery_output_output;
 
 pub(crate) mod shape_put_data_catalog_encryption_settings_input_input;
 
@@ -2059,6 +2103,10 @@ pub(crate) mod shape_sub_object_statistics;
 
 pub(crate) mod shape_supported_dialect;
 
+pub(crate) mod shape_sync_configuration;
+
+pub(crate) mod shape_system_table_encryption_configuration;
+
 pub(crate) mod shape_table;
 
 pub(crate) mod shape_table_error;
@@ -2254,6 +2302,10 @@ pub(crate) mod shape_update_schema_output_output;
 pub(crate) mod shape_update_source_control_from_job_input_input;
 
 pub(crate) mod shape_update_source_control_from_job_output_output;
+
+pub(crate) mod shape_update_system_table_input_input;
+
+pub(crate) mod shape_update_system_table_output_output;
 
 pub(crate) mod shape_update_table_input_input;
 

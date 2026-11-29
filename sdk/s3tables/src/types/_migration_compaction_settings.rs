@@ -6,7 +6,7 @@
 pub struct MigrationCompactionSettings {
     /// <p>The target size, from 64 to 512 MB, of the data files that the migration writes, and of the files that compaction writes after you complete the migration. The default is 512.</p>
     pub target_file_size_mb: i32,
-    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default.</p>
+    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default. The request fails if you specify <code>auto</code>, <code>sort</code>, or <code>z-order</code>.</p>
     pub strategy: crate::types::IcebergCompactionStrategy,
 }
 impl MigrationCompactionSettings {
@@ -14,7 +14,7 @@ impl MigrationCompactionSettings {
     pub fn target_file_size_mb(&self) -> i32 {
         self.target_file_size_mb
     }
-    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default.</p>
+    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default. The request fails if you specify <code>auto</code>, <code>sort</code>, or <code>z-order</code>.</p>
     pub fn strategy(&self) -> &crate::types::IcebergCompactionStrategy {
         &self.strategy
     }
@@ -48,17 +48,17 @@ impl MigrationCompactionSettingsBuilder {
     pub fn get_target_file_size_mb(&self) -> &::std::option::Option<i32> {
         &self.target_file_size_mb
     }
-    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default.</p>
+    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default. The request fails if you specify <code>auto</code>, <code>sort</code>, or <code>z-order</code>.</p>
     pub fn strategy(mut self, input: crate::types::IcebergCompactionStrategy) -> Self {
         self.strategy = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default.</p>
+    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default. The request fails if you specify <code>auto</code>, <code>sort</code>, or <code>z-order</code>.</p>
     pub fn set_strategy(mut self, input: ::std::option::Option<crate::types::IcebergCompactionStrategy>) -> Self {
         self.strategy = input;
         self
     }
-    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default.</p>
+    /// <p>The compaction strategy. The only valid value is <code>binpack</code>, which is the default. The request fails if you specify <code>auto</code>, <code>sort</code>, or <code>z-order</code>.</p>
     pub fn get_strategy(&self) -> &::std::option::Option<crate::types::IcebergCompactionStrategy> {
         &self.strategy
     }

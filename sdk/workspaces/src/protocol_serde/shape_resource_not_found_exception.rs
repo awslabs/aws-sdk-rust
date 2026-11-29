@@ -16,6 +16,13 @@ pub(crate) fn de_resource_not_found_exception_cbor_err(
             "ResourceId" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_resource_id(Some(decoder.string()?))))?
             }
+            "ResourceType" => {
+                ::aws_smithy_cbor::decode::set_optional(
+                    builder,
+                    decoder,
+                    |builder, decoder| Ok(builder.set_resource_type(Some(decoder.string()?))),
+                )?
+            }
             _ => {
                 decoder.skip()?;
                 builder

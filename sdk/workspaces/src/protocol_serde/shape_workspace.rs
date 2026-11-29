@@ -96,6 +96,9 @@ pub(crate) fn de_workspace(
                         crate::protocol_serde::shape_standby_workspaces_properties_list::de_standby_workspaces_properties_list(decoder, depth + 1)?,
                     )))
                 })?,
+                "WorkspaceCategory" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                    Ok(builder.set_workspace_category(Some(decoder.string().map(|s| crate::types::WorkspaceCategory::from(s.as_str()))?)))
+                })?,
                 _ => {
                     decoder.skip()?;
                     builder

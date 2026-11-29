@@ -55,6 +55,8 @@ pub use crate::types::_owner::Owner;
 
 pub use crate::types::_analytics_configuration::AnalyticsConfiguration;
 
+pub use crate::types::_default_storage_class_configuration::DefaultStorageClassConfiguration;
+
 pub use crate::types::_server_side_encryption_configuration::ServerSideEncryptionConfiguration;
 
 pub use crate::types::_intelligent_tiering_configuration::IntelligentTieringConfiguration;
@@ -108,6 +110,8 @@ pub use crate::types::_object_lock_legal_hold::ObjectLockLegalHold;
 pub use crate::types::_object_lock_configuration::ObjectLockConfiguration;
 
 pub use crate::types::_object_lock_retention::ObjectLockRetention;
+
+pub use crate::types::_multipart_upload_status::MultipartUploadStatus;
 
 pub use crate::types::_public_access_block_configuration::PublicAccessBlockConfiguration;
 
@@ -188,6 +192,8 @@ pub use crate::types::_analytics_filter::AnalyticsFilter;
 pub use crate::types::_storage_class_analysis::StorageClassAnalysis;
 
 pub use crate::types::_cors_rule::CorsRule;
+
+pub use crate::types::_bucket_default_storage_class::BucketDefaultStorageClass;
 
 pub use crate::types::_intelligent_tiering_filter::IntelligentTieringFilter;
 
@@ -535,6 +541,8 @@ mod _bucket_accelerate_status;
 
 mod _bucket_canned_acl;
 
+mod _bucket_default_storage_class;
+
 mod _bucket_info;
 
 mod _bucket_lifecycle_configuration;
@@ -588,6 +596,8 @@ mod _csv_output;
 mod _data_redundancy;
 
 mod _default_retention;
+
+mod _default_storage_class_configuration;
 
 mod _delete;
 
@@ -754,6 +764,8 @@ mod _mfa_delete;
 mod _mfa_delete_status;
 
 mod _multipart_upload;
+
+mod _multipart_upload_status;
 
 mod _noncurrent_version_expiration;
 

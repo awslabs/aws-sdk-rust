@@ -132,11 +132,24 @@ pub(crate) fn de_get_intelligence_configuration(
     > {
         builder = match decoder.str()?.as_ref() {
             "accountId" => builder.set_account_id(Some(decoder.string()?)),
+            "intelligenceEnabled" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_intelligence_enabled(Some(decoder.boolean()?)))
+            })?,
             "kmsKeyArn" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_kms_key_arn(Some(decoder.string()?))))?
             }
             "updatedAt" => builder.set_updated_at(Some(decoder.timestamp()?)),
             "createdAt" => builder.set_created_at(Some(decoder.timestamp()?)),
+            "notificationTargets" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_notification_targets(Some(
+                    crate::protocol_serde::shape_intelligence_notification_target_list::de_intelligence_notification_target_list(decoder, depth + 1)?,
+                )))
+            })?,
+            "autoInvestigations" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_auto_investigations(Some(
+                    crate::protocol_serde::shape_auto_investigation_entry_list::de_auto_investigation_entry_list(decoder, depth + 1)?,
+                )))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

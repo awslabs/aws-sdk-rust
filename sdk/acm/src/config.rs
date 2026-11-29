@@ -626,12 +626,12 @@ impl Builder {
         self.config.store_or_unset(preference);
         self
     }
-    /// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+    /// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
     pub fn service_type(mut self, service_type: impl Into<::std::string::String>) -> Self {
         self.set_service_type(Some(service_type.into()));
         self
     }
-    /// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+    /// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via @staticContextParams.
     pub fn set_service_type(&mut self, service_type: Option<::std::string::String>) -> &mut Self {
         self.config.store_or_unset(service_type.map(crate::config::ServiceType));
         self

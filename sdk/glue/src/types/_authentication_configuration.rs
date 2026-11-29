@@ -10,6 +10,8 @@ pub struct AuthenticationConfiguration {
     pub secret_arn: ::std::option::Option<::std::string::String>,
     /// <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt sensitive authentication information. This key is used to protect credentials and other sensitive data stored within the authentication configuration.</p>
     pub kms_key_arn: ::std::option::Option<::std::string::String>,
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub credential_broker_properties: ::std::option::Option<crate::types::CredentialBrokerProperties>,
     /// <p>The properties for OAuth2 authentication.</p>
     pub o_auth2_properties: ::std::option::Option<crate::types::OAuth2Properties>,
 }
@@ -25,6 +27,10 @@ impl AuthenticationConfiguration {
     /// <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt sensitive authentication information. This key is used to protect credentials and other sensitive data stored within the authentication configuration.</p>
     pub fn kms_key_arn(&self) -> ::std::option::Option<&str> {
         self.kms_key_arn.as_deref()
+    }
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub fn credential_broker_properties(&self) -> ::std::option::Option<&crate::types::CredentialBrokerProperties> {
+        self.credential_broker_properties.as_ref()
     }
     /// <p>The properties for OAuth2 authentication.</p>
     pub fn o_auth2_properties(&self) -> ::std::option::Option<&crate::types::OAuth2Properties> {
@@ -45,6 +51,7 @@ pub struct AuthenticationConfigurationBuilder {
     pub(crate) authentication_type: ::std::option::Option<crate::types::AuthenticationType>,
     pub(crate) secret_arn: ::std::option::Option<::std::string::String>,
     pub(crate) kms_key_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) credential_broker_properties: ::std::option::Option<crate::types::CredentialBrokerProperties>,
     pub(crate) o_auth2_properties: ::std::option::Option<crate::types::OAuth2Properties>,
 }
 impl AuthenticationConfigurationBuilder {
@@ -90,6 +97,20 @@ impl AuthenticationConfigurationBuilder {
     pub fn get_kms_key_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.kms_key_arn
     }
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub fn credential_broker_properties(mut self, input: crate::types::CredentialBrokerProperties) -> Self {
+        self.credential_broker_properties = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub fn set_credential_broker_properties(mut self, input: ::std::option::Option<crate::types::CredentialBrokerProperties>) -> Self {
+        self.credential_broker_properties = input;
+        self
+    }
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub fn get_credential_broker_properties(&self) -> &::std::option::Option<crate::types::CredentialBrokerProperties> {
+        &self.credential_broker_properties
+    }
     /// <p>The properties for OAuth2 authentication.</p>
     pub fn o_auth2_properties(mut self, input: crate::types::OAuth2Properties) -> Self {
         self.o_auth2_properties = ::std::option::Option::Some(input);
@@ -110,6 +131,7 @@ impl AuthenticationConfigurationBuilder {
             authentication_type: self.authentication_type,
             secret_arn: self.secret_arn,
             kms_key_arn: self.kms_key_arn,
+            credential_broker_properties: self.credential_broker_properties,
             o_auth2_properties: self.o_auth2_properties,
         }
     }

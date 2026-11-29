@@ -14,6 +14,8 @@ pub struct Space {
     pub domain_arn: ::std::option::Option<::std::string::String>,
     /// The region where this space was created.
     pub region: ::std::string::String,
+    /// Identity Center settings for this space. Absent for IAM-only spaces.
+    pub identity_center_configuration: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>,
     /// AWS account ID that owns this space.
     pub owner_account_id: ::std::string::String,
     /// The ARN of the IAM role used for data access.
@@ -55,6 +57,10 @@ impl Space {
     pub fn region(&self) -> &str {
         use std::ops::Deref;
         self.region.deref()
+    }
+    /// Identity Center settings for this space. Absent for IAM-only spaces.
+    pub fn identity_center_configuration(&self) -> ::std::option::Option<&crate::types::SpaceIdentityCenterConfiguration> {
+        self.identity_center_configuration.as_ref()
     }
     /// AWS account ID that owns this space.
     pub fn owner_account_id(&self) -> &str {
@@ -107,6 +113,7 @@ pub struct SpaceBuilder {
     pub(crate) space_arn: ::std::option::Option<::std::string::String>,
     pub(crate) domain_arn: ::std::option::Option<::std::string::String>,
     pub(crate) region: ::std::option::Option<::std::string::String>,
+    pub(crate) identity_center_configuration: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>,
     pub(crate) owner_account_id: ::std::option::Option<::std::string::String>,
     pub(crate) data_access_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -190,6 +197,20 @@ impl SpaceBuilder {
     /// The region where this space was created.
     pub fn get_region(&self) -> &::std::option::Option<::std::string::String> {
         &self.region
+    }
+    /// Identity Center settings for this space. Absent for IAM-only spaces.
+    pub fn identity_center_configuration(mut self, input: crate::types::SpaceIdentityCenterConfiguration) -> Self {
+        self.identity_center_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// Identity Center settings for this space. Absent for IAM-only spaces.
+    pub fn set_identity_center_configuration(mut self, input: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>) -> Self {
+        self.identity_center_configuration = input;
+        self
+    }
+    /// Identity Center settings for this space. Absent for IAM-only spaces.
+    pub fn get_identity_center_configuration(&self) -> &::std::option::Option<crate::types::SpaceIdentityCenterConfiguration> {
+        &self.identity_center_configuration
     }
     /// AWS account ID that owns this space.
     /// This field is required.
@@ -346,6 +367,7 @@ impl SpaceBuilder {
                     "region was not specified but it is required when building Space",
                 )
             })?,
+            identity_center_configuration: self.identity_center_configuration,
             owner_account_id: self.owner_account_id.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "owner_account_id",

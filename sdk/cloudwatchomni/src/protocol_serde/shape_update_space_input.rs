@@ -7,15 +7,19 @@ pub fn ser_update_space_input_input(
     if let Some(var_1) = &input.space_id {
         encoder.str("spaceId").str(var_1.as_str());
     }
-    if let Some(var_2) = &input.name {
-        encoder.str("name").str(var_2.as_str());
+    if let Some(var_2) = &input.identity_center_configuration {
+        encoder.str("identityCenterConfiguration");
+        crate::protocol_serde::shape_space_identity_center_configuration::ser_space_identity_center_configuration(encoder, var_2)?;
     }
-    if let Some(var_3) = &input.agent_core_evaluation_role_arn {
-        encoder.str("agentCoreEvaluationRoleArn").str(var_3.as_str());
+    if let Some(var_3) = &input.name {
+        encoder.str("name").str(var_3.as_str());
     }
-    if let Some(var_4) = &input.encryption_configuration {
+    if let Some(var_4) = &input.agent_core_evaluation_role_arn {
+        encoder.str("agentCoreEvaluationRoleArn").str(var_4.as_str());
+    }
+    if let Some(var_5) = &input.encryption_configuration {
         encoder.str("encryptionConfiguration");
-        crate::protocol_serde::shape_encryption_configuration::ser_encryption_configuration(encoder, var_4)?;
+        crate::protocol_serde::shape_encryption_configuration::ser_encryption_configuration(encoder, var_5)?;
     }
     encoder.end();
     Ok(())

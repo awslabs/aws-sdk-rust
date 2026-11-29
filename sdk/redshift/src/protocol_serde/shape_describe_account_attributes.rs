@@ -79,6 +79,16 @@ pub fn de_describe_account_attributes(
                 builder = builder.set_account_attributes(var_1);
             }
             ,
+            s if s.matches("IdentityConfiguration") /* IdentityConfiguration com.amazonaws.redshift.synthetic#DescribeAccountAttributesOutput$IdentityConfiguration */ =>  {
+                let var_2 =
+                    Some(
+                        crate::protocol_serde::shape_account_identity_configuration::de_account_identity_configuration(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_identity_configuration(var_2);
+            }
+            ,
             _ => {}
         }
         }

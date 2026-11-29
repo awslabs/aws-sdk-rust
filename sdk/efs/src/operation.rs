@@ -7,6 +7,9 @@ pub mod create_access_point;
 /// Types for the `CreateFileSystem` operation.
 pub mod create_file_system;
 
+/// Types for the `CreateMountSession` operation.
+pub mod create_mount_session;
+
 /// Types for the `CreateMountTarget` operation.
 pub mod create_mount_target;
 

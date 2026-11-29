@@ -47,6 +47,14 @@ pub(crate) fn de_metric_metadata(
             "monotonicity" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                 Ok(builder.set_monotonicity(Some(decoder.string().map(|s| crate::types::MetricMonotonicity::from(s.as_str()))?)))
             })?,
+            "operations" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(
+                    builder.set_operations(Some(crate::protocol_serde::shape_metric_operation_list::de_metric_operation_list(
+                        decoder,
+                        depth + 1,
+                    )?)),
+                )
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

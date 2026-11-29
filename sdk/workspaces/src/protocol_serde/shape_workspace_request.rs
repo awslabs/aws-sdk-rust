@@ -41,6 +41,9 @@ pub fn ser_workspace_request(
     if let Some(var_8) = &input.ipv6_address {
         encoder.str("Ipv6Address").str(var_8.as_str());
     }
+    if let Some(var_9) = &input.agentic_persona_configuration_id {
+        encoder.str("AgenticPersonaConfigurationId").str(var_9.as_str());
+    }
     encoder.end();
     Ok(())
 }
@@ -91,6 +94,9 @@ pub(crate) fn de_workspace_request(
             "Ipv6Address" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_ipv6_address(Some(decoder.string()?))))?
             }
+            "AgenticPersonaConfigurationId" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_agentic_persona_configuration_id(Some(decoder.string()?)))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

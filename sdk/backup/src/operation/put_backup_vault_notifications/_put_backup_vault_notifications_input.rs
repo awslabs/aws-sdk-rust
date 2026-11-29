@@ -9,6 +9,9 @@ pub struct PutBackupVaultNotificationsInput {
     pub sns_topic_arn: ::std::option::Option<::std::string::String>,
     /// <p>An array of events that indicate the status of jobs to back up resources to the backup vault. For the list of supported events, common use cases, and code samples, see <a href="https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-notifications.html">Notification options with Backup</a>.</p>
     pub backup_vault_events: ::std::option::Option<::std::vec::Vec<crate::types::BackupVaultEvent>>,
+    /// <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p>
+    /// <p>This parameter is supported only for local backup vaults.</p>
+    pub reports_in_s3: ::std::option::Option<crate::types::ReportsInS3Configuration>,
 }
 impl PutBackupVaultNotificationsInput {
     /// <p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.</p>
@@ -25,6 +28,11 @@ impl PutBackupVaultNotificationsInput {
     pub fn backup_vault_events(&self) -> &[crate::types::BackupVaultEvent] {
         self.backup_vault_events.as_deref().unwrap_or_default()
     }
+    /// <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p>
+    /// <p>This parameter is supported only for local backup vaults.</p>
+    pub fn reports_in_s3(&self) -> ::std::option::Option<&crate::types::ReportsInS3Configuration> {
+        self.reports_in_s3.as_ref()
+    }
 }
 impl PutBackupVaultNotificationsInput {
     /// Creates a new builder-style object to manufacture [`PutBackupVaultNotificationsInput`](crate::operation::put_backup_vault_notifications::PutBackupVaultNotificationsInput).
@@ -40,6 +48,7 @@ pub struct PutBackupVaultNotificationsInputBuilder {
     pub(crate) backup_vault_name: ::std::option::Option<::std::string::String>,
     pub(crate) sns_topic_arn: ::std::option::Option<::std::string::String>,
     pub(crate) backup_vault_events: ::std::option::Option<::std::vec::Vec<crate::types::BackupVaultEvent>>,
+    pub(crate) reports_in_s3: ::std::option::Option<crate::types::ReportsInS3Configuration>,
 }
 impl PutBackupVaultNotificationsInputBuilder {
     /// <p>The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.</p>
@@ -92,6 +101,23 @@ impl PutBackupVaultNotificationsInputBuilder {
     pub fn get_backup_vault_events(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::BackupVaultEvent>> {
         &self.backup_vault_events
     }
+    /// <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p>
+    /// <p>This parameter is supported only for local backup vaults.</p>
+    pub fn reports_in_s3(mut self, input: crate::types::ReportsInS3Configuration) -> Self {
+        self.reports_in_s3 = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p>
+    /// <p>This parameter is supported only for local backup vaults.</p>
+    pub fn set_reports_in_s3(mut self, input: ::std::option::Option<crate::types::ReportsInS3Configuration>) -> Self {
+        self.reports_in_s3 = input;
+        self
+    }
+    /// <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p>
+    /// <p>This parameter is supported only for local backup vaults.</p>
+    pub fn get_reports_in_s3(&self) -> &::std::option::Option<crate::types::ReportsInS3Configuration> {
+        &self.reports_in_s3
+    }
     /// Consumes the builder and constructs a [`PutBackupVaultNotificationsInput`](crate::operation::put_backup_vault_notifications::PutBackupVaultNotificationsInput).
     pub fn build(
         self,
@@ -103,6 +129,7 @@ impl PutBackupVaultNotificationsInputBuilder {
             backup_vault_name: self.backup_vault_name,
             sns_topic_arn: self.sns_topic_arn,
             backup_vault_events: self.backup_vault_events,
+            reports_in_s3: self.reports_in_s3,
         })
     }
 }

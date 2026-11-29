@@ -9,6 +9,8 @@ pub struct GetFormTypeOutput {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The Smithy IDL schema of the form type.</p>
     pub schema: ::std::option::Option<::std::string::String>,
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     _request_id: Option<String>,
 }
 impl GetFormTypeOutput {
@@ -23,6 +25,10 @@ impl GetFormTypeOutput {
     /// <p>The Smithy IDL schema of the form type.</p>
     pub fn schema(&self) -> ::std::option::Option<&str> {
         self.schema.as_deref()
+    }
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub fn updated_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.updated_at.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for GetFormTypeOutput {
@@ -44,6 +50,7 @@ pub struct GetFormTypeOutputBuilder {
     pub(crate) id: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) schema: ::std::option::Option<::std::string::String>,
+    pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     _request_id: Option<String>,
 }
 impl GetFormTypeOutputBuilder {
@@ -89,6 +96,20 @@ impl GetFormTypeOutputBuilder {
     pub fn get_schema(&self) -> &::std::option::Option<::std::string::String> {
         &self.schema
     }
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.updated_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.updated_at = input;
+        self
+    }
+    /// <p>The timestamp at which the form type was last updated. This value is not returned for built-in form types.</p>
+    pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.updated_at
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -104,6 +125,7 @@ impl GetFormTypeOutputBuilder {
             id: self.id,
             name: self.name,
             schema: self.schema,
+            updated_at: self.updated_at,
             _request_id: self._request_id,
         }
     }

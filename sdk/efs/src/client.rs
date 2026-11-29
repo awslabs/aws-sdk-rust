@@ -140,6 +140,8 @@ mod create_access_point;
 
 mod create_file_system;
 
+mod create_mount_session;
+
 mod create_mount_target;
 
 mod create_replication_configuration;

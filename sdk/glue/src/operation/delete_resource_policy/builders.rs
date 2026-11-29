@@ -23,6 +23,7 @@ impl crate::operation::delete_resource_policy::builders::DeleteResourcePolicyInp
 /// Fluent builder constructing a request to `DeleteResourcePolicy`.
 ///
 /// <p>Deletes a specified policy.</p>
+/// <p>To restrict who can delete the Data Catalog resource policy, use a <code>Deny</code> statement for <code>glue:DeleteResourcePolicy</code> in an identity-based policy or a service control policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy from blocking its own removal.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteResourcePolicyFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

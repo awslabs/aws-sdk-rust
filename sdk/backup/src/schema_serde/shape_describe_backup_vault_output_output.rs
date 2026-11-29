@@ -170,6 +170,16 @@ static DESCRIBEBACKUPVAULTOUTPUT_MEMBER_ENCRYPTION_KEY_TYPE: ::aws_smithy_schema
     "EncryptionKeyType",
     16,
 );
+static DESCRIBEBACKUPVAULTOUTPUT_MEMBER_APPLIANCE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.backup.synthetic#DescribeBackupVaultOutput$ApplianceArn",
+        "com.amazonaws.backup.synthetic",
+        "DescribeBackupVaultOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ApplianceArn",
+    17,
+);
 static DESCRIBEBACKUPVAULTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backup.synthetic#DescribeBackupVaultOutput",
@@ -195,6 +205,7 @@ static DESCRIBEBACKUPVAULTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = 
         &DESCRIBEBACKUPVAULTOUTPUT_MEMBER_MPA_SESSION_ARN,
         &DESCRIBEBACKUPVAULTOUTPUT_MEMBER_LATEST_MPA_APPROVAL_TEAM_UPDATE,
         &DESCRIBEBACKUPVAULTOUTPUT_MEMBER_ENCRYPTION_KEY_TYPE,
+        &DESCRIBEBACKUPVAULTOUTPUT_MEMBER_APPLIANCE_ARN,
     ],
 )
 .with_original_name("DescribeBackupVaultOutput");
@@ -263,6 +274,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.encryption_key_type {
             ser.write_string(&DESCRIBEBACKUPVAULTOUTPUT_MEMBER_ENCRYPTION_KEY_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.appliance_arn {
+            ser.write_string(&DESCRIBEBACKUPVAULTOUTPUT_MEMBER_APPLIANCE_ARN, val)?;
         }
         Ok(())
     }
@@ -394,6 +408,13 @@ impl crate::operation::describe_backup_vault::builders::DescribeBackupVaultOutpu
                         deser.read_null()?;
                     } else {
                         self.encryption_key_type = Some(crate::types::EncryptionKeyType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(17) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.appliance_arn = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

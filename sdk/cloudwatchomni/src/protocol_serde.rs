@@ -15,6 +15,10 @@ where
         .map_err(::std::convert::Into::into)
 }
 
+pub(crate) mod shape_batch_get_omni_slo_report;
+
+pub(crate) mod shape_complete_experiment_run;
+
 pub(crate) mod shape_create_access_grant;
 
 pub(crate) mod shape_create_access_profile;
@@ -27,11 +31,19 @@ pub(crate) mod shape_create_domain_access_grant_for_organization;
 
 pub(crate) mod shape_create_domain_for_organization;
 
+pub(crate) mod shape_create_experiment;
+
 pub(crate) mod shape_create_integration;
+
+pub(crate) mod shape_create_lookup;
 
 pub(crate) mod shape_create_omni_dashboard;
 
+pub(crate) mod shape_create_omni_slo;
+
 pub(crate) mod shape_create_one_time_deep_link_code;
+
+pub(crate) mod shape_create_provisioning_roles_for_organization;
 
 pub(crate) mod shape_create_space;
 
@@ -49,9 +61,17 @@ pub(crate) mod shape_delete_domain_access_grant_for_organization;
 
 pub(crate) mod shape_delete_domain_for_organization;
 
+pub(crate) mod shape_delete_experiment;
+
+pub(crate) mod shape_delete_experiment_run;
+
 pub(crate) mod shape_delete_integration;
 
+pub(crate) mod shape_delete_lookup;
+
 pub(crate) mod shape_delete_omni_dashboard;
+
+pub(crate) mod shape_delete_omni_slo;
 
 pub(crate) mod shape_delete_space;
 
@@ -71,11 +91,21 @@ pub(crate) mod shape_get_domain_access_grant_for_organization;
 
 pub(crate) mod shape_get_domain_for_organization;
 
+pub(crate) mod shape_get_experiment;
+
+pub(crate) mod shape_get_experiment_run;
+
 pub(crate) mod shape_get_integration;
 
 pub(crate) mod shape_get_intelligence_configuration;
 
+pub(crate) mod shape_get_lookup;
+
+pub(crate) mod shape_get_lookup_data;
+
 pub(crate) mod shape_get_omni_dashboard;
+
+pub(crate) mod shape_get_omni_slo;
 
 pub(crate) mod shape_get_space;
 
@@ -93,13 +123,25 @@ pub(crate) mod shape_list_access_profiles;
 
 pub(crate) mod shape_list_alerts;
 
+pub(crate) mod shape_list_anomalies;
+
 pub(crate) mod shape_list_domain_access_grants_for_organization;
 
 pub(crate) mod shape_list_domains;
 
+pub(crate) mod shape_list_experiment_runs;
+
+pub(crate) mod shape_list_experiments;
+
 pub(crate) mod shape_list_integrations;
 
+pub(crate) mod shape_list_lookups;
+
+pub(crate) mod shape_list_observations;
+
 pub(crate) mod shape_list_omni_dashboards;
+
+pub(crate) mod shape_list_omni_slos;
 
 pub(crate) mod shape_list_spaces;
 
@@ -111,17 +153,25 @@ pub(crate) mod shape_list_telemetry_query_sessions;
 
 pub(crate) mod shape_list_views;
 
+pub(crate) mod shape_put_experiment_run_results;
+
 pub(crate) mod shape_put_intelligence_configuration;
 
 pub(crate) mod shape_search_principals;
+
+pub(crate) mod shape_start_experiment_run;
 
 pub(crate) mod shape_start_telemetry_query;
 
 pub(crate) mod shape_start_telemetry_query_session;
 
+pub(crate) mod shape_stop_experiment_run;
+
 pub(crate) mod shape_stop_telemetry_query;
 
 pub(crate) mod shape_stop_telemetry_query_session;
+
+pub(crate) mod shape_submit_feedback;
 
 pub(crate) mod shape_update_access_profile;
 
@@ -131,15 +181,25 @@ pub(crate) mod shape_update_domain;
 
 pub(crate) mod shape_update_domain_for_organization;
 
+pub(crate) mod shape_update_experiment;
+
 pub(crate) mod shape_update_integration;
 
+pub(crate) mod shape_update_lookup;
+
 pub(crate) mod shape_update_omni_dashboard;
+
+pub(crate) mod shape_update_omni_slo;
 
 pub(crate) mod shape_update_space;
 
 pub(crate) mod shape_update_view;
 
 pub(crate) mod shape_access_denied_exception;
+
+pub(crate) mod shape_batch_get_omni_slo_report_input;
+
+pub(crate) mod shape_complete_experiment_run_input;
 
 pub(crate) mod shape_conflict_exception;
 
@@ -155,11 +215,19 @@ pub(crate) mod shape_create_domain_for_organization_input;
 
 pub(crate) mod shape_create_domain_input;
 
+pub(crate) mod shape_create_experiment_input;
+
 pub(crate) mod shape_create_integration_input;
+
+pub(crate) mod shape_create_lookup_input;
 
 pub(crate) mod shape_create_omni_dashboard_input;
 
+pub(crate) mod shape_create_omni_slo_input;
+
 pub(crate) mod shape_create_one_time_deep_link_code_input;
+
+pub(crate) mod shape_create_provisioning_roles_for_organization_input;
 
 pub(crate) mod shape_create_space_input;
 
@@ -177,9 +245,17 @@ pub(crate) mod shape_delete_domain_for_organization_input;
 
 pub(crate) mod shape_delete_domain_input;
 
+pub(crate) mod shape_delete_experiment_input;
+
+pub(crate) mod shape_delete_experiment_run_input;
+
 pub(crate) mod shape_delete_integration_input;
 
+pub(crate) mod shape_delete_lookup_input;
+
 pub(crate) mod shape_delete_omni_dashboard_input;
+
+pub(crate) mod shape_delete_omni_slo_input;
 
 pub(crate) mod shape_delete_space_input;
 
@@ -199,11 +275,21 @@ pub(crate) mod shape_get_domain_for_organization_input;
 
 pub(crate) mod shape_get_domain_input;
 
+pub(crate) mod shape_get_experiment_input;
+
+pub(crate) mod shape_get_experiment_run_input;
+
 pub(crate) mod shape_get_integration_input;
 
 pub(crate) mod shape_get_intelligence_configuration_input;
 
+pub(crate) mod shape_get_lookup_data_input;
+
+pub(crate) mod shape_get_lookup_input;
+
 pub(crate) mod shape_get_omni_dashboard_input;
+
+pub(crate) mod shape_get_omni_slo_input;
 
 pub(crate) mod shape_get_space_credentials_for_organization_input;
 
@@ -223,13 +309,25 @@ pub(crate) mod shape_list_access_profiles_input;
 
 pub(crate) mod shape_list_alerts_input;
 
+pub(crate) mod shape_list_anomalies_input;
+
 pub(crate) mod shape_list_domain_access_grants_for_organization_input;
 
 pub(crate) mod shape_list_domains_input;
 
+pub(crate) mod shape_list_experiment_runs_input;
+
+pub(crate) mod shape_list_experiments_input;
+
 pub(crate) mod shape_list_integrations_input;
 
+pub(crate) mod shape_list_lookups_input;
+
+pub(crate) mod shape_list_observations_input;
+
 pub(crate) mod shape_list_omni_dashboards_input;
+
+pub(crate) mod shape_list_omni_slos_input;
 
 pub(crate) mod shape_list_spaces_for_organization_input;
 
@@ -243,6 +341,8 @@ pub(crate) mod shape_list_views_input;
 
 pub(crate) mod shape_policy_too_large_exception;
 
+pub(crate) mod shape_put_experiment_run_results_input;
+
 pub(crate) mod shape_put_intelligence_configuration_input;
 
 pub(crate) mod shape_resource_not_found_exception;
@@ -251,13 +351,19 @@ pub(crate) mod shape_search_principals_input;
 
 pub(crate) mod shape_service_quota_exceeded_exception;
 
+pub(crate) mod shape_start_experiment_run_input;
+
 pub(crate) mod shape_start_telemetry_query_input;
 
 pub(crate) mod shape_start_telemetry_query_session_input;
 
+pub(crate) mod shape_stop_experiment_run_input;
+
 pub(crate) mod shape_stop_telemetry_query_input;
 
 pub(crate) mod shape_stop_telemetry_query_session_input;
+
+pub(crate) mod shape_submit_feedback_input;
 
 pub(crate) mod shape_throttling_exception;
 
@@ -269,9 +375,15 @@ pub(crate) mod shape_update_domain_for_organization_input;
 
 pub(crate) mod shape_update_domain_input;
 
+pub(crate) mod shape_update_experiment_input;
+
 pub(crate) mod shape_update_integration_input;
 
+pub(crate) mod shape_update_lookup_input;
+
 pub(crate) mod shape_update_omni_dashboard_input;
+
+pub(crate) mod shape_update_omni_slo_input;
 
 pub(crate) mod shape_update_space_input;
 
@@ -289,15 +401,31 @@ pub(crate) mod shape_access_profile;
 
 pub(crate) mod shape_access_profile_summary_list;
 
+pub(crate) mod shape_agent_core_evaluation_role;
+
+pub(crate) mod shape_agent_core_evaluation_role_configuration;
+
 pub(crate) mod shape_alert;
 
 pub(crate) mod shape_alert_filter_criteria;
 
 pub(crate) mod shape_alert_summary_list;
 
+pub(crate) mod shape_anomaly_list;
+
+pub(crate) mod shape_auto_investigation_entry;
+
+pub(crate) mod shape_auto_investigation_entry_list;
+
 pub(crate) mod shape_aws_credentials;
 
+pub(crate) mod shape_case_write_result_list;
+
+pub(crate) mod shape_control_source;
+
 pub(crate) mod shape_data_access_target;
+
+pub(crate) mod shape_dataset_integration_role;
 
 pub(crate) mod shape_domain;
 
@@ -306,6 +434,26 @@ pub(crate) mod shape_domain_summary_list;
 pub(crate) mod shape_edge_filters;
 
 pub(crate) mod shape_encryption_configuration;
+
+pub(crate) mod shape_experiment_case_result;
+
+pub(crate) mod shape_experiment_config;
+
+pub(crate) mod shape_experiment_details;
+
+pub(crate) mod shape_experiment_evaluator;
+
+pub(crate) mod shape_experiment_rule;
+
+pub(crate) mod shape_experiment_run_dataset;
+
+pub(crate) mod shape_experiment_run_details;
+
+pub(crate) mod shape_experiment_run_summary_list;
+
+pub(crate) mod shape_experiment_summary_list;
+
+pub(crate) mod shape_experiment_target;
 
 pub(crate) mod shape_field_list;
 
@@ -319,15 +467,33 @@ pub(crate) mod shape_integration_identifier;
 
 pub(crate) mod shape_integration_list;
 
+pub(crate) mod shape_intelligence_notification_target_entry;
+
+pub(crate) mod shape_intelligence_notification_target_list;
+
+pub(crate) mod shape_intelligence_time_range;
+
+pub(crate) mod shape_lookup_column_list;
+
+pub(crate) mod shape_lookup_summary_list;
+
 pub(crate) mod shape_node_filters;
 
 pub(crate) mod shape_node_list;
 
 pub(crate) mod shape_notification_rule;
 
+pub(crate) mod shape_observation_filters;
+
+pub(crate) mod shape_observation_list;
+
 pub(crate) mod shape_omni_dashboard;
 
 pub(crate) mod shape_omni_dashboard_summary_list;
+
+pub(crate) mod shape_omni_slo;
+
+pub(crate) mod shape_omni_slo_summary_list;
 
 pub(crate) mod shape_organization_access_grant;
 
@@ -339,7 +505,11 @@ pub(crate) mod shape_organization_domain;
 
 pub(crate) mod shape_principal_search_result_list;
 
+pub(crate) mod shape_provisioning_role;
+
 pub(crate) mod shape_query_statistics;
+
+pub(crate) mod shape_reported_run_info;
 
 pub(crate) mod shape_row_list;
 
@@ -349,11 +519,33 @@ pub(crate) mod shape_scoped_actions;
 
 pub(crate) mod shape_session_summary_list;
 
+pub(crate) mod shape_sli;
+
+pub(crate) mod shape_slo_filter_criteria;
+
+pub(crate) mod shape_slo_objective;
+
+pub(crate) mod shape_slo_report_burn_rate_input;
+
+pub(crate) mod shape_slo_report_error_list;
+
+pub(crate) mod shape_slo_report_list;
+
+pub(crate) mod shape_slo_service_attributes;
+
 pub(crate) mod shape_space;
 
 pub(crate) mod shape_space_credential_request_context;
 
+pub(crate) mod shape_space_data_access_role;
+
+pub(crate) mod shape_space_data_access_role_configuration;
+
+pub(crate) mod shape_space_identity_center_configuration;
+
 pub(crate) mod shape_space_summary_list;
+
+pub(crate) mod shape_target_config;
 
 pub(crate) mod shape_view_summary_list;
 
@@ -363,21 +555,61 @@ pub(crate) mod shape_access_grant_summary;
 
 pub(crate) mod shape_access_profile_summary;
 
+pub(crate) mod shape_agent_core_runtime_target;
+
 pub(crate) mod shape_alert_state_info;
 
 pub(crate) mod shape_alert_summary;
 
+pub(crate) mod shape_anomaly;
+
 pub(crate) mod shape_api_key_credential;
+
+pub(crate) mod shape_batch_evaluation_progress;
+
+pub(crate) mod shape_case_criterion;
+
+pub(crate) mod shape_case_evaluator_result;
+
+pub(crate) mod shape_case_turn;
+
+pub(crate) mod shape_case_write_result;
+
+pub(crate) mod shape_custom_target;
+
+pub(crate) mod shape_dataset_experiment_config;
 
 pub(crate) mod shape_domain_summary;
 
+pub(crate) mod shape_evaluator_metric_list;
+
+pub(crate) mod shape_experiment_case_summary;
+
+pub(crate) mod shape_experiment_evaluator_list;
+
+pub(crate) mod shape_experiment_producer;
+
+pub(crate) mod shape_experiment_run_summary;
+
+pub(crate) mod shape_experiment_summary;
+
 pub(crate) mod shape_field;
+
+pub(crate) mod shape_https_endpoint_target;
 
 pub(crate) mod shape_identity_center_configuration;
 
 pub(crate) mod shape_identity_provider_list;
 
+pub(crate) mod shape_intelligence_notification_filter;
+
+pub(crate) mod shape_intelligence_notification_target;
+
 pub(crate) mod shape_key_filter;
+
+pub(crate) mod shape_latest_passed_filter;
+
+pub(crate) mod shape_lookup_summary;
 
 pub(crate) mod shape_node;
 
@@ -391,7 +623,11 @@ pub(crate) mod shape_o_auth_client_credential;
 
 pub(crate) mod shape_o_auth_code_credential;
 
+pub(crate) mod shape_observation;
+
 pub(crate) mod shape_omni_dashboard_summary;
+
+pub(crate) mod shape_omni_slo_summary;
 
 pub(crate) mod shape_organization_access_grant_summary;
 
@@ -403,9 +639,29 @@ pub(crate) mod shape_resource_scope;
 
 pub(crate) mod shape_row;
 
+pub(crate) mod shape_run_gate;
+
+pub(crate) mod shape_run_metadata_map;
+
+pub(crate) mod shape_run_trace_stats;
+
 pub(crate) mod shape_scoped_actions_list;
 
 pub(crate) mod shape_session_summary;
+
+pub(crate) mod shape_sli_events;
+
+pub(crate) mod shape_sli_periods;
+
+pub(crate) mod shape_slo_report;
+
+pub(crate) mod shape_slo_report_error;
+
+pub(crate) mod shape_slo_rule;
+
+pub(crate) mod shape_slo_state_info;
+
+pub(crate) mod shape_slo_time_window;
 
 pub(crate) mod shape_space_summary;
 
@@ -415,11 +671,17 @@ pub(crate) mod shape_string_map;
 
 pub(crate) mod shape_tag_map;
 
+pub(crate) mod shape_target_definition;
+
 pub(crate) mod shape_telemetry_rule;
+
+pub(crate) mod shape_verdict_check_list;
 
 pub(crate) mod shape_view_summary;
 
 pub(crate) mod shape_access_grant_principal_attribute_list;
+
+pub(crate) mod shape_agent_core_runtime_definition;
 
 pub(crate) mod shape_alert_condition;
 
@@ -429,11 +691,27 @@ pub(crate) mod shape_alert_rule_query;
 
 pub(crate) mod shape_alert_state_data;
 
+pub(crate) mod shape_anomaly_details;
+
+pub(crate) mod shape_case_criterion_list;
+
 pub(crate) mod shape_context_graph_attribute_map;
 
 pub(crate) mod shape_contributor_summary;
 
 pub(crate) mod shape_edge_list;
+
+pub(crate) mod shape_evaluator_criterion;
+
+pub(crate) mod shape_evaluator_metric;
+
+pub(crate) mod shape_evidence_list;
+
+pub(crate) mod shape_gate_bound;
+
+pub(crate) mod shape_https_endpoint_definition;
+
+pub(crate) mod shape_identity_center_cross_region_configuration;
 
 pub(crate) mod shape_intelligence_tag_map;
 
@@ -443,19 +721,65 @@ pub(crate) mod shape_no_data;
 
 pub(crate) mod shape_node_properties;
 
+pub(crate) mod shape_observation_anomaly_list;
+
+pub(crate) mod shape_observation_node_list;
+
 pub(crate) mod shape_operation_details;
+
+pub(crate) mod shape_related_change_list;
 
 pub(crate) mod shape_row_scope;
 
+pub(crate) mod shape_run_gate_list;
+
+pub(crate) mod shape_run_metric;
+
+pub(crate) mod shape_scoring_error;
+
 pub(crate) mod shape_signal_set;
+
+pub(crate) mod shape_sli_period_condition;
+
+pub(crate) mod shape_slo_alert_condition;
+
+pub(crate) mod shape_slo_calendar_window;
+
+pub(crate) mod shape_slo_report_burn_rate;
+
+pub(crate) mod shape_slo_report_state;
+
+pub(crate) mod shape_slo_rolling_window;
+
+pub(crate) mod shape_slo_state_transition_measurement;
 
 pub(crate) mod shape_source_set;
 
 pub(crate) mod shape_string_set;
 
+pub(crate) mod shape_trace_attribute_stats_list;
+
+pub(crate) mod shape_trace_metric_stats_list;
+
+pub(crate) mod shape_verdict_check;
+
 pub(crate) mod shape_context_conditions_map;
 
+pub(crate) mod shape_control_bound;
+
 pub(crate) mod shape_edge;
+
+pub(crate) mod shape_evaluator_count_list;
+
+pub(crate) mod shape_evaluator_ref;
+
+pub(crate) mod shape_evidence;
+
+pub(crate) mod shape_intelligence_notification_service_name_list;
+
+pub(crate) mod shape_intelligence_notification_target_metadata;
+
+pub(crate) mod shape_label_count_map;
 
 pub(crate) mod shape_log_metadata_list;
 
@@ -463,17 +787,43 @@ pub(crate) mod shape_metric_metadata_list;
 
 pub(crate) mod shape_node_semantics;
 
+pub(crate) mod shape_observation_node;
+
 pub(crate) mod shape_operation_identifier_sets;
+
+pub(crate) mod shape_profile_metadata_list;
+
+pub(crate) mod shape_related_change;
 
 pub(crate) mod shape_resource_scope_list;
 
+pub(crate) mod shape_rule_threshold;
+
 pub(crate) mod shape_scoped_action_name_list;
 
+pub(crate) mod shape_slo_burn_rate_condition;
+
+pub(crate) mod shape_slo_error_budget;
+
+pub(crate) mod shape_slo_error_budget_condition;
+
+pub(crate) mod shape_trace_attribute_stats;
+
+pub(crate) mod shape_trace_log_group_list;
+
 pub(crate) mod shape_trace_metadata_list;
+
+pub(crate) mod shape_trace_metric_stats;
 
 pub(crate) mod shape_alert_state_list;
 
 pub(crate) mod shape_edge_properties;
+
+pub(crate) mod shape_evaluator_count;
+
+pub(crate) mod shape_evidence_details;
+
+pub(crate) mod shape_evidence_measurement;
 
 pub(crate) mod shape_log_metadata;
 
@@ -483,15 +833,31 @@ pub(crate) mod shape_notification_target_metadata;
 
 pub(crate) mod shape_operation_identifier_set;
 
+pub(crate) mod shape_profile_metadata;
+
+pub(crate) mod shape_telemetry_sample_list;
+
+pub(crate) mod shape_top_contributor_list;
+
+pub(crate) mod shape_trace_attribute_value_list;
+
 pub(crate) mod shape_trace_metadata;
 
 pub(crate) mod shape_edge_traffic_stats;
+
+pub(crate) mod shape_log_evidence_details;
 
 pub(crate) mod shape_log_metadata_attribute_map;
 
 pub(crate) mod shape_metadata_attribute_map;
 
+pub(crate) mod shape_metric_evidence_details;
+
+pub(crate) mod shape_metric_operation_list;
+
 pub(crate) mod shape_metric_semantics;
+
+pub(crate) mod shape_profile_metadata_attribute_map;
 
 pub(crate) mod shape_resource_arn_list;
 
@@ -501,8 +867,26 @@ pub(crate) mod shape_row_scope_group_list;
 
 pub(crate) mod shape_signal_type_list;
 
+pub(crate) mod shape_telemetry_sample;
+
+pub(crate) mod shape_top_contributor;
+
+pub(crate) mod shape_trace_attribute_value;
+
+pub(crate) mod shape_trace_evidence_details;
+
 pub(crate) mod shape_trace_metadata_attribute_map;
 
+pub(crate) mod shape_metric_count_drop;
+
+pub(crate) mod shape_metric_signal_loss;
+
+pub(crate) mod shape_metric_signal_onset;
+
+pub(crate) mod shape_pass_label_list;
+
 pub(crate) mod shape_row_scope_group;
+
+pub(crate) mod shape_tool_name_list;
 
 pub(crate) mod shape_row_scope_value_list;

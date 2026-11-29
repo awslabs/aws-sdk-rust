@@ -129,6 +129,16 @@ static BACKUPVAULTLISTMEMBER_MEMBER_ENCRYPTION_KEY_TYPE: ::aws_smithy_schema::Sc
     "EncryptionKeyType",
     12,
 );
+static BACKUPVAULTLISTMEMBER_MEMBER_APPLIANCE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.backup#BackupVaultListMember$ApplianceArn",
+        "com.amazonaws.backup",
+        "BackupVaultListMember",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ApplianceArn",
+    13,
+);
 static BACKUPVAULTLISTMEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.backup#BackupVaultListMember",
@@ -150,6 +160,7 @@ static BACKUPVAULTLISTMEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &BACKUPVAULTLISTMEMBER_MEMBER_MAX_RETENTION_DAYS,
         &BACKUPVAULTLISTMEMBER_MEMBER_LOCK_DATE,
         &BACKUPVAULTLISTMEMBER_MEMBER_ENCRYPTION_KEY_TYPE,
+        &BACKUPVAULTLISTMEMBER_MEMBER_APPLIANCE_ARN,
     ],
 );
 impl crate::types::BackupVaultListMember {
@@ -205,6 +216,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::BackupVaul
         }
         if let Some(ref val) = self.encryption_key_type {
             ser.write_string(&BACKUPVAULTLISTMEMBER_MEMBER_ENCRYPTION_KEY_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.appliance_arn {
+            ser.write_string(&BACKUPVAULTLISTMEMBER_MEMBER_APPLIANCE_ARN, val)?;
         }
         Ok(())
     }
@@ -308,6 +322,13 @@ impl crate::types::builders::BackupVaultListMemberBuilder {
                         deser.read_null()?;
                     } else {
                         self.encryption_key_type = Some(crate::types::EncryptionKeyType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.appliance_arn = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

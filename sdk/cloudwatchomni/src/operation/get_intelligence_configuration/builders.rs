@@ -22,7 +22,7 @@ impl crate::operation::get_intelligence_configuration::builders::GetIntelligence
 }
 /// Fluent builder constructing a request to `GetIntelligenceConfiguration`.
 ///
-/// Retrieves the intelligence configuration for the calling account. Account is identified via FAS (caller identity). Returns the default configuration if none exists yet.
+/// Retrieves the intelligence configuration for the calling account in the current Region. The account is the account of the caller's credentials; the request does not name it. If the account has no configuration yet, the response is the default configuration, with intelligenceEnabled set to false.
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetIntelligenceConfigurationFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

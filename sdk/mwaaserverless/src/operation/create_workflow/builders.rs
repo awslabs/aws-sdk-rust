@@ -295,4 +295,39 @@ impl CreateWorkflowFluentBuilder {
     pub fn get_trigger_mode(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_trigger_mode()
     }
+    /// <p>Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>. This is the default value.</p></li>
+    /// <li>
+    /// <p><code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p></li>
+    /// </ul>
+    /// <p>If you don't specify this parameter, scheduled runs use <code>EXECUTION_ROLE</code>.</p>
+    pub fn on_behalf_of(mut self, input: crate::types::OnBehalfOfIdentity) -> Self {
+        self.inner = self.inner.on_behalf_of(input);
+        self
+    }
+    /// <p>Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>. This is the default value.</p></li>
+    /// <li>
+    /// <p><code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p></li>
+    /// </ul>
+    /// <p>If you don't specify this parameter, scheduled runs use <code>EXECUTION_ROLE</code>.</p>
+    pub fn set_on_behalf_of(mut self, input: ::std::option::Option<crate::types::OnBehalfOfIdentity>) -> Self {
+        self.inner = self.inner.set_on_behalf_of(input);
+        self
+    }
+    /// <p>Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>EXECUTION_ROLE</code> – If you specify this value, scheduled runs use only the execution role that you specify in <code>RoleArn</code>. This is the default value.</p></li>
+    /// <li>
+    /// <p><code>ORIGIN_IDENTITY</code> – If you specify this value, scheduled runs use the execution role that you specify in <code>RoleArn</code>, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.</p></li>
+    /// </ul>
+    /// <p>If you don't specify this parameter, scheduled runs use <code>EXECUTION_ROLE</code>.</p>
+    pub fn get_on_behalf_of(&self) -> &::std::option::Option<crate::types::OnBehalfOfIdentity> {
+        self.inner.get_on_behalf_of()
+    }
 }

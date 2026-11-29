@@ -11,6 +11,7 @@ impl super::Client {
     ///   - [`asset_id(Option<String>)`](crate::operation::delete_attachment::DeleteAttachmentOutput::asset_id): <p>The unique identifier of the asset.</p>
     ///   - [`iterable_form_name(Option<String>)`](crate::operation::delete_attachment::DeleteAttachmentOutput::iterable_form_name): <p>The name of the iterable form, if the deletion targets an item.</p>
     ///   - [`item_id(Option<String>)`](crate::operation::delete_attachment::DeleteAttachmentOutput::item_id): <p>The identifier of the item within the iterable form, if applicable.</p>
+    ///   - [`attachment_name(Option<String>)`](crate::operation::delete_attachment::DeleteAttachmentOutput::attachment_name): <p>The name of the attachment that was deleted.</p>
     /// - On failure, responds with [`SdkError<DeleteAttachmentError>`](crate::operation::delete_attachment::DeleteAttachmentError)
     pub fn delete_attachment(&self) -> crate::operation::delete_attachment::builders::DeleteAttachmentFluentBuilder {
         crate::operation::delete_attachment::builders::DeleteAttachmentFluentBuilder::new(self.handle.clone())

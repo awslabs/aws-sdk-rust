@@ -331,6 +331,9 @@ pub mod get_blueprint_runs;
 /// Types for the `GetCatalog` operation.
 pub mod get_catalog;
 
+/// Types for the `GetCatalogDiscovery` operation.
+pub mod get_catalog_discovery;
+
 /// Types for the `GetCatalogImportStatus` operation.
 pub mod get_catalog_import_status;
 
@@ -463,6 +466,9 @@ pub mod get_job_upgrade_analysis;
 /// Types for the `GetJobs` operation.
 pub mod get_jobs;
 
+/// Types for the `GetLineageNode` operation.
+pub mod get_lineage_node;
+
 /// Types for the `GetMapping` operation.
 pub mod get_mapping;
 
@@ -534,6 +540,9 @@ pub mod get_system_logs_for_job_run;
 
 /// Types for the `GetSystemLogsForSession` operation.
 pub mod get_system_logs_for_session;
+
+/// Types for the `GetSystemTable` operation.
+pub mod get_system_table;
 
 /// Types for the `GetTable` operation.
 pub mod get_table;
@@ -700,6 +709,9 @@ pub mod list_workflows;
 /// Types for the `ModifyIntegration` operation.
 pub mod modify_integration;
 
+/// Types for the `PostLineageEvent` operation.
+pub mod post_lineage_event;
+
 /// Types for the `PublishDataQualityResultV2` operation.
 pub mod publish_data_quality_result_v2;
 
@@ -708,6 +720,9 @@ pub mod put_asset;
 
 /// Types for the `PutAttachment` operation.
 pub mod put_attachment;
+
+/// Types for the `PutCatalogDiscovery` operation.
+pub mod put_catalog_discovery;
 
 /// Types for the `PutDataCatalogEncryptionSettings` operation.
 pub mod put_data_catalog_encryption_settings;
@@ -918,6 +933,9 @@ pub mod update_schema;
 
 /// Types for the `UpdateSourceControlFromJob` operation.
 pub mod update_source_control_from_job;
+
+/// Types for the `UpdateSystemTable` operation.
+pub mod update_system_table;
 
 /// Types for the `UpdateTable` operation.
 pub mod update_table;

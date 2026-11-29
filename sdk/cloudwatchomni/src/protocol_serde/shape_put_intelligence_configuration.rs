@@ -35,6 +35,20 @@ pub fn de_put_intelligence_configuration_http_error(
             };
             tmp
         }),
+        "ConflictException" => crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationError::ConflictException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::ConflictExceptionBuilder::default();
+                output = crate::protocol_serde::shape_conflict_exception::de_conflict_exception_cbor_err(_response_body, output)
+                    .map_err(crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationError::unhandled)?;
+                let output = output.meta(generic);
+                crate::serde_util::conflict_exception_correct_errors(output)
+                    .build()
+                    .map_err(crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationError::unhandled)?
+            };
+            tmp
+        }),
         "InternalServerException" => crate::operation::put_intelligence_configuration::PutIntelligenceConfigurationError::InternalServerException({
             #[allow(unused_mut)]
             let mut tmp = {
@@ -132,11 +146,24 @@ pub(crate) fn de_put_intelligence_configuration(
     > {
         builder = match decoder.str()?.as_ref() {
             "accountId" => builder.set_account_id(Some(decoder.string()?)),
+            "intelligenceEnabled" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_intelligence_enabled(Some(decoder.boolean()?)))
+            })?,
             "kmsKeyArn" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_kms_key_arn(Some(decoder.string()?))))?
             }
             "updatedAt" => builder.set_updated_at(Some(decoder.timestamp()?)),
             "createdAt" => builder.set_created_at(Some(decoder.timestamp()?)),
+            "notificationTargets" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_notification_targets(Some(
+                    crate::protocol_serde::shape_intelligence_notification_target_list::de_intelligence_notification_target_list(decoder, depth + 1)?,
+                )))
+            })?,
+            "autoInvestigations" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_auto_investigations(Some(
+                    crate::protocol_serde::shape_auto_investigation_entry_list::de_auto_investigation_entry_list(decoder, depth + 1)?,
+                )))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

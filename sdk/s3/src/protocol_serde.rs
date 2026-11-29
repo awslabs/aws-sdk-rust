@@ -113,6 +113,8 @@ pub(crate) mod shape_get_bucket_analytics_configuration;
 
 pub(crate) mod shape_get_bucket_cors;
 
+pub(crate) mod shape_get_bucket_default_storage_class;
+
 pub(crate) mod shape_get_bucket_encryption;
 
 pub(crate) mod shape_get_bucket_intelligent_tiering_configuration;
@@ -167,6 +169,8 @@ pub(crate) mod shape_get_object_tagging;
 
 pub(crate) mod shape_get_object_torrent;
 
+pub(crate) mod shape_get_part;
+
 pub(crate) mod shape_get_public_access_block;
 
 pub(crate) mod shape_head_bucket;
@@ -216,6 +220,10 @@ pub(crate) mod shape_put_bucket_analytics_configuration_input;
 pub(crate) mod shape_put_bucket_cors;
 
 pub(crate) mod shape_put_bucket_cors_input;
+
+pub(crate) mod shape_put_bucket_default_storage_class;
+
+pub(crate) mod shape_put_bucket_default_storage_class_input;
 
 pub(crate) mod shape_put_bucket_encryption;
 
@@ -381,6 +389,8 @@ pub(crate) mod shape_get_bucket_accelerate_configuration_output;
 
 pub(crate) mod shape_get_bucket_analytics_configuration_output;
 
+pub(crate) mod shape_get_bucket_default_storage_class_output;
+
 pub(crate) mod shape_get_bucket_encryption_output;
 
 pub(crate) mod shape_get_bucket_intelligent_tiering_configuration_output;
@@ -421,6 +431,8 @@ pub(crate) mod shape_get_object_tagging_output;
 
 pub(crate) mod shape_get_object_torrent_output;
 
+pub(crate) mod shape_get_part_output;
+
 pub(crate) mod shape_get_public_access_block_output;
 
 pub(crate) mod shape_head_bucket_output;
@@ -456,6 +468,8 @@ pub(crate) mod shape_no_such_annotation;
 pub(crate) mod shape_no_such_bucket;
 
 pub(crate) mod shape_no_such_key;
+
+pub(crate) mod shape_no_such_part;
 
 pub(crate) mod shape_no_such_upload;
 
@@ -532,6 +546,8 @@ pub(crate) mod shape_cors_configuration;
 pub(crate) mod shape_cors_rule;
 
 pub(crate) mod shape_create_bucket_configuration;
+
+pub(crate) mod shape_default_storage_class_configuration;
 
 pub(crate) mod shape_delete;
 

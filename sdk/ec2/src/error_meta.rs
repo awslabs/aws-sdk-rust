@@ -236,6 +236,40 @@ impl From<crate::operation::accept_transit_gateway_peering_attachment::AcceptTra
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::accept_transit_gateway_sse_connect_attachment::AcceptTransitGatewaySseConnectAttachmentError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::accept_transit_gateway_sse_connect_attachment::AcceptTransitGatewaySseConnectAttachmentError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::accept_transit_gateway_sse_connect_attachment::AcceptTransitGatewaySseConnectAttachmentError> for Error {
+    fn from(err: crate::operation::accept_transit_gateway_sse_connect_attachment::AcceptTransitGatewaySseConnectAttachmentError) -> Self {
+        match err {
+            crate::operation::accept_transit_gateway_sse_connect_attachment::AcceptTransitGatewaySseConnectAttachmentError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::accept_transit_gateway_vpc_attachment::AcceptTransitGatewayVpcAttachmentError,
             R,
         >,
@@ -3602,6 +3636,98 @@ impl From<crate::operation::create_secondary_network::CreateSecondaryNetworkErro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_secondary_network_acl::CreateSecondaryNetworkAclError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_secondary_network_acl::CreateSecondaryNetworkAclError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_secondary_network_acl::CreateSecondaryNetworkAclError> for Error {
+    fn from(err: crate::operation::create_secondary_network_acl::CreateSecondaryNetworkAclError) -> Self {
+        match err {
+            crate::operation::create_secondary_network_acl::CreateSecondaryNetworkAclError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_secondary_network_acl_association::CreateSecondaryNetworkAclAssociationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_secondary_network_acl_association::CreateSecondaryNetworkAclAssociationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_secondary_network_acl_association::CreateSecondaryNetworkAclAssociationError> for Error {
+    fn from(err: crate::operation::create_secondary_network_acl_association::CreateSecondaryNetworkAclAssociationError) -> Self {
+        match err {
+            crate::operation::create_secondary_network_acl_association::CreateSecondaryNetworkAclAssociationError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_secondary_network_acl_entries::CreateSecondaryNetworkAclEntriesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_secondary_network_acl_entries::CreateSecondaryNetworkAclEntriesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_secondary_network_acl_entries::CreateSecondaryNetworkAclEntriesError> for Error {
+    fn from(err: crate::operation::create_secondary_network_acl_entries::CreateSecondaryNetworkAclEntriesError) -> Self {
+        match err {
+            crate::operation::create_secondary_network_acl_entries::CreateSecondaryNetworkAclEntriesError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_secondary_subnet::CreateSecondarySubnetError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -4501,6 +4627,212 @@ impl From<crate::operation::create_verified_access_trust_provider::CreateVerifie
     fn from(err: crate::operation::create_verified_access_trust_provider::CreateVerifiedAccessTrustProviderError) -> Self {
         match err {
             crate::operation::create_verified_access_trust_provider::CreateVerifiedAccessTrustProviderError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway::CreateVirtualEdgeNetworkGatewayError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway::CreateVirtualEdgeNetworkGatewayError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_virtual_edge_network_gateway::CreateVirtualEdgeNetworkGatewayError> for Error {
+    fn from(err: crate::operation::create_virtual_edge_network_gateway::CreateVirtualEdgeNetworkGatewayError) -> Self {
+        match err {
+            crate::operation::create_virtual_edge_network_gateway::CreateVirtualEdgeNetworkGatewayError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway_allowed_advertisement::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway_allowed_advertisement::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_virtual_edge_network_gateway_allowed_advertisement::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementError>
+    for Error
+{
+    fn from(
+        err: crate::operation::create_virtual_edge_network_gateway_allowed_advertisement::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementError,
+    ) -> Self {
+        match err {
+            crate::operation::create_virtual_edge_network_gateway_allowed_advertisement::CreateVirtualEdgeNetworkGatewayAllowedAdvertisementError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway_routes::CreateVirtualEdgeNetworkGatewayRoutesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway_routes::CreateVirtualEdgeNetworkGatewayRoutesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_virtual_edge_network_gateway_routes::CreateVirtualEdgeNetworkGatewayRoutesError> for Error {
+    fn from(err: crate::operation::create_virtual_edge_network_gateway_routes::CreateVirtualEdgeNetworkGatewayRoutesError) -> Self {
+        match err {
+            crate::operation::create_virtual_edge_network_gateway_routes::CreateVirtualEdgeNetworkGatewayRoutesError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway_route_table::CreateVirtualEdgeNetworkGatewayRouteTableError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway_route_table::CreateVirtualEdgeNetworkGatewayRouteTableError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_virtual_edge_network_gateway_route_table::CreateVirtualEdgeNetworkGatewayRouteTableError> for Error {
+    fn from(err: crate::operation::create_virtual_edge_network_gateway_route_table::CreateVirtualEdgeNetworkGatewayRouteTableError) -> Self {
+        match err {
+            crate::operation::create_virtual_edge_network_gateway_route_table::CreateVirtualEdgeNetworkGatewayRouteTableError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway_route_table_association::CreateVirtualEdgeNetworkGatewayRouteTableAssociationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_gateway_route_table_association::CreateVirtualEdgeNetworkGatewayRouteTableAssociationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_virtual_edge_network_gateway_route_table_association::CreateVirtualEdgeNetworkGatewayRouteTableAssociationError>
+    for Error
+{
+    fn from(
+        err: crate::operation::create_virtual_edge_network_gateway_route_table_association::CreateVirtualEdgeNetworkGatewayRouteTableAssociationError,
+    ) -> Self {
+        match err {
+            crate::operation::create_virtual_edge_network_gateway_route_table_association::CreateVirtualEdgeNetworkGatewayRouteTableAssociationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_route_server_peer::CreateVirtualEdgeNetworkRouteServerPeerError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_virtual_edge_network_route_server_peer::CreateVirtualEdgeNetworkRouteServerPeerError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_virtual_edge_network_route_server_peer::CreateVirtualEdgeNetworkRouteServerPeerError> for Error {
+    fn from(err: crate::operation::create_virtual_edge_network_route_server_peer::CreateVirtualEdgeNetworkRouteServerPeerError) -> Self {
+        match err {
+            crate::operation::create_virtual_edge_network_route_server_peer::CreateVirtualEdgeNetworkRouteServerPeerError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
         }
@@ -6297,6 +6629,98 @@ impl From<crate::operation::delete_secondary_network::DeleteSecondaryNetworkErro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_secondary_network_acl::DeleteSecondaryNetworkAclError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_secondary_network_acl::DeleteSecondaryNetworkAclError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_secondary_network_acl::DeleteSecondaryNetworkAclError> for Error {
+    fn from(err: crate::operation::delete_secondary_network_acl::DeleteSecondaryNetworkAclError) -> Self {
+        match err {
+            crate::operation::delete_secondary_network_acl::DeleteSecondaryNetworkAclError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_secondary_network_acl_association::DeleteSecondaryNetworkAclAssociationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_secondary_network_acl_association::DeleteSecondaryNetworkAclAssociationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_secondary_network_acl_association::DeleteSecondaryNetworkAclAssociationError> for Error {
+    fn from(err: crate::operation::delete_secondary_network_acl_association::DeleteSecondaryNetworkAclAssociationError) -> Self {
+        match err {
+            crate::operation::delete_secondary_network_acl_association::DeleteSecondaryNetworkAclAssociationError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_secondary_network_acl_entries::DeleteSecondaryNetworkAclEntriesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_secondary_network_acl_entries::DeleteSecondaryNetworkAclEntriesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_secondary_network_acl_entries::DeleteSecondaryNetworkAclEntriesError> for Error {
+    fn from(err: crate::operation::delete_secondary_network_acl_entries::DeleteSecondaryNetworkAclEntriesError) -> Self {
+        match err {
+            crate::operation::delete_secondary_network_acl_entries::DeleteSecondaryNetworkAclEntriesError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_secondary_subnet::DeleteSecondarySubnetError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -7186,6 +7610,212 @@ impl From<crate::operation::delete_verified_access_trust_provider::DeleteVerifie
     fn from(err: crate::operation::delete_verified_access_trust_provider::DeleteVerifiedAccessTrustProviderError) -> Self {
         match err {
             crate::operation::delete_verified_access_trust_provider::DeleteVerifiedAccessTrustProviderError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway::DeleteVirtualEdgeNetworkGatewayError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway::DeleteVirtualEdgeNetworkGatewayError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_virtual_edge_network_gateway::DeleteVirtualEdgeNetworkGatewayError> for Error {
+    fn from(err: crate::operation::delete_virtual_edge_network_gateway::DeleteVirtualEdgeNetworkGatewayError) -> Self {
+        match err {
+            crate::operation::delete_virtual_edge_network_gateway::DeleteVirtualEdgeNetworkGatewayError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway_allowed_advertisement::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway_allowed_advertisement::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_virtual_edge_network_gateway_allowed_advertisement::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementError>
+    for Error
+{
+    fn from(
+        err: crate::operation::delete_virtual_edge_network_gateway_allowed_advertisement::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementError,
+    ) -> Self {
+        match err {
+            crate::operation::delete_virtual_edge_network_gateway_allowed_advertisement::DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway_routes::DeleteVirtualEdgeNetworkGatewayRoutesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway_routes::DeleteVirtualEdgeNetworkGatewayRoutesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_virtual_edge_network_gateway_routes::DeleteVirtualEdgeNetworkGatewayRoutesError> for Error {
+    fn from(err: crate::operation::delete_virtual_edge_network_gateway_routes::DeleteVirtualEdgeNetworkGatewayRoutesError) -> Self {
+        match err {
+            crate::operation::delete_virtual_edge_network_gateway_routes::DeleteVirtualEdgeNetworkGatewayRoutesError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway_route_table::DeleteVirtualEdgeNetworkGatewayRouteTableError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway_route_table::DeleteVirtualEdgeNetworkGatewayRouteTableError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_virtual_edge_network_gateway_route_table::DeleteVirtualEdgeNetworkGatewayRouteTableError> for Error {
+    fn from(err: crate::operation::delete_virtual_edge_network_gateway_route_table::DeleteVirtualEdgeNetworkGatewayRouteTableError) -> Self {
+        match err {
+            crate::operation::delete_virtual_edge_network_gateway_route_table::DeleteVirtualEdgeNetworkGatewayRouteTableError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway_route_table_association::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_gateway_route_table_association::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_virtual_edge_network_gateway_route_table_association::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationError>
+    for Error
+{
+    fn from(
+        err: crate::operation::delete_virtual_edge_network_gateway_route_table_association::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationError,
+    ) -> Self {
+        match err {
+            crate::operation::delete_virtual_edge_network_gateway_route_table_association::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_route_server_peer::DeleteVirtualEdgeNetworkRouteServerPeerError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_virtual_edge_network_route_server_peer::DeleteVirtualEdgeNetworkRouteServerPeerError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_virtual_edge_network_route_server_peer::DeleteVirtualEdgeNetworkRouteServerPeerError> for Error {
+    fn from(err: crate::operation::delete_virtual_edge_network_route_server_peer::DeleteVirtualEdgeNetworkRouteServerPeerError) -> Self {
+        match err {
+            crate::operation::delete_virtual_edge_network_route_server_peer::DeleteVirtualEdgeNetworkRouteServerPeerError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
         }
@@ -11302,6 +11932,102 @@ impl From<crate::operation::describe_secondary_interfaces::DescribeSecondaryInte
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError> for Error {
+    fn from(err: crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError) -> Self {
+        match err {
+            crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_secondary_network_acl_entries::DescribeSecondaryNetworkAclEntriesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_secondary_network_acl_entries::DescribeSecondaryNetworkAclEntriesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_secondary_network_acl_entries::DescribeSecondaryNetworkAclEntriesError> for Error {
+    fn from(err: crate::operation::describe_secondary_network_acl_entries::DescribeSecondaryNetworkAclEntriesError) -> Self {
+        match err {
+            crate::operation::describe_secondary_network_acl_entries::DescribeSecondaryNetworkAclEntriesError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError> for Error {
+    fn from(err: crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError) -> Self {
+        match err {
+            crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_secondary_networks::DescribeSecondaryNetworksError, R>>
     for Error
 where
@@ -12530,6 +13256,254 @@ impl From<crate::operation::describe_verified_access_trust_providers::DescribeVe
     fn from(err: crate::operation::describe_verified_access_trust_providers::DescribeVerifiedAccessTrustProvidersError) -> Self {
         match err {
             crate::operation::describe_verified_access_trust_providers::DescribeVerifiedAccessTrustProvidersError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_virtual_edge_network_gateway_allowed_advertisements::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsError, R>> for Error where R: Send + Sync + std::fmt::Debug + 'static {
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_virtual_edge_network_gateway_allowed_advertisements::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(
+                                        crate::error::sealed_unhandled::Unhandled {
+                                            meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                                            source: err.into(),
+                                        }
+                                    ),
+        }
+    }
+}
+impl From<crate::operation::describe_virtual_edge_network_gateway_allowed_advertisements::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsError>
+    for Error
+{
+    fn from(
+        err: crate::operation::describe_virtual_edge_network_gateway_allowed_advertisements::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsError,
+    ) -> Self {
+        match err {
+            crate::operation::describe_virtual_edge_network_gateway_allowed_advertisements::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateway_routes::DescribeVirtualEdgeNetworkGatewayRoutesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateway_routes::DescribeVirtualEdgeNetworkGatewayRoutesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_virtual_edge_network_gateway_routes::DescribeVirtualEdgeNetworkGatewayRoutesError> for Error {
+    fn from(err: crate::operation::describe_virtual_edge_network_gateway_routes::DescribeVirtualEdgeNetworkGatewayRoutesError) -> Self {
+        match err {
+            crate::operation::describe_virtual_edge_network_gateway_routes::DescribeVirtualEdgeNetworkGatewayRoutesError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError, R>> for Error where R: Send + Sync + std::fmt::Debug + 'static {
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(
+                                        crate::error::sealed_unhandled::Unhandled {
+                                            meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                                            source: err.into(),
+                                        }
+                                    ),
+        }
+    }
+}
+impl From<crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError> for Error {
+    fn from(err: crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError) -> Self {
+        match err {
+            crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateway_route_table_fib::DescribeVirtualEdgeNetworkGatewayRouteTableFibError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateway_route_table_fib::DescribeVirtualEdgeNetworkGatewayRouteTableFibError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_virtual_edge_network_gateway_route_table_fib::DescribeVirtualEdgeNetworkGatewayRouteTableFibError> for Error {
+    fn from(
+        err: crate::operation::describe_virtual_edge_network_gateway_route_table_fib::DescribeVirtualEdgeNetworkGatewayRouteTableFibError,
+    ) -> Self {
+        match err {
+            crate::operation::describe_virtual_edge_network_gateway_route_table_fib::DescribeVirtualEdgeNetworkGatewayRouteTableFibError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateway_route_table_rib::DescribeVirtualEdgeNetworkGatewayRouteTableRibError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateway_route_table_rib::DescribeVirtualEdgeNetworkGatewayRouteTableRibError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_virtual_edge_network_gateway_route_table_rib::DescribeVirtualEdgeNetworkGatewayRouteTableRibError> for Error {
+    fn from(
+        err: crate::operation::describe_virtual_edge_network_gateway_route_table_rib::DescribeVirtualEdgeNetworkGatewayRouteTableRibError,
+    ) -> Self {
+        match err {
+            crate::operation::describe_virtual_edge_network_gateway_route_table_rib::DescribeVirtualEdgeNetworkGatewayRouteTableRibError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError> for Error {
+    fn from(err: crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError) -> Self {
+        match err {
+            crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError::Unhandled(
+                inner,
+            ) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError> for Error {
+    fn from(err: crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError) -> Self {
+        match err {
+            crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError> for Error {
+    fn from(err: crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError) -> Self {
+        match err {
+            crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
         }
@@ -21122,6 +22096,40 @@ impl From<crate::operation::reject_transit_gateway_peering_attachment::RejectTra
     fn from(err: crate::operation::reject_transit_gateway_peering_attachment::RejectTransitGatewayPeeringAttachmentError) -> Self {
         match err {
             crate::operation::reject_transit_gateway_peering_attachment::RejectTransitGatewayPeeringAttachmentError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::reject_transit_gateway_sse_connect_attachment::RejectTransitGatewaySseConnectAttachmentError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::reject_transit_gateway_sse_connect_attachment::RejectTransitGatewaySseConnectAttachmentError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::reject_transit_gateway_sse_connect_attachment::RejectTransitGatewaySseConnectAttachmentError> for Error {
+    fn from(err: crate::operation::reject_transit_gateway_sse_connect_attachment::RejectTransitGatewaySseConnectAttachmentError) -> Self {
+        match err {
+            crate::operation::reject_transit_gateway_sse_connect_attachment::RejectTransitGatewaySseConnectAttachmentError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
         }

@@ -29,6 +29,16 @@ static DELETEATTACHMENTOUTPUT_MEMBER_ITEM_ID: ::aws_smithy_schema::Schema<'stati
     "ItemId",
     2,
 );
+static DELETEATTACHMENTOUTPUT_MEMBER_ATTACHMENT_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.glue.synthetic#DeleteAttachmentOutput$AttachmentName",
+        "com.amazonaws.glue.synthetic",
+        "DeleteAttachmentOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "AttachmentName",
+    3,
+);
 static DELETEATTACHMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue.synthetic#DeleteAttachmentOutput",
@@ -40,6 +50,7 @@ static DELETEATTACHMENTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &DELETEATTACHMENTOUTPUT_MEMBER_ASSET_ID,
         &DELETEATTACHMENTOUTPUT_MEMBER_ITERABLE_FORM_NAME,
         &DELETEATTACHMENTOUTPUT_MEMBER_ITEM_ID,
+        &DELETEATTACHMENTOUTPUT_MEMBER_ATTACHMENT_NAME,
     ],
 )
 .with_original_name("DeleteAttachmentResponse");
@@ -65,6 +76,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::delete
         }
         if let Some(ref val) = self.item_id {
             ser.write_string(&DELETEATTACHMENTOUTPUT_MEMBER_ITEM_ID, val)?;
+        }
+        if let Some(ref val) = self.attachment_name {
+            ser.write_string(&DELETEATTACHMENTOUTPUT_MEMBER_ATTACHMENT_NAME, val)?;
         }
         Ok(())
     }
@@ -102,6 +116,13 @@ impl crate::operation::delete_attachment::builders::DeleteAttachmentOutputBuilde
                         deser.read_null()?;
                     } else {
                         self.item_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attachment_name = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

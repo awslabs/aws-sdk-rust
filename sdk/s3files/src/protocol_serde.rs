@@ -27,6 +27,8 @@ pub(crate) mod shape_create_access_point;
 
 pub(crate) mod shape_create_file_system;
 
+pub(crate) mod shape_create_mount_session;
+
 pub(crate) mod shape_create_mount_target;
 
 pub(crate) mod shape_delete_access_point;
@@ -79,6 +81,8 @@ pub(crate) mod shape_create_access_point_input;
 
 pub(crate) mod shape_create_file_system_input;
 
+pub(crate) mod shape_create_mount_session_input;
+
 pub(crate) mod shape_create_mount_target_input;
 
 pub(crate) mod shape_internal_server_exception;
@@ -111,6 +115,8 @@ pub(crate) mod shape_import_data_rule;
 
 pub(crate) mod shape_import_data_rule_list;
 
+pub(crate) mod shape_mount_session_endpoints;
+
 pub(crate) mod shape_mount_targets;
 
 pub(crate) mod shape_posix_user;
@@ -130,5 +136,7 @@ pub(crate) mod shape_list_access_points_description;
 pub(crate) mod shape_list_file_systems_description;
 
 pub(crate) mod shape_list_mount_targets_description;
+
+pub(crate) mod shape_mount_session_endpoint;
 
 pub(crate) mod shape_secondary_gids;

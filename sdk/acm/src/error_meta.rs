@@ -415,6 +415,96 @@ impl From<crate::operation::delete_certificate::DeleteCertificateError> for Erro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_member_certificate::DeleteMemberCertificateError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_member_certificate::DeleteMemberCertificateError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_member_certificate::DeleteMemberCertificateError> for Error {
+    fn from(err: crate::operation::delete_member_certificate::DeleteMemberCertificateError) -> Self {
+        match err {
+            crate::operation::delete_member_certificate::DeleteMemberCertificateError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_member_certificate::DeleteMemberCertificateError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_member_certificate::DeleteMemberCertificateError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_member_certificate::DeleteMemberCertificateError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_member_certificate::DeleteMemberCertificateError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_member_certificate::DeleteMemberCertificateError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::delete_member_certificate::DeleteMemberCertificateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError> for Error {
+    fn from(err: crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError) -> Self {
+        match err {
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::delete_member_certificate_authority::DeleteMemberCertificateAuthorityError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_acme_account::DescribeAcmeAccountError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -713,6 +803,69 @@ impl From<crate::operation::get_certificate::GetCertificateError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_inventory_configuration::GetInventoryConfigurationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_inventory_configuration::GetInventoryConfigurationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_inventory_configuration::GetInventoryConfigurationError> for Error {
+    fn from(err: crate::operation::get_inventory_configuration::GetInventoryConfigurationError) -> Self {
+        match err {
+            crate::operation::get_inventory_configuration::GetInventoryConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_inventory_configuration::GetInventoryConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_inventory_configuration::GetInventoryConfigurationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_inventory_configuration::GetInventoryConfigurationError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_inventory_configuration::GetInventoryConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_inventory_insights::GetInventoryInsightsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_inventory_insights::GetInventoryInsightsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_inventory_insights::GetInventoryInsightsError> for Error {
+    fn from(err: crate::operation::get_inventory_insights::GetInventoryInsightsError) -> Self {
+        match err {
+            crate::operation::get_inventory_insights::GetInventoryInsightsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_inventory_insights::GetInventoryInsightsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_inventory_insights::GetInventoryInsightsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_inventory_insights::GetInventoryInsightsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_inventory_insights::GetInventoryInsightsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::import_certificate::ImportCertificateError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -947,6 +1100,114 @@ impl From<crate::operation::list_certificates::ListCertificatesError> for Error 
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_inventory_findings::ListInventoryFindingsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_inventory_findings::ListInventoryFindingsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_inventory_findings::ListInventoryFindingsError> for Error {
+    fn from(err: crate::operation::list_inventory_findings::ListInventoryFindingsError) -> Self {
+        match err {
+            crate::operation::list_inventory_findings::ListInventoryFindingsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_inventory_findings::ListInventoryFindingsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_inventory_findings::ListInventoryFindingsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_inventory_findings::ListInventoryFindingsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_inventory_findings::ListInventoryFindingsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_inventory_findings::ListInventoryFindingsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError> for Error {
+    fn from(err: crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError) -> Self {
+        match err {
+            crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_inventory_related_resources::ListInventoryRelatedResourcesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_inventory_usages::ListInventoryUsagesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_inventory_usages::ListInventoryUsagesError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_inventory_usages::ListInventoryUsagesError> for Error {
+    fn from(err: crate::operation::list_inventory_usages::ListInventoryUsagesError) -> Self {
+        match err {
+            crate::operation::list_inventory_usages::ListInventoryUsagesError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_inventory_usages::ListInventoryUsagesError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_inventory_usages::ListInventoryUsagesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_inventory_usages::ListInventoryUsagesError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_inventory_usages::ListInventoryUsagesError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_inventory_usages::ListInventoryUsagesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_tags_for_certificate::ListTagsForCertificateError, R>>
     for Error
 where
@@ -1035,6 +1296,45 @@ impl From<crate::operation::put_account_configuration::PutAccountConfigurationEr
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_inventory_configuration::PutInventoryConfigurationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_inventory_configuration::PutInventoryConfigurationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_inventory_configuration::PutInventoryConfigurationError> for Error {
+    fn from(err: crate::operation::put_inventory_configuration::PutInventoryConfigurationError) -> Self {
+        match err {
+            crate::operation::put_inventory_configuration::PutInventoryConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::put_inventory_configuration::PutInventoryConfigurationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::put_inventory_configuration::PutInventoryConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::put_inventory_configuration::PutInventoryConfigurationError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::put_inventory_configuration::PutInventoryConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::put_inventory_configuration::PutInventoryConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::remove_tags_from_certificate::RemoveTagsFromCertificateError, R>>
     for Error
 where
@@ -1105,6 +1405,41 @@ impl From<crate::operation::renew_certificate::RenewCertificateError> for Error 
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::renew_member_certificate::RenewMemberCertificateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::renew_member_certificate::RenewMemberCertificateError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::renew_member_certificate::RenewMemberCertificateError> for Error {
+    fn from(err: crate::operation::renew_member_certificate::RenewMemberCertificateError) -> Self {
+        match err {
+            crate::operation::renew_member_certificate::RenewMemberCertificateError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::renew_member_certificate::RenewMemberCertificateError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::renew_member_certificate::RenewMemberCertificateError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::renew_member_certificate::RenewMemberCertificateError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::renew_member_certificate::RenewMemberCertificateError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::renew_member_certificate::RenewMemberCertificateError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::renew_member_certificate::RenewMemberCertificateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::request_certificate::RequestCertificateError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1168,6 +1503,58 @@ impl From<crate::operation::resend_validation_email::ResendValidationEmailError>
             }
             crate::operation::resend_validation_email::ResendValidationEmailError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::resend_validation_email::ResendValidationEmailError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError> for Error {
+    fn from(err: crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError) -> Self {
+        match err {
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::restore_member_certificate_authority::RestoreMemberCertificateAuthorityError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
         }
     }
 }
@@ -1280,6 +1667,93 @@ impl From<crate::operation::revoke_certificate::RevokeCertificateError> for Erro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::revoke_member_certificate::RevokeMemberCertificateError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::revoke_member_certificate::RevokeMemberCertificateError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::revoke_member_certificate::RevokeMemberCertificateError> for Error {
+    fn from(err: crate::operation::revoke_member_certificate::RevokeMemberCertificateError) -> Self {
+        match err {
+            crate::operation::revoke_member_certificate::RevokeMemberCertificateError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::revoke_member_certificate::RevokeMemberCertificateError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::revoke_member_certificate::RevokeMemberCertificateError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::revoke_member_certificate::RevokeMemberCertificateError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::revoke_member_certificate::RevokeMemberCertificateError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::revoke_member_certificate::RevokeMemberCertificateError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::revoke_member_certificate::RevokeMemberCertificateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError> for Error {
+    fn from(err: crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError) -> Self {
+        match err {
+            crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::search_certificates::SearchCertificatesError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1301,6 +1775,32 @@ impl From<crate::operation::search_certificates::SearchCertificatesError> for Er
             crate::operation::search_certificates::SearchCertificatesError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::search_certificates::SearchCertificatesError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::search_certificates::SearchCertificatesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::search_inventory::SearchInventoryError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::search_inventory::SearchInventoryError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::search_inventory::SearchInventoryError> for Error {
+    fn from(err: crate::operation::search_inventory::SearchInventoryError) -> Self {
+        match err {
+            crate::operation::search_inventory::SearchInventoryError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::search_inventory::SearchInventoryError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::search_inventory::SearchInventoryError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::search_inventory::SearchInventoryError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::search_inventory::SearchInventoryError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::search_inventory::SearchInventoryError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1459,6 +1959,106 @@ impl From<crate::operation::update_certificate_options::UpdateCertificateOptions
                 Error::ValidationException(inner)
             }
             crate::operation::update_certificate_options::UpdateCertificateOptionsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError> for Error {
+    fn from(err: crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError) -> Self {
+        match err {
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::update_member_certificate_authority::UpdateMemberCertificateAuthorityError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError> for Error {
+    fn from(err: crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError) -> Self {
+        match err {
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::update_member_certificate_options::UpdateMemberCertificateOptionsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

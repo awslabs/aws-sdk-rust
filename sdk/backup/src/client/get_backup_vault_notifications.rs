@@ -9,6 +9,7 @@ impl super::Client {
     ///   - [`backup_vault_arn(Option<String>)`](crate::operation::get_backup_vault_notifications::GetBackupVaultNotificationsOutput::backup_vault_arn): <p>An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, <code>arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault</code>.</p>
     ///   - [`sns_topic_arn(Option<String>)`](crate::operation::get_backup_vault_notifications::GetBackupVaultNotificationsOutput::sns_topic_arn): <p>An ARN that uniquely identifies an Amazon Simple Notification Service (Amazon SNS) topic; for example, <code>arn:aws:sns:us-west-2:111122223333:MyTopic</code>.</p>
     ///   - [`backup_vault_events(Option<Vec::<BackupVaultEvent>>)`](crate::operation::get_backup_vault_notifications::GetBackupVaultNotificationsOutput::backup_vault_events): <p>An array of events that indicate the status of jobs to back up resources to the backup vault.</p>
+    ///   - [`reports_in_s3(Option<ReportsInS3Configuration>)`](crate::operation::get_backup_vault_notifications::GetBackupVaultNotificationsOutput::reports_in_s3): <p>The configuration that Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.</p>
     /// - On failure, responds with [`SdkError<GetBackupVaultNotificationsError>`](crate::operation::get_backup_vault_notifications::GetBackupVaultNotificationsError)
     pub fn get_backup_vault_notifications(
         &self,

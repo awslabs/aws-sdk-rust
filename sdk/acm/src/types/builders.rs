@@ -13,9 +13,23 @@ pub use crate::types::_certificate_detail::CertificateDetailBuilder;
 
 pub use crate::types::_expiry_events_configuration::ExpiryEventsConfigurationBuilder;
 
+pub use crate::types::_inventory_configuration::InventoryConfigurationBuilder;
+
 pub use crate::types::_filters::FiltersBuilder;
 
+pub use crate::types::_regional_scope::RegionalScopeBuilder;
+
+pub use crate::types::_account_scope::AccountScopeBuilder;
+
+pub use crate::types::_lifecycle_management::LifecycleManagementBuilder;
+
+pub use crate::types::_inventory_expiry_notification::InventoryExpiryNotificationBuilder;
+
 pub use crate::types::_certificate_options::CertificateOptionsBuilder;
+
+pub use crate::types::_private_ca_revocation_configuration::PrivateCaRevocationConfigurationBuilder;
+
+pub use crate::types::_acm_certificate_options::AcmCertificateOptionsBuilder;
 
 pub use crate::types::_tag::TagBuilder;
 
@@ -31,6 +45,16 @@ pub use crate::types::_renewal_summary::RenewalSummaryBuilder;
 
 pub use crate::types::_update_summary::UpdateSummaryBuilder;
 
+pub use crate::types::_provisioning_status_reason::ProvisioningStatusReasonBuilder;
+
+pub use crate::types::_lifecycle_management_configuration::LifecycleManagementConfigurationBuilder;
+
+pub use crate::types::_inventory_notification_delivery_status::InventoryNotificationDeliveryStatusBuilder;
+
+pub use crate::types::_inventory_tier_configuration::InventoryTierConfigurationBuilder;
+
+pub use crate::types::_inventory_aggregate_result::InventoryAggregateResultBuilder;
+
 pub use crate::types::_acme_account_summary::AcmeAccountSummaryBuilder;
 
 pub use crate::types::_acme_domain_validation_summary::AcmeDomainValidationSummaryBuilder;
@@ -43,9 +67,21 @@ pub use crate::types::_domain_validation_summary::DomainValidationSummaryBuilder
 
 pub use crate::types::_certificate_summary::CertificateSummaryBuilder;
 
+pub use crate::types::_inventory_finding::InventoryFindingBuilder;
+
+pub use crate::types::_inventory_related_resource::InventoryRelatedResourceBuilder;
+
+pub use crate::types::_inventory_usage::InventoryUsageBuilder;
+
 pub use crate::types::_domain_validation_option::DomainValidationOptionBuilder;
 
 pub use crate::types::_certificate_search_result::CertificateSearchResultBuilder;
+
+pub use crate::types::_inventory_certificate::InventoryCertificateBuilder;
+
+pub use crate::types::_private_ca_crl_configuration::PrivateCaCrlConfigurationBuilder;
+
+pub use crate::types::_private_ca_ocsp_configuration::PrivateCaOcspConfigurationBuilder;
 
 pub use crate::types::_domain_scope::DomainScopeBuilder;
 
@@ -59,13 +95,61 @@ pub use crate::types::_extended_key_usage::ExtendedKeyUsageBuilder;
 
 pub use crate::types::_domain_validation_method_update_summary::DomainValidationMethodUpdateSummaryBuilder;
 
+pub use crate::types::_inventory_tier_scheduled_change::InventoryTierScheduledChangeBuilder;
+
+pub use crate::types::_inventory_expiry_window_options::InventoryExpiryWindowOptionsBuilder;
+
+pub use crate::types::_inventory_issuance_type_options::InventoryIssuanceTypeOptionsBuilder;
+
+pub use crate::types::_inventory_region_options::InventoryRegionOptionsBuilder;
+
+pub use crate::types::_inventory_in_use_options::InventoryInUseOptionsBuilder;
+
+pub use crate::types::_inventory_key_algorithm_options::InventoryKeyAlgorithmOptionsBuilder;
+
+pub use crate::types::_inventory_highest_finding_severity_options::InventoryHighestFindingSeverityOptionsBuilder;
+
 pub use crate::types::_validation_configuration::ValidationConfigurationBuilder;
 
 pub use crate::types::_x509_attributes::X509AttributesBuilder;
 
+pub use crate::types::_domain_predicate::DomainPredicateBuilder;
+
+pub use crate::types::_inventory_time_range::InventoryTimeRangeBuilder;
+
+pub use crate::types::_acm_certificate_arn_predicate::AcmCertificateArnPredicateBuilder;
+
+pub use crate::types::_private_ca_certificate_authority_arn_predicate::PrivateCaCertificateAuthorityArnPredicateBuilder;
+
+pub use crate::types::_validity_window::ValidityWindowBuilder;
+
+pub use crate::types::_inventory_certificate_identity::InventoryCertificateIdentityBuilder;
+
+pub use crate::types::_finding_counts::FindingCountsBuilder;
+
+pub use crate::types::_inventory_x509_details::InventoryX509DetailsBuilder;
+
+pub use crate::types::_private_ca_crl_distribution_point_extension_configuration::PrivateCaCrlDistributionPointExtensionConfigurationBuilder;
+
 pub use crate::types::_resource_record::ResourceRecordBuilder;
 
 pub use crate::types::_http_redirect::HttpRedirectBuilder;
+
+pub use crate::types::_inventory_aggregate_group::InventoryAggregateGroupBuilder;
+
+pub use crate::types::_inventory_certificate_type_group::InventoryCertificateTypeGroupBuilder;
+
+pub use crate::types::_series_finding_context::SeriesFindingContextBuilder;
+
+pub use crate::types::_acm_metadata_certificate::AcmMetadataCertificateBuilder;
+
+pub use crate::types::_private_ca_metadata_certificate_authority::PrivateCaMetadataCertificateAuthorityBuilder;
+
+pub use crate::types::_resource_identifier::ResourceIdentifierBuilder;
+
+pub use crate::types::_agent_discovery_detail::AgentDiscoveryDetailBuilder;
+
+pub use crate::types::_agent_automation_detail::AgentAutomationDetailBuilder;
 
 pub use crate::types::_timestamp_range::TimestampRangeBuilder;
 
@@ -76,6 +160,12 @@ pub use crate::types::_acm_certificate_metadata::AcmCertificateMetadataBuilder;
 pub use crate::types::_email_validation_challenge::EmailValidationChallengeBuilder;
 
 pub use crate::types::_dns_validation_challenge::DnsValidationChallengeBuilder;
+
+pub use crate::types::_acm_renewal_summary::AcmRenewalSummaryBuilder;
+
+pub use crate::types::_acm_metadata_certificate_options::AcmMetadataCertificateOptionsBuilder;
+
+pub use crate::types::_acm_update_summary::AcmUpdateSummaryBuilder;
 
 pub use crate::types::_common_name_filter::CommonNameFilterBuilder;
 

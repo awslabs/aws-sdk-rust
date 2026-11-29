@@ -12,6 +12,8 @@ pub struct AuthenticationConfigurationInput {
     pub secret_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the KMS key used to encrypt the connection. Only taken an as input in the request and stored in the Secret Manager.</p>
     pub kms_key_arn: ::std::option::Option<::std::string::String>,
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub credential_broker_properties: ::std::option::Option<crate::types::CredentialBrokerProperties>,
     /// <p>The credentials used when the authentication type is basic authentication.</p>
     pub basic_authentication_credentials: ::std::option::Option<crate::types::BasicAuthenticationCredentials>,
     /// <p>The credentials used when the authentication type is custom authentication.</p>
@@ -34,6 +36,10 @@ impl AuthenticationConfigurationInput {
     pub fn kms_key_arn(&self) -> ::std::option::Option<&str> {
         self.kms_key_arn.as_deref()
     }
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub fn credential_broker_properties(&self) -> ::std::option::Option<&crate::types::CredentialBrokerProperties> {
+        self.credential_broker_properties.as_ref()
+    }
     /// <p>The credentials used when the authentication type is basic authentication.</p>
     pub fn basic_authentication_credentials(&self) -> ::std::option::Option<&crate::types::BasicAuthenticationCredentials> {
         self.basic_authentication_credentials.as_ref()
@@ -52,6 +58,7 @@ impl ::std::fmt::Debug for AuthenticationConfigurationInput {
         formatter.field("o_auth2_properties", &self.o_auth2_properties);
         formatter.field("secret_arn", &self.secret_arn);
         formatter.field("kms_key_arn", &self.kms_key_arn);
+        formatter.field("credential_broker_properties", &self.credential_broker_properties);
         formatter.field("basic_authentication_credentials", &self.basic_authentication_credentials);
         formatter.field("custom_authentication_credentials", &"*** Sensitive Data Redacted ***");
         formatter.finish()
@@ -72,6 +79,7 @@ pub struct AuthenticationConfigurationInputBuilder {
     pub(crate) o_auth2_properties: ::std::option::Option<crate::types::OAuth2PropertiesInput>,
     pub(crate) secret_arn: ::std::option::Option<::std::string::String>,
     pub(crate) kms_key_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) credential_broker_properties: ::std::option::Option<crate::types::CredentialBrokerProperties>,
     pub(crate) basic_authentication_credentials: ::std::option::Option<crate::types::BasicAuthenticationCredentials>,
     pub(crate) custom_authentication_credentials: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
@@ -132,6 +140,20 @@ impl AuthenticationConfigurationInputBuilder {
     pub fn get_kms_key_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.kms_key_arn
     }
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub fn credential_broker_properties(mut self, input: crate::types::CredentialBrokerProperties) -> Self {
+        self.credential_broker_properties = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub fn set_credential_broker_properties(mut self, input: ::std::option::Option<crate::types::CredentialBrokerProperties>) -> Self {
+        self.credential_broker_properties = input;
+        self
+    }
+    /// <p>Credential broker settings used to obtain OAuth tokens for this connection.</p>
+    pub fn get_credential_broker_properties(&self) -> &::std::option::Option<crate::types::CredentialBrokerProperties> {
+        &self.credential_broker_properties
+    }
     /// <p>The credentials used when the authentication type is basic authentication.</p>
     pub fn basic_authentication_credentials(mut self, input: crate::types::BasicAuthenticationCredentials) -> Self {
         self.basic_authentication_credentials = ::std::option::Option::Some(input);
@@ -182,6 +204,7 @@ impl AuthenticationConfigurationInputBuilder {
             o_auth2_properties: self.o_auth2_properties,
             secret_arn: self.secret_arn,
             kms_key_arn: self.kms_key_arn,
+            credential_broker_properties: self.credential_broker_properties,
             basic_authentication_credentials: self.basic_authentication_credentials,
             custom_authentication_credentials: self.custom_authentication_credentials,
         }
@@ -194,6 +217,7 @@ impl ::std::fmt::Debug for AuthenticationConfigurationInputBuilder {
         formatter.field("o_auth2_properties", &self.o_auth2_properties);
         formatter.field("secret_arn", &self.secret_arn);
         formatter.field("kms_key_arn", &self.kms_key_arn);
+        formatter.field("credential_broker_properties", &self.credential_broker_properties);
         formatter.field("basic_authentication_credentials", &self.basic_authentication_credentials);
         formatter.field("custom_authentication_credentials", &"*** Sensitive Data Redacted ***");
         formatter.finish()

@@ -1533,6 +1533,360 @@ pub(crate) fn match_get_password_data_6fefb1345d49c7eeb(
         .unwrap_or_default()
 }
 
+/// Matcher union: {"output":{"path":"SecondaryNetworkAclAssociations[].State","expected":"create-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_secondary_network_acl_associations_771e3f2de1a9198b7(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondaryNetworkAclAssociationState>> {
+        let _fld_1 = _output.secondary_network_acl_associations.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::SecondaryNetworkAclAssociation,
+                ) -> ::std::option::Option<&crate::types::SecondaryNetworkAclAssociationState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "create-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"SecondaryNetworkAclAssociations[].State","expected":"create-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_secondary_network_acl_associations_69691d8aafbf3430b(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondaryNetworkAclAssociationState>> {
+        let _fld_1 = _output.secondary_network_acl_associations.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::SecondaryNetworkAclAssociation,
+                ) -> ::std::option::Option<&crate::types::SecondaryNetworkAclAssociationState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "create-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"errorType":"InvalidSecondaryNetworkAclAssociationId.NotFound"}
+pub(crate) fn match_describe_secondary_network_acl_associations_c39a4b90b9763446c(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError,
+    >,
+) -> bool {
+    if let ::std::result::Result::Err(err) = _result {
+        if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(err) {
+            return code == "InvalidSecondaryNetworkAclAssociationId.NotFound";
+        }
+    }
+    false
+}
+
+/// Matcher union: {"output":{"path":"SecondaryNetworkAclAssociations[].State","expected":"delete-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_secondary_network_acl_associations_4b6269e9686db249d(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondaryNetworkAclAssociationState>> {
+        let _fld_1 = _output.secondary_network_acl_associations.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::SecondaryNetworkAclAssociation,
+                ) -> ::std::option::Option<&crate::types::SecondaryNetworkAclAssociationState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "delete-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"SecondaryNetworkAclAssociations[].State","expected":"delete-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_secondary_network_acl_associations_bcb257cfbb78c2a68(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+        &crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_network_acl_associations::DescribeSecondaryNetworkAclAssociationsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondaryNetworkAclAssociationState>> {
+        let _fld_1 = _output.secondary_network_acl_associations.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::SecondaryNetworkAclAssociation,
+                ) -> ::std::option::Option<&crate::types::SecondaryNetworkAclAssociationState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "delete-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"SecondaryNetworkAcls[].State","expected":"create-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_secondary_network_acls_fd9307904d5cbc7f2(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondaryNetworkAclState>> {
+        let _fld_1 = _output.secondary_network_acls.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::SecondaryNetworkAcl) -> ::std::option::Option<&crate::types::SecondaryNetworkAclState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "create-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"SecondaryNetworkAcls[].State","expected":"create-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_secondary_network_acls_f369c819a0945ca63(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondaryNetworkAclState>> {
+        let _fld_1 = _output.secondary_network_acls.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::SecondaryNetworkAcl) -> ::std::option::Option<&crate::types::SecondaryNetworkAclState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "create-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"errorType":"InvalidSecondaryNetworkAclId.NotFound"}
+pub(crate) fn match_describe_secondary_network_acls_0815b1a9df3fdd280(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError,
+    >,
+) -> bool {
+    if let ::std::result::Result::Err(err) = _result {
+        if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(err) {
+            return code == "InvalidSecondaryNetworkAclId.NotFound";
+        }
+    }
+    false
+}
+
+/// Matcher union: {"output":{"path":"SecondaryNetworkAcls[].State","expected":"delete-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_secondary_network_acls_69497f6a975a35b8f(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondaryNetworkAclState>> {
+        let _fld_1 = _output.secondary_network_acls.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::SecondaryNetworkAcl) -> ::std::option::Option<&crate::types::SecondaryNetworkAclState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "delete-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"SecondaryNetworkAcls[].State","expected":"delete-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_secondary_network_acls_6136c36fc04d5c2c3(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+        &crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAclsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondaryNetworkAclState>> {
+        let _fld_1 = _output.secondary_network_acls.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::SecondaryNetworkAcl) -> ::std::option::Option<&crate::types::SecondaryNetworkAclState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "delete-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
 /// Matcher union: {"output":{"path":"SecondaryNetworks[].State","expected":"create-complete","comparator":"allStringEquals"}}
 pub(crate) fn match_describe_secondary_networks_b19a53bcb00a34ceb(
     _result: ::std::result::Result<
@@ -1742,6 +2096,45 @@ pub(crate) fn match_describe_secondary_subnets_41ae3e14ce55093fc(
                     let _cmp_1 = _tmp_2 == right;
                     _cmp_1
                 })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"SecondarySubnets[].State","expected":"create-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_secondary_subnets_a0f5f4e971259cb07(
+    _result: ::std::result::Result<
+        &crate::operation::describe_secondary_subnets::DescribeSecondarySubnetsOutput,
+        &crate::operation::describe_secondary_subnets::DescribeSecondarySubnetsError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_secondary_subnets::DescribeSecondarySubnetsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::SecondarySubnetState>> {
+        let _fld_1 = _output.secondary_subnets.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::SecondarySubnet) -> ::std::option::Option<&crate::types::SecondarySubnetState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "create-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
         })
         .unwrap_or_default()
 }
@@ -2772,6 +3165,707 @@ pub(crate) fn match_describe_instance_status_46ce6aca57818c04b(
                     let _cmp_1 = _tmp_2 == right;
                     _cmp_1
                 })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGateways[].State","expected":"create-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateways_78d13fe4258a9ab7d(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayState>> {
+        let _fld_1 = _output.virtual_edge_network_gateways.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::VirtualEdgeNetworkGateway) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "create-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGateways[].State","expected":"create-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateways_af75bc82387facea8(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayState>> {
+        let _fld_1 = _output.virtual_edge_network_gateways.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::VirtualEdgeNetworkGateway) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "create-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"errorType":"InvalidVirtualEdgeNetworkGatewayId.NotFound"}
+pub(crate) fn match_describe_virtual_edge_network_gateways_8c2409d637edec827(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError,
+    >,
+) -> bool {
+    if let ::std::result::Result::Err(err) = _result {
+        if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(err) {
+            return code == "InvalidVirtualEdgeNetworkGatewayId.NotFound";
+        }
+    }
+    false
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGateways[].State","expected":"delete-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateways_7cd7c00a9836fddcb(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayState>> {
+        let _fld_1 = _output.virtual_edge_network_gateways.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::VirtualEdgeNetworkGateway) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "delete-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGateways[].State","expected":"delete-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateways_4d9668f2c33dbb817(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+        &crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateways::DescribeVirtualEdgeNetworkGatewaysOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayState>> {
+        let _fld_1 = _output.virtual_edge_network_gateways.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(_v: &crate::types::VirtualEdgeNetworkGateway) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "delete-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGatewayRouteTableAssociations[].State","expected":"create-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_table_associations_3481aeb2994318256(
+    _result: ::std::result::Result<&crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput, &crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError>,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayRouteTableAssociationState>> {
+        let _fld_1 = _output.virtual_edge_network_gateway_route_table_associations.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkGatewayRouteTableAssociation,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayRouteTableAssociationState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "create-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGatewayRouteTableAssociations[].State","expected":"create-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_table_associations_8fd1a50f47b3d4e68(
+    _result: ::std::result::Result<&crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput, &crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError>,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayRouteTableAssociationState>> {
+        let _fld_1 = _output.virtual_edge_network_gateway_route_table_associations.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkGatewayRouteTableAssociation,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayRouteTableAssociationState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "create-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"errorType":"InvalidVirtualEdgeNetworkGatewayRouteTableAssociationId.NotFound"}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_table_associations_d0bb3b829d153cd9d(
+    _result: ::std::result::Result<&crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput, &crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError>,
+) -> bool {
+    if let ::std::result::Result::Err(err) = _result {
+        if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(err) {
+            return code == "InvalidVirtualEdgeNetworkGatewayRouteTableAssociationId.NotFound";
+        }
+    }
+    false
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGatewayRouteTableAssociations[].State","expected":"delete-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_table_associations_07bb131447e857fbf(
+    _result: ::std::result::Result<&crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput, &crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError>,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayRouteTableAssociationState>> {
+        let _fld_1 = _output.virtual_edge_network_gateway_route_table_associations.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkGatewayRouteTableAssociation,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayRouteTableAssociationState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "delete-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGatewayRouteTableAssociations[].State","expected":"delete-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_table_associations_18290a8d37e762091(
+    _result: ::std::result::Result<&crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput, &crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsError>,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayRouteTableAssociationState>> {
+        let _fld_1 = _output.virtual_edge_network_gateway_route_table_associations.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkGatewayRouteTableAssociation,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayRouteTableAssociationState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "delete-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGatewayRouteTables[].State","expected":"create-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_tables_c62754627c9a9d759(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayRouteTableState>> {
+        let _fld_1 = _output.virtual_edge_network_gateway_route_tables.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkGatewayRouteTable,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayRouteTableState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "create-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGatewayRouteTables[].State","expected":"create-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_tables_30f40c915d416de15(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayRouteTableState>> {
+        let _fld_1 = _output.virtual_edge_network_gateway_route_tables.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkGatewayRouteTable,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayRouteTableState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "create-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"errorType":"InvalidVirtualEdgeNetworkGatewayRouteTableId.NotFound"}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_tables_53469832c5c2679eb(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError,
+    >,
+) -> bool {
+    if let ::std::result::Result::Err(err) = _result {
+        if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(err) {
+            return code == "InvalidVirtualEdgeNetworkGatewayRouteTableId.NotFound";
+        }
+    }
+    false
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGatewayRouteTables[].State","expected":"delete-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_tables_547962b6245f80a03(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayRouteTableState>> {
+        let _fld_1 = _output.virtual_edge_network_gateway_route_tables.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkGatewayRouteTable,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayRouteTableState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "delete-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkGatewayRouteTables[].State","expected":"delete-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_gateway_route_tables_73fb3f13c0e2bd906(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+        &crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_gateway_route_tables::DescribeVirtualEdgeNetworkGatewayRouteTablesOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkGatewayRouteTableState>> {
+        let _fld_1 = _output.virtual_edge_network_gateway_route_tables.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkGatewayRouteTable,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkGatewayRouteTableState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "delete-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkRouteServerPeers[].State","expected":"create-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_route_server_peers_cb1a972096f8b48a5(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkRouteServerPeerState>> {
+        let _fld_1 = _output.virtual_edge_network_route_server_peers.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkRouteServerPeer,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkRouteServerPeerState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "create-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkRouteServerPeers[].State","expected":"create-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_route_server_peers_d6493be2524f7acfb(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkRouteServerPeerState>> {
+        let _fld_1 = _output.virtual_edge_network_route_server_peers.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkRouteServerPeer,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkRouteServerPeerState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "create-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"errorType":"InvalidVirtualEdgeNetworkRouteServerPeerId.NotFound"}
+pub(crate) fn match_describe_virtual_edge_network_route_server_peers_bf076b52386514d4a(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError,
+    >,
+) -> bool {
+    if let ::std::result::Result::Err(err) = _result {
+        if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(err) {
+            return code == "InvalidVirtualEdgeNetworkRouteServerPeerId.NotFound";
+        }
+    }
+    false
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkRouteServerPeers[].State","expected":"delete-complete","comparator":"allStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_route_server_peers_f907a8082d4e5c0a9(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkRouteServerPeerState>> {
+        let _fld_1 = _output.virtual_edge_network_route_server_peers.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkRouteServerPeer,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkRouteServerPeerState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            !value.is_empty()
+                && value.iter().all(|value| {
+                    let _tmp_2 = value.as_str();
+                    let right = "delete-complete";
+                    let _cmp_1 = _tmp_2 == right;
+                    _cmp_1
+                })
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"VirtualEdgeNetworkRouteServerPeers[].State","expected":"delete-failed","comparator":"anyStringEquals"}}
+pub(crate) fn match_describe_virtual_edge_network_route_server_peers_e99afc1a1a0496dcd(
+    _result: ::std::result::Result<
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+        &crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersError,
+    >,
+) -> bool {
+    fn path_traversal<'a>(
+        _output: &'a crate::operation::describe_virtual_edge_network_route_server_peers::DescribeVirtualEdgeNetworkRouteServerPeersOutput,
+    ) -> ::std::option::Option<::std::vec::Vec<&'a crate::types::VirtualEdgeNetworkRouteServerPeerState>> {
+        let _fld_1 = _output.virtual_edge_network_route_server_peers.as_ref()?;
+        let _prj_3 = _fld_1
+            .iter()
+            .flat_map(|v| {
+                #[allow(clippy::let_and_return)]
+                fn map(
+                    _v: &crate::types::VirtualEdgeNetworkRouteServerPeer,
+                ) -> ::std::option::Option<&crate::types::VirtualEdgeNetworkRouteServerPeerState> {
+                    let _fld_2 = _v.state.as_ref();
+                    _fld_2
+                }
+                map(v)
+            })
+            .collect::<::std::vec::Vec<_>>();
+        ::std::option::Option::Some(_prj_3)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            value.iter().any(|value| {
+                let _tmp_2 = value.as_str();
+                let right = "delete-failed";
+                let _cmp_1 = _tmp_2 == right;
+                _cmp_1
+            })
         })
         .unwrap_or_default()
 }

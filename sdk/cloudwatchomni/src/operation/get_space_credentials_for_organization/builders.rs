@@ -122,17 +122,17 @@ impl GetSpaceCredentialsForOrganizationFluentBuilder {
     pub fn get_context(&self) -> &::std::option::Option<crate::types::SpaceCredentialRequestContext> {
         self.inner.get_context()
     }
-    /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    /// Selects which member-account credential to return.
     pub fn credential_type(mut self, input: crate::types::OrganizationCredentialType) -> Self {
         self.inner = self.inner.credential_type(input);
         self
     }
-    /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    /// Selects which member-account credential to return.
     pub fn set_credential_type(mut self, input: ::std::option::Option<crate::types::OrganizationCredentialType>) -> Self {
         self.inner = self.inner.set_credential_type(input);
         self
     }
-    /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+    /// Selects which member-account credential to return.
     pub fn get_credential_type(&self) -> &::std::option::Option<crate::types::OrganizationCredentialType> {
         self.inner.get_credential_type()
     }

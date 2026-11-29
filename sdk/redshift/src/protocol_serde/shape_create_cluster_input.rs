@@ -246,6 +246,11 @@ pub fn ser_create_cluster_input_input_input(
     if let Some(var_94) = &input.extra_compute_for_automatic_optimization {
         scope_93.boolean(*var_94);
     }
+    #[allow(unused_mut)]
+    let mut scope_95 = writer.prefix("IdentityConfiguration");
+    if let Some(var_96) = &input.identity_configuration {
+        crate::protocol_serde::shape_identity_configuration::ser_identity_configuration(scope_95, var_96)?;
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

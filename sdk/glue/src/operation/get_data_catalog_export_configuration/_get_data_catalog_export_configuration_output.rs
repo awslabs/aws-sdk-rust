@@ -12,6 +12,10 @@ pub struct GetDataCatalogExportConfigurationOutput {
     pub s3_tables_configuration: ::std::option::Option<crate::types::S3TablesConfigurationResult>,
     /// <p>The export setting and current export state for asset metadata.</p>
     pub assets: ::std::option::Option<crate::types::AssetsExportResult>,
+    /// <p>The export setting and current export state for lineage events.</p>
+    pub lineage: ::std::option::Option<crate::types::LineageExportResult>,
+    /// <p>The export setting and current export state for data quality results.</p>
+    pub data_quality: ::std::option::Option<crate::types::DataQualityExportResult>,
     _request_id: Option<String>,
 }
 impl GetDataCatalogExportConfigurationOutput {
@@ -30,6 +34,14 @@ impl GetDataCatalogExportConfigurationOutput {
     /// <p>The export setting and current export state for asset metadata.</p>
     pub fn assets(&self) -> ::std::option::Option<&crate::types::AssetsExportResult> {
         self.assets.as_ref()
+    }
+    /// <p>The export setting and current export state for lineage events.</p>
+    pub fn lineage(&self) -> ::std::option::Option<&crate::types::LineageExportResult> {
+        self.lineage.as_ref()
+    }
+    /// <p>The export setting and current export state for data quality results.</p>
+    pub fn data_quality(&self) -> ::std::option::Option<&crate::types::DataQualityExportResult> {
+        self.data_quality.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for GetDataCatalogExportConfigurationOutput {
@@ -52,6 +64,8 @@ pub struct GetDataCatalogExportConfigurationOutputBuilder {
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) s3_tables_configuration: ::std::option::Option<crate::types::S3TablesConfigurationResult>,
     pub(crate) assets: ::std::option::Option<crate::types::AssetsExportResult>,
+    pub(crate) lineage: ::std::option::Option<crate::types::LineageExportResult>,
+    pub(crate) data_quality: ::std::option::Option<crate::types::DataQualityExportResult>,
     _request_id: Option<String>,
 }
 impl GetDataCatalogExportConfigurationOutputBuilder {
@@ -111,6 +125,34 @@ impl GetDataCatalogExportConfigurationOutputBuilder {
     pub fn get_assets(&self) -> &::std::option::Option<crate::types::AssetsExportResult> {
         &self.assets
     }
+    /// <p>The export setting and current export state for lineage events.</p>
+    pub fn lineage(mut self, input: crate::types::LineageExportResult) -> Self {
+        self.lineage = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The export setting and current export state for lineage events.</p>
+    pub fn set_lineage(mut self, input: ::std::option::Option<crate::types::LineageExportResult>) -> Self {
+        self.lineage = input;
+        self
+    }
+    /// <p>The export setting and current export state for lineage events.</p>
+    pub fn get_lineage(&self) -> &::std::option::Option<crate::types::LineageExportResult> {
+        &self.lineage
+    }
+    /// <p>The export setting and current export state for data quality results.</p>
+    pub fn data_quality(mut self, input: crate::types::DataQualityExportResult) -> Self {
+        self.data_quality = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The export setting and current export state for data quality results.</p>
+    pub fn set_data_quality(mut self, input: ::std::option::Option<crate::types::DataQualityExportResult>) -> Self {
+        self.data_quality = input;
+        self
+    }
+    /// <p>The export setting and current export state for data quality results.</p>
+    pub fn get_data_quality(&self) -> &::std::option::Option<crate::types::DataQualityExportResult> {
+        &self.data_quality
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -127,6 +169,8 @@ impl GetDataCatalogExportConfigurationOutputBuilder {
             updated_at: self.updated_at,
             s3_tables_configuration: self.s3_tables_configuration,
             assets: self.assets,
+            lineage: self.lineage,
+            data_quality: self.data_quality,
             _request_id: self._request_id,
         }
     }

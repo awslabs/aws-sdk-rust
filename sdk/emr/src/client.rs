@@ -301,6 +301,8 @@ mod get_session_endpoint;
 
 mod get_studio_session_mapping;
 
+mod get_system_tables_configuration;
+
 mod list_bootstrap_actions;
 
 mod list_clusters;
@@ -340,6 +342,8 @@ mod put_auto_termination_policy;
 mod put_block_public_access_configuration;
 
 mod put_managed_scaling_policy;
+
+mod put_system_tables_configuration;
 
 mod remove_auto_scaling_policy;
 

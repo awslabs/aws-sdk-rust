@@ -5,6 +5,8 @@
 pub struct DescribeAccountAttributesOutput {
     /// <p>A list of attributes assigned to an account.</p>
     pub account_attributes: ::std::option::Option<::std::vec::Vec<crate::types::AccountAttribute>>,
+    /// <p>The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+    pub identity_configuration: ::std::option::Option<crate::types::AccountIdentityConfiguration>,
     _request_id: Option<String>,
 }
 impl DescribeAccountAttributesOutput {
@@ -13,6 +15,10 @@ impl DescribeAccountAttributesOutput {
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.account_attributes.is_none()`.
     pub fn account_attributes(&self) -> &[crate::types::AccountAttribute] {
         self.account_attributes.as_deref().unwrap_or_default()
+    }
+    /// <p>The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+    pub fn identity_configuration(&self) -> ::std::option::Option<&crate::types::AccountIdentityConfiguration> {
+        self.identity_configuration.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for DescribeAccountAttributesOutput {
@@ -32,6 +38,7 @@ impl DescribeAccountAttributesOutput {
 #[non_exhaustive]
 pub struct DescribeAccountAttributesOutputBuilder {
     pub(crate) account_attributes: ::std::option::Option<::std::vec::Vec<crate::types::AccountAttribute>>,
+    pub(crate) identity_configuration: ::std::option::Option<crate::types::AccountIdentityConfiguration>,
     _request_id: Option<String>,
 }
 impl DescribeAccountAttributesOutputBuilder {
@@ -55,6 +62,20 @@ impl DescribeAccountAttributesOutputBuilder {
     pub fn get_account_attributes(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AccountAttribute>> {
         &self.account_attributes
     }
+    /// <p>The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+    pub fn identity_configuration(mut self, input: crate::types::AccountIdentityConfiguration) -> Self {
+        self.identity_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::AccountIdentityConfiguration>) -> Self {
+        self.identity_configuration = input;
+        self
+    }
+    /// <p>The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::AccountIdentityConfiguration> {
+        &self.identity_configuration
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -68,6 +89,7 @@ impl DescribeAccountAttributesOutputBuilder {
     pub fn build(self) -> crate::operation::describe_account_attributes::DescribeAccountAttributesOutput {
         crate::operation::describe_account_attributes::DescribeAccountAttributesOutput {
             account_attributes: self.account_attributes,
+            identity_configuration: self.identity_configuration,
             _request_id: self._request_id,
         }
     }

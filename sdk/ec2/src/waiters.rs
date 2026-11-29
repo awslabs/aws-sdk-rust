@@ -63,6 +63,18 @@ pub mod network_interface_available;
 /// Supporting types for the `password_data_available` waiter.
 pub mod password_data_available;
 
+/// Supporting types for the `secondary_network_acl_association_create_complete` waiter.
+pub mod secondary_network_acl_association_create_complete;
+
+/// Supporting types for the `secondary_network_acl_association_delete_complete` waiter.
+pub mod secondary_network_acl_association_delete_complete;
+
+/// Supporting types for the `secondary_network_acl_create_complete` waiter.
+pub mod secondary_network_acl_create_complete;
+
+/// Supporting types for the `secondary_network_acl_delete_complete` waiter.
+pub mod secondary_network_acl_delete_complete;
+
 /// Supporting types for the `secondary_network_create_complete` waiter.
 pub mod secondary_network_create_complete;
 
@@ -101,6 +113,30 @@ pub mod subnet_available;
 
 /// Supporting types for the `system_status_ok` waiter.
 pub mod system_status_ok;
+
+/// Supporting types for the `virtual_edge_network_gateway_create_complete` waiter.
+pub mod virtual_edge_network_gateway_create_complete;
+
+/// Supporting types for the `virtual_edge_network_gateway_delete_complete` waiter.
+pub mod virtual_edge_network_gateway_delete_complete;
+
+/// Supporting types for the `virtual_edge_network_gateway_route_table_association_create_complete` waiter.
+pub mod virtual_edge_network_gateway_route_table_association_create_complete;
+
+/// Supporting types for the `virtual_edge_network_gateway_route_table_association_delete_complete` waiter.
+pub mod virtual_edge_network_gateway_route_table_association_delete_complete;
+
+/// Supporting types for the `virtual_edge_network_gateway_route_table_create_complete` waiter.
+pub mod virtual_edge_network_gateway_route_table_create_complete;
+
+/// Supporting types for the `virtual_edge_network_gateway_route_table_delete_complete` waiter.
+pub mod virtual_edge_network_gateway_route_table_delete_complete;
+
+/// Supporting types for the `virtual_edge_network_route_server_peer_create_complete` waiter.
+pub mod virtual_edge_network_route_server_peer_create_complete;
+
+/// Supporting types for the `virtual_edge_network_route_server_peer_delete_complete` waiter.
+pub mod virtual_edge_network_route_server_peer_delete_complete;
 
 /// Supporting types for the `volume_available` waiter.
 pub mod volume_available;

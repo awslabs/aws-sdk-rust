@@ -4,17 +4,17 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct IcebergSortOrder {
-    /// <p>The unique identifier for this sort order. If not specified, defaults to <code>1</code>. The order ID is used by Apache Iceberg to track sort order evolution.</p>
+    /// <p>The ID of the sort order. Use <code>1</code> for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.</p>
     pub order_id: i32,
-    /// <p>The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if <code>writeOrder</code> is provided.</p>
+    /// <p>The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.</p>
     pub fields: ::std::vec::Vec<crate::types::IcebergSortField>,
 }
 impl IcebergSortOrder {
-    /// <p>The unique identifier for this sort order. If not specified, defaults to <code>1</code>. The order ID is used by Apache Iceberg to track sort order evolution.</p>
+    /// <p>The ID of the sort order. Use <code>1</code> for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.</p>
     pub fn order_id(&self) -> i32 {
         self.order_id
     }
-    /// <p>The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if <code>writeOrder</code> is provided.</p>
+    /// <p>The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.</p>
     pub fn fields(&self) -> &[crate::types::IcebergSortField] {
         use std::ops::Deref;
         self.fields.deref()
@@ -35,18 +35,18 @@ pub struct IcebergSortOrderBuilder {
     pub(crate) fields: ::std::option::Option<::std::vec::Vec<crate::types::IcebergSortField>>,
 }
 impl IcebergSortOrderBuilder {
-    /// <p>The unique identifier for this sort order. If not specified, defaults to <code>1</code>. The order ID is used by Apache Iceberg to track sort order evolution.</p>
+    /// <p>The ID of the sort order. Use <code>1</code> for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.</p>
     /// This field is required.
     pub fn order_id(mut self, input: i32) -> Self {
         self.order_id = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The unique identifier for this sort order. If not specified, defaults to <code>1</code>. The order ID is used by Apache Iceberg to track sort order evolution.</p>
+    /// <p>The ID of the sort order. Use <code>1</code> for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.</p>
     pub fn set_order_id(mut self, input: ::std::option::Option<i32>) -> Self {
         self.order_id = input;
         self
     }
-    /// <p>The unique identifier for this sort order. If not specified, defaults to <code>1</code>. The order ID is used by Apache Iceberg to track sort order evolution.</p>
+    /// <p>The ID of the sort order. Use <code>1</code> for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.</p>
     pub fn get_order_id(&self) -> &::std::option::Option<i32> {
         &self.order_id
     }
@@ -54,19 +54,19 @@ impl IcebergSortOrderBuilder {
     ///
     /// To override the contents of this collection use [`set_fields`](Self::set_fields).
     ///
-    /// <p>The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if <code>writeOrder</code> is provided.</p>
+    /// <p>The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.</p>
     pub fn fields(mut self, input: crate::types::IcebergSortField) -> Self {
         let mut v = self.fields.unwrap_or_default();
         v.push(input);
         self.fields = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if <code>writeOrder</code> is provided.</p>
+    /// <p>The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.</p>
     pub fn set_fields(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::IcebergSortField>>) -> Self {
         self.fields = input;
         self
     }
-    /// <p>The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if <code>writeOrder</code> is provided.</p>
+    /// <p>The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.</p>
     pub fn get_fields(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::IcebergSortField>> {
         &self.fields
     }

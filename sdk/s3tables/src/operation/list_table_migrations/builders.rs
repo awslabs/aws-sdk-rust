@@ -196,17 +196,17 @@ impl ListTableMigrationsFluentBuilder {
     pub fn get_state(&self) -> &::std::option::Option<crate::types::MigrationState> {
         self.inner.get_state()
     }
-    /// <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+    /// <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
     pub fn has_valid_plan(mut self, input: bool) -> Self {
         self.inner = self.inner.has_valid_plan(input);
         self
     }
-    /// <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+    /// <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
     pub fn set_has_valid_plan(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_has_valid_plan(input);
         self
     }
-    /// <p>The <code>hasValidPlan</code> value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.</p>
+    /// <p>The <code>hasValidPlan</code> value to filter the list by. Whichever value you specify, <code>ListTableMigrations</code> lists a migration only after planning records a result.</p>
     pub fn get_has_valid_plan(&self) -> &::std::option::Option<bool> {
         self.inner.get_has_valid_plan()
     }

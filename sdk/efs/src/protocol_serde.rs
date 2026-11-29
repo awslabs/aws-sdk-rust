@@ -27,6 +27,8 @@ pub(crate) mod shape_create_access_point;
 
 pub(crate) mod shape_create_file_system;
 
+pub(crate) mod shape_create_mount_session;
+
 pub(crate) mod shape_create_mount_target;
 
 pub(crate) mod shape_create_replication_configuration;
@@ -109,6 +111,8 @@ pub(crate) mod shape_create_access_point_input;
 
 pub(crate) mod shape_create_file_system_input;
 
+pub(crate) mod shape_create_mount_session_input;
+
 pub(crate) mod shape_create_mount_target_input;
 
 pub(crate) mod shape_create_replication_configuration_input;
@@ -118,8 +122,6 @@ pub(crate) mod shape_create_tags_input;
 pub(crate) mod shape_delete_tags_input;
 
 pub(crate) mod shape_dependency_timeout;
-
-pub(crate) mod shape_describe_account_preferences_input;
 
 pub(crate) mod shape_file_system_already_exists;
 
@@ -205,6 +207,8 @@ pub(crate) mod shape_lifecycle_policies;
 
 pub(crate) mod shape_lifecycle_policy;
 
+pub(crate) mod shape_mount_session_endpoints;
+
 pub(crate) mod shape_mount_target_descriptions;
 
 pub(crate) mod shape_posix_user;
@@ -228,6 +232,8 @@ pub(crate) mod shape_creation_info;
 pub(crate) mod shape_destination;
 
 pub(crate) mod shape_file_system_description;
+
+pub(crate) mod shape_mount_session_endpoint;
 
 pub(crate) mod shape_mount_target_description;
 

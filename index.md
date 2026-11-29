@@ -13,7 +13,9 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Amplify | [aws-sdk-amplify](https://crates.io/crates/aws-sdk-amplify) ([docs](https://docs.rs/aws-sdk-amplify)) |
 | AWS Amplify UI Builder | [aws-sdk-amplifyuibuilder](https://crates.io/crates/aws-sdk-amplifyuibuilder) ([docs](https://docs.rs/aws-sdk-amplifyuibuilder)) |
 | AWS App Mesh | [aws-sdk-appmesh](https://crates.io/crates/aws-sdk-appmesh) ([docs](https://docs.rs/aws-sdk-appmesh)) |
+| AWS App Monetization | [aws-sdk-appmonetization](https://crates.io/crates/aws-sdk-appmonetization) ([docs](https://docs.rs/aws-sdk-appmonetization)) |
 | AWS App Runner | [aws-sdk-apprunner](https://crates.io/crates/aws-sdk-apprunner) ([docs](https://docs.rs/aws-sdk-apprunner)) |
+| AWS AppConfig Cloud Extension | [aws-sdk-appconfigcloudextension](https://crates.io/crates/aws-sdk-appconfigcloudextension) ([docs](https://docs.rs/aws-sdk-appconfigcloudextension)) |
 | AWS AppConfig Data | [aws-sdk-appconfigdata](https://crates.io/crates/aws-sdk-appconfigdata) ([docs](https://docs.rs/aws-sdk-appconfigdata)) |
 | AWS AppSync | [aws-sdk-appsync](https://crates.io/crates/aws-sdk-appsync) ([docs](https://docs.rs/aws-sdk-appsync)) |
 | AWS Application Cost Profiler | [aws-sdk-applicationcostprofiler](https://crates.io/crates/aws-sdk-applicationcostprofiler) ([docs](https://docs.rs/aws-sdk-applicationcostprofiler)) |
@@ -23,6 +25,7 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Auto Scaling Plans | [aws-sdk-autoscalingplans](https://crates.io/crates/aws-sdk-autoscalingplans) ([docs](https://docs.rs/aws-sdk-autoscalingplans)) |
 | AWS B2B Data Interchange | [aws-sdk-b2bi](https://crates.io/crates/aws-sdk-b2bi) ([docs](https://docs.rs/aws-sdk-b2bi)) |
 | AWS Backup | [aws-sdk-backup](https://crates.io/crates/aws-sdk-backup) ([docs](https://docs.rs/aws-sdk-backup)) |
+| AWS Backup External | [aws-sdk-backupexternal](https://crates.io/crates/aws-sdk-backupexternal) ([docs](https://docs.rs/aws-sdk-backupexternal)) |
 | AWS Backup Gateway | [aws-sdk-backupgateway](https://crates.io/crates/aws-sdk-backupgateway) ([docs](https://docs.rs/aws-sdk-backupgateway)) |
 | AWS Backup Search | [aws-sdk-backupsearch](https://crates.io/crates/aws-sdk-backupsearch) ([docs](https://docs.rs/aws-sdk-backupsearch)) |
 | AWS Batch | [aws-sdk-batch](https://crates.io/crates/aws-sdk-batch) ([docs](https://docs.rs/aws-sdk-batch)) |
@@ -38,6 +41,7 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Clean Rooms ML | [aws-sdk-cleanroomsml](https://crates.io/crates/aws-sdk-cleanroomsml) ([docs](https://docs.rs/aws-sdk-cleanroomsml)) |
 | AWS Clean Rooms Service | [aws-sdk-cleanrooms](https://crates.io/crates/aws-sdk-cleanrooms) ([docs](https://docs.rs/aws-sdk-cleanrooms)) |
 | AWS Cloud Control API | [aws-sdk-cloudcontrol](https://crates.io/crates/aws-sdk-cloudcontrol) ([docs](https://docs.rs/aws-sdk-cloudcontrol)) |
+| AWS Cloud Extensions | [aws-sdk-cloudextensions](https://crates.io/crates/aws-sdk-cloudextensions) ([docs](https://docs.rs/aws-sdk-cloudextensions)) |
 | AWS Cloud Map | [aws-sdk-servicediscovery](https://crates.io/crates/aws-sdk-servicediscovery) ([docs](https://docs.rs/aws-sdk-servicediscovery)) |
 | AWS Cloud9 | [aws-sdk-cloud9](https://crates.io/crates/aws-sdk-cloud9) ([docs](https://docs.rs/aws-sdk-cloud9)) |
 | AWS CloudFormation | [aws-sdk-cloudformation](https://crates.io/crates/aws-sdk-cloudformation) ([docs](https://docs.rs/aws-sdk-cloudformation)) |
@@ -90,6 +94,8 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Ground Station | [aws-sdk-groundstation](https://crates.io/crates/aws-sdk-groundstation) ([docs](https://docs.rs/aws-sdk-groundstation)) |
 | AWS Health APIs and Notifications | [aws-sdk-health](https://crates.io/crates/aws-sdk-health) ([docs](https://docs.rs/aws-sdk-health)) |
 | AWS Health Imaging | [aws-sdk-medicalimaging](https://crates.io/crates/aws-sdk-medicalimaging) ([docs](https://docs.rs/aws-sdk-medicalimaging)) |
+| AWS IAM CredentialBroker | [aws-sdk-credentialbroker](https://crates.io/crates/aws-sdk-credentialbroker) ([docs](https://docs.rs/aws-sdk-credentialbroker)) |
+| AWS IAM CredentialBroker Control | [aws-sdk-credentialbrokercontrol](https://crates.io/crates/aws-sdk-credentialbrokercontrol) ([docs](https://docs.rs/aws-sdk-credentialbrokercontrol)) |
 | AWS Identity and Access Management | [aws-sdk-iam](https://crates.io/crates/aws-sdk-iam) ([docs](https://docs.rs/aws-sdk-iam)) |
 | AWS Invoicing | [aws-sdk-invoicing](https://crates.io/crates/aws-sdk-invoicing) ([docs](https://docs.rs/aws-sdk-invoicing)) |
 | AWS IoT | [aws-sdk-iot](https://crates.io/crates/aws-sdk-iot) ([docs](https://docs.rs/aws-sdk-iot)) |

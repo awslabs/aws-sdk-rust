@@ -15,6 +15,8 @@ pub struct GetWorkflowRunOutput {
     pub override_parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     /// <p>Detailed information about the workflow run execution, including timing, status, and task instances.</p>
     pub run_detail: ::std::option::Option<crate::types::WorkflowRunDetail>,
+    /// <p>Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include identity context can also return this field, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+    pub on_behalf_of: ::std::option::Option<crate::types::OnBehalfOfDetails>,
     _request_id: Option<String>,
 }
 impl GetWorkflowRunOutput {
@@ -42,6 +44,10 @@ impl GetWorkflowRunOutput {
     pub fn run_detail(&self) -> ::std::option::Option<&crate::types::WorkflowRunDetail> {
         self.run_detail.as_ref()
     }
+    /// <p>Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include identity context can also return this field, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+    pub fn on_behalf_of(&self) -> ::std::option::Option<&crate::types::OnBehalfOfDetails> {
+        self.on_behalf_of.as_ref()
+    }
 }
 impl ::std::fmt::Debug for GetWorkflowRunOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -52,6 +58,7 @@ impl ::std::fmt::Debug for GetWorkflowRunOutput {
         formatter.field("run_type", &self.run_type);
         formatter.field("override_parameters", &"*** Sensitive Data Redacted ***");
         formatter.field("run_detail", &self.run_detail);
+        formatter.field("on_behalf_of", &self.on_behalf_of);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -78,6 +85,7 @@ pub struct GetWorkflowRunOutputBuilder {
     pub(crate) run_type: ::std::option::Option<crate::types::RunType>,
     pub(crate) override_parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) run_detail: ::std::option::Option<crate::types::WorkflowRunDetail>,
+    pub(crate) on_behalf_of: ::std::option::Option<crate::types::OnBehalfOfDetails>,
     _request_id: Option<String>,
 }
 impl GetWorkflowRunOutputBuilder {
@@ -176,6 +184,20 @@ impl GetWorkflowRunOutputBuilder {
     pub fn get_run_detail(&self) -> &::std::option::Option<crate::types::WorkflowRunDetail> {
         &self.run_detail
     }
+    /// <p>Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include identity context can also return this field, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+    pub fn on_behalf_of(mut self, input: crate::types::OnBehalfOfDetails) -> Self {
+        self.on_behalf_of = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include identity context can also return this field, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+    pub fn set_on_behalf_of(mut self, input: ::std::option::Option<crate::types::OnBehalfOfDetails>) -> Self {
+        self.on_behalf_of = input;
+        self
+    }
+    /// <p>Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has <code>OnBehalfOf</code> set to <code>ORIGIN_IDENTITY</code>. A run that you start with credentials that include identity context can also return this field, whatever the <code>OnBehalfOf</code> value of the workflow is.</p>
+    pub fn get_on_behalf_of(&self) -> &::std::option::Option<crate::types::OnBehalfOfDetails> {
+        &self.on_behalf_of
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -194,6 +216,7 @@ impl GetWorkflowRunOutputBuilder {
             run_type: self.run_type,
             override_parameters: self.override_parameters,
             run_detail: self.run_detail,
+            on_behalf_of: self.on_behalf_of,
             _request_id: self._request_id,
         }
     }
@@ -207,6 +230,7 @@ impl ::std::fmt::Debug for GetWorkflowRunOutputBuilder {
         formatter.field("run_type", &self.run_type);
         formatter.field("override_parameters", &"*** Sensitive Data Redacted ***");
         formatter.field("run_detail", &self.run_detail);
+        formatter.field("on_behalf_of", &self.on_behalf_of);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

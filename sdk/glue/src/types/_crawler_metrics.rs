@@ -20,6 +20,12 @@ pub struct CrawlerMetrics {
     pub tables_updated: i32,
     /// <p>The number of tables deleted by this crawler.</p>
     pub tables_deleted: i32,
+    /// <p>The number of assets created by this crawler.</p>
+    pub assets_created: i32,
+    /// <p>The number of assets updated by this crawler.</p>
+    pub assets_updated: i32,
+    /// <p>The number of assets deleted by this crawler.</p>
+    pub assets_deleted: i32,
 }
 impl CrawlerMetrics {
     /// <p>The name of the crawler.</p>
@@ -54,6 +60,18 @@ impl CrawlerMetrics {
     pub fn tables_deleted(&self) -> i32 {
         self.tables_deleted
     }
+    /// <p>The number of assets created by this crawler.</p>
+    pub fn assets_created(&self) -> i32 {
+        self.assets_created
+    }
+    /// <p>The number of assets updated by this crawler.</p>
+    pub fn assets_updated(&self) -> i32 {
+        self.assets_updated
+    }
+    /// <p>The number of assets deleted by this crawler.</p>
+    pub fn assets_deleted(&self) -> i32 {
+        self.assets_deleted
+    }
 }
 impl CrawlerMetrics {
     /// Creates a new builder-style object to manufacture [`CrawlerMetrics`](crate::types::CrawlerMetrics).
@@ -74,6 +92,9 @@ pub struct CrawlerMetricsBuilder {
     pub(crate) tables_created: ::std::option::Option<i32>,
     pub(crate) tables_updated: ::std::option::Option<i32>,
     pub(crate) tables_deleted: ::std::option::Option<i32>,
+    pub(crate) assets_created: ::std::option::Option<i32>,
+    pub(crate) assets_updated: ::std::option::Option<i32>,
+    pub(crate) assets_deleted: ::std::option::Option<i32>,
 }
 impl CrawlerMetricsBuilder {
     /// <p>The name of the crawler.</p>
@@ -188,6 +209,48 @@ impl CrawlerMetricsBuilder {
     pub fn get_tables_deleted(&self) -> &::std::option::Option<i32> {
         &self.tables_deleted
     }
+    /// <p>The number of assets created by this crawler.</p>
+    pub fn assets_created(mut self, input: i32) -> Self {
+        self.assets_created = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of assets created by this crawler.</p>
+    pub fn set_assets_created(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.assets_created = input;
+        self
+    }
+    /// <p>The number of assets created by this crawler.</p>
+    pub fn get_assets_created(&self) -> &::std::option::Option<i32> {
+        &self.assets_created
+    }
+    /// <p>The number of assets updated by this crawler.</p>
+    pub fn assets_updated(mut self, input: i32) -> Self {
+        self.assets_updated = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of assets updated by this crawler.</p>
+    pub fn set_assets_updated(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.assets_updated = input;
+        self
+    }
+    /// <p>The number of assets updated by this crawler.</p>
+    pub fn get_assets_updated(&self) -> &::std::option::Option<i32> {
+        &self.assets_updated
+    }
+    /// <p>The number of assets deleted by this crawler.</p>
+    pub fn assets_deleted(mut self, input: i32) -> Self {
+        self.assets_deleted = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of assets deleted by this crawler.</p>
+    pub fn set_assets_deleted(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.assets_deleted = input;
+        self
+    }
+    /// <p>The number of assets deleted by this crawler.</p>
+    pub fn get_assets_deleted(&self) -> &::std::option::Option<i32> {
+        &self.assets_deleted
+    }
     /// Consumes the builder and constructs a [`CrawlerMetrics`](crate::types::CrawlerMetrics).
     pub fn build(self) -> crate::types::CrawlerMetrics {
         crate::types::CrawlerMetrics {
@@ -199,6 +262,9 @@ impl CrawlerMetricsBuilder {
             tables_created: self.tables_created.unwrap_or_default(),
             tables_updated: self.tables_updated.unwrap_or_default(),
             tables_deleted: self.tables_deleted.unwrap_or_default(),
+            assets_created: self.assets_created.unwrap_or_default(),
+            assets_updated: self.assets_updated.unwrap_or_default(),
+            assets_deleted: self.assets_deleted.unwrap_or_default(),
         }
     }
 }

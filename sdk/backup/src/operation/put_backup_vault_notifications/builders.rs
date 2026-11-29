@@ -155,4 +155,21 @@ impl PutBackupVaultNotificationsFluentBuilder {
     pub fn get_backup_vault_events(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::BackupVaultEvent>> {
         self.inner.get_backup_vault_events()
     }
+    /// <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p>
+    /// <p>This parameter is supported only for local backup vaults.</p>
+    pub fn reports_in_s3(mut self, input: crate::types::ReportsInS3Configuration) -> Self {
+        self.inner = self.inner.reports_in_s3(input);
+        self
+    }
+    /// <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p>
+    /// <p>This parameter is supported only for local backup vaults.</p>
+    pub fn set_reports_in_s3(mut self, input: ::std::option::Option<crate::types::ReportsInS3Configuration>) -> Self {
+        self.inner = self.inner.set_reports_in_s3(input);
+        self
+    }
+    /// <p>The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job.</p>
+    /// <p>This parameter is supported only for local backup vaults.</p>
+    pub fn get_reports_in_s3(&self) -> &::std::option::Option<crate::types::ReportsInS3Configuration> {
+        self.inner.get_reports_in_s3()
+    }
 }

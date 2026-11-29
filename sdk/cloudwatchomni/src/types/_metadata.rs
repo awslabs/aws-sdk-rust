@@ -12,6 +12,8 @@ pub struct Metadata {
     pub logs: ::std::option::Option<::std::vec::Vec<crate::types::LogMetadata>>,
     /// TRACES query selectors, same block shape as the logs selectors. Present on both node and edge metadata. Returned when the request sets includeMetadata.
     pub traces: ::std::option::Option<::std::vec::Vec<crate::types::TraceMetadata>>,
+    /// Profile query selectors. Attributes within one block are ANDed, and blocks are ORed. Present on nodes only. Label names and values match the Profile query API exactly. Returned when the request sets includeMetadata.
+    pub profiles: ::std::option::Option<::std::vec::Vec<crate::types::ProfileMetadata>>,
 }
 impl Metadata {
     /// The metrics observed on the element.
@@ -36,6 +38,12 @@ impl Metadata {
     pub fn traces(&self) -> &[crate::types::TraceMetadata] {
         self.traces.as_deref().unwrap_or_default()
     }
+    /// Profile query selectors. Attributes within one block are ANDed, and blocks are ORed. Present on nodes only. Label names and values match the Profile query API exactly. Returned when the request sets includeMetadata.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.profiles.is_none()`.
+    pub fn profiles(&self) -> &[crate::types::ProfileMetadata] {
+        self.profiles.as_deref().unwrap_or_default()
+    }
 }
 impl Metadata {
     /// Creates a new builder-style object to manufacture [`Metadata`](crate::types::Metadata).
@@ -52,6 +60,7 @@ pub struct MetadataBuilder {
     pub(crate) semantics: ::std::option::Option<crate::types::NodeSemantics>,
     pub(crate) logs: ::std::option::Option<::std::vec::Vec<crate::types::LogMetadata>>,
     pub(crate) traces: ::std::option::Option<::std::vec::Vec<crate::types::TraceMetadata>>,
+    pub(crate) profiles: ::std::option::Option<::std::vec::Vec<crate::types::ProfileMetadata>>,
 }
 impl MetadataBuilder {
     /// Appends an item to `metrics`.
@@ -128,6 +137,26 @@ impl MetadataBuilder {
     pub fn get_traces(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TraceMetadata>> {
         &self.traces
     }
+    /// Appends an item to `profiles`.
+    ///
+    /// To override the contents of this collection use [`set_profiles`](Self::set_profiles).
+    ///
+    /// Profile query selectors. Attributes within one block are ANDed, and blocks are ORed. Present on nodes only. Label names and values match the Profile query API exactly. Returned when the request sets includeMetadata.
+    pub fn profiles(mut self, input: crate::types::ProfileMetadata) -> Self {
+        let mut v = self.profiles.unwrap_or_default();
+        v.push(input);
+        self.profiles = ::std::option::Option::Some(v);
+        self
+    }
+    /// Profile query selectors. Attributes within one block are ANDed, and blocks are ORed. Present on nodes only. Label names and values match the Profile query API exactly. Returned when the request sets includeMetadata.
+    pub fn set_profiles(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ProfileMetadata>>) -> Self {
+        self.profiles = input;
+        self
+    }
+    /// Profile query selectors. Attributes within one block are ANDed, and blocks are ORed. Present on nodes only. Label names and values match the Profile query API exactly. Returned when the request sets includeMetadata.
+    pub fn get_profiles(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ProfileMetadata>> {
+        &self.profiles
+    }
     /// Consumes the builder and constructs a [`Metadata`](crate::types::Metadata).
     pub fn build(self) -> crate::types::Metadata {
         crate::types::Metadata {
@@ -135,6 +164,7 @@ impl MetadataBuilder {
             semantics: self.semantics,
             logs: self.logs,
             traces: self.traces,
+            profiles: self.profiles,
         }
     }
 }

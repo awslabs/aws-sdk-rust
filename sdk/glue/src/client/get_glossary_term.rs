@@ -10,6 +10,8 @@ impl super::Client {
     ///   - [`name(Option<String>)`](crate::operation::get_glossary_term::GetGlossaryTermOutput::name): <p>The name of the glossary term.</p>
     ///   - [`short_description(Option<String>)`](crate::operation::get_glossary_term::GetGlossaryTermOutput::short_description): <p>The short description of the glossary term.</p>
     ///   - [`long_description(Option<String>)`](crate::operation::get_glossary_term::GetGlossaryTermOutput::long_description): <p>The long description of the glossary term.</p>
+    ///   - [`created_at(Option<DateTime>)`](crate::operation::get_glossary_term::GetGlossaryTermOutput::created_at): <p>The timestamp at which the glossary term was created.</p>
+    ///   - [`updated_at(Option<DateTime>)`](crate::operation::get_glossary_term::GetGlossaryTermOutput::updated_at): <p>The timestamp at which the glossary term was last updated.</p>
     /// - On failure, responds with [`SdkError<GetGlossaryTermError>`](crate::operation::get_glossary_term::GetGlossaryTermError)
     pub fn get_glossary_term(&self) -> crate::operation::get_glossary_term::builders::GetGlossaryTermFluentBuilder {
         crate::operation::get_glossary_term::builders::GetGlossaryTermFluentBuilder::new(self.handle.clone())

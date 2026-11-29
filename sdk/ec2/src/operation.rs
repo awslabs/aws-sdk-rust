@@ -19,6 +19,9 @@ pub mod accept_transit_gateway_multicast_domain_associations;
 /// Types for the `AcceptTransitGatewayPeeringAttachment` operation.
 pub mod accept_transit_gateway_peering_attachment;
 
+/// Types for the `AcceptTransitGatewaySseConnectAttachment` operation.
+pub mod accept_transit_gateway_sse_connect_attachment;
+
 /// Types for the `AcceptTransitGatewayVpcAttachment` operation.
 pub mod accept_transit_gateway_vpc_attachment;
 
@@ -409,6 +412,15 @@ pub mod create_route_table;
 /// Types for the `CreateSecondaryNetwork` operation.
 pub mod create_secondary_network;
 
+/// Types for the `CreateSecondaryNetworkAcl` operation.
+pub mod create_secondary_network_acl;
+
+/// Types for the `CreateSecondaryNetworkAclAssociation` operation.
+pub mod create_secondary_network_acl_association;
+
+/// Types for the `CreateSecondaryNetworkAclEntries` operation.
+pub mod create_secondary_network_acl_entries;
+
 /// Types for the `CreateSecondarySubnet` operation.
 pub mod create_secondary_subnet;
 
@@ -504,6 +516,24 @@ pub mod create_verified_access_instance;
 
 /// Types for the `CreateVerifiedAccessTrustProvider` operation.
 pub mod create_verified_access_trust_provider;
+
+/// Types for the `CreateVirtualEdgeNetworkGateway` operation.
+pub mod create_virtual_edge_network_gateway;
+
+/// Types for the `CreateVirtualEdgeNetworkGatewayAllowedAdvertisement` operation.
+pub mod create_virtual_edge_network_gateway_allowed_advertisement;
+
+/// Types for the `CreateVirtualEdgeNetworkGatewayRouteTable` operation.
+pub mod create_virtual_edge_network_gateway_route_table;
+
+/// Types for the `CreateVirtualEdgeNetworkGatewayRouteTableAssociation` operation.
+pub mod create_virtual_edge_network_gateway_route_table_association;
+
+/// Types for the `CreateVirtualEdgeNetworkGatewayRoutes` operation.
+pub mod create_virtual_edge_network_gateway_routes;
+
+/// Types for the `CreateVirtualEdgeNetworkRouteServerPeer` operation.
+pub mod create_virtual_edge_network_route_server_peer;
 
 /// Types for the `CreateVolume` operation.
 pub mod create_volume;
@@ -715,6 +745,15 @@ pub mod delete_route_table;
 /// Types for the `DeleteSecondaryNetwork` operation.
 pub mod delete_secondary_network;
 
+/// Types for the `DeleteSecondaryNetworkAcl` operation.
+pub mod delete_secondary_network_acl;
+
+/// Types for the `DeleteSecondaryNetworkAclAssociation` operation.
+pub mod delete_secondary_network_acl_association;
+
+/// Types for the `DeleteSecondaryNetworkAclEntries` operation.
+pub mod delete_secondary_network_acl_entries;
+
 /// Types for the `DeleteSecondarySubnet` operation.
 pub mod delete_secondary_subnet;
 
@@ -807,6 +846,24 @@ pub mod delete_verified_access_instance;
 
 /// Types for the `DeleteVerifiedAccessTrustProvider` operation.
 pub mod delete_verified_access_trust_provider;
+
+/// Types for the `DeleteVirtualEdgeNetworkGateway` operation.
+pub mod delete_virtual_edge_network_gateway;
+
+/// Types for the `DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement` operation.
+pub mod delete_virtual_edge_network_gateway_allowed_advertisement;
+
+/// Types for the `DeleteVirtualEdgeNetworkGatewayRouteTable` operation.
+pub mod delete_virtual_edge_network_gateway_route_table;
+
+/// Types for the `DeleteVirtualEdgeNetworkGatewayRouteTableAssociation` operation.
+pub mod delete_virtual_edge_network_gateway_route_table_association;
+
+/// Types for the `DeleteVirtualEdgeNetworkGatewayRoutes` operation.
+pub mod delete_virtual_edge_network_gateway_routes;
+
+/// Types for the `DeleteVirtualEdgeNetworkRouteServerPeer` operation.
+pub mod delete_virtual_edge_network_route_server_peer;
 
 /// Types for the `DeleteVolume` operation.
 pub mod delete_volume;
@@ -1267,6 +1324,15 @@ pub mod describe_scheduled_instances;
 /// Types for the `DescribeSecondaryInterfaces` operation.
 pub mod describe_secondary_interfaces;
 
+/// Types for the `DescribeSecondaryNetworkAclAssociations` operation.
+pub mod describe_secondary_network_acl_associations;
+
+/// Types for the `DescribeSecondaryNetworkAclEntries` operation.
+pub mod describe_secondary_network_acl_entries;
+
+/// Types for the `DescribeSecondaryNetworkAcls` operation.
+pub mod describe_secondary_network_acls;
+
 /// Types for the `DescribeSecondaryNetworks` operation.
 pub mod describe_secondary_networks;
 
@@ -1392,6 +1458,30 @@ pub mod describe_verified_access_instances;
 
 /// Types for the `DescribeVerifiedAccessTrustProviders` operation.
 pub mod describe_verified_access_trust_providers;
+
+/// Types for the `DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements` operation.
+pub mod describe_virtual_edge_network_gateway_allowed_advertisements;
+
+/// Types for the `DescribeVirtualEdgeNetworkGatewayRouteTableAssociations` operation.
+pub mod describe_virtual_edge_network_gateway_route_table_associations;
+
+/// Types for the `DescribeVirtualEdgeNetworkGatewayRouteTableFib` operation.
+pub mod describe_virtual_edge_network_gateway_route_table_fib;
+
+/// Types for the `DescribeVirtualEdgeNetworkGatewayRouteTableRib` operation.
+pub mod describe_virtual_edge_network_gateway_route_table_rib;
+
+/// Types for the `DescribeVirtualEdgeNetworkGatewayRouteTables` operation.
+pub mod describe_virtual_edge_network_gateway_route_tables;
+
+/// Types for the `DescribeVirtualEdgeNetworkGatewayRoutes` operation.
+pub mod describe_virtual_edge_network_gateway_routes;
+
+/// Types for the `DescribeVirtualEdgeNetworkGateways` operation.
+pub mod describe_virtual_edge_network_gateways;
+
+/// Types for the `DescribeVirtualEdgeNetworkRouteServerPeers` operation.
+pub mod describe_virtual_edge_network_route_server_peers;
 
 /// Types for the `DescribeVolumeAttribute` operation.
 pub mod describe_volume_attribute;
@@ -2310,6 +2400,9 @@ pub mod reject_transit_gateway_multicast_domain_associations;
 
 /// Types for the `RejectTransitGatewayPeeringAttachment` operation.
 pub mod reject_transit_gateway_peering_attachment;
+
+/// Types for the `RejectTransitGatewaySseConnectAttachment` operation.
+pub mod reject_transit_gateway_sse_connect_attachment;
 
 /// Types for the `RejectTransitGatewayVpcAttachment` operation.
 pub mod reject_transit_gateway_vpc_attachment;

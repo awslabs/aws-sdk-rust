@@ -5,34 +5,38 @@
 pub struct DescribeSecondaryInterfacesInput {
     /// <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
     pub dry_run: ::std::option::Option<bool>,
-    /// <p>The filters.</p>
+    /// <p>The filters. The following are the possible values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>attachment.attachment-id</code> - The ID of the secondary interface attachment.</p></li>
+    /// <p><code>attachment.attachment-id</code> – The ID of the secondary interface attachment.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-id</code> - The ID of the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.ena-queue-count</code> – The number of ENA queues for the secondary interface.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-owner-id</code> - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.instance-id</code> – The ID of the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>attachment.status</code> - The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
+    /// <p><code>attachment.instance-owner-id</code> – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>private-ipv4-addresses.private-ip-address</code> - The private IPv4 address associated with the secondary interface.</p></li>
+    /// <p><code>attachment.status</code> – The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
     /// <li>
-    /// <p><code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
+    /// <p><code>ipv6-addresses.ipv6-address</code> – An IPv6 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-arn</code> - The ARN of the secondary interface.</p></li>
+    /// <p><code>private-ipv4-addresses.private-ip-address</code> – The private IPv4 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-id</code> - The ID of the secondary interface.</p></li>
+    /// <p><code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-type</code> - The type of secondary interface (<code>secondary</code>).</p></li>
+    /// <p><code>secondary-interface-arn</code> – The ARN of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-id</code> - The ID of the secondary network.</p></li>
+    /// <p><code>secondary-interface-id</code> – The ID of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p></li>
+    /// <p><code>secondary-interface-type</code> – The type of secondary interface (<code>secondary</code>).</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-id</code> - The ID of the secondary subnet.</p></li>
+    /// <p><code>secondary-network-id</code> – The ID of the secondary network.</p></li>
     /// <li>
-    /// <p><code>status</code> - The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
+    /// <p><code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-id</code> – The ID of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>status</code> – The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
     /// <li>
     /// <p><code>tag</code>:<key>
     /// - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key
@@ -42,7 +46,9 @@ pub struct DescribeSecondaryInterfacesInput {
     /// <code>TeamA</code> for the filter value.
     /// </key></p></li>
     /// <li>
-    /// <p><code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <p><code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <li>
+    /// <p><code>vlan-mode</code> – The VLAN mode of the secondary interface (<code>access</code>).</p></li>
     /// </ul>
     pub filters: ::std::option::Option<::std::vec::Vec<crate::types::Filter>>,
     /// <p>The maximum number of results to return with a single call. To retrieve the remaining results, make another call with the returned <code>nextToken</code> value.</p>
@@ -57,34 +63,38 @@ impl DescribeSecondaryInterfacesInput {
     pub fn dry_run(&self) -> ::std::option::Option<bool> {
         self.dry_run
     }
-    /// <p>The filters.</p>
+    /// <p>The filters. The following are the possible values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>attachment.attachment-id</code> - The ID of the secondary interface attachment.</p></li>
+    /// <p><code>attachment.attachment-id</code> – The ID of the secondary interface attachment.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-id</code> - The ID of the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.ena-queue-count</code> – The number of ENA queues for the secondary interface.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-owner-id</code> - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.instance-id</code> – The ID of the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>attachment.status</code> - The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
+    /// <p><code>attachment.instance-owner-id</code> – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>private-ipv4-addresses.private-ip-address</code> - The private IPv4 address associated with the secondary interface.</p></li>
+    /// <p><code>attachment.status</code> – The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
     /// <li>
-    /// <p><code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
+    /// <p><code>ipv6-addresses.ipv6-address</code> – An IPv6 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-arn</code> - The ARN of the secondary interface.</p></li>
+    /// <p><code>private-ipv4-addresses.private-ip-address</code> – The private IPv4 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-id</code> - The ID of the secondary interface.</p></li>
+    /// <p><code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-type</code> - The type of secondary interface (<code>secondary</code>).</p></li>
+    /// <p><code>secondary-interface-arn</code> – The ARN of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-id</code> - The ID of the secondary network.</p></li>
+    /// <p><code>secondary-interface-id</code> – The ID of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p></li>
+    /// <p><code>secondary-interface-type</code> – The type of secondary interface (<code>secondary</code>).</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-id</code> - The ID of the secondary subnet.</p></li>
+    /// <p><code>secondary-network-id</code> – The ID of the secondary network.</p></li>
     /// <li>
-    /// <p><code>status</code> - The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
+    /// <p><code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-id</code> – The ID of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>status</code> – The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
     /// <li>
     /// <p><code>tag</code>:<key>
     /// - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key
@@ -94,7 +104,9 @@ impl DescribeSecondaryInterfacesInput {
     /// <code>TeamA</code> for the filter value.
     /// </key></p></li>
     /// <li>
-    /// <p><code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <p><code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <li>
+    /// <p><code>vlan-mode</code> – The VLAN mode of the secondary interface (<code>access</code>).</p></li>
     /// </ul>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.filters.is_none()`.
@@ -152,34 +164,38 @@ impl DescribeSecondaryInterfacesInputBuilder {
     ///
     /// To override the contents of this collection use [`set_filters`](Self::set_filters).
     ///
-    /// <p>The filters.</p>
+    /// <p>The filters. The following are the possible values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>attachment.attachment-id</code> - The ID of the secondary interface attachment.</p></li>
+    /// <p><code>attachment.attachment-id</code> – The ID of the secondary interface attachment.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-id</code> - The ID of the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.ena-queue-count</code> – The number of ENA queues for the secondary interface.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-owner-id</code> - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.instance-id</code> – The ID of the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>attachment.status</code> - The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
+    /// <p><code>attachment.instance-owner-id</code> – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>private-ipv4-addresses.private-ip-address</code> - The private IPv4 address associated with the secondary interface.</p></li>
+    /// <p><code>attachment.status</code> – The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
     /// <li>
-    /// <p><code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
+    /// <p><code>ipv6-addresses.ipv6-address</code> – An IPv6 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-arn</code> - The ARN of the secondary interface.</p></li>
+    /// <p><code>private-ipv4-addresses.private-ip-address</code> – The private IPv4 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-id</code> - The ID of the secondary interface.</p></li>
+    /// <p><code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-type</code> - The type of secondary interface (<code>secondary</code>).</p></li>
+    /// <p><code>secondary-interface-arn</code> – The ARN of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-id</code> - The ID of the secondary network.</p></li>
+    /// <p><code>secondary-interface-id</code> – The ID of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p></li>
+    /// <p><code>secondary-interface-type</code> – The type of secondary interface (<code>secondary</code>).</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-id</code> - The ID of the secondary subnet.</p></li>
+    /// <p><code>secondary-network-id</code> – The ID of the secondary network.</p></li>
     /// <li>
-    /// <p><code>status</code> - The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
+    /// <p><code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-id</code> – The ID of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>status</code> – The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
     /// <li>
     /// <p><code>tag</code>:<key>
     /// - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key
@@ -189,7 +205,9 @@ impl DescribeSecondaryInterfacesInputBuilder {
     /// <code>TeamA</code> for the filter value.
     /// </key></p></li>
     /// <li>
-    /// <p><code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <p><code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <li>
+    /// <p><code>vlan-mode</code> – The VLAN mode of the secondary interface (<code>access</code>).</p></li>
     /// </ul>
     pub fn filters(mut self, input: crate::types::Filter) -> Self {
         let mut v = self.filters.unwrap_or_default();
@@ -197,34 +215,38 @@ impl DescribeSecondaryInterfacesInputBuilder {
         self.filters = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The filters.</p>
+    /// <p>The filters. The following are the possible values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>attachment.attachment-id</code> - The ID of the secondary interface attachment.</p></li>
+    /// <p><code>attachment.attachment-id</code> – The ID of the secondary interface attachment.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-id</code> - The ID of the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.ena-queue-count</code> – The number of ENA queues for the secondary interface.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-owner-id</code> - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.instance-id</code> – The ID of the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>attachment.status</code> - The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
+    /// <p><code>attachment.instance-owner-id</code> – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>private-ipv4-addresses.private-ip-address</code> - The private IPv4 address associated with the secondary interface.</p></li>
+    /// <p><code>attachment.status</code> – The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
     /// <li>
-    /// <p><code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
+    /// <p><code>ipv6-addresses.ipv6-address</code> – An IPv6 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-arn</code> - The ARN of the secondary interface.</p></li>
+    /// <p><code>private-ipv4-addresses.private-ip-address</code> – The private IPv4 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-id</code> - The ID of the secondary interface.</p></li>
+    /// <p><code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-type</code> - The type of secondary interface (<code>secondary</code>).</p></li>
+    /// <p><code>secondary-interface-arn</code> – The ARN of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-id</code> - The ID of the secondary network.</p></li>
+    /// <p><code>secondary-interface-id</code> – The ID of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p></li>
+    /// <p><code>secondary-interface-type</code> – The type of secondary interface (<code>secondary</code>).</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-id</code> - The ID of the secondary subnet.</p></li>
+    /// <p><code>secondary-network-id</code> – The ID of the secondary network.</p></li>
     /// <li>
-    /// <p><code>status</code> - The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
+    /// <p><code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-id</code> – The ID of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>status</code> – The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
     /// <li>
     /// <p><code>tag</code>:<key>
     /// - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key
@@ -234,40 +256,46 @@ impl DescribeSecondaryInterfacesInputBuilder {
     /// <code>TeamA</code> for the filter value.
     /// </key></p></li>
     /// <li>
-    /// <p><code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <p><code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <li>
+    /// <p><code>vlan-mode</code> – The VLAN mode of the secondary interface (<code>access</code>).</p></li>
     /// </ul>
     pub fn set_filters(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Filter>>) -> Self {
         self.filters = input;
         self
     }
-    /// <p>The filters.</p>
+    /// <p>The filters. The following are the possible values:</p>
     /// <ul>
     /// <li>
-    /// <p><code>attachment.attachment-id</code> - The ID of the secondary interface attachment.</p></li>
+    /// <p><code>attachment.attachment-id</code> – The ID of the secondary interface attachment.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-id</code> - The ID of the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.ena-queue-count</code> – The number of ENA queues for the secondary interface.</p></li>
     /// <li>
-    /// <p><code>attachment.instance-owner-id</code> - The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
+    /// <p><code>attachment.instance-id</code> – The ID of the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>attachment.status</code> - The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
+    /// <p><code>attachment.instance-owner-id</code> – The ID of the Amazon Web Services account that owns the instance to which the secondary interface is attached.</p></li>
     /// <li>
-    /// <p><code>private-ipv4-addresses.private-ip-address</code> - The private IPv4 address associated with the secondary interface.</p></li>
+    /// <p><code>attachment.status</code> – The attachment status (<code>attaching</code> | <code>attached</code> | <code>detaching</code> | <code>detached</code>).</p></li>
     /// <li>
-    /// <p><code>owner-id</code> - The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
+    /// <p><code>ipv6-addresses.ipv6-address</code> – An IPv6 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-arn</code> - The ARN of the secondary interface.</p></li>
+    /// <p><code>private-ipv4-addresses.private-ip-address</code> – The private IPv4 address associated with the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-id</code> - The ID of the secondary interface.</p></li>
+    /// <p><code>owner-id</code> – The ID of the Amazon Web Services account that owns the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-interface-type</code> - The type of secondary interface (<code>secondary</code>).</p></li>
+    /// <p><code>secondary-interface-arn</code> – The ARN of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-id</code> - The ID of the secondary network.</p></li>
+    /// <p><code>secondary-interface-id</code> – The ID of the secondary interface.</p></li>
     /// <li>
-    /// <p><code>secondary-network-type</code> - The type of the secondary network (<code>rdma</code>).</p></li>
+    /// <p><code>secondary-interface-type</code> – The type of secondary interface (<code>secondary</code>).</p></li>
     /// <li>
-    /// <p><code>secondary-subnet-id</code> - The ID of the secondary subnet.</p></li>
+    /// <p><code>secondary-network-id</code> – The ID of the secondary network.</p></li>
     /// <li>
-    /// <p><code>status</code> - The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
+    /// <p><code>secondary-network-type</code> – The type of the secondary network (<code>rdma</code> | <code>virtual-edge</code>).</p></li>
+    /// <li>
+    /// <p><code>secondary-subnet-id</code> – The ID of the secondary subnet.</p></li>
+    /// <li>
+    /// <p><code>status</code> – The status of the secondary interface (<code>available</code> | <code>in-use</code>).</p></li>
     /// <li>
     /// <p><code>tag</code>:<key>
     /// - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key
@@ -277,7 +305,9 @@ impl DescribeSecondaryInterfacesInputBuilder {
     /// <code>TeamA</code> for the filter value.
     /// </key></p></li>
     /// <li>
-    /// <p><code>tag-key</code> - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <p><code>tag-key</code> – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.</p></li>
+    /// <li>
+    /// <p><code>vlan-mode</code> – The VLAN mode of the secondary interface (<code>access</code>).</p></li>
     /// </ul>
     pub fn get_filters(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Filter>> {
         &self.filters

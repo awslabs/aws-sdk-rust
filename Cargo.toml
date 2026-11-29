@@ -1,10 +1,10 @@
 [workspace]
 resolver = "2"
 exclude = [
-    "tests/webassembly-no-os",
     "tests/no-default-features",
-    "tests/telemetry",
-    "tests/webassembly-wstd"
+    "tests/webassembly-no-os",
+    "tests/webassembly-wstd",
+    "tests/telemetry"
 ]
 members = [
     "sdk/abusesignal",
@@ -27,6 +27,7 @@ members = [
     "sdk/apigatewayv2",
     "sdk/apiportal",
     "sdk/appconfig",
+    "sdk/appconfigcloudextension",
     "sdk/appconfigdata",
     "sdk/appfabric",
     "sdk/appflow",
@@ -37,6 +38,7 @@ members = [
     "sdk/applicationinsights",
     "sdk/applicationsignals",
     "sdk/appmesh",
+    "sdk/appmonetization",
     "sdk/apprunner",
     "sdk/appstream",
     "sdk/appsync",
@@ -79,6 +81,7 @@ members = [
     "sdk/aws-types",
     "sdk/b2bi",
     "sdk/backup",
+    "sdk/backupexternal",
     "sdk/backupgateway",
     "sdk/backupsearch",
     "sdk/batch",
@@ -110,6 +113,7 @@ members = [
     "sdk/cloud9",
     "sdk/cloudcontrol",
     "sdk/clouddirectory",
+    "sdk/cloudextensions",
     "sdk/cloudformation",
     "sdk/cloudfront",
     "sdk/cloudfrontkeyvaluestore",
@@ -157,6 +161,8 @@ members = [
     "sdk/costandusagereport",
     "sdk/costexplorer",
     "sdk/costoptimizationhub",
+    "sdk/credentialbroker",
+    "sdk/credentialbrokercontrol",
     "sdk/customerprofiles",
     "sdk/databasemigration",
     "sdk/databrew",

@@ -5,11 +5,27 @@ pub use crate::types::error::_invalid_request_exception::InvalidRequestException
 
 pub use crate::types::error::_internal_server_error::InternalServerError;
 
+pub use crate::types::error::_access_denied_exception::AccessDeniedException;
+
+pub use crate::types::error::_throttling_exception::ThrottlingException;
+
+pub use crate::types::error::_validation_exception::ValidationException;
+
+pub use crate::types::error::_conflict_exception::ConflictException;
+
+mod _access_denied_exception;
+
+mod _conflict_exception;
+
 mod _internal_server_error;
 
 mod _internal_server_exception;
 
 mod _invalid_request_exception;
+
+mod _throttling_exception;
+
+mod _validation_exception;
 
 /// Builders
 pub mod builders;

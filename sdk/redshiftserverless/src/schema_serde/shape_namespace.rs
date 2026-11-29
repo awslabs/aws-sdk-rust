@@ -182,6 +182,16 @@ static NAMESPACE_MEMBER_S3_TABLE_PUBLISH_STATUS: ::aws_smithy_schema::Schema<'st
     "s3TablePublishStatus",
     15,
 );
+static NAMESPACE_MEMBER_IDENTITY_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.redshiftserverless#Namespace$identityConfiguration",
+        "com.amazonaws.redshiftserverless",
+        "Namespace",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "identityConfiguration",
+    16,
+);
 static NAMESPACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.redshiftserverless#Namespace",
@@ -206,6 +216,7 @@ static NAMESPACE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sch
         &NAMESPACE_MEMBER_LAKEHOUSE_REGISTRATION_STATUS,
         &NAMESPACE_MEMBER_CATALOG_ARN,
         &NAMESPACE_MEMBER_S3_TABLE_PUBLISH_STATUS,
+        &NAMESPACE_MEMBER_IDENTITY_CONFIGURATION,
     ],
 );
 impl crate::types::Namespace {
@@ -285,6 +296,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Namespace 
         }
         if let Some(ref val) = self.s3_table_publish_status {
             ser.write_struct(&NAMESPACE_MEMBER_S3_TABLE_PUBLISH_STATUS, val)?;
+        }
+        if let Some(ref val) = self.identity_configuration {
+            ser.write_struct(&NAMESPACE_MEMBER_IDENTITY_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -422,6 +436,13 @@ impl crate::types::builders::NamespaceBuilder {
                         deser.read_null()?;
                     } else {
                         self.s3_table_publish_status = Some(crate::types::S3TablePublishStatus::deserialize(deser)?);
+                    }
+                }
+                Some(16) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.identity_configuration = Some(crate::types::IdentityConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

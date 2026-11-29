@@ -213,6 +213,12 @@ mod create_site;
 
 mod create_site_to_site_vpn_attachment;
 
+mod create_sse_connect;
+
+mod create_sse_connect_attachment;
+
+mod create_sse_connect_transit_gateway_attachment;
+
 mod create_transit_gateway_peering;
 
 mod create_transit_gateway_route_table_attachment;
@@ -271,6 +277,10 @@ mod delete_peering;
 mod delete_resource_policy;
 
 mod delete_site;
+
+mod delete_sse_connect;
+
+mod delete_sse_connect_transit_gateway_attachment;
 
 mod deregister_transit_gateway;
 
@@ -338,6 +348,14 @@ mod get_site_to_site_vpn_attachment;
 
 mod get_sites;
 
+mod get_sse_connect;
+
+mod get_sse_connect_attachment;
+
+mod get_sse_connect_routes;
+
+mod get_sse_connect_transit_gateway_attachment;
+
 mod get_transit_gateway_connect_peer_associations;
 
 mod get_transit_gateway_peering;
@@ -375,6 +393,12 @@ mod list_core_networks;
 mod list_organization_service_access_status;
 
 mod list_peerings;
+
+mod list_sse_connect_transit_gateway_attachments;
+
+mod list_sse_connects;
+
+mod list_sse_regions;
 
 mod list_tags_for_resource;
 
@@ -419,5 +443,7 @@ mod update_link;
 mod update_network_resource_metadata;
 
 mod update_site;
+
+mod update_sse_connect;
 
 mod update_vpc_attachment;

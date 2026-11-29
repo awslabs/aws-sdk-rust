@@ -14,7 +14,7 @@ pub struct CreateMountTargetOutput {
     pub subnet_id: ::std::string::String,
     /// <p>Lifecycle state of the mount target.</p>
     pub life_cycle_state: crate::types::LifeCycleState,
-    /// <p>Address at which the file system can be mounted by using the mount target.</p>
+    /// <p>The IPv4 address for the mount target.</p>
     pub ip_address: ::std::option::Option<::std::string::String>,
     /// <p>The IPv6 address for the mount target.</p>
     pub ipv6_address: ::std::option::Option<::std::string::String>,
@@ -26,6 +26,8 @@ pub struct CreateMountTargetOutput {
     pub availability_zone_name: ::std::option::Option<::std::string::String>,
     /// <p>The virtual private cloud (VPC) ID that the mount target is configured in.</p>
     pub vpc_id: ::std::option::Option<::std::string::String>,
+    /// <p>Message that provides details about the current lifecycle state of the mount target, such as the reason a mount target is in the <code>error</code> state. This field is returned only when a message is available.</p>
+    pub status_message: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl CreateMountTargetOutput {
@@ -52,7 +54,7 @@ impl CreateMountTargetOutput {
     pub fn life_cycle_state(&self) -> &crate::types::LifeCycleState {
         &self.life_cycle_state
     }
-    /// <p>Address at which the file system can be mounted by using the mount target.</p>
+    /// <p>The IPv4 address for the mount target.</p>
     pub fn ip_address(&self) -> ::std::option::Option<&str> {
         self.ip_address.as_deref()
     }
@@ -75,6 +77,10 @@ impl CreateMountTargetOutput {
     /// <p>The virtual private cloud (VPC) ID that the mount target is configured in.</p>
     pub fn vpc_id(&self) -> ::std::option::Option<&str> {
         self.vpc_id.as_deref()
+    }
+    /// <p>Message that provides details about the current lifecycle state of the mount target, such as the reason a mount target is in the <code>error</code> state. This field is returned only when a message is available.</p>
+    pub fn status_message(&self) -> ::std::option::Option<&str> {
+        self.status_message.as_deref()
     }
 }
 impl ::aws_types::request_id::RequestId for CreateMountTargetOutput {
@@ -104,6 +110,7 @@ pub struct CreateMountTargetOutputBuilder {
     pub(crate) availability_zone_id: ::std::option::Option<::std::string::String>,
     pub(crate) availability_zone_name: ::std::option::Option<::std::string::String>,
     pub(crate) vpc_id: ::std::option::Option<::std::string::String>,
+    pub(crate) status_message: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl CreateMountTargetOutputBuilder {
@@ -181,17 +188,17 @@ impl CreateMountTargetOutputBuilder {
     pub fn get_life_cycle_state(&self) -> &::std::option::Option<crate::types::LifeCycleState> {
         &self.life_cycle_state
     }
-    /// <p>Address at which the file system can be mounted by using the mount target.</p>
+    /// <p>The IPv4 address for the mount target.</p>
     pub fn ip_address(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.ip_address = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Address at which the file system can be mounted by using the mount target.</p>
+    /// <p>The IPv4 address for the mount target.</p>
     pub fn set_ip_address(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.ip_address = input;
         self
     }
-    /// <p>Address at which the file system can be mounted by using the mount target.</p>
+    /// <p>The IPv4 address for the mount target.</p>
     pub fn get_ip_address(&self) -> &::std::option::Option<::std::string::String> {
         &self.ip_address
     }
@@ -265,6 +272,20 @@ impl CreateMountTargetOutputBuilder {
     pub fn get_vpc_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.vpc_id
     }
+    /// <p>Message that provides details about the current lifecycle state of the mount target, such as the reason a mount target is in the <code>error</code> state. This field is returned only when a message is available.</p>
+    pub fn status_message(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.status_message = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>Message that provides details about the current lifecycle state of the mount target, such as the reason a mount target is in the <code>error</code> state. This field is returned only when a message is available.</p>
+    pub fn set_status_message(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.status_message = input;
+        self
+    }
+    /// <p>Message that provides details about the current lifecycle state of the mount target, such as the reason a mount target is in the <code>error</code> state. This field is returned only when a message is available.</p>
+    pub fn get_status_message(&self) -> &::std::option::Option<::std::string::String> {
+        &self.status_message
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -315,6 +336,7 @@ impl CreateMountTargetOutputBuilder {
             availability_zone_id: self.availability_zone_id,
             availability_zone_name: self.availability_zone_name,
             vpc_id: self.vpc_id,
+            status_message: self.status_message,
             _request_id: self._request_id,
         })
     }

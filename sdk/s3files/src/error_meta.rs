@@ -124,6 +124,34 @@ impl From<crate::operation::create_file_system::CreateFileSystemError> for Error
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_mount_session::CreateMountSessionError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_mount_session::CreateMountSessionError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_mount_session::CreateMountSessionError> for Error {
+    fn from(err: crate::operation::create_mount_session::CreateMountSessionError) -> Self {
+        match err {
+            crate::operation::create_mount_session::CreateMountSessionError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_mount_session::CreateMountSessionError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_mount_session::CreateMountSessionError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_mount_session::CreateMountSessionError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_mount_session::CreateMountSessionError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_mount_session::CreateMountSessionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_mount_target::CreateMountTargetError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,

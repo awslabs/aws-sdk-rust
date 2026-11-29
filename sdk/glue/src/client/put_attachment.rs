@@ -15,6 +15,7 @@ impl super::Client {
     ///   - [`iterable_form_name(Option<String>)`](crate::operation::put_attachment::PutAttachmentOutput::iterable_form_name): <p>The name of the iterable form, if the attachment targets an item.</p>
     ///   - [`item_id(Option<String>)`](crate::operation::put_attachment::PutAttachmentOutput::item_id): <p>The identifier of the item within the iterable form, if applicable.</p>
     ///   - [`attachment_name(Option<String>)`](crate::operation::put_attachment::PutAttachmentOutput::attachment_name): <p>The name of the attachment.</p>
+    ///   - [`content(Option<String>)`](crate::operation::put_attachment::PutAttachmentOutput::content): <p>The JSON content of the form that was attached.</p>
     ///   - [`form_type_id(Option<String>)`](crate::operation::put_attachment::PutAttachmentOutput::form_type_id): <p>The identifier of the form type for this attachment.</p>
     /// - On failure, responds with [`SdkError<PutAttachmentError>`](crate::operation::put_attachment::PutAttachmentError)
     pub fn put_attachment(&self) -> crate::operation::put_attachment::builders::PutAttachmentFluentBuilder {

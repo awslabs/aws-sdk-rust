@@ -18,6 +18,7 @@
 ///     IpamPoolAllocationResourceType::Eip => { /* ... */ },
 ///     IpamPoolAllocationResourceType::IpamPool => { /* ... */ },
 ///     IpamPoolAllocationResourceType::Subnet => { /* ... */ },
+///     IpamPoolAllocationResourceType::VirtualEdgeNetworkGatewayAllowedAdvertisement => { /* ... */ },
 ///     IpamPoolAllocationResourceType::Vpc => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -60,6 +61,8 @@ pub enum IpamPoolAllocationResourceType {
     #[allow(missing_docs)] // documentation missing in model
     Subnet,
     #[allow(missing_docs)] // documentation missing in model
+    VirtualEdgeNetworkGatewayAllowedAdvertisement,
+    #[allow(missing_docs)] // documentation missing in model
     Vpc,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -74,6 +77,7 @@ impl ::std::convert::From<&str> for IpamPoolAllocationResourceType {
             "eip" => IpamPoolAllocationResourceType::Eip,
             "ipam-pool" => IpamPoolAllocationResourceType::IpamPool,
             "subnet" => IpamPoolAllocationResourceType::Subnet,
+            "virtual-edge-network-gateway-allowed-advertisement" => IpamPoolAllocationResourceType::VirtualEdgeNetworkGatewayAllowedAdvertisement,
             "vpc" => IpamPoolAllocationResourceType::Vpc,
             other => IpamPoolAllocationResourceType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -96,13 +100,23 @@ impl IpamPoolAllocationResourceType {
             IpamPoolAllocationResourceType::Eip => "eip",
             IpamPoolAllocationResourceType::IpamPool => "ipam-pool",
             IpamPoolAllocationResourceType::Subnet => "subnet",
+            IpamPoolAllocationResourceType::VirtualEdgeNetworkGatewayAllowedAdvertisement => "virtual-edge-network-gateway-allowed-advertisement",
             IpamPoolAllocationResourceType::Vpc => "vpc",
             IpamPoolAllocationResourceType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["anycast-ip-list", "custom", "ec2-public-ipv4-pool", "eip", "ipam-pool", "subnet", "vpc"]
+        &[
+            "anycast-ip-list",
+            "custom",
+            "ec2-public-ipv4-pool",
+            "eip",
+            "ipam-pool",
+            "subnet",
+            "virtual-edge-network-gateway-allowed-advertisement",
+            "vpc",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for IpamPoolAllocationResourceType {
@@ -131,6 +145,9 @@ impl ::std::fmt::Display for IpamPoolAllocationResourceType {
             IpamPoolAllocationResourceType::Eip => write!(f, "eip"),
             IpamPoolAllocationResourceType::IpamPool => write!(f, "ipam-pool"),
             IpamPoolAllocationResourceType::Subnet => write!(f, "subnet"),
+            IpamPoolAllocationResourceType::VirtualEdgeNetworkGatewayAllowedAdvertisement => {
+                write!(f, "virtual-edge-network-gateway-allowed-advertisement")
+            }
             IpamPoolAllocationResourceType::Vpc => write!(f, "vpc"),
             IpamPoolAllocationResourceType::Unknown(value) => write!(f, "{value}"),
         }

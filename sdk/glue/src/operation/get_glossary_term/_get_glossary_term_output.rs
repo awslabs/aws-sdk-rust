@@ -13,6 +13,10 @@ pub struct GetGlossaryTermOutput {
     pub short_description: ::std::option::Option<::std::string::String>,
     /// <p>The long description of the glossary term.</p>
     pub long_description: ::std::option::Option<::std::string::String>,
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     _request_id: Option<String>,
 }
 impl GetGlossaryTermOutput {
@@ -36,6 +40,14 @@ impl GetGlossaryTermOutput {
     pub fn long_description(&self) -> ::std::option::Option<&str> {
         self.long_description.as_deref()
     }
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.created_at.as_ref()
+    }
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub fn updated_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.updated_at.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetGlossaryTermOutput {
     fn request_id(&self) -> Option<&str> {
@@ -58,6 +70,8 @@ pub struct GetGlossaryTermOutputBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) short_description: ::std::option::Option<::std::string::String>,
     pub(crate) long_description: ::std::option::Option<::std::string::String>,
+    pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     _request_id: Option<String>,
 }
 impl GetGlossaryTermOutputBuilder {
@@ -131,6 +145,34 @@ impl GetGlossaryTermOutputBuilder {
     pub fn get_long_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.long_description
     }
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.created_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub fn set_created_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.created_at = input;
+        self
+    }
+    /// <p>The timestamp at which the glossary term was created.</p>
+    pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.created_at
+    }
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub fn updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.updated_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub fn set_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.updated_at = input;
+        self
+    }
+    /// <p>The timestamp at which the glossary term was last updated.</p>
+    pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.updated_at
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -148,6 +190,8 @@ impl GetGlossaryTermOutputBuilder {
             name: self.name,
             short_description: self.short_description,
             long_description: self.long_description,
+            created_at: self.created_at,
+            updated_at: self.updated_at,
             _request_id: self._request_id,
         }
     }

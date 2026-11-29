@@ -34,7 +34,8 @@ pub struct ModifyClusterInput {
     /// <p>A list of virtual private cloud (VPC) security groups to be associated with the cluster. This change is asynchronously applied as soon as possible.</p>
     pub vpc_security_group_ids: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response.</p>
-    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p><note>
+    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p>
+    /// <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.</p><note>
     /// <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p>
     /// </note>
     /// <p>Default: Uses existing setting.</p>
@@ -141,6 +142,8 @@ pub struct ModifyClusterInput {
     /// <p>If <code>true</code>, allocates additional compute resources for running automatic optimization operations.</p>
     /// <p>Default: false</p>
     pub extra_compute_for_automatic_optimization: ::std::option::Option<bool>,
+    /// <p>The identity configuration for the cluster.</p>
+    pub identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl ModifyClusterInput {
     /// <p>The unique identifier of the cluster to be modified.</p>
@@ -189,7 +192,8 @@ impl ModifyClusterInput {
         self.vpc_security_group_ids.as_deref().unwrap_or_default()
     }
     /// <p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response.</p>
-    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p><note>
+    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p>
+    /// <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.</p><note>
     /// <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p>
     /// </note>
     /// <p>Default: Uses existing setting.</p>
@@ -344,6 +348,10 @@ impl ModifyClusterInput {
     pub fn extra_compute_for_automatic_optimization(&self) -> ::std::option::Option<bool> {
         self.extra_compute_for_automatic_optimization
     }
+    /// <p>The identity configuration for the cluster.</p>
+    pub fn identity_configuration(&self) -> ::std::option::Option<&crate::types::IdentityConfiguration> {
+        self.identity_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for ModifyClusterInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -378,6 +386,7 @@ impl ::std::fmt::Debug for ModifyClusterInput {
         formatter.field("ip_address_type", &self.ip_address_type);
         formatter.field("multi_az", &self.multi_az);
         formatter.field("extra_compute_for_automatic_optimization", &self.extra_compute_for_automatic_optimization);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }
@@ -422,6 +431,7 @@ pub struct ModifyClusterInputBuilder {
     pub(crate) ip_address_type: ::std::option::Option<::std::string::String>,
     pub(crate) multi_az: ::std::option::Option<bool>,
     pub(crate) extra_compute_for_automatic_optimization: ::std::option::Option<bool>,
+    pub(crate) identity_configuration: ::std::option::Option<crate::types::IdentityConfiguration>,
 }
 impl ModifyClusterInputBuilder {
     /// <p>The unique identifier of the cluster to be modified.</p>
@@ -573,7 +583,8 @@ impl ModifyClusterInputBuilder {
         &self.vpc_security_group_ids
     }
     /// <p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response.</p>
-    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p><note>
+    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p>
+    /// <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.</p><note>
     /// <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p>
     /// </note>
     /// <p>Default: Uses existing setting.</p>
@@ -595,7 +606,8 @@ impl ModifyClusterInputBuilder {
         self
     }
     /// <p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response.</p>
-    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p><note>
+    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p>
+    /// <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.</p><note>
     /// <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p>
     /// </note>
     /// <p>Default: Uses existing setting.</p>
@@ -617,7 +629,8 @@ impl ModifyClusterInputBuilder {
         self
     }
     /// <p>The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the <code>MasterUserPassword</code> element exists in the <code>PendingModifiedValues</code> element of the operation response.</p>
-    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p><note>
+    /// <p>You can't use <code>MasterUserPassword</code> if <code>ManageMasterPassword</code> is <code>true</code>.</p>
+    /// <p>If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.</p><note>
     /// <p>Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.</p>
     /// </note>
     /// <p>Default: Uses existing setting.</p>
@@ -1088,6 +1101,20 @@ impl ModifyClusterInputBuilder {
     pub fn get_extra_compute_for_automatic_optimization(&self) -> &::std::option::Option<bool> {
         &self.extra_compute_for_automatic_optimization
     }
+    /// <p>The identity configuration for the cluster.</p>
+    pub fn identity_configuration(mut self, input: crate::types::IdentityConfiguration) -> Self {
+        self.identity_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The identity configuration for the cluster.</p>
+    pub fn set_identity_configuration(mut self, input: ::std::option::Option<crate::types::IdentityConfiguration>) -> Self {
+        self.identity_configuration = input;
+        self
+    }
+    /// <p>The identity configuration for the cluster.</p>
+    pub fn get_identity_configuration(&self) -> &::std::option::Option<crate::types::IdentityConfiguration> {
+        &self.identity_configuration
+    }
     /// Consumes the builder and constructs a [`ModifyClusterInput`](crate::operation::modify_cluster::ModifyClusterInput).
     pub fn build(
         self,
@@ -1123,6 +1150,7 @@ impl ModifyClusterInputBuilder {
             ip_address_type: self.ip_address_type,
             multi_az: self.multi_az,
             extra_compute_for_automatic_optimization: self.extra_compute_for_automatic_optimization,
+            identity_configuration: self.identity_configuration,
         })
     }
 }
@@ -1159,6 +1187,7 @@ impl ::std::fmt::Debug for ModifyClusterInputBuilder {
         formatter.field("ip_address_type", &self.ip_address_type);
         formatter.field("multi_az", &self.multi_az);
         formatter.field("extra_compute_for_automatic_optimization", &self.extra_compute_for_automatic_optimization);
+        formatter.field("identity_configuration", &self.identity_configuration);
         formatter.finish()
     }
 }

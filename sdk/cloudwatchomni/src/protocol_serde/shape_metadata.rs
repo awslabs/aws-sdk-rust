@@ -43,6 +43,14 @@ pub(crate) fn de_metadata(
                     )?)),
                 )
             })?,
+            "profiles" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(
+                    builder.set_profiles(Some(crate::protocol_serde::shape_profile_metadata_list::de_profile_metadata_list(
+                        decoder,
+                        depth + 1,
+                    )?)),
+                )
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

@@ -35,7 +35,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-cloudwatchomni = "1.14.0"
+//! aws-sdk-cloudwatchomni = "1.15.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -152,14 +152,14 @@ pub use config::Config;
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`CreateAccessGrant`](crate::operation::create_access_grant) operation has
-/// a [`Client::create_access_grant`], function which returns a builder for that operation.
+/// For example, the [`BatchGetOmniSloReport`](crate::operation::batch_get_omni_slo_report) operation has
+/// a [`Client::batch_get_omni_slo_report`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.create_access_grant()
-///     .domain_id("example")
+/// let result = client.batch_get_omni_slo_report()
+///     .space_id("example")
 ///     .send()
 ///     .await;
 /// ```

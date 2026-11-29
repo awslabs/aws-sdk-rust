@@ -152,6 +152,16 @@ static CREATENAMESPACEINPUT_MEMBER_REDSHIFT_IDC_APPLICATION_ARN: ::aws_smithy_sc
     "redshiftIdcApplicationArn",
     11,
 );
+static CREATENAMESPACEINPUT_MEMBER_IDENTITY_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.redshiftserverless.synthetic#CreateNamespaceInput$identityConfiguration",
+        "com.amazonaws.redshiftserverless.synthetic",
+        "CreateNamespaceInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "identityConfiguration",
+    12,
+);
 static CREATENAMESPACEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.redshiftserverless.synthetic#CreateNamespaceInput",
@@ -172,6 +182,7 @@ static CREATENAMESPACEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &CREATENAMESPACEINPUT_MEMBER_MANAGE_ADMIN_PASSWORD,
         &CREATENAMESPACEINPUT_MEMBER_ADMIN_PASSWORD_SECRET_KMS_KEY_ID,
         &CREATENAMESPACEINPUT_MEMBER_REDSHIFT_IDC_APPLICATION_ARN,
+        &CREATENAMESPACEINPUT_MEMBER_IDENTITY_CONFIGURATION,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -249,6 +260,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.redshift_idc_application_arn {
             ser.write_string(&CREATENAMESPACEINPUT_MEMBER_REDSHIFT_IDC_APPLICATION_ARN, val)?;
+        }
+        if let Some(ref val) = self.identity_configuration {
+            ser.write_struct(&CREATENAMESPACEINPUT_MEMBER_IDENTITY_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -365,6 +379,13 @@ impl crate::operation::create_namespace::builders::CreateNamespaceInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.redshift_idc_application_arn = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.identity_configuration = Some(crate::types::IdentityConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

@@ -136,6 +136,20 @@ impl CreateSpaceFluentBuilder {
     pub fn get_domain_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_domain_id()
     }
+    /// Identity Center settings for this space. Omit to use the space's Region.
+    pub fn identity_center_configuration(mut self, input: crate::types::SpaceIdentityCenterConfiguration) -> Self {
+        self.inner = self.inner.identity_center_configuration(input);
+        self
+    }
+    /// Identity Center settings for this space. Omit to use the space's Region.
+    pub fn set_identity_center_configuration(mut self, input: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>) -> Self {
+        self.inner = self.inner.set_identity_center_configuration(input);
+        self
+    }
+    /// Identity Center settings for this space. Omit to use the space's Region.
+    pub fn get_identity_center_configuration(&self) -> &::std::option::Option<crate::types::SpaceIdentityCenterConfiguration> {
+        self.inner.get_identity_center_configuration()
+    }
     /// The ARN of the IAM role used for data access. The role must be in the caller's account.
     pub fn data_access_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.data_access_role_arn(input.into());

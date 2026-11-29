@@ -31,7 +31,7 @@ impl crate::operation::delete_mount_target::builders::DeleteMountTargetInputBuil
 /// </ul><note>
 /// <p>The <code>DeleteMountTarget</code> call returns while the mount target state is still <code>deleting</code>. You can check the mount target deletion by calling the <code>DescribeMountTargets</code> operation, which returns a list of mount target descriptions for the given file system.</p>
 /// </note>
-/// <p>The operation also requires permissions for the following Amazon EC2 action on the mount target's network interface:</p>
+/// <p>Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon EFS service-linked role</a>, which performs this action on your behalf by default, this operation also requires permissions for the following Amazon EC2 action on the mount target's network interface:</p>
 /// <ul>
 /// <li>
 /// <p><code>ec2:DeleteNetworkInterface</code></p></li>

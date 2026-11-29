@@ -5,6 +5,8 @@
 pub struct UpdateSpaceInput {
     /// The unique ID of the space to update.
     pub space_id: ::std::option::Option<::std::string::String>,
+    /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+    pub identity_center_configuration: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>,
     /// A new name for the space. Omit to leave unchanged. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
     pub name: ::std::option::Option<::std::string::String>,
     /// The ARN of the IAM role used by AgentCore online evaluation. Must be in the caller's account. Omit if the space does not use AgentCore online evaluation.
@@ -16,6 +18,10 @@ impl UpdateSpaceInput {
     /// The unique ID of the space to update.
     pub fn space_id(&self) -> ::std::option::Option<&str> {
         self.space_id.as_deref()
+    }
+    /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+    pub fn identity_center_configuration(&self) -> ::std::option::Option<&crate::types::SpaceIdentityCenterConfiguration> {
+        self.identity_center_configuration.as_ref()
     }
     /// A new name for the space. Omit to leave unchanged. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
     pub fn name(&self) -> ::std::option::Option<&str> {
@@ -42,6 +48,7 @@ impl UpdateSpaceInput {
 #[non_exhaustive]
 pub struct UpdateSpaceInputBuilder {
     pub(crate) space_id: ::std::option::Option<::std::string::String>,
+    pub(crate) identity_center_configuration: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) agent_core_evaluation_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) encryption_configuration: ::std::option::Option<crate::types::EncryptionConfiguration>,
@@ -61,6 +68,20 @@ impl UpdateSpaceInputBuilder {
     /// The unique ID of the space to update.
     pub fn get_space_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.space_id
+    }
+    /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+    pub fn identity_center_configuration(mut self, input: crate::types::SpaceIdentityCenterConfiguration) -> Self {
+        self.identity_center_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+    pub fn set_identity_center_configuration(mut self, input: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>) -> Self {
+        self.identity_center_configuration = input;
+        self
+    }
+    /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+    pub fn get_identity_center_configuration(&self) -> &::std::option::Option<crate::types::SpaceIdentityCenterConfiguration> {
+        &self.identity_center_configuration
     }
     /// A new name for the space. Omit to leave unchanged. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -108,6 +129,7 @@ impl UpdateSpaceInputBuilder {
     pub fn build(self) -> ::std::result::Result<crate::operation::update_space::UpdateSpaceInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::update_space::UpdateSpaceInput {
             space_id: self.space_id,
+            identity_center_configuration: self.identity_center_configuration,
             name: self.name,
             agent_core_evaluation_role_arn: self.agent_core_evaluation_role_arn,
             encryption_configuration: self.encryption_configuration,

@@ -7,6 +7,10 @@ pub fn ser_identity_center_configuration(
     if let Some(var_1) = &input.identity_center_instance_arn {
         encoder.str("identityCenterInstanceArn").str(var_1.as_str());
     }
+    if let Some(var_2) = &input.cross_region_configuration {
+        encoder.str("crossRegionConfiguration");
+        crate::protocol_serde::shape_identity_center_cross_region_configuration::ser_identity_center_cross_region_configuration(encoder, var_2)?;
+    }
     encoder.end();
     Ok(())
 }
@@ -30,6 +34,14 @@ pub(crate) fn de_identity_center_configuration(
         builder = match decoder.str()?.as_ref() {
             "identityCenterInstanceArn" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                 Ok(builder.set_identity_center_instance_arn(Some(decoder.string()?)))
+            })?,
+            "crossRegionConfiguration" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_cross_region_configuration(Some(
+                    crate::protocol_serde::shape_identity_center_cross_region_configuration::de_identity_center_cross_region_configuration(
+                        decoder,
+                        depth + 1,
+                    )?,
+                )))
             })?,
             _ => {
                 decoder.skip()?;

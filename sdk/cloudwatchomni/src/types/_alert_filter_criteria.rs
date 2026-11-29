@@ -14,6 +14,8 @@ pub struct AlertFilterCriteria {
     pub state_value: ::std::option::Option<::std::vec::Vec<crate::types::AlertState>>,
     /// Filter to alerts by whether notifications are enabled.
     pub notifications_enabled: ::std::option::Option<bool>,
+    /// Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the {@code names}, {@code namePrefix}, {@code ids} exclusion.
+    pub slo_ids: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl AlertFilterCriteria {
     /// Filter to alerts whose name exactly matches any entry (OR semantics). Mutually exclusive with {@code namePrefix} and {@code ids}.
@@ -42,6 +44,12 @@ impl AlertFilterCriteria {
     pub fn notifications_enabled(&self) -> ::std::option::Option<bool> {
         self.notifications_enabled
     }
+    /// Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the {@code names}, {@code namePrefix}, {@code ids} exclusion.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.slo_ids.is_none()`.
+    pub fn slo_ids(&self) -> &[::std::string::String] {
+        self.slo_ids.as_deref().unwrap_or_default()
+    }
 }
 impl AlertFilterCriteria {
     /// Creates a new builder-style object to manufacture [`AlertFilterCriteria`](crate::types::AlertFilterCriteria).
@@ -59,6 +67,7 @@ pub struct AlertFilterCriteriaBuilder {
     pub(crate) ids: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) state_value: ::std::option::Option<::std::vec::Vec<crate::types::AlertState>>,
     pub(crate) notifications_enabled: ::std::option::Option<bool>,
+    pub(crate) slo_ids: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl AlertFilterCriteriaBuilder {
     /// Appends an item to `names`.
@@ -149,6 +158,26 @@ impl AlertFilterCriteriaBuilder {
     pub fn get_notifications_enabled(&self) -> &::std::option::Option<bool> {
         &self.notifications_enabled
     }
+    /// Appends an item to `slo_ids`.
+    ///
+    /// To override the contents of this collection use [`set_slo_ids`](Self::set_slo_ids).
+    ///
+    /// Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the {@code names}, {@code namePrefix}, {@code ids} exclusion.
+    pub fn slo_ids(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.slo_ids.unwrap_or_default();
+        v.push(input.into());
+        self.slo_ids = ::std::option::Option::Some(v);
+        self
+    }
+    /// Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the {@code names}, {@code namePrefix}, {@code ids} exclusion.
+    pub fn set_slo_ids(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.slo_ids = input;
+        self
+    }
+    /// Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the {@code names}, {@code namePrefix}, {@code ids} exclusion.
+    pub fn get_slo_ids(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.slo_ids
+    }
     /// Consumes the builder and constructs a [`AlertFilterCriteria`](crate::types::AlertFilterCriteria).
     pub fn build(self) -> crate::types::AlertFilterCriteria {
         crate::types::AlertFilterCriteria {
@@ -157,6 +186,7 @@ impl AlertFilterCriteriaBuilder {
             ids: self.ids,
             state_value: self.state_value,
             notifications_enabled: self.notifications_enabled,
+            slo_ids: self.slo_ids,
         }
     }
 }

@@ -9,6 +9,10 @@ pub struct PutDataCatalogExportConfigurationInput {
     pub s3_tables_configuration: ::std::option::Option<crate::types::S3TablesConfiguration>,
     /// <p>The export setting for asset metadata. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting asset metadata to S3 Tables, or to <code>DISABLED</code> to stop exporting.</p>
     pub assets: ::std::option::Option<crate::types::AssetsExport>,
+    /// <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
+    pub lineage: ::std::option::Option<crate::types::LineageExport>,
+    /// <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
+    pub data_quality: ::std::option::Option<crate::types::DataQualityExport>,
 }
 impl PutDataCatalogExportConfigurationInput {
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
@@ -22,6 +26,14 @@ impl PutDataCatalogExportConfigurationInput {
     /// <p>The export setting for asset metadata. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting asset metadata to S3 Tables, or to <code>DISABLED</code> to stop exporting.</p>
     pub fn assets(&self) -> ::std::option::Option<&crate::types::AssetsExport> {
         self.assets.as_ref()
+    }
+    /// <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
+    pub fn lineage(&self) -> ::std::option::Option<&crate::types::LineageExport> {
+        self.lineage.as_ref()
+    }
+    /// <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
+    pub fn data_quality(&self) -> ::std::option::Option<&crate::types::DataQualityExport> {
+        self.data_quality.as_ref()
     }
 }
 impl PutDataCatalogExportConfigurationInput {
@@ -38,6 +50,8 @@ pub struct PutDataCatalogExportConfigurationInputBuilder {
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
     pub(crate) s3_tables_configuration: ::std::option::Option<crate::types::S3TablesConfiguration>,
     pub(crate) assets: ::std::option::Option<crate::types::AssetsExport>,
+    pub(crate) lineage: ::std::option::Option<crate::types::LineageExport>,
+    pub(crate) data_quality: ::std::option::Option<crate::types::DataQualityExport>,
 }
 impl PutDataCatalogExportConfigurationInputBuilder {
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
@@ -82,6 +96,34 @@ impl PutDataCatalogExportConfigurationInputBuilder {
     pub fn get_assets(&self) -> &::std::option::Option<crate::types::AssetsExport> {
         &self.assets
     }
+    /// <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
+    pub fn lineage(mut self, input: crate::types::LineageExport) -> Self {
+        self.lineage = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
+    pub fn set_lineage(mut self, input: ::std::option::Option<crate::types::LineageExport>) -> Self {
+        self.lineage = input;
+        self
+    }
+    /// <p>The export setting for lineage events. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting lineage events to the <code>lineage.events</code> table in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting.</p>
+    pub fn get_lineage(&self) -> &::std::option::Option<crate::types::LineageExport> {
+        &self.lineage
+    }
+    /// <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
+    pub fn data_quality(mut self, input: crate::types::DataQualityExport) -> Self {
+        self.data_quality = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
+    pub fn set_data_quality(mut self, input: ::std::option::Option<crate::types::DataQualityExport>) -> Self {
+        self.data_quality = input;
+        self
+    }
+    /// <p>The export setting for data quality results. Set <code>S3TablesExport</code> to <code>ENABLED</code> to start exporting Glue Data Quality results to tables in the same <code>aws-catalog</code> table bucket and with the same encryption configuration as the catalog metadata export, or to <code>DISABLED</code> to stop exporting. Results produced before the export is enabled are not exported.</p>
+    pub fn get_data_quality(&self) -> &::std::option::Option<crate::types::DataQualityExport> {
+        &self.data_quality
+    }
     /// Consumes the builder and constructs a [`PutDataCatalogExportConfigurationInput`](crate::operation::put_data_catalog_export_configuration::PutDataCatalogExportConfigurationInput).
     pub fn build(
         self,
@@ -94,6 +136,8 @@ impl PutDataCatalogExportConfigurationInputBuilder {
                 client_token: self.client_token,
                 s3_tables_configuration: self.s3_tables_configuration,
                 assets: self.assets,
+                lineage: self.lineage,
+                data_quality: self.data_quality,
             },
         )
     }

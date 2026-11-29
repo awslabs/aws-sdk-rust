@@ -332,13 +332,13 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for DeleteAccount
 pub enum DeleteAccountLinkInvitationError {
     /// <p>The user is not authorized to access a resource.</p>
     AccessDeniedException(crate::types::error::AccessDeniedException),
-    /// <p>The <code>TargetAccountId</code> is already linked or invited.</p>
+    /// <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
     ConflictException(crate::types::error::ConflictException),
-    /// <p>Unexpected server error occured.</p>
+    /// <p>An unexpected server error occurred. Retry your request.</p>
     InternalServerException(crate::types::error::InternalServerException),
     /// <p>The resource could not be found.</p>
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
-    /// <p>You either haven't provided a <code>TargetAccountId</code> or are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+    /// <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
     ValidationException(crate::types::error::ValidationException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \

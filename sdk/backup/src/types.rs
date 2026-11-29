@@ -69,6 +69,8 @@ pub use crate::types::_scan_state::ScanState;
 
 pub use crate::types::_backup_plan::BackupPlan;
 
+pub use crate::types::_reports_in_s3_configuration::ReportsInS3Configuration;
+
 pub use crate::types::_restore_testing_plan_for_get::RestoreTestingPlanForGet;
 
 pub use crate::types::_restore_testing_selection_for_get::RestoreTestingSelectionForGet;
@@ -189,6 +191,8 @@ pub use crate::types::_aggregated_scan_result::AggregatedScanResult;
 
 pub use crate::types::_latest_revoke_request::LatestRevokeRequest;
 
+pub use crate::types::_local_backup_configuration::LocalBackupConfiguration;
+
 pub use crate::types::_condition_type::ConditionType;
 
 pub use crate::types::_condition_parameter::ConditionParameter;
@@ -301,6 +305,8 @@ mod _lifecycle_delete_after_event;
 
 mod _list_access_points_member;
 
+mod _local_backup_configuration;
+
 mod _malware_scanner;
 
 mod _mpa_revoke_session_status;
@@ -332,6 +338,8 @@ mod _report_job;
 mod _report_plan;
 
 mod _report_setting;
+
+mod _reports_in_s3_configuration;
 
 mod _resource_selection;
 

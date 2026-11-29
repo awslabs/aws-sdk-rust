@@ -14,3 +14,5 @@ pub use crate::types::error::_too_many_requests_exception::TooManyRequestsExcept
 pub use crate::types::error::_access_denied_exception::AccessDeniedExceptionBuilder;
 
 pub use crate::types::error::_method_not_allowed_exception::MethodNotAllowedExceptionBuilder;
+
+pub use crate::types::error::_service_unavailable_exception::ServiceUnavailableExceptionBuilder;

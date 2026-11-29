@@ -7,6 +7,8 @@ pub struct CreateSpaceInput {
     pub name: ::std::option::Option<::std::string::String>,
     /// The ID of the domain to create the space in.
     pub domain_id: ::std::option::Option<::std::string::String>,
+    /// Identity Center settings for this space. Omit to use the space's Region.
+    pub identity_center_configuration: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>,
     /// The ARN of the IAM role used for data access. The role must be in the caller's account.
     pub data_access_role_arn: ::std::option::Option<::std::string::String>,
     /// The ARN of the IAM role used by AgentCore online evaluation. Must be in the caller's account. Omit if the space does not use AgentCore online evaluation.
@@ -26,6 +28,10 @@ impl CreateSpaceInput {
     /// The ID of the domain to create the space in.
     pub fn domain_id(&self) -> ::std::option::Option<&str> {
         self.domain_id.as_deref()
+    }
+    /// Identity Center settings for this space. Omit to use the space's Region.
+    pub fn identity_center_configuration(&self) -> ::std::option::Option<&crate::types::SpaceIdentityCenterConfiguration> {
+        self.identity_center_configuration.as_ref()
     }
     /// The ARN of the IAM role used for data access. The role must be in the caller's account.
     pub fn data_access_role_arn(&self) -> ::std::option::Option<&str> {
@@ -61,6 +67,7 @@ impl CreateSpaceInput {
 pub struct CreateSpaceInputBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) domain_id: ::std::option::Option<::std::string::String>,
+    pub(crate) identity_center_configuration: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>,
     pub(crate) data_access_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) agent_core_evaluation_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) encryption_configuration: ::std::option::Option<crate::types::EncryptionConfiguration>,
@@ -97,6 +104,20 @@ impl CreateSpaceInputBuilder {
     /// The ID of the domain to create the space in.
     pub fn get_domain_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.domain_id
+    }
+    /// Identity Center settings for this space. Omit to use the space's Region.
+    pub fn identity_center_configuration(mut self, input: crate::types::SpaceIdentityCenterConfiguration) -> Self {
+        self.identity_center_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// Identity Center settings for this space. Omit to use the space's Region.
+    pub fn set_identity_center_configuration(mut self, input: ::std::option::Option<crate::types::SpaceIdentityCenterConfiguration>) -> Self {
+        self.identity_center_configuration = input;
+        self
+    }
+    /// Identity Center settings for this space. Omit to use the space's Region.
+    pub fn get_identity_center_configuration(&self) -> &::std::option::Option<crate::types::SpaceIdentityCenterConfiguration> {
+        &self.identity_center_configuration
     }
     /// The ARN of the IAM role used for data access. The role must be in the caller's account.
     /// This field is required.
@@ -180,6 +201,7 @@ impl CreateSpaceInputBuilder {
         ::std::result::Result::Ok(crate::operation::create_space::CreateSpaceInput {
             name: self.name,
             domain_id: self.domain_id,
+            identity_center_configuration: self.identity_center_configuration,
             data_access_role_arn: self.data_access_role_arn,
             agent_core_evaluation_role_arn: self.agent_core_evaluation_role_arn,
             encryption_configuration: self.encryption_configuration,

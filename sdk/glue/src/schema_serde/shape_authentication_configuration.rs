@@ -29,6 +29,17 @@ static AUTHENTICATIONCONFIGURATION_MEMBER_KMS_KEY_ARN: ::aws_smithy_schema::Sche
     "KmsKeyArn",
     2,
 );
+static AUTHENTICATIONCONFIGURATION_MEMBER_CREDENTIAL_BROKER_PROPERTIES: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.glue#AuthenticationConfiguration$CredentialBrokerProperties",
+            "com.amazonaws.glue",
+            "AuthenticationConfiguration",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "CredentialBrokerProperties",
+        3,
+    );
 static AUTHENTICATIONCONFIGURATION_MEMBER_O_AUTH2_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue#AuthenticationConfiguration$OAuth2Properties",
@@ -37,7 +48,7 @@ static AUTHENTICATIONCONFIGURATION_MEMBER_O_AUTH2_PROPERTIES: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "OAuth2Properties",
-    3,
+    4,
 );
 static AUTHENTICATIONCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -50,6 +61,7 @@ static AUTHENTICATIONCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         &AUTHENTICATIONCONFIGURATION_MEMBER_AUTHENTICATION_TYPE,
         &AUTHENTICATIONCONFIGURATION_MEMBER_SECRET_ARN,
         &AUTHENTICATIONCONFIGURATION_MEMBER_KMS_KEY_ARN,
+        &AUTHENTICATIONCONFIGURATION_MEMBER_CREDENTIAL_BROKER_PROPERTIES,
         &AUTHENTICATIONCONFIGURATION_MEMBER_O_AUTH2_PROPERTIES,
     ],
 );
@@ -75,6 +87,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Authentica
         }
         if let Some(ref val) = self.kms_key_arn {
             ser.write_string(&AUTHENTICATIONCONFIGURATION_MEMBER_KMS_KEY_ARN, val)?;
+        }
+        if let Some(ref val) = self.credential_broker_properties {
+            ser.write_struct(&AUTHENTICATIONCONFIGURATION_MEMBER_CREDENTIAL_BROKER_PROPERTIES, val)?;
         }
         if let Some(ref val) = self.o_auth2_properties {
             ser.write_struct(&AUTHENTICATIONCONFIGURATION_MEMBER_O_AUTH2_PROPERTIES, val)?;
@@ -118,6 +133,13 @@ impl crate::types::builders::AuthenticationConfigurationBuilder {
                     }
                 }
                 Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.credential_broker_properties = Some(crate::types::CredentialBrokerProperties::deserialize(deser)?);
+                    }
+                }
+                Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

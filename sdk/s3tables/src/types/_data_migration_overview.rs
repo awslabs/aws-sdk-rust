@@ -4,13 +4,13 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct DataMigrationOverview {
-    /// <p>The maintenance settings for the destination table. The migration applies them when it creates the table: snapshot management starts then, and compaction starts after you complete the migration. If you don't specify a setting, the migration uses its default: a target file size of 512 MB, the binpack compaction strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours. Unreferenced file removal follows the table bucket's configuration after you complete the migration.</p>
+    /// <p>The maintenance settings for the destination table. For when these settings take effect and their default values, see <code>MaintenanceSettings</code>.</p>
     pub maintenance_settings: ::std::option::Option<crate::types::MaintenanceSettings>,
     /// <p>The policies for source data that doesn't fit the destination schema.</p>
     pub migration_policies: ::std::option::Option<crate::types::MigrationPolicies>,
 }
 impl DataMigrationOverview {
-    /// <p>The maintenance settings for the destination table. The migration applies them when it creates the table: snapshot management starts then, and compaction starts after you complete the migration. If you don't specify a setting, the migration uses its default: a target file size of 512 MB, the binpack compaction strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours. Unreferenced file removal follows the table bucket's configuration after you complete the migration.</p>
+    /// <p>The maintenance settings for the destination table. For when these settings take effect and their default values, see <code>MaintenanceSettings</code>.</p>
     pub fn maintenance_settings(&self) -> ::std::option::Option<&crate::types::MaintenanceSettings> {
         self.maintenance_settings.as_ref()
     }
@@ -34,18 +34,18 @@ pub struct DataMigrationOverviewBuilder {
     pub(crate) migration_policies: ::std::option::Option<crate::types::MigrationPolicies>,
 }
 impl DataMigrationOverviewBuilder {
-    /// <p>The maintenance settings for the destination table. The migration applies them when it creates the table: snapshot management starts then, and compaction starts after you complete the migration. If you don't specify a setting, the migration uses its default: a target file size of 512 MB, the binpack compaction strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours. Unreferenced file removal follows the table bucket's configuration after you complete the migration.</p>
+    /// <p>The maintenance settings for the destination table. For when these settings take effect and their default values, see <code>MaintenanceSettings</code>.</p>
     /// This field is required.
     pub fn maintenance_settings(mut self, input: crate::types::MaintenanceSettings) -> Self {
         self.maintenance_settings = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The maintenance settings for the destination table. The migration applies them when it creates the table: snapshot management starts then, and compaction starts after you complete the migration. If you don't specify a setting, the migration uses its default: a target file size of 512 MB, the binpack compaction strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours. Unreferenced file removal follows the table bucket's configuration after you complete the migration.</p>
+    /// <p>The maintenance settings for the destination table. For when these settings take effect and their default values, see <code>MaintenanceSettings</code>.</p>
     pub fn set_maintenance_settings(mut self, input: ::std::option::Option<crate::types::MaintenanceSettings>) -> Self {
         self.maintenance_settings = input;
         self
     }
-    /// <p>The maintenance settings for the destination table. The migration applies them when it creates the table: snapshot management starts then, and compaction starts after you complete the migration. If you don't specify a setting, the migration uses its default: a target file size of 512 MB, the binpack compaction strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours. Unreferenced file removal follows the table bucket's configuration after you complete the migration.</p>
+    /// <p>The maintenance settings for the destination table. For when these settings take effect and their default values, see <code>MaintenanceSettings</code>.</p>
     pub fn get_maintenance_settings(&self) -> &::std::option::Option<crate::types::MaintenanceSettings> {
         &self.maintenance_settings
     }

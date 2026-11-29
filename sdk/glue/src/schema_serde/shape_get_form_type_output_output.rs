@@ -29,6 +29,16 @@ static GETFORMTYPEOUTPUT_MEMBER_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
     "Schema",
     2,
 );
+static GETFORMTYPEOUTPUT_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.glue.synthetic#GetFormTypeOutput$UpdatedAt",
+        "com.amazonaws.glue.synthetic",
+        "GetFormTypeOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "UpdatedAt",
+    3,
+);
 static GETFORMTYPEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue.synthetic#GetFormTypeOutput",
@@ -40,6 +50,7 @@ static GETFORMTYPEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &GETFORMTYPEOUTPUT_MEMBER_ID,
         &GETFORMTYPEOUTPUT_MEMBER_NAME,
         &GETFORMTYPEOUTPUT_MEMBER_SCHEMA,
+        &GETFORMTYPEOUTPUT_MEMBER_UPDATED_AT,
     ],
 )
 .with_original_name("GetFormTypeResponse");
@@ -65,6 +76,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_fo
         }
         if let Some(ref val) = self.schema {
             ser.write_string(&GETFORMTYPEOUTPUT_MEMBER_SCHEMA, val)?;
+        }
+        if let Some(ref val) = self.updated_at {
+            ser.write_timestamp(&GETFORMTYPEOUTPUT_MEMBER_UPDATED_AT, val)?;
         }
         Ok(())
     }
@@ -102,6 +116,13 @@ impl crate::operation::get_form_type::builders::GetFormTypeOutputBuilder {
                         deser.read_null()?;
                     } else {
                         self.schema = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.updated_at = Some(deser.read_timestamp(member)?);
                     }
                 }
                 _ => {}

@@ -13,7 +13,13 @@ pub struct StartTableMigrationInput {
     pub source: ::std::option::Option<crate::types::SourceConfiguration>,
     /// <p>The maintenance settings and migration policies for the destination table.</p>
     pub data_migration: ::std::option::Option<crate::types::DataMigrationSettings>,
-    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The migration continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub review_migration_plan: ::std::option::Option<bool>,
     /// <p>The bucket and prefixes that the migration writes its reports to. The bucket must be a general purpose bucket in your account and in the same Region as the table bucket, and the migration role must be able to write objects to it. Otherwise, the migration fails when it writes its first report.</p>
     pub migration_output: ::std::option::Option<crate::types::MigrationOutputConfiguration>,
@@ -39,7 +45,13 @@ impl StartTableMigrationInput {
     pub fn data_migration(&self) -> ::std::option::Option<&crate::types::DataMigrationSettings> {
         self.data_migration.as_ref()
     }
-    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The migration continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn review_migration_plan(&self) -> ::std::option::Option<bool> {
         self.review_migration_plan
     }
@@ -142,17 +154,35 @@ impl StartTableMigrationInputBuilder {
     pub fn get_data_migration(&self) -> &::std::option::Option<crate::types::DataMigrationSettings> {
         &self.data_migration
     }
-    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The migration continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn review_migration_plan(mut self, input: bool) -> Self {
         self.review_migration_plan = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The migration continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn set_review_migration_plan(mut self, input: ::std::option::Option<bool>) -> Self {
         self.review_migration_plan = input;
         self
     }
-    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. If <code>true</code>, the migration continues when you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails. The default is <code>false</code>.</p>
+    /// <p>Specifies whether the migration waits in the <code>pendingReview</code> state, so that you can review the compatibility reports before it migrates any data. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>true</code> - The migration waits in <code>pendingReview</code> until you call <code>UpdateTableMigration</code> with <code>requestedState</code> set to <code>queued</code>. If you don't continue or cancel the migration within 30 days, the migration fails with <code>internalError</code>.</p></li>
+    /// <li>
+    /// <p><code>false</code> - The migration continues without waiting for review. This is the default.</p></li>
+    /// </ul>
     pub fn get_review_migration_plan(&self) -> &::std::option::Option<bool> {
         &self.review_migration_plan
     }

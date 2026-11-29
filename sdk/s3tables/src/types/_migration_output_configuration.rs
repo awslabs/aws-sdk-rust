@@ -4,13 +4,13 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct MigrationOutputConfiguration {
-    /// <p>The general purpose bucket that the migration writes every report to.</p>
+    /// <p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to, for example <code>arn:aws:s3:::amzn-s3-demo-bucket</code>. Specify the ARN, not the bucket name.</p>
     pub bucket: ::std::string::String,
     /// <p>The key prefix for each report.</p>
     pub prefixes: ::std::option::Option<crate::types::MigrationReportPrefixes>,
 }
 impl MigrationOutputConfiguration {
-    /// <p>The general purpose bucket that the migration writes every report to.</p>
+    /// <p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to, for example <code>arn:aws:s3:::amzn-s3-demo-bucket</code>. Specify the ARN, not the bucket name.</p>
     pub fn bucket(&self) -> &str {
         use std::ops::Deref;
         self.bucket.deref()
@@ -35,18 +35,18 @@ pub struct MigrationOutputConfigurationBuilder {
     pub(crate) prefixes: ::std::option::Option<crate::types::MigrationReportPrefixes>,
 }
 impl MigrationOutputConfigurationBuilder {
-    /// <p>The general purpose bucket that the migration writes every report to.</p>
+    /// <p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to, for example <code>arn:aws:s3:::amzn-s3-demo-bucket</code>. Specify the ARN, not the bucket name.</p>
     /// This field is required.
     pub fn bucket(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.bucket = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The general purpose bucket that the migration writes every report to.</p>
+    /// <p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to, for example <code>arn:aws:s3:::amzn-s3-demo-bucket</code>. Specify the ARN, not the bucket name.</p>
     pub fn set_bucket(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.bucket = input;
         self
     }
-    /// <p>The general purpose bucket that the migration writes every report to.</p>
+    /// <p>The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to, for example <code>arn:aws:s3:::amzn-s3-demo-bucket</code>. Specify the ARN, not the bucket name.</p>
     pub fn get_bucket(&self) -> &::std::option::Option<::std::string::String> {
         &self.bucket
     }

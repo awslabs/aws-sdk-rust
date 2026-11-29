@@ -15,6 +15,8 @@ pub use crate::types::error::_invalid_object_state::InvalidObjectState;
 
 pub use crate::types::error::_no_such_annotation::NoSuchAnnotation;
 
+pub use crate::types::error::_no_such_part::NoSuchPart;
+
 pub use crate::types::error::_not_found::NotFound;
 
 pub use crate::types::error::_invalid_prefix::InvalidPrefix;
@@ -168,6 +170,8 @@ mod _no_such_annotation;
 mod _no_such_bucket;
 
 mod _no_such_key;
+
+mod _no_such_part;
 
 mod _no_such_upload;
 

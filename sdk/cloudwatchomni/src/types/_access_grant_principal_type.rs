@@ -20,6 +20,7 @@
 ///     AccessGrantPrincipalType::IamUser => { /* ... */ },
 ///     AccessGrantPrincipalType::IdcGroup => { /* ... */ },
 ///     AccessGrantPrincipalType::IdcUser => { /* ... */ },
+///     AccessGrantPrincipalType::Slo => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -64,6 +65,8 @@ pub enum AccessGrantPrincipalType {
     IdcGroup,
     /// An Identity Center user.
     IdcUser,
+    /// A service level objective (SLO).
+    Slo,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -79,6 +82,7 @@ impl ::std::convert::From<&str> for AccessGrantPrincipalType {
             "IAM_USER" => AccessGrantPrincipalType::IamUser,
             "IDC_GROUP" => AccessGrantPrincipalType::IdcGroup,
             "IDC_USER" => AccessGrantPrincipalType::IdcUser,
+            "SLO" => AccessGrantPrincipalType::Slo,
             other => AccessGrantPrincipalType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -102,6 +106,7 @@ impl AccessGrantPrincipalType {
             AccessGrantPrincipalType::IamUser => "IAM_USER",
             AccessGrantPrincipalType::IdcGroup => "IDC_GROUP",
             AccessGrantPrincipalType::IdcUser => "IDC_USER",
+            AccessGrantPrincipalType::Slo => "SLO",
             AccessGrantPrincipalType::Unknown(value) => value.as_str(),
         }
     }
@@ -116,6 +121,7 @@ impl AccessGrantPrincipalType {
             "IAM_USER",
             "IDC_GROUP",
             "IDC_USER",
+            "SLO",
         ]
     }
 }
@@ -147,6 +153,7 @@ impl ::std::fmt::Display for AccessGrantPrincipalType {
             AccessGrantPrincipalType::IamUser => write!(f, "IAM_USER"),
             AccessGrantPrincipalType::IdcGroup => write!(f, "IDC_GROUP"),
             AccessGrantPrincipalType::IdcUser => write!(f, "IDC_USER"),
+            AccessGrantPrincipalType::Slo => write!(f, "SLO"),
             AccessGrantPrincipalType::Unknown(value) => write!(f, "{value}"),
         }
     }

@@ -59,14 +59,14 @@ pub(crate) struct Handle {
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`CreateAccessGrant`](crate::operation::create_access_grant) operation has
-/// a [`Client::create_access_grant`], function which returns a builder for that operation.
+/// For example, the [`BatchGetOmniSloReport`](crate::operation::batch_get_omni_slo_report) operation has
+/// a [`Client::batch_get_omni_slo_report`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.create_access_grant()
-///     .domain_id("example")
+/// let result = client.batch_get_omni_slo_report()
+///     .space_id("example")
 ///     .send()
 ///     .await;
 /// ```
@@ -136,6 +136,10 @@ impl Client {
     }
 }
 
+mod batch_get_omni_slo_report;
+
+mod complete_experiment_run;
+
 mod create_access_grant;
 
 mod create_access_profile;
@@ -148,11 +152,19 @@ mod create_domain_access_grant_for_organization;
 
 mod create_domain_for_organization;
 
+mod create_experiment;
+
 mod create_integration;
+
+mod create_lookup;
 
 mod create_omni_dashboard;
 
+mod create_omni_slo;
+
 mod create_one_time_deep_link_code;
+
+mod create_provisioning_roles_for_organization;
 
 mod create_space;
 
@@ -169,7 +181,7 @@ mod create_view;
 /// # let client: aws_sdk_cloudwatchomni::Client = unimplemented!();
 /// use ::http_1x::header::{HeaderName, HeaderValue};
 ///
-/// let result = client.create_access_grant()
+/// let result = client.batch_get_omni_slo_report()
 ///     .customize()
 ///     .mutate_request(|req| {
 ///         // Add `x-example-header` with value
@@ -197,9 +209,17 @@ mod delete_domain_access_grant_for_organization;
 
 mod delete_domain_for_organization;
 
+mod delete_experiment;
+
+mod delete_experiment_run;
+
 mod delete_integration;
 
+mod delete_lookup;
+
 mod delete_omni_dashboard;
+
+mod delete_omni_slo;
 
 mod delete_space;
 
@@ -219,11 +239,21 @@ mod get_domain_access_grant_for_organization;
 
 mod get_domain_for_organization;
 
+mod get_experiment;
+
+mod get_experiment_run;
+
 mod get_integration;
 
 mod get_intelligence_configuration;
 
+mod get_lookup;
+
+mod get_lookup_data;
+
 mod get_omni_dashboard;
+
+mod get_omni_slo;
 
 mod get_space;
 
@@ -241,13 +271,25 @@ mod list_access_profiles;
 
 mod list_alerts;
 
+mod list_anomalies;
+
 mod list_domain_access_grants_for_organization;
 
 mod list_domains;
 
+mod list_experiment_runs;
+
+mod list_experiments;
+
 mod list_integrations;
 
+mod list_lookups;
+
+mod list_observations;
+
 mod list_omni_dashboards;
+
+mod list_omni_slos;
 
 mod list_spaces;
 
@@ -259,17 +301,25 @@ mod list_telemetry_query_sessions;
 
 mod list_views;
 
+mod put_experiment_run_results;
+
 mod put_intelligence_configuration;
 
 mod search_principals;
+
+mod start_experiment_run;
 
 mod start_telemetry_query;
 
 mod start_telemetry_query_session;
 
+mod stop_experiment_run;
+
 mod stop_telemetry_query;
 
 mod stop_telemetry_query_session;
+
+mod submit_feedback;
 
 mod update_access_profile;
 
@@ -279,9 +329,15 @@ mod update_domain;
 
 mod update_domain_for_organization;
 
+mod update_experiment;
+
 mod update_integration;
 
+mod update_lookup;
+
 mod update_omni_dashboard;
+
+mod update_omni_slo;
 
 mod update_space;
 

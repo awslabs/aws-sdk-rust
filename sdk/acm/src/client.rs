@@ -273,6 +273,10 @@ mod delete_acme_external_account_binding;
 
 mod delete_certificate;
 
+mod delete_member_certificate;
+
+mod delete_member_certificate_authority;
+
 mod describe_acme_account;
 
 mod describe_acme_domain_validation;
@@ -291,6 +295,10 @@ mod get_acme_external_account_binding_credentials;
 
 mod get_certificate;
 
+mod get_inventory_configuration;
+
+mod get_inventory_insights;
+
 mod import_certificate;
 
 mod list_acme_accounts;
@@ -305,19 +313,31 @@ mod list_certificate_domain_validations;
 
 mod list_certificates;
 
+mod list_inventory_findings;
+
+mod list_inventory_related_resources;
+
+mod list_inventory_usages;
+
 mod list_tags_for_certificate;
 
 mod list_tags_for_resource;
 
 mod put_account_configuration;
 
+mod put_inventory_configuration;
+
 mod remove_tags_from_certificate;
 
 mod renew_certificate;
 
+mod renew_member_certificate;
+
 mod request_certificate;
 
 mod resend_validation_email;
+
+mod restore_member_certificate_authority;
 
 mod revoke_acme_account;
 
@@ -325,7 +345,13 @@ mod revoke_acme_external_account_binding;
 
 mod revoke_certificate;
 
+mod revoke_member_certificate;
+
+mod revoke_member_issued_certificate;
+
 mod search_certificates;
+
+mod search_inventory;
 
 mod tag_resource;
 
@@ -336,3 +362,7 @@ mod update_acme_domain_validation;
 mod update_acme_endpoint;
 
 mod update_certificate_options;
+
+mod update_member_certificate_authority;
+
+mod update_member_certificate_options;

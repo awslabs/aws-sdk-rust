@@ -11,7 +11,11 @@ pub use crate::types::_network_configuration::NetworkConfigurationBuilder;
 
 pub use crate::types::_environment::EnvironmentBuilder;
 
+pub use crate::types::_identity_context_status::IdentityContextStatusBuilder;
+
 pub use crate::types::_s3_location::S3LocationBuilder;
+
+pub use crate::types::_on_behalf_of_details::OnBehalfOfDetailsBuilder;
 
 pub use crate::types::_workflow_run_detail::WorkflowRunDetailBuilder;
 

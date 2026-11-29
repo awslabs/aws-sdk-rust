@@ -424,6 +424,8 @@ mod get_blueprint_runs;
 
 mod get_catalog;
 
+mod get_catalog_discovery;
+
 mod get_catalog_import_status;
 
 mod get_catalogs;
@@ -512,6 +514,8 @@ mod get_job_upgrade_analysis;
 
 mod get_jobs;
 
+mod get_lineage_node;
+
 mod get_mapping;
 
 mod get_materialized_view_refresh_task_run;
@@ -559,6 +563,8 @@ mod get_statement;
 mod get_system_logs_for_job_run;
 
 mod get_system_logs_for_session;
+
+mod get_system_table;
 
 mod get_table;
 
@@ -670,11 +676,15 @@ mod list_workflows;
 
 mod modify_integration;
 
+mod post_lineage_event;
+
 mod publish_data_quality_result_v2;
 
 mod put_asset;
 
 mod put_attachment;
+
+mod put_catalog_discovery;
 
 mod put_data_catalog_encryption_settings;
 
@@ -815,6 +825,8 @@ mod update_registry;
 mod update_schema;
 
 mod update_source_control_from_job;
+
+mod update_system_table;
 
 mod update_table;
 

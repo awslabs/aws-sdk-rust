@@ -5,6 +5,8 @@ pub use crate::types::_serverless_track::ServerlessTrackBuilder;
 
 pub use crate::types::_endpoint_access::EndpointAccessBuilder;
 
+pub use crate::types::_identity_configuration::IdentityConfigurationBuilder;
+
 pub use crate::types::_namespace::NamespaceBuilder;
 
 pub use crate::types::_snapshot::SnapshotBuilder;
@@ -34,6 +36,10 @@ pub use crate::types::_tag::TagBuilder;
 pub use crate::types::_vpc_endpoint::VpcEndpointBuilder;
 
 pub use crate::types::_managed_workgroup_list_item::ManagedWorkgroupListItemBuilder;
+
+pub use crate::types::_identity_federation_setting::IdentityFederationSettingBuilder;
+
+pub use crate::types::_system_roles_federation_setting::SystemRolesFederationSettingBuilder;
 
 pub use crate::types::_s3_table_publish_status::S3TablePublishStatusBuilder;
 

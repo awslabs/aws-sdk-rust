@@ -8,6 +8,8 @@ impl super::Client {
     ///   - [`id(Option<String>)`](crate::operation::get_glossary::GetGlossaryOutput::id): <p>The unique identifier of the glossary.</p>
     ///   - [`name(Option<String>)`](crate::operation::get_glossary::GetGlossaryOutput::name): <p>The name of the glossary.</p>
     ///   - [`description(Option<String>)`](crate::operation::get_glossary::GetGlossaryOutput::description): <p>The description of the glossary.</p>
+    ///   - [`created_at(Option<DateTime>)`](crate::operation::get_glossary::GetGlossaryOutput::created_at): <p>The timestamp at which the glossary was created.</p>
+    ///   - [`updated_at(Option<DateTime>)`](crate::operation::get_glossary::GetGlossaryOutput::updated_at): <p>The timestamp at which the glossary was last updated.</p>
     /// - On failure, responds with [`SdkError<GetGlossaryError>`](crate::operation::get_glossary::GetGlossaryError)
     pub fn get_glossary(&self) -> crate::operation::get_glossary::builders::GetGlossaryFluentBuilder {
         crate::operation::get_glossary::builders::GetGlossaryFluentBuilder::new(self.handle.clone())

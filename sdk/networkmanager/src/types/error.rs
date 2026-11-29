@@ -15,11 +15,15 @@ pub use crate::types::error::_service_quota_exceeded_exception::ServiceQuotaExce
 
 pub use crate::types::error::_core_network_policy_exception::CoreNetworkPolicyException;
 
+pub use crate::types::error::_dry_run_operation::DryRunOperation;
+
 mod _access_denied_exception;
 
 mod _conflict_exception;
 
 mod _core_network_policy_exception;
+
+mod _dry_run_operation;
 
 mod _internal_server_exception;
 

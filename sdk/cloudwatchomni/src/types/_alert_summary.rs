@@ -10,6 +10,8 @@ pub struct AlertSummary {
     pub alert_id: ::std::option::Option<::std::string::String>,
     /// The ID of the space the alert belongs to.
     pub space_id: ::std::option::Option<::std::string::String>,
+    /// The SLO the alert is built on. Present only for alerts with an sloRule; absent for telemetry alerts.
+    pub slo_id: ::std::option::Option<::std::string::String>,
     /// The ID of the access profile associated with the alert.
     pub profile_id: ::std::option::Option<::std::string::String>,
     /// Whether notifications are enabled.
@@ -36,6 +38,10 @@ impl AlertSummary {
     /// The ID of the space the alert belongs to.
     pub fn space_id(&self) -> ::std::option::Option<&str> {
         self.space_id.as_deref()
+    }
+    /// The SLO the alert is built on. Present only for alerts with an sloRule; absent for telemetry alerts.
+    pub fn slo_id(&self) -> ::std::option::Option<&str> {
+        self.slo_id.as_deref()
     }
     /// The ID of the access profile associated with the alert.
     pub fn profile_id(&self) -> ::std::option::Option<&str> {
@@ -77,6 +83,7 @@ pub struct AlertSummaryBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) alert_id: ::std::option::Option<::std::string::String>,
     pub(crate) space_id: ::std::option::Option<::std::string::String>,
+    pub(crate) slo_id: ::std::option::Option<::std::string::String>,
     pub(crate) profile_id: ::std::option::Option<::std::string::String>,
     pub(crate) notification_status: ::std::option::Option<crate::types::NotificationStatus>,
     pub(crate) state: ::std::option::Option<crate::types::AlertStateInfo>,
@@ -127,6 +134,20 @@ impl AlertSummaryBuilder {
     /// The ID of the space the alert belongs to.
     pub fn get_space_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.space_id
+    }
+    /// The SLO the alert is built on. Present only for alerts with an sloRule; absent for telemetry alerts.
+    pub fn slo_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.slo_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// The SLO the alert is built on. Present only for alerts with an sloRule; absent for telemetry alerts.
+    pub fn set_slo_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.slo_id = input;
+        self
+    }
+    /// The SLO the alert is built on. Present only for alerts with an sloRule; absent for telemetry alerts.
+    pub fn get_slo_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.slo_id
     }
     /// The ID of the access profile associated with the alert.
     pub fn profile_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -232,6 +253,7 @@ impl AlertSummaryBuilder {
             })?,
             alert_id: self.alert_id,
             space_id: self.space_id,
+            slo_id: self.slo_id,
             profile_id: self.profile_id,
             notification_status: self.notification_status,
             state: self.state,

@@ -7,7 +7,7 @@ pub enum Error {
     AccessDeniedException(crate::types::error::AccessDeniedException),
     /// <p>The request is invalid or malformed.</p>
     BadRequestException(crate::types::error::BadRequestException),
-    /// <p>The request failed because there is a conflict with a previous write. You can retry the request.</p>
+    /// <p>The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.</p>
     ConflictException(crate::types::error::ConflictException),
     /// <p>The caller isn't authorized to make the request.</p>
     ForbiddenException(crate::types::error::ForbiddenException),
@@ -17,6 +17,8 @@ pub enum Error {
     MethodNotAllowedException(crate::types::error::MethodNotAllowedException),
     /// <p>The request was rejected because the specified resource could not be found.</p>
     NotFoundException(crate::types::error::NotFoundException),
+    /// <p>The request failed because the service is temporarily unavailable. Retry your request.</p>
+    ServiceUnavailableException(crate::types::error::ServiceUnavailableException),
     /// <p>The limit on the number of requests per second was exceeded.</p>
     TooManyRequestsException(crate::types::error::TooManyRequestsException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
@@ -38,6 +40,7 @@ impl ::std::fmt::Display for Error {
             Error::InternalServerErrorException(inner) => inner.fmt(f),
             Error::MethodNotAllowedException(inner) => inner.fmt(f),
             Error::NotFoundException(inner) => inner.fmt(f),
+            Error::ServiceUnavailableException(inner) => inner.fmt(f),
             Error::TooManyRequestsException(inner) => inner.fmt(f),
             Error::Unhandled(_) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
@@ -67,6 +70,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::InternalServerErrorException(inner) => inner.meta(),
             Self::MethodNotAllowedException(inner) => inner.meta(),
             Self::NotFoundException(inner) => inner.meta(),
+            Self::ServiceUnavailableException(inner) => inner.meta(),
             Self::TooManyRequestsException(inner) => inner.meta(),
             Self::Unhandled(inner) => &inner.meta,
         }
@@ -219,6 +223,56 @@ impl From<crate::operation::delete_namespace::DeleteNamespaceError> for Error {
             crate::operation::delete_namespace::DeleteNamespaceError::NotFoundException(inner) => Error::NotFoundException(inner),
             crate::operation::delete_namespace::DeleteNamespaceError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
             crate::operation::delete_namespace::DeleteNamespaceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError> for Error {
+    fn from(err: crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError) -> Self {
+        match err {
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError::BadRequestException(inner) => {
+                Error::BadRequestException(inner)
+            }
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError::ForbiddenException(inner) => {
+                Error::ForbiddenException(inner)
+            }
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError::InternalServerErrorException(inner) => {
+                Error::InternalServerErrorException(inner)
+            }
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError::NotFoundException(inner) => {
+                Error::NotFoundException(inner)
+            }
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::delete_storage_lens_configuration::DeleteStorageLensConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -575,6 +629,33 @@ impl From<crate::operation::disassociate_table_replication::DisassociateTableRep
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_channel::GetChannelError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_channel::GetChannelError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_channel::GetChannelError> for Error {
+    fn from(err: crate::operation::get_channel::GetChannelError) -> Self {
+        match err {
+            crate::operation::get_channel::GetChannelError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_channel::GetChannelError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::get_channel::GetChannelError::ForbiddenException(inner) => Error::ForbiddenException(inner),
+            crate::operation::get_channel::GetChannelError::InternalServerErrorException(inner) => Error::InternalServerErrorException(inner),
+            crate::operation::get_channel::GetChannelError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::get_channel::GetChannelError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::get_channel::GetChannelError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_namespace::GetNamespaceError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -600,6 +681,52 @@ impl From<crate::operation::get_namespace::GetNamespaceError> for Error {
             crate::operation::get_namespace::GetNamespaceError::NotFoundException(inner) => Error::NotFoundException(inner),
             crate::operation::get_namespace::GetNamespaceError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
             crate::operation::get_namespace::GetNamespaceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError> for Error {
+    fn from(err: crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError) -> Self {
+        match err {
+            crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError::BadRequestException(inner) => {
+                Error::BadRequestException(inner)
+            }
+            crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError::ForbiddenException(inner) => {
+                Error::ForbiddenException(inner)
+            }
+            crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError::InternalServerErrorException(inner) => {
+                Error::InternalServerErrorException(inner)
+            }
+            crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError::NotFoundException(inner) => {
+                Error::NotFoundException(inner)
+            }
+            crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::get_storage_lens_configuration::GetStorageLensConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1406,6 +1533,53 @@ impl From<crate::operation::list_namespaces::ListNamespacesError> for Error {
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError> for Error {
+    fn from(err: crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError) -> Self {
+        match err {
+            crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError::BadRequestException(inner) => {
+                Error::BadRequestException(inner)
+            }
+            crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError::ForbiddenException(inner) => {
+                Error::ForbiddenException(inner)
+            }
+            crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError::InternalServerErrorException(inner) => {
+                Error::InternalServerErrorException(inner)
+            }
+            crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError::NotFoundException(inner) => {
+                Error::NotFoundException(inner)
+            }
+            crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::list_storage_lens_configurations::ListStorageLensConfigurationsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_table_buckets::ListTableBucketsError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1522,6 +1696,79 @@ impl From<crate::operation::list_tags_for_resource::ListTagsForResourceError> fo
                 Error::TooManyRequestsException(inner)
             }
             crate::operation::list_tags_for_resource::ListTagsForResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_rows::PutRowsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_rows::PutRowsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_rows::PutRowsError> for Error {
+    fn from(err: crate::operation::put_rows::PutRowsError) -> Self {
+        match err {
+            crate::operation::put_rows::PutRowsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::put_rows::PutRowsError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::put_rows::PutRowsError::InternalServerErrorException(inner) => Error::InternalServerErrorException(inner),
+            crate::operation::put_rows::PutRowsError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::put_rows::PutRowsError::ServiceUnavailableException(inner) => Error::ServiceUnavailableException(inner),
+            crate::operation::put_rows::PutRowsError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::put_rows::PutRowsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError> for Error {
+    fn from(err: crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError) -> Self {
+        match err {
+            crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError::BadRequestException(inner) => {
+                Error::BadRequestException(inner)
+            }
+            crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError::ForbiddenException(inner) => {
+                Error::ForbiddenException(inner)
+            }
+            crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError::InternalServerErrorException(inner) => {
+                Error::InternalServerErrorException(inner)
+            }
+            crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::put_storage_lens_configuration::PutStorageLensConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2202,6 +2449,7 @@ impl ::std::error::Error for Error {
             Error::InternalServerErrorException(inner) => inner.source(),
             Error::MethodNotAllowedException(inner) => inner.source(),
             Error::NotFoundException(inner) => inner.source(),
+            Error::ServiceUnavailableException(inner) => inner.source(),
             Error::TooManyRequestsException(inner) => inner.source(),
             Error::Unhandled(inner) => ::std::option::Option::Some(&*inner.source),
         }
@@ -2217,6 +2465,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::InternalServerErrorException(e) => e.request_id(),
             Self::MethodNotAllowedException(e) => e.request_id(),
             Self::NotFoundException(e) => e.request_id(),
+            Self::ServiceUnavailableException(e) => e.request_id(),
             Self::TooManyRequestsException(e) => e.request_id(),
             Self::Unhandled(e) => e.meta.request_id(),
         }

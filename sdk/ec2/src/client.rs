@@ -184,6 +184,22 @@ pub trait Waiters {
     fn wait_until_nat_gateway_deleted(&self) -> crate::waiters::nat_gateway_deleted::NatGatewayDeletedFluentBuilder;
     /// Wait for `network_interface_available`
     fn wait_until_network_interface_available(&self) -> crate::waiters::network_interface_available::NetworkInterfaceAvailableFluentBuilder;
+    /// Wait for `secondary_network_acl_association_create_complete`
+    fn wait_until_secondary_network_acl_association_create_complete(
+        &self,
+    ) -> crate::waiters::secondary_network_acl_association_create_complete::SecondaryNetworkAclAssociationCreateCompleteFluentBuilder;
+    /// Wait for `secondary_network_acl_association_delete_complete`
+    fn wait_until_secondary_network_acl_association_delete_complete(
+        &self,
+    ) -> crate::waiters::secondary_network_acl_association_delete_complete::SecondaryNetworkAclAssociationDeleteCompleteFluentBuilder;
+    /// Wait for `secondary_network_acl_create_complete`
+    fn wait_until_secondary_network_acl_create_complete(
+        &self,
+    ) -> crate::waiters::secondary_network_acl_create_complete::SecondaryNetworkAclCreateCompleteFluentBuilder;
+    /// Wait for `secondary_network_acl_delete_complete`
+    fn wait_until_secondary_network_acl_delete_complete(
+        &self,
+    ) -> crate::waiters::secondary_network_acl_delete_complete::SecondaryNetworkAclDeleteCompleteFluentBuilder;
     /// Wait for `secondary_network_create_complete`
     fn wait_until_secondary_network_create_complete(
         &self,
@@ -220,6 +236,36 @@ pub trait Waiters {
     fn wait_until_store_image_task_complete(&self) -> crate::waiters::store_image_task_complete::StoreImageTaskCompleteFluentBuilder;
     /// Wait for `subnet_available`
     fn wait_until_subnet_available(&self) -> crate::waiters::subnet_available::SubnetAvailableFluentBuilder;
+    /// Wait for `virtual_edge_network_gateway_route_table_association_create_complete`
+    fn wait_until_virtual_edge_network_gateway_route_table_association_create_complete(&self) -> crate::waiters::virtual_edge_network_gateway_route_table_association_create_complete::VirtualEdgeNetworkGatewayRouteTableAssociationCreateCompleteFluentBuilder
+    ;
+    /// Wait for `virtual_edge_network_gateway_route_table_association_delete_complete`
+    fn wait_until_virtual_edge_network_gateway_route_table_association_delete_complete(&self) -> crate::waiters::virtual_edge_network_gateway_route_table_association_delete_complete::VirtualEdgeNetworkGatewayRouteTableAssociationDeleteCompleteFluentBuilder
+    ;
+    /// Wait for `virtual_edge_network_gateway_route_table_create_complete`
+    fn wait_until_virtual_edge_network_gateway_route_table_create_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_gateway_route_table_create_complete::VirtualEdgeNetworkGatewayRouteTableCreateCompleteFluentBuilder;
+    /// Wait for `virtual_edge_network_gateway_route_table_delete_complete`
+    fn wait_until_virtual_edge_network_gateway_route_table_delete_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_gateway_route_table_delete_complete::VirtualEdgeNetworkGatewayRouteTableDeleteCompleteFluentBuilder;
+    /// Wait for `virtual_edge_network_gateway_create_complete`
+    fn wait_until_virtual_edge_network_gateway_create_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_gateway_create_complete::VirtualEdgeNetworkGatewayCreateCompleteFluentBuilder;
+    /// Wait for `virtual_edge_network_gateway_delete_complete`
+    fn wait_until_virtual_edge_network_gateway_delete_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_gateway_delete_complete::VirtualEdgeNetworkGatewayDeleteCompleteFluentBuilder;
+    /// Wait for `virtual_edge_network_route_server_peer_create_complete`
+    fn wait_until_virtual_edge_network_route_server_peer_create_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_route_server_peer_create_complete::VirtualEdgeNetworkRouteServerPeerCreateCompleteFluentBuilder;
+    /// Wait for `virtual_edge_network_route_server_peer_delete_complete`
+    fn wait_until_virtual_edge_network_route_server_peer_delete_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_route_server_peer_delete_complete::VirtualEdgeNetworkRouteServerPeerDeleteCompleteFluentBuilder;
     /// Wait for `volume_available`
     fn wait_until_volume_available(&self) -> crate::waiters::volume_available::VolumeAvailableFluentBuilder;
     /// Wait for `volume_deleted`
@@ -308,6 +354,30 @@ impl Waiters for Client {
     fn wait_until_network_interface_available(&self) -> crate::waiters::network_interface_available::NetworkInterfaceAvailableFluentBuilder {
         crate::waiters::network_interface_available::NetworkInterfaceAvailableFluentBuilder::new(self.handle.clone())
     }
+    fn wait_until_secondary_network_acl_association_create_complete(
+        &self,
+    ) -> crate::waiters::secondary_network_acl_association_create_complete::SecondaryNetworkAclAssociationCreateCompleteFluentBuilder {
+        crate::waiters::secondary_network_acl_association_create_complete::SecondaryNetworkAclAssociationCreateCompleteFluentBuilder::new(
+            self.handle.clone(),
+        )
+    }
+    fn wait_until_secondary_network_acl_association_delete_complete(
+        &self,
+    ) -> crate::waiters::secondary_network_acl_association_delete_complete::SecondaryNetworkAclAssociationDeleteCompleteFluentBuilder {
+        crate::waiters::secondary_network_acl_association_delete_complete::SecondaryNetworkAclAssociationDeleteCompleteFluentBuilder::new(
+            self.handle.clone(),
+        )
+    }
+    fn wait_until_secondary_network_acl_create_complete(
+        &self,
+    ) -> crate::waiters::secondary_network_acl_create_complete::SecondaryNetworkAclCreateCompleteFluentBuilder {
+        crate::waiters::secondary_network_acl_create_complete::SecondaryNetworkAclCreateCompleteFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_secondary_network_acl_delete_complete(
+        &self,
+    ) -> crate::waiters::secondary_network_acl_delete_complete::SecondaryNetworkAclDeleteCompleteFluentBuilder {
+        crate::waiters::secondary_network_acl_delete_complete::SecondaryNetworkAclDeleteCompleteFluentBuilder::new(self.handle.clone())
+    }
     fn wait_until_secondary_network_create_complete(
         &self,
     ) -> crate::waiters::secondary_network_create_complete::SecondaryNetworkCreateCompleteFluentBuilder {
@@ -354,6 +424,54 @@ impl Waiters for Client {
     }
     fn wait_until_subnet_available(&self) -> crate::waiters::subnet_available::SubnetAvailableFluentBuilder {
         crate::waiters::subnet_available::SubnetAvailableFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_virtual_edge_network_gateway_route_table_association_create_complete(&self) -> crate::waiters::virtual_edge_network_gateway_route_table_association_create_complete::VirtualEdgeNetworkGatewayRouteTableAssociationCreateCompleteFluentBuilder
+    {
+        crate::waiters::virtual_edge_network_gateway_route_table_association_create_complete::VirtualEdgeNetworkGatewayRouteTableAssociationCreateCompleteFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_virtual_edge_network_gateway_route_table_association_delete_complete(&self) -> crate::waiters::virtual_edge_network_gateway_route_table_association_delete_complete::VirtualEdgeNetworkGatewayRouteTableAssociationDeleteCompleteFluentBuilder
+    {
+        crate::waiters::virtual_edge_network_gateway_route_table_association_delete_complete::VirtualEdgeNetworkGatewayRouteTableAssociationDeleteCompleteFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_virtual_edge_network_gateway_route_table_create_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_gateway_route_table_create_complete::VirtualEdgeNetworkGatewayRouteTableCreateCompleteFluentBuilder
+    {
+        crate::waiters::virtual_edge_network_gateway_route_table_create_complete::VirtualEdgeNetworkGatewayRouteTableCreateCompleteFluentBuilder::new(
+            self.handle.clone(),
+        )
+    }
+    fn wait_until_virtual_edge_network_gateway_route_table_delete_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_gateway_route_table_delete_complete::VirtualEdgeNetworkGatewayRouteTableDeleteCompleteFluentBuilder
+    {
+        crate::waiters::virtual_edge_network_gateway_route_table_delete_complete::VirtualEdgeNetworkGatewayRouteTableDeleteCompleteFluentBuilder::new(
+            self.handle.clone(),
+        )
+    }
+    fn wait_until_virtual_edge_network_gateway_create_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_gateway_create_complete::VirtualEdgeNetworkGatewayCreateCompleteFluentBuilder {
+        crate::waiters::virtual_edge_network_gateway_create_complete::VirtualEdgeNetworkGatewayCreateCompleteFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_virtual_edge_network_gateway_delete_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_gateway_delete_complete::VirtualEdgeNetworkGatewayDeleteCompleteFluentBuilder {
+        crate::waiters::virtual_edge_network_gateway_delete_complete::VirtualEdgeNetworkGatewayDeleteCompleteFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_virtual_edge_network_route_server_peer_create_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_route_server_peer_create_complete::VirtualEdgeNetworkRouteServerPeerCreateCompleteFluentBuilder {
+        crate::waiters::virtual_edge_network_route_server_peer_create_complete::VirtualEdgeNetworkRouteServerPeerCreateCompleteFluentBuilder::new(
+            self.handle.clone(),
+        )
+    }
+    fn wait_until_virtual_edge_network_route_server_peer_delete_complete(
+        &self,
+    ) -> crate::waiters::virtual_edge_network_route_server_peer_delete_complete::VirtualEdgeNetworkRouteServerPeerDeleteCompleteFluentBuilder {
+        crate::waiters::virtual_edge_network_route_server_peer_delete_complete::VirtualEdgeNetworkRouteServerPeerDeleteCompleteFluentBuilder::new(
+            self.handle.clone(),
+        )
     }
     fn wait_until_volume_available(&self) -> crate::waiters::volume_available::VolumeAvailableFluentBuilder {
         crate::waiters::volume_available::VolumeAvailableFluentBuilder::new(self.handle.clone())
@@ -414,6 +532,8 @@ mod accept_transit_gateway_client_vpn_attachment;
 mod accept_transit_gateway_multicast_domain_associations;
 
 mod accept_transit_gateway_peering_attachment;
+
+mod accept_transit_gateway_sse_connect_attachment;
 
 mod accept_transit_gateway_vpc_attachment;
 
@@ -675,6 +795,12 @@ mod create_route_table;
 
 mod create_secondary_network;
 
+mod create_secondary_network_acl;
+
+mod create_secondary_network_acl_association;
+
+mod create_secondary_network_acl_entries;
+
 mod create_secondary_subnet;
 
 mod create_security_group;
@@ -738,6 +864,18 @@ mod create_verified_access_group;
 mod create_verified_access_instance;
 
 mod create_verified_access_trust_provider;
+
+mod create_virtual_edge_network_gateway;
+
+mod create_virtual_edge_network_gateway_allowed_advertisement;
+
+mod create_virtual_edge_network_gateway_route_table;
+
+mod create_virtual_edge_network_gateway_route_table_association;
+
+mod create_virtual_edge_network_gateway_routes;
+
+mod create_virtual_edge_network_route_server_peer;
 
 mod create_volume;
 
@@ -906,6 +1044,12 @@ mod delete_route_table;
 
 mod delete_secondary_network;
 
+mod delete_secondary_network_acl;
+
+mod delete_secondary_network_acl_association;
+
+mod delete_secondary_network_acl_entries;
+
 mod delete_secondary_subnet;
 
 mod delete_security_group;
@@ -967,6 +1111,18 @@ mod delete_verified_access_group;
 mod delete_verified_access_instance;
 
 mod delete_verified_access_trust_provider;
+
+mod delete_virtual_edge_network_gateway;
+
+mod delete_virtual_edge_network_gateway_allowed_advertisement;
+
+mod delete_virtual_edge_network_gateway_route_table;
+
+mod delete_virtual_edge_network_gateway_route_table_association;
+
+mod delete_virtual_edge_network_gateway_routes;
+
+mod delete_virtual_edge_network_route_server_peer;
 
 mod delete_volume;
 
@@ -1274,6 +1430,12 @@ mod describe_scheduled_instances;
 
 mod describe_secondary_interfaces;
 
+mod describe_secondary_network_acl_associations;
+
+mod describe_secondary_network_acl_entries;
+
+mod describe_secondary_network_acls;
+
 mod describe_secondary_networks;
 
 mod describe_secondary_subnets;
@@ -1357,6 +1519,22 @@ mod describe_verified_access_instance_logging_configurations;
 mod describe_verified_access_instances;
 
 mod describe_verified_access_trust_providers;
+
+mod describe_virtual_edge_network_gateway_allowed_advertisements;
+
+mod describe_virtual_edge_network_gateway_route_table_associations;
+
+mod describe_virtual_edge_network_gateway_route_table_fib;
+
+mod describe_virtual_edge_network_gateway_route_table_rib;
+
+mod describe_virtual_edge_network_gateway_route_tables;
+
+mod describe_virtual_edge_network_gateway_routes;
+
+mod describe_virtual_edge_network_gateways;
+
+mod describe_virtual_edge_network_route_server_peers;
 
 mod describe_volume_attribute;
 
@@ -1969,6 +2147,8 @@ mod reject_transit_gateway_client_vpn_attachment;
 mod reject_transit_gateway_multicast_domain_associations;
 
 mod reject_transit_gateway_peering_attachment;
+
+mod reject_transit_gateway_sse_connect_attachment;
 
 mod reject_transit_gateway_vpc_attachment;
 

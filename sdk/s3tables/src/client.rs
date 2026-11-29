@@ -173,6 +173,8 @@ pub mod customize;
 
 mod delete_namespace;
 
+mod delete_storage_lens_configuration;
+
 mod delete_table;
 
 mod delete_table_bucket;
@@ -191,7 +193,11 @@ mod delete_table_replication;
 
 mod disassociate_table_replication;
 
+mod get_channel;
+
 mod get_namespace;
+
+mod get_storage_lens_configuration;
 
 mod get_table;
 
@@ -235,6 +241,8 @@ mod get_table_storage_class;
 
 mod list_namespaces;
 
+mod list_storage_lens_configurations;
+
 mod list_table_buckets;
 
 mod list_table_migrations;
@@ -242,6 +250,10 @@ mod list_table_migrations;
 mod list_tables;
 
 mod list_tags_for_resource;
+
+mod put_rows;
+
+mod put_storage_lens_configuration;
 
 mod put_table_bucket_encryption;
 

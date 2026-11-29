@@ -15,6 +15,8 @@ pub use crate::types::_tag::TagBuilder;
 
 pub use crate::types::_creation_info::CreationInfoBuilder;
 
+pub use crate::types::_mount_session_endpoint::MountSessionEndpointBuilder;
+
 pub use crate::types::_destination_to_create::DestinationToCreateBuilder;
 
 pub use crate::types::_destination::DestinationBuilder;

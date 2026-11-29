@@ -13,6 +13,8 @@ pub use crate::types::_file_system_size::FileSystemSize;
 
 pub use crate::types::_file_system_protection_description::FileSystemProtectionDescription;
 
+pub use crate::types::_network_origin::NetworkOrigin;
+
 pub use crate::types::_ip_address_type::IpAddressType;
 
 pub use crate::types::_deletion_mode::DeletionMode;
@@ -28,6 +30,8 @@ pub use crate::types::_replication_overwrite_protection::ReplicationOverwritePro
 pub use crate::types::_tag::Tag;
 
 pub use crate::types::_creation_info::CreationInfo;
+
+pub use crate::types::_mount_session_endpoint::MountSessionEndpoint;
 
 pub use crate::types::_destination_to_create::DestinationToCreate;
 
@@ -79,7 +83,11 @@ mod _life_cycle_state;
 
 mod _lifecycle_policy;
 
+mod _mount_session_endpoint;
+
 mod _mount_target_description;
+
+mod _network_origin;
 
 mod _performance_mode;
 

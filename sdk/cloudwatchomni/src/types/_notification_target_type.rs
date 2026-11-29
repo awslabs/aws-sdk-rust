@@ -12,6 +12,7 @@
 /// ```text
 /// # let notificationtargettype = unimplemented!();
 /// match notificationtargettype {
+///     NotificationTargetType::Investigation => { /* ... */ },
 ///     NotificationTargetType::Pagerduty => { /* ... */ },
 ///     NotificationTargetType::Slack => { /* ... */ },
 ///     NotificationTargetType::Sns => { /* ... */ },
@@ -43,6 +44,17 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum NotificationTargetType {
+    /// Investigation target. When the alert enters one of the rule's trigger states,
+    /// CloudWatch requests an investigation of the alert. While an investigation of the
+    /// alert is open, later requests for the alert join it instead of starting another. The
+    /// target's {@code arn} is the ARN of an external agent integration, as returned by
+    /// {@code ListIntegrations}. When the alert is saved, the integration must be an active
+    /// external agent integration in the caller's account and this endpoint's Region.
+    /// {@code trigger.stateValues} must name the states that request an investigation, from
+    /// {@code WARNING}, {@code CRITICAL} and {@code NODATA}. An omitted or empty list, which
+    /// means any state, is rejected, as is {@code OK}: a recovery has nothing to investigate.
+    /// Any metadata key is rejected.
+    Investigation,
     /// PagerDuty target.
     Pagerduty,
     /// Slack target.
@@ -56,6 +68,7 @@ pub enum NotificationTargetType {
 impl ::std::convert::From<&str> for NotificationTargetType {
     fn from(s: &str) -> Self {
         match s {
+            "investigation" => NotificationTargetType::Investigation,
             "pagerduty" => NotificationTargetType::Pagerduty,
             "slack" => NotificationTargetType::Slack,
             "sns" => NotificationTargetType::Sns,
@@ -74,6 +87,7 @@ impl NotificationTargetType {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            NotificationTargetType::Investigation => "investigation",
             NotificationTargetType::Pagerduty => "pagerduty",
             NotificationTargetType::Slack => "slack",
             NotificationTargetType::Sns => "sns",
@@ -82,7 +96,7 @@ impl NotificationTargetType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["pagerduty", "slack", "sns"]
+        &["investigation", "pagerduty", "slack", "sns"]
     }
 }
 impl ::std::convert::AsRef<str> for NotificationTargetType {
@@ -105,6 +119,7 @@ impl NotificationTargetType {
 impl ::std::fmt::Display for NotificationTargetType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            NotificationTargetType::Investigation => write!(f, "investigation"),
             NotificationTargetType::Pagerduty => write!(f, "pagerduty"),
             NotificationTargetType::Slack => write!(f, "slack"),
             NotificationTargetType::Sns => write!(f, "sns"),

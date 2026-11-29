@@ -7,3 +7,172 @@ pub(crate) fn create_acme_domain_validation_output_output_correct_errors(
     }
     builder
 }
+
+pub(crate) fn get_inventory_configuration_output_output_correct_errors(
+    mut builder: crate::operation::get_inventory_configuration::builders::GetInventoryConfigurationOutputBuilder,
+) -> crate::operation::get_inventory_configuration::builders::GetInventoryConfigurationOutputBuilder {
+    if builder.configuration.is_none() {
+        builder.configuration = {
+            let builder = crate::types::builders::InventoryConfigurationBuilder::default();
+            crate::serde_util::inventory_configuration_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn get_inventory_insights_output_output_correct_errors(
+    mut builder: crate::operation::get_inventory_insights::builders::GetInventoryInsightsOutputBuilder,
+) -> crate::operation::get_inventory_insights::builders::GetInventoryInsightsOutputBuilder {
+    if builder.certificate_count.is_none() {
+        builder.certificate_count = Some(Default::default())
+    }
+    if builder.aggregates.is_none() {
+        builder.aggregates = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_inventory_findings_output_output_correct_errors(
+    mut builder: crate::operation::list_inventory_findings::builders::ListInventoryFindingsOutputBuilder,
+) -> crate::operation::list_inventory_findings::builders::ListInventoryFindingsOutputBuilder {
+    if builder.findings.is_none() {
+        builder.findings = Some(Default::default())
+    }
+    if builder.highest_finding_severity.is_none() {
+        builder.highest_finding_severity = "no value was set".parse::<crate::types::CertificateHealthSeverity>().ok()
+    }
+    if builder.total_count.is_none() {
+        builder.total_count = Some(Default::default())
+    }
+    if builder.total_count_relation.is_none() {
+        builder.total_count_relation = "no value was set".parse::<crate::types::TotalCountRelation>().ok()
+    }
+    builder
+}
+
+pub(crate) fn list_inventory_related_resources_output_output_correct_errors(
+    mut builder: crate::operation::list_inventory_related_resources::builders::ListInventoryRelatedResourcesOutputBuilder,
+) -> crate::operation::list_inventory_related_resources::builders::ListInventoryRelatedResourcesOutputBuilder {
+    if builder.related_resources.is_none() {
+        builder.related_resources = Some(Default::default())
+    }
+    if builder.total_count.is_none() {
+        builder.total_count = Some(Default::default())
+    }
+    if builder.total_count_relation.is_none() {
+        builder.total_count_relation = "no value was set".parse::<crate::types::TotalCountRelation>().ok()
+    }
+    builder
+}
+
+pub(crate) fn list_inventory_usages_output_output_correct_errors(
+    mut builder: crate::operation::list_inventory_usages::builders::ListInventoryUsagesOutputBuilder,
+) -> crate::operation::list_inventory_usages::builders::ListInventoryUsagesOutputBuilder {
+    if builder.usages.is_none() {
+        builder.usages = Some(Default::default())
+    }
+    if builder.total_count.is_none() {
+        builder.total_count = Some(Default::default())
+    }
+    if builder.total_count_relation.is_none() {
+        builder.total_count_relation = "no value was set".parse::<crate::types::TotalCountRelation>().ok()
+    }
+    builder
+}
+
+pub(crate) fn put_inventory_configuration_output_output_correct_errors(
+    mut builder: crate::operation::put_inventory_configuration::builders::PutInventoryConfigurationOutputBuilder,
+) -> crate::operation::put_inventory_configuration::builders::PutInventoryConfigurationOutputBuilder {
+    if builder.configuration.is_none() {
+        builder.configuration = {
+            let builder = crate::types::builders::InventoryConfigurationBuilder::default();
+            crate::serde_util::inventory_configuration_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn search_inventory_output_output_correct_errors(
+    mut builder: crate::operation::search_inventory::builders::SearchInventoryOutputBuilder,
+) -> crate::operation::search_inventory::builders::SearchInventoryOutputBuilder {
+    if builder.certificates.is_none() {
+        builder.certificates = Some(Default::default())
+    }
+    if builder.total_count.is_none() {
+        builder.total_count = Some(Default::default())
+    }
+    if builder.total_count_relation.is_none() {
+        builder.total_count_relation = "no value was set".parse::<crate::types::TotalCountRelation>().ok()
+    }
+    builder
+}
+
+pub(crate) fn inventory_configuration_correct_errors(
+    mut builder: crate::types::builders::InventoryConfigurationBuilder,
+) -> crate::types::builders::InventoryConfigurationBuilder {
+    if builder.regional_scope.is_none() {
+        builder.regional_scope = {
+            let builder = crate::types::builders::RegionalScopeBuilder::default();
+            crate::serde_util::regional_scope_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.account_scope.is_none() {
+        builder.account_scope = {
+            let builder = crate::types::builders::AccountScopeBuilder::default();
+            crate::serde_util::account_scope_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.data_retention_days.is_none() {
+        builder.data_retention_days = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::InventoryStatus>().ok()
+    }
+    if builder.provisioning_status.is_none() {
+        builder.provisioning_status = "no value was set".parse::<crate::types::ProvisioningStatus>().ok()
+    }
+    if builder.home_region.is_none() {
+        builder.home_region = Some(Default::default())
+    }
+    if builder.lifecycle_management.is_none() {
+        builder.lifecycle_management = {
+            let builder = crate::types::builders::LifecycleManagementConfigurationBuilder::default();
+            crate::serde_util::lifecycle_management_configuration_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.expiry_notification.is_none() {
+        builder.expiry_notification = {
+            let builder = crate::types::builders::InventoryExpiryNotificationBuilder::default();
+            Some(builder.build())
+        }
+    }
+    builder
+}
+
+pub(crate) fn regional_scope_correct_errors(
+    mut builder: crate::types::builders::RegionalScopeBuilder,
+) -> crate::types::builders::RegionalScopeBuilder {
+    if builder.mode.is_none() {
+        builder.mode = "no value was set".parse::<crate::types::RegionalScopeMode>().ok()
+    }
+    builder
+}
+
+pub(crate) fn account_scope_correct_errors(mut builder: crate::types::builders::AccountScopeBuilder) -> crate::types::builders::AccountScopeBuilder {
+    if builder.mode.is_none() {
+        builder.mode = "no value was set".parse::<crate::types::AccountScopeMode>().ok()
+    }
+    builder
+}
+
+pub(crate) fn lifecycle_management_configuration_correct_errors(
+    mut builder: crate::types::builders::LifecycleManagementConfigurationBuilder,
+) -> crate::types::builders::LifecycleManagementConfigurationBuilder {
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::LifecycleManagementStatus>().ok()
+    }
+    if builder.provisioning_status.is_none() {
+        builder.provisioning_status = "no value was set".parse::<crate::types::ProvisioningStatus>().ok()
+    }
+    builder
+}

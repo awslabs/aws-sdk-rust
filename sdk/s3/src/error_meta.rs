@@ -22,7 +22,7 @@ pub enum Error {
     IdempotencyParameterMismatch(crate::types::error::IdempotencyParameterMismatch),
     /// <p>The annotation name you provided is invalid.</p>
     InvalidAnnotationName(crate::types::error::InvalidAnnotationName),
-    /// <p>Object is archived and inaccessible until restored.</p>
+    /// <p>Object is archived and inaccessible until restored. Use <code>GetObject</code> to retrieve once restored.</p>
     /// <p>If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve the object you must first restore a copy using <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html">RestoreObject</a>. Otherwise, this operation returns an <code>InvalidObjectState</code> error. For information about restoring archived objects, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html">Restoring Archived Objects</a> in the <i>Amazon S3 User Guide</i>.</p>
     InvalidObjectState(crate::types::error::InvalidObjectState),
     /// <p>The annotation prefix you provided is invalid.</p>
@@ -37,7 +37,9 @@ pub enum Error {
     NoSuchBucket(crate::types::error::NoSuchBucket),
     /// <p>The specified key does not exist.</p>
     NoSuchKey(crate::types::error::NoSuchKey),
-    /// <p>The specified multipart upload does not exist.</p>
+    /// <p>The specified multipart upload part does not exist. Either the part has not been uploaded, or the part number exceeds the number of parts in the completed object.</p>
+    NoSuchPart(crate::types::error::NoSuchPart),
+    /// <p>The specified multipart upload does not exist. The upload ID might be invalid, or the multipart upload might have been aborted or completed.</p>
     NoSuchUpload(crate::types::error::NoSuchUpload),
     /// <p>The specified content does not exist.</p>
     NotFound(crate::types::error::NotFound),
@@ -76,6 +78,7 @@ impl ::std::fmt::Display for Error {
             Error::NoSuchAnnotation(inner) => inner.fmt(f),
             Error::NoSuchBucket(inner) => inner.fmt(f),
             Error::NoSuchKey(inner) => inner.fmt(f),
+            Error::NoSuchPart(inner) => inner.fmt(f),
             Error::NoSuchUpload(inner) => inner.fmt(f),
             Error::NotFound(inner) => inner.fmt(f),
             Error::ObjectAlreadyInActiveTierError(inner) => inner.fmt(f),
@@ -118,6 +121,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::NoSuchAnnotation(inner) => inner.meta(),
             Self::NoSuchBucket(inner) => inner.meta(),
             Self::NoSuchKey(inner) => inner.meta(),
+            Self::NoSuchPart(inner) => inner.meta(),
             Self::NoSuchUpload(inner) => inner.meta(),
             Self::NotFound(inner) => inner.meta(),
             Self::ObjectAlreadyInActiveTierError(inner) => inner.meta(),
@@ -977,6 +981,34 @@ impl From<crate::operation::get_bucket_cors::GetBucketCorsError> for Error {
         }
     }
 }
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_bucket_default_storage_class::GetBucketDefaultStorageClassError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_bucket_default_storage_class::GetBucketDefaultStorageClassError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_bucket_default_storage_class::GetBucketDefaultStorageClassError> for Error {
+    fn from(err: crate::operation::get_bucket_default_storage_class::GetBucketDefaultStorageClassError) -> Self {
+        match err {
+            crate::operation::get_bucket_default_storage_class::GetBucketDefaultStorageClassError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_bucket_encryption::GetBucketEncryptionError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1642,6 +1674,31 @@ impl From<crate::operation::get_object_torrent::GetObjectTorrentError> for Error
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_part::GetPartError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_part::GetPartError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_part::GetPartError> for Error {
+    fn from(err: crate::operation::get_part::GetPartError) -> Self {
+        match err {
+            crate::operation::get_part::GetPartError::InvalidObjectState(inner) => Error::InvalidObjectState(inner),
+            crate::operation::get_part::GetPartError::NoSuchBucket(inner) => Error::NoSuchBucket(inner),
+            crate::operation::get_part::GetPartError::NoSuchPart(inner) => Error::NoSuchPart(inner),
+            crate::operation::get_part::GetPartError::NoSuchUpload(inner) => Error::NoSuchUpload(inner),
+            crate::operation::get_part::GetPartError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_public_access_block::GetPublicAccessBlockError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -2142,6 +2199,34 @@ impl From<crate::operation::put_bucket_cors::PutBucketCorsError> for Error {
     fn from(err: crate::operation::put_bucket_cors::PutBucketCorsError) -> Self {
         match err {
             crate::operation::put_bucket_cors::PutBucketCorsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_bucket_default_storage_class::PutBucketDefaultStorageClassError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_bucket_default_storage_class::PutBucketDefaultStorageClassError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_bucket_default_storage_class::PutBucketDefaultStorageClassError> for Error {
+    fn from(err: crate::operation::put_bucket_default_storage_class::PutBucketDefaultStorageClassError) -> Self {
+        match err {
+            crate::operation::put_bucket_default_storage_class::PutBucketDefaultStorageClassError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3000,6 +3085,7 @@ impl ::std::error::Error for Error {
             Error::NoSuchAnnotation(inner) => inner.source(),
             Error::NoSuchBucket(inner) => inner.source(),
             Error::NoSuchKey(inner) => inner.source(),
+            Error::NoSuchPart(inner) => inner.source(),
             Error::NoSuchUpload(inner) => inner.source(),
             Error::NotFound(inner) => inner.source(),
             Error::ObjectAlreadyInActiveTierError(inner) => inner.source(),
@@ -3028,6 +3114,7 @@ impl crate::s3_request_id::RequestIdExt for Error {
             Self::NoSuchAnnotation(e) => e.extended_request_id(),
             Self::NoSuchBucket(e) => e.extended_request_id(),
             Self::NoSuchKey(e) => e.extended_request_id(),
+            Self::NoSuchPart(e) => e.extended_request_id(),
             Self::NoSuchUpload(e) => e.extended_request_id(),
             Self::NotFound(e) => e.extended_request_id(),
             Self::ObjectAlreadyInActiveTierError(e) => e.extended_request_id(),
@@ -3056,6 +3143,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::NoSuchAnnotation(e) => e.request_id(),
             Self::NoSuchBucket(e) => e.request_id(),
             Self::NoSuchKey(e) => e.request_id(),
+            Self::NoSuchPart(e) => e.request_id(),
             Self::NoSuchUpload(e) => e.request_id(),
             Self::NotFound(e) => e.request_id(),
             Self::ObjectAlreadyInActiveTierError(e) => e.request_id(),

@@ -2905,6 +2905,7 @@ impl From<crate::operation::delete_glossary_term::DeleteGlossaryTermError> for E
             crate::operation::delete_glossary_term::DeleteGlossaryTermError::ConcurrentModificationException(inner) => {
                 Error::ConcurrentModificationException(inner)
             }
+            crate::operation::delete_glossary_term::DeleteGlossaryTermError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::delete_glossary_term::DeleteGlossaryTermError::InternalServiceException(inner) => {
                 Error::InternalServiceException(inner)
             }
@@ -3944,6 +3945,32 @@ impl From<crate::operation::get_catalog::GetCatalogError> for Error {
             crate::operation::get_catalog::GetCatalogError::InvalidInputException(inner) => Error::InvalidInputException(inner),
             crate::operation::get_catalog::GetCatalogError::OperationTimeoutException(inner) => Error::OperationTimeoutException(inner),
             crate::operation::get_catalog::GetCatalogError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_catalog_discovery::GetCatalogDiscoveryError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_catalog_discovery::GetCatalogDiscoveryError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_catalog_discovery::GetCatalogDiscoveryError> for Error {
+    fn from(err: crate::operation::get_catalog_discovery::GetCatalogDiscoveryError) -> Self {
+        match err {
+            crate::operation::get_catalog_discovery::GetCatalogDiscoveryError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_catalog_discovery::GetCatalogDiscoveryError::InternalServiceException(inner) => {
+                Error::InternalServiceException(inner)
+            }
+            crate::operation::get_catalog_discovery::GetCatalogDiscoveryError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_catalog_discovery::GetCatalogDiscoveryError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -5388,6 +5415,32 @@ impl From<crate::operation::get_job_upgrade_analysis::GetJobUpgradeAnalysisError
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_lineage_node::GetLineageNodeError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_lineage_node::GetLineageNodeError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_lineage_node::GetLineageNodeError> for Error {
+    fn from(err: crate::operation::get_lineage_node::GetLineageNodeError) -> Self {
+        match err {
+            crate::operation::get_lineage_node::GetLineageNodeError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_lineage_node::GetLineageNodeError::EntityNotFoundException(inner) => Error::EntityNotFoundException(inner),
+            crate::operation::get_lineage_node::GetLineageNodeError::InternalServiceException(inner) => Error::InternalServiceException(inner),
+            crate::operation::get_lineage_node::GetLineageNodeError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::get_lineage_node::GetLineageNodeError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_lineage_node::GetLineageNodeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_mapping::GetMappingError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -6113,6 +6166,34 @@ impl From<crate::operation::get_system_logs_for_session::GetSystemLogsForSession
                 Error::InvalidInputException(inner)
             }
             crate::operation::get_system_logs_for_session::GetSystemLogsForSessionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_system_table::GetSystemTableError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_system_table::GetSystemTableError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_system_table::GetSystemTableError> for Error {
+    fn from(err: crate::operation::get_system_table::GetSystemTableError) -> Self {
+        match err {
+            crate::operation::get_system_table::GetSystemTableError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_system_table::GetSystemTableError::InternalServiceException(inner) => Error::InternalServiceException(inner),
+            crate::operation::get_system_table::GetSystemTableError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::get_system_table::GetSystemTableError::OperationNotSupportedException(inner) => {
+                Error::OperationNotSupportedException(inner)
+            }
+            crate::operation::get_system_table::GetSystemTableError::OperationTimeoutException(inner) => Error::OperationTimeoutException(inner),
+            crate::operation::get_system_table::GetSystemTableError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -7857,6 +7938,35 @@ impl From<crate::operation::modify_integration::ModifyIntegrationError> for Erro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::post_lineage_event::PostLineageEventError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::post_lineage_event::PostLineageEventError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::post_lineage_event::PostLineageEventError> for Error {
+    fn from(err: crate::operation::post_lineage_event::PostLineageEventError) -> Self {
+        match err {
+            crate::operation::post_lineage_event::PostLineageEventError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::post_lineage_event::PostLineageEventError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::post_lineage_event::PostLineageEventError::InternalServiceException(inner) => Error::InternalServiceException(inner),
+            crate::operation::post_lineage_event::PostLineageEventError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::post_lineage_event::PostLineageEventError::ResourceNumberLimitExceededException(inner) => {
+                Error::ResourceNumberLimitExceededException(inner)
+            }
+            crate::operation::post_lineage_event::PostLineageEventError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::post_lineage_event::PostLineageEventError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::publish_data_quality_result_v2::PublishDataQualityResultV2Error, R>>
     for Error
 where
@@ -7949,6 +8059,34 @@ impl From<crate::operation::put_attachment::PutAttachmentError> for Error {
             crate::operation::put_attachment::PutAttachmentError::InvalidInputException(inner) => Error::InvalidInputException(inner),
             crate::operation::put_attachment::PutAttachmentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::put_attachment::PutAttachmentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_catalog_discovery::PutCatalogDiscoveryError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_catalog_discovery::PutCatalogDiscoveryError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_catalog_discovery::PutCatalogDiscoveryError> for Error {
+    fn from(err: crate::operation::put_catalog_discovery::PutCatalogDiscoveryError) -> Self {
+        match err {
+            crate::operation::put_catalog_discovery::PutCatalogDiscoveryError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::put_catalog_discovery::PutCatalogDiscoveryError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::put_catalog_discovery::PutCatalogDiscoveryError::InternalServiceException(inner) => {
+                Error::InternalServiceException(inner)
+            }
+            crate::operation::put_catalog_discovery::PutCatalogDiscoveryError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::put_catalog_discovery::PutCatalogDiscoveryError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::put_catalog_discovery::PutCatalogDiscoveryError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -10444,6 +10582,43 @@ impl From<crate::operation::update_source_control_from_job::UpdateSourceControlF
                 Error::ValidationException(inner)
             }
             crate::operation::update_source_control_from_job::UpdateSourceControlFromJobError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_system_table::UpdateSystemTableError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_system_table::UpdateSystemTableError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_system_table::UpdateSystemTableError> for Error {
+    fn from(err: crate::operation::update_system_table::UpdateSystemTableError) -> Self {
+        match err {
+            crate::operation::update_system_table::UpdateSystemTableError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_system_table::UpdateSystemTableError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::update_system_table::UpdateSystemTableError::InternalServiceException(inner) => Error::InternalServiceException(inner),
+            crate::operation::update_system_table::UpdateSystemTableError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::update_system_table::UpdateSystemTableError::OperationNotSupportedException(inner) => {
+                Error::OperationNotSupportedException(inner)
+            }
+            crate::operation::update_system_table::UpdateSystemTableError::OperationTimeoutException(inner) => {
+                Error::OperationTimeoutException(inner)
+            }
+            crate::operation::update_system_table::UpdateSystemTableError::ResourceNumberLimitExceededException(inner) => {
+                Error::ResourceNumberLimitExceededException(inner)
+            }
+            crate::operation::update_system_table::UpdateSystemTableError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_system_table::UpdateSystemTableError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

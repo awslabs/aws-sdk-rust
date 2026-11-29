@@ -30,6 +30,26 @@ static PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_ASSETS: ::aws_smithy_schema
     "Assets",
     2,
 );
+static PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_LINEAGE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.glue.synthetic#PutDataCatalogExportConfigurationInput$Lineage",
+        "com.amazonaws.glue.synthetic",
+        "PutDataCatalogExportConfigurationInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "Lineage",
+    3,
+);
+static PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_DATA_QUALITY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.glue.synthetic#PutDataCatalogExportConfigurationInput$DataQuality",
+        "com.amazonaws.glue.synthetic",
+        "PutDataCatalogExportConfigurationInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "DataQuality",
+    4,
+);
 static PUTDATACATALOGEXPORTCONFIGURATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.glue.synthetic#PutDataCatalogExportConfigurationInput",
@@ -41,6 +61,8 @@ static PUTDATACATALOGEXPORTCONFIGURATIONINPUT_SCHEMA: ::aws_smithy_schema::Schem
         &PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_CLIENT_TOKEN,
         &PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_S3_TABLES_CONFIGURATION,
         &PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_ASSETS,
+        &PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_LINEAGE,
+        &PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_DATA_QUALITY,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -74,6 +96,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct
         }
         if let Some(ref val) = self.assets {
             ser.write_struct(&PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_ASSETS, val)?;
+        }
+        if let Some(ref val) = self.lineage {
+            ser.write_struct(&PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_LINEAGE, val)?;
+        }
+        if let Some(ref val) = self.data_quality {
+            ser.write_struct(&PUTDATACATALOGEXPORTCONFIGURATIONINPUT_MEMBER_DATA_QUALITY, val)?;
         }
         Ok(())
     }
@@ -111,6 +139,20 @@ impl crate::operation::put_data_catalog_export_configuration::builders::PutDataC
                         deser.read_null()?;
                     } else {
                         self.assets = Some(crate::types::AssetsExport::deserialize(deser)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.lineage = Some(crate::types::LineageExport::deserialize(deser)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.data_quality = Some(crate::types::DataQualityExport::deserialize(deser)?);
                     }
                 }
                 _ => {}

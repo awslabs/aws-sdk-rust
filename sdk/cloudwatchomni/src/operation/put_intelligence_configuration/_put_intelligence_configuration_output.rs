@@ -6,12 +6,18 @@
 pub struct PutIntelligenceConfigurationOutput {
     /// The AWS account ID this configuration applies to.
     pub account_id: ::std::string::String,
+    /// Whether Observations, which detects anomalies and correlates them into observations, is enabled for the account. It is false when the account has not enabled it. Observations is in preview release and is subject to change.
+    pub intelligence_enabled: ::std::option::Option<bool>,
     /// The currently active KMS key ARN for customer-managed encryption, if configured.
     pub kms_key_arn: ::std::option::Option<::std::string::String>,
     /// ISO-8601 timestamp of the last update.
     pub updated_at: ::aws_smithy_types::DateTime,
     /// ISO-8601 timestamp of initial creation.
     pub created_at: ::aws_smithy_types::DateTime,
+    /// The destinations Intelligence notifications are sent to. Every entry carries its service-assigned targetId. Observations is in preview release and is subject to change.
+    pub notification_targets: ::std::option::Option<::std::vec::Vec<crate::types::IntelligenceNotificationTargetEntry>>,
+    /// The automatic-investigation entries for the account in this Region. Absent or empty means automatic investigations are off. Observations is in preview release and is subject to change.
+    pub auto_investigations: ::std::option::Option<::std::vec::Vec<crate::types::AutoInvestigationEntry>>,
     _request_id: Option<String>,
 }
 impl PutIntelligenceConfigurationOutput {
@@ -19,6 +25,10 @@ impl PutIntelligenceConfigurationOutput {
     pub fn account_id(&self) -> &str {
         use std::ops::Deref;
         self.account_id.deref()
+    }
+    /// Whether Observations, which detects anomalies and correlates them into observations, is enabled for the account. It is false when the account has not enabled it. Observations is in preview release and is subject to change.
+    pub fn intelligence_enabled(&self) -> ::std::option::Option<bool> {
+        self.intelligence_enabled
     }
     /// The currently active KMS key ARN for customer-managed encryption, if configured.
     pub fn kms_key_arn(&self) -> ::std::option::Option<&str> {
@@ -31,6 +41,18 @@ impl PutIntelligenceConfigurationOutput {
     /// ISO-8601 timestamp of initial creation.
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
+    }
+    /// The destinations Intelligence notifications are sent to. Every entry carries its service-assigned targetId. Observations is in preview release and is subject to change.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.notification_targets.is_none()`.
+    pub fn notification_targets(&self) -> &[crate::types::IntelligenceNotificationTargetEntry] {
+        self.notification_targets.as_deref().unwrap_or_default()
+    }
+    /// The automatic-investigation entries for the account in this Region. Absent or empty means automatic investigations are off. Observations is in preview release and is subject to change.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.auto_investigations.is_none()`.
+    pub fn auto_investigations(&self) -> &[crate::types::AutoInvestigationEntry] {
+        self.auto_investigations.as_deref().unwrap_or_default()
     }
 }
 impl ::aws_types::request_id::RequestId for PutIntelligenceConfigurationOutput {
@@ -50,9 +72,12 @@ impl PutIntelligenceConfigurationOutput {
 #[non_exhaustive]
 pub struct PutIntelligenceConfigurationOutputBuilder {
     pub(crate) account_id: ::std::option::Option<::std::string::String>,
+    pub(crate) intelligence_enabled: ::std::option::Option<bool>,
     pub(crate) kms_key_arn: ::std::option::Option<::std::string::String>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) notification_targets: ::std::option::Option<::std::vec::Vec<crate::types::IntelligenceNotificationTargetEntry>>,
+    pub(crate) auto_investigations: ::std::option::Option<::std::vec::Vec<crate::types::AutoInvestigationEntry>>,
     _request_id: Option<String>,
 }
 impl PutIntelligenceConfigurationOutputBuilder {
@@ -70,6 +95,20 @@ impl PutIntelligenceConfigurationOutputBuilder {
     /// The AWS account ID this configuration applies to.
     pub fn get_account_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.account_id
+    }
+    /// Whether Observations, which detects anomalies and correlates them into observations, is enabled for the account. It is false when the account has not enabled it. Observations is in preview release and is subject to change.
+    pub fn intelligence_enabled(mut self, input: bool) -> Self {
+        self.intelligence_enabled = ::std::option::Option::Some(input);
+        self
+    }
+    /// Whether Observations, which detects anomalies and correlates them into observations, is enabled for the account. It is false when the account has not enabled it. Observations is in preview release and is subject to change.
+    pub fn set_intelligence_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.intelligence_enabled = input;
+        self
+    }
+    /// Whether Observations, which detects anomalies and correlates them into observations, is enabled for the account. It is false when the account has not enabled it. Observations is in preview release and is subject to change.
+    pub fn get_intelligence_enabled(&self) -> &::std::option::Option<bool> {
+        &self.intelligence_enabled
     }
     /// The currently active KMS key ARN for customer-managed encryption, if configured.
     pub fn kms_key_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -115,6 +154,49 @@ impl PutIntelligenceConfigurationOutputBuilder {
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
+    /// Appends an item to `notification_targets`.
+    ///
+    /// To override the contents of this collection use [`set_notification_targets`](Self::set_notification_targets).
+    ///
+    /// The destinations Intelligence notifications are sent to. Every entry carries its service-assigned targetId. Observations is in preview release and is subject to change.
+    pub fn notification_targets(mut self, input: crate::types::IntelligenceNotificationTargetEntry) -> Self {
+        let mut v = self.notification_targets.unwrap_or_default();
+        v.push(input);
+        self.notification_targets = ::std::option::Option::Some(v);
+        self
+    }
+    /// The destinations Intelligence notifications are sent to. Every entry carries its service-assigned targetId. Observations is in preview release and is subject to change.
+    pub fn set_notification_targets(
+        mut self,
+        input: ::std::option::Option<::std::vec::Vec<crate::types::IntelligenceNotificationTargetEntry>>,
+    ) -> Self {
+        self.notification_targets = input;
+        self
+    }
+    /// The destinations Intelligence notifications are sent to. Every entry carries its service-assigned targetId. Observations is in preview release and is subject to change.
+    pub fn get_notification_targets(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::IntelligenceNotificationTargetEntry>> {
+        &self.notification_targets
+    }
+    /// Appends an item to `auto_investigations`.
+    ///
+    /// To override the contents of this collection use [`set_auto_investigations`](Self::set_auto_investigations).
+    ///
+    /// The automatic-investigation entries for the account in this Region. Absent or empty means automatic investigations are off. Observations is in preview release and is subject to change.
+    pub fn auto_investigations(mut self, input: crate::types::AutoInvestigationEntry) -> Self {
+        let mut v = self.auto_investigations.unwrap_or_default();
+        v.push(input);
+        self.auto_investigations = ::std::option::Option::Some(v);
+        self
+    }
+    /// The automatic-investigation entries for the account in this Region. Absent or empty means automatic investigations are off. Observations is in preview release and is subject to change.
+    pub fn set_auto_investigations(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AutoInvestigationEntry>>) -> Self {
+        self.auto_investigations = input;
+        self
+    }
+    /// The automatic-investigation entries for the account in this Region. Absent or empty means automatic investigations are off. Observations is in preview release and is subject to change.
+    pub fn get_auto_investigations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AutoInvestigationEntry>> {
+        &self.auto_investigations
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -142,6 +224,7 @@ impl PutIntelligenceConfigurationOutputBuilder {
                     "account_id was not specified but it is required when building PutIntelligenceConfigurationOutput",
                 )
             })?,
+            intelligence_enabled: self.intelligence_enabled,
             kms_key_arn: self.kms_key_arn,
             updated_at: self.updated_at.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
@@ -155,6 +238,8 @@ impl PutIntelligenceConfigurationOutputBuilder {
                     "created_at was not specified but it is required when building PutIntelligenceConfigurationOutput",
                 )
             })?,
+            notification_targets: self.notification_targets,
+            auto_investigations: self.auto_investigations,
             _request_id: self._request_id,
         })
     }

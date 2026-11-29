@@ -7,6 +7,8 @@ pub use crate::types::_tag::TagBuilder;
 
 pub use crate::types::_creation_permissions::CreationPermissionsBuilder;
 
+pub use crate::types::_mount_session_endpoint::MountSessionEndpointBuilder;
+
 pub use crate::types::_import_data_rule::ImportDataRuleBuilder;
 
 pub use crate::types::_expiration_data_rule::ExpirationDataRuleBuilder;

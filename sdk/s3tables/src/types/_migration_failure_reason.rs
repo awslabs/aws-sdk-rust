@@ -11,13 +11,13 @@ pub struct MigrationFailureReason {
     /// <li>
     /// <p><code>sourcePermissions</code> - The migration role couldn't read the Amazon Web Services Glue table or the source objects. <code>detail</code> names the table (<code>database.table</code>) or the source bucket.</p></li>
     /// <li>
-    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket or the report bucket. <code>detail</code> names the bucket.</p></li>
+    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket, the destination table or the report bucket. <code>detail</code> names the destination table or the bucket.</p></li>
     /// <li>
-    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table or the source bucket. <code>detail</code> names it.</p></li>
+    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table, the source bucket, or the report bucket. <code>detail</code> names it.</p></li>
     /// <li>
     /// <p><code>sourceNotSupported</code> - The source table can't be migrated, for example because it is empty, has too many objects, or has columns or partitions that can't be migrated. The table compatibility report lists the findings.</p></li>
     /// <li>
-    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name already exists or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
+    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name was created while the migration ran, or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
     /// <li>
     /// <p><code>objectCompatibilityReport</code> - Some source objects can't be migrated, for example because they are archived, or because they were overwritten after an earlier migration migrated them. The object compatibility report lists them.</p></li>
     /// <li>
@@ -25,7 +25,7 @@ pub struct MigrationFailureReason {
     /// <li>
     /// <p><code>reportBucketNotSupported</code> - The report bucket can't receive the migration's reports, for example because it is in a different Region than the table bucket.</p></li>
     /// <li>
-    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists.</p></li>
+    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists. A migration that waits in the <code>pendingReview</code> state for more than 30 days also fails with this code.</p></li>
     /// </ul>
     pub code: crate::types::MigrationFailureCode,
     /// <p>The resource that the failure applies to, such as the role ARN, the Amazon Web Services Glue table (<code>database.table</code>) or a bucket. For <code>sourceNotSupported</code>, the reason that the source isn't supported, such as <code>EMPTY_TABLE</code>. This value isn't returned for the report codes or for <code>internalError</code>.</p>
@@ -39,13 +39,13 @@ impl MigrationFailureReason {
     /// <li>
     /// <p><code>sourcePermissions</code> - The migration role couldn't read the Amazon Web Services Glue table or the source objects. <code>detail</code> names the table (<code>database.table</code>) or the source bucket.</p></li>
     /// <li>
-    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket or the report bucket. <code>detail</code> names the bucket.</p></li>
+    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket, the destination table or the report bucket. <code>detail</code> names the destination table or the bucket.</p></li>
     /// <li>
-    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table or the source bucket. <code>detail</code> names it.</p></li>
+    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table, the source bucket, or the report bucket. <code>detail</code> names it.</p></li>
     /// <li>
     /// <p><code>sourceNotSupported</code> - The source table can't be migrated, for example because it is empty, has too many objects, or has columns or partitions that can't be migrated. The table compatibility report lists the findings.</p></li>
     /// <li>
-    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name already exists or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
+    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name was created while the migration ran, or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
     /// <li>
     /// <p><code>objectCompatibilityReport</code> - Some source objects can't be migrated, for example because they are archived, or because they were overwritten after an earlier migration migrated them. The object compatibility report lists them.</p></li>
     /// <li>
@@ -53,7 +53,7 @@ impl MigrationFailureReason {
     /// <li>
     /// <p><code>reportBucketNotSupported</code> - The report bucket can't receive the migration's reports, for example because it is in a different Region than the table bucket.</p></li>
     /// <li>
-    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists.</p></li>
+    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists. A migration that waits in the <code>pendingReview</code> state for more than 30 days also fails with this code.</p></li>
     /// </ul>
     pub fn code(&self) -> &crate::types::MigrationFailureCode {
         &self.code
@@ -85,13 +85,13 @@ impl MigrationFailureReasonBuilder {
     /// <li>
     /// <p><code>sourcePermissions</code> - The migration role couldn't read the Amazon Web Services Glue table or the source objects. <code>detail</code> names the table (<code>database.table</code>) or the source bucket.</p></li>
     /// <li>
-    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket or the report bucket. <code>detail</code> names the bucket.</p></li>
+    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket, the destination table or the report bucket. <code>detail</code> names the destination table or the bucket.</p></li>
     /// <li>
-    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table or the source bucket. <code>detail</code> names it.</p></li>
+    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table, the source bucket, or the report bucket. <code>detail</code> names it.</p></li>
     /// <li>
     /// <p><code>sourceNotSupported</code> - The source table can't be migrated, for example because it is empty, has too many objects, or has columns or partitions that can't be migrated. The table compatibility report lists the findings.</p></li>
     /// <li>
-    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name already exists or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
+    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name was created while the migration ran, or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
     /// <li>
     /// <p><code>objectCompatibilityReport</code> - Some source objects can't be migrated, for example because they are archived, or because they were overwritten after an earlier migration migrated them. The object compatibility report lists them.</p></li>
     /// <li>
@@ -99,7 +99,7 @@ impl MigrationFailureReasonBuilder {
     /// <li>
     /// <p><code>reportBucketNotSupported</code> - The report bucket can't receive the migration's reports, for example because it is in a different Region than the table bucket.</p></li>
     /// <li>
-    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists.</p></li>
+    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists. A migration that waits in the <code>pendingReview</code> state for more than 30 days also fails with this code.</p></li>
     /// </ul>
     /// This field is required.
     pub fn code(mut self, input: crate::types::MigrationFailureCode) -> Self {
@@ -113,13 +113,13 @@ impl MigrationFailureReasonBuilder {
     /// <li>
     /// <p><code>sourcePermissions</code> - The migration role couldn't read the Amazon Web Services Glue table or the source objects. <code>detail</code> names the table (<code>database.table</code>) or the source bucket.</p></li>
     /// <li>
-    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket or the report bucket. <code>detail</code> names the bucket.</p></li>
+    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket, the destination table or the report bucket. <code>detail</code> names the destination table or the bucket.</p></li>
     /// <li>
-    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table or the source bucket. <code>detail</code> names it.</p></li>
+    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table, the source bucket, or the report bucket. <code>detail</code> names it.</p></li>
     /// <li>
     /// <p><code>sourceNotSupported</code> - The source table can't be migrated, for example because it is empty, has too many objects, or has columns or partitions that can't be migrated. The table compatibility report lists the findings.</p></li>
     /// <li>
-    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name already exists or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
+    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name was created while the migration ran, or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
     /// <li>
     /// <p><code>objectCompatibilityReport</code> - Some source objects can't be migrated, for example because they are archived, or because they were overwritten after an earlier migration migrated them. The object compatibility report lists them.</p></li>
     /// <li>
@@ -127,7 +127,7 @@ impl MigrationFailureReasonBuilder {
     /// <li>
     /// <p><code>reportBucketNotSupported</code> - The report bucket can't receive the migration's reports, for example because it is in a different Region than the table bucket.</p></li>
     /// <li>
-    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists.</p></li>
+    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists. A migration that waits in the <code>pendingReview</code> state for more than 30 days also fails with this code.</p></li>
     /// </ul>
     pub fn set_code(mut self, input: ::std::option::Option<crate::types::MigrationFailureCode>) -> Self {
         self.code = input;
@@ -140,13 +140,13 @@ impl MigrationFailureReasonBuilder {
     /// <li>
     /// <p><code>sourcePermissions</code> - The migration role couldn't read the Amazon Web Services Glue table or the source objects. <code>detail</code> names the table (<code>database.table</code>) or the source bucket.</p></li>
     /// <li>
-    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket or the report bucket. <code>detail</code> names the bucket.</p></li>
+    /// <p><code>destinationPermissions</code> - The migration role couldn't write to the table bucket, the destination table or the report bucket. <code>detail</code> names the destination table or the bucket.</p></li>
     /// <li>
-    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table or the source bucket. <code>detail</code> names it.</p></li>
+    /// <p><code>resourceNotFound</code> - A resource that you specified doesn't exist, such as the Amazon Web Services Glue table, the source bucket, or the report bucket. <code>detail</code> names it.</p></li>
     /// <li>
     /// <p><code>sourceNotSupported</code> - The source table can't be migrated, for example because it is empty, has too many objects, or has columns or partitions that can't be migrated. The table compatibility report lists the findings.</p></li>
     /// <li>
-    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name already exists or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
+    /// <p><code>tableCompatibilityReport</code> - The migration couldn't create the destination table, for example because a table with that name was created while the migration ran, or the KMS key can't be used. For a sync, the destination table changed after the previous migration. The table compatibility report lists the finding.</p></li>
     /// <li>
     /// <p><code>objectCompatibilityReport</code> - Some source objects can't be migrated, for example because they are archived, or because they were overwritten after an earlier migration migrated them. The object compatibility report lists them.</p></li>
     /// <li>
@@ -154,7 +154,7 @@ impl MigrationFailureReasonBuilder {
     /// <li>
     /// <p><code>reportBucketNotSupported</code> - The report bucket can't receive the migration's reports, for example because it is in a different Region than the table bucket.</p></li>
     /// <li>
-    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists.</p></li>
+    /// <p><code>internalError</code> - S3 Tables encountered an internal error. Retry the migration, and contact Amazon Web Services Support if the error persists. A migration that waits in the <code>pendingReview</code> state for more than 30 days also fails with this code.</p></li>
     /// </ul>
     pub fn get_code(&self) -> &::std::option::Option<crate::types::MigrationFailureCode> {
         &self.code

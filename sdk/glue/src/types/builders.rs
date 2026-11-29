@@ -119,6 +119,10 @@ pub use crate::types::_s3_tables_configuration_result::S3TablesConfigurationResu
 
 pub use crate::types::_assets_export_result::AssetsExportResultBuilder;
 
+pub use crate::types::_lineage_export_result::LineageExportResultBuilder;
+
+pub use crate::types::_data_quality_export_result::DataQualityExportResultBuilder;
+
 pub use crate::types::_data_source::DataSourceBuilder;
 
 pub use crate::types::_data_quality_aggregated_metrics::DataQualityAggregatedMetricsBuilder;
@@ -165,6 +169,8 @@ pub use crate::types::_session_endpoint::SessionEndpointBuilder;
 
 pub use crate::types::_statement::StatementBuilder;
 
+pub use crate::types::_system_table_encryption_configuration::SystemTableEncryptionConfigurationBuilder;
+
 pub use crate::types::_table::TableBuilder;
 
 pub use crate::types::_table_optimizer::TableOptimizerBuilder;
@@ -200,6 +206,10 @@ pub use crate::types::_data_quality_telemetry::DataQualityTelemetryBuilder;
 pub use crate::types::_s3_tables_configuration::S3TablesConfigurationBuilder;
 
 pub use crate::types::_assets_export::AssetsExportBuilder;
+
+pub use crate::types::_lineage_export::LineageExportBuilder;
+
+pub use crate::types::_data_quality_export::DataQualityExportBuilder;
 
 pub use crate::types::_metadata_key_value_pair::MetadataKeyValuePairBuilder;
 
@@ -357,6 +367,8 @@ pub use crate::types::_last_active_definition::LastActiveDefinitionBuilder;
 
 pub use crate::types::_catalog_properties_output::CatalogPropertiesOutputBuilder;
 
+pub use crate::types::_catalog_discovery_error::CatalogDiscoveryErrorBuilder;
+
 pub use crate::types::_grok_classifier::GrokClassifierBuilder;
 
 pub use crate::types::_xml_classifier::XmlClassifierBuilder;
@@ -398,6 +410,10 @@ pub use crate::types::_data_quality_analyzer_result::DataQualityAnalyzerResultBu
 pub use crate::types::_data_quality_observation::DataQualityObservationBuilder;
 
 pub use crate::types::_auto_upgrade_metadata::AutoUpgradeMetadataBuilder;
+
+pub use crate::types::_lineage_node_reference::LineageNodeReferenceBuilder;
+
+pub use crate::types::_lineage_form::LineageFormBuilder;
 
 pub use crate::types::_mapping_entry::MappingEntryBuilder;
 
@@ -521,6 +537,8 @@ pub use crate::types::_column_statistics_error::ColumnStatisticsErrorBuilder;
 
 pub use crate::types::_update_iceberg_input::UpdateIcebergInputBuilder;
 
+pub use crate::types::_sync_configuration::SyncConfigurationBuilder;
+
 pub use crate::types::_data_lake_access_properties::DataLakeAccessPropertiesBuilder;
 
 pub use crate::types::_iceberg_optimization_properties::IcebergOptimizationPropertiesBuilder;
@@ -528,6 +546,8 @@ pub use crate::types::_iceberg_optimization_properties::IcebergOptimizationPrope
 pub use crate::types::_principal_permissions::PrincipalPermissionsBuilder;
 
 pub use crate::types::_o_auth2_properties_input::OAuth2PropertiesInputBuilder;
+
+pub use crate::types::_credential_broker_properties::CredentialBrokerPropertiesBuilder;
 
 pub use crate::types::_basic_authentication_credentials::BasicAuthenticationCredentialsBuilder;
 
@@ -546,6 +566,8 @@ pub use crate::types::_delta_target::DeltaTargetBuilder;
 pub use crate::types::_iceberg_target::IcebergTargetBuilder;
 
 pub use crate::types::_hudi_target::HudiTargetBuilder;
+
+pub use crate::types::_lineage_target::LineageTargetBuilder;
 
 pub use crate::types::_catalog_table_config_options::CatalogTableConfigOptionsBuilder;
 
@@ -789,6 +811,10 @@ pub use crate::types::_connector_authorization_code_properties::ConnectorAuthori
 
 pub use crate::types::_update_iceberg_table_input::UpdateIcebergTableInputBuilder;
 
+pub use crate::types::_assets_sync_configuration::AssetsSyncConfigurationBuilder;
+
+pub use crate::types::_lineage_sync_configuration::LineageSyncConfigurationBuilder;
+
 pub use crate::types::_data_lake_principal::DataLakePrincipalBuilder;
 
 pub use crate::types::_o_auth2_client_application::OAuth2ClientApplicationBuilder;
@@ -894,6 +920,8 @@ pub use crate::types::_connection_type_variant::ConnectionTypeVariantBuilder;
 pub use crate::types::_data_quality_evaluation_config_list_glue_tables::DataQualityEvaluationConfigListGlueTablesBuilder;
 
 pub use crate::types::_other_metadata_value_list_item::OtherMetadataValueListItemBuilder;
+
+pub use crate::types::_managed_crawler_details::ManagedCrawlerDetailsBuilder;
 
 pub use crate::types::_glue_schema::GlueSchemaBuilder;
 

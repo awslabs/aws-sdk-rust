@@ -230,6 +230,11 @@ pub fn ser_restore_from_cluster_snapshot_input_input_input(
     if let Some(var_87) = &input.redshift_idc_application_arn {
         scope_86.string(var_87);
     }
+    #[allow(unused_mut)]
+    let mut scope_88 = writer.prefix("IdentityConfiguration");
+    if let Some(var_89) = &input.identity_configuration {
+        crate::protocol_serde::shape_identity_configuration::ser_identity_configuration(scope_88, var_89)?;
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

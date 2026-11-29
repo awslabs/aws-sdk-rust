@@ -39,6 +39,17 @@ static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_KMS_KEY_ARN: ::aws_smithy_schema:
     "KmsKeyArn",
     3,
 );
+static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CREDENTIAL_BROKER_PROPERTIES: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.glue#AuthenticationConfigurationInput$CredentialBrokerProperties",
+            "com.amazonaws.glue",
+            "AuthenticationConfigurationInput",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "CredentialBrokerProperties",
+        4,
+    );
 static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_BASIC_AUTHENTICATION_CREDENTIALS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -48,7 +59,7 @@ static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_BASIC_AUTHENTICATION_CREDENTIALS:
         ),
         ::aws_smithy_schema::ShapeType::Structure,
         "BasicAuthenticationCredentials",
-        4,
+        5,
     );
 static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CUSTOM_AUTHENTICATION_CREDENTIALS_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -73,7 +84,7 @@ static AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CUSTOM_AUTHENTICATION_CREDENTIALS
         ),
         ::aws_smithy_schema::ShapeType::Map,
         "CustomAuthenticationCredentials",
-        5,
+        6,
     )
     .with_map_members(
         &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CUSTOM_AUTHENTICATION_CREDENTIALS_KEY,
@@ -91,6 +102,7 @@ static AUTHENTICATIONCONFIGURATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'sta
         &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_O_AUTH2_PROPERTIES,
         &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_SECRET_ARN,
         &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_KMS_KEY_ARN,
+        &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CREDENTIAL_BROKER_PROPERTIES,
         &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_BASIC_AUTHENTICATION_CREDENTIALS,
         &AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CUSTOM_AUTHENTICATION_CREDENTIALS,
     ],
@@ -120,6 +132,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Authentica
         }
         if let Some(ref val) = self.kms_key_arn {
             ser.write_string(&AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_KMS_KEY_ARN, val)?;
+        }
+        if let Some(ref val) = self.credential_broker_properties {
+            ser.write_struct(&AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_CREDENTIAL_BROKER_PROPERTIES, val)?;
         }
         if let Some(ref val) = self.basic_authentication_credentials {
             ser.write_struct(&AUTHENTICATIONCONFIGURATIONINPUT_MEMBER_BASIC_AUTHENTICATION_CREDENTIALS, val)?;
@@ -185,10 +200,17 @@ impl crate::types::builders::AuthenticationConfigurationInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.basic_authentication_credentials = Some(crate::types::BasicAuthenticationCredentials::deserialize(deser)?);
+                        self.credential_broker_properties = Some(crate::types::CredentialBrokerProperties::deserialize(deser)?);
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.basic_authentication_credentials = Some(crate::types::BasicAuthenticationCredentials::deserialize(deser)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

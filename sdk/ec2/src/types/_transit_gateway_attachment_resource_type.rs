@@ -17,6 +17,7 @@
 ///     TransitGatewayAttachmentResourceType::DirectConnectGateway => { /* ... */ },
 ///     TransitGatewayAttachmentResourceType::NetworkFunction => { /* ... */ },
 ///     TransitGatewayAttachmentResourceType::Peering => { /* ... */ },
+///     TransitGatewayAttachmentResourceType::SseConnect => { /* ... */ },
 ///     TransitGatewayAttachmentResourceType::TgwPeering => { /* ... */ },
 ///     TransitGatewayAttachmentResourceType::Vpc => { /* ... */ },
 ///     TransitGatewayAttachmentResourceType::Vpn => { /* ... */ },
@@ -60,6 +61,8 @@ pub enum TransitGatewayAttachmentResourceType {
     #[allow(missing_docs)] // documentation missing in model
     Peering,
     #[allow(missing_docs)] // documentation missing in model
+    SseConnect,
+    #[allow(missing_docs)] // documentation missing in model
     TgwPeering,
     #[allow(missing_docs)] // documentation missing in model
     Vpc,
@@ -79,6 +82,7 @@ impl ::std::convert::From<&str> for TransitGatewayAttachmentResourceType {
             "direct-connect-gateway" => TransitGatewayAttachmentResourceType::DirectConnectGateway,
             "network-function" => TransitGatewayAttachmentResourceType::NetworkFunction,
             "peering" => TransitGatewayAttachmentResourceType::Peering,
+            "sse-connect" => TransitGatewayAttachmentResourceType::SseConnect,
             "tgw-peering" => TransitGatewayAttachmentResourceType::TgwPeering,
             "vpc" => TransitGatewayAttachmentResourceType::Vpc,
             "vpn" => TransitGatewayAttachmentResourceType::Vpn,
@@ -103,6 +107,7 @@ impl TransitGatewayAttachmentResourceType {
             TransitGatewayAttachmentResourceType::DirectConnectGateway => "direct-connect-gateway",
             TransitGatewayAttachmentResourceType::NetworkFunction => "network-function",
             TransitGatewayAttachmentResourceType::Peering => "peering",
+            TransitGatewayAttachmentResourceType::SseConnect => "sse-connect",
             TransitGatewayAttachmentResourceType::TgwPeering => "tgw-peering",
             TransitGatewayAttachmentResourceType::Vpc => "vpc",
             TransitGatewayAttachmentResourceType::Vpn => "vpn",
@@ -118,6 +123,7 @@ impl TransitGatewayAttachmentResourceType {
             "direct-connect-gateway",
             "network-function",
             "peering",
+            "sse-connect",
             "tgw-peering",
             "vpc",
             "vpn",
@@ -150,6 +156,7 @@ impl ::std::fmt::Display for TransitGatewayAttachmentResourceType {
             TransitGatewayAttachmentResourceType::DirectConnectGateway => write!(f, "direct-connect-gateway"),
             TransitGatewayAttachmentResourceType::NetworkFunction => write!(f, "network-function"),
             TransitGatewayAttachmentResourceType::Peering => write!(f, "peering"),
+            TransitGatewayAttachmentResourceType::SseConnect => write!(f, "sse-connect"),
             TransitGatewayAttachmentResourceType::TgwPeering => write!(f, "tgw-peering"),
             TransitGatewayAttachmentResourceType::Vpc => write!(f, "vpc"),
             TransitGatewayAttachmentResourceType::Vpn => write!(f, "vpn"),

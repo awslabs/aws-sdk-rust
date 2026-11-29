@@ -63,6 +63,24 @@ static CRAWLERMETRICS_MEMBER_TABLES_DELETED: ::aws_smithy_schema::Schema<'static
     "TablesDeleted",
     7,
 );
+static CRAWLERMETRICS_MEMBER_ASSETS_CREATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#CrawlerMetrics$AssetsCreated", "com.amazonaws.glue", "CrawlerMetrics"),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "AssetsCreated",
+    8,
+);
+static CRAWLERMETRICS_MEMBER_ASSETS_UPDATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#CrawlerMetrics$AssetsUpdated", "com.amazonaws.glue", "CrawlerMetrics"),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "AssetsUpdated",
+    9,
+);
+static CRAWLERMETRICS_MEMBER_ASSETS_DELETED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#CrawlerMetrics$AssetsDeleted", "com.amazonaws.glue", "CrawlerMetrics"),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "AssetsDeleted",
+    10,
+);
 static CRAWLERMETRICS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.glue#CrawlerMetrics", "com.amazonaws.glue", "CrawlerMetrics"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -75,6 +93,9 @@ static CRAWLERMETRICS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &CRAWLERMETRICS_MEMBER_TABLES_CREATED,
         &CRAWLERMETRICS_MEMBER_TABLES_UPDATED,
         &CRAWLERMETRICS_MEMBER_TABLES_DELETED,
+        &CRAWLERMETRICS_MEMBER_ASSETS_CREATED,
+        &CRAWLERMETRICS_MEMBER_ASSETS_UPDATED,
+        &CRAWLERMETRICS_MEMBER_ASSETS_DELETED,
     ],
 );
 impl crate::types::CrawlerMetrics {
@@ -122,6 +143,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CrawlerMet
             let val = &self.tables_deleted;
             ser.write_integer(&CRAWLERMETRICS_MEMBER_TABLES_DELETED, *val)?;
         }
+        {
+            let val = &self.assets_created;
+            ser.write_integer(&CRAWLERMETRICS_MEMBER_ASSETS_CREATED, *val)?;
+        }
+        {
+            let val = &self.assets_updated;
+            ser.write_integer(&CRAWLERMETRICS_MEMBER_ASSETS_UPDATED, *val)?;
+        }
+        {
+            let val = &self.assets_deleted;
+            ser.write_integer(&CRAWLERMETRICS_MEMBER_ASSETS_DELETED, *val)?;
+        }
         Ok(())
     }
 }
@@ -166,6 +199,15 @@ impl crate::types::builders::CrawlerMetricsBuilder {
                 }
                 Some(7) => {
                     self.tables_deleted = Some(deser.read_integer(member)?);
+                }
+                Some(8) => {
+                    self.assets_created = Some(deser.read_integer(member)?);
+                }
+                Some(9) => {
+                    self.assets_updated = Some(deser.read_integer(member)?);
+                }
+                Some(10) => {
+                    self.assets_deleted = Some(deser.read_integer(member)?);
                 }
                 _ => {}
             }
