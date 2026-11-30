@@ -387,4 +387,23 @@ impl UpdateAgentRuntimeFluentBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }
+    ///
+    /// Appends an item to `cpuConfigurations`.
+    ///
+    /// To override the contents of this collection use [`set_cpu_configurations`](Self::set_cpu_configurations).
+    ///
+    /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn cpu_configurations(mut self, input: crate::types::CpuConfiguration) -> Self {
+        self.inner = self.inner.cpu_configurations(input);
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn set_cpu_configurations(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>) -> Self {
+        self.inner = self.inner.set_cpu_configurations(input);
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn get_cpu_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>> {
+        self.inner.get_cpu_configurations()
+    }
 }

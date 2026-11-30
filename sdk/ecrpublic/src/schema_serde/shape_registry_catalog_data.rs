@@ -9,6 +9,26 @@ static REGISTRYCATALOGDATA_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Schema<'sta
     "displayName",
     0,
 );
+static REGISTRYCATALOGDATA_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#RegistryCatalogData$description",
+        "com.amazonaws.ecrpublic",
+        "RegistryCatalogData",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "description",
+    1,
+);
+static REGISTRYCATALOGDATA_MEMBER_LOGO_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#RegistryCatalogData$logoUrl",
+        "com.amazonaws.ecrpublic",
+        "RegistryCatalogData",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "logoUrl",
+    2,
+);
 static REGISTRYCATALOGDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic#RegistryCatalogData",
@@ -16,7 +36,11 @@ static REGISTRYCATALOGDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         "RegistryCatalogData",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&REGISTRYCATALOGDATA_MEMBER_DISPLAY_NAME],
+    &[
+        &REGISTRYCATALOGDATA_MEMBER_DISPLAY_NAME,
+        &REGISTRYCATALOGDATA_MEMBER_DESCRIPTION,
+        &REGISTRYCATALOGDATA_MEMBER_LOGO_URL,
+    ],
 );
 impl crate::types::RegistryCatalogData {
     /// The schema for this shape.
@@ -34,6 +58,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::RegistryCa
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.display_name {
             ser.write_string(&REGISTRYCATALOGDATA_MEMBER_DISPLAY_NAME, val)?;
+        }
+        if let Some(ref val) = self.description {
+            ser.write_string(&REGISTRYCATALOGDATA_MEMBER_DESCRIPTION, val)?;
+        }
+        if let Some(ref val) = self.logo_url {
+            ser.write_string(&REGISTRYCATALOGDATA_MEMBER_LOGO_URL, val)?;
         }
         Ok(())
     }
@@ -57,6 +87,20 @@ impl crate::types::builders::RegistryCatalogDataBuilder {
                         deser.read_null()?;
                     } else {
                         self.display_name = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.logo_url = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

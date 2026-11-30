@@ -129,6 +129,8 @@ pub use crate::types::_task_template_status::TaskTemplateStatus;
 
 pub use crate::types::_test_case_entry_point::TestCaseEntryPoint;
 
+pub use crate::types::_synthetic_customer_configuration::SyntheticCustomerConfiguration;
+
 pub use crate::types::_test_case_status::TestCaseStatus;
 
 pub use crate::types::_use_case_type::UseCaseType;
@@ -421,6 +423,8 @@ pub use crate::types::_websocket::Websocket;
 
 pub use crate::types::_analytics_configuration::AnalyticsConfiguration;
 
+pub use crate::types::_evaluation_contact_participant::EvaluationContactParticipant;
+
 pub use crate::types::_auto_evaluation_configuration::AutoEvaluationConfiguration;
 
 pub use crate::types::_contact_media_processing_failure_mode::ContactMediaProcessingFailureMode;
@@ -551,6 +555,8 @@ pub use crate::types::_evaluation_form_scoring_mode::EvaluationFormScoringMode;
 
 pub use crate::types::_evaluation_form_scoring_status::EvaluationFormScoringStatus;
 
+pub use crate::types::_evaluation_form_automated_participant_role::EvaluationFormAutomatedParticipantRole;
+
 pub use crate::types::_evaluation_form_language_code::EvaluationFormLanguageCode;
 
 pub use crate::types::_extraction_definition_not_found_behavior::ExtractionDefinitionNotFoundBehavior;
@@ -598,6 +604,10 @@ pub use crate::types::_test_case_entry_point_type::TestCaseEntryPointType;
 pub use crate::types::_voice_call_entry_point_parameters::VoiceCallEntryPointParameters;
 
 pub use crate::types::_chat_entry_point_parameters::ChatEntryPointParameters;
+
+pub use crate::types::_synthetic_customer_persona::SyntheticCustomerPersona;
+
+pub use crate::types::_synthetic_customer_scenario::SyntheticCustomerScenario;
 
 pub use crate::types::_phone_type::PhoneType;
 
@@ -967,6 +977,8 @@ pub use crate::types::_summary_configuration::SummaryConfiguration;
 
 pub use crate::types::_rules_configuration::RulesConfiguration;
 
+pub use crate::types::_contact_participant_role::ContactParticipantRole;
+
 pub use crate::types::_voice_recording_track::VoiceRecordingTrack;
 
 pub use crate::types::_ivr_recording_track::IvrRecordingTrack;
@@ -1089,6 +1101,16 @@ pub use crate::types::_task_template_field_type::TaskTemplateFieldType;
 
 pub use crate::types::_property_validation_exception_reason::PropertyValidationExceptionReason;
 
+pub use crate::types::_persona_communication_style::PersonaCommunicationStyle;
+
+pub use crate::types::_persona_voice_engine::PersonaVoiceEngine;
+
+pub use crate::types::_persona_emotional_state::PersonaEmotionalState;
+
+pub use crate::types::_persona_cooperativeness::PersonaCooperativeness;
+
+pub use crate::types::_scenario_stop_conditions::ScenarioStopConditions;
+
 pub use crate::types::_after_contact_work_config::AfterContactWorkConfig;
 
 pub use crate::types::_voice_enhancement_mode::VoiceEnhancementMode;
@@ -1128,8 +1150,6 @@ pub use crate::types::_auto_evaluation_details::AutoEvaluationDetails;
 pub use crate::types::_evaluation_acknowledgement::EvaluationAcknowledgement;
 
 pub use crate::types::_evaluation_review_metadata::EvaluationReviewMetadata;
-
-pub use crate::types::_evaluation_contact_participant::EvaluationContactParticipant;
 
 pub use crate::types::_evaluation_answer_output::EvaluationAnswerOutput;
 
@@ -1224,6 +1244,8 @@ pub use crate::types::_real_time_contact_analysis_segment_post_contact_summary::
 pub use crate::types::_real_time_contact_analysis_segment_extracted_information::RealTimeContactAnalysisSegmentExtractedInformation;
 
 pub use crate::types::_execution_record_status::ExecutionRecordStatus;
+
+pub use crate::types::_record_type::RecordType;
 
 pub use crate::types::_notification_source::NotificationSource;
 
@@ -1323,11 +1345,15 @@ pub use crate::types::_sla_assignment_type::SlaAssignmentType;
 
 pub use crate::types::_case_sla_configuration::CaseSlaConfiguration;
 
+pub use crate::types::_auto_evaluation_participant_selection::AutoEvaluationParticipantSelection;
+
 pub use crate::types::_pre_evaluation_filter_resource_type::PreEvaluationFilterResourceType;
 
 pub use crate::types::_pre_evaluation_filter_type::PreEvaluationFilterType;
 
 pub use crate::types::_pre_evaluation_filter_operator::PreEvaluationFilterOperator;
+
+pub use crate::types::_scenario_known_input::ScenarioKnownInput;
 
 pub use crate::types::_palette_header::PaletteHeader;
 
@@ -1368,8 +1394,6 @@ pub use crate::types::_next_contact_metadata::NextContactMetadata;
 pub use crate::types::_conversational_analytics_configuration::ConversationalAnalyticsConfiguration;
 
 pub use crate::types::_contact_analysis_reference_state::ContactAnalysisReferenceState;
-
-pub use crate::types::_contact_participant_role::ContactParticipantRole;
 
 pub use crate::types::_evaluation_form_item_enablement_source::EvaluationFormItemEnablementSource;
 
@@ -1482,6 +1506,10 @@ pub use crate::types::_cross_channel_workload_behavior::CrossChannelWorkloadBeha
 pub use crate::types::_field_value::FieldValue;
 
 pub use crate::types::_sla_type::SlaType;
+
+pub use crate::types::_auto_evaluation_participant_type::AutoEvaluationParticipantType;
+
+pub use crate::types::_auto_evaluation_participant_selection_mode::AutoEvaluationParticipantSelectionMode;
 
 pub use crate::types::_rules_extraction_definition_identifier::RulesExtractionDefinitionIdentifier;
 
@@ -1802,6 +1830,12 @@ mod _auto_accept_config;
 mod _auto_evaluation_configuration;
 
 mod _auto_evaluation_details;
+
+mod _auto_evaluation_participant_selection;
+
+mod _auto_evaluation_participant_selection_mode;
+
+mod _auto_evaluation_participant_type;
 
 mod _auto_evaluation_status;
 
@@ -2184,6 +2218,8 @@ mod _evaluation_form_ai_version_status;
 mod _evaluation_form_ai_version_summary;
 
 mod _evaluation_form_auto_evaluation_configuration;
+
+mod _evaluation_form_automated_participant_role;
 
 mod _evaluation_form_contact_field;
 
@@ -2731,6 +2767,14 @@ mod _persistent_chat;
 
 mod _persistent_connection_config;
 
+mod _persona_communication_style;
+
+mod _persona_cooperativeness;
+
+mod _persona_emotional_state;
+
+mod _persona_voice_engine;
+
 mod _phone_number_config;
 
 mod _phone_number_country_code;
@@ -2901,6 +2945,8 @@ mod _recommender_config;
 
 mod _record_primary_value;
 
+mod _record_type;
+
 mod _recording_info;
 
 mod _recording_status;
@@ -2996,6 +3042,10 @@ mod _rules_search_criteria;
 mod _rules_search_filter;
 
 mod _s3_config;
+
+mod _scenario_known_input;
+
+mod _scenario_stop_conditions;
 
 mod _screen_share_capability;
 
@@ -3108,6 +3158,12 @@ mod _successful_request;
 mod _summary_configuration;
 
 mod _summary_mode;
+
+mod _synthetic_customer_configuration;
+
+mod _synthetic_customer_persona;
+
+mod _synthetic_customer_scenario;
 
 mod _tag_condition;
 

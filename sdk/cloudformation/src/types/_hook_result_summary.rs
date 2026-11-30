@@ -42,6 +42,8 @@ pub struct HookResultSummary {
     /// <p>The Amazon Resource Name (ARN) of the target stack or request token of the Cloud Control API operation.</p>
     /// <p>Only shown in responses when the request does not specify <code>TargetType</code> and <code>TargetId</code> filters.</p>
     pub hook_execution_target: ::std::option::Option<::std::string::String>,
+    /// <p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>
+    pub hook_category: ::std::option::Option<crate::types::HookCategory>,
 }
 impl HookResultSummary {
     /// <p>The unique identifier for this Hook invocation result.</p>
@@ -108,6 +110,10 @@ impl HookResultSummary {
     pub fn hook_execution_target(&self) -> ::std::option::Option<&str> {
         self.hook_execution_target.as_deref()
     }
+    /// <p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>
+    pub fn hook_category(&self) -> ::std::option::Option<&crate::types::HookCategory> {
+        self.hook_category.as_ref()
+    }
 }
 impl HookResultSummary {
     /// Creates a new builder-style object to manufacture [`HookResultSummary`](crate::types::HookResultSummary).
@@ -133,6 +139,7 @@ pub struct HookResultSummaryBuilder {
     pub(crate) target_id: ::std::option::Option<::std::string::String>,
     pub(crate) type_arn: ::std::option::Option<::std::string::String>,
     pub(crate) hook_execution_target: ::std::option::Option<::std::string::String>,
+    pub(crate) hook_category: ::std::option::Option<crate::types::HookCategory>,
 }
 impl HookResultSummaryBuilder {
     /// <p>The unique identifier for this Hook invocation result.</p>
@@ -353,6 +360,20 @@ impl HookResultSummaryBuilder {
     pub fn get_hook_execution_target(&self) -> &::std::option::Option<::std::string::String> {
         &self.hook_execution_target
     }
+    /// <p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>
+    pub fn hook_category(mut self, input: crate::types::HookCategory) -> Self {
+        self.hook_category = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>
+    pub fn set_hook_category(mut self, input: ::std::option::Option<crate::types::HookCategory>) -> Self {
+        self.hook_category = input;
+        self
+    }
+    /// <p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>
+    pub fn get_hook_category(&self) -> &::std::option::Option<crate::types::HookCategory> {
+        &self.hook_category
+    }
     /// Consumes the builder and constructs a [`HookResultSummary`](crate::types::HookResultSummary).
     pub fn build(self) -> crate::types::HookResultSummary {
         crate::types::HookResultSummary {
@@ -369,6 +390,7 @@ impl HookResultSummaryBuilder {
             target_id: self.target_id,
             type_arn: self.type_arn,
             hook_execution_target: self.hook_execution_target,
+            hook_category: self.hook_category,
         }
     }
 }

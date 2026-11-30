@@ -13,6 +13,8 @@ pub struct ValidatePullThroughCacheRuleOutput {
     pub credential_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the IAM role associated with the pull through cache rule.</p>
     pub custom_role_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.</p>
+    pub upstream_role_arn: ::std::option::Option<::std::string::String>,
     /// <p>The upstream repository prefix associated with the pull through cache rule.</p>
     pub upstream_repository_prefix: ::std::option::Option<::std::string::String>,
     /// <p>Whether or not the pull through cache rule was validated. If <code>true</code>, Amazon ECR was able to reach the upstream registry and authentication was successful. If <code>false</code>, there was an issue and validation failed. The <code>failure</code> reason indicates the cause.</p>
@@ -41,6 +43,10 @@ impl ValidatePullThroughCacheRuleOutput {
     /// <p>The ARN of the IAM role associated with the pull through cache rule.</p>
     pub fn custom_role_arn(&self) -> ::std::option::Option<&str> {
         self.custom_role_arn.as_deref()
+    }
+    /// <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.</p>
+    pub fn upstream_role_arn(&self) -> ::std::option::Option<&str> {
+        self.upstream_role_arn.as_deref()
     }
     /// <p>The upstream repository prefix associated with the pull through cache rule.</p>
     pub fn upstream_repository_prefix(&self) -> ::std::option::Option<&str> {
@@ -76,6 +82,7 @@ pub struct ValidatePullThroughCacheRuleOutputBuilder {
     pub(crate) upstream_registry_url: ::std::option::Option<::std::string::String>,
     pub(crate) credential_arn: ::std::option::Option<::std::string::String>,
     pub(crate) custom_role_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) upstream_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) upstream_repository_prefix: ::std::option::Option<::std::string::String>,
     pub(crate) is_valid: ::std::option::Option<bool>,
     pub(crate) failure: ::std::option::Option<::std::string::String>,
@@ -152,6 +159,20 @@ impl ValidatePullThroughCacheRuleOutputBuilder {
     pub fn get_custom_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.custom_role_arn
     }
+    /// <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.</p>
+    pub fn upstream_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.upstream_role_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.</p>
+    pub fn set_upstream_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.upstream_role_arn = input;
+        self
+    }
+    /// <p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.</p>
+    pub fn get_upstream_role_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.upstream_role_arn
+    }
     /// <p>The upstream repository prefix associated with the pull through cache rule.</p>
     pub fn upstream_repository_prefix(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.upstream_repository_prefix = ::std::option::Option::Some(input.into());
@@ -211,6 +232,7 @@ impl ValidatePullThroughCacheRuleOutputBuilder {
             upstream_registry_url: self.upstream_registry_url,
             credential_arn: self.credential_arn,
             custom_role_arn: self.custom_role_arn,
+            upstream_role_arn: self.upstream_role_arn,
             upstream_repository_prefix: self.upstream_repository_prefix,
             is_valid: self.is_valid.unwrap_or_default(),
             failure: self.failure,

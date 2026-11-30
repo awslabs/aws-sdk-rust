@@ -8,6 +8,8 @@ pub struct ImageDetail {
     pub registry_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the repository where this image belongs.</p>
     pub repository_name: ::std::option::Option<::std::string::String>,
+    /// <p>The type of the repository.</p>
+    pub repository_type: ::std::option::Option<crate::types::RepositoryType>,
     /// <p>The <code>sha256</code> digest of the image manifest.</p>
     pub image_digest: ::std::option::Option<::std::string::String>,
     /// <p>The list of tags that's associated with this image.</p>
@@ -23,6 +25,18 @@ pub struct ImageDetail {
     pub image_manifest_media_type: ::std::option::Option<::std::string::String>,
     /// <p>The artifact media type of the image.</p>
     pub artifact_media_type: ::std::option::Option<::std::string::String>,
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub subject_manifest_digest: ::std::option::Option<::std::string::String>,
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub image_status: ::std::option::Option<crate::types::ImageStatus>,
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub scheduled_deletion_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl ImageDetail {
     /// <p>The Amazon Web Services account ID that's associated with the public registry where this image belongs.</p>
@@ -32,6 +46,10 @@ impl ImageDetail {
     /// <p>The name of the repository where this image belongs.</p>
     pub fn repository_name(&self) -> ::std::option::Option<&str> {
         self.repository_name.as_deref()
+    }
+    /// <p>The type of the repository.</p>
+    pub fn repository_type(&self) -> ::std::option::Option<&crate::types::RepositoryType> {
+        self.repository_type.as_ref()
     }
     /// <p>The <code>sha256</code> digest of the image manifest.</p>
     pub fn image_digest(&self) -> ::std::option::Option<&str> {
@@ -62,6 +80,24 @@ impl ImageDetail {
     pub fn artifact_media_type(&self) -> ::std::option::Option<&str> {
         self.artifact_media_type.as_deref()
     }
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub fn subject_manifest_digest(&self) -> ::std::option::Option<&str> {
+        self.subject_manifest_digest.as_deref()
+    }
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub fn image_status(&self) -> ::std::option::Option<&crate::types::ImageStatus> {
+        self.image_status.as_ref()
+    }
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub fn scheduled_deletion_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.scheduled_deletion_at.as_ref()
+    }
 }
 impl ImageDetail {
     /// Creates a new builder-style object to manufacture [`ImageDetail`](crate::types::ImageDetail).
@@ -76,12 +112,16 @@ impl ImageDetail {
 pub struct ImageDetailBuilder {
     pub(crate) registry_id: ::std::option::Option<::std::string::String>,
     pub(crate) repository_name: ::std::option::Option<::std::string::String>,
+    pub(crate) repository_type: ::std::option::Option<crate::types::RepositoryType>,
     pub(crate) image_digest: ::std::option::Option<::std::string::String>,
     pub(crate) image_tags: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) image_size_in_bytes: ::std::option::Option<i64>,
     pub(crate) image_pushed_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) image_manifest_media_type: ::std::option::Option<::std::string::String>,
     pub(crate) artifact_media_type: ::std::option::Option<::std::string::String>,
+    pub(crate) subject_manifest_digest: ::std::option::Option<::std::string::String>,
+    pub(crate) image_status: ::std::option::Option<crate::types::ImageStatus>,
+    pub(crate) scheduled_deletion_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl ImageDetailBuilder {
     /// <p>The Amazon Web Services account ID that's associated with the public registry where this image belongs.</p>
@@ -111,6 +151,20 @@ impl ImageDetailBuilder {
     /// <p>The name of the repository where this image belongs.</p>
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.repository_name
+    }
+    /// <p>The type of the repository.</p>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.repository_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the repository.</p>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.repository_type = input;
+        self
+    }
+    /// <p>The type of the repository.</p>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        &self.repository_type
     }
     /// <p>The <code>sha256</code> digest of the image manifest.</p>
     pub fn image_digest(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -211,17 +265,81 @@ impl ImageDetailBuilder {
     pub fn get_artifact_media_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.artifact_media_type
     }
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub fn subject_manifest_digest(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.subject_manifest_digest = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub fn set_subject_manifest_digest(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.subject_manifest_digest = input;
+        self
+    }
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub fn get_subject_manifest_digest(&self) -> &::std::option::Option<::std::string::String> {
+        &self.subject_manifest_digest
+    }
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub fn image_status(mut self, input: crate::types::ImageStatus) -> Self {
+        self.image_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub fn set_image_status(mut self, input: ::std::option::Option<crate::types::ImageStatus>) -> Self {
+        self.image_status = input;
+        self
+    }
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub fn get_image_status(&self) -> &::std::option::Option<crate::types::ImageStatus> {
+        &self.image_status
+    }
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub fn scheduled_deletion_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.scheduled_deletion_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub fn set_scheduled_deletion_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.scheduled_deletion_at = input;
+        self
+    }
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub fn get_scheduled_deletion_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.scheduled_deletion_at
+    }
     /// Consumes the builder and constructs a [`ImageDetail`](crate::types::ImageDetail).
     pub fn build(self) -> crate::types::ImageDetail {
         crate::types::ImageDetail {
             registry_id: self.registry_id,
             repository_name: self.repository_name,
+            repository_type: self.repository_type,
             image_digest: self.image_digest,
             image_tags: self.image_tags,
             image_size_in_bytes: self.image_size_in_bytes,
             image_pushed_at: self.image_pushed_at,
             image_manifest_media_type: self.image_manifest_media_type,
             artifact_media_type: self.artifact_media_type,
+            subject_manifest_digest: self.subject_manifest_digest,
+            image_status: self.image_status,
+            scheduled_deletion_at: self.scheduled_deletion_at,
         }
     }
 }

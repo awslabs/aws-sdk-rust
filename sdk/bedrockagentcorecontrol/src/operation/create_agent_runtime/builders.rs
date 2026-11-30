@@ -322,6 +322,25 @@ impl CreateAgentRuntimeFluentBuilder {
         self.inner.get_capacity_provider_configuration()
     }
     ///
+    /// Appends an item to `cpuConfigurations`.
+    ///
+    /// To override the contents of this collection use [`set_cpu_configurations`](Self::set_cpu_configurations).
+    ///
+    /// <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn cpu_configurations(mut self, input: crate::types::CpuConfiguration) -> Self {
+        self.inner = self.inner.cpu_configurations(input);
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn set_cpu_configurations(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>) -> Self {
+        self.inner = self.inner.set_cpu_configurations(input);
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn get_cpu_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>> {
+        self.inner.get_cpu_configurations()
+    }
+    ///
     /// Adds a key-value pair to `tags`.
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).

@@ -9,6 +9,26 @@ static PUTREGISTRYCATALOGDATAINPUT_MEMBER_DISPLAY_NAME: ::aws_smithy_schema::Sch
     "displayName",
     0,
 );
+static PUTREGISTRYCATALOGDATAINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#PutRegistryCatalogDataInput$description",
+        "com.amazonaws.ecrpublic.synthetic",
+        "PutRegistryCatalogDataInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "description",
+    1,
+);
+static PUTREGISTRYCATALOGDATAINPUT_MEMBER_LOGO_IMAGE_BLOB: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#PutRegistryCatalogDataInput$logoImageBlob",
+        "com.amazonaws.ecrpublic.synthetic",
+        "PutRegistryCatalogDataInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Blob,
+    "logoImageBlob",
+    2,
+);
 static PUTREGISTRYCATALOGDATAINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic.synthetic#PutRegistryCatalogDataInput",
@@ -16,7 +36,11 @@ static PUTREGISTRYCATALOGDATAINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         "PutRegistryCatalogDataInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&PUTREGISTRYCATALOGDATAINPUT_MEMBER_DISPLAY_NAME],
+    &[
+        &PUTREGISTRYCATALOGDATAINPUT_MEMBER_DISPLAY_NAME,
+        &PUTREGISTRYCATALOGDATAINPUT_MEMBER_DESCRIPTION,
+        &PUTREGISTRYCATALOGDATAINPUT_MEMBER_LOGO_IMAGE_BLOB,
+    ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
 .with_original_name("PutRegistryCatalogDataRequest");
@@ -36,6 +60,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::put_re
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.display_name {
             ser.write_string(&PUTREGISTRYCATALOGDATAINPUT_MEMBER_DISPLAY_NAME, val)?;
+        }
+        if let Some(ref val) = self.description {
+            ser.write_string(&PUTREGISTRYCATALOGDATAINPUT_MEMBER_DESCRIPTION, val)?;
+        }
+        if let Some(ref val) = self.logo_image_blob {
+            ser.write_blob(&PUTREGISTRYCATALOGDATAINPUT_MEMBER_LOGO_IMAGE_BLOB, val.clone())?;
         }
         Ok(())
     }
@@ -59,6 +89,20 @@ impl crate::operation::put_registry_catalog_data::builders::PutRegistryCatalogDa
                         deser.read_null()?;
                     } else {
                         self.display_name = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.logo_image_blob = Some(deser.read_blob(member)?);
                     }
                 }
                 _ => {}

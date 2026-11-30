@@ -529,11 +529,11 @@ pub enum DeleteRepositoryPolicyError {
     InvalidParameterException(crate::types::error::InvalidParameterException),
     /// <p>The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.</p>
     RepositoryNotFoundException(crate::types::error::RepositoryNotFoundException),
-    /// <p>The specified repository and registry combination doesn't have an associated repository policy.</p>
+    /// <p>The specified repository and registry combination doesn't have an associated repository policy. Use <code>SetRepositoryPolicy</code> or <code>SetPremiumRepositoryPolicy</code> to set a policy on the repository.</p>
     RepositoryPolicyNotFoundException(crate::types::error::RepositoryPolicyNotFoundException),
-    /// <p>These errors are usually caused by a server-side issue.</p>
+    /// <p>These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services Support.</p>
     ServerException(crate::types::error::ServerException),
-    /// <p>The action isn't supported in this Region.</p>
+    /// <p>The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and try again in a supported Region.</p>
     UnsupportedCommandException(crate::types::error::UnsupportedCommandException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \

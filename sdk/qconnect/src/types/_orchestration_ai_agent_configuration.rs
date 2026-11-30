@@ -10,6 +10,8 @@ pub struct OrchestrationAiAgentConfiguration {
     pub orchestration_ai_guardrail_id: ::std::option::Option<::std::string::String>,
     /// <p>The tool configurations used by the Orchestration AI Agent.</p>
     pub tool_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ToolConfiguration>>,
+    /// <p>The context sources that are hydrated before the reasoning loop runs.</p>
+    pub context_configuration: ::std::option::Option<crate::types::ContextConfiguration>,
     /// <p>The collaborator agents that the Orchestration AI Agent can work with. Each entry defines another agent that the orchestrator either delegates to or hands the conversation off to.</p>
     pub multi_agent_configurations: ::std::option::Option<::std::vec::Vec<crate::types::MultiAgentConfiguration>>,
     /// <p>The Amazon Resource Name (ARN) of the Amazon Connect instance used by the Orchestration AI Agent.</p>
@@ -35,6 +37,10 @@ impl OrchestrationAiAgentConfiguration {
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.tool_configurations.is_none()`.
     pub fn tool_configurations(&self) -> &[crate::types::ToolConfiguration] {
         self.tool_configurations.as_deref().unwrap_or_default()
+    }
+    /// <p>The context sources that are hydrated before the reasoning loop runs.</p>
+    pub fn context_configuration(&self) -> ::std::option::Option<&crate::types::ContextConfiguration> {
+        self.context_configuration.as_ref()
     }
     /// <p>The collaborator agents that the Orchestration AI Agent can work with. Each entry defines another agent that the orchestrator either delegates to or hands the conversation off to.</p>
     ///
@@ -69,6 +75,7 @@ impl ::std::fmt::Debug for OrchestrationAiAgentConfiguration {
         formatter.field("orchestration_ai_prompt_id", &self.orchestration_ai_prompt_id);
         formatter.field("orchestration_ai_guardrail_id", &self.orchestration_ai_guardrail_id);
         formatter.field("tool_configurations", &self.tool_configurations);
+        formatter.field("context_configuration", &self.context_configuration);
         formatter.field("multi_agent_configurations", &self.multi_agent_configurations);
         formatter.field("connect_instance_arn", &self.connect_instance_arn);
         formatter.field("locale", &self.locale);
@@ -91,6 +98,7 @@ pub struct OrchestrationAiAgentConfigurationBuilder {
     pub(crate) orchestration_ai_prompt_id: ::std::option::Option<::std::string::String>,
     pub(crate) orchestration_ai_guardrail_id: ::std::option::Option<::std::string::String>,
     pub(crate) tool_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ToolConfiguration>>,
+    pub(crate) context_configuration: ::std::option::Option<crate::types::ContextConfiguration>,
     pub(crate) multi_agent_configurations: ::std::option::Option<::std::vec::Vec<crate::types::MultiAgentConfiguration>>,
     pub(crate) connect_instance_arn: ::std::option::Option<::std::string::String>,
     pub(crate) locale: ::std::option::Option<::std::string::String>,
@@ -145,6 +153,20 @@ impl OrchestrationAiAgentConfigurationBuilder {
     /// <p>The tool configurations used by the Orchestration AI Agent.</p>
     pub fn get_tool_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ToolConfiguration>> {
         &self.tool_configurations
+    }
+    /// <p>The context sources that are hydrated before the reasoning loop runs.</p>
+    pub fn context_configuration(mut self, input: crate::types::ContextConfiguration) -> Self {
+        self.context_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The context sources that are hydrated before the reasoning loop runs.</p>
+    pub fn set_context_configuration(mut self, input: ::std::option::Option<crate::types::ContextConfiguration>) -> Self {
+        self.context_configuration = input;
+        self
+    }
+    /// <p>The context sources that are hydrated before the reasoning loop runs.</p>
+    pub fn get_context_configuration(&self) -> &::std::option::Option<crate::types::ContextConfiguration> {
+        &self.context_configuration
     }
     /// Appends an item to `multi_agent_configurations`.
     ///
@@ -240,6 +262,7 @@ impl OrchestrationAiAgentConfigurationBuilder {
             orchestration_ai_prompt_id: self.orchestration_ai_prompt_id,
             orchestration_ai_guardrail_id: self.orchestration_ai_guardrail_id,
             tool_configurations: self.tool_configurations,
+            context_configuration: self.context_configuration,
             multi_agent_configurations: self.multi_agent_configurations,
             connect_instance_arn: self.connect_instance_arn,
             locale: self.locale,
@@ -254,6 +277,7 @@ impl ::std::fmt::Debug for OrchestrationAiAgentConfigurationBuilder {
         formatter.field("orchestration_ai_prompt_id", &self.orchestration_ai_prompt_id);
         formatter.field("orchestration_ai_guardrail_id", &self.orchestration_ai_guardrail_id);
         formatter.field("tool_configurations", &self.tool_configurations);
+        formatter.field("context_configuration", &self.context_configuration);
         formatter.field("multi_agent_configurations", &self.multi_agent_configurations);
         formatter.field("connect_instance_arn", &self.connect_instance_arn);
         formatter.field("locale", &self.locale);

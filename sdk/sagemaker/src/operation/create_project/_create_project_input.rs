@@ -13,6 +13,8 @@ pub struct CreateProjectInput {
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     /// <p>An array of template provider configurations for creating infrastructure resources for the project.</p>
     pub template_providers: ::std::option::Option<::std::vec::Vec<crate::types::CreateTemplateProvider>>,
+    /// <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+    pub project_config: ::std::option::Option<crate::types::ProjectConfig>,
 }
 impl CreateProjectInput {
     /// <p>The name of the project.</p>
@@ -39,6 +41,10 @@ impl CreateProjectInput {
     pub fn template_providers(&self) -> &[crate::types::CreateTemplateProvider] {
         self.template_providers.as_deref().unwrap_or_default()
     }
+    /// <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+    pub fn project_config(&self) -> ::std::option::Option<&crate::types::ProjectConfig> {
+        self.project_config.as_ref()
+    }
 }
 impl CreateProjectInput {
     /// Creates a new builder-style object to manufacture [`CreateProjectInput`](crate::operation::create_project::CreateProjectInput).
@@ -56,6 +62,7 @@ pub struct CreateProjectInputBuilder {
     pub(crate) service_catalog_provisioning_details: ::std::option::Option<crate::types::ServiceCatalogProvisioningDetails>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     pub(crate) template_providers: ::std::option::Option<::std::vec::Vec<crate::types::CreateTemplateProvider>>,
+    pub(crate) project_config: ::std::option::Option<crate::types::ProjectConfig>,
 }
 impl CreateProjectInputBuilder {
     /// <p>The name of the project.</p>
@@ -141,6 +148,20 @@ impl CreateProjectInputBuilder {
     pub fn get_template_providers(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CreateTemplateProvider>> {
         &self.template_providers
     }
+    /// <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+    pub fn project_config(mut self, input: crate::types::ProjectConfig) -> Self {
+        self.project_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+    pub fn set_project_config(mut self, input: ::std::option::Option<crate::types::ProjectConfig>) -> Self {
+        self.project_config = input;
+        self
+    }
+    /// <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+    pub fn get_project_config(&self) -> &::std::option::Option<crate::types::ProjectConfig> {
+        &self.project_config
+    }
     /// Consumes the builder and constructs a [`CreateProjectInput`](crate::operation::create_project::CreateProjectInput).
     pub fn build(
         self,
@@ -151,6 +172,7 @@ impl CreateProjectInputBuilder {
             service_catalog_provisioning_details: self.service_catalog_provisioning_details,
             tags: self.tags,
             template_providers: self.template_providers,
+            project_config: self.project_config,
         })
     }
 }

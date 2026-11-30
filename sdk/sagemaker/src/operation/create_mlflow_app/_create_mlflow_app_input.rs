@@ -11,6 +11,8 @@ pub struct CreateMlflowAppInput {
     pub role_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. If you don't specify a value, the MLflow App is not encrypted with a customer-managed key.</p>
     pub kms_key_id: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>
+    pub access_control_configuration: ::std::option::Option<crate::types::AccessControlConfiguration>,
     /// <p>Whether to enable or disable automatic registration of new MLflow models to the SageMaker Model Registry. To enable automatic model registration, set this value to <code>AutoModelRegistrationEnabled</code>. To disable automatic model registration, set this value to <code>AutoModelRegistrationDisabled</code>. If not specified, <code>AutomaticModelRegistration</code> defaults to <code>AutoModelRegistrationDisabled</code>.</p>
     pub model_registration_mode: ::std::option::Option<crate::types::ModelRegistrationMode>,
     /// <p>The day and time of the week in Coordinated Universal Time (UTC) 24-hour standard time that weekly maintenance updates are scheduled. For example: TUE:03:30.</p>
@@ -38,6 +40,10 @@ impl CreateMlflowAppInput {
     /// <p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. If you don't specify a value, the MLflow App is not encrypted with a customer-managed key.</p>
     pub fn kms_key_id(&self) -> ::std::option::Option<&str> {
         self.kms_key_id.as_deref()
+    }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>
+    pub fn access_control_configuration(&self) -> ::std::option::Option<&crate::types::AccessControlConfiguration> {
+        self.access_control_configuration.as_ref()
     }
     /// <p>Whether to enable or disable automatic registration of new MLflow models to the SageMaker Model Registry. To enable automatic model registration, set this value to <code>AutoModelRegistrationEnabled</code>. To disable automatic model registration, set this value to <code>AutoModelRegistrationDisabled</code>. If not specified, <code>AutomaticModelRegistration</code> defaults to <code>AutoModelRegistrationDisabled</code>.</p>
     pub fn model_registration_mode(&self) -> ::std::option::Option<&crate::types::ModelRegistrationMode> {
@@ -79,6 +85,7 @@ pub struct CreateMlflowAppInputBuilder {
     pub(crate) artifact_store_uri: ::std::option::Option<::std::string::String>,
     pub(crate) role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) kms_key_id: ::std::option::Option<::std::string::String>,
+    pub(crate) access_control_configuration: ::std::option::Option<crate::types::AccessControlConfiguration>,
     pub(crate) model_registration_mode: ::std::option::Option<crate::types::ModelRegistrationMode>,
     pub(crate) weekly_maintenance_window_start: ::std::option::Option<::std::string::String>,
     pub(crate) account_default_status: ::std::option::Option<crate::types::AccountDefaultStatus>,
@@ -144,6 +151,20 @@ impl CreateMlflowAppInputBuilder {
     /// <p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. If you don't specify a value, the MLflow App is not encrypted with a customer-managed key.</p>
     pub fn get_kms_key_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.kms_key_id
+    }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>
+    pub fn access_control_configuration(mut self, input: crate::types::AccessControlConfiguration) -> Self {
+        self.access_control_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>
+    pub fn set_access_control_configuration(mut self, input: ::std::option::Option<crate::types::AccessControlConfiguration>) -> Self {
+        self.access_control_configuration = input;
+        self
+    }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>
+    pub fn get_access_control_configuration(&self) -> &::std::option::Option<crate::types::AccessControlConfiguration> {
+        &self.access_control_configuration
     }
     /// <p>Whether to enable or disable automatic registration of new MLflow models to the SageMaker Model Registry. To enable automatic model registration, set this value to <code>AutoModelRegistrationEnabled</code>. To disable automatic model registration, set this value to <code>AutoModelRegistrationDisabled</code>. If not specified, <code>AutomaticModelRegistration</code> defaults to <code>AutoModelRegistrationDisabled</code>.</p>
     pub fn model_registration_mode(mut self, input: crate::types::ModelRegistrationMode) -> Self {
@@ -236,6 +257,7 @@ impl CreateMlflowAppInputBuilder {
             artifact_store_uri: self.artifact_store_uri,
             role_arn: self.role_arn,
             kms_key_id: self.kms_key_id,
+            access_control_configuration: self.access_control_configuration,
             model_registration_mode: self.model_registration_mode,
             weekly_maintenance_window_start: self.weekly_maintenance_window_start,
             account_default_status: self.account_default_status,

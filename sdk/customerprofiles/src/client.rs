@@ -142,6 +142,8 @@ mod associate_stream_for_segments;
 
 mod batch_get_calculated_attribute_for_profile;
 
+mod batch_get_intent_for_profile;
+
 mod batch_get_profile;
 
 mod batch_put_profile_object;
@@ -215,6 +217,8 @@ mod delete_event_trigger;
 
 mod delete_integration;
 
+mod delete_intent_definition;
+
 mod delete_profile;
 
 mod delete_profile_key;
@@ -258,6 +262,8 @@ mod get_event_trigger;
 mod get_identity_resolution_job;
 
 mod get_integration;
+
+mod get_intent_definition;
 
 mod get_matches;
 
@@ -319,6 +325,8 @@ mod list_identity_resolution_jobs;
 
 mod list_integrations;
 
+mod list_intent_types;
+
 mod list_object_type_attribute_values;
 
 mod list_object_type_attributes;
@@ -358,6 +366,8 @@ mod merge_profiles;
 mod put_domain_object_type;
 
 mod put_integration;
+
+mod put_intent_definition;
 
 mod put_profile_object;
 

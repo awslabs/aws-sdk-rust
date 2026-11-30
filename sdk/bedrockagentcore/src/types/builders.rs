@@ -57,6 +57,14 @@ pub use crate::types::_payment_instrument::PaymentInstrumentBuilder;
 
 pub use crate::types::_token_balance::TokenBalanceBuilder;
 
+pub use crate::types::_payment_intent_checkout_details::PaymentIntentCheckoutDetailsBuilder;
+
+pub use crate::types::_payment_intent::PaymentIntentBuilder;
+
+pub use crate::types::_capture::CaptureBuilder;
+
+pub use crate::types::_payment_intent_amount::PaymentIntentAmountBuilder;
+
 pub use crate::types::_session_limits::SessionLimitsBuilder;
 
 pub use crate::types::_payment_session::PaymentSessionBuilder;
@@ -67,9 +75,17 @@ pub use crate::types::_coinbase_cdp_token_request_input::CoinbaseCdpTokenRequest
 
 pub use crate::types::_stripe_privy_token_request_input::StripePrivyTokenRequestInputBuilder;
 
+pub use crate::types::_stripe_token_request_input::StripeTokenRequestInputBuilder;
+
+pub use crate::types::_pay_pal_token_request_input::PayPalTokenRequestInputBuilder;
+
 pub use crate::types::_coinbase_cdp_token_response_output::CoinbaseCdpTokenResponseOutputBuilder;
 
 pub use crate::types::_stripe_privy_token_response_output::StripePrivyTokenResponseOutputBuilder;
+
+pub use crate::types::_stripe_token_response_output::StripeTokenResponseOutputBuilder;
+
+pub use crate::types::_pay_pal_token_response_output::PayPalTokenResponseOutputBuilder;
 
 pub use crate::types::_code_interpreter_result::CodeInterpreterResultBuilder;
 
@@ -233,6 +249,10 @@ pub use crate::types::_payment_instrument_summary::PaymentInstrumentSummaryBuild
 
 pub use crate::types::_embedded_crypto_wallet::EmbeddedCryptoWalletBuilder;
 
+pub use crate::types::_payment_intent_amount_breakdown::PaymentIntentAmountBreakdownBuilder;
+
+pub use crate::types::_merchant::MerchantBuilder;
+
 pub use crate::types::_payment_session_summary::PaymentSessionSummaryBuilder;
 
 pub use crate::types::_amount::AmountBuilder;
@@ -320,6 +340,8 @@ pub use crate::types::_conversational::ConversationalBuilder;
 pub use crate::types::_memory_json_data::MemoryJsonDataBuilder;
 
 pub use crate::types::_event_metadata_filter_expression::EventMetadataFilterExpressionBuilder;
+
+pub use crate::types::_payment_line_item::PaymentLineItemBuilder;
 
 pub use crate::types::_aws_billing_payment_options::AwsBillingPaymentOptionsBuilder;
 

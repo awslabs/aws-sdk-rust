@@ -19,6 +19,16 @@ static DESCRIBEIMAGESINPUT_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Schema<'
     "repositoryName",
     1,
 );
+static DESCRIBEIMAGESINPUT_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#DescribeImagesInput$repositoryType",
+        "com.amazonaws.ecrpublic.synthetic",
+        "DescribeImagesInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static DESCRIBEIMAGESINPUT_MEMBER_IMAGE_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic#ImageIdentifierList$member",
@@ -37,7 +47,7 @@ static DESCRIBEIMAGESINPUT_MEMBER_IMAGE_IDS: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::List,
     "imageIds",
-    2,
+    3,
 )
 .with_list_member(&DESCRIBEIMAGESINPUT_MEMBER_IMAGE_IDS_MEMBER);
 static DESCRIBEIMAGESINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -48,7 +58,7 @@ static DESCRIBEIMAGESINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "nextToken",
-    3,
+    4,
 );
 static DESCRIBEIMAGESINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -58,7 +68,7 @@ static DESCRIBEIMAGESINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "maxResults",
-    4,
+    5,
 );
 static DESCRIBEIMAGESINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -70,6 +80,7 @@ static DESCRIBEIMAGESINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
     &[
         &DESCRIBEIMAGESINPUT_MEMBER_REGISTRY_ID,
         &DESCRIBEIMAGESINPUT_MEMBER_REPOSITORY_NAME,
+        &DESCRIBEIMAGESINPUT_MEMBER_REPOSITORY_TYPE,
         &DESCRIBEIMAGESINPUT_MEMBER_IMAGE_IDS,
         &DESCRIBEIMAGESINPUT_MEMBER_NEXT_TOKEN,
         &DESCRIBEIMAGESINPUT_MEMBER_MAX_RESULTS,
@@ -96,6 +107,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&DESCRIBEIMAGESINPUT_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&DESCRIBEIMAGESINPUT_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.image_ids {
             ser.write_list(
@@ -149,6 +163,13 @@ impl crate::operation::describe_images::builders::DescribeImagesInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.image_ids = Some({
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
@@ -159,14 +180,14 @@ impl crate::operation::describe_images::builders::DescribeImagesInputBuilder {
                         });
                     }
                 }
-                Some(3) => {
+                Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.next_token = Some(deser.read_string(member)?);
                     }
                 }
-                Some(4) => {
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

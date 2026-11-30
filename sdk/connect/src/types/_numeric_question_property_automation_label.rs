@@ -14,6 +14,8 @@
 /// match numericquestionpropertyautomationlabel {
 ///     NumericQuestionPropertyAutomationLabel::AgentInteractionAndHoldDuration => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::AgentInteractionDuration => { /* ... */ },
+///     NumericQuestionPropertyAutomationLabel::AiAgentContextFidelityScore => { /* ... */ },
+///     NumericQuestionPropertyAutomationLabel::AiAgentConversationTurns => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::AiAgentMaxPromptLatency => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::AiSessionCompletenessScore => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::AiSessionFaithfulnessScore => { /* ... */ },
@@ -27,6 +29,7 @@
 ///     NumericQuestionPropertyAutomationLabel::CustomerHoldTime => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::CustomerSentimentScoreWithoutAgent => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::CustomerSentimentScoreWithAgent => { /* ... */ },
+///     NumericQuestionPropertyAutomationLabel::LexBotIntentsSuccessRate => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::LongestHoldDuration => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::NonTalkTime => { /* ... */ },
 ///     NumericQuestionPropertyAutomationLabel::NonTalkTimePercentage => { /* ... */ },
@@ -67,6 +70,10 @@ pub enum NumericQuestionPropertyAutomationLabel {
     #[allow(missing_docs)] // documentation missing in model
     AgentInteractionDuration,
     #[allow(missing_docs)] // documentation missing in model
+    AiAgentContextFidelityScore,
+    #[allow(missing_docs)] // documentation missing in model
+    AiAgentConversationTurns,
+    #[allow(missing_docs)] // documentation missing in model
     AiAgentMaxPromptLatency,
     #[allow(missing_docs)] // documentation missing in model
     AiSessionCompletenessScore,
@@ -93,6 +100,8 @@ pub enum NumericQuestionPropertyAutomationLabel {
     #[allow(missing_docs)] // documentation missing in model
     CustomerSentimentScoreWithAgent,
     #[allow(missing_docs)] // documentation missing in model
+    LexBotIntentsSuccessRate,
+    #[allow(missing_docs)] // documentation missing in model
     LongestHoldDuration,
     #[allow(missing_docs)] // documentation missing in model
     NonTalkTime,
@@ -115,6 +124,8 @@ impl ::std::convert::From<&str> for NumericQuestionPropertyAutomationLabel {
         match s {
             "AGENT_INTERACTION_AND_HOLD_DURATION" => NumericQuestionPropertyAutomationLabel::AgentInteractionAndHoldDuration,
             "AGENT_INTERACTION_DURATION" => NumericQuestionPropertyAutomationLabel::AgentInteractionDuration,
+            "AI_AGENT_CONTEXT_FIDELITY_SCORE" => NumericQuestionPropertyAutomationLabel::AiAgentContextFidelityScore,
+            "AI_AGENT_CONVERSATION_TURNS" => NumericQuestionPropertyAutomationLabel::AiAgentConversationTurns,
             "AI_AGENT_MAX_PROMPT_LATENCY" => NumericQuestionPropertyAutomationLabel::AiAgentMaxPromptLatency,
             "AI_SESSION_COMPLETENESS_SCORE" => NumericQuestionPropertyAutomationLabel::AiSessionCompletenessScore,
             "AI_SESSION_FAITHFULNESS_SCORE" => NumericQuestionPropertyAutomationLabel::AiSessionFaithfulnessScore,
@@ -128,6 +139,7 @@ impl ::std::convert::From<&str> for NumericQuestionPropertyAutomationLabel {
             "CUSTOMER_HOLD_TIME" => NumericQuestionPropertyAutomationLabel::CustomerHoldTime,
             "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT" => NumericQuestionPropertyAutomationLabel::CustomerSentimentScoreWithoutAgent,
             "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT" => NumericQuestionPropertyAutomationLabel::CustomerSentimentScoreWithAgent,
+            "LEX_BOT_INTENTS_SUCCESS_RATE" => NumericQuestionPropertyAutomationLabel::LexBotIntentsSuccessRate,
             "LONGEST_HOLD_DURATION" => NumericQuestionPropertyAutomationLabel::LongestHoldDuration,
             "NON_TALK_TIME" => NumericQuestionPropertyAutomationLabel::NonTalkTime,
             "NON_TALK_TIME_PERCENTAGE" => NumericQuestionPropertyAutomationLabel::NonTalkTimePercentage,
@@ -152,6 +164,8 @@ impl NumericQuestionPropertyAutomationLabel {
         match self {
             NumericQuestionPropertyAutomationLabel::AgentInteractionAndHoldDuration => "AGENT_INTERACTION_AND_HOLD_DURATION",
             NumericQuestionPropertyAutomationLabel::AgentInteractionDuration => "AGENT_INTERACTION_DURATION",
+            NumericQuestionPropertyAutomationLabel::AiAgentContextFidelityScore => "AI_AGENT_CONTEXT_FIDELITY_SCORE",
+            NumericQuestionPropertyAutomationLabel::AiAgentConversationTurns => "AI_AGENT_CONVERSATION_TURNS",
             NumericQuestionPropertyAutomationLabel::AiAgentMaxPromptLatency => "AI_AGENT_MAX_PROMPT_LATENCY",
             NumericQuestionPropertyAutomationLabel::AiSessionCompletenessScore => "AI_SESSION_COMPLETENESS_SCORE",
             NumericQuestionPropertyAutomationLabel::AiSessionFaithfulnessScore => "AI_SESSION_FAITHFULNESS_SCORE",
@@ -165,6 +179,7 @@ impl NumericQuestionPropertyAutomationLabel {
             NumericQuestionPropertyAutomationLabel::CustomerHoldTime => "CUSTOMER_HOLD_TIME",
             NumericQuestionPropertyAutomationLabel::CustomerSentimentScoreWithoutAgent => "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
             NumericQuestionPropertyAutomationLabel::CustomerSentimentScoreWithAgent => "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+            NumericQuestionPropertyAutomationLabel::LexBotIntentsSuccessRate => "LEX_BOT_INTENTS_SUCCESS_RATE",
             NumericQuestionPropertyAutomationLabel::LongestHoldDuration => "LONGEST_HOLD_DURATION",
             NumericQuestionPropertyAutomationLabel::NonTalkTime => "NON_TALK_TIME",
             NumericQuestionPropertyAutomationLabel::NonTalkTimePercentage => "NON_TALK_TIME_PERCENTAGE",
@@ -180,6 +195,8 @@ impl NumericQuestionPropertyAutomationLabel {
         &[
             "AGENT_INTERACTION_AND_HOLD_DURATION",
             "AGENT_INTERACTION_DURATION",
+            "AI_AGENT_CONTEXT_FIDELITY_SCORE",
+            "AI_AGENT_CONVERSATION_TURNS",
             "AI_AGENT_MAX_PROMPT_LATENCY",
             "AI_SESSION_COMPLETENESS_SCORE",
             "AI_SESSION_FAITHFULNESS_SCORE",
@@ -193,6 +210,7 @@ impl NumericQuestionPropertyAutomationLabel {
             "CUSTOMER_HOLD_TIME",
             "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT",
             "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT",
+            "LEX_BOT_INTENTS_SUCCESS_RATE",
             "LONGEST_HOLD_DURATION",
             "NON_TALK_TIME",
             "NON_TALK_TIME_PERCENTAGE",
@@ -225,6 +243,8 @@ impl ::std::fmt::Display for NumericQuestionPropertyAutomationLabel {
         match self {
             NumericQuestionPropertyAutomationLabel::AgentInteractionAndHoldDuration => write!(f, "AGENT_INTERACTION_AND_HOLD_DURATION"),
             NumericQuestionPropertyAutomationLabel::AgentInteractionDuration => write!(f, "AGENT_INTERACTION_DURATION"),
+            NumericQuestionPropertyAutomationLabel::AiAgentContextFidelityScore => write!(f, "AI_AGENT_CONTEXT_FIDELITY_SCORE"),
+            NumericQuestionPropertyAutomationLabel::AiAgentConversationTurns => write!(f, "AI_AGENT_CONVERSATION_TURNS"),
             NumericQuestionPropertyAutomationLabel::AiAgentMaxPromptLatency => write!(f, "AI_AGENT_MAX_PROMPT_LATENCY"),
             NumericQuestionPropertyAutomationLabel::AiSessionCompletenessScore => write!(f, "AI_SESSION_COMPLETENESS_SCORE"),
             NumericQuestionPropertyAutomationLabel::AiSessionFaithfulnessScore => write!(f, "AI_SESSION_FAITHFULNESS_SCORE"),
@@ -238,6 +258,7 @@ impl ::std::fmt::Display for NumericQuestionPropertyAutomationLabel {
             NumericQuestionPropertyAutomationLabel::CustomerHoldTime => write!(f, "CUSTOMER_HOLD_TIME"),
             NumericQuestionPropertyAutomationLabel::CustomerSentimentScoreWithoutAgent => write!(f, "CUSTOMER_SENTIMENT_SCORE_WITHOUT_AGENT"),
             NumericQuestionPropertyAutomationLabel::CustomerSentimentScoreWithAgent => write!(f, "CUSTOMER_SENTIMENT_SCORE_WITH_AGENT"),
+            NumericQuestionPropertyAutomationLabel::LexBotIntentsSuccessRate => write!(f, "LEX_BOT_INTENTS_SUCCESS_RATE"),
             NumericQuestionPropertyAutomationLabel::LongestHoldDuration => write!(f, "LONGEST_HOLD_DURATION"),
             NumericQuestionPropertyAutomationLabel::NonTalkTime => write!(f, "NON_TALK_TIME"),
             NumericQuestionPropertyAutomationLabel::NonTalkTimePercentage => write!(f, "NON_TALK_TIME_PERCENTAGE"),

@@ -9,6 +9,17 @@ static SUBMITAUTOEVALUATIONACTIONDEFINITION_MEMBER_EVALUATION_FORM_ID: ::aws_smi
     "EvaluationFormId",
     0,
 );
+static SUBMITAUTOEVALUATIONACTIONDEFINITION_MEMBER_PARTICIPANT_SELECTION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.connect#SubmitAutoEvaluationActionDefinition$ParticipantSelection",
+            "com.amazonaws.connect",
+            "SubmitAutoEvaluationActionDefinition",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "ParticipantSelection",
+        1,
+    );
 static SUBMITAUTOEVALUATIONACTIONDEFINITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#SubmitAutoEvaluationActionDefinition",
@@ -16,7 +27,10 @@ static SUBMITAUTOEVALUATIONACTIONDEFINITION_SCHEMA: ::aws_smithy_schema::Schema<
         "SubmitAutoEvaluationActionDefinition",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&SUBMITAUTOEVALUATIONACTIONDEFINITION_MEMBER_EVALUATION_FORM_ID],
+    &[
+        &SUBMITAUTOEVALUATIONACTIONDEFINITION_MEMBER_EVALUATION_FORM_ID,
+        &SUBMITAUTOEVALUATIONACTIONDEFINITION_MEMBER_PARTICIPANT_SELECTION,
+    ],
 );
 impl crate::types::SubmitAutoEvaluationActionDefinition {
     /// The schema for this shape.
@@ -35,6 +49,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::SubmitAuto
         {
             let val = &self.evaluation_form_id;
             ser.write_string(&SUBMITAUTOEVALUATIONACTIONDEFINITION_MEMBER_EVALUATION_FORM_ID, val)?;
+        }
+        if let Some(ref val) = self.participant_selection {
+            ser.write_struct(&SUBMITAUTOEVALUATIONACTIONDEFINITION_MEMBER_PARTICIPANT_SELECTION, val)?;
         }
         Ok(())
     }
@@ -55,6 +72,13 @@ impl crate::types::builders::SubmitAutoEvaluationActionDefinitionBuilder {
             match member.member_index() {
                 Some(0) => {
                     self.evaluation_form_id = Some(deser.read_string(member)?);
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.participant_selection = Some(crate::types::AutoEvaluationParticipantSelection::deserialize(deser)?);
+                    }
                 }
                 _ => {}
             }

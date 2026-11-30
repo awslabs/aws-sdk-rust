@@ -39,6 +39,16 @@ static UPDATEPULLTHROUGHCACHERULEINPUT_MEMBER_CUSTOM_ROLE_ARN: ::aws_smithy_sche
     "customRoleArn",
     3,
 );
+static UPDATEPULLTHROUGHCACHERULEINPUT_MEMBER_UPSTREAM_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecr.synthetic#UpdatePullThroughCacheRuleInput$upstreamRoleArn",
+        "com.amazonaws.ecr.synthetic",
+        "UpdatePullThroughCacheRuleInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "upstreamRoleArn",
+    4,
+);
 static UPDATEPULLTHROUGHCACHERULEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecr.synthetic#UpdatePullThroughCacheRuleInput",
@@ -51,6 +61,7 @@ static UPDATEPULLTHROUGHCACHERULEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'stat
         &UPDATEPULLTHROUGHCACHERULEINPUT_MEMBER_ECR_REPOSITORY_PREFIX,
         &UPDATEPULLTHROUGHCACHERULEINPUT_MEMBER_CREDENTIAL_ARN,
         &UPDATEPULLTHROUGHCACHERULEINPUT_MEMBER_CUSTOM_ROLE_ARN,
+        &UPDATEPULLTHROUGHCACHERULEINPUT_MEMBER_UPSTREAM_ROLE_ARN,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -80,6 +91,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.custom_role_arn {
             ser.write_string(&UPDATEPULLTHROUGHCACHERULEINPUT_MEMBER_CUSTOM_ROLE_ARN, val)?;
+        }
+        if let Some(ref val) = self.upstream_role_arn {
+            ser.write_string(&UPDATEPULLTHROUGHCACHERULEINPUT_MEMBER_UPSTREAM_ROLE_ARN, val)?;
         }
         Ok(())
     }
@@ -124,6 +138,13 @@ impl crate::operation::update_pull_through_cache_rule::builders::UpdatePullThrou
                         deser.read_null()?;
                     } else {
                         self.custom_role_arn = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.upstream_role_arn = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

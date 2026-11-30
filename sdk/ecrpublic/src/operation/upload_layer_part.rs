@@ -607,15 +607,15 @@ pub enum UploadLayerPartError {
     InvalidLayerPartException(crate::types::error::InvalidLayerPartException),
     /// <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
     InvalidParameterException(crate::types::error::InvalidParameterException),
-    /// <p>The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.</p>
+    /// <p>The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
     LimitExceededException(crate::types::error::LimitExceededException),
     /// <p>The registry doesn't exist.</p>
     RegistryNotFoundException(crate::types::error::RegistryNotFoundException),
     /// <p>The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.</p>
     RepositoryNotFoundException(crate::types::error::RepositoryNotFoundException),
-    /// <p>These errors are usually caused by a server-side issue.</p>
+    /// <p>These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services Support.</p>
     ServerException(crate::types::error::ServerException),
-    /// <p>The action isn't supported in this Region.</p>
+    /// <p>The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and try again in a supported Region.</p>
     UnsupportedCommandException(crate::types::error::UnsupportedCommandException),
     /// <p>The upload can't be found, or the specified upload ID isn't valid for this repository.</p>
     UploadNotFoundException(crate::types::error::UploadNotFoundException),

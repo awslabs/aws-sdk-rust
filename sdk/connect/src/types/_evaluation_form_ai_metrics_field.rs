@@ -12,6 +12,8 @@
 /// ```text
 /// # let evaluationformaimetricsfield = unimplemented!();
 /// match evaluationformaimetricsfield {
+///     EvaluationFormAiMetricsField::AiAgentGoalSuccess => { /* ... */ },
+///     EvaluationFormAiMetricsField::AiAgentInvocationSuccess => { /* ... */ },
 ///     EvaluationFormAiMetricsField::AiAgentMaxPromptLatency => { /* ... */ },
 ///     EvaluationFormAiMetricsField::AiSessionCompletenessScore => { /* ... */ },
 ///     EvaluationFormAiMetricsField::AiSessionFaithfulnessScore => { /* ... */ },
@@ -51,6 +53,10 @@
 )]
 pub enum EvaluationFormAiMetricsField {
     #[allow(missing_docs)] // documentation missing in model
+    AiAgentGoalSuccess,
+    #[allow(missing_docs)] // documentation missing in model
+    AiAgentInvocationSuccess,
+    #[allow(missing_docs)] // documentation missing in model
     AiAgentMaxPromptLatency,
     #[allow(missing_docs)] // documentation missing in model
     AiSessionCompletenessScore,
@@ -77,6 +83,8 @@ pub enum EvaluationFormAiMetricsField {
 impl ::std::convert::From<&str> for EvaluationFormAiMetricsField {
     fn from(s: &str) -> Self {
         match s {
+            "AI_AGENT_GOAL_SUCCESS" => EvaluationFormAiMetricsField::AiAgentGoalSuccess,
+            "AI_AGENT_INVOCATION_SUCCESS" => EvaluationFormAiMetricsField::AiAgentInvocationSuccess,
             "AI_AGENT_MAX_PROMPT_LATENCY" => EvaluationFormAiMetricsField::AiAgentMaxPromptLatency,
             "AI_SESSION_COMPLETENESS_SCORE" => EvaluationFormAiMetricsField::AiSessionCompletenessScore,
             "AI_SESSION_FAITHFULNESS_SCORE" => EvaluationFormAiMetricsField::AiSessionFaithfulnessScore,
@@ -102,6 +110,8 @@ impl EvaluationFormAiMetricsField {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            EvaluationFormAiMetricsField::AiAgentGoalSuccess => "AI_AGENT_GOAL_SUCCESS",
+            EvaluationFormAiMetricsField::AiAgentInvocationSuccess => "AI_AGENT_INVOCATION_SUCCESS",
             EvaluationFormAiMetricsField::AiAgentMaxPromptLatency => "AI_AGENT_MAX_PROMPT_LATENCY",
             EvaluationFormAiMetricsField::AiSessionCompletenessScore => "AI_SESSION_COMPLETENESS_SCORE",
             EvaluationFormAiMetricsField::AiSessionFaithfulnessScore => "AI_SESSION_FAITHFULNESS_SCORE",
@@ -118,6 +128,8 @@ impl EvaluationFormAiMetricsField {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "AI_AGENT_GOAL_SUCCESS",
+            "AI_AGENT_INVOCATION_SUCCESS",
             "AI_AGENT_MAX_PROMPT_LATENCY",
             "AI_SESSION_COMPLETENESS_SCORE",
             "AI_SESSION_FAITHFULNESS_SCORE",
@@ -151,6 +163,8 @@ impl EvaluationFormAiMetricsField {
 impl ::std::fmt::Display for EvaluationFormAiMetricsField {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            EvaluationFormAiMetricsField::AiAgentGoalSuccess => write!(f, "AI_AGENT_GOAL_SUCCESS"),
+            EvaluationFormAiMetricsField::AiAgentInvocationSuccess => write!(f, "AI_AGENT_INVOCATION_SUCCESS"),
             EvaluationFormAiMetricsField::AiAgentMaxPromptLatency => write!(f, "AI_AGENT_MAX_PROMPT_LATENCY"),
             EvaluationFormAiMetricsField::AiSessionCompletenessScore => write!(f, "AI_SESSION_COMPLETENESS_SCORE"),
             EvaluationFormAiMetricsField::AiSessionFaithfulnessScore => write!(f, "AI_SESSION_FAITHFULNESS_SCORE"),

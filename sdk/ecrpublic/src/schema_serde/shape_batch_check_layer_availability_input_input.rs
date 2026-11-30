@@ -19,6 +19,16 @@ static BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_REPOSITORY_NAME: ::aws_smithy_sch
     "repositoryName",
     1,
 );
+static BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#BatchCheckLayerAvailabilityInput$repositoryType",
+        "com.amazonaws.ecrpublic.synthetic",
+        "BatchCheckLayerAvailabilityInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_LAYER_DIGESTS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic#BatchedOperationLayerDigestList$member",
@@ -37,7 +47,7 @@ static BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_LAYER_DIGESTS: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::List,
     "layerDigests",
-    2,
+    3,
 )
 .with_list_member(&BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_LAYER_DIGESTS_MEMBER);
 static BATCHCHECKLAYERAVAILABILITYINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -50,6 +60,7 @@ static BATCHCHECKLAYERAVAILABILITYINPUT_SCHEMA: ::aws_smithy_schema::Schema<'sta
     &[
         &BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_REGISTRY_ID,
         &BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_REPOSITORY_NAME,
+        &BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_REPOSITORY_TYPE,
         &BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_LAYER_DIGESTS,
     ],
 )
@@ -74,6 +85,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::batch_
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&BATCHCHECKLAYERAVAILABILITYINPUT_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.layer_digests {
             ser.write_list(
@@ -118,6 +132,13 @@ impl crate::operation::batch_check_layer_availability::builders::BatchCheckLayer
                     }
                 }
                 Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

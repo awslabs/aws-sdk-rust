@@ -31,6 +31,16 @@ static EXECUTIONRECORD_MEMBER_RECORD: ::aws_smithy_schema::Schema<'static> = ::a
     "Record",
     3,
 );
+static EXECUTIONRECORD_MEMBER_RECORD_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#ExecutionRecord$RecordType",
+        "com.amazonaws.connect",
+        "ExecutionRecord",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "RecordType",
+    4,
+);
 static EXECUTIONRECORD_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#ExecutionRecord", "com.amazonaws.connect", "ExecutionRecord"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -39,6 +49,7 @@ static EXECUTIONRECORD_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smit
         &EXECUTIONRECORD_MEMBER_STATUS,
         &EXECUTIONRECORD_MEMBER_TIMESTAMP,
         &EXECUTIONRECORD_MEMBER_RECORD,
+        &EXECUTIONRECORD_MEMBER_RECORD_TYPE,
     ],
 );
 impl crate::types::ExecutionRecord {
@@ -66,6 +77,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ExecutionR
         }
         if let Some(ref val) = self.record {
             ser.write_string(&EXECUTIONRECORD_MEMBER_RECORD, val)?;
+        }
+        if let Some(ref val) = self.record_type {
+            ser.write_string(&EXECUTIONRECORD_MEMBER_RECORD_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -110,6 +124,13 @@ impl crate::types::builders::ExecutionRecordBuilder {
                         deser.read_null()?;
                     } else {
                         self.record = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.record_type = Some(crate::types::RecordType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

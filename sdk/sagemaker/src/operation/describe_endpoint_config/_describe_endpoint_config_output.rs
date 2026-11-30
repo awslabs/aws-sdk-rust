@@ -29,6 +29,8 @@ pub struct DescribeEndpointConfigOutput {
     pub enable_network_isolation: ::std::option::Option<bool>,
     /// <p>The configuration parameters for utilization metrics.</p>
     pub metrics_config: ::std::option::Option<crate::types::MetricsConfig>,
+    /// <p>The tracing configuration, if the endpoint configuration sets one.</p>
+    pub tracing_config: ::std::option::Option<crate::types::TracingConfig>,
     /// <p>The cross-Region traffic cap, if the endpoint configuration sets one.</p>
     pub cross_region_traffic_config: ::std::option::Option<crate::types::CrossRegionTrafficConfig>,
     _request_id: Option<String>,
@@ -90,6 +92,10 @@ impl DescribeEndpointConfigOutput {
     pub fn metrics_config(&self) -> ::std::option::Option<&crate::types::MetricsConfig> {
         self.metrics_config.as_ref()
     }
+    /// <p>The tracing configuration, if the endpoint configuration sets one.</p>
+    pub fn tracing_config(&self) -> ::std::option::Option<&crate::types::TracingConfig> {
+        self.tracing_config.as_ref()
+    }
     /// <p>The cross-Region traffic cap, if the endpoint configuration sets one.</p>
     pub fn cross_region_traffic_config(&self) -> ::std::option::Option<&crate::types::CrossRegionTrafficConfig> {
         self.cross_region_traffic_config.as_ref()
@@ -124,6 +130,7 @@ pub struct DescribeEndpointConfigOutputBuilder {
     pub(crate) vpc_config: ::std::option::Option<crate::types::VpcConfig>,
     pub(crate) enable_network_isolation: ::std::option::Option<bool>,
     pub(crate) metrics_config: ::std::option::Option<crate::types::MetricsConfig>,
+    pub(crate) tracing_config: ::std::option::Option<crate::types::TracingConfig>,
     pub(crate) cross_region_traffic_config: ::std::option::Option<crate::types::CrossRegionTrafficConfig>,
     _request_id: Option<String>,
 }
@@ -325,6 +332,20 @@ impl DescribeEndpointConfigOutputBuilder {
     pub fn get_metrics_config(&self) -> &::std::option::Option<crate::types::MetricsConfig> {
         &self.metrics_config
     }
+    /// <p>The tracing configuration, if the endpoint configuration sets one.</p>
+    pub fn tracing_config(mut self, input: crate::types::TracingConfig) -> Self {
+        self.tracing_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The tracing configuration, if the endpoint configuration sets one.</p>
+    pub fn set_tracing_config(mut self, input: ::std::option::Option<crate::types::TracingConfig>) -> Self {
+        self.tracing_config = input;
+        self
+    }
+    /// <p>The tracing configuration, if the endpoint configuration sets one.</p>
+    pub fn get_tracing_config(&self) -> &::std::option::Option<crate::types::TracingConfig> {
+        &self.tracing_config
+    }
     /// <p>The cross-Region traffic cap, if the endpoint configuration sets one.</p>
     pub fn cross_region_traffic_config(mut self, input: crate::types::CrossRegionTrafficConfig) -> Self {
         self.cross_region_traffic_config = ::std::option::Option::Some(input);
@@ -364,6 +385,7 @@ impl DescribeEndpointConfigOutputBuilder {
             vpc_config: self.vpc_config,
             enable_network_isolation: self.enable_network_isolation,
             metrics_config: self.metrics_config,
+            tracing_config: self.tracing_config,
             cross_region_traffic_config: self.cross_region_traffic_config,
             _request_id: self._request_id,
         }

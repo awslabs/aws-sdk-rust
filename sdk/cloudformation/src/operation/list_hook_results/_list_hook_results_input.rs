@@ -26,6 +26,22 @@ pub struct ListHookResultsInput {
     pub status: ::std::option::Option<crate::types::HookStatus>,
     /// <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
     pub next_token: ::std::option::Option<::std::string::String>,
+    /// <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p>
+    /// <dl>
+    /// <dt>
+    /// MANAGED
+    /// </dt>
+    /// <dd>
+    /// <p>Results from Hooks managed by Amazon Web Services.</p>
+    /// </dd>
+    /// <dt>
+    /// CUSTOM
+    /// </dt>
+    /// <dd>
+    /// <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p>
+    /// </dd>
+    /// </dl>
+    pub hook_category: ::std::option::Option<crate::types::HookCategory>,
 }
 impl ListHookResultsInput {
     /// <p>Filters results by target type. Currently, only <code>CHANGE_SET</code> and <code>CLOUD_CONTROL</code> are supported filter options.</p>
@@ -61,6 +77,24 @@ impl ListHookResultsInput {
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
     }
+    /// <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p>
+    /// <dl>
+    /// <dt>
+    /// MANAGED
+    /// </dt>
+    /// <dd>
+    /// <p>Results from Hooks managed by Amazon Web Services.</p>
+    /// </dd>
+    /// <dt>
+    /// CUSTOM
+    /// </dt>
+    /// <dd>
+    /// <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p>
+    /// </dd>
+    /// </dl>
+    pub fn hook_category(&self) -> ::std::option::Option<&crate::types::HookCategory> {
+        self.hook_category.as_ref()
+    }
 }
 impl ListHookResultsInput {
     /// Creates a new builder-style object to manufacture [`ListHookResultsInput`](crate::operation::list_hook_results::ListHookResultsInput).
@@ -78,6 +112,7 @@ pub struct ListHookResultsInputBuilder {
     pub(crate) type_arn: ::std::option::Option<::std::string::String>,
     pub(crate) status: ::std::option::Option<crate::types::HookStatus>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
+    pub(crate) hook_category: ::std::option::Option<crate::types::HookCategory>,
 }
 impl ListHookResultsInputBuilder {
     /// <p>Filters results by target type. Currently, only <code>CHANGE_SET</code> and <code>CLOUD_CONTROL</code> are supported filter options.</p>
@@ -189,6 +224,62 @@ impl ListHookResultsInputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
+    /// <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p>
+    /// <dl>
+    /// <dt>
+    /// MANAGED
+    /// </dt>
+    /// <dd>
+    /// <p>Results from Hooks managed by Amazon Web Services.</p>
+    /// </dd>
+    /// <dt>
+    /// CUSTOM
+    /// </dt>
+    /// <dd>
+    /// <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p>
+    /// </dd>
+    /// </dl>
+    pub fn hook_category(mut self, input: crate::types::HookCategory) -> Self {
+        self.hook_category = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p>
+    /// <dl>
+    /// <dt>
+    /// MANAGED
+    /// </dt>
+    /// <dd>
+    /// <p>Results from Hooks managed by Amazon Web Services.</p>
+    /// </dd>
+    /// <dt>
+    /// CUSTOM
+    /// </dt>
+    /// <dd>
+    /// <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p>
+    /// </dd>
+    /// </dl>
+    pub fn set_hook_category(mut self, input: ::std::option::Option<crate::types::HookCategory>) -> Self {
+        self.hook_category = input;
+        self
+    }
+    /// <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p>
+    /// <dl>
+    /// <dt>
+    /// MANAGED
+    /// </dt>
+    /// <dd>
+    /// <p>Results from Hooks managed by Amazon Web Services.</p>
+    /// </dd>
+    /// <dt>
+    /// CUSTOM
+    /// </dt>
+    /// <dd>
+    /// <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p>
+    /// </dd>
+    /// </dl>
+    pub fn get_hook_category(&self) -> &::std::option::Option<crate::types::HookCategory> {
+        &self.hook_category
+    }
     /// Consumes the builder and constructs a [`ListHookResultsInput`](crate::operation::list_hook_results::ListHookResultsInput).
     pub fn build(
         self,
@@ -199,6 +290,7 @@ impl ListHookResultsInputBuilder {
             type_arn: self.type_arn,
             status: self.status,
             next_token: self.next_token,
+            hook_category: self.hook_category,
         })
     }
 }

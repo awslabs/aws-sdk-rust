@@ -100,6 +100,15 @@ pub(crate) mod error_registry {
     pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry::TypeRegistry> = ::std::sync::LazyLock::new(|| {
         ::aws_smithy_schema::registry::TypeRegistry::builder()
                             .insert_error_shape(
+                        crate::types::error::DeletionNotAllowedException::SCHEMA,
+                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DeletionNotAllowedException::deserialize(d)?))
+                        },
+                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DeletionNotAllowedException::deserialize(d)?))
+                        },
+                    )
+.insert_error_shape(
                         crate::types::error::InvalidParameterException::SCHEMA,
                         |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidParameterException::deserialize(d)?))
@@ -295,6 +304,24 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for BatchDele
             };
             let _error_message = generic.message().map(|msg| msg.to_owned());
             let err = match error_code {
+                "DeletionNotAllowedException" => crate::operation::batch_delete_image::BatchDeleteImageError::DeletionNotAllowedException({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::DeletionNotAllowedExceptionBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                }),
                 "InvalidParameterException" => crate::operation::batch_delete_image::BatchDeleteImageError::InvalidParameterException({
                     let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
                         ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
@@ -490,13 +517,15 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for BatchDeleteIm
 #[non_exhaustive]
 #[derive(::std::fmt::Debug)]
 pub enum BatchDeleteImageError {
+    /// <p>You can't delete this image directly because the premium repository is no longer in the <code>DRAFT</code> state. To remove the image, use <code>SetImageStatus</code> to deprecate it.</p>
+    DeletionNotAllowedException(crate::types::error::DeletionNotAllowedException),
     /// <p>The specified parameter is invalid. Review the available parameters for the API request.</p>
     InvalidParameterException(crate::types::error::InvalidParameterException),
     /// <p>The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.</p>
     RepositoryNotFoundException(crate::types::error::RepositoryNotFoundException),
-    /// <p>These errors are usually caused by a server-side issue.</p>
+    /// <p>These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services Support.</p>
     ServerException(crate::types::error::ServerException),
-    /// <p>The action isn't supported in this Region.</p>
+    /// <p>The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and try again in a supported Region.</p>
     UnsupportedCommandException(crate::types::error::UnsupportedCommandException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \
@@ -531,12 +560,17 @@ impl BatchDeleteImageError {
     ///
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
+            Self::DeletionNotAllowedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidParameterException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::RepositoryNotFoundException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ServerException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::UnsupportedCommandException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
         }
+    }
+    /// Returns `true` if the error kind is `BatchDeleteImageError::DeletionNotAllowedException`.
+    pub fn is_deletion_not_allowed_exception(&self) -> bool {
+        matches!(self, Self::DeletionNotAllowedException(_))
     }
     /// Returns `true` if the error kind is `BatchDeleteImageError::InvalidParameterException`.
     pub fn is_invalid_parameter_exception(&self) -> bool {
@@ -558,6 +592,7 @@ impl BatchDeleteImageError {
 impl ::std::error::Error for BatchDeleteImageError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
+            Self::DeletionNotAllowedException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidParameterException(_inner) => ::std::option::Option::Some(_inner),
             Self::RepositoryNotFoundException(_inner) => ::std::option::Option::Some(_inner),
             Self::ServerException(_inner) => ::std::option::Option::Some(_inner),
@@ -569,6 +604,7 @@ impl ::std::error::Error for BatchDeleteImageError {
 impl ::std::fmt::Display for BatchDeleteImageError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
+            Self::DeletionNotAllowedException(_inner) => _inner.fmt(f),
             Self::InvalidParameterException(_inner) => _inner.fmt(f),
             Self::RepositoryNotFoundException(_inner) => _inner.fmt(f),
             Self::ServerException(_inner) => _inner.fmt(f),
@@ -594,6 +630,7 @@ impl ::aws_smithy_types::retry::ProvideErrorKind for BatchDeleteImageError {
 impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for BatchDeleteImageError {
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
+            Self::DeletionNotAllowedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidParameterException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::RepositoryNotFoundException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ServerException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

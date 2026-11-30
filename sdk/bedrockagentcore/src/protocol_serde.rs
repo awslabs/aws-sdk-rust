@@ -23,19 +23,29 @@ pub fn parse_http_error_metadata(
     crate::json_errors::parse_error_metadata(response_body, response_headers)
 }
 
+pub(crate) mod shape_authorize_payment_intent;
+
 pub(crate) mod shape_batch_create_memory_records;
 
 pub(crate) mod shape_batch_delete_memory_records;
 
 pub(crate) mod shape_batch_update_memory_records;
 
+pub(crate) mod shape_cancel_payment_intent;
+
+pub(crate) mod shape_capture_payment_intent;
+
 pub(crate) mod shape_complete_resource_token_auth;
 
 pub(crate) mod shape_create_ab_test;
 
+pub(crate) mod shape_create_buyer_approval_url;
+
 pub(crate) mod shape_create_event;
 
 pub(crate) mod shape_create_payment_instrument;
+
+pub(crate) mod shape_create_payment_intent;
 
 pub(crate) mod shape_create_payment_session;
 
@@ -81,6 +91,8 @@ pub(crate) mod shape_get_payment_instrument;
 
 pub(crate) mod shape_get_payment_instrument_balance;
 
+pub(crate) mod shape_get_payment_intent;
+
 pub(crate) mod shape_get_payment_session;
 
 pub(crate) mod shape_get_recommendation;
@@ -98,6 +110,8 @@ pub(crate) mod shape_get_workload_access_token_for_jwt;
 pub(crate) mod shape_get_workload_access_token_for_user_id;
 
 pub(crate) mod shape_ingest_data;
+
+pub(crate) mod shape_initiate_payment_intent;
 
 pub(crate) mod shape_invoke_agent_runtime;
 
@@ -191,11 +205,17 @@ pub(crate) fn or_empty_doc(data: &[u8]) -> &[u8] {
 
 pub(crate) mod shape_access_denied_exception;
 
+pub(crate) mod shape_authorize_payment_intent_input;
+
 pub(crate) mod shape_batch_create_memory_records_input;
 
 pub(crate) mod shape_batch_delete_memory_records_input;
 
 pub(crate) mod shape_batch_update_memory_records_input;
+
+pub(crate) mod shape_cancel_payment_intent_input;
+
+pub(crate) mod shape_capture_payment_intent_input;
 
 pub(crate) mod shape_complete_resource_token_auth_input;
 
@@ -203,9 +223,13 @@ pub(crate) mod shape_conflict_exception;
 
 pub(crate) mod shape_create_ab_test_input;
 
+pub(crate) mod shape_create_buyer_approval_url_input;
+
 pub(crate) mod shape_create_event_input;
 
 pub(crate) mod shape_create_payment_instrument_input;
+
+pub(crate) mod shape_create_payment_intent_input;
 
 pub(crate) mod shape_create_payment_session_input;
 
@@ -223,6 +247,8 @@ pub(crate) mod shape_get_payment_instrument_balance_input;
 
 pub(crate) mod shape_get_payment_instrument_input;
 
+pub(crate) mod shape_get_payment_intent_input;
+
 pub(crate) mod shape_get_payment_session_input;
 
 pub(crate) mod shape_get_resource_api_key_input;
@@ -238,6 +264,8 @@ pub(crate) mod shape_get_workload_access_token_for_user_id_input;
 pub(crate) mod shape_get_workload_access_token_input;
 
 pub(crate) mod shape_ingest_data_input;
+
+pub(crate) mod shape_initiate_payment_intent_input;
 
 pub(crate) mod shape_internal_server_exception;
 
@@ -375,6 +403,8 @@ pub(crate) mod shape_browser_session_stream;
 
 pub(crate) mod shape_browser_session_summaries;
 
+pub(crate) mod shape_capture;
+
 pub(crate) mod shape_certificate;
 
 pub(crate) mod shape_certificates;
@@ -487,6 +517,12 @@ pub(crate) mod shape_payment_instrument_details;
 
 pub(crate) mod shape_payment_instrument_summary_list;
 
+pub(crate) mod shape_payment_intent;
+
+pub(crate) mod shape_payment_intent_amount;
+
+pub(crate) mod shape_payment_intent_checkout_details;
+
 pub(crate) mod shape_payment_output;
 
 pub(crate) mod shape_payment_session;
@@ -576,6 +612,8 @@ pub(crate) mod shape_batch_evaluation_summary;
 pub(crate) mod shape_branch_filter;
 
 pub(crate) mod shape_browser_session_summary;
+
+pub(crate) mod shape_capture_list;
 
 pub(crate) mod shape_certificate_location;
 
@@ -703,6 +741,8 @@ pub(crate) mod shape_memory_record_right_expression;
 
 pub(crate) mod shape_memory_record_summary;
 
+pub(crate) mod shape_merchant;
+
 pub(crate) mod shape_metadata_map;
 
 pub(crate) mod shape_mouse_click_arguments;
@@ -729,9 +769,17 @@ pub(crate) mod shape_namespaces_list;
 
 pub(crate) mod shape_online_evaluation_config_source;
 
+pub(crate) mod shape_pay_pal_token_request_input;
+
+pub(crate) mod shape_pay_pal_token_response_output;
+
 pub(crate) mod shape_payload_type_list;
 
 pub(crate) mod shape_payment_instrument_summary;
+
+pub(crate) mod shape_payment_intent_amount_breakdown;
+
+pub(crate) mod shape_payment_line_item;
 
 pub(crate) mod shape_payment_session_summary;
 
@@ -770,6 +818,10 @@ pub(crate) mod shape_session_summary;
 pub(crate) mod shape_stripe_privy_token_request_input;
 
 pub(crate) mod shape_stripe_privy_token_response_output;
+
+pub(crate) mod shape_stripe_token_request_input;
+
+pub(crate) mod shape_stripe_token_response_output;
 
 pub(crate) mod shape_system_prompt_recommendation_config;
 
@@ -866,6 +918,8 @@ pub(crate) mod shape_linked_account;
 pub(crate) mod shape_log_group_name_list;
 
 pub(crate) mod shape_log_group_name_prefix_list;
+
+pub(crate) mod shape_payment_line_items;
 
 pub(crate) mod shape_recommendation_evaluation_config;
 

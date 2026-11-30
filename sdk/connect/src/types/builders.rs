@@ -63,6 +63,8 @@ pub use crate::types::_task_template_defaults::TaskTemplateDefaultsBuilder;
 
 pub use crate::types::_test_case_entry_point::TestCaseEntryPointBuilder;
 
+pub use crate::types::_synthetic_customer_configuration::SyntheticCustomerConfigurationBuilder;
+
 pub use crate::types::_user_identity_info::UserIdentityInfoBuilder;
 
 pub use crate::types::_user_phone_config::UserPhoneConfigBuilder;
@@ -303,6 +305,8 @@ pub use crate::types::_websocket::WebsocketBuilder;
 
 pub use crate::types::_analytics_configuration::AnalyticsConfigurationBuilder;
 
+pub use crate::types::_evaluation_contact_participant::EvaluationContactParticipantBuilder;
+
 pub use crate::types::_auto_evaluation_configuration::AutoEvaluationConfigurationBuilder;
 
 pub use crate::types::_voice_recording_configuration::VoiceRecordingConfigurationBuilder;
@@ -444,6 +448,10 @@ pub use crate::types::_property_validation_exception_property::PropertyValidatio
 pub use crate::types::_voice_call_entry_point_parameters::VoiceCallEntryPointParametersBuilder;
 
 pub use crate::types::_chat_entry_point_parameters::ChatEntryPointParametersBuilder;
+
+pub use crate::types::_synthetic_customer_persona::SyntheticCustomerPersonaBuilder;
+
+pub use crate::types::_synthetic_customer_scenario::SyntheticCustomerScenarioBuilder;
 
 pub use crate::types::_auto_accept_config::AutoAcceptConfigBuilder;
 
@@ -829,6 +837,8 @@ pub use crate::types::_task_template_default_field_value::TaskTemplateDefaultFie
 
 pub use crate::types::_task_template_field_identifier::TaskTemplateFieldIdentifierBuilder;
 
+pub use crate::types::_scenario_stop_conditions::ScenarioStopConditionsBuilder;
+
 pub use crate::types::_after_contact_work_config::AfterContactWorkConfigBuilder;
 
 pub use crate::types::_workspace_theme_palette::WorkspaceThemePaletteBuilder;
@@ -866,8 +876,6 @@ pub use crate::types::_auto_evaluation_details::AutoEvaluationDetailsBuilder;
 pub use crate::types::_evaluation_acknowledgement::EvaluationAcknowledgementBuilder;
 
 pub use crate::types::_evaluation_review_metadata::EvaluationReviewMetadataBuilder;
-
-pub use crate::types::_evaluation_contact_participant::EvaluationContactParticipantBuilder;
 
 pub use crate::types::_evaluation_answer_output::EvaluationAnswerOutputBuilder;
 
@@ -990,6 +998,10 @@ pub use crate::types::_workload_type_concurrency::WorkloadTypeConcurrencyBuilder
 pub use crate::types::_notification_recipient_type::NotificationRecipientTypeBuilder;
 
 pub use crate::types::_case_sla_configuration::CaseSlaConfigurationBuilder;
+
+pub use crate::types::_auto_evaluation_participant_selection::AutoEvaluationParticipantSelectionBuilder;
+
+pub use crate::types::_scenario_known_input::ScenarioKnownInputBuilder;
 
 pub use crate::types::_palette_header::PaletteHeaderBuilder;
 

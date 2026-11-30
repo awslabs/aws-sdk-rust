@@ -91,6 +91,61 @@ static REPOSITORYCATALOGDATA_MEMBER_MARKETPLACE_CERTIFIED: ::aws_smithy_schema::
     "marketplaceCertified",
     6,
 );
+static REPOSITORYCATALOGDATA_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#CategoryList$member", "com.amazonaws.ecrpublic", "CategoryList"),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static REPOSITORYCATALOGDATA_MEMBER_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#RepositoryCatalogData$categories",
+        "com.amazonaws.ecrpublic",
+        "RepositoryCatalogData",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "categories",
+    7,
+)
+.with_list_member(&REPOSITORYCATALOGDATA_MEMBER_CATEGORIES_MEMBER);
+static REPOSITORYCATALOGDATA_MEMBER_BADGES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#BadgeList$member", "com.amazonaws.ecrpublic", "BadgeList"),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static REPOSITORYCATALOGDATA_MEMBER_BADGES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#RepositoryCatalogData$badges",
+        "com.amazonaws.ecrpublic",
+        "RepositoryCatalogData",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "badges",
+    8,
+)
+.with_list_member(&REPOSITORYCATALOGDATA_MEMBER_BADGES_MEMBER);
+static REPOSITORYCATALOGDATA_MEMBER_ARTIFACT_TYPES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#RepositoryArtifactTypeList$member",
+        "com.amazonaws.ecrpublic",
+        "RepositoryArtifactTypeList",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static REPOSITORYCATALOGDATA_MEMBER_ARTIFACT_TYPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#RepositoryCatalogData$artifactTypes",
+        "com.amazonaws.ecrpublic",
+        "RepositoryCatalogData",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "artifactTypes",
+    9,
+)
+.with_list_member(&REPOSITORYCATALOGDATA_MEMBER_ARTIFACT_TYPES_MEMBER);
 static REPOSITORYCATALOGDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic#RepositoryCatalogData",
@@ -106,6 +161,9 @@ static REPOSITORYCATALOGDATA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &REPOSITORYCATALOGDATA_MEMBER_ABOUT_TEXT,
         &REPOSITORYCATALOGDATA_MEMBER_USAGE_TEXT,
         &REPOSITORYCATALOGDATA_MEMBER_MARKETPLACE_CERTIFIED,
+        &REPOSITORYCATALOGDATA_MEMBER_CATEGORIES,
+        &REPOSITORYCATALOGDATA_MEMBER_BADGES,
+        &REPOSITORYCATALOGDATA_MEMBER_ARTIFACT_TYPES,
     ],
 );
 impl crate::types::RepositoryCatalogData {
@@ -158,6 +216,39 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Repository
         }
         if let Some(ref val) = self.marketplace_certified {
             ser.write_boolean(&REPOSITORYCATALOGDATA_MEMBER_MARKETPLACE_CERTIFIED, *val)?;
+        }
+        if let Some(ref val) = self.categories {
+            ser.write_list(
+                &REPOSITORYCATALOGDATA_MEMBER_CATEGORIES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.badges {
+            ser.write_list(
+                &REPOSITORYCATALOGDATA_MEMBER_BADGES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.artifact_types {
+            ser.write_list(
+                &REPOSITORYCATALOGDATA_MEMBER_ARTIFACT_TYPES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -223,6 +314,54 @@ impl crate::types::builders::RepositoryCatalogDataBuilder {
                         deser.read_null()?;
                     } else {
                         self.marketplace_certified = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.categories = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::RepositoryCategory::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.badges = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::RepositoryBadge::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.artifact_types = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::RepositoryArtifactType::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

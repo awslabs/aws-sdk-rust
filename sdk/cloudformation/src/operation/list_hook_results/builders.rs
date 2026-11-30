@@ -33,7 +33,12 @@ impl crate::operation::list_hook_results::builders::ListHookResultsInputBuilder 
 /// <p><code>TypeArn</code> and <code>Status</code>: Returns summaries for a specific Hook filtered by status.</p></li>
 /// <li>
 /// <p><code>TargetId</code> and <code>TargetType</code>: Returns summaries for a specific Hook invocation target.</p></li>
+/// <li>
+/// <p><code>HookCategory</code> only: Returns summaries for the specified category.</p></li>
+/// <li>
+/// <p><code>HookCategory</code>, <code>TargetId</code>, and <code>TargetType</code> set to <code>CHANGE_SET</code>: Returns summaries for the specified category and change set.</p></li>
 /// </ul>
+/// <p>A response can contain no results and a <code>NextToken</code>. Continue calling with <code>NextToken</code> until no token is returned.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListHookResultsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -227,5 +232,61 @@ impl ListHookResultsFluentBuilder {
     /// <p>The token for the next set of items to return. (You received this token from a previous call.)</p>
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_next_token()
+    }
+    /// <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p>
+    /// <dl>
+    /// <dt>
+    /// MANAGED
+    /// </dt>
+    /// <dd>
+    /// <p>Results from Hooks managed by Amazon Web Services.</p>
+    /// </dd>
+    /// <dt>
+    /// CUSTOM
+    /// </dt>
+    /// <dd>
+    /// <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p>
+    /// </dd>
+    /// </dl>
+    pub fn hook_category(mut self, input: crate::types::HookCategory) -> Self {
+        self.inner = self.inner.hook_category(input);
+        self
+    }
+    /// <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p>
+    /// <dl>
+    /// <dt>
+    /// MANAGED
+    /// </dt>
+    /// <dd>
+    /// <p>Results from Hooks managed by Amazon Web Services.</p>
+    /// </dd>
+    /// <dt>
+    /// CUSTOM
+    /// </dt>
+    /// <dd>
+    /// <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p>
+    /// </dd>
+    /// </dl>
+    pub fn set_hook_category(mut self, input: ::std::option::Option<crate::types::HookCategory>) -> Self {
+        self.inner = self.inner.set_hook_category(input);
+        self
+    }
+    /// <p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code> target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values are:</p>
+    /// <dl>
+    /// <dt>
+    /// MANAGED
+    /// </dt>
+    /// <dd>
+    /// <p>Results from Hooks managed by Amazon Web Services.</p>
+    /// </dd>
+    /// <dt>
+    /// CUSTOM
+    /// </dt>
+    /// <dd>
+    /// <p>Results from all other Hooks, including Amazon Web Services published Hooks that you activate.</p>
+    /// </dd>
+    /// </dl>
+    pub fn get_hook_category(&self) -> &::std::option::Option<crate::types::HookCategory> {
+        self.inner.get_hook_category()
     }
 }

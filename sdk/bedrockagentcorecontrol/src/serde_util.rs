@@ -3471,6 +3471,27 @@ pub(crate) fn agent_runtime_version_summary_correct_errors(
     builder
 }
 
+pub(crate) fn amazon_pay_configuration_output_correct_errors(
+    mut builder: crate::types::builders::AmazonPayConfigurationOutputBuilder,
+) -> crate::types::builders::AmazonPayConfigurationOutputBuilder {
+    if builder.merchant_id.is_none() {
+        builder.merchant_id = Some(Default::default())
+    }
+    if builder.store_id.is_none() {
+        builder.store_id = Some(Default::default())
+    }
+    if builder.authorization_token_arn.is_none() {
+        builder.authorization_token_arn = {
+            let builder = crate::types::builders::SecretBuilder::default();
+            crate::serde_util::secret_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.environment.is_none() {
+        builder.environment = "no value was set".parse::<crate::types::AmazonPayEnvironmentType>().ok()
+    }
+    builder
+}
+
 pub(crate) fn api_key_credential_provider_item_correct_errors(
     mut builder: crate::types::builders::ApiKeyCredentialProviderItemBuilder,
 ) -> crate::types::builders::ApiKeyCredentialProviderItemBuilder {
@@ -3733,6 +3754,15 @@ pub(crate) fn container_configuration_correct_errors(
 ) -> crate::types::builders::ContainerConfigurationBuilder {
     if builder.container_uri.is_none() {
         builder.container_uri = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn cpu_configuration_correct_errors(
+    mut builder: crate::types::builders::CpuConfigurationBuilder,
+) -> crate::types::builders::CpuConfigurationBuilder {
+    if builder.architecture.is_none() {
+        builder.architecture = "no value was set".parse::<crate::types::AgentRuntimeArchitecture>().ok()
     }
     builder
 }
@@ -4195,6 +4225,24 @@ pub(crate) fn online_evaluation_config_summary_correct_errors(
     builder
 }
 
+pub(crate) fn pay_pal_configuration_output_correct_errors(
+    mut builder: crate::types::builders::PayPalConfigurationOutputBuilder,
+) -> crate::types::builders::PayPalConfigurationOutputBuilder {
+    if builder.client_id.is_none() {
+        builder.client_id = Some(Default::default())
+    }
+    if builder.client_secret_arn.is_none() {
+        builder.client_secret_arn = {
+            let builder = crate::types::builders::SecretBuilder::default();
+            crate::serde_util::secret_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.environment.is_none() {
+        builder.environment = "no value was set".parse::<crate::types::PayPalEnvironmentType>().ok()
+    }
+    builder
+}
+
 pub(crate) fn payment_connector_summary_correct_errors(
     mut builder: crate::types::builders::PaymentConnectorSummaryBuilder,
 ) -> crate::types::builders::PaymentConnectorSummaryBuilder {
@@ -4578,6 +4626,18 @@ pub(crate) fn stream_delivery_resources_correct_errors(
 ) -> crate::types::builders::StreamDeliveryResourcesBuilder {
     if builder.resources.is_none() {
         builder.resources = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn stripe_configuration_output_correct_errors(
+    mut builder: crate::types::builders::StripeConfigurationOutputBuilder,
+) -> crate::types::builders::StripeConfigurationOutputBuilder {
+    if builder.restricted_key_arn.is_none() {
+        builder.restricted_key_arn = {
+            let builder = crate::types::builders::SecretBuilder::default();
+            crate::serde_util::secret_correct_errors(builder).build().ok()
+        }
     }
     builder
 }

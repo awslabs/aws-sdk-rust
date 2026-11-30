@@ -30,6 +30,7 @@
 ///     MlTools::LakeraGuard => { /* ... */ },
 ///     MlTools::ModelEvaluation => { /* ... */ },
 ///     MlTools::Models => { /* ... */ },
+///     MlTools::Optimizer => { /* ... */ },
 ///     MlTools::PerformanceEvaluation => { /* ... */ },
 ///     MlTools::Pipelines => { /* ... */ },
 ///     MlTools::Projects => { /* ... */ },
@@ -100,6 +101,8 @@ pub enum MlTools {
     #[allow(missing_docs)] // documentation missing in model
     Models,
     #[allow(missing_docs)] // documentation missing in model
+    Optimizer,
+    #[allow(missing_docs)] // documentation missing in model
     PerformanceEvaluation,
     #[allow(missing_docs)] // documentation missing in model
     Pipelines,
@@ -134,6 +137,7 @@ impl ::std::convert::From<&str> for MlTools {
             "LakeraGuard" => MlTools::LakeraGuard,
             "ModelEvaluation" => MlTools::ModelEvaluation,
             "Models" => MlTools::Models,
+            "Optimizer" => MlTools::Optimizer,
             "PerformanceEvaluation" => MlTools::PerformanceEvaluation,
             "Pipelines" => MlTools::Pipelines,
             "Projects" => MlTools::Projects,
@@ -172,6 +176,7 @@ impl MlTools {
             MlTools::LakeraGuard => "LakeraGuard",
             MlTools::ModelEvaluation => "ModelEvaluation",
             MlTools::Models => "Models",
+            MlTools::Optimizer => "Optimizer",
             MlTools::PerformanceEvaluation => "PerformanceEvaluation",
             MlTools::Pipelines => "Pipelines",
             MlTools::Projects => "Projects",
@@ -201,6 +206,7 @@ impl MlTools {
             "LakeraGuard",
             "ModelEvaluation",
             "Models",
+            "Optimizer",
             "PerformanceEvaluation",
             "Pipelines",
             "Projects",
@@ -247,6 +253,7 @@ impl ::std::fmt::Display for MlTools {
             MlTools::LakeraGuard => write!(f, "LakeraGuard"),
             MlTools::ModelEvaluation => write!(f, "ModelEvaluation"),
             MlTools::Models => write!(f, "Models"),
+            MlTools::Optimizer => write!(f, "Optimizer"),
             MlTools::PerformanceEvaluation => write!(f, "PerformanceEvaluation"),
             MlTools::Pipelines => write!(f, "Pipelines"),
             MlTools::Projects => write!(f, "Projects"),

@@ -149,6 +149,16 @@ pub(crate) fn reflens_list_auto_ml_jobs_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_candidates_output_output_next_token(
+    input: &crate::operation::list_candidates::ListCandidatesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_candidates_for_auto_ml_job_output_output_next_token(
     input: &crate::operation::list_candidates_for_auto_ml_job::ListCandidatesForAutoMlJobOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -539,6 +549,16 @@ pub(crate) fn reflens_list_labeling_jobs_for_workteam_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_leaderboards_output_output_next_token(
+    input: &crate::operation::list_leaderboards::ListLeaderboardsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_lineage_groups_output_output_next_token(
     input: &crate::operation::list_lineage_groups::ListLineageGroupsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -621,6 +641,26 @@ pub(crate) fn reflens_list_model_explainability_job_definitions_output_output_ne
 
 pub(crate) fn reflens_list_model_metadata_output_output_next_token(
     input: &crate::operation::list_model_metadata::ListModelMetadataOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_model_monitor_configs_output_output_next_token(
+    input: &crate::operation::list_model_monitor_configs::ListModelMonitorConfigsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_model_monitor_executions_output_output_next_token(
+    input: &crate::operation::list_model_monitor_executions::ListModelMonitorExecutionsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.next_token {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -1114,6 +1154,13 @@ pub(crate) fn lens_list_auto_ml_jobs_output_output_auto_ml_job_summaries(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_candidates_output_output_items(
+    input: crate::operation::list_candidates::ListCandidatesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::LeaderboardCandidateSummary>> {
+    let input = input.items?;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_candidates_for_auto_ml_job_output_output_candidates(
     input: crate::operation::list_candidates_for_auto_ml_job::ListCandidatesForAutoMlJobOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::AutoMlCandidate>> {
@@ -1387,6 +1434,13 @@ pub(crate) fn lens_list_labeling_jobs_for_workteam_output_output_labeling_job_su
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_leaderboards_output_output_items(
+    input: crate::operation::list_leaderboards::ListLeaderboardsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::LeaderboardSummary>> {
+    let input = input.items?;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_lineage_groups_output_output_lineage_group_summaries(
     input: crate::operation::list_lineage_groups::ListLineageGroupsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::LineageGroupSummary>> {
@@ -1447,6 +1501,20 @@ pub(crate) fn lens_list_model_metadata_output_output_model_metadata_summaries(
     input: crate::operation::list_model_metadata::ListModelMetadataOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::ModelMetadataSummary>> {
     let input = input.model_metadata_summaries?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_model_monitor_configs_output_output_model_monitor_config_summaries(
+    input: crate::operation::list_model_monitor_configs::ListModelMonitorConfigsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::ModelMonitorConfigSummary>> {
+    let input = input.model_monitor_config_summaries?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_model_monitor_executions_output_output_model_monitor_execution_summaries(
+    input: crate::operation::list_model_monitor_executions::ListModelMonitorExecutionsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::ModelMonitorExecutionSummary>> {
+    let input = input.model_monitor_execution_summaries?;
     ::std::option::Option::Some(input)
 }
 

@@ -21,41 +21,47 @@ pub fn ser_orchestration_ai_agent_configuration(
         }
         array_4.finish();
     }
-    if let Some(var_7) = &input.multi_agent_configurations {
-        let mut array_8 = object.key("multiAgentConfigurations").start_array();
-        for item_9 in var_7 {
+    if let Some(var_7) = &input.context_configuration {
+        #[allow(unused_mut)]
+        let mut object_8 = object.key("contextConfiguration").start_object();
+        crate::protocol_serde::shape_context_configuration::ser_context_configuration(&mut object_8, var_7)?;
+        object_8.finish();
+    }
+    if let Some(var_9) = &input.multi_agent_configurations {
+        let mut array_10 = object.key("multiAgentConfigurations").start_array();
+        for item_11 in var_9 {
             {
                 #[allow(unused_mut)]
-                let mut object_10 = array_8.value().start_object();
-                crate::protocol_serde::shape_multi_agent_configuration::ser_multi_agent_configuration(&mut object_10, item_9)?;
-                object_10.finish();
+                let mut object_12 = array_10.value().start_object();
+                crate::protocol_serde::shape_multi_agent_configuration::ser_multi_agent_configuration(&mut object_12, item_11)?;
+                object_12.finish();
             }
         }
-        array_8.finish();
+        array_10.finish();
     }
-    if let Some(var_11) = &input.connect_instance_arn {
-        object.key("connectInstanceArn").string(var_11.as_str());
+    if let Some(var_13) = &input.connect_instance_arn {
+        object.key("connectInstanceArn").string(var_13.as_str());
     }
-    if let Some(var_12) = &input.locale {
-        object.key("locale").string(var_12.as_str());
+    if let Some(var_14) = &input.locale {
+        object.key("locale").string(var_14.as_str());
     }
-    if let Some(var_13) = &input.input_schemas {
-        let mut array_14 = object.key("inputSchemas").start_array();
-        for item_15 in var_13 {
+    if let Some(var_15) = &input.input_schemas {
+        let mut array_16 = object.key("inputSchemas").start_array();
+        for item_17 in var_15 {
             {
-                array_14.value().document(item_15);
+                array_16.value().document(item_17);
             }
         }
-        array_14.finish();
+        array_16.finish();
     }
-    if let Some(var_16) = &input.output_schemas {
-        let mut array_17 = object.key("outputSchemas").start_array();
-        for item_18 in var_16 {
+    if let Some(var_18) = &input.output_schemas {
+        let mut array_19 = object.key("outputSchemas").start_array();
+        for item_20 in var_18 {
             {
-                array_17.value().document(item_18);
+                array_19.value().document(item_20);
             }
         }
-        array_17.finish();
+        array_19.finish();
     }
     Ok(())
 }
@@ -99,6 +105,11 @@ where
                         "toolConfigurations" => {
                             builder = builder.set_tool_configurations(
                                 crate::protocol_serde::shape_tool_configuration_list::de_tool_configuration_list(tokens, _value, depth + 1)?,
+                            );
+                        }
+                        "contextConfiguration" => {
+                            builder = builder.set_context_configuration(
+                                crate::protocol_serde::shape_context_configuration::de_context_configuration(tokens, _value, depth + 1)?,
                             );
                         }
                         "multiAgentConfigurations" => {

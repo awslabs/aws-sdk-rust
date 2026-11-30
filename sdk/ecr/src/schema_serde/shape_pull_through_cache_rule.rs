@@ -59,6 +59,16 @@ static PULLTHROUGHCACHERULE_MEMBER_CUSTOM_ROLE_ARN: ::aws_smithy_schema::Schema<
     "customRoleArn",
     5,
 );
+static PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecr#PullThroughCacheRule$upstreamRoleArn",
+        "com.amazonaws.ecr",
+        "PullThroughCacheRule",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "upstreamRoleArn",
+    6,
+);
 static PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_REPOSITORY_PREFIX: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecr#PullThroughCacheRule$upstreamRepositoryPrefix",
@@ -67,7 +77,7 @@ static PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_REPOSITORY_PREFIX: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "upstreamRepositoryPrefix",
-    6,
+    7,
 );
 static PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_REGISTRY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -77,7 +87,7 @@ static PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_REGISTRY: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "upstreamRegistry",
-    7,
+    8,
 );
 static PULLTHROUGHCACHERULE_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -87,7 +97,7 @@ static PULLTHROUGHCACHERULE_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "updatedAt",
-    8,
+    9,
 );
 static PULLTHROUGHCACHERULE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecr#PullThroughCacheRule", "com.amazonaws.ecr", "PullThroughCacheRule"),
@@ -99,6 +109,7 @@ static PULLTHROUGHCACHERULE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &PULLTHROUGHCACHERULE_MEMBER_REGISTRY_ID,
         &PULLTHROUGHCACHERULE_MEMBER_CREDENTIAL_ARN,
         &PULLTHROUGHCACHERULE_MEMBER_CUSTOM_ROLE_ARN,
+        &PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_ROLE_ARN,
         &PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_REPOSITORY_PREFIX,
         &PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_REGISTRY,
         &PULLTHROUGHCACHERULE_MEMBER_UPDATED_AT,
@@ -135,6 +146,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::PullThroug
         }
         if let Some(ref val) = self.custom_role_arn {
             ser.write_string(&PULLTHROUGHCACHERULE_MEMBER_CUSTOM_ROLE_ARN, val)?;
+        }
+        if let Some(ref val) = self.upstream_role_arn {
+            ser.write_string(&PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_ROLE_ARN, val)?;
         }
         if let Some(ref val) = self.upstream_repository_prefix {
             ser.write_string(&PULLTHROUGHCACHERULE_MEMBER_UPSTREAM_REPOSITORY_PREFIX, val)?;
@@ -208,17 +222,24 @@ impl crate::types::builders::PullThroughCacheRuleBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.upstream_repository_prefix = Some(deser.read_string(member)?);
+                        self.upstream_role_arn = Some(deser.read_string(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.upstream_registry = Some(crate::types::UpstreamRegistry::from(deser.read_string(member)?.as_str()));
+                        self.upstream_repository_prefix = Some(deser.read_string(member)?);
                     }
                 }
                 Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.upstream_registry = Some(crate::types::UpstreamRegistry::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

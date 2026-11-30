@@ -35,29 +35,39 @@ static TESTCASE_MEMBER_INITIALIZATION_DATA: ::aws_smithy_schema::Schema<'static>
     "InitializationData",
     5,
 );
+static TESTCASE_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#TestCase$SyntheticCustomerConfiguration",
+        "com.amazonaws.connect",
+        "TestCase",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "SyntheticCustomerConfiguration",
+    6,
+);
 static TESTCASE_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TestCase$Description", "com.amazonaws.connect", "TestCase"),
     ::aws_smithy_schema::ShapeType::String,
     "Description",
-    6,
+    7,
 );
 static TESTCASE_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TestCase$Status", "com.amazonaws.connect", "TestCase"),
     ::aws_smithy_schema::ShapeType::String,
     "Status",
-    7,
+    8,
 );
 static TESTCASE_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TestCase$LastModifiedTime", "com.amazonaws.connect", "TestCase"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastModifiedTime",
-    8,
+    9,
 );
 static TESTCASE_MEMBER_LAST_MODIFIED_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TestCase$LastModifiedRegion", "com.amazonaws.connect", "TestCase"),
     ::aws_smithy_schema::ShapeType::String,
     "LastModifiedRegion",
-    9,
+    10,
 );
 static TESTCASE_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$key", "com.amazonaws.connect", "TagMap"),
@@ -75,14 +85,14 @@ static TESTCASE_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TestCase$Tags", "com.amazonaws.connect", "TestCase"),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    10,
+    11,
 )
 .with_map_members(&TESTCASE_MEMBER_TAGS_KEY, &TESTCASE_MEMBER_TAGS_VALUE);
 static TESTCASE_MEMBER_TEST_CASE_SHA256: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TestCase$TestCaseSha256", "com.amazonaws.connect", "TestCase"),
     ::aws_smithy_schema::ShapeType::String,
     "TestCaseSha256",
-    11,
+    12,
 );
 static TESTCASE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TestCase", "com.amazonaws.connect", "TestCase"),
@@ -94,6 +104,7 @@ static TESTCASE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sche
         &TESTCASE_MEMBER_CONTENT,
         &TESTCASE_MEMBER_ENTRY_POINT,
         &TESTCASE_MEMBER_INITIALIZATION_DATA,
+        &TESTCASE_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION,
         &TESTCASE_MEMBER_DESCRIPTION,
         &TESTCASE_MEMBER_STATUS,
         &TESTCASE_MEMBER_LAST_MODIFIED_TIME,
@@ -133,6 +144,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TestCase {
         }
         if let Some(ref val) = self.initialization_data {
             ser.write_string(&TESTCASE_MEMBER_INITIALIZATION_DATA, val)?;
+        }
+        if let Some(ref val) = self.synthetic_customer_configuration {
+            ser.write_struct(&TESTCASE_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.description {
             ser.write_string(&TESTCASE_MEMBER_DESCRIPTION, val)?;
@@ -221,38 +235,45 @@ impl crate::types::builders::TestCaseBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.description = Some(deser.read_string(member)?);
+                        self.synthetic_customer_configuration = Some(crate::types::SyntheticCustomerConfiguration::deserialize(deser)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.status = Some(crate::types::TestCaseStatus::from(deser.read_string(member)?.as_str()));
+                        self.description = Some(deser.read_string(member)?);
                     }
                 }
                 Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_time = Some(deser.read_timestamp(member)?);
+                        self.status = Some(crate::types::TestCaseStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_region = Some(deser.read_string(member)?);
+                        self.last_modified_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.tags = Some(deser.read_string_string_map(member)?);
+                        self.last_modified_region = Some(deser.read_string(member)?);
                     }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tags = Some(deser.read_string_string_map(member)?);
+                    }
+                }
+                Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

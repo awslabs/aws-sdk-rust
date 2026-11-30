@@ -59,13 +59,13 @@ pub(crate) struct Handle {
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`BatchCheckLayerAvailability`](crate::operation::batch_check_layer_availability) operation has
-/// a [`Client::batch_check_layer_availability`], function which returns a builder for that operation.
+/// For example, the [`AssociateRepositories`](crate::operation::associate_repositories) operation has
+/// a [`Client::associate_repositories`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.batch_check_layer_availability()
+/// let result = client.associate_repositories()
 ///     .registry_id("example")
 ///     .send()
 ///     .await;
@@ -74,6 +74,20 @@ pub(crate) struct Handle {
 /// The underlying HTTP requests that get made by this can be modified with the `customize_operation`
 /// function on the fluent builder. See the [`customize`](crate::client::customize) module for more
 /// information.
+/// # Waiters
+///
+/// This client provides `wait_until` methods behind the [`Waiters`](crate::client::Waiters) trait.
+/// To use them, simply import the trait, and then call one of the `wait_until` methods. This will
+/// return a waiter fluent builder that takes various parameters, which are documented on the builder
+/// type. Once parameters have been provided, the `wait` method can be called to initiate waiting.
+///
+/// For example, if there was a `wait_until_thing` method, it could look like:
+/// ```rust,ignore
+/// let result = client.wait_until_thing()
+///     .thing_id("someId")
+///     .wait(Duration::from_secs(120))
+///     .await;
+/// ```
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct Client {
     handle: ::std::sync::Arc<Handle>,
@@ -117,6 +131,21 @@ impl Client {
             .apply_client_configuration(&mut cfg)?
             .validate_base_client_config(&cfg)?;
         Ok(())
+    }
+}
+
+///
+/// Waiter functions for the client.
+///
+/// Import this trait to get `wait_until` methods on the client.
+///
+pub trait Waiters {
+    /// Wait until an image scan is complete and findings can be accessed
+    fn wait_until_image_scan_complete(&self) -> crate::waiters::image_scan_complete::ImageScanCompleteFluentBuilder;
+}
+impl Waiters for Client {
+    fn wait_until_image_scan_complete(&self) -> crate::waiters::image_scan_complete::ImageScanCompleteFluentBuilder {
+        crate::waiters::image_scan_complete::ImageScanCompleteFluentBuilder::new(self.handle.clone())
     }
 }
 
@@ -177,11 +206,15 @@ impl Client {
     }
 }
 
+mod associate_repositories;
+
 mod batch_check_layer_availability;
 
 mod batch_delete_image;
 
 mod complete_layer_upload;
+
+mod create_premium_repository;
 
 mod create_repository;
 
@@ -196,7 +229,7 @@ mod create_repository;
 /// # let client: aws_sdk_ecrpublic::Client = unimplemented!();
 /// use ::http_1x::header::{HeaderName, HeaderValue};
 ///
-/// let result = client.batch_check_layer_availability()
+/// let result = client.associate_repositories()
 ///     .customize()
 ///     .mutate_request(|req| {
 ///         // Add `x-example-header` with value
@@ -212,19 +245,41 @@ mod create_repository;
 /// ```
 pub mod customize;
 
+mod delete_premium_repository;
+
+mod delete_premium_repository_policy;
+
 mod delete_repository;
 
 mod delete_repository_policy;
+
+mod describe_entitled_image_tags;
+
+mod describe_entitled_images;
+
+mod describe_entitled_repositories;
+
+mod describe_image_scan_findings;
 
 mod describe_image_tags;
 
 mod describe_images;
 
+mod describe_premium_repositories;
+
 mod describe_registries;
 
 mod describe_repositories;
 
+mod disassociate_repositories;
+
 mod get_authorization_token;
+
+mod get_download_url_for_publisher_report;
+
+mod get_premium_repository_catalog_data;
+
+mod get_premium_repository_policy;
 
 mod get_registry_catalog_data;
 
@@ -234,15 +289,27 @@ mod get_repository_policy;
 
 mod initiate_layer_upload;
 
+mod list_publisher_reports;
+
 mod list_tags_for_resource;
 
 mod put_image;
+
+mod put_premium_repository_catalog_data;
+
+mod put_premium_repository_products;
 
 mod put_registry_catalog_data;
 
 mod put_repository_catalog_data;
 
+mod set_image_status;
+
+mod set_premium_repository_policy;
+
 mod set_repository_policy;
+
+mod set_repository_state;
 
 mod tag_resource;
 

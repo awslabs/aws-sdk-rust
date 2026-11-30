@@ -56,6 +56,28 @@ where
                                 ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'stripePrivyConfiguration' cannot be null")
                             })?,
                         )),
+                        "stripeConfiguration" => Some(crate::types::PaymentProviderConfigurationOutput::StripeConfiguration(
+                            crate::protocol_serde::shape_stripe_configuration_output::de_stripe_configuration_output(tokens, _value, depth + 1)?
+                                .ok_or_else(|| {
+                                    ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'stripeConfiguration' cannot be null")
+                                })?,
+                        )),
+                        "payPalConfiguration" => Some(crate::types::PaymentProviderConfigurationOutput::PayPalConfiguration(
+                            crate::protocol_serde::shape_pay_pal_configuration_output::de_pay_pal_configuration_output(tokens, _value, depth + 1)?
+                                .ok_or_else(|| {
+                                    ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'payPalConfiguration' cannot be null")
+                                })?,
+                        )),
+                        "amazonPayConfiguration" => Some(crate::types::PaymentProviderConfigurationOutput::AmazonPayConfiguration(
+                            crate::protocol_serde::shape_amazon_pay_configuration_output::de_amazon_pay_configuration_output(
+                                tokens,
+                                _value,
+                                depth + 1,
+                            )?
+                            .ok_or_else(|| {
+                                ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'amazonPayConfiguration' cannot be null")
+                            })?,
+                        )),
                         _ => {
                             ::aws_smithy_json::deserialize::token::skip_value(tokens)?;
                             Some(crate::types::PaymentProviderConfigurationOutput::Unknown)

@@ -13,6 +13,8 @@ pub struct UpdateTestCaseInput {
     pub entry_point: ::std::option::Option<crate::types::TestCaseEntryPoint>,
     /// <p>Defines the test attributes for precise data representation.</p>
     pub initialization_data: ::std::option::Option<::std::string::String>,
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+    pub synthetic_customer_configuration: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>,
     /// <p>The name of the test case.</p>
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The description of the test case.</p>
@@ -44,6 +46,10 @@ impl UpdateTestCaseInput {
     /// <p>Defines the test attributes for precise data representation.</p>
     pub fn initialization_data(&self) -> ::std::option::Option<&str> {
         self.initialization_data.as_deref()
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+    pub fn synthetic_customer_configuration(&self) -> ::std::option::Option<&crate::types::SyntheticCustomerConfiguration> {
+        self.synthetic_customer_configuration.as_ref()
     }
     /// <p>The name of the test case.</p>
     pub fn name(&self) -> ::std::option::Option<&str> {
@@ -82,6 +88,7 @@ pub struct UpdateTestCaseInputBuilder {
     pub(crate) content: ::std::option::Option<::std::string::String>,
     pub(crate) entry_point: ::std::option::Option<crate::types::TestCaseEntryPoint>,
     pub(crate) initialization_data: ::std::option::Option<::std::string::String>,
+    pub(crate) synthetic_customer_configuration: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) status: ::std::option::Option<crate::types::TestCaseStatus>,
@@ -160,6 +167,20 @@ impl UpdateTestCaseInputBuilder {
     /// <p>Defines the test attributes for precise data representation.</p>
     pub fn get_initialization_data(&self) -> &::std::option::Option<::std::string::String> {
         &self.initialization_data
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+    pub fn synthetic_customer_configuration(mut self, input: crate::types::SyntheticCustomerConfiguration) -> Self {
+        self.synthetic_customer_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+    pub fn set_synthetic_customer_configuration(mut self, input: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>) -> Self {
+        self.synthetic_customer_configuration = input;
+        self
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+    pub fn get_synthetic_customer_configuration(&self) -> &::std::option::Option<crate::types::SyntheticCustomerConfiguration> {
+        &self.synthetic_customer_configuration
     }
     /// <p>The name of the test case.</p>
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -241,6 +262,7 @@ impl UpdateTestCaseInputBuilder {
             content: self.content,
             entry_point: self.entry_point,
             initialization_data: self.initialization_data,
+            synthetic_customer_configuration: self.synthetic_customer_configuration,
             name: self.name,
             description: self.description,
             status: self.status,

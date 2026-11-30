@@ -6,8 +6,12 @@
 pub enum PaymentTokenResponseOutput {
     /// <p>The Coinbase CDP token response.</p>
     CoinbaseCdpTokenResponse(crate::types::CoinbaseCdpTokenResponseOutput),
+    /// The short-lived PayPal OAuth2 access token and the environment it is valid in.
+    PayPalTokenResponse(crate::types::PayPalTokenResponseOutput),
     /// <p>The Stripe Privy token response.</p>
     StripePrivyTokenResponse(crate::types::StripePrivyTokenResponseOutput),
+    /// The Stripe restricted key that the credential provider stores.
+    StripeTokenResponse(crate::types::StripeTokenResponseOutput),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -32,6 +36,19 @@ impl PaymentTokenResponseOutput {
     pub fn is_coinbase_cdp_token_response(&self) -> bool {
         self.as_coinbase_cdp_token_response().is_ok()
     }
+    /// Tries to convert the enum instance into [`PayPalTokenResponse`](crate::types::PaymentTokenResponseOutput::PayPalTokenResponse), extracting the inner [`PayPalTokenResponseOutput`](crate::types::PayPalTokenResponseOutput).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_pay_pal_token_response(&self) -> ::std::result::Result<&crate::types::PayPalTokenResponseOutput, &Self> {
+        if let PaymentTokenResponseOutput::PayPalTokenResponse(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`PayPalTokenResponse`](crate::types::PaymentTokenResponseOutput::PayPalTokenResponse).
+    pub fn is_pay_pal_token_response(&self) -> bool {
+        self.as_pay_pal_token_response().is_ok()
+    }
     /// Tries to convert the enum instance into [`StripePrivyTokenResponse`](crate::types::PaymentTokenResponseOutput::StripePrivyTokenResponse), extracting the inner [`StripePrivyTokenResponseOutput`](crate::types::StripePrivyTokenResponseOutput).
     /// Returns `Err(&Self)` if it can't be converted.
     pub fn as_stripe_privy_token_response(&self) -> ::std::result::Result<&crate::types::StripePrivyTokenResponseOutput, &Self> {
@@ -44,6 +61,19 @@ impl PaymentTokenResponseOutput {
     /// Returns true if this is a [`StripePrivyTokenResponse`](crate::types::PaymentTokenResponseOutput::StripePrivyTokenResponse).
     pub fn is_stripe_privy_token_response(&self) -> bool {
         self.as_stripe_privy_token_response().is_ok()
+    }
+    /// Tries to convert the enum instance into [`StripeTokenResponse`](crate::types::PaymentTokenResponseOutput::StripeTokenResponse), extracting the inner [`StripeTokenResponseOutput`](crate::types::StripeTokenResponseOutput).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_stripe_token_response(&self) -> ::std::result::Result<&crate::types::StripeTokenResponseOutput, &Self> {
+        if let PaymentTokenResponseOutput::StripeTokenResponse(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`StripeTokenResponse`](crate::types::PaymentTokenResponseOutput::StripeTokenResponse).
+    pub fn is_stripe_token_response(&self) -> bool {
+        self.as_stripe_token_response().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

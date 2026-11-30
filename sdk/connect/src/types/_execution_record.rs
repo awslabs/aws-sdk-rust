@@ -12,6 +12,20 @@ pub struct ExecutionRecord {
     pub timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The details of the executed record.</p>
     pub record: ::std::option::Option<::std::string::String>,
+    /// <p>The type of the execution record. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the record includes an error message.</p></li>
+    /// <li>
+    /// <p><code>EXECUTION_START</code> - The test case execution started.</p></li>
+    /// <li>
+    /// <p><code>OBSERVATION</code> - An observation in the test case was evaluated.</p></li>
+    /// <li>
+    /// <p><code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.</p></li>
+    /// <li>
+    /// <p><code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.</p></li>
+    /// </ul>
+    pub record_type: ::std::option::Option<crate::types::RecordType>,
 }
 impl ExecutionRecord {
     /// <p>The identifier of the execution record.</p>
@@ -30,6 +44,22 @@ impl ExecutionRecord {
     pub fn record(&self) -> ::std::option::Option<&str> {
         self.record.as_deref()
     }
+    /// <p>The type of the execution record. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the record includes an error message.</p></li>
+    /// <li>
+    /// <p><code>EXECUTION_START</code> - The test case execution started.</p></li>
+    /// <li>
+    /// <p><code>OBSERVATION</code> - An observation in the test case was evaluated.</p></li>
+    /// <li>
+    /// <p><code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.</p></li>
+    /// <li>
+    /// <p><code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.</p></li>
+    /// </ul>
+    pub fn record_type(&self) -> ::std::option::Option<&crate::types::RecordType> {
+        self.record_type.as_ref()
+    }
 }
 impl ExecutionRecord {
     /// Creates a new builder-style object to manufacture [`ExecutionRecord`](crate::types::ExecutionRecord).
@@ -46,6 +76,7 @@ pub struct ExecutionRecordBuilder {
     pub(crate) status: ::std::option::Option<crate::types::ExecutionRecordStatus>,
     pub(crate) timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) record: ::std::option::Option<::std::string::String>,
+    pub(crate) record_type: ::std::option::Option<crate::types::RecordType>,
 }
 impl ExecutionRecordBuilder {
     /// <p>The identifier of the execution record.</p>
@@ -104,6 +135,56 @@ impl ExecutionRecordBuilder {
     pub fn get_record(&self) -> &::std::option::Option<::std::string::String> {
         &self.record
     }
+    /// <p>The type of the execution record. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the record includes an error message.</p></li>
+    /// <li>
+    /// <p><code>EXECUTION_START</code> - The test case execution started.</p></li>
+    /// <li>
+    /// <p><code>OBSERVATION</code> - An observation in the test case was evaluated.</p></li>
+    /// <li>
+    /// <p><code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.</p></li>
+    /// <li>
+    /// <p><code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.</p></li>
+    /// </ul>
+    pub fn record_type(mut self, input: crate::types::RecordType) -> Self {
+        self.record_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the execution record. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the record includes an error message.</p></li>
+    /// <li>
+    /// <p><code>EXECUTION_START</code> - The test case execution started.</p></li>
+    /// <li>
+    /// <p><code>OBSERVATION</code> - An observation in the test case was evaluated.</p></li>
+    /// <li>
+    /// <p><code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.</p></li>
+    /// <li>
+    /// <p><code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.</p></li>
+    /// </ul>
+    pub fn set_record_type(mut self, input: ::std::option::Option<crate::types::RecordType>) -> Self {
+        self.record_type = input;
+        self
+    }
+    /// <p>The type of the execution record. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the record includes an error message.</p></li>
+    /// <li>
+    /// <p><code>EXECUTION_START</code> - The test case execution started.</p></li>
+    /// <li>
+    /// <p><code>OBSERVATION</code> - An observation in the test case was evaluated.</p></li>
+    /// <li>
+    /// <p><code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.</p></li>
+    /// <li>
+    /// <p><code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.</p></li>
+    /// </ul>
+    pub fn get_record_type(&self) -> &::std::option::Option<crate::types::RecordType> {
+        &self.record_type
+    }
     /// Consumes the builder and constructs a [`ExecutionRecord`](crate::types::ExecutionRecord).
     pub fn build(self) -> crate::types::ExecutionRecord {
         crate::types::ExecutionRecord {
@@ -111,6 +192,7 @@ impl ExecutionRecordBuilder {
             status: self.status,
             timestamp: self.timestamp,
             record: self.record,
+            record_type: self.record_type,
         }
     }
 }

@@ -22,7 +22,14 @@ impl crate::operation::create_project::builders::CreateProjectInputBuilder {
 }
 /// Fluent builder constructing a request to `CreateProject`.
 ///
-/// <p>Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.</p>
+/// <p>Creates a machine learning (ML) project. You can create the following types of projects:</p>
+/// <ul>
+/// <li>
+/// <p><code>CLASSIC</code> - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a <code>CLASSIC</code> project, specify <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p></li>
+/// <li>
+/// <p><code>STANDARD</code> - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a <code>STANDARD</code> project, specify <code>ProjectConfig</code>.</p></li>
+/// </ul>
+/// <p><code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateProjectFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -187,5 +194,19 @@ impl CreateProjectFluentBuilder {
     /// <p>An array of template provider configurations for creating infrastructure resources for the project.</p>
     pub fn get_template_providers(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CreateTemplateProvider>> {
         self.inner.get_template_providers()
+    }
+    /// <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+    pub fn project_config(mut self, input: crate::types::ProjectConfig) -> Self {
+        self.inner = self.inner.project_config(input);
+        self
+    }
+    /// <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+    pub fn set_project_config(mut self, input: ::std::option::Option<crate::types::ProjectConfig>) -> Self {
+        self.inner = self.inner.set_project_config(input);
+        self
+    }
+    /// <p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>
+    pub fn get_project_config(&self) -> &::std::option::Option<crate::types::ProjectConfig> {
+        self.inner.get_project_config()
     }
 }

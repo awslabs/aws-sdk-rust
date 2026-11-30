@@ -7,6 +7,8 @@ pub struct CompleteLayerUploadOutput {
     pub registry_id: ::std::option::Option<::std::string::String>,
     /// <p>The repository name that's associated with the request.</p>
     pub repository_name: ::std::option::Option<::std::string::String>,
+    /// <p>The type of the repository.</p>
+    pub repository_type: ::std::option::Option<crate::types::RepositoryType>,
     /// <p>The upload ID that's associated with the layer.</p>
     pub upload_id: ::std::option::Option<::std::string::String>,
     /// <p>The <code>sha256</code> digest of the image layer.</p>
@@ -21,6 +23,10 @@ impl CompleteLayerUploadOutput {
     /// <p>The repository name that's associated with the request.</p>
     pub fn repository_name(&self) -> ::std::option::Option<&str> {
         self.repository_name.as_deref()
+    }
+    /// <p>The type of the repository.</p>
+    pub fn repository_type(&self) -> ::std::option::Option<&crate::types::RepositoryType> {
+        self.repository_type.as_ref()
     }
     /// <p>The upload ID that's associated with the layer.</p>
     pub fn upload_id(&self) -> ::std::option::Option<&str> {
@@ -49,6 +55,7 @@ impl CompleteLayerUploadOutput {
 pub struct CompleteLayerUploadOutputBuilder {
     pub(crate) registry_id: ::std::option::Option<::std::string::String>,
     pub(crate) repository_name: ::std::option::Option<::std::string::String>,
+    pub(crate) repository_type: ::std::option::Option<crate::types::RepositoryType>,
     pub(crate) upload_id: ::std::option::Option<::std::string::String>,
     pub(crate) layer_digest: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
@@ -81,6 +88,20 @@ impl CompleteLayerUploadOutputBuilder {
     /// <p>The repository name that's associated with the request.</p>
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.repository_name
+    }
+    /// <p>The type of the repository.</p>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.repository_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the repository.</p>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.repository_type = input;
+        self
+    }
+    /// <p>The type of the repository.</p>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        &self.repository_type
     }
     /// <p>The upload ID that's associated with the layer.</p>
     pub fn upload_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -124,6 +145,7 @@ impl CompleteLayerUploadOutputBuilder {
         crate::operation::complete_layer_upload::CompleteLayerUploadOutput {
             registry_id: self.registry_id,
             repository_name: self.repository_name,
+            repository_type: self.repository_type,
             upload_id: self.upload_id,
             layer_digest: self.layer_digest,
             _request_id: self._request_id,

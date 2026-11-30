@@ -10,6 +10,17 @@ static EVALUATIONFORMTARGETCONFIGURATION_MEMBER_CONTACT_INTERACTION_TYPE: ::aws_
         "ContactInteractionType",
         0,
     );
+static EVALUATIONFORMTARGETCONFIGURATION_MEMBER_AUTOMATED_PARTICIPANT_ROLE: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.connect#EvaluationFormTargetConfiguration$AutomatedParticipantRole",
+            "com.amazonaws.connect",
+            "EvaluationFormTargetConfiguration",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "AutomatedParticipantRole",
+        1,
+    );
 static EVALUATIONFORMTARGETCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#EvaluationFormTargetConfiguration",
@@ -17,7 +28,10 @@ static EVALUATIONFORMTARGETCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'st
         "EvaluationFormTargetConfiguration",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&EVALUATIONFORMTARGETCONFIGURATION_MEMBER_CONTACT_INTERACTION_TYPE],
+    &[
+        &EVALUATIONFORMTARGETCONFIGURATION_MEMBER_CONTACT_INTERACTION_TYPE,
+        &EVALUATIONFORMTARGETCONFIGURATION_MEMBER_AUTOMATED_PARTICIPANT_ROLE,
+    ],
 );
 impl crate::types::EvaluationFormTargetConfiguration {
     /// The schema for this shape.
@@ -36,6 +50,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Evaluation
         {
             let val = &self.contact_interaction_type;
             ser.write_string(&EVALUATIONFORMTARGETCONFIGURATION_MEMBER_CONTACT_INTERACTION_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.automated_participant_role {
+            ser.write_string(&EVALUATIONFORMTARGETCONFIGURATION_MEMBER_AUTOMATED_PARTICIPANT_ROLE, val.as_str())?;
         }
         Ok(())
     }
@@ -56,6 +73,15 @@ impl crate::types::builders::EvaluationFormTargetConfigurationBuilder {
             match member.member_index() {
                 Some(0) => {
                     self.contact_interaction_type = Some(crate::types::ContactInteractionType::from(deser.read_string(member)?.as_str()));
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.automated_participant_role = Some(crate::types::EvaluationFormAutomatedParticipantRole::from(
+                            deser.read_string(member)?.as_str(),
+                        ));
+                    }
                 }
                 _ => {}
             }

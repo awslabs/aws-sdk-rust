@@ -132,6 +132,26 @@ static DESCRIBEPROJECTOUTPUT_MEMBER_LAST_MODIFIED_BY: ::aws_smithy_schema::Schem
     "LastModifiedBy",
     11,
 );
+static DESCRIBEPROJECTOUTPUT_MEMBER_PROJECT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#DescribeProjectOutput$ProjectType",
+        "com.amazonaws.sagemaker.synthetic",
+        "DescribeProjectOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ProjectType",
+    12,
+);
+static DESCRIBEPROJECTOUTPUT_MEMBER_PROJECT_CONFIG_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#DescribeProjectOutput$ProjectConfigDetails",
+        "com.amazonaws.sagemaker.synthetic",
+        "DescribeProjectOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ProjectConfigDetails",
+    13,
+);
 static DESCRIBEPROJECTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#DescribeProjectOutput",
@@ -152,6 +172,8 @@ static DESCRIBEPROJECTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &DESCRIBEPROJECTOUTPUT_MEMBER_CREATION_TIME,
         &DESCRIBEPROJECTOUTPUT_MEMBER_LAST_MODIFIED_TIME,
         &DESCRIBEPROJECTOUTPUT_MEMBER_LAST_MODIFIED_BY,
+        &DESCRIBEPROJECTOUTPUT_MEMBER_PROJECT_TYPE,
+        &DESCRIBEPROJECTOUTPUT_MEMBER_PROJECT_CONFIG_DETAILS,
     ],
 )
 .with_original_name("DescribeProjectOutput");
@@ -212,6 +234,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.last_modified_by {
             ser.write_struct(&DESCRIBEPROJECTOUTPUT_MEMBER_LAST_MODIFIED_BY, val)?;
+        }
+        if let Some(ref val) = self.project_type {
+            ser.write_string(&DESCRIBEPROJECTOUTPUT_MEMBER_PROJECT_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.project_config_details {
+            ser.write_struct(&DESCRIBEPROJECTOUTPUT_MEMBER_PROJECT_CONFIG_DETAILS, val)?;
         }
         Ok(())
     }
@@ -320,6 +348,20 @@ impl crate::operation::describe_project::builders::DescribeProjectOutputBuilder 
                         deser.read_null()?;
                     } else {
                         self.last_modified_by = Some(crate::types::UserContext::deserialize(deser)?);
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.project_type = Some(crate::types::ProjectType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.project_config_details = Some(crate::types::ProjectConfigDetails::deserialize(deser)?);
                     }
                 }
                 _ => {}

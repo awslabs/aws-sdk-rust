@@ -136,17 +136,17 @@ impl UpdateWorkspaceVisibilityFluentBuilder {
     pub fn get_workspace_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_workspace_id()
     }
-    /// <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to any users).</p>
+    /// <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>
     pub fn visibility(mut self, input: crate::types::Visibility) -> Self {
         self.inner = self.inner.visibility(input);
         self
     }
-    /// <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to any users).</p>
+    /// <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>
     pub fn set_visibility(mut self, input: ::std::option::Option<crate::types::Visibility>) -> Self {
         self.inner = self.inner.set_visibility(input);
         self
     }
-    /// <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to any users).</p>
+    /// <p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users), <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>
     pub fn get_visibility(&self) -> &::std::option::Option<crate::types::Visibility> {
         self.inner.get_visibility()
     }

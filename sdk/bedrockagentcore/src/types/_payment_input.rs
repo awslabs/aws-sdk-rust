@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum PaymentInput {
-    /// <p>Input for an AWS Billing x402 payment, which pays an AWS Marketplace seller's quote and charges it to the AWS account that owns the payment manager.</p>
+    /// <p>Input for an Amazon Web Services Billing x402 payment, which pays an Amazon Web Services Marketplace seller's quote and charges it to the Amazon Web Services account that owns the payment manager.</p>
     AwsBillingX402(crate::types::AwsBillingX402PaymentInput),
     /// <p>Input for a crypto X402 payment.</p>
     CryptoX402(crate::types::CryptoX402PaymentInput),

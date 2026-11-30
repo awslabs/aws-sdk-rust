@@ -136,32 +136,49 @@ impl UpdatePullThroughCacheRuleFluentBuilder {
     pub fn get_ecr_repository_prefix(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_ecr_repository_prefix()
     }
-    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.</p>
     pub fn credential_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.credential_arn(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.</p>
     pub fn set_credential_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_credential_arn(input);
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.</p>
     pub fn get_credential_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_credential_arn()
     }
-    /// <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>For an Amazon ECR Public Premium upstream registry, specify this role together with <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked role.</p>
     pub fn custom_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.custom_role_arn(input.into());
         self
     }
-    /// <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>For an Amazon ECR Public Premium upstream registry, specify this role together with <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked role.</p>
     pub fn set_custom_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_custom_role_arn(input);
         self
     }
-    /// <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>For an Amazon ECR Public Premium upstream registry, specify this role together with <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked role.</p>
     pub fn get_custom_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_custom_role_arn()
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires <code>customRoleArn</code>. If you omit both <code>customRoleArn</code> and <code>upstreamRoleArn</code>, Amazon ECR uses its service-linked role.</p>
+    pub fn upstream_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.upstream_role_arn(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires <code>customRoleArn</code>. If you omit both <code>customRoleArn</code> and <code>upstreamRoleArn</code>, Amazon ECR uses its service-linked role.</p>
+    pub fn set_upstream_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_upstream_role_arn(input);
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires <code>customRoleArn</code>. If you omit both <code>customRoleArn</code> and <code>upstreamRoleArn</code>, Amazon ECR uses its service-linked role.</p>
+    pub fn get_upstream_role_arn(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_upstream_role_arn()
     }
 }

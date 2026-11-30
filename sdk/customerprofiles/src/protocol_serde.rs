@@ -29,6 +29,8 @@ pub(crate) mod shape_associate_stream_for_segments;
 
 pub(crate) mod shape_batch_get_calculated_attribute_for_profile;
 
+pub(crate) mod shape_batch_get_intent_for_profile;
+
 pub(crate) mod shape_batch_get_profile;
 
 pub(crate) mod shape_batch_put_profile_object;
@@ -75,6 +77,8 @@ pub(crate) mod shape_delete_event_trigger;
 
 pub(crate) mod shape_delete_integration;
 
+pub(crate) mod shape_delete_intent_definition;
+
 pub(crate) mod shape_delete_profile;
 
 pub(crate) mod shape_delete_profile_key;
@@ -118,6 +122,8 @@ pub(crate) mod shape_get_event_trigger;
 pub(crate) mod shape_get_identity_resolution_job;
 
 pub(crate) mod shape_get_integration;
+
+pub(crate) mod shape_get_intent_definition;
 
 pub(crate) mod shape_get_matches;
 
@@ -179,6 +185,8 @@ pub(crate) mod shape_list_identity_resolution_jobs;
 
 pub(crate) mod shape_list_integrations;
 
+pub(crate) mod shape_list_intent_types;
+
 pub(crate) mod shape_list_object_type_attribute_values;
 
 pub(crate) mod shape_list_object_type_attributes;
@@ -218,6 +226,8 @@ pub(crate) mod shape_merge_profiles;
 pub(crate) mod shape_put_domain_object_type;
 
 pub(crate) mod shape_put_integration;
+
+pub(crate) mod shape_put_intent_definition;
 
 pub(crate) mod shape_put_profile_object;
 
@@ -270,6 +280,8 @@ pub(crate) mod shape_associate_stream_for_segments_input;
 pub(crate) mod shape_bad_request_exception;
 
 pub(crate) mod shape_batch_get_calculated_attribute_for_profile_input;
+
+pub(crate) mod shape_batch_get_intent_for_profile_input;
 
 pub(crate) mod shape_batch_get_profile_input;
 
@@ -338,6 +350,8 @@ pub(crate) mod shape_merge_profiles_input;
 pub(crate) mod shape_put_domain_object_type_input;
 
 pub(crate) mod shape_put_integration_input;
+
+pub(crate) mod shape_put_intent_definition_input;
 
 pub(crate) mod shape_put_profile_object_input;
 
@@ -454,6 +468,18 @@ pub(crate) mod shape_identity_resolution_jobs_list;
 pub(crate) mod shape_integration_config;
 
 pub(crate) mod shape_integration_list;
+
+pub(crate) mod shape_intent_config;
+
+pub(crate) mod shape_intent_config_list;
+
+pub(crate) mod shape_intent_error_list;
+
+pub(crate) mod shape_intent_filter_definition;
+
+pub(crate) mod shape_intent_result_list;
+
+pub(crate) mod shape_intent_type_group_list;
 
 pub(crate) mod shape_job_stats;
 
@@ -623,7 +649,19 @@ pub(crate) mod shape_included_columns;
 
 pub(crate) mod shape_inference_config;
 
+pub(crate) mod shape_intent_error;
+
+pub(crate) mod shape_intent_filter_group;
+
+pub(crate) mod shape_intent_filter_groups;
+
+pub(crate) mod shape_intent_result;
+
+pub(crate) mod shape_intent_type_group;
+
 pub(crate) mod shape_job_schedule;
+
+pub(crate) mod shape_last_search_intent_config;
 
 pub(crate) mod shape_layout_item;
 
@@ -658,6 +696,8 @@ pub(crate) mod shape_object_type_key_list;
 pub(crate) mod shape_period;
 
 pub(crate) mod shape_periods;
+
+pub(crate) mod shape_price_sensitivity_config;
 
 pub(crate) mod shape_profile;
 
@@ -705,7 +745,11 @@ pub(crate) mod shape_training_metrics;
 
 pub(crate) mod shape_trigger_config;
 
+pub(crate) mod shape_upgrade_upsell_propensity_config;
+
 pub(crate) mod shape_upload_job_item;
+
+pub(crate) mod shape_web_session_summary_config;
 
 pub(crate) mod shape_workflow_step_item;
 
@@ -745,6 +789,10 @@ pub(crate) mod shape_found_by_list;
 
 pub(crate) mod shape_incremental_pull_config;
 
+pub(crate) mod shape_intent_filter_condition;
+
+pub(crate) mod shape_intent_type_info_list;
+
 pub(crate) mod shape_matching_attributes_list;
 
 pub(crate) mod shape_metrics;
@@ -776,6 +824,12 @@ pub(crate) mod shape_filter_attribute_dimension;
 pub(crate) mod shape_filter_dimension_list;
 
 pub(crate) mod shape_found_by_key_value;
+
+pub(crate) mod shape_intent;
+
+pub(crate) mod shape_intent_filter_conditions;
+
+pub(crate) mod shape_intent_type_info;
 
 pub(crate) mod shape_marketo_source_properties;
 
@@ -818,6 +872,8 @@ pub(crate) mod shape_profile_type_dimension;
 pub(crate) mod shape_attribute_map;
 
 pub(crate) mod shape_calculated_custom_attributes;
+
+pub(crate) mod shape_intent_filter_values;
 
 pub(crate) mod shape_custom_attributes;
 

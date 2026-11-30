@@ -13,8 +13,10 @@
 /// # let contactparticipantrole = unimplemented!();
 /// match contactparticipantrole {
 ///     ContactParticipantRole::Agent => { /* ... */ },
+///     ContactParticipantRole::AiAgent => { /* ... */ },
 ///     ContactParticipantRole::Customer => { /* ... */ },
 ///     ContactParticipantRole::CustomBot => { /* ... */ },
+///     ContactParticipantRole::LexBot => { /* ... */ },
 ///     ContactParticipantRole::System => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -47,9 +49,13 @@ pub enum ContactParticipantRole {
     #[allow(missing_docs)] // documentation missing in model
     Agent,
     #[allow(missing_docs)] // documentation missing in model
+    AiAgent,
+    #[allow(missing_docs)] // documentation missing in model
     Customer,
     #[allow(missing_docs)] // documentation missing in model
     CustomBot,
+    #[allow(missing_docs)] // documentation missing in model
+    LexBot,
     #[allow(missing_docs)] // documentation missing in model
     System,
     /// `Unknown` contains new variants that have been added since this code was generated.
@@ -60,8 +66,10 @@ impl ::std::convert::From<&str> for ContactParticipantRole {
     fn from(s: &str) -> Self {
         match s {
             "AGENT" => ContactParticipantRole::Agent,
+            "AI_AGENT" => ContactParticipantRole::AiAgent,
             "CUSTOMER" => ContactParticipantRole::Customer,
             "CUSTOM_BOT" => ContactParticipantRole::CustomBot,
+            "LEX_BOT" => ContactParticipantRole::LexBot,
             "SYSTEM" => ContactParticipantRole::System,
             other => ContactParticipantRole::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -79,15 +87,17 @@ impl ContactParticipantRole {
     pub fn as_str(&self) -> &str {
         match self {
             ContactParticipantRole::Agent => "AGENT",
+            ContactParticipantRole::AiAgent => "AI_AGENT",
             ContactParticipantRole::Customer => "CUSTOMER",
             ContactParticipantRole::CustomBot => "CUSTOM_BOT",
+            ContactParticipantRole::LexBot => "LEX_BOT",
             ContactParticipantRole::System => "SYSTEM",
             ContactParticipantRole::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AGENT", "CUSTOMER", "CUSTOM_BOT", "SYSTEM"]
+        &["AGENT", "AI_AGENT", "CUSTOMER", "CUSTOM_BOT", "LEX_BOT", "SYSTEM"]
     }
 }
 impl ::std::convert::AsRef<str> for ContactParticipantRole {
@@ -111,8 +121,10 @@ impl ::std::fmt::Display for ContactParticipantRole {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             ContactParticipantRole::Agent => write!(f, "AGENT"),
+            ContactParticipantRole::AiAgent => write!(f, "AI_AGENT"),
             ContactParticipantRole::Customer => write!(f, "CUSTOMER"),
             ContactParticipantRole::CustomBot => write!(f, "CUSTOM_BOT"),
+            ContactParticipantRole::LexBot => write!(f, "LEX_BOT"),
             ContactParticipantRole::System => write!(f, "SYSTEM"),
             ContactParticipantRole::Unknown(value) => write!(f, "{value}"),
         }

@@ -59,6 +59,16 @@ static PROJECTSUMMARY_MEMBER_PROJECT_STATUS: ::aws_smithy_schema::Schema<'static
     "ProjectStatus",
     5,
 );
+static PROJECTSUMMARY_MEMBER_PROJECT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#ProjectSummary$ProjectType",
+        "com.amazonaws.sagemaker",
+        "ProjectSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ProjectType",
+    6,
+);
 static PROJECTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#ProjectSummary", "com.amazonaws.sagemaker", "ProjectSummary"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -69,6 +79,7 @@ static PROJECTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &PROJECTSUMMARY_MEMBER_PROJECT_ID,
         &PROJECTSUMMARY_MEMBER_CREATION_TIME,
         &PROJECTSUMMARY_MEMBER_PROJECT_STATUS,
+        &PROJECTSUMMARY_MEMBER_PROJECT_TYPE,
     ],
 );
 impl crate::types::ProjectSummary {
@@ -102,6 +113,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ProjectSum
         }
         if let Some(ref val) = self.project_status {
             ser.write_string(&PROJECTSUMMARY_MEMBER_PROJECT_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.project_type {
+            ser.write_string(&PROJECTSUMMARY_MEMBER_PROJECT_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -160,6 +174,13 @@ impl crate::types::builders::ProjectSummaryBuilder {
                         deser.read_null()?;
                     } else {
                         self.project_status = Some(crate::types::ProjectStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.project_type = Some(crate::types::ProjectType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

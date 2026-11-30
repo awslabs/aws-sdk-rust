@@ -7,6 +7,14 @@ pub struct InitiateLayerUploadInput {
     pub registry_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the repository that you want to upload layers to.</p>
     pub repository_name: ::std::option::Option<::std::string::String>,
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub repository_type: ::std::option::Option<crate::types::RepositoryType>,
 }
 impl InitiateLayerUploadInput {
     /// <p>The Amazon Web Services account ID, or registry alias, that's associated with the registry to which you intend to upload layers. If you do not specify a registry, the default public registry is assumed.</p>
@@ -16,6 +24,16 @@ impl InitiateLayerUploadInput {
     /// <p>The name of the repository that you want to upload layers to.</p>
     pub fn repository_name(&self) -> ::std::option::Option<&str> {
         self.repository_name.as_deref()
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(&self) -> ::std::option::Option<&crate::types::RepositoryType> {
+        self.repository_type.as_ref()
     }
 }
 impl InitiateLayerUploadInput {
@@ -31,6 +49,7 @@ impl InitiateLayerUploadInput {
 pub struct InitiateLayerUploadInputBuilder {
     pub(crate) registry_id: ::std::option::Option<::std::string::String>,
     pub(crate) repository_name: ::std::option::Option<::std::string::String>,
+    pub(crate) repository_type: ::std::option::Option<crate::types::RepositoryType>,
 }
 impl InitiateLayerUploadInputBuilder {
     /// <p>The Amazon Web Services account ID, or registry alias, that's associated with the registry to which you intend to upload layers. If you do not specify a registry, the default public registry is assumed.</p>
@@ -62,6 +81,38 @@ impl InitiateLayerUploadInputBuilder {
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.repository_name
     }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.repository_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.repository_type = input;
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        &self.repository_type
+    }
     /// Consumes the builder and constructs a [`InitiateLayerUploadInput`](crate::operation::initiate_layer_upload::InitiateLayerUploadInput).
     pub fn build(
         self,
@@ -70,6 +121,7 @@ impl InitiateLayerUploadInputBuilder {
         ::std::result::Result::Ok(crate::operation::initiate_layer_upload::InitiateLayerUploadInput {
             registry_id: self.registry_id,
             repository_name: self.repository_name,
+            repository_type: self.repository_type,
         })
     }
 }

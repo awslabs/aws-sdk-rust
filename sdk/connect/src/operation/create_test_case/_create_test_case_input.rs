@@ -15,6 +15,8 @@ pub struct CreateTestCaseInput {
     pub entry_point: ::std::option::Option<crate::types::TestCaseEntryPoint>,
     /// <p>Defines the initial custom attributes for your test.</p>
     pub initialization_data: ::std::option::Option<::std::string::String>,
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
+    pub synthetic_customer_configuration: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>,
     /// <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>
     pub status: ::std::option::Option<crate::types::TestCaseStatus>,
     /// <p>Id of the test case if you want to create it in a replica region using Amazon Connect Global Resiliency</p>
@@ -50,6 +52,10 @@ impl CreateTestCaseInput {
     /// <p>Defines the initial custom attributes for your test.</p>
     pub fn initialization_data(&self) -> ::std::option::Option<&str> {
         self.initialization_data.as_deref()
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
+    pub fn synthetic_customer_configuration(&self) -> ::std::option::Option<&crate::types::SyntheticCustomerConfiguration> {
+        self.synthetic_customer_configuration.as_ref()
     }
     /// <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>
     pub fn status(&self) -> ::std::option::Option<&crate::types::TestCaseStatus> {
@@ -89,6 +95,7 @@ pub struct CreateTestCaseInputBuilder {
     pub(crate) content: ::std::option::Option<::std::string::String>,
     pub(crate) entry_point: ::std::option::Option<crate::types::TestCaseEntryPoint>,
     pub(crate) initialization_data: ::std::option::Option<::std::string::String>,
+    pub(crate) synthetic_customer_configuration: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>,
     pub(crate) status: ::std::option::Option<crate::types::TestCaseStatus>,
     pub(crate) test_case_id: ::std::option::Option<::std::string::String>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
@@ -183,6 +190,20 @@ impl CreateTestCaseInputBuilder {
     pub fn get_initialization_data(&self) -> &::std::option::Option<::std::string::String> {
         &self.initialization_data
     }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
+    pub fn synthetic_customer_configuration(mut self, input: crate::types::SyntheticCustomerConfiguration) -> Self {
+        self.synthetic_customer_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
+    pub fn set_synthetic_customer_configuration(mut self, input: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>) -> Self {
+        self.synthetic_customer_configuration = input;
+        self
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
+    pub fn get_synthetic_customer_configuration(&self) -> &::std::option::Option<crate::types::SyntheticCustomerConfiguration> {
+        &self.synthetic_customer_configuration
+    }
     /// <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>
     pub fn status(mut self, input: crate::types::TestCaseStatus) -> Self {
         self.status = ::std::option::Option::Some(input);
@@ -270,6 +291,7 @@ impl CreateTestCaseInputBuilder {
             content: self.content,
             entry_point: self.entry_point,
             initialization_data: self.initialization_data,
+            synthetic_customer_configuration: self.synthetic_customer_configuration,
             status: self.status,
             test_case_id: self.test_case_id,
             tags: self.tags,

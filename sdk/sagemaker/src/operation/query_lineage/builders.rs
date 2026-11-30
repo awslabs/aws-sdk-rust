@@ -161,6 +161,20 @@ impl QueryLineageFluentBuilder {
     pub fn get_include_edges(&self) -> &::std::option::Option<bool> {
         self.inner.get_include_edges()
     }
+    /// <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
+    pub fn include_source(mut self, input: bool) -> Self {
+        self.inner = self.inner.include_source(input);
+        self
+    }
+    /// <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
+    pub fn set_include_source(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.inner = self.inner.set_include_source(input);
+        self
+    }
+    /// <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
+    pub fn get_include_source(&self) -> &::std::option::Option<bool> {
+        self.inner.get_include_source()
+    }
     /// <p>A set of filtering parameters that allow you to specify which entities should be returned.</p>
     /// <ul>
     /// <li>

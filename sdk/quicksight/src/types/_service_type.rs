@@ -14,6 +14,7 @@
 /// match servicetype {
 ///     ServiceType::Athena => { /* ... */ },
 ///     ServiceType::GlueDataCatalog => { /* ... */ },
+///     ServiceType::Kiro => { /* ... */ },
 ///     ServiceType::Qbusiness => { /* ... */ },
 ///     ServiceType::Redshift => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -49,6 +50,8 @@ pub enum ServiceType {
     #[allow(missing_docs)] // documentation missing in model
     GlueDataCatalog,
     #[allow(missing_docs)] // documentation missing in model
+    Kiro,
+    #[allow(missing_docs)] // documentation missing in model
     Qbusiness,
     #[allow(missing_docs)] // documentation missing in model
     Redshift,
@@ -61,6 +64,7 @@ impl ::std::convert::From<&str> for ServiceType {
         match s {
             "ATHENA" => ServiceType::Athena,
             "GLUE_DATA_CATALOG" => ServiceType::GlueDataCatalog,
+            "KIRO" => ServiceType::Kiro,
             "QBUSINESS" => ServiceType::Qbusiness,
             "REDSHIFT" => ServiceType::Redshift,
             other => ServiceType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -80,6 +84,7 @@ impl ServiceType {
         match self {
             ServiceType::Athena => "ATHENA",
             ServiceType::GlueDataCatalog => "GLUE_DATA_CATALOG",
+            ServiceType::Kiro => "KIRO",
             ServiceType::Qbusiness => "QBUSINESS",
             ServiceType::Redshift => "REDSHIFT",
             ServiceType::Unknown(value) => value.as_str(),
@@ -87,7 +92,7 @@ impl ServiceType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ATHENA", "GLUE_DATA_CATALOG", "QBUSINESS", "REDSHIFT"]
+        &["ATHENA", "GLUE_DATA_CATALOG", "KIRO", "QBUSINESS", "REDSHIFT"]
     }
 }
 impl ::std::convert::AsRef<str> for ServiceType {
@@ -112,6 +117,7 @@ impl ::std::fmt::Display for ServiceType {
         match self {
             ServiceType::Athena => write!(f, "ATHENA"),
             ServiceType::GlueDataCatalog => write!(f, "GLUE_DATA_CATALOG"),
+            ServiceType::Kiro => write!(f, "KIRO"),
             ServiceType::Qbusiness => write!(f, "QBUSINESS"),
             ServiceType::Redshift => write!(f, "REDSHIFT"),
             ServiceType::Unknown(value) => write!(f, "{value}"),

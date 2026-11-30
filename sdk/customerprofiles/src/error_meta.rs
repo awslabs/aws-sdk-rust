@@ -174,6 +174,45 @@ impl From<crate::operation::batch_get_calculated_attribute_for_profile::BatchGet
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError> for Error {
+    fn from(err: crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError) -> Self {
+        match err {
+            crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError::BadRequestException(inner) => {
+                Error::BadRequestException(inner)
+            }
+            crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfileError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_get_profile::BatchGetProfileError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -915,6 +954,40 @@ impl From<crate::operation::delete_integration::DeleteIntegrationError> for Erro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_intent_definition::DeleteIntentDefinitionError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_intent_definition::DeleteIntentDefinitionError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_intent_definition::DeleteIntentDefinitionError> for Error {
+    fn from(err: crate::operation::delete_intent_definition::DeleteIntentDefinitionError) -> Self {
+        match err {
+            crate::operation::delete_intent_definition::DeleteIntentDefinitionError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_intent_definition::DeleteIntentDefinitionError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::delete_intent_definition::DeleteIntentDefinitionError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_intent_definition::DeleteIntentDefinitionError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_intent_definition::DeleteIntentDefinitionError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_intent_definition::DeleteIntentDefinitionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_profile::DeleteProfileError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1653,6 +1726,36 @@ impl From<crate::operation::get_integration::GetIntegrationError> for Error {
             crate::operation::get_integration::GetIntegrationError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::get_integration::GetIntegrationError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::get_integration::GetIntegrationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_intent_definition::GetIntentDefinitionError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_intent_definition::GetIntentDefinitionError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_intent_definition::GetIntentDefinitionError> for Error {
+    fn from(err: crate::operation::get_intent_definition::GetIntentDefinitionError) -> Self {
+        match err {
+            crate::operation::get_intent_definition::GetIntentDefinitionError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_intent_definition::GetIntentDefinitionError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::get_intent_definition::GetIntentDefinitionError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_intent_definition::GetIntentDefinitionError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_intent_definition::GetIntentDefinitionError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_intent_definition::GetIntentDefinitionError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2628,6 +2731,31 @@ impl From<crate::operation::list_integrations::ListIntegrationsError> for Error 
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_intent_types::ListIntentTypesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_intent_types::ListIntentTypesError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_intent_types::ListIntentTypesError> for Error {
+    fn from(err: crate::operation::list_intent_types::ListIntentTypesError) -> Self {
+        match err {
+            crate::operation::list_intent_types::ListIntentTypesError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_intent_types::ListIntentTypesError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::list_intent_types::ListIntentTypesError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_intent_types::ListIntentTypesError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_intent_types::ListIntentTypesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_object_type_attributes::ListObjectTypeAttributesError, R>>
     for Error
 where
@@ -3295,6 +3423,36 @@ impl From<crate::operation::put_integration::PutIntegrationError> for Error {
             crate::operation::put_integration::PutIntegrationError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::put_integration::PutIntegrationError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::put_integration::PutIntegrationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_intent_definition::PutIntentDefinitionError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_intent_definition::PutIntentDefinitionError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_intent_definition::PutIntentDefinitionError> for Error {
+    fn from(err: crate::operation::put_intent_definition::PutIntentDefinitionError) -> Self {
+        match err {
+            crate::operation::put_intent_definition::PutIntentDefinitionError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::put_intent_definition::PutIntentDefinitionError::BadRequestException(inner) => Error::BadRequestException(inner),
+            crate::operation::put_intent_definition::PutIntentDefinitionError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::put_intent_definition::PutIntentDefinitionError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::put_intent_definition::PutIntentDefinitionError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::put_intent_definition::PutIntentDefinitionError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

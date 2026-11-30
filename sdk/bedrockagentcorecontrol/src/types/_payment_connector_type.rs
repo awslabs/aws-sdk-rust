@@ -12,8 +12,11 @@
 /// ```text
 /// # let paymentconnectortype = unimplemented!();
 /// match paymentconnectortype {
+///     PaymentConnectorType::AmazonPay => { /* ... */ },
 ///     PaymentConnectorType::AwsBilling => { /* ... */ },
 ///     PaymentConnectorType::CoinbaseCdp => { /* ... */ },
+///     PaymentConnectorType::Paypal => { /* ... */ },
+///     PaymentConnectorType::Stripe => { /* ... */ },
 ///     PaymentConnectorType::StripePrivy => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -44,9 +47,15 @@
 )]
 pub enum PaymentConnectorType {
     #[allow(missing_docs)] // documentation missing in model
+    AmazonPay,
+    #[allow(missing_docs)] // documentation missing in model
     AwsBilling,
     #[allow(missing_docs)] // documentation missing in model
     CoinbaseCdp,
+    #[allow(missing_docs)] // documentation missing in model
+    Paypal,
+    #[allow(missing_docs)] // documentation missing in model
+    Stripe,
     #[allow(missing_docs)] // documentation missing in model
     StripePrivy,
     /// `Unknown` contains new variants that have been added since this code was generated.
@@ -56,8 +65,11 @@ pub enum PaymentConnectorType {
 impl ::std::convert::From<&str> for PaymentConnectorType {
     fn from(s: &str) -> Self {
         match s {
+            "AmazonPay" => PaymentConnectorType::AmazonPay,
             "AwsBilling" => PaymentConnectorType::AwsBilling,
             "CoinbaseCDP" => PaymentConnectorType::CoinbaseCdp,
+            "PayPal" => PaymentConnectorType::Paypal,
+            "Stripe" => PaymentConnectorType::Stripe,
             "StripePrivy" => PaymentConnectorType::StripePrivy,
             other => PaymentConnectorType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -74,15 +86,18 @@ impl PaymentConnectorType {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            PaymentConnectorType::AmazonPay => "AmazonPay",
             PaymentConnectorType::AwsBilling => "AwsBilling",
             PaymentConnectorType::CoinbaseCdp => "CoinbaseCDP",
+            PaymentConnectorType::Paypal => "PayPal",
+            PaymentConnectorType::Stripe => "Stripe",
             PaymentConnectorType::StripePrivy => "StripePrivy",
             PaymentConnectorType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AwsBilling", "CoinbaseCDP", "StripePrivy"]
+        &["AmazonPay", "AwsBilling", "CoinbaseCDP", "PayPal", "Stripe", "StripePrivy"]
     }
 }
 impl ::std::convert::AsRef<str> for PaymentConnectorType {
@@ -105,8 +120,11 @@ impl PaymentConnectorType {
 impl ::std::fmt::Display for PaymentConnectorType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            PaymentConnectorType::AmazonPay => write!(f, "AmazonPay"),
             PaymentConnectorType::AwsBilling => write!(f, "AwsBilling"),
             PaymentConnectorType::CoinbaseCdp => write!(f, "CoinbaseCDP"),
+            PaymentConnectorType::Paypal => write!(f, "PayPal"),
+            PaymentConnectorType::Stripe => write!(f, "Stripe"),
             PaymentConnectorType::StripePrivy => write!(f, "StripePrivy"),
             PaymentConnectorType::Unknown(value) => write!(f, "{value}"),
         }

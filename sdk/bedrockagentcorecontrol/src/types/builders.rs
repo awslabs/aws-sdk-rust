@@ -31,6 +31,12 @@ pub use crate::types::_coinbase_cdp_configuration_output::CoinbaseCdpConfigurati
 
 pub use crate::types::_stripe_privy_configuration_output::StripePrivyConfigurationOutputBuilder;
 
+pub use crate::types::_stripe_configuration_output::StripeConfigurationOutputBuilder;
+
+pub use crate::types::_pay_pal_configuration_output::PayPalConfigurationOutputBuilder;
+
+pub use crate::types::_amazon_pay_configuration_output::AmazonPayConfigurationOutputBuilder;
+
 pub use crate::types::_agent_insight_store_encryption_configuration::AgentInsightStoreEncryptionConfigurationBuilder;
 
 pub use crate::types::_network_configuration::NetworkConfigurationBuilder;
@@ -146,6 +152,8 @@ pub use crate::types::_vpc_config::VpcConfigBuilder;
 pub use crate::types::_custom_jwt_authorizer_configuration::CustomJwtAuthorizerConfigurationBuilder;
 
 pub use crate::types::_build_lifecycle_hooks::BuildLifecycleHooksBuilder;
+
+pub use crate::types::_cpu_configuration::CpuConfigurationBuilder;
 
 pub use crate::types::_resource_configuration::ResourceConfigurationBuilder;
 
@@ -282,6 +290,12 @@ pub use crate::types::_cloud_watch_output_config::CloudWatchOutputConfigBuilder;
 pub use crate::types::_coinbase_cdp_configuration_input::CoinbaseCdpConfigurationInputBuilder;
 
 pub use crate::types::_stripe_privy_configuration_input::StripePrivyConfigurationInputBuilder;
+
+pub use crate::types::_stripe_configuration_input::StripeConfigurationInputBuilder;
+
+pub use crate::types::_pay_pal_configuration_input::PayPalConfigurationInputBuilder;
+
+pub use crate::types::_amazon_pay_configuration_input::AmazonPayConfigurationInputBuilder;
 
 pub use crate::types::_payment_credential_provider_item::PaymentCredentialProviderItemBuilder;
 

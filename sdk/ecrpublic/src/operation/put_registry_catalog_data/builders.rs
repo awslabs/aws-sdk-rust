@@ -128,4 +128,32 @@ impl PutRegistryCatalogDataFluentBuilder {
     pub fn get_display_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_display_name()
     }
+    /// <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.description(input.into());
+        self
+    }
+    /// <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_description(input);
+        self
+    }
+    /// <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_description()
+    }
+    /// <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+    pub fn logo_image_blob(mut self, input: ::aws_smithy_types::Blob) -> Self {
+        self.inner = self.inner.logo_image_blob(input);
+        self
+    }
+    /// <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+    pub fn set_logo_image_blob(mut self, input: ::std::option::Option<::aws_smithy_types::Blob>) -> Self {
+        self.inner = self.inner.set_logo_image_blob(input);
+        self
+    }
+    /// <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+    pub fn get_logo_image_blob(&self) -> &::std::option::Option<::aws_smithy_types::Blob> {
+        self.inner.get_logo_image_blob()
+    }
 }

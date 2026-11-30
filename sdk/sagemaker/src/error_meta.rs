@@ -83,6 +83,30 @@ impl From<crate::operation::add_association::AddAssociationError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::add_candidate::AddCandidateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::add_candidate::AddCandidateError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::add_candidate::AddCandidateError> for Error {
+    fn from(err: crate::operation::add_candidate::AddCandidateError) -> Self {
+        match err {
+            crate::operation::add_candidate::AddCandidateError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::add_candidate::AddCandidateError::ResourceLimitExceeded(inner) => Error::ResourceLimitExceeded(inner),
+            crate::operation::add_candidate::AddCandidateError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::add_candidate::AddCandidateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::add_inference_gateway::AddInferenceGatewayError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1432,6 +1456,30 @@ impl From<crate::operation::create_labeling_job::CreateLabelingJobError> for Err
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_leaderboard::CreateLeaderboardError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_leaderboard::CreateLeaderboardError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_leaderboard::CreateLeaderboardError> for Error {
+    fn from(err: crate::operation::create_leaderboard::CreateLeaderboardError) -> Self {
+        match err {
+            crate::operation::create_leaderboard::CreateLeaderboardError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_leaderboard::CreateLeaderboardError::ResourceAlreadyExists(inner) => Error::ResourceAlreadyExists(inner),
+            crate::operation::create_leaderboard::CreateLeaderboardError::ResourceLimitExceeded(inner) => Error::ResourceLimitExceeded(inner),
+            crate::operation::create_leaderboard::CreateLeaderboardError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_mlflow_app::CreateMlflowAppError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1628,6 +1676,36 @@ impl From<crate::operation::create_model_explainability_job_definition::CreateMo
             crate::operation::create_model_explainability_job_definition::CreateModelExplainabilityJobDefinitionError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_model_monitor_config::CreateModelMonitorConfigError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_model_monitor_config::CreateModelMonitorConfigError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_model_monitor_config::CreateModelMonitorConfigError> for Error {
+    fn from(err: crate::operation::create_model_monitor_config::CreateModelMonitorConfigError) -> Self {
+        match err {
+            crate::operation::create_model_monitor_config::CreateModelMonitorConfigError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_model_monitor_config::CreateModelMonitorConfigError::ResourceInUse(inner) => Error::ResourceInUse(inner),
+            crate::operation::create_model_monitor_config::CreateModelMonitorConfigError::ResourceLimitExceeded(inner) => {
+                Error::ResourceLimitExceeded(inner)
+            }
+            crate::operation::create_model_monitor_config::CreateModelMonitorConfigError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::create_model_monitor_config::CreateModelMonitorConfigError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2562,6 +2640,28 @@ impl From<crate::operation::delete_association::DeleteAssociationError> for Erro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_candidate::DeleteCandidateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_candidate::DeleteCandidateError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_candidate::DeleteCandidateError> for Error {
+    fn from(err: crate::operation::delete_candidate::DeleteCandidateError) -> Self {
+        match err {
+            crate::operation::delete_candidate::DeleteCandidateError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::delete_candidate::DeleteCandidateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_cluster::DeleteClusterError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -3292,6 +3392,29 @@ impl From<crate::operation::delete_job::DeleteJobError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_leaderboard::DeleteLeaderboardError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_leaderboard::DeleteLeaderboardError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_leaderboard::DeleteLeaderboardError> for Error {
+    fn from(err: crate::operation::delete_leaderboard::DeleteLeaderboardError) -> Self {
+        match err {
+            crate::operation::delete_leaderboard::DeleteLeaderboardError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_leaderboard::DeleteLeaderboardError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::delete_leaderboard::DeleteLeaderboardError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_mlflow_app::DeleteMlflowAppError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -3450,6 +3573,32 @@ impl From<crate::operation::delete_model_explainability_job_definition::DeleteMo
             crate::operation::delete_model_explainability_job_definition::DeleteModelExplainabilityJobDefinitionError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_model_monitor_config::DeleteModelMonitorConfigError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_model_monitor_config::DeleteModelMonitorConfigError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_model_monitor_config::DeleteModelMonitorConfigError> for Error {
+    fn from(err: crate::operation::delete_model_monitor_config::DeleteModelMonitorConfigError) -> Self {
+        match err {
+            crate::operation::delete_model_monitor_config::DeleteModelMonitorConfigError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_model_monitor_config::DeleteModelMonitorConfigError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::delete_model_monitor_config::DeleteModelMonitorConfigError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -6253,6 +6402,28 @@ impl From<crate::operation::extend_training_plan::ExtendTrainingPlanError> for E
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_candidate::GetCandidateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_candidate::GetCandidateError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_candidate::GetCandidateError> for Error {
+    fn from(err: crate::operation::get_candidate::GetCandidateError) -> Self {
+        match err {
+            crate::operation::get_candidate::GetCandidateError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::get_candidate::GetCandidateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_capacity_reservation_usage::GetCapacityReservationUsageError, R>>
     for Error
@@ -6329,6 +6500,28 @@ impl From<crate::operation::get_endpoint_policy::GetEndpointPolicyError> for Err
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_leaderboard::GetLeaderboardError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_leaderboard::GetLeaderboardError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_leaderboard::GetLeaderboardError> for Error {
+    fn from(err: crate::operation::get_leaderboard::GetLeaderboardError) -> Self {
+        match err {
+            crate::operation::get_leaderboard::GetLeaderboardError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::get_leaderboard::GetLeaderboardError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_lineage_group_policy::GetLineageGroupPolicyError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -6350,6 +6543,55 @@ impl From<crate::operation::get_lineage_group_policy::GetLineageGroupPolicyError
         match err {
             crate::operation::get_lineage_group_policy::GetLineageGroupPolicyError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
             crate::operation::get_lineage_group_policy::GetLineageGroupPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_model_monitor_config::GetModelMonitorConfigError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_model_monitor_config::GetModelMonitorConfigError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_model_monitor_config::GetModelMonitorConfigError> for Error {
+    fn from(err: crate::operation::get_model_monitor_config::GetModelMonitorConfigError) -> Self {
+        match err {
+            crate::operation::get_model_monitor_config::GetModelMonitorConfigError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::get_model_monitor_config::GetModelMonitorConfigError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_model_monitor_execution::GetModelMonitorExecutionError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_model_monitor_execution::GetModelMonitorExecutionError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_model_monitor_execution::GetModelMonitorExecutionError> for Error {
+    fn from(err: crate::operation::get_model_monitor_execution::GetModelMonitorExecutionError) -> Self {
+        match err {
+            crate::operation::get_model_monitor_execution::GetModelMonitorExecutionError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::get_model_monitor_execution::GetModelMonitorExecutionError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -6730,6 +6972,28 @@ impl From<crate::operation::list_auto_ml_jobs::ListAutoMLJobsError> for Error {
     fn from(err: crate::operation::list_auto_ml_jobs::ListAutoMLJobsError) -> Self {
         match err {
             crate::operation::list_auto_ml_jobs::ListAutoMLJobsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_candidates::ListCandidatesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_candidates::ListCandidatesError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_candidates::ListCandidatesError> for Error {
+    fn from(err: crate::operation::list_candidates::ListCandidatesError) -> Self {
+        match err {
+            crate::operation::list_candidates::ListCandidatesError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::list_candidates::ListCandidatesError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -7736,6 +8000,27 @@ impl From<crate::operation::list_labeling_jobs_for_workteam::ListLabelingJobsFor
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_leaderboards::ListLeaderboardsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_leaderboards::ListLeaderboardsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_leaderboards::ListLeaderboardsError> for Error {
+    fn from(err: crate::operation::list_leaderboards::ListLeaderboardsError) -> Self {
+        match err {
+            crate::operation::list_leaderboards::ListLeaderboardsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_lineage_groups::ListLineageGroupsError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -7951,6 +8236,54 @@ impl From<crate::operation::list_model_metadata::ListModelMetadataError> for Err
     fn from(err: crate::operation::list_model_metadata::ListModelMetadataError) -> Self {
         match err {
             crate::operation::list_model_metadata::ListModelMetadataError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_model_monitor_configs::ListModelMonitorConfigsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_model_monitor_configs::ListModelMonitorConfigsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_model_monitor_configs::ListModelMonitorConfigsError> for Error {
+    fn from(err: crate::operation::list_model_monitor_configs::ListModelMonitorConfigsError) -> Self {
+        match err {
+            crate::operation::list_model_monitor_configs::ListModelMonitorConfigsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_model_monitor_executions::ListModelMonitorExecutionsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_model_monitor_executions::ListModelMonitorExecutionsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_model_monitor_executions::ListModelMonitorExecutionsError> for Error {
+    fn from(err: crate::operation::list_model_monitor_executions::ListModelMonitorExecutionsError) -> Self {
+        match err {
+            crate::operation::list_model_monitor_executions::ListModelMonitorExecutionsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -10622,6 +10955,32 @@ impl From<crate::operation::update_model_card::UpdateModelCardError> for Error {
             crate::operation::update_model_card::UpdateModelCardError::ResourceLimitExceeded(inner) => Error::ResourceLimitExceeded(inner),
             crate::operation::update_model_card::UpdateModelCardError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
             crate::operation::update_model_card::UpdateModelCardError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_model_monitor_config::UpdateModelMonitorConfigError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_model_monitor_config::UpdateModelMonitorConfigError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_model_monitor_config::UpdateModelMonitorConfigError> for Error {
+    fn from(err: crate::operation::update_model_monitor_config::UpdateModelMonitorConfigError) -> Self {
+        match err {
+            crate::operation::update_model_monitor_config::UpdateModelMonitorConfigError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_model_monitor_config::UpdateModelMonitorConfigError::ResourceNotFound(inner) => Error::ResourceNotFound(inner),
+            crate::operation::update_model_monitor_config::UpdateModelMonitorConfigError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

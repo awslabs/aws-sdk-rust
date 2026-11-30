@@ -80,6 +80,16 @@ static UPDATEMLFLOWAPPINPUT_MEMBER_ACCOUNT_DEFAULT_STATUS: ::aws_smithy_schema::
     "AccountDefaultStatus",
     6,
 );
+static UPDATEMLFLOWAPPINPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#UpdateMlflowAppInput$AccessControlConfiguration",
+        "com.amazonaws.sagemaker.synthetic",
+        "UpdateMlflowAppInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "AccessControlConfiguration",
+    7,
+);
 static UPDATEMLFLOWAPPINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#UpdateMlflowAppInput",
@@ -95,6 +105,7 @@ static UPDATEMLFLOWAPPINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &UPDATEMLFLOWAPPINPUT_MEMBER_WEEKLY_MAINTENANCE_WINDOW_START,
         &UPDATEMLFLOWAPPINPUT_MEMBER_DEFAULT_DOMAIN_ID_LIST,
         &UPDATEMLFLOWAPPINPUT_MEMBER_ACCOUNT_DEFAULT_STATUS,
+        &UPDATEMLFLOWAPPINPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -141,6 +152,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.account_default_status {
             ser.write_string(&UPDATEMLFLOWAPPINPUT_MEMBER_ACCOUNT_DEFAULT_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.access_control_configuration {
+            ser.write_struct(&UPDATEMLFLOWAPPINPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION, val)?;
         }
         Ok(())
     }
@@ -206,6 +220,13 @@ impl crate::operation::update_mlflow_app::builders::UpdateMlflowAppInputBuilder 
                         deser.read_null()?;
                     } else {
                         self.account_default_status = Some(crate::types::AccountDefaultStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.access_control_configuration = Some(crate::types::AccessControlConfiguration::deserialize(deser)?);
                     }
                 }
                 _ => {}

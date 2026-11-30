@@ -9,6 +9,8 @@ pub struct QueryLineageInput {
     pub direction: ::std::option::Option<crate::types::Direction>,
     /// <p>Setting this value to <code>True</code> retrieves not only the entities of interest but also the <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html">Associations</a> and lineage entities on the path. Set to <code>False</code> to only return lineage entities that match your query.</p>
     pub include_edges: ::std::option::Option<bool>,
+    /// <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
+    pub include_source: ::std::option::Option<bool>,
     /// <p>A set of filtering parameters that allow you to specify which entities should be returned.</p>
     /// <ul>
     /// <li>
@@ -44,6 +46,10 @@ impl QueryLineageInput {
     /// <p>Setting this value to <code>True</code> retrieves not only the entities of interest but also the <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html">Associations</a> and lineage entities on the path. Set to <code>False</code> to only return lineage entities that match your query.</p>
     pub fn include_edges(&self) -> ::std::option::Option<bool> {
         self.include_edges
+    }
+    /// <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
+    pub fn include_source(&self) -> ::std::option::Option<bool> {
+        self.include_source
     }
     /// <p>A set of filtering parameters that allow you to specify which entities should be returned.</p>
     /// <ul>
@@ -88,6 +94,7 @@ pub struct QueryLineageInputBuilder {
     pub(crate) start_arns: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) direction: ::std::option::Option<crate::types::Direction>,
     pub(crate) include_edges: ::std::option::Option<bool>,
+    pub(crate) include_source: ::std::option::Option<bool>,
     pub(crate) filters: ::std::option::Option<crate::types::QueryFilters>,
     pub(crate) max_depth: ::std::option::Option<i32>,
     pub(crate) max_results: ::std::option::Option<i32>,
@@ -141,6 +148,20 @@ impl QueryLineageInputBuilder {
     /// <p>Setting this value to <code>True</code> retrieves not only the entities of interest but also the <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html">Associations</a> and lineage entities on the path. Set to <code>False</code> to only return lineage entities that match your query.</p>
     pub fn get_include_edges(&self) -> &::std::option::Option<bool> {
         &self.include_edges
+    }
+    /// <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
+    pub fn include_source(mut self, input: bool) -> Self {
+        self.include_source = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
+    pub fn set_include_source(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.include_source = input;
+        self
+    }
+    /// <p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>
+    pub fn get_include_source(&self) -> &::std::option::Option<bool> {
+        &self.include_source
     }
     /// <p>A set of filtering parameters that allow you to specify which entities should be returned.</p>
     /// <ul>
@@ -242,6 +263,7 @@ impl QueryLineageInputBuilder {
             start_arns: self.start_arns,
             direction: self.direction,
             include_edges: self.include_edges,
+            include_source: self.include_source,
             filters: self.filters,
             max_depth: self.max_depth,
             max_results: self.max_results,

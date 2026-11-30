@@ -30,6 +30,16 @@ static STARTCONTACTEVALUATIONINPUT_MEMBER_EVALUATION_FORM_ID: ::aws_smithy_schem
     "EvaluationFormId",
     2,
 );
+static STARTCONTACTEVALUATIONINPUT_MEMBER_CONTACT_PARTICIPANT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#StartContactEvaluationInput$ContactParticipant",
+        "com.amazonaws.connect.synthetic",
+        "StartContactEvaluationInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ContactParticipant",
+    3,
+);
 static STARTCONTACTEVALUATIONINPUT_MEMBER_AUTO_EVALUATION_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -39,7 +49,7 @@ static STARTCONTACTEVALUATIONINPUT_MEMBER_AUTO_EVALUATION_CONFIGURATION: ::aws_s
         ),
         ::aws_smithy_schema::ShapeType::Structure,
         "AutoEvaluationConfiguration",
-        3,
+        4,
     );
 static STARTCONTACTEVALUATIONINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -49,7 +59,7 @@ static STARTCONTACTEVALUATIONINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ClientToken",
-    4,
+    5,
 );
 static STARTCONTACTEVALUATIONINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$key", "com.amazonaws.connect", "TagMap"),
@@ -71,7 +81,7 @@ static STARTCONTACTEVALUATIONINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    5,
+    6,
 )
 .with_map_members(
     &STARTCONTACTEVALUATIONINPUT_MEMBER_TAGS_KEY,
@@ -88,6 +98,7 @@ static STARTCONTACTEVALUATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         &STARTCONTACTEVALUATIONINPUT_MEMBER_INSTANCE_ID,
         &STARTCONTACTEVALUATIONINPUT_MEMBER_CONTACT_ID,
         &STARTCONTACTEVALUATIONINPUT_MEMBER_EVALUATION_FORM_ID,
+        &STARTCONTACTEVALUATIONINPUT_MEMBER_CONTACT_PARTICIPANT,
         &STARTCONTACTEVALUATIONINPUT_MEMBER_AUTO_EVALUATION_CONFIGURATION,
         &STARTCONTACTEVALUATIONINPUT_MEMBER_CLIENT_TOKEN,
         &STARTCONTACTEVALUATIONINPUT_MEMBER_TAGS,
@@ -122,6 +133,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::start_
         }
         if let Some(ref val) = self.evaluation_form_id {
             ser.write_string(&STARTCONTACTEVALUATIONINPUT_MEMBER_EVALUATION_FORM_ID, val)?;
+        }
+        if let Some(ref val) = self.contact_participant {
+            ser.write_struct(&STARTCONTACTEVALUATIONINPUT_MEMBER_CONTACT_PARTICIPANT, val)?;
         }
         if let Some(ref val) = self.auto_evaluation_configuration {
             ser.write_struct(&STARTCONTACTEVALUATIONINPUT_MEMBER_AUTO_EVALUATION_CONFIGURATION, val)?;
@@ -183,17 +197,24 @@ impl crate::operation::start_contact_evaluation::builders::StartContactEvaluatio
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.auto_evaluation_configuration = Some(crate::types::AutoEvaluationConfiguration::deserialize(deser)?);
+                        self.contact_participant = Some(crate::types::EvaluationContactParticipant::deserialize(deser)?);
                     }
                 }
                 Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.client_token = Some(deser.read_string(member)?);
+                        self.auto_evaluation_configuration = Some(crate::types::AutoEvaluationConfiguration::deserialize(deser)?);
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.client_token = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

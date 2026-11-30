@@ -19,6 +19,16 @@ static UPLOADLAYERPARTINPUT_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Schema<
     "repositoryName",
     1,
 );
+static UPLOADLAYERPARTINPUT_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#UploadLayerPartInput$repositoryType",
+        "com.amazonaws.ecrpublic.synthetic",
+        "UploadLayerPartInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static UPLOADLAYERPARTINPUT_MEMBER_UPLOAD_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic.synthetic#UploadLayerPartInput$uploadId",
@@ -27,7 +37,7 @@ static UPLOADLAYERPARTINPUT_MEMBER_UPLOAD_ID: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "uploadId",
-    2,
+    3,
 );
 static UPLOADLAYERPARTINPUT_MEMBER_PART_FIRST_BYTE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -37,7 +47,7 @@ static UPLOADLAYERPARTINPUT_MEMBER_PART_FIRST_BYTE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "partFirstByte",
-    3,
+    4,
 );
 static UPLOADLAYERPARTINPUT_MEMBER_PART_LAST_BYTE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -47,7 +57,7 @@ static UPLOADLAYERPARTINPUT_MEMBER_PART_LAST_BYTE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "partLastByte",
-    4,
+    5,
 );
 static UPLOADLAYERPARTINPUT_MEMBER_LAYER_PART_BLOB: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static UPLOADLAYERPARTINPUT_MEMBER_LAYER_PART_BLOB: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::Blob,
     "layerPartBlob",
-    5,
+    6,
 );
 static UPLOADLAYERPARTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -69,6 +79,7 @@ static UPLOADLAYERPARTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
     &[
         &UPLOADLAYERPARTINPUT_MEMBER_REGISTRY_ID,
         &UPLOADLAYERPARTINPUT_MEMBER_REPOSITORY_NAME,
+        &UPLOADLAYERPARTINPUT_MEMBER_REPOSITORY_TYPE,
         &UPLOADLAYERPARTINPUT_MEMBER_UPLOAD_ID,
         &UPLOADLAYERPARTINPUT_MEMBER_PART_FIRST_BYTE,
         &UPLOADLAYERPARTINPUT_MEMBER_PART_LAST_BYTE,
@@ -96,6 +107,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::upload
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&UPLOADLAYERPARTINPUT_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&UPLOADLAYERPARTINPUT_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.upload_id {
             ser.write_string(&UPLOADLAYERPARTINPUT_MEMBER_UPLOAD_ID, val)?;
@@ -144,24 +158,31 @@ impl crate::operation::upload_layer_part::builders::UploadLayerPartInputBuilder 
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.upload_id = Some(deser.read_string(member)?);
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.part_first_byte = Some(deser.read_long(member)?);
+                        self.upload_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.part_last_byte = Some(deser.read_long(member)?);
+                        self.part_first_byte = Some(deser.read_long(member)?);
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.part_last_byte = Some(deser.read_long(member)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

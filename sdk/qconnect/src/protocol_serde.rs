@@ -697,6 +697,8 @@ pub(crate) mod shape_connect_configuration;
 
 pub(crate) mod shape_contact_attribute_keys;
 
+pub(crate) mod shape_context_configuration;
+
 pub(crate) mod shape_custom_attributes;
 
 pub(crate) mod shape_data_summary;
@@ -787,6 +789,8 @@ pub(crate) mod shape_citations;
 
 pub(crate) mod shape_content_reference;
 
+pub(crate) mod shape_context_configuration_entry;
+
 pub(crate) mod shape_data_details;
 
 pub(crate) mod shape_data_reference;
@@ -847,6 +851,12 @@ pub(crate) mod shape_citation_span;
 
 pub(crate) mod shape_content_data_details;
 
+pub(crate) mod shape_context_configuration_list;
+
+pub(crate) mod shape_data_configuration;
+
+pub(crate) mod shape_destination_configuration;
+
 pub(crate) mod shape_email_generative_answer_chunk_data_details;
 
 pub(crate) mod shape_email_overview_chunk_data_details;
@@ -897,7 +907,11 @@ pub(crate) mod shape_tool_override_input_value_configuration;
 
 pub(crate) mod shape_url_filter_list;
 
+pub(crate) mod shape_context_fulfillment_configuration;
+
 pub(crate) mod shape_data_summary_list;
+
+pub(crate) mod shape_destination_type_configuration;
 
 pub(crate) mod shape_guardrail_policy_result_list;
 
@@ -922,6 +936,10 @@ pub(crate) mod shape_tool_output_filter_list;
 pub(crate) mod shape_tool_override_constant_input_value;
 
 pub(crate) mod shape_tool_override_input_value_list;
+
+pub(crate) mod shape_context_data_destination_configuration;
+
+pub(crate) mod shape_data_request_fulfillment_configuration;
 
 pub(crate) mod shape_guardrail_policy_result;
 

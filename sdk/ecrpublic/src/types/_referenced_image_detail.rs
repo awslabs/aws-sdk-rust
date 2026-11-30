@@ -17,6 +17,16 @@ pub struct ReferencedImageDetail {
     pub image_manifest_media_type: ::std::option::Option<::std::string::String>,
     /// <p>The artifact media type of the image.</p>
     pub artifact_media_type: ::std::option::Option<::std::string::String>,
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub image_status: ::std::option::Option<crate::types::ImageStatus>,
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub scheduled_deletion_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl ReferencedImageDetail {
     /// <p>The <code>sha256</code> digest of the image manifest.</p>
@@ -42,6 +52,20 @@ impl ReferencedImageDetail {
     pub fn artifact_media_type(&self) -> ::std::option::Option<&str> {
         self.artifact_media_type.as_deref()
     }
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub fn image_status(&self) -> ::std::option::Option<&crate::types::ImageStatus> {
+        self.image_status.as_ref()
+    }
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub fn scheduled_deletion_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.scheduled_deletion_at.as_ref()
+    }
 }
 impl ReferencedImageDetail {
     /// Creates a new builder-style object to manufacture [`ReferencedImageDetail`](crate::types::ReferencedImageDetail).
@@ -59,6 +83,8 @@ pub struct ReferencedImageDetailBuilder {
     pub(crate) image_pushed_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) image_manifest_media_type: ::std::option::Option<::std::string::String>,
     pub(crate) artifact_media_type: ::std::option::Option<::std::string::String>,
+    pub(crate) image_status: ::std::option::Option<crate::types::ImageStatus>,
+    pub(crate) scheduled_deletion_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl ReferencedImageDetailBuilder {
     /// <p>The <code>sha256</code> digest of the image manifest.</p>
@@ -140,6 +166,52 @@ impl ReferencedImageDetailBuilder {
     pub fn get_artifact_media_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.artifact_media_type
     }
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub fn image_status(mut self, input: crate::types::ImageStatus) -> Self {
+        self.image_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub fn set_image_status(mut self, input: ::std::option::Option<crate::types::ImageStatus>) -> Self {
+        self.image_status = input;
+        self
+    }
+    /// <p>The status of the image. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ACTIVE</code>: The image isn't scheduled for deletion.</p></li>
+    /// <li>
+    /// <p><code>DEPRECATED</code>: The image is scheduled for deletion. Entitled buyers can still pull it until it's deleted.</p></li>
+    /// </ul>
+    pub fn get_image_status(&self) -> &::std::option::Option<crate::types::ImageStatus> {
+        &self.image_status
+    }
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub fn scheduled_deletion_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.scheduled_deletion_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub fn set_scheduled_deletion_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.scheduled_deletion_at = input;
+        self
+    }
+    /// <p>The date and time that the deprecated image is scheduled for deletion. This is the time of the <code>SetImageStatus</code> request plus the deprecation period. Amazon ECR deletes the image within 24 hours after this time. Amazon ECR returns this value only when the image status is <code>DEPRECATED</code>.</p>
+    pub fn get_scheduled_deletion_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.scheduled_deletion_at
+    }
     /// Consumes the builder and constructs a [`ReferencedImageDetail`](crate::types::ReferencedImageDetail).
     pub fn build(self) -> crate::types::ReferencedImageDetail {
         crate::types::ReferencedImageDetail {
@@ -148,6 +220,8 @@ impl ReferencedImageDetailBuilder {
             image_pushed_at: self.image_pushed_at,
             image_manifest_media_type: self.image_manifest_media_type,
             artifact_media_type: self.artifact_media_type,
+            image_status: self.image_status,
+            scheduled_deletion_at: self.scheduled_deletion_at,
         }
     }
 }

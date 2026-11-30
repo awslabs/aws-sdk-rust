@@ -8,12 +8,16 @@ pub struct Image {
     pub registry_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the repository that's associated with the image.</p>
     pub repository_name: ::std::option::Option<::std::string::String>,
+    /// <p>The type of the repository.</p>
+    pub repository_type: ::std::option::Option<crate::types::RepositoryType>,
     /// <p>An object that contains the image tag and image digest associated with an image.</p>
     pub image_id: ::std::option::Option<crate::types::ImageIdentifier>,
     /// <p>The image manifest that's associated with the image.</p>
     pub image_manifest: ::std::option::Option<::std::string::String>,
     /// <p>The manifest media type of the image.</p>
     pub image_manifest_media_type: ::std::option::Option<::std::string::String>,
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub subject_manifest_digest: ::std::option::Option<::std::string::String>,
 }
 impl Image {
     /// <p>The Amazon Web Services account ID that's associated with the registry containing the image.</p>
@@ -23,6 +27,10 @@ impl Image {
     /// <p>The name of the repository that's associated with the image.</p>
     pub fn repository_name(&self) -> ::std::option::Option<&str> {
         self.repository_name.as_deref()
+    }
+    /// <p>The type of the repository.</p>
+    pub fn repository_type(&self) -> ::std::option::Option<&crate::types::RepositoryType> {
+        self.repository_type.as_ref()
     }
     /// <p>An object that contains the image tag and image digest associated with an image.</p>
     pub fn image_id(&self) -> ::std::option::Option<&crate::types::ImageIdentifier> {
@@ -35,6 +43,10 @@ impl Image {
     /// <p>The manifest media type of the image.</p>
     pub fn image_manifest_media_type(&self) -> ::std::option::Option<&str> {
         self.image_manifest_media_type.as_deref()
+    }
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub fn subject_manifest_digest(&self) -> ::std::option::Option<&str> {
+        self.subject_manifest_digest.as_deref()
     }
 }
 impl Image {
@@ -50,9 +62,11 @@ impl Image {
 pub struct ImageBuilder {
     pub(crate) registry_id: ::std::option::Option<::std::string::String>,
     pub(crate) repository_name: ::std::option::Option<::std::string::String>,
+    pub(crate) repository_type: ::std::option::Option<crate::types::RepositoryType>,
     pub(crate) image_id: ::std::option::Option<crate::types::ImageIdentifier>,
     pub(crate) image_manifest: ::std::option::Option<::std::string::String>,
     pub(crate) image_manifest_media_type: ::std::option::Option<::std::string::String>,
+    pub(crate) subject_manifest_digest: ::std::option::Option<::std::string::String>,
 }
 impl ImageBuilder {
     /// <p>The Amazon Web Services account ID that's associated with the registry containing the image.</p>
@@ -82,6 +96,20 @@ impl ImageBuilder {
     /// <p>The name of the repository that's associated with the image.</p>
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.repository_name
+    }
+    /// <p>The type of the repository.</p>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.repository_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the repository.</p>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.repository_type = input;
+        self
+    }
+    /// <p>The type of the repository.</p>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        &self.repository_type
     }
     /// <p>An object that contains the image tag and image digest associated with an image.</p>
     pub fn image_id(mut self, input: crate::types::ImageIdentifier) -> Self {
@@ -125,14 +153,30 @@ impl ImageBuilder {
     pub fn get_image_manifest_media_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.image_manifest_media_type
     }
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub fn subject_manifest_digest(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.subject_manifest_digest = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub fn set_subject_manifest_digest(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.subject_manifest_digest = input;
+        self
+    }
+    /// <p>The digest of the manifest that this image refers to as its subject.</p>
+    pub fn get_subject_manifest_digest(&self) -> &::std::option::Option<::std::string::String> {
+        &self.subject_manifest_digest
+    }
     /// Consumes the builder and constructs a [`Image`](crate::types::Image).
     pub fn build(self) -> crate::types::Image {
         crate::types::Image {
             registry_id: self.registry_id,
             repository_name: self.repository_name,
+            repository_type: self.repository_type,
             image_id: self.image_id,
             image_manifest: self.image_manifest,
             image_manifest_media_type: self.image_manifest_media_type,
+            subject_manifest_digest: self.subject_manifest_digest,
         }
     }
 }

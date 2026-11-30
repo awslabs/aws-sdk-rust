@@ -41,6 +41,27 @@ static REPOSITORY_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aw
     "createdAt",
     4,
 );
+static REPOSITORY_MEMBER_ASSOCIATED_REPOSITORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#AssociatedRepositoryList$member",
+        "com.amazonaws.ecrpublic",
+        "AssociatedRepositoryList",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static REPOSITORY_MEMBER_ASSOCIATED_REPOSITORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#Repository$associatedRepositories",
+        "com.amazonaws.ecrpublic",
+        "Repository",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "associatedRepositories",
+    5,
+)
+.with_list_member(&REPOSITORY_MEMBER_ASSOCIATED_REPOSITORIES_MEMBER);
 static REPOSITORY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Repository", "com.amazonaws.ecrpublic", "Repository"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -50,6 +71,7 @@ static REPOSITORY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
         &REPOSITORY_MEMBER_REPOSITORY_NAME,
         &REPOSITORY_MEMBER_REPOSITORY_URI,
         &REPOSITORY_MEMBER_CREATED_AT,
+        &REPOSITORY_MEMBER_ASSOCIATED_REPOSITORIES,
     ],
 );
 impl crate::types::Repository {
@@ -80,6 +102,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Repository
         }
         if let Some(ref val) = self.created_at {
             ser.write_timestamp(&REPOSITORY_MEMBER_CREATED_AT, val)?;
+        }
+        if let Some(ref val) = self.associated_repositories {
+            ser.write_list(
+                &REPOSITORY_MEMBER_ASSOCIATED_REPOSITORIES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::AssociatedRepository::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -131,6 +164,20 @@ impl crate::types::builders::RepositoryBuilder {
                         deser.read_null()?;
                     } else {
                         self.created_at = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.associated_repositories = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::AssociatedRepository::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

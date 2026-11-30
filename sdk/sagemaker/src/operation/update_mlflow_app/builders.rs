@@ -211,4 +211,18 @@ impl UpdateMlflowAppFluentBuilder {
     pub fn get_account_default_status(&self) -> &::std::option::Option<crate::types::AccountDefaultStatus> {
         self.inner.get_account_default_status()
     }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
+    pub fn access_control_configuration(mut self, input: crate::types::AccessControlConfiguration) -> Self {
+        self.inner = self.inner.access_control_configuration(input);
+        self
+    }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
+    pub fn set_access_control_configuration(mut self, input: ::std::option::Option<crate::types::AccessControlConfiguration>) -> Self {
+        self.inner = self.inner.set_access_control_configuration(input);
+        self
+    }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
+    pub fn get_access_control_configuration(&self) -> &::std::option::Option<crate::types::AccessControlConfiguration> {
+        self.inner.get_access_control_configuration()
+    }
 }

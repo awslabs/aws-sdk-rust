@@ -3,13 +3,23 @@
 #[non_exhaustive]
 #[derive(::std::fmt::Debug)]
 pub enum Error {
+    /// <p>One of the specified repositories is already associated with another repository. A repository can have only one associated repository. Use <code>DisassociateRepositories</code> to remove the existing association, then try again.</p>
+    AssociationAlreadyExistsException(crate::types::error::AssociationAlreadyExistsException),
+    /// <p>The specified repositories aren't associated. Check the repository names and types, and use <code>DescribePremiumRepositories</code> or <code>DescribeRepositories</code> to check the current association.</p>
+    AssociationNotFoundException(crate::types::error::AssociationNotFoundException),
+    /// <p>Another operation is in progress on the same resource. Wait and then retry the request.</p>
+    ConflictException(crate::types::error::ConflictException),
+    /// <p>You can't delete this image directly because the premium repository is no longer in the <code>DRAFT</code> state. To remove the image, use <code>SetImageStatus</code> to deprecate it.</p>
+    DeletionNotAllowedException(crate::types::error::DeletionNotAllowedException),
     /// <p>The specified layer upload doesn't contain any layer parts.</p>
     EmptyUploadException(crate::types::error::EmptyUploadException),
+    /// <p>You don't have an active Amazon Web Services Marketplace entitlement for the specified premium repository, the repository doesn't exist, or the repository isn't available yet. Check the registry alias and repository name, and use <code>DescribeEntitledRepositories</code> to list the premium repositories that you're entitled to.</p>
+    EntitlementNotFoundException(crate::types::error::EntitlementNotFoundException),
     /// <p>The specified image has already been pushed, and there were no changes to the manifest or image tag after the last push.</p>
     ImageAlreadyExistsException(crate::types::error::ImageAlreadyExistsException),
     /// <p>The specified image digest doesn't match the digest that Amazon ECR calculated for the image.</p>
     ImageDigestDoesNotMatchException(crate::types::error::ImageDigestDoesNotMatchException),
-    /// <p>The image requested doesn't exist in the specified repository.</p>
+    /// <p>The image requested doesn't exist in the specified repository. Check the image tag or digest. To list the images in a repository, use <code>DescribeImages</code> or <code>DescribeImageTags</code>, or for a premium repository that you're entitled to, <code>DescribeEntitledImages</code> or <code>DescribeEntitledImageTags</code>.</p>
     ImageNotFoundException(crate::types::error::ImageNotFoundException),
     /// <p>The specified image is tagged with a tag that already exists. The repository is configured for tag immutability.</p>
     ImageTagAlreadyExistsException(crate::types::error::ImageTagAlreadyExistsException),
@@ -27,30 +37,36 @@ pub enum Error {
     LayerPartTooSmallException(crate::types::error::LayerPartTooSmallException),
     /// <p>The specified layers can't be found, or the specified layer isn't valid for this repository.</p>
     LayersNotFoundException(crate::types::error::LayersNotFoundException),
-    /// <p>The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.</p>
+    /// <p>The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
     LimitExceededException(crate::types::error::LimitExceededException),
+    /// <p>The specified publisher report can't be found. Check the report ID, and use <code>ListPublisherReports</code> to list the available reports.</p>
+    PublisherReportNotFoundException(crate::types::error::PublisherReportNotFoundException),
     /// <p>The manifest list is referencing an image that doesn't exist.</p>
     ReferencedImagesNotFoundException(crate::types::error::ReferencedImagesNotFoundException),
     /// <p>The registry doesn't exist.</p>
     RegistryNotFoundException(crate::types::error::RegistryNotFoundException),
-    /// <p>The specified repository already exists in the specified registry.</p>
+    /// <p>The specified repository already exists in the specified registry. Choose a different repository name, or use the existing repository.</p>
     RepositoryAlreadyExistsException(crate::types::error::RepositoryAlreadyExistsException),
-    /// <p>The repository catalog data doesn't exist.</p>
+    /// <p>The repository catalog data doesn't exist. Use <code>PutRepositoryCatalogData</code> or <code>PutPremiumRepositoryCatalogData</code> to set the catalog data for the repository.</p>
     RepositoryCatalogDataNotFoundException(crate::types::error::RepositoryCatalogDataNotFoundException),
-    /// <p>The specified repository contains images. To delete a repository that contains images, you must force the deletion with the <code>force</code> parameter.</p>
+    /// <p>The specified repository contains images. Remove the images from the repository, then try again. For a free repository, you can also delete the repository and its images with the <code>force</code> parameter of <code>DeleteRepository</code>. <code>DeletePremiumRepository</code> doesn't support <code>force</code>.</p>
     RepositoryNotEmptyException(crate::types::error::RepositoryNotEmptyException),
     /// <p>The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.</p>
     RepositoryNotFoundException(crate::types::error::RepositoryNotFoundException),
-    /// <p>The specified repository and registry combination doesn't have an associated repository policy.</p>
+    /// <p>The specified repository and registry combination doesn't have an associated repository policy. Use <code>SetRepositoryPolicy</code> or <code>SetPremiumRepositoryPolicy</code> to set a policy on the repository.</p>
     RepositoryPolicyNotFoundException(crate::types::error::RepositoryPolicyNotFoundException),
-    /// <p>These errors are usually caused by a server-side issue.</p>
+    /// <p>The specified image scan can't be found. Make sure that the image has been scanned.</p>
+    ScanNotFoundException(crate::types::error::ScanNotFoundException),
+    /// <p>These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services Support.</p>
     ServerException(crate::types::error::ServerException),
-    /// <p>The list of tags on the repository is over the limit. The maximum number of tags that can be applied to a repository is 50.</p>
+    /// <p>The list of tags on the repository is over the limit. A repository can have up to 50 tags. Remove tags with <code>UntagResource</code>, or specify fewer tags, then try again.</p>
     TooManyTagsException(crate::types::error::TooManyTagsException),
-    /// <p>The action isn't supported in this Region.</p>
+    /// <p>The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and try again in a supported Region.</p>
     UnsupportedCommandException(crate::types::error::UnsupportedCommandException),
     /// <p>The upload can't be found, or the specified upload ID isn't valid for this repository.</p>
     UploadNotFoundException(crate::types::error::UploadNotFoundException),
+    /// <p>There was an error validating the request. Check the request parameters and try again.</p>
+    ValidationException(crate::types::error::ValidationException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \
     variable wildcard pattern and check `.code()`:
@@ -63,7 +79,12 @@ pub enum Error {
 impl ::std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Error::AssociationAlreadyExistsException(inner) => inner.fmt(f),
+            Error::AssociationNotFoundException(inner) => inner.fmt(f),
+            Error::ConflictException(inner) => inner.fmt(f),
+            Error::DeletionNotAllowedException(inner) => inner.fmt(f),
             Error::EmptyUploadException(inner) => inner.fmt(f),
+            Error::EntitlementNotFoundException(inner) => inner.fmt(f),
             Error::ImageAlreadyExistsException(inner) => inner.fmt(f),
             Error::ImageDigestDoesNotMatchException(inner) => inner.fmt(f),
             Error::ImageNotFoundException(inner) => inner.fmt(f),
@@ -76,6 +97,7 @@ impl ::std::fmt::Display for Error {
             Error::LayerPartTooSmallException(inner) => inner.fmt(f),
             Error::LayersNotFoundException(inner) => inner.fmt(f),
             Error::LimitExceededException(inner) => inner.fmt(f),
+            Error::PublisherReportNotFoundException(inner) => inner.fmt(f),
             Error::ReferencedImagesNotFoundException(inner) => inner.fmt(f),
             Error::RegistryNotFoundException(inner) => inner.fmt(f),
             Error::RepositoryAlreadyExistsException(inner) => inner.fmt(f),
@@ -83,10 +105,12 @@ impl ::std::fmt::Display for Error {
             Error::RepositoryNotEmptyException(inner) => inner.fmt(f),
             Error::RepositoryNotFoundException(inner) => inner.fmt(f),
             Error::RepositoryPolicyNotFoundException(inner) => inner.fmt(f),
+            Error::ScanNotFoundException(inner) => inner.fmt(f),
             Error::ServerException(inner) => inner.fmt(f),
             Error::TooManyTagsException(inner) => inner.fmt(f),
             Error::UnsupportedCommandException(inner) => inner.fmt(f),
             Error::UploadNotFoundException(inner) => inner.fmt(f),
+            Error::ValidationException(inner) => inner.fmt(f),
             Error::Unhandled(_) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
                     write!(f, "unhandled error ({code})")
@@ -108,7 +132,12 @@ impl From<::aws_smithy_types::error::operation::BuildError> for Error {
 impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
     fn meta(&self) -> &::aws_smithy_types::error::metadata::ErrorMetadata {
         match self {
+            Self::AssociationAlreadyExistsException(inner) => inner.meta(),
+            Self::AssociationNotFoundException(inner) => inner.meta(),
+            Self::ConflictException(inner) => inner.meta(),
+            Self::DeletionNotAllowedException(inner) => inner.meta(),
             Self::EmptyUploadException(inner) => inner.meta(),
+            Self::EntitlementNotFoundException(inner) => inner.meta(),
             Self::ImageAlreadyExistsException(inner) => inner.meta(),
             Self::ImageDigestDoesNotMatchException(inner) => inner.meta(),
             Self::ImageNotFoundException(inner) => inner.meta(),
@@ -121,6 +150,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::LayerPartTooSmallException(inner) => inner.meta(),
             Self::LayersNotFoundException(inner) => inner.meta(),
             Self::LimitExceededException(inner) => inner.meta(),
+            Self::PublisherReportNotFoundException(inner) => inner.meta(),
             Self::ReferencedImagesNotFoundException(inner) => inner.meta(),
             Self::RegistryNotFoundException(inner) => inner.meta(),
             Self::RepositoryAlreadyExistsException(inner) => inner.meta(),
@@ -128,11 +158,52 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::RepositoryNotEmptyException(inner) => inner.meta(),
             Self::RepositoryNotFoundException(inner) => inner.meta(),
             Self::RepositoryPolicyNotFoundException(inner) => inner.meta(),
+            Self::ScanNotFoundException(inner) => inner.meta(),
             Self::ServerException(inner) => inner.meta(),
             Self::TooManyTagsException(inner) => inner.meta(),
             Self::UnsupportedCommandException(inner) => inner.meta(),
             Self::UploadNotFoundException(inner) => inner.meta(),
+            Self::ValidationException(inner) => inner.meta(),
             Self::Unhandled(inner) => &inner.meta,
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_repositories::AssociateRepositoriesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_repositories::AssociateRepositoriesError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_repositories::AssociateRepositoriesError> for Error {
+    fn from(err: crate::operation::associate_repositories::AssociateRepositoriesError) -> Self {
+        match err {
+            crate::operation::associate_repositories::AssociateRepositoriesError::AssociationAlreadyExistsException(inner) => {
+                Error::AssociationAlreadyExistsException(inner)
+            }
+            crate::operation::associate_repositories::AssociateRepositoriesError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::associate_repositories::AssociateRepositoriesError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::associate_repositories::AssociateRepositoriesError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::associate_repositories::AssociateRepositoriesError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::associate_repositories::AssociateRepositoriesError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::associate_repositories::AssociateRepositoriesError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -196,6 +267,9 @@ where
 impl From<crate::operation::batch_delete_image::BatchDeleteImageError> for Error {
     fn from(err: crate::operation::batch_delete_image::BatchDeleteImageError) -> Self {
         match err {
+            crate::operation::batch_delete_image::BatchDeleteImageError::DeletionNotAllowedException(inner) => {
+                Error::DeletionNotAllowedException(inner)
+            }
             crate::operation::batch_delete_image::BatchDeleteImageError::InvalidParameterException(inner) => Error::InvalidParameterException(inner),
             crate::operation::batch_delete_image::BatchDeleteImageError::RepositoryNotFoundException(inner) => {
                 Error::RepositoryNotFoundException(inner)
@@ -253,6 +327,52 @@ impl From<crate::operation::complete_layer_upload::CompleteLayerUploadError> for
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_premium_repository::CreatePremiumRepositoryError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_premium_repository::CreatePremiumRepositoryError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_premium_repository::CreatePremiumRepositoryError> for Error {
+    fn from(err: crate::operation::create_premium_repository::CreatePremiumRepositoryError) -> Self {
+        match err {
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::InvalidTagParameterException(inner) => {
+                Error::InvalidTagParameterException(inner)
+            }
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::RepositoryAlreadyExistsException(inner) => {
+                Error::RepositoryAlreadyExistsException(inner)
+            }
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::TooManyTagsException(inner) => {
+                Error::TooManyTagsException(inner)
+            }
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::create_premium_repository::CreatePremiumRepositoryError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_repository::CreateRepositoryError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -284,6 +404,93 @@ impl From<crate::operation::create_repository::CreateRepositoryError> for Error 
                 Error::UnsupportedCommandException(inner)
             }
             crate::operation::create_repository::CreateRepositoryError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_premium_repository::DeletePremiumRepositoryError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_premium_repository::DeletePremiumRepositoryError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_premium_repository::DeletePremiumRepositoryError> for Error {
+    fn from(err: crate::operation::delete_premium_repository::DeletePremiumRepositoryError) -> Self {
+        match err {
+            crate::operation::delete_premium_repository::DeletePremiumRepositoryError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::delete_premium_repository::DeletePremiumRepositoryError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::delete_premium_repository::DeletePremiumRepositoryError::RepositoryNotEmptyException(inner) => {
+                Error::RepositoryNotEmptyException(inner)
+            }
+            crate::operation::delete_premium_repository::DeletePremiumRepositoryError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::delete_premium_repository::DeletePremiumRepositoryError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::delete_premium_repository::DeletePremiumRepositoryError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::delete_premium_repository::DeletePremiumRepositoryError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError> for Error {
+    fn from(err: crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError) -> Self {
+        match err {
+            crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError::RepositoryPolicyNotFoundException(inner) => {
+                Error::RepositoryPolicyNotFoundException(inner)
+            }
+            crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError::ServerException(inner) => {
+                Error::ServerException(inner)
+            }
+            crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::delete_premium_repository_policy::DeletePremiumRepositoryPolicyError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -355,6 +562,122 @@ impl From<crate::operation::delete_repository_policy::DeleteRepositoryPolicyErro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_entitled_images::DescribeEntitledImagesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_entitled_images::DescribeEntitledImagesError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_entitled_images::DescribeEntitledImagesError> for Error {
+    fn from(err: crate::operation::describe_entitled_images::DescribeEntitledImagesError) -> Self {
+        match err {
+            crate::operation::describe_entitled_images::DescribeEntitledImagesError::EntitlementNotFoundException(inner) => {
+                Error::EntitlementNotFoundException(inner)
+            }
+            crate::operation::describe_entitled_images::DescribeEntitledImagesError::ImageNotFoundException(inner) => {
+                Error::ImageNotFoundException(inner)
+            }
+            crate::operation::describe_entitled_images::DescribeEntitledImagesError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::describe_entitled_images::DescribeEntitledImagesError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::describe_entitled_images::DescribeEntitledImagesError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::describe_entitled_images::DescribeEntitledImagesError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::describe_entitled_images::DescribeEntitledImagesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError> for Error {
+    fn from(err: crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError) -> Self {
+        match err {
+            crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError::EntitlementNotFoundException(inner) => {
+                Error::EntitlementNotFoundException(inner)
+            }
+            crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::describe_entitled_image_tags::DescribeEntitledImageTagsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError> for Error {
+    fn from(err: crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError) -> Self {
+        match err {
+            crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError::ServerException(inner) => {
+                Error::ServerException(inner)
+            }
+            crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::describe_entitled_repositories::DescribeEntitledRepositoriesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_images::DescribeImagesError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -378,6 +701,46 @@ impl From<crate::operation::describe_images::DescribeImagesError> for Error {
             crate::operation::describe_images::DescribeImagesError::ServerException(inner) => Error::ServerException(inner),
             crate::operation::describe_images::DescribeImagesError::UnsupportedCommandException(inner) => Error::UnsupportedCommandException(inner),
             crate::operation::describe_images::DescribeImagesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError> for Error {
+    fn from(err: crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError) -> Self {
+        match err {
+            crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError::ImageNotFoundException(inner) => {
+                Error::ImageNotFoundException(inner)
+            }
+            crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError::ScanNotFoundException(inner) => {
+                Error::ScanNotFoundException(inner)
+            }
+            crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::describe_image_scan_findings::DescribeImageScanFindingsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -409,6 +772,45 @@ impl From<crate::operation::describe_image_tags::DescribeImageTagsError> for Err
                 Error::UnsupportedCommandException(inner)
             }
             crate::operation::describe_image_tags::DescribeImageTagsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError> for Error {
+    fn from(err: crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError) -> Self {
+        match err {
+            crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError::ServerException(inner) => {
+                Error::ServerException(inner)
+            }
+            crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::describe_premium_repositories::DescribePremiumRepositoriesError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -471,6 +873,46 @@ impl From<crate::operation::describe_repositories::DescribeRepositoriesError> fo
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_repositories::DisassociateRepositoriesError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_repositories::DisassociateRepositoriesError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_repositories::DisassociateRepositoriesError> for Error {
+    fn from(err: crate::operation::disassociate_repositories::DisassociateRepositoriesError) -> Self {
+        match err {
+            crate::operation::disassociate_repositories::DisassociateRepositoriesError::AssociationNotFoundException(inner) => {
+                Error::AssociationNotFoundException(inner)
+            }
+            crate::operation::disassociate_repositories::DisassociateRepositoriesError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::disassociate_repositories::DisassociateRepositoriesError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::disassociate_repositories::DisassociateRepositoriesError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::disassociate_repositories::DisassociateRepositoriesError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::disassociate_repositories::DisassociateRepositoriesError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::disassociate_repositories::DisassociateRepositoriesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_authorization_token::GetAuthorizationTokenError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -498,6 +940,145 @@ impl From<crate::operation::get_authorization_token::GetAuthorizationTokenError>
                 Error::UnsupportedCommandException(inner)
             }
             crate::operation::get_authorization_token::GetAuthorizationTokenError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError> for Error {
+    fn from(err: crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError) -> Self {
+        match err {
+            crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError::PublisherReportNotFoundException(
+                inner,
+            ) => Error::PublisherReportNotFoundException(inner),
+            crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError::ServerException(inner) => {
+                Error::ServerException(inner)
+            }
+            crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReportError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError> for Error {
+    fn from(err: crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError) -> Self {
+        match err {
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError::RepositoryCatalogDataNotFoundException(
+                inner,
+            ) => Error::RepositoryCatalogDataNotFoundException(inner),
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError::ServerException(inner) => {
+                Error::ServerException(inner)
+            }
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::get_premium_repository_catalog_data::GetPremiumRepositoryCatalogDataError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError> for Error {
+    fn from(err: crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError) -> Self {
+        match err {
+            crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError::RepositoryPolicyNotFoundException(inner) => {
+                Error::RepositoryPolicyNotFoundException(inner)
+            }
+            crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::get_premium_repository_policy::GetPremiumRepositoryPolicyError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -634,6 +1215,37 @@ impl From<crate::operation::initiate_layer_upload::InitiateLayerUploadError> for
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_publisher_reports::ListPublisherReportsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_publisher_reports::ListPublisherReportsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_publisher_reports::ListPublisherReportsError> for Error {
+    fn from(err: crate::operation::list_publisher_reports::ListPublisherReportsError) -> Self {
+        match err {
+            crate::operation::list_publisher_reports::ListPublisherReportsError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::list_publisher_reports::ListPublisherReportsError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::list_publisher_reports::ListPublisherReportsError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::list_publisher_reports::ListPublisherReportsError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::list_publisher_reports::ListPublisherReportsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_tags_for_resource::ListTagsForResourceError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -682,6 +1294,7 @@ where
 impl From<crate::operation::put_image::PutImageError> for Error {
     fn from(err: crate::operation::put_image::PutImageError) -> Self {
         match err {
+            crate::operation::put_image::PutImageError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::put_image::PutImageError::ImageAlreadyExistsException(inner) => Error::ImageAlreadyExistsException(inner),
             crate::operation::put_image::PutImageError::ImageDigestDoesNotMatchException(inner) => Error::ImageDigestDoesNotMatchException(inner),
             crate::operation::put_image::PutImageError::ImageTagAlreadyExistsException(inner) => Error::ImageTagAlreadyExistsException(inner),
@@ -693,7 +1306,98 @@ impl From<crate::operation::put_image::PutImageError> for Error {
             crate::operation::put_image::PutImageError::RepositoryNotFoundException(inner) => Error::RepositoryNotFoundException(inner),
             crate::operation::put_image::PutImageError::ServerException(inner) => Error::ServerException(inner),
             crate::operation::put_image::PutImageError::UnsupportedCommandException(inner) => Error::UnsupportedCommandException(inner),
+            crate::operation::put_image::PutImageError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::put_image::PutImageError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError> for Error {
+    fn from(err: crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError) -> Self {
+        match err {
+            crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError::ServerException(inner) => {
+                Error::ServerException(inner)
+            }
+            crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogDataError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError> for Error {
+    fn from(err: crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError) -> Self {
+        match err {
+            crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError::ServerException(inner) => {
+                Error::ServerException(inner)
+            }
+            crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::put_premium_repository_products::PutPremiumRepositoryProductsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -762,6 +1466,71 @@ impl From<crate::operation::put_repository_catalog_data::PutRepositoryCatalogDat
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::set_image_status::SetImageStatusError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::set_image_status::SetImageStatusError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::set_image_status::SetImageStatusError> for Error {
+    fn from(err: crate::operation::set_image_status::SetImageStatusError) -> Self {
+        match err {
+            crate::operation::set_image_status::SetImageStatusError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::set_image_status::SetImageStatusError::ImageNotFoundException(inner) => Error::ImageNotFoundException(inner),
+            crate::operation::set_image_status::SetImageStatusError::InvalidParameterException(inner) => Error::InvalidParameterException(inner),
+            crate::operation::set_image_status::SetImageStatusError::RepositoryNotFoundException(inner) => Error::RepositoryNotFoundException(inner),
+            crate::operation::set_image_status::SetImageStatusError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::set_image_status::SetImageStatusError::UnsupportedCommandException(inner) => Error::UnsupportedCommandException(inner),
+            crate::operation::set_image_status::SetImageStatusError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::set_image_status::SetImageStatusError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError> for Error {
+    fn from(err: crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError) -> Self {
+        match err {
+            crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::set_repository_policy::SetRepositoryPolicyError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -790,6 +1559,38 @@ impl From<crate::operation::set_repository_policy::SetRepositoryPolicyError> for
                 Error::UnsupportedCommandException(inner)
             }
             crate::operation::set_repository_policy::SetRepositoryPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::set_repository_state::SetRepositoryStateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::set_repository_state::SetRepositoryStateError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::set_repository_state::SetRepositoryStateError> for Error {
+    fn from(err: crate::operation::set_repository_state::SetRepositoryStateError) -> Self {
+        match err {
+            crate::operation::set_repository_state::SetRepositoryStateError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::set_repository_state::SetRepositoryStateError::LimitExceededException(inner) => Error::LimitExceededException(inner),
+            crate::operation::set_repository_state::SetRepositoryStateError::RepositoryNotFoundException(inner) => {
+                Error::RepositoryNotFoundException(inner)
+            }
+            crate::operation::set_repository_state::SetRepositoryStateError::ServerException(inner) => Error::ServerException(inner),
+            crate::operation::set_repository_state::SetRepositoryStateError::UnsupportedCommandException(inner) => {
+                Error::UnsupportedCommandException(inner)
+            }
+            crate::operation::set_repository_state::SetRepositoryStateError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -880,10 +1681,27 @@ impl From<crate::operation::upload_layer_part::UploadLayerPartError> for Error {
         }
     }
 }
+impl<O, E> ::std::convert::From<::aws_smithy_runtime_api::client::waiters::error::WaiterError<O, E>> for Error
+where
+    O: ::std::fmt::Debug + ::std::marker::Send + ::std::marker::Sync + 'static,
+    E: ::std::error::Error + ::std::marker::Send + ::std::marker::Sync + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::waiters::error::WaiterError<O, E>) -> Self {
+        Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+            meta: ::std::default::Default::default(),
+            source: err.into(),
+        })
+    }
+}
 impl ::std::error::Error for Error {
     fn source(&self) -> std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
+            Error::AssociationAlreadyExistsException(inner) => inner.source(),
+            Error::AssociationNotFoundException(inner) => inner.source(),
+            Error::ConflictException(inner) => inner.source(),
+            Error::DeletionNotAllowedException(inner) => inner.source(),
             Error::EmptyUploadException(inner) => inner.source(),
+            Error::EntitlementNotFoundException(inner) => inner.source(),
             Error::ImageAlreadyExistsException(inner) => inner.source(),
             Error::ImageDigestDoesNotMatchException(inner) => inner.source(),
             Error::ImageNotFoundException(inner) => inner.source(),
@@ -896,6 +1714,7 @@ impl ::std::error::Error for Error {
             Error::LayerPartTooSmallException(inner) => inner.source(),
             Error::LayersNotFoundException(inner) => inner.source(),
             Error::LimitExceededException(inner) => inner.source(),
+            Error::PublisherReportNotFoundException(inner) => inner.source(),
             Error::ReferencedImagesNotFoundException(inner) => inner.source(),
             Error::RegistryNotFoundException(inner) => inner.source(),
             Error::RepositoryAlreadyExistsException(inner) => inner.source(),
@@ -903,10 +1722,12 @@ impl ::std::error::Error for Error {
             Error::RepositoryNotEmptyException(inner) => inner.source(),
             Error::RepositoryNotFoundException(inner) => inner.source(),
             Error::RepositoryPolicyNotFoundException(inner) => inner.source(),
+            Error::ScanNotFoundException(inner) => inner.source(),
             Error::ServerException(inner) => inner.source(),
             Error::TooManyTagsException(inner) => inner.source(),
             Error::UnsupportedCommandException(inner) => inner.source(),
             Error::UploadNotFoundException(inner) => inner.source(),
+            Error::ValidationException(inner) => inner.source(),
             Error::Unhandled(inner) => ::std::option::Option::Some(&*inner.source),
         }
     }
@@ -914,7 +1735,12 @@ impl ::std::error::Error for Error {
 impl ::aws_types::request_id::RequestId for Error {
     fn request_id(&self) -> Option<&str> {
         match self {
+            Self::AssociationAlreadyExistsException(e) => e.request_id(),
+            Self::AssociationNotFoundException(e) => e.request_id(),
+            Self::ConflictException(e) => e.request_id(),
+            Self::DeletionNotAllowedException(e) => e.request_id(),
             Self::EmptyUploadException(e) => e.request_id(),
+            Self::EntitlementNotFoundException(e) => e.request_id(),
             Self::ImageAlreadyExistsException(e) => e.request_id(),
             Self::ImageDigestDoesNotMatchException(e) => e.request_id(),
             Self::ImageNotFoundException(e) => e.request_id(),
@@ -927,6 +1753,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::LayerPartTooSmallException(e) => e.request_id(),
             Self::LayersNotFoundException(e) => e.request_id(),
             Self::LimitExceededException(e) => e.request_id(),
+            Self::PublisherReportNotFoundException(e) => e.request_id(),
             Self::ReferencedImagesNotFoundException(e) => e.request_id(),
             Self::RegistryNotFoundException(e) => e.request_id(),
             Self::RepositoryAlreadyExistsException(e) => e.request_id(),
@@ -934,10 +1761,12 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::RepositoryNotEmptyException(e) => e.request_id(),
             Self::RepositoryNotFoundException(e) => e.request_id(),
             Self::RepositoryPolicyNotFoundException(e) => e.request_id(),
+            Self::ScanNotFoundException(e) => e.request_id(),
             Self::ServerException(e) => e.request_id(),
             Self::TooManyTagsException(e) => e.request_id(),
             Self::UnsupportedCommandException(e) => e.request_id(),
             Self::UploadNotFoundException(e) => e.request_id(),
+            Self::ValidationException(e) => e.request_id(),
             Self::Unhandled(e) => e.meta.request_id(),
         }
     }

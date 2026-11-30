@@ -38,6 +38,8 @@ pub struct RepositoryCatalogDataInput {
     pub about_text: ::std::option::Option<::std::string::String>,
     /// <p>Detailed information about how to use the contents of the repository. It's publicly visible in the Amazon ECR Public Gallery. The usage text provides context, support information, and additional usage details for users of the repository. The text must be in markdown format.</p>
     pub usage_text: ::std::option::Option<::std::string::String>,
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery. You can specify up to three categories, and each category can only be specified once.</p>
+    pub categories: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryCategory>>,
 }
 impl RepositoryCatalogDataInput {
     /// <p>A short description of the contents of the repository. This text appears in both the image details and also when searching for repositories on the Amazon ECR Public Gallery.</p>
@@ -90,6 +92,12 @@ impl RepositoryCatalogDataInput {
     pub fn usage_text(&self) -> ::std::option::Option<&str> {
         self.usage_text.as_deref()
     }
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery. You can specify up to three categories, and each category can only be specified once.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.categories.is_none()`.
+    pub fn categories(&self) -> &[crate::types::RepositoryCategory] {
+        self.categories.as_deref().unwrap_or_default()
+    }
 }
 impl RepositoryCatalogDataInput {
     /// Creates a new builder-style object to manufacture [`RepositoryCatalogDataInput`](crate::types::RepositoryCatalogDataInput).
@@ -108,6 +116,7 @@ pub struct RepositoryCatalogDataInputBuilder {
     pub(crate) logo_image_blob: ::std::option::Option<::aws_smithy_types::Blob>,
     pub(crate) about_text: ::std::option::Option<::std::string::String>,
     pub(crate) usage_text: ::std::option::Option<::std::string::String>,
+    pub(crate) categories: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryCategory>>,
 }
 impl RepositoryCatalogDataInputBuilder {
     /// <p>A short description of the contents of the repository. This text appears in both the image details and also when searching for repositories on the Amazon ECR Public Gallery.</p>
@@ -272,6 +281,26 @@ impl RepositoryCatalogDataInputBuilder {
     pub fn get_usage_text(&self) -> &::std::option::Option<::std::string::String> {
         &self.usage_text
     }
+    /// Appends an item to `categories`.
+    ///
+    /// To override the contents of this collection use [`set_categories`](Self::set_categories).
+    ///
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery. You can specify up to three categories, and each category can only be specified once.</p>
+    pub fn categories(mut self, input: crate::types::RepositoryCategory) -> Self {
+        let mut v = self.categories.unwrap_or_default();
+        v.push(input);
+        self.categories = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery. You can specify up to three categories, and each category can only be specified once.</p>
+    pub fn set_categories(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryCategory>>) -> Self {
+        self.categories = input;
+        self
+    }
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery. You can specify up to three categories, and each category can only be specified once.</p>
+    pub fn get_categories(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RepositoryCategory>> {
+        &self.categories
+    }
     /// Consumes the builder and constructs a [`RepositoryCatalogDataInput`](crate::types::RepositoryCatalogDataInput).
     pub fn build(self) -> crate::types::RepositoryCatalogDataInput {
         crate::types::RepositoryCatalogDataInput {
@@ -281,6 +310,7 @@ impl RepositoryCatalogDataInputBuilder {
             logo_image_blob: self.logo_image_blob,
             about_text: self.about_text,
             usage_text: self.usage_text,
+            categories: self.categories,
         }
     }
 }

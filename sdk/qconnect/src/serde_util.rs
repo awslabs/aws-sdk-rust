@@ -1560,6 +1560,15 @@ pub(crate) fn bedrock_foundation_model_configuration_for_parsing_correct_errors(
     builder
 }
 
+pub(crate) fn context_configuration_correct_errors(
+    mut builder: crate::types::builders::ContextConfigurationBuilder,
+) -> crate::types::builders::ContextConfigurationBuilder {
+    if builder.entries.is_none() {
+        builder.entries = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn fixed_size_chunking_configuration_correct_errors(
     mut builder: crate::types::builders::FixedSizeChunkingConfigurationBuilder,
 ) -> crate::types::builders::FixedSizeChunkingConfigurationBuilder {
@@ -1889,6 +1898,24 @@ pub(crate) fn tool_configuration_correct_errors(
     builder
 }
 
+pub(crate) fn context_configuration_entry_correct_errors(
+    mut builder: crate::types::builders::ContextConfigurationEntryBuilder,
+) -> crate::types::builders::ContextConfigurationEntryBuilder {
+    if builder.destination_configuration.is_none() {
+        builder.destination_configuration = {
+            let builder = crate::types::builders::DestinationConfigurationBuilder::default();
+            crate::serde_util::destination_configuration_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.data_configuration.is_none() {
+        builder.data_configuration = {
+            let builder = crate::types::builders::DataConfigurationBuilder::default();
+            crate::serde_util::data_configuration_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn delegate_agent_configuration_correct_errors(
     mut builder: crate::types::builders::DelegateAgentConfigurationBuilder,
 ) -> crate::types::builders::DelegateAgentConfigurationBuilder {
@@ -1961,6 +1988,30 @@ pub(crate) fn span_tool_use_value_correct_errors(
     builder
 }
 
+pub(crate) fn data_configuration_correct_errors(
+    mut builder: crate::types::builders::DataConfigurationBuilder,
+) -> crate::types::builders::DataConfigurationBuilder {
+    if builder.context_fulfillment_timing.is_none() {
+        builder.context_fulfillment_timing = "no value was set".parse::<crate::types::ContextFulfillmentTiming>().ok()
+    }
+    if builder.context_fulfillment_configuration.is_none() {
+        builder.context_fulfillment_configuration = Some(crate::types::ContextFulfillmentConfiguration::Unknown)
+    }
+    builder
+}
+
+pub(crate) fn destination_configuration_correct_errors(
+    mut builder: crate::types::builders::DestinationConfigurationBuilder,
+) -> crate::types::builders::DestinationConfigurationBuilder {
+    if builder.destination_type.is_none() {
+        builder.destination_type = "no value was set".parse::<crate::types::DestinationType>().ok()
+    }
+    if builder.destination.is_none() {
+        builder.destination = Some(crate::types::DestinationTypeConfiguration::Unknown)
+    }
+    builder
+}
+
 pub(crate) fn guardrail_policy_result_correct_errors(
     mut builder: crate::types::builders::GuardrailPolicyResultBuilder,
 ) -> crate::types::builders::GuardrailPolicyResultBuilder {
@@ -1990,6 +2041,24 @@ pub(crate) fn tool_override_input_value_correct_errors(
     }
     if builder.value.is_none() {
         builder.value = Some(crate::types::ToolOverrideInputValueConfiguration::Unknown)
+    }
+    builder
+}
+
+pub(crate) fn context_data_destination_configuration_correct_errors(
+    mut builder: crate::types::builders::ContextDataDestinationConfigurationBuilder,
+) -> crate::types::builders::ContextDataDestinationConfigurationBuilder {
+    if builder.key.is_none() {
+        builder.key = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn data_request_fulfillment_configuration_correct_errors(
+    mut builder: crate::types::builders::DataRequestFulfillmentConfigurationBuilder,
+) -> crate::types::builders::DataRequestFulfillmentConfigurationBuilder {
+    if builder.data_request_type.is_none() {
+        builder.data_request_type = "no value was set".parse::<crate::types::DataRequestType>().ok()
     }
     builder
 }

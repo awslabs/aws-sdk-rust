@@ -13,6 +13,8 @@ pub struct UpdateEventTriggerOutput {
     pub event_trigger_conditions: ::std::option::Option<::std::vec::Vec<crate::types::EventTriggerCondition>>,
     /// <p>The destination is triggered only for profiles that meet the criteria of a segment definition.</p>
     pub segment_filter: ::std::option::Option<::std::string::String>,
+    /// <p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>
+    pub intent_filter_definition: ::std::option::Option<crate::types::IntentFilterDefinition>,
     /// <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
     pub event_trigger_limits: ::std::option::Option<crate::types::EventTriggerLimits>,
     /// <p>The timestamp of when the event trigger was created.</p>
@@ -46,6 +48,10 @@ impl UpdateEventTriggerOutput {
     pub fn segment_filter(&self) -> ::std::option::Option<&str> {
         self.segment_filter.as_deref()
     }
+    /// <p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>
+    pub fn intent_filter_definition(&self) -> ::std::option::Option<&crate::types::IntentFilterDefinition> {
+        self.intent_filter_definition.as_ref()
+    }
     /// <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
     pub fn event_trigger_limits(&self) -> ::std::option::Option<&crate::types::EventTriggerLimits> {
         self.event_trigger_limits.as_ref()
@@ -71,6 +77,7 @@ impl ::std::fmt::Debug for UpdateEventTriggerOutput {
         formatter.field("description", &"*** Sensitive Data Redacted ***");
         formatter.field("event_trigger_conditions", &"*** Sensitive Data Redacted ***");
         formatter.field("segment_filter", &self.segment_filter);
+        formatter.field("intent_filter_definition", &self.intent_filter_definition);
         formatter.field("event_trigger_limits", &self.event_trigger_limits);
         formatter.field("created_at", &self.created_at);
         formatter.field("last_updated_at", &self.last_updated_at);
@@ -100,6 +107,7 @@ pub struct UpdateEventTriggerOutputBuilder {
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) event_trigger_conditions: ::std::option::Option<::std::vec::Vec<crate::types::EventTriggerCondition>>,
     pub(crate) segment_filter: ::std::option::Option<::std::string::String>,
+    pub(crate) intent_filter_definition: ::std::option::Option<crate::types::IntentFilterDefinition>,
     pub(crate) event_trigger_limits: ::std::option::Option<crate::types::EventTriggerLimits>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) last_updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -183,6 +191,20 @@ impl UpdateEventTriggerOutputBuilder {
     pub fn get_segment_filter(&self) -> &::std::option::Option<::std::string::String> {
         &self.segment_filter
     }
+    /// <p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>
+    pub fn intent_filter_definition(mut self, input: crate::types::IntentFilterDefinition) -> Self {
+        self.intent_filter_definition = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>
+    pub fn set_intent_filter_definition(mut self, input: ::std::option::Option<crate::types::IntentFilterDefinition>) -> Self {
+        self.intent_filter_definition = input;
+        self
+    }
+    /// <p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>
+    pub fn get_intent_filter_definition(&self) -> &::std::option::Option<crate::types::IntentFilterDefinition> {
+        &self.intent_filter_definition
+    }
     /// <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
     pub fn event_trigger_limits(mut self, input: crate::types::EventTriggerLimits) -> Self {
         self.event_trigger_limits = ::std::option::Option::Some(input);
@@ -262,6 +284,7 @@ impl UpdateEventTriggerOutputBuilder {
             description: self.description,
             event_trigger_conditions: self.event_trigger_conditions,
             segment_filter: self.segment_filter,
+            intent_filter_definition: self.intent_filter_definition,
             event_trigger_limits: self.event_trigger_limits,
             created_at: self.created_at,
             last_updated_at: self.last_updated_at,
@@ -278,6 +301,7 @@ impl ::std::fmt::Debug for UpdateEventTriggerOutputBuilder {
         formatter.field("description", &"*** Sensitive Data Redacted ***");
         formatter.field("event_trigger_conditions", &"*** Sensitive Data Redacted ***");
         formatter.field("segment_filter", &self.segment_filter);
+        formatter.field("intent_filter_definition", &self.intent_filter_definition);
         formatter.field("event_trigger_limits", &self.event_trigger_limits);
         formatter.field("created_at", &self.created_at);
         formatter.field("last_updated_at", &self.last_updated_at);

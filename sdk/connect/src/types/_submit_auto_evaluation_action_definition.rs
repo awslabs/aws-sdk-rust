@@ -6,12 +6,18 @@
 pub struct SubmitAutoEvaluationActionDefinition {
     /// <p>The identifier of the auto-evaluation enabled form.</p>
     pub evaluation_form_id: ::std::string::String,
+    /// <p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when <code>TriggerEventSource</code> is <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>
+    pub participant_selection: ::std::option::Option<crate::types::AutoEvaluationParticipantSelection>,
 }
 impl SubmitAutoEvaluationActionDefinition {
     /// <p>The identifier of the auto-evaluation enabled form.</p>
     pub fn evaluation_form_id(&self) -> &str {
         use std::ops::Deref;
         self.evaluation_form_id.deref()
+    }
+    /// <p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when <code>TriggerEventSource</code> is <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>
+    pub fn participant_selection(&self) -> ::std::option::Option<&crate::types::AutoEvaluationParticipantSelection> {
+        self.participant_selection.as_ref()
     }
 }
 impl SubmitAutoEvaluationActionDefinition {
@@ -26,6 +32,7 @@ impl SubmitAutoEvaluationActionDefinition {
 #[non_exhaustive]
 pub struct SubmitAutoEvaluationActionDefinitionBuilder {
     pub(crate) evaluation_form_id: ::std::option::Option<::std::string::String>,
+    pub(crate) participant_selection: ::std::option::Option<crate::types::AutoEvaluationParticipantSelection>,
 }
 impl SubmitAutoEvaluationActionDefinitionBuilder {
     /// <p>The identifier of the auto-evaluation enabled form.</p>
@@ -43,6 +50,20 @@ impl SubmitAutoEvaluationActionDefinitionBuilder {
     pub fn get_evaluation_form_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.evaluation_form_id
     }
+    /// <p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when <code>TriggerEventSource</code> is <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>
+    pub fn participant_selection(mut self, input: crate::types::AutoEvaluationParticipantSelection) -> Self {
+        self.participant_selection = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when <code>TriggerEventSource</code> is <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>
+    pub fn set_participant_selection(mut self, input: ::std::option::Option<crate::types::AutoEvaluationParticipantSelection>) -> Self {
+        self.participant_selection = input;
+        self
+    }
+    /// <p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when <code>TriggerEventSource</code> is <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>
+    pub fn get_participant_selection(&self) -> &::std::option::Option<crate::types::AutoEvaluationParticipantSelection> {
+        &self.participant_selection
+    }
     /// Consumes the builder and constructs a [`SubmitAutoEvaluationActionDefinition`](crate::types::SubmitAutoEvaluationActionDefinition).
     /// This method will fail if any of the following fields are not set:
     /// - [`evaluation_form_id`](crate::types::builders::SubmitAutoEvaluationActionDefinitionBuilder::evaluation_form_id)
@@ -56,6 +77,7 @@ impl SubmitAutoEvaluationActionDefinitionBuilder {
                     "evaluation_form_id was not specified but it is required when building SubmitAutoEvaluationActionDefinition",
                 )
             })?,
+            participant_selection: self.participant_selection,
         })
     }
 }

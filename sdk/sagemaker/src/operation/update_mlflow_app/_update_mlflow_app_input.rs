@@ -17,6 +17,8 @@ pub struct UpdateMlflowAppInput {
     pub default_domain_id_list: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>Indicates whether this this MLflow App is the default for the account.</p>
     pub account_default_status: ::std::option::Option<crate::types::AccountDefaultStatus>,
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
+    pub access_control_configuration: ::std::option::Option<crate::types::AccessControlConfiguration>,
 }
 impl UpdateMlflowAppInput {
     /// <p>The ARN of the MLflow App to update.</p>
@@ -49,6 +51,10 @@ impl UpdateMlflowAppInput {
     pub fn account_default_status(&self) -> ::std::option::Option<&crate::types::AccountDefaultStatus> {
         self.account_default_status.as_ref()
     }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
+    pub fn access_control_configuration(&self) -> ::std::option::Option<&crate::types::AccessControlConfiguration> {
+        self.access_control_configuration.as_ref()
+    }
 }
 impl UpdateMlflowAppInput {
     /// Creates a new builder-style object to manufacture [`UpdateMlflowAppInput`](crate::operation::update_mlflow_app::UpdateMlflowAppInput).
@@ -68,6 +74,7 @@ pub struct UpdateMlflowAppInputBuilder {
     pub(crate) weekly_maintenance_window_start: ::std::option::Option<::std::string::String>,
     pub(crate) default_domain_id_list: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) account_default_status: ::std::option::Option<crate::types::AccountDefaultStatus>,
+    pub(crate) access_control_configuration: ::std::option::Option<crate::types::AccessControlConfiguration>,
 }
 impl UpdateMlflowAppInputBuilder {
     /// <p>The ARN of the MLflow App to update.</p>
@@ -175,6 +182,20 @@ impl UpdateMlflowAppInputBuilder {
     pub fn get_account_default_status(&self) -> &::std::option::Option<crate::types::AccountDefaultStatus> {
         &self.account_default_status
     }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
+    pub fn access_control_configuration(mut self, input: crate::types::AccessControlConfiguration) -> Self {
+        self.access_control_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
+    pub fn set_access_control_configuration(mut self, input: ::std::option::Option<crate::types::AccessControlConfiguration>) -> Self {
+        self.access_control_configuration = input;
+        self
+    }
+    /// <p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>
+    pub fn get_access_control_configuration(&self) -> &::std::option::Option<crate::types::AccessControlConfiguration> {
+        &self.access_control_configuration
+    }
     /// Consumes the builder and constructs a [`UpdateMlflowAppInput`](crate::operation::update_mlflow_app::UpdateMlflowAppInput).
     pub fn build(
         self,
@@ -187,6 +208,7 @@ impl UpdateMlflowAppInputBuilder {
             weekly_maintenance_window_start: self.weekly_maintenance_window_start,
             default_domain_id_list: self.default_domain_id_list,
             account_default_status: self.account_default_status,
+            access_control_configuration: self.access_control_configuration,
         })
     }
 }

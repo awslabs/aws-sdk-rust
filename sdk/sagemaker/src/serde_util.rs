@@ -407,6 +407,15 @@ pub(crate) fn create_model_explainability_job_definition_output_output_correct_e
     builder
 }
 
+pub(crate) fn create_model_monitor_config_output_output_correct_errors(
+    mut builder: crate::operation::create_model_monitor_config::builders::CreateModelMonitorConfigOutputBuilder,
+) -> crate::operation::create_model_monitor_config::builders::CreateModelMonitorConfigOutputBuilder {
+    if builder.model_monitor_config_arn.is_none() {
+        builder.model_monitor_config_arn = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn create_model_package_output_output_correct_errors(
     mut builder: crate::operation::create_model_package::builders::CreateModelPackageOutputBuilder,
 ) -> crate::operation::create_model_package::builders::CreateModelPackageOutputBuilder {
@@ -2102,6 +2111,57 @@ pub(crate) fn get_device_fleet_report_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_model_monitor_config_output_output_correct_errors(
+    mut builder: crate::operation::get_model_monitor_config::builders::GetModelMonitorConfigOutputBuilder,
+) -> crate::operation::get_model_monitor_config::builders::GetModelMonitorConfigOutputBuilder {
+    if builder.model_monitor_config_arn.is_none() {
+        builder.model_monitor_config_arn = Some(Default::default())
+    }
+    if builder.model_monitor_config_name.is_none() {
+        builder.model_monitor_config_name = Some(Default::default())
+    }
+    if builder.monitoring_source.is_none() {
+        builder.monitoring_source = Some(crate::types::MonitoringSource::Unknown)
+    }
+    if builder.schedule_config.is_none() {
+        builder.schedule_config = {
+            let builder = crate::types::builders::ModelMonitorScheduleConfigBuilder::default();
+            Some(crate::serde_util::model_monitor_schedule_config_correct_errors(builder).build())
+        }
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::ModelMonitorConfigStatus>().ok()
+    }
+    if builder.role_arn.is_none() {
+        builder.role_arn = Some(Default::default())
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_model_monitor_execution_output_output_correct_errors(
+    mut builder: crate::operation::get_model_monitor_execution::builders::GetModelMonitorExecutionOutputBuilder,
+) -> crate::operation::get_model_monitor_execution::builders::GetModelMonitorExecutionOutputBuilder {
+    if builder.model_monitor_config_arn.is_none() {
+        builder.model_monitor_config_arn = Some(Default::default())
+    }
+    if builder.model_monitor_config_name.is_none() {
+        builder.model_monitor_config_name = Some(Default::default())
+    }
+    if builder.scheduled_at.is_none() {
+        builder.scheduled_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::ModelMonitorExecutionStatus>().ok()
+    }
+    builder
+}
+
 pub(crate) fn get_model_package_group_policy_output_output_correct_errors(
     mut builder: crate::operation::get_model_package_group_policy::builders::GetModelPackageGroupPolicyOutputBuilder,
 ) -> crate::operation::get_model_package_group_policy::builders::GetModelPackageGroupPolicyOutputBuilder {
@@ -2488,6 +2548,24 @@ pub(crate) fn list_model_metadata_output_output_correct_errors(
 ) -> crate::operation::list_model_metadata::builders::ListModelMetadataOutputBuilder {
     if builder.model_metadata_summaries.is_none() {
         builder.model_metadata_summaries = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_model_monitor_configs_output_output_correct_errors(
+    mut builder: crate::operation::list_model_monitor_configs::builders::ListModelMonitorConfigsOutputBuilder,
+) -> crate::operation::list_model_monitor_configs::builders::ListModelMonitorConfigsOutputBuilder {
+    if builder.model_monitor_config_summaries.is_none() {
+        builder.model_monitor_config_summaries = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_model_monitor_executions_output_output_correct_errors(
+    mut builder: crate::operation::list_model_monitor_executions::builders::ListModelMonitorExecutionsOutputBuilder,
+) -> crate::operation::list_model_monitor_executions::builders::ListModelMonitorExecutionsOutputBuilder {
+    if builder.model_monitor_execution_summaries.is_none() {
+        builder.model_monitor_execution_summaries = Some(Default::default())
     }
     builder
 }
@@ -2929,6 +3007,15 @@ pub(crate) fn update_model_card_output_output_correct_errors(
 ) -> crate::operation::update_model_card::builders::UpdateModelCardOutputBuilder {
     if builder.model_card_arn.is_none() {
         builder.model_card_arn = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn update_model_monitor_config_output_output_correct_errors(
+    mut builder: crate::operation::update_model_monitor_config::builders::UpdateModelMonitorConfigOutputBuilder,
+) -> crate::operation::update_model_monitor_config::builders::UpdateModelMonitorConfigOutputBuilder {
+    if builder.model_monitor_config_arn.is_none() {
+        builder.model_monitor_config_arn = Some(Default::default())
     }
     builder
 }
@@ -3446,6 +3533,15 @@ pub(crate) fn workteam_correct_errors(mut builder: crate::types::builders::Workt
     }
     if builder.description.is_none() {
         builder.description = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn model_monitor_schedule_config_correct_errors(
+    mut builder: crate::types::builders::ModelMonitorScheduleConfigBuilder,
+) -> crate::types::builders::ModelMonitorScheduleConfigBuilder {
+    if builder.schedule_expression.is_none() {
+        builder.schedule_expression = Some(Default::default())
     }
     builder
 }

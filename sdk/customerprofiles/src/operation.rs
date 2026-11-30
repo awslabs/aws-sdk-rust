@@ -10,6 +10,9 @@ pub mod associate_stream_for_segments;
 /// Types for the `BatchGetCalculatedAttributeForProfile` operation.
 pub mod batch_get_calculated_attribute_for_profile;
 
+/// Types for the `BatchGetIntentForProfile` operation.
+pub mod batch_get_intent_for_profile;
+
 /// Types for the `BatchGetProfile` operation.
 pub mod batch_get_profile;
 
@@ -79,6 +82,9 @@ pub mod delete_event_trigger;
 /// Types for the `DeleteIntegration` operation.
 pub mod delete_integration;
 
+/// Types for the `DeleteIntentDefinition` operation.
+pub mod delete_intent_definition;
+
 /// Types for the `DeleteProfile` operation.
 pub mod delete_profile;
 
@@ -144,6 +150,9 @@ pub mod get_identity_resolution_job;
 
 /// Types for the `GetIntegration` operation.
 pub mod get_integration;
+
+/// Types for the `GetIntentDefinition` operation.
+pub mod get_intent_definition;
 
 /// Types for the `GetMatches` operation.
 pub mod get_matches;
@@ -235,6 +244,9 @@ pub mod list_identity_resolution_jobs;
 /// Types for the `ListIntegrations` operation.
 pub mod list_integrations;
 
+/// Types for the `ListIntentTypes` operation.
+pub mod list_intent_types;
+
 /// Types for the `ListObjectTypeAttributeValues` operation.
 pub mod list_object_type_attribute_values;
 
@@ -294,6 +306,9 @@ pub mod put_domain_object_type;
 
 /// Types for the `PutIntegration` operation.
 pub mod put_integration;
+
+/// Types for the `PutIntentDefinition` operation.
+pub mod put_intent_definition;
 
 /// Types for the `PutProfileObject` operation.
 pub mod put_profile_object;

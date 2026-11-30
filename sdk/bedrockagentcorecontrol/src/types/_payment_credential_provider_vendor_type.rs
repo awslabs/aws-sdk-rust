@@ -12,7 +12,10 @@
 /// ```text
 /// # let paymentcredentialprovidervendortype = unimplemented!();
 /// match paymentcredentialprovidervendortype {
+///     PaymentCredentialProviderVendorType::AmazonPay => { /* ... */ },
 ///     PaymentCredentialProviderVendorType::CoinbaseCdp => { /* ... */ },
+///     PaymentCredentialProviderVendorType::PayPal => { /* ... */ },
+///     PaymentCredentialProviderVendorType::Stripe => { /* ... */ },
 ///     PaymentCredentialProviderVendorType::StripePrivy => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -42,8 +45,22 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum PaymentCredentialProviderVendorType {
+    /// Amazon Pay - AgentCore is a hosted Solution Provider (SP). The merchant grants SP access
+    /// in Seller Central and shares merchantId, storeId, and its MWSAuthToken (or the delegated
+    /// token from the V2 authorization-token exchange). AgentCore exchanges an MWSAuthToken, signs
+    /// each API call with its own SP key (AMZN-PAY-RSASSA-PSS-V2), and sends the delegated token in
+    /// the X-Amz-Pay-AuthToken header. https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+    AmazonPay,
     /// <p>Coinbase Developer Platform.</p>
     CoinbaseCdp,
+    /// PayPal - the merchant's own PayPal REST app, called with a clientId/clientSecret the
+    /// merchant creates in the PayPal Developer Dashboard. AgentCore mints a short-lived OAuth2
+    /// access token from these credentials when you request a token.
+    /// https://developer.paypal.com/api/rest/
+    PayPal,
+    /// Stripe - the merchant's own Stripe account, called with a restricted key the merchant
+    /// creates in the Stripe Dashboard. https://docs.stripe.com/keys/restricted-api-keys
+    Stripe,
     /// <p>Stripe and Privy.</p>
     StripePrivy,
     /// `Unknown` contains new variants that have been added since this code was generated.
@@ -53,7 +70,10 @@ pub enum PaymentCredentialProviderVendorType {
 impl ::std::convert::From<&str> for PaymentCredentialProviderVendorType {
     fn from(s: &str) -> Self {
         match s {
+            "AmazonPay" => PaymentCredentialProviderVendorType::AmazonPay,
             "CoinbaseCDP" => PaymentCredentialProviderVendorType::CoinbaseCdp,
+            "PayPal" => PaymentCredentialProviderVendorType::PayPal,
+            "Stripe" => PaymentCredentialProviderVendorType::Stripe,
             "StripePrivy" => PaymentCredentialProviderVendorType::StripePrivy,
             other => PaymentCredentialProviderVendorType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -70,14 +90,17 @@ impl PaymentCredentialProviderVendorType {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            PaymentCredentialProviderVendorType::AmazonPay => "AmazonPay",
             PaymentCredentialProviderVendorType::CoinbaseCdp => "CoinbaseCDP",
+            PaymentCredentialProviderVendorType::PayPal => "PayPal",
+            PaymentCredentialProviderVendorType::Stripe => "Stripe",
             PaymentCredentialProviderVendorType::StripePrivy => "StripePrivy",
             PaymentCredentialProviderVendorType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["CoinbaseCDP", "StripePrivy"]
+        &["AmazonPay", "CoinbaseCDP", "PayPal", "Stripe", "StripePrivy"]
     }
 }
 impl ::std::convert::AsRef<str> for PaymentCredentialProviderVendorType {
@@ -100,7 +123,10 @@ impl PaymentCredentialProviderVendorType {
 impl ::std::fmt::Display for PaymentCredentialProviderVendorType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            PaymentCredentialProviderVendorType::AmazonPay => write!(f, "AmazonPay"),
             PaymentCredentialProviderVendorType::CoinbaseCdp => write!(f, "CoinbaseCDP"),
+            PaymentCredentialProviderVendorType::PayPal => write!(f, "PayPal"),
+            PaymentCredentialProviderVendorType::Stripe => write!(f, "Stripe"),
             PaymentCredentialProviderVendorType::StripePrivy => write!(f, "StripePrivy"),
             PaymentCredentialProviderVendorType::Unknown(value) => write!(f, "{value}"),
         }

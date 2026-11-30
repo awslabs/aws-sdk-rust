@@ -36,84 +36,96 @@ pub fn ser_update_agent_runtime_input_input(
     if let Some(var_11) = &input.client_token {
         object.key("clientToken").string(var_11.as_str());
     }
-    if let Some(var_12) = &input.description {
-        object.key("description").string(var_12.as_str());
-    }
-    if let Some(var_13) = &input.environment_variables {
-        #[allow(unused_mut)]
-        let mut object_14 = object.key("environmentVariables").start_object();
-        for (key_15, value_16) in var_13 {
-            {
-                object_14.key(key_15.as_str()).string(value_16.as_str());
-            }
-        }
-        object_14.finish();
-    }
-    if let Some(var_17) = &input.filesystem_configurations {
-        let mut array_18 = object.key("filesystemConfigurations").start_array();
-        for item_19 in var_17 {
+    if let Some(var_12) = &input.cpu_configurations {
+        let mut array_13 = object.key("cpuConfigurations").start_array();
+        for item_14 in var_12 {
             {
                 #[allow(unused_mut)]
-                let mut object_20 = array_18.value().start_object();
-                crate::protocol_serde::shape_filesystem_configuration::ser_filesystem_configuration(&mut object_20, item_19)?;
-                object_20.finish();
+                let mut object_15 = array_13.value().start_object();
+                crate::protocol_serde::shape_cpu_configuration::ser_cpu_configuration(&mut object_15, item_14)?;
+                object_15.finish();
             }
         }
-        array_18.finish();
+        array_13.finish();
     }
-    if let Some(var_21) = &input.hooks_configuration {
-        #[allow(unused_mut)]
-        let mut object_22 = object.key("hooksConfiguration").start_object();
-        crate::protocol_serde::shape_runtime_hooks_configuration::ser_runtime_hooks_configuration(&mut object_22, var_21)?;
-        object_22.finish();
+    if let Some(var_16) = &input.description {
+        object.key("description").string(var_16.as_str());
     }
-    if let Some(var_23) = &input.lifecycle_configuration {
+    if let Some(var_17) = &input.environment_variables {
         #[allow(unused_mut)]
-        let mut object_24 = object.key("lifecycleConfiguration").start_object();
-        crate::protocol_serde::shape_lifecycle_configuration::ser_lifecycle_configuration(&mut object_24, var_23)?;
-        object_24.finish();
+        let mut object_18 = object.key("environmentVariables").start_object();
+        for (key_19, value_20) in var_17 {
+            {
+                object_18.key(key_19.as_str()).string(value_20.as_str());
+            }
+        }
+        object_18.finish();
     }
-    if let Some(var_25) = &input.metadata_configuration {
+    if let Some(var_21) = &input.filesystem_configurations {
+        let mut array_22 = object.key("filesystemConfigurations").start_array();
+        for item_23 in var_21 {
+            {
+                #[allow(unused_mut)]
+                let mut object_24 = array_22.value().start_object();
+                crate::protocol_serde::shape_filesystem_configuration::ser_filesystem_configuration(&mut object_24, item_23)?;
+                object_24.finish();
+            }
+        }
+        array_22.finish();
+    }
+    if let Some(var_25) = &input.hooks_configuration {
         #[allow(unused_mut)]
-        let mut object_26 = object.key("metadataConfiguration").start_object();
-        crate::protocol_serde::shape_runtime_metadata_configuration::ser_runtime_metadata_configuration(&mut object_26, var_25)?;
+        let mut object_26 = object.key("hooksConfiguration").start_object();
+        crate::protocol_serde::shape_runtime_hooks_configuration::ser_runtime_hooks_configuration(&mut object_26, var_25)?;
         object_26.finish();
     }
-    if let Some(var_27) = &input.network_configuration {
+    if let Some(var_27) = &input.lifecycle_configuration {
         #[allow(unused_mut)]
-        let mut object_28 = object.key("networkConfiguration").start_object();
-        crate::protocol_serde::shape_network_configuration::ser_network_configuration(&mut object_28, var_27)?;
+        let mut object_28 = object.key("lifecycleConfiguration").start_object();
+        crate::protocol_serde::shape_lifecycle_configuration::ser_lifecycle_configuration(&mut object_28, var_27)?;
         object_28.finish();
     }
-    if let Some(var_29) = &input.platform_version {
-        object.key("platformVersion").string(var_29.as_str());
-    }
-    if let Some(var_30) = &input.protocol_configuration {
+    if let Some(var_29) = &input.metadata_configuration {
         #[allow(unused_mut)]
-        let mut object_31 = object.key("protocolConfiguration").start_object();
-        crate::protocol_serde::shape_protocol_configuration::ser_protocol_configuration(&mut object_31, var_30)?;
-        object_31.finish();
+        let mut object_30 = object.key("metadataConfiguration").start_object();
+        crate::protocol_serde::shape_runtime_metadata_configuration::ser_runtime_metadata_configuration(&mut object_30, var_29)?;
+        object_30.finish();
     }
-    if let Some(var_32) = &input.request_header_configuration {
+    if let Some(var_31) = &input.network_configuration {
         #[allow(unused_mut)]
-        let mut object_33 = object.key("requestHeaderConfiguration").start_object();
-        crate::protocol_serde::shape_request_header_configuration::ser_request_header_configuration(&mut object_33, var_32)?;
-        object_33.finish();
+        let mut object_32 = object.key("networkConfiguration").start_object();
+        crate::protocol_serde::shape_network_configuration::ser_network_configuration(&mut object_32, var_31)?;
+        object_32.finish();
     }
-    if let Some(var_34) = &input.resource_configurations {
-        let mut array_35 = object.key("resourceConfigurations").start_array();
-        for item_36 in var_34 {
+    if let Some(var_33) = &input.platform_version {
+        object.key("platformVersion").string(var_33.as_str());
+    }
+    if let Some(var_34) = &input.protocol_configuration {
+        #[allow(unused_mut)]
+        let mut object_35 = object.key("protocolConfiguration").start_object();
+        crate::protocol_serde::shape_protocol_configuration::ser_protocol_configuration(&mut object_35, var_34)?;
+        object_35.finish();
+    }
+    if let Some(var_36) = &input.request_header_configuration {
+        #[allow(unused_mut)]
+        let mut object_37 = object.key("requestHeaderConfiguration").start_object();
+        crate::protocol_serde::shape_request_header_configuration::ser_request_header_configuration(&mut object_37, var_36)?;
+        object_37.finish();
+    }
+    if let Some(var_38) = &input.resource_configurations {
+        let mut array_39 = object.key("resourceConfigurations").start_array();
+        for item_40 in var_38 {
             {
                 #[allow(unused_mut)]
-                let mut object_37 = array_35.value().start_object();
-                crate::protocol_serde::shape_resource_configuration::ser_resource_configuration(&mut object_37, item_36)?;
-                object_37.finish();
+                let mut object_41 = array_39.value().start_object();
+                crate::protocol_serde::shape_resource_configuration::ser_resource_configuration(&mut object_41, item_40)?;
+                object_41.finish();
             }
         }
-        array_35.finish();
+        array_39.finish();
     }
-    if let Some(var_38) = &input.role_arn {
-        object.key("roleArn").string(var_38.as_str());
+    if let Some(var_42) = &input.role_arn {
+        object.key("roleArn").string(var_42.as_str());
     }
     Ok(())
 }

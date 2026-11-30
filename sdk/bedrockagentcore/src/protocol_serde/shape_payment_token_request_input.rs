@@ -16,6 +16,18 @@ pub fn ser_payment_token_request_input(
             crate::protocol_serde::shape_stripe_privy_token_request_input::ser_stripe_privy_token_request_input(&mut object_2, inner)?;
             object_2.finish();
         }
+        crate::types::PaymentTokenRequestInput::StripeTokenRequest(inner) => {
+            #[allow(unused_mut)]
+            let mut object_3 = object_2.key("stripeTokenRequest").start_object();
+            crate::protocol_serde::shape_stripe_token_request_input::ser_stripe_token_request_input(&mut object_3, inner)?;
+            object_3.finish();
+        }
+        crate::types::PaymentTokenRequestInput::PayPalTokenRequest(inner) => {
+            #[allow(unused_mut)]
+            let mut object_4 = object_2.key("payPalTokenRequest").start_object();
+            crate::protocol_serde::shape_pay_pal_token_request_input::ser_pay_pal_token_request_input(&mut object_4, inner)?;
+            object_4.finish();
+        }
         crate::types::PaymentTokenRequestInput::Unknown => {
             return Err(::aws_smithy_types::error::operation::SerializationError::unknown_variant(
                 "PaymentTokenRequestInput",

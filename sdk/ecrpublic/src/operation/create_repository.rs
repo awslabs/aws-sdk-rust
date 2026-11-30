@@ -570,15 +570,15 @@ pub enum CreateRepositoryError {
     InvalidParameterException(crate::types::error::InvalidParameterException),
     /// <p>An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.</p>
     InvalidTagParameterException(crate::types::error::InvalidTagParameterException),
-    /// <p>The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon ECR Service Quotas</a> in the Amazon Elastic Container Registry User Guide.</p>
+    /// <p>The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
     LimitExceededException(crate::types::error::LimitExceededException),
-    /// <p>The specified repository already exists in the specified registry.</p>
+    /// <p>The specified repository already exists in the specified registry. Choose a different repository name, or use the existing repository.</p>
     RepositoryAlreadyExistsException(crate::types::error::RepositoryAlreadyExistsException),
-    /// <p>These errors are usually caused by a server-side issue.</p>
+    /// <p>These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact Amazon Web Services Support.</p>
     ServerException(crate::types::error::ServerException),
-    /// <p>The list of tags on the repository is over the limit. The maximum number of tags that can be applied to a repository is 50.</p>
+    /// <p>The list of tags on the repository is over the limit. A repository can have up to 50 tags. Remove tags with <code>UntagResource</code>, or specify fewer tags, then try again.</p>
     TooManyTagsException(crate::types::error::TooManyTagsException),
-    /// <p>The action isn't supported in this Region.</p>
+    /// <p>The action isn't supported in this Region. Check that the action is available in the Amazon Web Services Region that you're using, and try again in a supported Region.</p>
     UnsupportedCommandException(crate::types::error::UnsupportedCommandException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \

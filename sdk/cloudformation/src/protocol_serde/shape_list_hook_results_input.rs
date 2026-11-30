@@ -30,6 +30,11 @@ pub fn ser_list_hook_results_input_input_input(
     if let Some(var_10) = &input.next_token {
         scope_9.string(var_10);
     }
+    #[allow(unused_mut)]
+    let mut scope_11 = writer.prefix("HookCategory");
+    if let Some(var_12) = &input.hook_category {
+        scope_11.string(var_12.as_str());
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

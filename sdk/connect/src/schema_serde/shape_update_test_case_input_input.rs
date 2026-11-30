@@ -51,6 +51,16 @@ static UPDATETESTCASEINPUT_MEMBER_INITIALIZATION_DATA: ::aws_smithy_schema::Sche
     "InitializationData",
     4,
 );
+static UPDATETESTCASEINPUT_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#UpdateTestCaseInput$SyntheticCustomerConfiguration",
+        "com.amazonaws.connect.synthetic",
+        "UpdateTestCaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "SyntheticCustomerConfiguration",
+    5,
+);
 static UPDATETESTCASEINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#UpdateTestCaseInput$Name",
@@ -59,7 +69,7 @@ static UPDATETESTCASEINPUT_MEMBER_NAME: ::aws_smithy_schema::Schema<'static> = :
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Name",
-    5,
+    6,
 );
 static UPDATETESTCASEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -69,7 +79,7 @@ static UPDATETESTCASEINPUT_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Description",
-    6,
+    7,
 );
 static UPDATETESTCASEINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -79,7 +89,7 @@ static UPDATETESTCASEINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> =
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Status",
-    7,
+    8,
 );
 static UPDATETESTCASEINPUT_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -89,7 +99,7 @@ static UPDATETESTCASEINPUT_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastModifiedTime",
-    8,
+    9,
 )
 .with_http_header("x-amz-last-modified-time");
 static UPDATETESTCASEINPUT_MEMBER_LAST_MODIFIED_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -100,7 +110,7 @@ static UPDATETESTCASEINPUT_MEMBER_LAST_MODIFIED_REGION: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "LastModifiedRegion",
-    9,
+    10,
 )
 .with_http_header("x-amz-last-modified-region");
 static UPDATETESTCASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -116,6 +126,7 @@ static UPDATETESTCASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &UPDATETESTCASEINPUT_MEMBER_CONTENT,
         &UPDATETESTCASEINPUT_MEMBER_ENTRY_POINT,
         &UPDATETESTCASEINPUT_MEMBER_INITIALIZATION_DATA,
+        &UPDATETESTCASEINPUT_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION,
         &UPDATETESTCASEINPUT_MEMBER_NAME,
         &UPDATETESTCASEINPUT_MEMBER_DESCRIPTION,
         &UPDATETESTCASEINPUT_MEMBER_STATUS,
@@ -158,6 +169,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.initialization_data {
             ser.write_string(&UPDATETESTCASEINPUT_MEMBER_INITIALIZATION_DATA, val)?;
+        }
+        if let Some(ref val) = self.synthetic_customer_configuration {
+            ser.write_struct(&UPDATETESTCASEINPUT_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.name {
             ser.write_string(&UPDATETESTCASEINPUT_MEMBER_NAME, val)?;
@@ -230,31 +244,38 @@ impl crate::operation::update_test_case::builders::UpdateTestCaseInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.name = Some(deser.read_string(member)?);
+                        self.synthetic_customer_configuration = Some(crate::types::SyntheticCustomerConfiguration::deserialize(deser)?);
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.description = Some(deser.read_string(member)?);
+                        self.name = Some(deser.read_string(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.status = Some(crate::types::TestCaseStatus::from(deser.read_string(member)?.as_str()));
+                        self.description = Some(deser.read_string(member)?);
                     }
                 }
                 Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_time = Some(deser.read_timestamp(member)?);
+                        self.status = Some(crate::types::TestCaseStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.last_modified_time = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

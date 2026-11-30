@@ -4,6 +4,9 @@ pub use ::aws_types::request_id::RequestId;
 /// Types for the `AddAssociation` operation.
 pub mod add_association;
 
+/// Types for the `AddCandidate` operation.
+pub mod add_candidate;
+
 /// Types for the `AddInferenceGateway` operation.
 pub mod add_inference_gateway;
 
@@ -160,6 +163,9 @@ pub mod create_job;
 /// Types for the `CreateLabelingJob` operation.
 pub mod create_labeling_job;
 
+/// Types for the `CreateLeaderboard` operation.
+pub mod create_leaderboard;
+
 /// Types for the `CreateMlflowApp` operation.
 pub mod create_mlflow_app;
 
@@ -180,6 +186,9 @@ pub mod create_model_card_export_job;
 
 /// Types for the `CreateModelExplainabilityJobDefinition` operation.
 pub mod create_model_explainability_job_definition;
+
+/// Types for the `CreateModelMonitorConfig` operation.
+pub mod create_model_monitor_config;
 
 /// Types for the `CreateModelPackage` operation.
 pub mod create_model_package;
@@ -289,6 +298,9 @@ pub mod delete_artifact;
 /// Types for the `DeleteAssociation` operation.
 pub mod delete_association;
 
+/// Types for the `DeleteCandidate` operation.
+pub mod delete_candidate;
+
 /// Types for the `DeleteCluster` operation.
 pub mod delete_cluster;
 
@@ -379,6 +391,9 @@ pub mod delete_inference_router;
 /// Types for the `DeleteJob` operation.
 pub mod delete_job;
 
+/// Types for the `DeleteLeaderboard` operation.
+pub mod delete_leaderboard;
+
 /// Types for the `DeleteMlflowApp` operation.
 pub mod delete_mlflow_app;
 
@@ -396,6 +411,9 @@ pub mod delete_model_card;
 
 /// Types for the `DeleteModelExplainabilityJobDefinition` operation.
 pub mod delete_model_explainability_job_definition;
+
+/// Types for the `DeleteModelMonitorConfig` operation.
+pub mod delete_model_monitor_config;
 
 /// Types for the `DeleteModelPackage` operation.
 pub mod delete_model_package;
@@ -730,6 +748,9 @@ pub mod enable_sagemaker_servicecatalog_portfolio;
 /// Types for the `ExtendTrainingPlan` operation.
 pub mod extend_training_plan;
 
+/// Types for the `GetCandidate` operation.
+pub mod get_candidate;
+
 /// Types for the `GetCapacityReservationUsage` operation.
 pub mod get_capacity_reservation_usage;
 
@@ -739,8 +760,17 @@ pub mod get_device_fleet_report;
 /// Types for the `GetEndpointPolicy` operation.
 pub mod get_endpoint_policy;
 
+/// Types for the `GetLeaderboard` operation.
+pub mod get_leaderboard;
+
 /// Types for the `GetLineageGroupPolicy` operation.
 pub mod get_lineage_group_policy;
+
+/// Types for the `GetModelMonitorConfig` operation.
+pub mod get_model_monitor_config;
+
+/// Types for the `GetModelMonitorExecution` operation.
+pub mod get_model_monitor_execution;
 
 /// Types for the `GetModelPackageGroupPolicy` operation.
 pub mod get_model_package_group_policy;
@@ -789,6 +819,9 @@ pub mod list_associations;
 
 /// Types for the `ListAutoMLJobs` operation.
 pub mod list_auto_ml_jobs;
+
+/// Types for the `ListCandidates` operation.
+pub mod list_candidates;
 
 /// Types for the `ListCandidatesForAutoMLJob` operation.
 pub mod list_candidates_for_auto_ml_job;
@@ -916,6 +949,9 @@ pub mod list_labeling_jobs;
 /// Types for the `ListLabelingJobsForWorkteam` operation.
 pub mod list_labeling_jobs_for_workteam;
 
+/// Types for the `ListLeaderboards` operation.
+pub mod list_leaderboards;
+
 /// Types for the `ListLineageGroups` operation.
 pub mod list_lineage_groups;
 
@@ -942,6 +978,12 @@ pub mod list_model_explainability_job_definitions;
 
 /// Types for the `ListModelMetadata` operation.
 pub mod list_model_metadata;
+
+/// Types for the `ListModelMonitorConfigs` operation.
+pub mod list_model_monitor_configs;
+
+/// Types for the `ListModelMonitorExecutions` operation.
+pub mod list_model_monitor_executions;
 
 /// Types for the `ListModelPackageGroups` operation.
 pub mod list_model_package_groups;
@@ -1263,6 +1305,9 @@ pub mod update_mlflow_tracking_server;
 
 /// Types for the `UpdateModelCard` operation.
 pub mod update_model_card;
+
+/// Types for the `UpdateModelMonitorConfig` operation.
+pub mod update_model_monitor_config;
 
 /// Types for the `UpdateModelPackage` operation.
 pub mod update_model_package;

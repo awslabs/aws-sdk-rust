@@ -16,6 +16,8 @@ pub struct ProjectSummary {
     pub creation_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The status of the project.</p>
     pub project_status: ::std::option::Option<crate::types::ProjectStatus>,
+    /// <p>The type of the project.</p>
+    pub project_type: ::std::option::Option<crate::types::ProjectType>,
 }
 impl ProjectSummary {
     /// <p>The name of the project.</p>
@@ -42,6 +44,10 @@ impl ProjectSummary {
     pub fn project_status(&self) -> ::std::option::Option<&crate::types::ProjectStatus> {
         self.project_status.as_ref()
     }
+    /// <p>The type of the project.</p>
+    pub fn project_type(&self) -> ::std::option::Option<&crate::types::ProjectType> {
+        self.project_type.as_ref()
+    }
 }
 impl ProjectSummary {
     /// Creates a new builder-style object to manufacture [`ProjectSummary`](crate::types::ProjectSummary).
@@ -60,6 +66,7 @@ pub struct ProjectSummaryBuilder {
     pub(crate) project_id: ::std::option::Option<::std::string::String>,
     pub(crate) creation_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) project_status: ::std::option::Option<crate::types::ProjectStatus>,
+    pub(crate) project_type: ::std::option::Option<crate::types::ProjectType>,
 }
 impl ProjectSummaryBuilder {
     /// <p>The name of the project.</p>
@@ -151,6 +158,20 @@ impl ProjectSummaryBuilder {
     pub fn get_project_status(&self) -> &::std::option::Option<crate::types::ProjectStatus> {
         &self.project_status
     }
+    /// <p>The type of the project.</p>
+    pub fn project_type(mut self, input: crate::types::ProjectType) -> Self {
+        self.project_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the project.</p>
+    pub fn set_project_type(mut self, input: ::std::option::Option<crate::types::ProjectType>) -> Self {
+        self.project_type = input;
+        self
+    }
+    /// <p>The type of the project.</p>
+    pub fn get_project_type(&self) -> &::std::option::Option<crate::types::ProjectType> {
+        &self.project_type
+    }
     /// Consumes the builder and constructs a [`ProjectSummary`](crate::types::ProjectSummary).
     pub fn build(self) -> crate::types::ProjectSummary {
         crate::types::ProjectSummary {
@@ -160,6 +181,7 @@ impl ProjectSummaryBuilder {
             project_id: self.project_id,
             creation_time: self.creation_time,
             project_status: self.project_status,
+            project_type: self.project_type,
         }
     }
 }

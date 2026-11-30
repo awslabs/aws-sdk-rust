@@ -17,6 +17,7 @@
 ///     UpstreamRegistry::DockerHub => { /* ... */ },
 ///     UpstreamRegistry::Ecr => { /* ... */ },
 ///     UpstreamRegistry::EcrPublic => { /* ... */ },
+///     UpstreamRegistry::EcrPublicPremium => { /* ... */ },
 ///     UpstreamRegistry::GitHubContainerRegistry => { /* ... */ },
 ///     UpstreamRegistry::GitLabContainerRegistry => { /* ... */ },
 ///     UpstreamRegistry::K8s => { /* ... */ },
@@ -60,6 +61,8 @@ pub enum UpstreamRegistry {
     #[allow(missing_docs)] // documentation missing in model
     EcrPublic,
     #[allow(missing_docs)] // documentation missing in model
+    EcrPublicPremium,
+    #[allow(missing_docs)] // documentation missing in model
     GitHubContainerRegistry,
     #[allow(missing_docs)] // documentation missing in model
     GitLabContainerRegistry,
@@ -79,6 +82,7 @@ impl ::std::convert::From<&str> for UpstreamRegistry {
             "docker-hub" => UpstreamRegistry::DockerHub,
             "ecr" => UpstreamRegistry::Ecr,
             "ecr-public" => UpstreamRegistry::EcrPublic,
+            "ecr-public-premium" => UpstreamRegistry::EcrPublicPremium,
             "github-container-registry" => UpstreamRegistry::GitHubContainerRegistry,
             "gitlab-container-registry" => UpstreamRegistry::GitLabContainerRegistry,
             "k8s" => UpstreamRegistry::K8s,
@@ -103,6 +107,7 @@ impl UpstreamRegistry {
             UpstreamRegistry::DockerHub => "docker-hub",
             UpstreamRegistry::Ecr => "ecr",
             UpstreamRegistry::EcrPublic => "ecr-public",
+            UpstreamRegistry::EcrPublicPremium => "ecr-public-premium",
             UpstreamRegistry::GitHubContainerRegistry => "github-container-registry",
             UpstreamRegistry::GitLabContainerRegistry => "gitlab-container-registry",
             UpstreamRegistry::K8s => "k8s",
@@ -118,6 +123,7 @@ impl UpstreamRegistry {
             "docker-hub",
             "ecr",
             "ecr-public",
+            "ecr-public-premium",
             "github-container-registry",
             "gitlab-container-registry",
             "k8s",
@@ -150,6 +156,7 @@ impl ::std::fmt::Display for UpstreamRegistry {
             UpstreamRegistry::DockerHub => write!(f, "docker-hub"),
             UpstreamRegistry::Ecr => write!(f, "ecr"),
             UpstreamRegistry::EcrPublic => write!(f, "ecr-public"),
+            UpstreamRegistry::EcrPublicPremium => write!(f, "ecr-public-premium"),
             UpstreamRegistry::GitHubContainerRegistry => write!(f, "github-container-registry"),
             UpstreamRegistry::GitLabContainerRegistry => write!(f, "gitlab-container-registry"),
             UpstreamRegistry::K8s => write!(f, "k8s"),

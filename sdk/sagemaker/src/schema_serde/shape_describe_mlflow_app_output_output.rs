@@ -59,6 +59,16 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_KMS_KEY_ID: ::aws_smithy_schema::Schema<'s
     "KmsKeyId",
     5,
 );
+static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#DescribeMlflowAppOutput$AccessControlConfiguration",
+        "com.amazonaws.sagemaker.synthetic",
+        "DescribeMlflowAppOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "AccessControlConfiguration",
+    6,
+);
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#DescribeMlflowAppOutput$Status",
@@ -67,7 +77,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Status",
-    6,
+    7,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_MODEL_REGISTRATION_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -77,7 +87,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_MODEL_REGISTRATION_MODE: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ModelRegistrationMode",
-    7,
+    8,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_ACCOUNT_DEFAULT_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -87,7 +97,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_ACCOUNT_DEFAULT_STATUS: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "AccountDefaultStatus",
-    8,
+    9,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_DEFAULT_DOMAIN_ID_LIST_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -107,7 +117,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_DEFAULT_DOMAIN_ID_LIST: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::List,
     "DefaultDomainIdList",
-    9,
+    10,
 )
 .with_list_member(&DESCRIBEMLFLOWAPPOUTPUT_MEMBER_DEFAULT_DOMAIN_ID_LIST_MEMBER);
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -118,7 +128,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_CREATION_TIME: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "CreationTime",
-    10,
+    11,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -128,7 +138,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_CREATED_BY: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "CreatedBy",
-    11,
+    12,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -138,7 +148,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastModifiedTime",
-    12,
+    13,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_LAST_MODIFIED_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -148,7 +158,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_LAST_MODIFIED_BY: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "LastModifiedBy",
-    13,
+    14,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_WEEKLY_MAINTENANCE_WINDOW_START: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -158,7 +168,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_WEEKLY_MAINTENANCE_WINDOW_START: ::aws_smi
     ),
     ::aws_smithy_schema::ShapeType::String,
     "WeeklyMaintenanceWindowStart",
-    14,
+    15,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_MAINTENANCE_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -168,7 +178,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_MEMBER_MAINTENANCE_STATUS: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MaintenanceStatus",
-    15,
+    16,
 );
 static DESCRIBEMLFLOWAPPOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -184,6 +194,7 @@ static DESCRIBEMLFLOWAPPOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &DESCRIBEMLFLOWAPPOUTPUT_MEMBER_MLFLOW_VERSION,
         &DESCRIBEMLFLOWAPPOUTPUT_MEMBER_ROLE_ARN,
         &DESCRIBEMLFLOWAPPOUTPUT_MEMBER_KMS_KEY_ID,
+        &DESCRIBEMLFLOWAPPOUTPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION,
         &DESCRIBEMLFLOWAPPOUTPUT_MEMBER_STATUS,
         &DESCRIBEMLFLOWAPPOUTPUT_MEMBER_MODEL_REGISTRATION_MODE,
         &DESCRIBEMLFLOWAPPOUTPUT_MEMBER_ACCOUNT_DEFAULT_STATUS,
@@ -228,6 +239,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.kms_key_id {
             ser.write_string(&DESCRIBEMLFLOWAPPOUTPUT_MEMBER_KMS_KEY_ID, val)?;
+        }
+        if let Some(ref val) = self.access_control_configuration {
+            ser.write_struct(&DESCRIBEMLFLOWAPPOUTPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.status {
             ser.write_string(&DESCRIBEMLFLOWAPPOUTPUT_MEMBER_STATUS, val.as_str())?;
@@ -330,66 +344,73 @@ impl crate::operation::describe_mlflow_app::builders::DescribeMlflowAppOutputBui
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.status = Some(crate::types::MlflowAppStatus::from(deser.read_string(member)?.as_str()));
+                        self.access_control_configuration = Some(crate::types::AccessControlConfiguration::deserialize(deser)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.model_registration_mode = Some(crate::types::ModelRegistrationMode::from(deser.read_string(member)?.as_str()));
+                        self.status = Some(crate::types::MlflowAppStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.account_default_status = Some(crate::types::AccountDefaultStatus::from(deser.read_string(member)?.as_str()));
+                        self.model_registration_mode = Some(crate::types::ModelRegistrationMode::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.default_domain_id_list = Some(deser.read_string_list(member)?);
+                        self.account_default_status = Some(crate::types::AccountDefaultStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.creation_time = Some(deser.read_timestamp(member)?);
+                        self.default_domain_id_list = Some(deser.read_string_list(member)?);
                     }
                 }
                 Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.created_by = Some(crate::types::UserContext::deserialize(deser)?);
+                        self.creation_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_time = Some(deser.read_timestamp(member)?);
+                        self.created_by = Some(crate::types::UserContext::deserialize(deser)?);
                     }
                 }
                 Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_by = Some(crate::types::UserContext::deserialize(deser)?);
+                        self.last_modified_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.weekly_maintenance_window_start = Some(deser.read_string(member)?);
+                        self.last_modified_by = Some(crate::types::UserContext::deserialize(deser)?);
                     }
                 }
                 Some(15) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.weekly_maintenance_window_start = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

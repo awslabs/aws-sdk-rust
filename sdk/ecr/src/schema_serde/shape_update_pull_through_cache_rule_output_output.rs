@@ -49,6 +49,16 @@ static UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN: ::aws_smithy_sch
     "customRoleArn",
     4,
 );
+static UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecr.synthetic#UpdatePullThroughCacheRuleOutput$upstreamRoleArn",
+        "com.amazonaws.ecr.synthetic",
+        "UpdatePullThroughCacheRuleOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "upstreamRoleArn",
+    5,
+);
 static UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -58,7 +68,7 @@ static UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX: ::aws
         ),
         ::aws_smithy_schema::ShapeType::String,
         "upstreamRepositoryPrefix",
-        5,
+        6,
     );
 static UPDATEPULLTHROUGHCACHERULEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -73,6 +83,7 @@ static UPDATEPULLTHROUGHCACHERULEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'sta
         &UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPDATED_AT,
         &UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CREDENTIAL_ARN,
         &UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN,
+        &UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN,
         &UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX,
     ],
 )
@@ -105,6 +116,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.custom_role_arn {
             ser.write_string(&UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN, val)?;
+        }
+        if let Some(ref val) = self.upstream_role_arn {
+            ser.write_string(&UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN, val)?;
         }
         if let Some(ref val) = self.upstream_repository_prefix {
             ser.write_string(&UPDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX, val)?;
@@ -162,6 +176,13 @@ impl crate::operation::update_pull_through_cache_rule::builders::UpdatePullThrou
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.upstream_role_arn = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

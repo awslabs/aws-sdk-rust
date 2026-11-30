@@ -24,21 +24,27 @@ pub fn ser_create_event_trigger_input_input(
         crate::protocol_serde::shape_event_trigger_limits::ser_event_trigger_limits(&mut object_7, var_6)?;
         object_7.finish();
     }
-    if let Some(var_8) = &input.object_type_name {
-        object.key("ObjectTypeName").string(var_8.as_str());
-    }
-    if let Some(var_9) = &input.segment_filter {
-        object.key("SegmentFilter").string(var_9.as_str());
-    }
-    if let Some(var_10) = &input.tags {
+    if let Some(var_8) = &input.intent_filter_definition {
         #[allow(unused_mut)]
-        let mut object_11 = object.key("Tags").start_object();
-        for (key_12, value_13) in var_10 {
+        let mut object_9 = object.key("IntentFilterDefinition").start_object();
+        crate::protocol_serde::shape_intent_filter_definition::ser_intent_filter_definition(&mut object_9, var_8)?;
+        object_9.finish();
+    }
+    if let Some(var_10) = &input.object_type_name {
+        object.key("ObjectTypeName").string(var_10.as_str());
+    }
+    if let Some(var_11) = &input.segment_filter {
+        object.key("SegmentFilter").string(var_11.as_str());
+    }
+    if let Some(var_12) = &input.tags {
+        #[allow(unused_mut)]
+        let mut object_13 = object.key("Tags").start_object();
+        for (key_14, value_15) in var_12 {
             {
-                object_11.key(key_12.as_str()).string(value_13.as_str());
+                object_13.key(key_14.as_str()).string(value_15.as_str());
             }
         }
-        object_11.finish();
+        object_13.finish();
     }
     Ok(())
 }

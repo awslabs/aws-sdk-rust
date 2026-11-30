@@ -40,6 +40,16 @@ static QUERYLINEAGEINPUT_MEMBER_INCLUDE_EDGES: ::aws_smithy_schema::Schema<'stat
     "IncludeEdges",
     2,
 );
+static QUERYLINEAGEINPUT_MEMBER_INCLUDE_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#QueryLineageInput$IncludeSource",
+        "com.amazonaws.sagemaker.synthetic",
+        "QueryLineageInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "IncludeSource",
+    3,
+);
 static QUERYLINEAGEINPUT_MEMBER_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#QueryLineageInput$Filters",
@@ -48,7 +58,7 @@ static QUERYLINEAGEINPUT_MEMBER_FILTERS: ::aws_smithy_schema::Schema<'static> = 
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "Filters",
-    3,
+    4,
 );
 static QUERYLINEAGEINPUT_MEMBER_MAX_DEPTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -58,7 +68,7 @@ static QUERYLINEAGEINPUT_MEMBER_MAX_DEPTH: ::aws_smithy_schema::Schema<'static> 
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "MaxDepth",
-    4,
+    5,
 );
 static QUERYLINEAGEINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -68,7 +78,7 @@ static QUERYLINEAGEINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "MaxResults",
-    5,
+    6,
 );
 static QUERYLINEAGEINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -78,7 +88,7 @@ static QUERYLINEAGEINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::String,
     "NextToken",
-    6,
+    7,
 );
 static QUERYLINEAGEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -91,6 +101,7 @@ static QUERYLINEAGEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &QUERYLINEAGEINPUT_MEMBER_START_ARNS,
         &QUERYLINEAGEINPUT_MEMBER_DIRECTION,
         &QUERYLINEAGEINPUT_MEMBER_INCLUDE_EDGES,
+        &QUERYLINEAGEINPUT_MEMBER_INCLUDE_SOURCE,
         &QUERYLINEAGEINPUT_MEMBER_FILTERS,
         &QUERYLINEAGEINPUT_MEMBER_MAX_DEPTH,
         &QUERYLINEAGEINPUT_MEMBER_MAX_RESULTS,
@@ -129,6 +140,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::query_
         }
         if let Some(ref val) = self.include_edges {
             ser.write_boolean(&QUERYLINEAGEINPUT_MEMBER_INCLUDE_EDGES, *val)?;
+        }
+        if let Some(ref val) = self.include_source {
+            ser.write_boolean(&QUERYLINEAGEINPUT_MEMBER_INCLUDE_SOURCE, *val)?;
         }
         if let Some(ref val) = self.filters {
             ser.write_struct(&QUERYLINEAGEINPUT_MEMBER_FILTERS, val)?;
@@ -184,24 +198,31 @@ impl crate::operation::query_lineage::builders::QueryLineageInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.filters = Some(crate::types::QueryFilters::deserialize(deser)?);
+                        self.include_source = Some(deser.read_boolean(member)?);
                     }
                 }
                 Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.max_depth = Some(deser.read_integer(member)?);
+                        self.filters = Some(crate::types::QueryFilters::deserialize(deser)?);
                     }
                 }
                 Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.max_results = Some(deser.read_integer(member)?);
+                        self.max_depth = Some(deser.read_integer(member)?);
                     }
                 }
                 Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.max_results = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

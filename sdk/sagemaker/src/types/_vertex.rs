@@ -10,6 +10,8 @@ pub struct Vertex {
     pub r#type: ::std::option::Option<::std::string::String>,
     /// <p>The type of resource of the lineage entity.</p>
     pub lineage_type: ::std::option::Option<crate::types::LineageType>,
+    /// <p>The source of the lineage entity. <code>QueryLineage</code> returns this only when you set <code>IncludeSource</code> to <code>True</code>. <code>QueryLineage</code> doesn't return the source for a deleted entity or for an entity in another account.</p>
+    pub source: ::std::option::Option<crate::types::VertexSource>,
 }
 impl Vertex {
     /// <p>The Amazon Resource Name (ARN) of the lineage entity resource.</p>
@@ -23,6 +25,10 @@ impl Vertex {
     /// <p>The type of resource of the lineage entity.</p>
     pub fn lineage_type(&self) -> ::std::option::Option<&crate::types::LineageType> {
         self.lineage_type.as_ref()
+    }
+    /// <p>The source of the lineage entity. <code>QueryLineage</code> returns this only when you set <code>IncludeSource</code> to <code>True</code>. <code>QueryLineage</code> doesn't return the source for a deleted entity or for an entity in another account.</p>
+    pub fn source(&self) -> ::std::option::Option<&crate::types::VertexSource> {
+        self.source.as_ref()
     }
 }
 impl Vertex {
@@ -39,6 +45,7 @@ pub struct VertexBuilder {
     pub(crate) arn: ::std::option::Option<::std::string::String>,
     pub(crate) r#type: ::std::option::Option<::std::string::String>,
     pub(crate) lineage_type: ::std::option::Option<crate::types::LineageType>,
+    pub(crate) source: ::std::option::Option<crate::types::VertexSource>,
 }
 impl VertexBuilder {
     /// <p>The Amazon Resource Name (ARN) of the lineage entity resource.</p>
@@ -83,12 +90,27 @@ impl VertexBuilder {
     pub fn get_lineage_type(&self) -> &::std::option::Option<crate::types::LineageType> {
         &self.lineage_type
     }
+    /// <p>The source of the lineage entity. <code>QueryLineage</code> returns this only when you set <code>IncludeSource</code> to <code>True</code>. <code>QueryLineage</code> doesn't return the source for a deleted entity or for an entity in another account.</p>
+    pub fn source(mut self, input: crate::types::VertexSource) -> Self {
+        self.source = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The source of the lineage entity. <code>QueryLineage</code> returns this only when you set <code>IncludeSource</code> to <code>True</code>. <code>QueryLineage</code> doesn't return the source for a deleted entity or for an entity in another account.</p>
+    pub fn set_source(mut self, input: ::std::option::Option<crate::types::VertexSource>) -> Self {
+        self.source = input;
+        self
+    }
+    /// <p>The source of the lineage entity. <code>QueryLineage</code> returns this only when you set <code>IncludeSource</code> to <code>True</code>. <code>QueryLineage</code> doesn't return the source for a deleted entity or for an entity in another account.</p>
+    pub fn get_source(&self) -> &::std::option::Option<crate::types::VertexSource> {
+        &self.source
+    }
     /// Consumes the builder and constructs a [`Vertex`](crate::types::Vertex).
     pub fn build(self) -> crate::types::Vertex {
         crate::types::Vertex {
             arn: self.arn,
             r#type: self.r#type,
             lineage_type: self.lineage_type,
+            source: self.source,
         }
     }
 }

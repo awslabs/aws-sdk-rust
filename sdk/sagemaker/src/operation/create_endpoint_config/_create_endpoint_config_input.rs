@@ -45,6 +45,8 @@ pub struct CreateEndpointConfigInput {
     pub enable_network_isolation: ::std::option::Option<bool>,
     /// <p>The configuration parameters for utilization metrics.</p>
     pub metrics_config: ::std::option::Option<crate::types::MetricsConfig>,
+    /// <p>The configuration for tracing the inference requests that the endpoint receives.</p>
+    pub tracing_config: ::std::option::Option<crate::types::TracingConfig>,
     /// <p>The cross-Region traffic cap for the endpoint. The cap limits the requests per second that the endpoint accepts from inference routers in other Amazon Web Services Regions. If you don't specify it, these requests aren't limited. You can't specify it with serverless variants or with <code>AsyncInferenceConfig</code>. For information about the cross-Region traffic cap, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html#inference-router-cross-region-limit">Limit requests from other Regions</a>.</p>
     pub cross_region_traffic_config: ::std::option::Option<crate::types::CrossRegionTrafficConfig>,
 }
@@ -121,6 +123,10 @@ impl CreateEndpointConfigInput {
     pub fn metrics_config(&self) -> ::std::option::Option<&crate::types::MetricsConfig> {
         self.metrics_config.as_ref()
     }
+    /// <p>The configuration for tracing the inference requests that the endpoint receives.</p>
+    pub fn tracing_config(&self) -> ::std::option::Option<&crate::types::TracingConfig> {
+        self.tracing_config.as_ref()
+    }
     /// <p>The cross-Region traffic cap for the endpoint. The cap limits the requests per second that the endpoint accepts from inference routers in other Amazon Web Services Regions. If you don't specify it, these requests aren't limited. You can't specify it with serverless variants or with <code>AsyncInferenceConfig</code>. For information about the cross-Region traffic cap, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html#inference-router-cross-region-limit">Limit requests from other Regions</a>.</p>
     pub fn cross_region_traffic_config(&self) -> ::std::option::Option<&crate::types::CrossRegionTrafficConfig> {
         self.cross_region_traffic_config.as_ref()
@@ -149,6 +155,7 @@ pub struct CreateEndpointConfigInputBuilder {
     pub(crate) vpc_config: ::std::option::Option<crate::types::VpcConfig>,
     pub(crate) enable_network_isolation: ::std::option::Option<bool>,
     pub(crate) metrics_config: ::std::option::Option<crate::types::MetricsConfig>,
+    pub(crate) tracing_config: ::std::option::Option<crate::types::TracingConfig>,
     pub(crate) cross_region_traffic_config: ::std::option::Option<crate::types::CrossRegionTrafficConfig>,
 }
 impl CreateEndpointConfigInputBuilder {
@@ -393,6 +400,20 @@ impl CreateEndpointConfigInputBuilder {
     pub fn get_metrics_config(&self) -> &::std::option::Option<crate::types::MetricsConfig> {
         &self.metrics_config
     }
+    /// <p>The configuration for tracing the inference requests that the endpoint receives.</p>
+    pub fn tracing_config(mut self, input: crate::types::TracingConfig) -> Self {
+        self.tracing_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration for tracing the inference requests that the endpoint receives.</p>
+    pub fn set_tracing_config(mut self, input: ::std::option::Option<crate::types::TracingConfig>) -> Self {
+        self.tracing_config = input;
+        self
+    }
+    /// <p>The configuration for tracing the inference requests that the endpoint receives.</p>
+    pub fn get_tracing_config(&self) -> &::std::option::Option<crate::types::TracingConfig> {
+        &self.tracing_config
+    }
     /// <p>The cross-Region traffic cap for the endpoint. The cap limits the requests per second that the endpoint accepts from inference routers in other Amazon Web Services Regions. If you don't specify it, these requests aren't limited. You can't specify it with serverless variants or with <code>AsyncInferenceConfig</code>. For information about the cross-Region traffic cap, see <a href="https://docs.aws.amazon.com/sagemaker/latest/dg/inference-router.html#inference-router-cross-region-limit">Limit requests from other Regions</a>.</p>
     pub fn cross_region_traffic_config(mut self, input: crate::types::CrossRegionTrafficConfig) -> Self {
         self.cross_region_traffic_config = ::std::option::Option::Some(input);
@@ -425,6 +446,7 @@ impl CreateEndpointConfigInputBuilder {
             vpc_config: self.vpc_config,
             enable_network_isolation: self.enable_network_isolation,
             metrics_config: self.metrics_config,
+            tracing_config: self.tracing_config,
             cross_region_traffic_config: self.cross_region_traffic_config,
         })
     }

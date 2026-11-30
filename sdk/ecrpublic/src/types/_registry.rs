@@ -14,6 +14,10 @@ pub struct Registry {
     pub verified: bool,
     /// <p>An array of objects that represents the aliases for a public registry.</p>
     pub aliases: ::std::vec::Vec<crate::types::RegistryAlias>,
+    /// <p>Indicates whether the registry is enabled for premium repositories.</p>
+    pub premium_status: ::std::option::Option<crate::types::RegistryPremiumStatus>,
+    /// <p>The URI of the endpoint for the premium repositories in the registry.</p>
+    pub premium_registry_uri: ::std::option::Option<::std::string::String>,
 }
 impl Registry {
     /// <p>The Amazon Web Services account ID that's associated with the registry. If you do not specify a registry, the default public registry is assumed.</p>
@@ -40,6 +44,14 @@ impl Registry {
         use std::ops::Deref;
         self.aliases.deref()
     }
+    /// <p>Indicates whether the registry is enabled for premium repositories.</p>
+    pub fn premium_status(&self) -> ::std::option::Option<&crate::types::RegistryPremiumStatus> {
+        self.premium_status.as_ref()
+    }
+    /// <p>The URI of the endpoint for the premium repositories in the registry.</p>
+    pub fn premium_registry_uri(&self) -> ::std::option::Option<&str> {
+        self.premium_registry_uri.as_deref()
+    }
 }
 impl Registry {
     /// Creates a new builder-style object to manufacture [`Registry`](crate::types::Registry).
@@ -57,6 +69,8 @@ pub struct RegistryBuilder {
     pub(crate) registry_uri: ::std::option::Option<::std::string::String>,
     pub(crate) verified: ::std::option::Option<bool>,
     pub(crate) aliases: ::std::option::Option<::std::vec::Vec<crate::types::RegistryAlias>>,
+    pub(crate) premium_status: ::std::option::Option<crate::types::RegistryPremiumStatus>,
+    pub(crate) premium_registry_uri: ::std::option::Option<::std::string::String>,
 }
 impl RegistryBuilder {
     /// <p>The Amazon Web Services account ID that's associated with the registry. If you do not specify a registry, the default public registry is assumed.</p>
@@ -139,6 +153,34 @@ impl RegistryBuilder {
     pub fn get_aliases(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RegistryAlias>> {
         &self.aliases
     }
+    /// <p>Indicates whether the registry is enabled for premium repositories.</p>
+    pub fn premium_status(mut self, input: crate::types::RegistryPremiumStatus) -> Self {
+        self.premium_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Indicates whether the registry is enabled for premium repositories.</p>
+    pub fn set_premium_status(mut self, input: ::std::option::Option<crate::types::RegistryPremiumStatus>) -> Self {
+        self.premium_status = input;
+        self
+    }
+    /// <p>Indicates whether the registry is enabled for premium repositories.</p>
+    pub fn get_premium_status(&self) -> &::std::option::Option<crate::types::RegistryPremiumStatus> {
+        &self.premium_status
+    }
+    /// <p>The URI of the endpoint for the premium repositories in the registry.</p>
+    pub fn premium_registry_uri(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.premium_registry_uri = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The URI of the endpoint for the premium repositories in the registry.</p>
+    pub fn set_premium_registry_uri(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.premium_registry_uri = input;
+        self
+    }
+    /// <p>The URI of the endpoint for the premium repositories in the registry.</p>
+    pub fn get_premium_registry_uri(&self) -> &::std::option::Option<::std::string::String> {
+        &self.premium_registry_uri
+    }
     /// Consumes the builder and constructs a [`Registry`](crate::types::Registry).
     /// This method will fail if any of the following fields are not set:
     /// - [`registry_id`](crate::types::builders::RegistryBuilder::registry_id)
@@ -178,6 +220,8 @@ impl RegistryBuilder {
                     "aliases was not specified but it is required when building Registry",
                 )
             })?,
+            premium_status: self.premium_status,
+            premium_registry_uri: self.premium_registry_uri,
         })
     }
 }

@@ -35,7 +35,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-bedrockagentcore = "1.90.0"
+//! aws-sdk-bedrockagentcore = "1.91.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -152,14 +152,14 @@ pub use config::Config;
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`BatchCreateMemoryRecords`](crate::operation::batch_create_memory_records) operation has
-/// a [`Client::batch_create_memory_records`], function which returns a builder for that operation.
+/// For example, the [`AuthorizePaymentIntent`](crate::operation::authorize_payment_intent) operation has
+/// a [`Client::authorize_payment_intent`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.batch_create_memory_records()
-///     .memory_id("example")
+/// let result = client.authorize_payment_intent()
+///     .user_id("example")
 ///     .send()
 ///     .await;
 /// ```

@@ -288,6 +288,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for UpdatePullThr
                 captured.insert("customRoleArn", value);
             }
         }
+        if requested.should_capture("upstreamRoleArn") {
+            if let ::std::option::Option::Some(value) = input.upstream_role_arn.as_deref() {
+                captured.insert("upstreamRoleArn", value);
+            }
+        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

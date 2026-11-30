@@ -50,6 +50,18 @@ impl crate::operation::create_job::builders::CreateJobInputBuilder {
 /// <p>Transform datasets into the format you need, for example for model customization.</p>
 /// </dd>
 /// <dt>
+/// GapAnalysis
+/// </dt>
+/// <dd>
+/// <p>Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and categorize the failures behind model underperformance in your domain.</p>
+/// </dd>
+/// <dt>
+/// GenAIEvaluation
+/// </dt>
+/// <dd>
+/// <p>Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this category to check response quality before you deploy.</p>
+/// </dd>
+/// <dt>
 /// SyntheticDataGeneration
 /// </dt>
 /// <dd>

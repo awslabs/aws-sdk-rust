@@ -17,10 +17,21 @@ static VERTEX_MEMBER_LINEAGE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_
     "LineageType",
     2,
 );
+static VERTEX_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#Vertex$Source", "com.amazonaws.sagemaker", "Vertex"),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "Source",
+    3,
+);
 static VERTEX_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#Vertex", "com.amazonaws.sagemaker", "Vertex"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&VERTEX_MEMBER_ARN, &VERTEX_MEMBER_TYPE, &VERTEX_MEMBER_LINEAGE_TYPE],
+    &[
+        &VERTEX_MEMBER_ARN,
+        &VERTEX_MEMBER_TYPE,
+        &VERTEX_MEMBER_LINEAGE_TYPE,
+        &VERTEX_MEMBER_SOURCE,
+    ],
 );
 impl crate::types::Vertex {
     /// The schema for this shape.
@@ -44,6 +55,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Vertex {
         }
         if let Some(ref val) = self.lineage_type {
             ser.write_string(&VERTEX_MEMBER_LINEAGE_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.source {
+            ser.write_struct(&VERTEX_MEMBER_SOURCE, val)?;
         }
         Ok(())
     }
@@ -81,6 +95,13 @@ impl crate::types::builders::VertexBuilder {
                         deser.read_null()?;
                     } else {
                         self.lineage_type = Some(crate::types::LineageType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.source = Some(crate::types::VertexSource::deserialize(deser)?);
                     }
                 }
                 _ => {}

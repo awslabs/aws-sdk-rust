@@ -19,6 +19,16 @@ static BATCHDELETEIMAGEINPUT_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Schema
     "repositoryName",
     1,
 );
+static BATCHDELETEIMAGEINPUT_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#BatchDeleteImageInput$repositoryType",
+        "com.amazonaws.ecrpublic.synthetic",
+        "BatchDeleteImageInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static BATCHDELETEIMAGEINPUT_MEMBER_IMAGE_IDS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic#ImageIdentifierList$member",
@@ -37,7 +47,7 @@ static BATCHDELETEIMAGEINPUT_MEMBER_IMAGE_IDS: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::List,
     "imageIds",
-    2,
+    3,
 )
 .with_list_member(&BATCHDELETEIMAGEINPUT_MEMBER_IMAGE_IDS_MEMBER);
 static BATCHDELETEIMAGEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -50,6 +60,7 @@ static BATCHDELETEIMAGEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
     &[
         &BATCHDELETEIMAGEINPUT_MEMBER_REGISTRY_ID,
         &BATCHDELETEIMAGEINPUT_MEMBER_REPOSITORY_NAME,
+        &BATCHDELETEIMAGEINPUT_MEMBER_REPOSITORY_TYPE,
         &BATCHDELETEIMAGEINPUT_MEMBER_IMAGE_IDS,
     ],
 )
@@ -74,6 +85,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::batch_
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&BATCHDELETEIMAGEINPUT_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&BATCHDELETEIMAGEINPUT_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.image_ids {
             ser.write_list(
@@ -118,6 +132,13 @@ impl crate::operation::batch_delete_image::builders::BatchDeleteImageInputBuilde
                     }
                 }
                 Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

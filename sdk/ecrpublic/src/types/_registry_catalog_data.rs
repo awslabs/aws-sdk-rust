@@ -8,6 +8,10 @@ pub struct RegistryCatalogData {
     /// <p>Only accounts that have the verified account badge can have a registry display name.</p>
     /// </important>
     pub display_name: ::std::option::Option<::std::string::String>,
+    /// <p>The description of the public registry.</p>
+    pub description: ::std::option::Option<::std::string::String>,
+    /// <p>The URL of the logo for the public registry.</p>
+    pub logo_url: ::std::option::Option<::std::string::String>,
 }
 impl RegistryCatalogData {
     /// <p>The display name for a public registry. This appears on the Amazon ECR Public Gallery.</p><important>
@@ -15,6 +19,14 @@ impl RegistryCatalogData {
     /// </important>
     pub fn display_name(&self) -> ::std::option::Option<&str> {
         self.display_name.as_deref()
+    }
+    /// <p>The description of the public registry.</p>
+    pub fn description(&self) -> ::std::option::Option<&str> {
+        self.description.as_deref()
+    }
+    /// <p>The URL of the logo for the public registry.</p>
+    pub fn logo_url(&self) -> ::std::option::Option<&str> {
+        self.logo_url.as_deref()
     }
 }
 impl RegistryCatalogData {
@@ -29,6 +41,8 @@ impl RegistryCatalogData {
 #[non_exhaustive]
 pub struct RegistryCatalogDataBuilder {
     pub(crate) display_name: ::std::option::Option<::std::string::String>,
+    pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) logo_url: ::std::option::Option<::std::string::String>,
 }
 impl RegistryCatalogDataBuilder {
     /// <p>The display name for a public registry. This appears on the Amazon ECR Public Gallery.</p><important>
@@ -51,10 +65,40 @@ impl RegistryCatalogDataBuilder {
     pub fn get_display_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.display_name
     }
+    /// <p>The description of the public registry.</p>
+    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The description of the public registry.</p>
+    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.description = input;
+        self
+    }
+    /// <p>The description of the public registry.</p>
+    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.description
+    }
+    /// <p>The URL of the logo for the public registry.</p>
+    pub fn logo_url(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.logo_url = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The URL of the logo for the public registry.</p>
+    pub fn set_logo_url(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.logo_url = input;
+        self
+    }
+    /// <p>The URL of the logo for the public registry.</p>
+    pub fn get_logo_url(&self) -> &::std::option::Option<::std::string::String> {
+        &self.logo_url
+    }
     /// Consumes the builder and constructs a [`RegistryCatalogData`](crate::types::RegistryCatalogData).
     pub fn build(self) -> crate::types::RegistryCatalogData {
         crate::types::RegistryCatalogData {
             display_name: self.display_name,
+            description: self.description,
+            logo_url: self.logo_url,
         }
     }
 }

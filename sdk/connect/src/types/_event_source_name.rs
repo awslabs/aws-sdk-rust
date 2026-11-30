@@ -12,6 +12,7 @@
 /// ```text
 /// # let eventsourcename = unimplemented!();
 /// match eventsourcename {
+///     EventSourceName::OnAiAgentLogAvailable => { /* ... */ },
 ///     EventSourceName::OnAfterCallWorkAvailable => { /* ... */ },
 ///     EventSourceName::OnAfterChatWorkAvailable => { /* ... */ },
 ///     EventSourceName::OnAlertUpdate => { /* ... */ },
@@ -60,6 +61,8 @@
 )]
 pub enum EventSourceName {
     #[allow(missing_docs)] // documentation missing in model
+    OnAiAgentLogAvailable,
+    #[allow(missing_docs)] // documentation missing in model
     OnAfterCallWorkAvailable,
     #[allow(missing_docs)] // documentation missing in model
     OnAfterChatWorkAvailable,
@@ -104,6 +107,7 @@ pub enum EventSourceName {
 impl ::std::convert::From<&str> for EventSourceName {
     fn from(s: &str) -> Self {
         match s {
+            "OnAIAgentLogAvailable" => EventSourceName::OnAiAgentLogAvailable,
             "OnAfterCallWorkAvailable" => EventSourceName::OnAfterCallWorkAvailable,
             "OnAfterChatWorkAvailable" => EventSourceName::OnAfterChatWorkAvailable,
             "OnAlertUpdate" => EventSourceName::OnAlertUpdate,
@@ -138,6 +142,7 @@ impl EventSourceName {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            EventSourceName::OnAiAgentLogAvailable => "OnAIAgentLogAvailable",
             EventSourceName::OnAfterCallWorkAvailable => "OnAfterCallWorkAvailable",
             EventSourceName::OnAfterChatWorkAvailable => "OnAfterChatWorkAvailable",
             EventSourceName::OnAlertUpdate => "OnAlertUpdate",
@@ -163,6 +168,7 @@ impl EventSourceName {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "OnAIAgentLogAvailable",
             "OnAfterCallWorkAvailable",
             "OnAfterChatWorkAvailable",
             "OnAlertUpdate",
@@ -205,6 +211,7 @@ impl EventSourceName {
 impl ::std::fmt::Display for EventSourceName {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            EventSourceName::OnAiAgentLogAvailable => write!(f, "OnAIAgentLogAvailable"),
             EventSourceName::OnAfterCallWorkAvailable => write!(f, "OnAfterCallWorkAvailable"),
             EventSourceName::OnAfterChatWorkAvailable => write!(f, "OnAfterChatWorkAvailable"),
             EventSourceName::OnAlertUpdate => write!(f, "OnAlertUpdate"),

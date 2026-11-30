@@ -17,6 +17,8 @@ impl super::Client {
     ///   - [`creation_time(Option<DateTime>)`](crate::operation::describe_project::DescribeProjectOutput::creation_time): <p>The time when the project was created.</p>
     ///   - [`last_modified_time(Option<DateTime>)`](crate::operation::describe_project::DescribeProjectOutput::last_modified_time): <p>The timestamp when project was last modified.</p>
     ///   - [`last_modified_by(Option<UserContext>)`](crate::operation::describe_project::DescribeProjectOutput::last_modified_by): <p>Information about the user who created or modified a SageMaker resource.</p>
+    ///   - [`project_type(Option<ProjectType>)`](crate::operation::describe_project::DescribeProjectOutput::project_type): <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    ///   - [`project_config_details(Option<ProjectConfigDetails>)`](crate::operation::describe_project::DescribeProjectOutput::project_config_details): <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
     /// - On failure, responds with [`SdkError<DescribeProjectError>`](crate::operation::describe_project::DescribeProjectError)
     pub fn describe_project(&self) -> crate::operation::describe_project::builders::DescribeProjectFluentBuilder {
         crate::operation::describe_project::builders::DescribeProjectFluentBuilder::new(self.handle.clone())

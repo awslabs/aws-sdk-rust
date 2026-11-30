@@ -36,6 +36,8 @@ pub struct EvaluationFormSearchSummary {
     pub evaluation_form_language: ::std::option::Option<crate::types::EvaluationFormLanguageCode>,
     /// <p>The contact interaction type for this evaluation form.</p>
     pub contact_interaction_type: ::std::option::Option<crate::types::ContactInteractionType>,
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub automated_participant_role: ::std::option::Option<crate::types::EvaluationFormAutomatedParticipantRole>,
     /// <p>The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>The AI version to use for the evaluation form. This specifies which AI model version is used for automated evaluations.</p>
@@ -111,6 +113,10 @@ impl EvaluationFormSearchSummary {
     pub fn contact_interaction_type(&self) -> ::std::option::Option<&crate::types::ContactInteractionType> {
         self.contact_interaction_type.as_ref()
     }
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub fn automated_participant_role(&self) -> ::std::option::Option<&crate::types::EvaluationFormAutomatedParticipantRole> {
+        self.automated_participant_role.as_ref()
+    }
     /// <p>The tags used to organize, track, or control access for this resource. For example, { "Tags": {"key1":"value1", "key2":"value2"} }.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
@@ -147,6 +153,7 @@ pub struct EvaluationFormSearchSummaryBuilder {
     pub(crate) auto_evaluation_enabled: ::std::option::Option<bool>,
     pub(crate) evaluation_form_language: ::std::option::Option<crate::types::EvaluationFormLanguageCode>,
     pub(crate) contact_interaction_type: ::std::option::Option<crate::types::ContactInteractionType>,
+    pub(crate) automated_participant_role: ::std::option::Option<crate::types::EvaluationFormAutomatedParticipantRole>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) ai_version: ::std::option::Option<::std::string::String>,
 }
@@ -384,6 +391,20 @@ impl EvaluationFormSearchSummaryBuilder {
     pub fn get_contact_interaction_type(&self) -> &::std::option::Option<crate::types::ContactInteractionType> {
         &self.contact_interaction_type
     }
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub fn automated_participant_role(mut self, input: crate::types::EvaluationFormAutomatedParticipantRole) -> Self {
+        self.automated_participant_role = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub fn set_automated_participant_role(mut self, input: ::std::option::Option<crate::types::EvaluationFormAutomatedParticipantRole>) -> Self {
+        self.automated_participant_role = input;
+        self
+    }
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub fn get_automated_participant_role(&self) -> &::std::option::Option<crate::types::EvaluationFormAutomatedParticipantRole> {
+        &self.automated_participant_role
+    }
     /// Adds a key-value pair to `tags`.
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
@@ -492,6 +513,7 @@ impl EvaluationFormSearchSummaryBuilder {
             auto_evaluation_enabled: self.auto_evaluation_enabled.unwrap_or_default(),
             evaluation_form_language: self.evaluation_form_language,
             contact_interaction_type: self.contact_interaction_type,
+            automated_participant_role: self.automated_participant_role,
             tags: self.tags,
             ai_version: self.ai_version,
         })

@@ -7,6 +7,14 @@ pub struct DescribeImagesInput {
     pub registry_id: ::std::option::Option<::std::string::String>,
     /// <p>The repository that contains the images to describe.</p>
     pub repository_name: ::std::option::Option<::std::string::String>,
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub repository_type: ::std::option::Option<crate::types::RepositoryType>,
     /// <p>The list of image IDs for the requested repository.</p>
     pub image_ids: ::std::option::Option<::std::vec::Vec<crate::types::ImageIdentifier>>,
     /// <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImages</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>. If you specify images with <code>imageIds</code>, you can't use this option.</p>
@@ -22,6 +30,16 @@ impl DescribeImagesInput {
     /// <p>The repository that contains the images to describe.</p>
     pub fn repository_name(&self) -> ::std::option::Option<&str> {
         self.repository_name.as_deref()
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(&self) -> ::std::option::Option<&crate::types::RepositoryType> {
+        self.repository_type.as_ref()
     }
     /// <p>The list of image IDs for the requested repository.</p>
     ///
@@ -51,6 +69,7 @@ impl DescribeImagesInput {
 pub struct DescribeImagesInputBuilder {
     pub(crate) registry_id: ::std::option::Option<::std::string::String>,
     pub(crate) repository_name: ::std::option::Option<::std::string::String>,
+    pub(crate) repository_type: ::std::option::Option<crate::types::RepositoryType>,
     pub(crate) image_ids: ::std::option::Option<::std::vec::Vec<crate::types::ImageIdentifier>>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
     pub(crate) max_results: ::std::option::Option<i32>,
@@ -84,6 +103,38 @@ impl DescribeImagesInputBuilder {
     /// <p>The repository that contains the images to describe.</p>
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.repository_name
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.repository_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.repository_type = input;
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        &self.repository_type
     }
     /// Appends an item to `image_ids`.
     ///
@@ -140,6 +191,7 @@ impl DescribeImagesInputBuilder {
         ::std::result::Result::Ok(crate::operation::describe_images::DescribeImagesInput {
             registry_id: self.registry_id,
             repository_name: self.repository_name,
+            repository_type: self.repository_type,
             image_ids: self.image_ids,
             next_token: self.next_token,
             max_results: self.max_results,

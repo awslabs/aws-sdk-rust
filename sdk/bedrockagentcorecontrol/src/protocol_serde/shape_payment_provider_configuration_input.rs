@@ -16,6 +16,24 @@ pub fn ser_payment_provider_configuration_input(
             crate::protocol_serde::shape_stripe_privy_configuration_input::ser_stripe_privy_configuration_input(&mut object_2, inner)?;
             object_2.finish();
         }
+        crate::types::PaymentProviderConfigurationInput::StripeConfiguration(inner) => {
+            #[allow(unused_mut)]
+            let mut object_3 = object_4.key("stripeConfiguration").start_object();
+            crate::protocol_serde::shape_stripe_configuration_input::ser_stripe_configuration_input(&mut object_3, inner)?;
+            object_3.finish();
+        }
+        crate::types::PaymentProviderConfigurationInput::PayPalConfiguration(inner) => {
+            #[allow(unused_mut)]
+            let mut object_4 = object_4.key("payPalConfiguration").start_object();
+            crate::protocol_serde::shape_pay_pal_configuration_input::ser_pay_pal_configuration_input(&mut object_4, inner)?;
+            object_4.finish();
+        }
+        crate::types::PaymentProviderConfigurationInput::AmazonPayConfiguration(inner) => {
+            #[allow(unused_mut)]
+            let mut object_5 = object_4.key("amazonPayConfiguration").start_object();
+            crate::protocol_serde::shape_amazon_pay_configuration_input::ser_amazon_pay_configuration_input(&mut object_5, inner)?;
+            object_5.finish();
+        }
         crate::types::PaymentProviderConfigurationInput::Unknown => {
             return Err(::aws_smithy_types::error::operation::SerializationError::unknown_variant(
                 "PaymentProviderConfigurationInput",

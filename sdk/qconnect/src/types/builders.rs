@@ -229,6 +229,8 @@ pub use crate::types::_quick_response_filter_field::QuickResponseFilterFieldBuil
 
 pub use crate::types::_connect_configuration::ConnectConfigurationBuilder;
 
+pub use crate::types::_context_configuration::ContextConfigurationBuilder;
+
 pub use crate::types::_guardrail_topic_config::GuardrailTopicConfigBuilder;
 
 pub use crate::types::_guardrail_content_filter_config::GuardrailContentFilterConfigBuilder;
@@ -327,6 +329,8 @@ pub use crate::types::_annotation::AnnotationBuilder;
 
 pub use crate::types::_user_interaction_configuration::UserInteractionConfigurationBuilder;
 
+pub use crate::types::_context_configuration_entry::ContextConfigurationEntryBuilder;
+
 pub use crate::types::_delegate_agent_configuration::DelegateAgentConfigurationBuilder;
 
 pub use crate::types::_handoff_agent_configuration::HandoffAgentConfigurationBuilder;
@@ -355,6 +359,10 @@ pub use crate::types::_tool_override_input_value::ToolOverrideInputValueBuilder;
 
 pub use crate::types::_tool_output_filter::ToolOutputFilterBuilder;
 
+pub use crate::types::_destination_configuration::DestinationConfigurationBuilder;
+
+pub use crate::types::_data_configuration::DataConfigurationBuilder;
+
 pub use crate::types::_multi_agent_instruction::MultiAgentInstructionBuilder;
 
 pub use crate::types::_span_text_value::SpanTextValueBuilder;
@@ -370,5 +378,9 @@ pub use crate::types::_tool_output_configuration::ToolOutputConfigurationBuilder
 pub use crate::types::_guardrail_policy_result::GuardrailPolicyResultBuilder;
 
 pub use crate::types::_tool_override_constant_input_value::ToolOverrideConstantInputValueBuilder;
+
+pub use crate::types::_context_data_destination_configuration::ContextDataDestinationConfigurationBuilder;
+
+pub use crate::types::_data_request_fulfillment_configuration::DataRequestFulfillmentConfigurationBuilder;
 
 pub use crate::types::_span_citation::SpanCitationBuilder;

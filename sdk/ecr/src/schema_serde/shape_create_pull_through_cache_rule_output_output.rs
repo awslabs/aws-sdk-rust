@@ -69,6 +69,16 @@ static CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN: ::aws_smithy_sch
     "customRoleArn",
     6,
 );
+static CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecr.synthetic#CreatePullThroughCacheRuleOutput$upstreamRoleArn",
+        "com.amazonaws.ecr.synthetic",
+        "CreatePullThroughCacheRuleOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "upstreamRoleArn",
+    7,
+);
 static CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -78,7 +88,7 @@ static CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX: ::aws
         ),
         ::aws_smithy_schema::ShapeType::String,
         "upstreamRepositoryPrefix",
-        7,
+        8,
     );
 static CREATEPULLTHROUGHCACHERULEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -95,6 +105,7 @@ static CREATEPULLTHROUGHCACHERULEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'sta
         &CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REGISTRY,
         &CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CREDENTIAL_ARN,
         &CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN,
+        &CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN,
         &CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX,
     ],
 )
@@ -133,6 +144,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.custom_role_arn {
             ser.write_string(&CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN, val)?;
+        }
+        if let Some(ref val) = self.upstream_role_arn {
+            ser.write_string(&CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN, val)?;
         }
         if let Some(ref val) = self.upstream_repository_prefix {
             ser.write_string(&CREATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX, val)?;
@@ -204,6 +218,13 @@ impl crate::operation::create_pull_through_cache_rule::builders::CreatePullThrou
                     }
                 }
                 Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.upstream_role_arn = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

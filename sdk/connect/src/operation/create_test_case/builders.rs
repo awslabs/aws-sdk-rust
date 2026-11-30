@@ -192,6 +192,20 @@ impl CreateTestCaseFluentBuilder {
     pub fn get_initialization_data(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_initialization_data()
     }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
+    pub fn synthetic_customer_configuration(mut self, input: crate::types::SyntheticCustomerConfiguration) -> Self {
+        self.inner = self.inner.synthetic_customer_configuration(input);
+        self
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
+    pub fn set_synthetic_customer_configuration(mut self, input: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>) -> Self {
+        self.inner = self.inner.set_synthetic_customer_configuration(input);
+        self
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is <code>SAVED</code>, you can provide a partial configuration.</p>
+    pub fn get_synthetic_customer_configuration(&self) -> &::std::option::Option<crate::types::SyntheticCustomerConfiguration> {
+        self.inner.get_synthetic_customer_configuration()
+    }
     /// <p>Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.</p>
     pub fn status(mut self, input: crate::types::TestCaseStatus) -> Self {
         self.inner = self.inner.status(input);

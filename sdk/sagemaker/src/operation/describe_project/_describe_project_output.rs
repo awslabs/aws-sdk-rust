@@ -27,6 +27,10 @@ pub struct DescribeProjectOutput {
     pub last_modified_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>Information about the user who created or modified a SageMaker resource.</p>
     pub last_modified_by: ::std::option::Option<crate::types::UserContext>,
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub project_type: ::std::option::Option<crate::types::ProjectType>,
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub project_config_details: ::std::option::Option<crate::types::ProjectConfigDetails>,
     _request_id: Option<String>,
 }
 impl DescribeProjectOutput {
@@ -80,6 +84,14 @@ impl DescribeProjectOutput {
     pub fn last_modified_by(&self) -> ::std::option::Option<&crate::types::UserContext> {
         self.last_modified_by.as_ref()
     }
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub fn project_type(&self) -> ::std::option::Option<&crate::types::ProjectType> {
+        self.project_type.as_ref()
+    }
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub fn project_config_details(&self) -> ::std::option::Option<&crate::types::ProjectConfigDetails> {
+        self.project_config_details.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for DescribeProjectOutput {
     fn request_id(&self) -> Option<&str> {
@@ -109,6 +121,8 @@ pub struct DescribeProjectOutputBuilder {
     pub(crate) creation_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) last_modified_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) last_modified_by: ::std::option::Option<crate::types::UserContext>,
+    pub(crate) project_type: ::std::option::Option<crate::types::ProjectType>,
+    pub(crate) project_config_details: ::std::option::Option<crate::types::ProjectConfigDetails>,
     _request_id: Option<String>,
 }
 impl DescribeProjectOutputBuilder {
@@ -294,6 +308,34 @@ impl DescribeProjectOutputBuilder {
     pub fn get_last_modified_by(&self) -> &::std::option::Option<crate::types::UserContext> {
         &self.last_modified_by
     }
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub fn project_type(mut self, input: crate::types::ProjectType) -> Self {
+        self.project_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub fn set_project_type(mut self, input: ::std::option::Option<crate::types::ProjectType>) -> Self {
+        self.project_type = input;
+        self
+    }
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub fn get_project_type(&self) -> &::std::option::Option<crate::types::ProjectType> {
+        &self.project_type
+    }
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub fn project_config_details(mut self, input: crate::types::ProjectConfigDetails) -> Self {
+        self.project_config_details = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub fn set_project_config_details(mut self, input: ::std::option::Option<crate::types::ProjectConfigDetails>) -> Self {
+        self.project_config_details = input;
+        self
+    }
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub fn get_project_config_details(&self) -> &::std::option::Option<crate::types::ProjectConfigDetails> {
+        &self.project_config_details
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -318,6 +360,8 @@ impl DescribeProjectOutputBuilder {
             creation_time: self.creation_time,
             last_modified_time: self.last_modified_time,
             last_modified_by: self.last_modified_by,
+            project_type: self.project_type,
+            project_config_details: self.project_config_details,
             _request_id: self._request_id,
         }
     }

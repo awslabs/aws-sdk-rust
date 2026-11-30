@@ -31,6 +31,8 @@ pub struct CreateAgentRuntimeInput {
     pub filesystem_configurations: ::std::option::Option<::std::vec::Vec<crate::types::FilesystemConfiguration>>,
     /// <p>The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.</p>
     pub capacity_provider_configuration: ::std::option::Option<crate::types::CapacityProviderConfiguration>,
+    /// <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
     /// <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>The version of the runtime platform to use for the AgentCore Runtime.</p>
@@ -99,6 +101,12 @@ impl CreateAgentRuntimeInput {
     pub fn capacity_provider_configuration(&self) -> ::std::option::Option<&crate::types::CapacityProviderConfiguration> {
         self.capacity_provider_configuration.as_ref()
     }
+    /// <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.cpu_configurations.is_none()`.
+    pub fn cpu_configurations(&self) -> &[crate::types::CpuConfiguration] {
+        self.cpu_configurations.as_deref().unwrap_or_default()
+    }
     /// <p>A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
@@ -137,6 +145,7 @@ impl ::std::fmt::Debug for CreateAgentRuntimeInput {
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
         formatter.field("filesystem_configurations", &self.filesystem_configurations);
         formatter.field("capacity_provider_configuration", &self.capacity_provider_configuration);
+        formatter.field("cpu_configurations", &self.cpu_configurations);
         formatter.field("tags", &self.tags);
         formatter.field("platform_version", &self.platform_version);
         formatter.field("allowed_ports", &self.allowed_ports);
@@ -169,6 +178,7 @@ pub struct CreateAgentRuntimeInputBuilder {
     pub(crate) environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) filesystem_configurations: ::std::option::Option<::std::vec::Vec<crate::types::FilesystemConfiguration>>,
     pub(crate) capacity_provider_configuration: ::std::option::Option<crate::types::CapacityProviderConfiguration>,
+    pub(crate) cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) platform_version: ::std::option::Option<::std::string::String>,
     pub(crate) allowed_ports: ::std::option::Option<::std::vec::Vec<crate::types::AllowedPort>>,
@@ -393,6 +403,26 @@ impl CreateAgentRuntimeInputBuilder {
     pub fn get_capacity_provider_configuration(&self) -> &::std::option::Option<crate::types::CapacityProviderConfiguration> {
         &self.capacity_provider_configuration
     }
+    /// Appends an item to `cpu_configurations`.
+    ///
+    /// To override the contents of this collection use [`set_cpu_configurations`](Self::set_cpu_configurations).
+    ///
+    /// <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn cpu_configurations(mut self, input: crate::types::CpuConfiguration) -> Self {
+        let mut v = self.cpu_configurations.unwrap_or_default();
+        v.push(input);
+        self.cpu_configurations = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn set_cpu_configurations(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>) -> Self {
+        self.cpu_configurations = input;
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn get_cpu_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>> {
+        &self.cpu_configurations
+    }
     /// Adds a key-value pair to `tags`.
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
@@ -487,6 +517,7 @@ impl CreateAgentRuntimeInputBuilder {
             environment_variables: self.environment_variables,
             filesystem_configurations: self.filesystem_configurations,
             capacity_provider_configuration: self.capacity_provider_configuration,
+            cpu_configurations: self.cpu_configurations,
             tags: self.tags,
             platform_version: self.platform_version,
             allowed_ports: self.allowed_ports,
@@ -511,6 +542,7 @@ impl ::std::fmt::Debug for CreateAgentRuntimeInputBuilder {
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
         formatter.field("filesystem_configurations", &self.filesystem_configurations);
         formatter.field("capacity_provider_configuration", &self.capacity_provider_configuration);
+        formatter.field("cpu_configurations", &self.cpu_configurations);
         formatter.field("tags", &self.tags);
         formatter.field("platform_version", &self.platform_version);
         formatter.field("allowed_ports", &self.allowed_ports);

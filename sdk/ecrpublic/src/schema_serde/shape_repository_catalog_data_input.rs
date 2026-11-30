@@ -81,6 +81,23 @@ static REPOSITORYCATALOGDATAINPUT_MEMBER_USAGE_TEXT: ::aws_smithy_schema::Schema
     "usageText",
     5,
 );
+static REPOSITORYCATALOGDATAINPUT_MEMBER_CATEGORIES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#CategoryList$member", "com.amazonaws.ecrpublic", "CategoryList"),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static REPOSITORYCATALOGDATAINPUT_MEMBER_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#RepositoryCatalogDataInput$categories",
+        "com.amazonaws.ecrpublic",
+        "RepositoryCatalogDataInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "categories",
+    6,
+)
+.with_list_member(&REPOSITORYCATALOGDATAINPUT_MEMBER_CATEGORIES_MEMBER);
 static REPOSITORYCATALOGDATAINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic#RepositoryCatalogDataInput",
@@ -95,6 +112,7 @@ static REPOSITORYCATALOGDATAINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> =
         &REPOSITORYCATALOGDATAINPUT_MEMBER_LOGO_IMAGE_BLOB,
         &REPOSITORYCATALOGDATAINPUT_MEMBER_ABOUT_TEXT,
         &REPOSITORYCATALOGDATAINPUT_MEMBER_USAGE_TEXT,
+        &REPOSITORYCATALOGDATAINPUT_MEMBER_CATEGORIES,
     ],
 );
 impl crate::types::RepositoryCatalogDataInput {
@@ -144,6 +162,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Repository
         }
         if let Some(ref val) = self.usage_text {
             ser.write_string(&REPOSITORYCATALOGDATAINPUT_MEMBER_USAGE_TEXT, val)?;
+        }
+        if let Some(ref val) = self.categories {
+            ser.write_list(
+                &REPOSITORYCATALOGDATAINPUT_MEMBER_CATEGORIES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -202,6 +231,22 @@ impl crate::types::builders::RepositoryCatalogDataInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.usage_text = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.categories = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::RepositoryCategory::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

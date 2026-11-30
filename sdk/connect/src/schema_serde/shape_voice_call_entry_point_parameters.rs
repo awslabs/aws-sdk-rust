@@ -29,6 +29,29 @@ static VOICECALLENTRYPOINTPARAMETERS_MEMBER_FLOW_ID: ::aws_smithy_schema::Schema
     "FlowId",
     2,
 );
+static VOICECALLENTRYPOINTPARAMETERS_MEMBER_TRANSCRIPTION_LANGUAGE_CODES_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.connect#TranscriptionLanguageCodeList$member",
+            "com.amazonaws.connect",
+            "TranscriptionLanguageCodeList",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "member",
+        0,
+    );
+static VOICECALLENTRYPOINTPARAMETERS_MEMBER_TRANSCRIPTION_LANGUAGE_CODES: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.connect#VoiceCallEntryPointParameters$TranscriptionLanguageCodes",
+            "com.amazonaws.connect",
+            "VoiceCallEntryPointParameters",
+        ),
+        ::aws_smithy_schema::ShapeType::List,
+        "TranscriptionLanguageCodes",
+        3,
+    )
+    .with_list_member(&VOICECALLENTRYPOINTPARAMETERS_MEMBER_TRANSCRIPTION_LANGUAGE_CODES_MEMBER);
 static VOICECALLENTRYPOINTPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#VoiceCallEntryPointParameters",
@@ -40,6 +63,7 @@ static VOICECALLENTRYPOINTPARAMETERS_SCHEMA: ::aws_smithy_schema::Schema<'static
         &VOICECALLENTRYPOINTPARAMETERS_MEMBER_SOURCE_PHONE_NUMBER,
         &VOICECALLENTRYPOINTPARAMETERS_MEMBER_DESTINATION_PHONE_NUMBER,
         &VOICECALLENTRYPOINTPARAMETERS_MEMBER_FLOW_ID,
+        &VOICECALLENTRYPOINTPARAMETERS_MEMBER_TRANSCRIPTION_LANGUAGE_CODES,
     ],
 );
 impl crate::types::VoiceCallEntryPointParameters {
@@ -64,6 +88,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::VoiceCallE
         }
         if let Some(ref val) = self.flow_id {
             ser.write_string(&VOICECALLENTRYPOINTPARAMETERS_MEMBER_FLOW_ID, val)?;
+        }
+        if let Some(ref val) = self.transcription_language_codes {
+            ser.write_list(
+                &VOICECALLENTRYPOINTPARAMETERS_MEMBER_TRANSCRIPTION_LANGUAGE_CODES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -101,6 +136,13 @@ impl crate::types::builders::VoiceCallEntryPointParametersBuilder {
                         deser.read_null()?;
                     } else {
                         self.flow_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.transcription_language_codes = Some(deser.read_string_list(member)?);
                     }
                 }
                 _ => {}

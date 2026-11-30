@@ -21,6 +21,8 @@ pub use crate::types::_rule_based_matching_response::RuleBasedMatchingResponseBu
 
 pub use crate::types::_data_store_response::DataStoreResponseBuilder;
 
+pub use crate::types::_intent_filter_definition::IntentFilterDefinitionBuilder;
+
 pub use crate::types::_event_trigger_limits::EventTriggerLimitsBuilder;
 
 pub use crate::types::_integration_config::IntegrationConfigBuilder;
@@ -86,6 +88,10 @@ pub use crate::types::_range_override::RangeOverrideBuilder;
 pub use crate::types::_batch_get_calculated_attribute_for_profile_error::BatchGetCalculatedAttributeForProfileErrorBuilder;
 
 pub use crate::types::_calculated_attribute_value::CalculatedAttributeValueBuilder;
+
+pub use crate::types::_intent_result::IntentResultBuilder;
+
+pub use crate::types::_intent_error::IntentErrorBuilder;
 
 pub use crate::types::_batch_get_profile_error::BatchGetProfileErrorBuilder;
 
@@ -167,6 +173,8 @@ pub use crate::types::_event_trigger_summary_item::EventTriggerSummaryItemBuilde
 
 pub use crate::types::_identity_resolution_job::IdentityResolutionJobBuilder;
 
+pub use crate::types::_intent_type_group::IntentTypeGroupBuilder;
+
 pub use crate::types::_list_object_type_attribute_item::ListObjectTypeAttributeItemBuilder;
 
 pub use crate::types::_list_object_type_attribute_values_item::ListObjectTypeAttributeValuesItemBuilder;
@@ -213,6 +221,8 @@ pub use crate::types::_s3_exporting_config::S3ExportingConfigBuilder;
 
 pub use crate::types::_matching_rule::MatchingRuleBuilder;
 
+pub use crate::types::_intent_filter_group::IntentFilterGroupBuilder;
+
 pub use crate::types::_period::PeriodBuilder;
 
 pub use crate::types::_contact_preference::ContactPreferenceBuilder;
@@ -222,6 +232,14 @@ pub use crate::types::_recommender_schema_field::RecommenderSchemaFieldBuilder;
 pub use crate::types::_group::GroupBuilder;
 
 pub use crate::types::_sort_attribute::SortAttributeBuilder;
+
+pub use crate::types::_price_sensitivity_config::PriceSensitivityConfigBuilder;
+
+pub use crate::types::_web_session_summary_config::WebSessionSummaryConfigBuilder;
+
+pub use crate::types::_upgrade_upsell_propensity_config::UpgradeUpsellPropensityConfigBuilder;
+
+pub use crate::types::_last_search_intent_config::LastSearchIntentConfigBuilder;
 
 pub use crate::types::_object_type_key::ObjectTypeKeyBuilder;
 
@@ -249,6 +267,8 @@ pub use crate::types::_event_parameters::EventParametersBuilder;
 
 pub use crate::types::_diversity_column::DiversityColumnBuilder;
 
+pub use crate::types::_intent_type_info::IntentTypeInfoBuilder;
+
 pub use crate::types::_marketo_source_properties::MarketoSourcePropertiesBuilder;
 
 pub use crate::types::_s3_source_properties::S3SourcePropertiesBuilder;
@@ -265,9 +285,13 @@ pub use crate::types::_scheduled_trigger_properties::ScheduledTriggerPropertiesB
 
 pub use crate::types::_filter_dimension::FilterDimensionBuilder;
 
+pub use crate::types::_intent_filter_condition::IntentFilterConditionBuilder;
+
 pub use crate::types::_source_segment::SourceSegmentBuilder;
 
 pub use crate::types::_object_attribute::ObjectAttributeBuilder;
+
+pub use crate::types::_intent::IntentBuilder;
 
 pub use crate::types::_profile_attributes::ProfileAttributesBuilder;
 

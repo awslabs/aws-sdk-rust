@@ -9,6 +9,8 @@ pub struct StartContactEvaluationInput {
     pub contact_id: ::std::option::Option<::std::string::String>,
     /// <p>The unique identifier for the evaluation form.</p>
     pub evaluation_form_id: ::std::option::Option<::std::string::String>,
+    /// <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+    pub contact_participant: ::std::option::Option<crate::types::EvaluationContactParticipant>,
     /// <p>Whether automated evaluations are enabled.</p>
     pub auto_evaluation_configuration: ::std::option::Option<crate::types::AutoEvaluationConfiguration>,
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
@@ -28,6 +30,10 @@ impl StartContactEvaluationInput {
     /// <p>The unique identifier for the evaluation form.</p>
     pub fn evaluation_form_id(&self) -> ::std::option::Option<&str> {
         self.evaluation_form_id.as_deref()
+    }
+    /// <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+    pub fn contact_participant(&self) -> ::std::option::Option<&crate::types::EvaluationContactParticipant> {
+        self.contact_participant.as_ref()
     }
     /// <p>Whether automated evaluations are enabled.</p>
     pub fn auto_evaluation_configuration(&self) -> ::std::option::Option<&crate::types::AutoEvaluationConfiguration> {
@@ -56,6 +62,7 @@ pub struct StartContactEvaluationInputBuilder {
     pub(crate) instance_id: ::std::option::Option<::std::string::String>,
     pub(crate) contact_id: ::std::option::Option<::std::string::String>,
     pub(crate) evaluation_form_id: ::std::option::Option<::std::string::String>,
+    pub(crate) contact_participant: ::std::option::Option<crate::types::EvaluationContactParticipant>,
     pub(crate) auto_evaluation_configuration: ::std::option::Option<crate::types::AutoEvaluationConfiguration>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
@@ -105,6 +112,20 @@ impl StartContactEvaluationInputBuilder {
     /// <p>The unique identifier for the evaluation form.</p>
     pub fn get_evaluation_form_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.evaluation_form_id
+    }
+    /// <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+    pub fn contact_participant(mut self, input: crate::types::EvaluationContactParticipant) -> Self {
+        self.contact_participant = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+    pub fn set_contact_participant(mut self, input: ::std::option::Option<crate::types::EvaluationContactParticipant>) -> Self {
+        self.contact_participant = input;
+        self
+    }
+    /// <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+    pub fn get_contact_participant(&self) -> &::std::option::Option<crate::types::EvaluationContactParticipant> {
+        &self.contact_participant
     }
     /// <p>Whether automated evaluations are enabled.</p>
     pub fn auto_evaluation_configuration(mut self, input: crate::types::AutoEvaluationConfiguration) -> Self {
@@ -165,6 +186,7 @@ impl StartContactEvaluationInputBuilder {
             instance_id: self.instance_id,
             contact_id: self.contact_id,
             evaluation_form_id: self.evaluation_form_id,
+            contact_participant: self.contact_participant,
             auto_evaluation_configuration: self.auto_evaluation_configuration,
             client_token: self.client_token,
             tags: self.tags,

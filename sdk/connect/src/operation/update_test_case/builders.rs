@@ -178,6 +178,20 @@ impl UpdateTestCaseFluentBuilder {
     pub fn get_initialization_data(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_initialization_data()
     }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+    pub fn synthetic_customer_configuration(mut self, input: crate::types::SyntheticCustomerConfiguration) -> Self {
+        self.inner = self.inner.synthetic_customer_configuration(input);
+        self
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+    pub fn set_synthetic_customer_configuration(mut self, input: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>) -> Self {
+        self.inner = self.inner.set_synthetic_customer_configuration(input);
+        self
+    }
+    /// <p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>
+    pub fn get_synthetic_customer_configuration(&self) -> &::std::option::Option<crate::types::SyntheticCustomerConfiguration> {
+        self.inner.get_synthetic_customer_configuration()
+    }
     /// <p>The name of the test case.</p>
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.name(input.into());

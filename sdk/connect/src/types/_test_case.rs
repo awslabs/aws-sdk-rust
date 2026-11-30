@@ -16,6 +16,8 @@ pub struct TestCase {
     pub entry_point: ::std::option::Option<crate::types::TestCaseEntryPoint>,
     /// <p>Defines the test attributes for precise data representation. The value must be a valid JSON string.</p>
     pub initialization_data: ::std::option::Option<::std::string::String>,
+    /// <p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.</p>
+    pub synthetic_customer_configuration: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>,
     /// <p>The description of the test case.</p>
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>Indicates the test status as either SAVED or PUBLISHED.</p>
@@ -53,6 +55,10 @@ impl TestCase {
     /// <p>Defines the test attributes for precise data representation. The value must be a valid JSON string.</p>
     pub fn initialization_data(&self) -> ::std::option::Option<&str> {
         self.initialization_data.as_deref()
+    }
+    /// <p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.</p>
+    pub fn synthetic_customer_configuration(&self) -> ::std::option::Option<&crate::types::SyntheticCustomerConfiguration> {
+        self.synthetic_customer_configuration.as_ref()
     }
     /// <p>The description of the test case.</p>
     pub fn description(&self) -> ::std::option::Option<&str> {
@@ -96,6 +102,7 @@ pub struct TestCaseBuilder {
     pub(crate) content: ::std::option::Option<::std::string::String>,
     pub(crate) entry_point: ::std::option::Option<crate::types::TestCaseEntryPoint>,
     pub(crate) initialization_data: ::std::option::Option<::std::string::String>,
+    pub(crate) synthetic_customer_configuration: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) status: ::std::option::Option<crate::types::TestCaseStatus>,
     pub(crate) last_modified_time: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -187,6 +194,20 @@ impl TestCaseBuilder {
     /// <p>Defines the test attributes for precise data representation. The value must be a valid JSON string.</p>
     pub fn get_initialization_data(&self) -> &::std::option::Option<::std::string::String> {
         &self.initialization_data
+    }
+    /// <p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.</p>
+    pub fn synthetic_customer_configuration(mut self, input: crate::types::SyntheticCustomerConfiguration) -> Self {
+        self.synthetic_customer_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.</p>
+    pub fn set_synthetic_customer_configuration(mut self, input: ::std::option::Option<crate::types::SyntheticCustomerConfiguration>) -> Self {
+        self.synthetic_customer_configuration = input;
+        self
+    }
+    /// <p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.</p>
+    pub fn get_synthetic_customer_configuration(&self) -> &::std::option::Option<crate::types::SyntheticCustomerConfiguration> {
+        &self.synthetic_customer_configuration
     }
     /// <p>The description of the test case.</p>
     pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -287,6 +308,7 @@ impl TestCaseBuilder {
             content: self.content,
             entry_point: self.entry_point,
             initialization_data: self.initialization_data,
+            synthetic_customer_configuration: self.synthetic_customer_configuration,
             description: self.description,
             status: self.status,
             last_modified_time: self.last_modified_time,

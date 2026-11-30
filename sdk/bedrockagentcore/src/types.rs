@@ -147,6 +147,16 @@ pub use crate::types::_instrument_balance_token::InstrumentBalanceToken;
 
 pub use crate::types::_token_balance::TokenBalance;
 
+pub use crate::types::_payment_intent_checkout_details::PaymentIntentCheckoutDetails;
+
+pub use crate::types::_capture_strategy::CaptureStrategy;
+
+pub use crate::types::_payment_intent::PaymentIntent;
+
+pub use crate::types::_capture::Capture;
+
+pub use crate::types::_payment_intent_amount::PaymentIntentAmount;
+
 pub use crate::types::_session_limits::SessionLimits;
 
 pub use crate::types::_payment_session::PaymentSession;
@@ -167,9 +177,17 @@ pub use crate::types::_coinbase_cdp_token_request_input::CoinbaseCdpTokenRequest
 
 pub use crate::types::_stripe_privy_token_request_input::StripePrivyTokenRequestInput;
 
+pub use crate::types::_stripe_token_request_input::StripeTokenRequestInput;
+
+pub use crate::types::_pay_pal_token_request_input::PayPalTokenRequestInput;
+
 pub use crate::types::_coinbase_cdp_token_response_output::CoinbaseCdpTokenResponseOutput;
 
 pub use crate::types::_stripe_privy_token_response_output::StripePrivyTokenResponseOutput;
+
+pub use crate::types::_stripe_token_response_output::StripeTokenResponseOutput;
+
+pub use crate::types::_pay_pal_token_response_output::PayPalTokenResponseOutput;
 
 pub use crate::types::_programming_language::ProgrammingLanguage;
 
@@ -361,6 +379,20 @@ pub use crate::types::_embedded_crypto_wallet::EmbeddedCryptoWallet;
 
 pub use crate::types::_crypto_wallet_network::CryptoWalletNetwork;
 
+pub use crate::types::_payment_intent_amount_breakdown::PaymentIntentAmountBreakdown;
+
+pub use crate::types::_amount_mode::AmountMode;
+
+pub use crate::types::_merchant::Merchant;
+
+pub use crate::types::_buyer_approval_status::BuyerApprovalStatus;
+
+pub use crate::types::_payment_intent_status::PaymentIntentStatus;
+
+pub use crate::types::_capture_status::CaptureStatus;
+
+pub use crate::types::_payment_intent_currency::PaymentIntentCurrency;
+
 pub use crate::types::_payment_session_summary::PaymentSessionSummary;
 
 pub use crate::types::_amount::Amount;
@@ -382,6 +414,8 @@ pub use crate::types::_aws_billing_x402_payment_output::AwsBillingX402PaymentOut
 pub use crate::types::_registry_record_summary::RegistryRecordSummary;
 
 pub use crate::types::_payment_http_method_type::PaymentHttpMethodType;
+
+pub use crate::types::_pay_pal_environment_type::PayPalEnvironmentType;
 
 pub use crate::types::_input_content_block::InputContentBlock;
 
@@ -516,6 +550,8 @@ pub use crate::types::_memory_record_left_expression::MemoryRecordLeftExpression
 pub use crate::types::_memory_record_operator_type::MemoryRecordOperatorType;
 
 pub use crate::types::_memory_record_right_expression::MemoryRecordRightExpression;
+
+pub use crate::types::_payment_line_item::PaymentLineItem;
 
 pub use crate::types::_currency::Currency;
 
@@ -793,6 +829,8 @@ mod _agent_traces_config;
 
 mod _amount;
 
+mod _amount_mode;
+
 mod _automation_stream;
 
 mod _automation_stream_status;
@@ -843,7 +881,15 @@ mod _browser_session_stream;
 
 mod _browser_session_summary;
 
+mod _buyer_approval_status;
+
 mod _capacity_provider_session_status;
+
+mod _capture;
+
+mod _capture_status;
+
+mod _capture_strategy;
 
 mod _certificate;
 
@@ -1247,6 +1293,8 @@ mod _memory_record_summary;
 
 mod _memory_record_update_input;
 
+mod _merchant;
+
 mod _message_metadata;
 
 mod _metadata_value;
@@ -1291,6 +1339,12 @@ mod _operator_type;
 
 mod _output_config;
 
+mod _pay_pal_environment_type;
+
+mod _pay_pal_token_request_input;
+
+mod _pay_pal_token_response_output;
+
 mod _payload_type;
 
 mod _payment_http_method_type;
@@ -1306,6 +1360,20 @@ mod _payment_instrument_status;
 mod _payment_instrument_summary;
 
 mod _payment_instrument_type;
+
+mod _payment_intent;
+
+mod _payment_intent_amount;
+
+mod _payment_intent_amount_breakdown;
+
+mod _payment_intent_checkout_details;
+
+mod _payment_intent_currency;
+
+mod _payment_intent_status;
+
+mod _payment_line_item;
 
 mod _payment_output;
 
@@ -1432,6 +1500,10 @@ mod _stream_update;
 mod _stripe_privy_token_request_input;
 
 mod _stripe_privy_token_response_output;
+
+mod _stripe_token_request_input;
+
+mod _stripe_token_response_output;
 
 mod _system_prompt_config;
 

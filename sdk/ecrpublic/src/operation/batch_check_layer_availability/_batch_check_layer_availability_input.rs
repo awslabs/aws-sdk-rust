@@ -7,6 +7,14 @@ pub struct BatchCheckLayerAvailabilityInput {
     pub registry_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the repository that's associated with the image layers to check.</p>
     pub repository_name: ::std::option::Option<::std::string::String>,
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub repository_type: ::std::option::Option<crate::types::RepositoryType>,
     /// <p>The digests of the image layers to check.</p>
     pub layer_digests: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
@@ -18,6 +26,16 @@ impl BatchCheckLayerAvailabilityInput {
     /// <p>The name of the repository that's associated with the image layers to check.</p>
     pub fn repository_name(&self) -> ::std::option::Option<&str> {
         self.repository_name.as_deref()
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(&self) -> ::std::option::Option<&crate::types::RepositoryType> {
+        self.repository_type.as_ref()
     }
     /// <p>The digests of the image layers to check.</p>
     ///
@@ -39,6 +57,7 @@ impl BatchCheckLayerAvailabilityInput {
 pub struct BatchCheckLayerAvailabilityInputBuilder {
     pub(crate) registry_id: ::std::option::Option<::std::string::String>,
     pub(crate) repository_name: ::std::option::Option<::std::string::String>,
+    pub(crate) repository_type: ::std::option::Option<crate::types::RepositoryType>,
     pub(crate) layer_digests: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl BatchCheckLayerAvailabilityInputBuilder {
@@ -71,6 +90,38 @@ impl BatchCheckLayerAvailabilityInputBuilder {
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.repository_name
     }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.repository_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.repository_type = input;
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        &self.repository_type
+    }
     /// Appends an item to `layer_digests`.
     ///
     /// To override the contents of this collection use [`set_layer_digests`](Self::set_layer_digests).
@@ -101,6 +152,7 @@ impl BatchCheckLayerAvailabilityInputBuilder {
         ::std::result::Result::Ok(crate::operation::batch_check_layer_availability::BatchCheckLayerAvailabilityInput {
             registry_id: self.registry_id,
             repository_name: self.repository_name,
+            repository_type: self.repository_type,
             layer_digests: self.layer_digests,
         })
     }

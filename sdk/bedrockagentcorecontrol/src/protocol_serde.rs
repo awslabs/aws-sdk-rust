@@ -677,6 +677,10 @@ pub(crate) mod shape_consent_portal_summaries;
 
 pub(crate) mod shape_content;
 
+pub(crate) mod shape_cpu_configuration;
+
+pub(crate) mod shape_cpu_configurations;
+
 pub(crate) mod shape_credential_provider_configuration;
 
 pub(crate) mod shape_credential_provider_configurations;
@@ -941,6 +945,10 @@ pub(crate) mod shape_allowed_response_headers;
 
 pub(crate) mod shape_allowed_scopes_type;
 
+pub(crate) mod shape_amazon_pay_configuration_input;
+
+pub(crate) mod shape_amazon_pay_configuration_output;
+
 pub(crate) mod shape_api_key_credential_provider_item;
 
 pub(crate) mod shape_atlassian_oauth2_provider_config_input;
@@ -1161,6 +1169,10 @@ pub(crate) mod shape_online_evaluation_config_summary;
 
 pub(crate) mod shape_operating_system_configuration;
 
+pub(crate) mod shape_pay_pal_configuration_input;
+
+pub(crate) mod shape_pay_pal_configuration_output;
+
 pub(crate) mod shape_payment_connector_summary;
 
 pub(crate) mod shape_payment_credential_provider_configuration;
@@ -1238,6 +1250,10 @@ pub(crate) mod shape_slack_oauth2_provider_config_input;
 pub(crate) mod shape_slack_oauth2_provider_config_output;
 
 pub(crate) mod shape_stream_delivery_resource;
+
+pub(crate) mod shape_stripe_configuration_input;
+
+pub(crate) mod shape_stripe_configuration_output;
 
 pub(crate) mod shape_stripe_privy_configuration_input;
 

@@ -150,6 +150,20 @@ impl StartContactEvaluationFluentBuilder {
     pub fn get_evaluation_form_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_evaluation_form_id()
     }
+    /// <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+    pub fn contact_participant(mut self, input: crate::types::EvaluationContactParticipant) -> Self {
+        self.inner = self.inner.contact_participant(input);
+        self
+    }
+    /// <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+    pub fn set_contact_participant(mut self, input: ::std::option::Option<crate::types::EvaluationContactParticipant>) -> Self {
+        self.inner = self.inner.set_contact_participant(input);
+        self
+    }
+    /// <p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>
+    pub fn get_contact_participant(&self) -> &::std::option::Option<crate::types::EvaluationContactParticipant> {
+        self.inner.get_contact_participant()
+    }
     /// <p>Whether automated evaluations are enabled.</p>
     pub fn auto_evaluation_configuration(mut self, input: crate::types::AutoEvaluationConfiguration) -> Self {
         self.inner = self.inner.auto_evaluation_configuration(input);

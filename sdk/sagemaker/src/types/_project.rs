@@ -30,6 +30,10 @@ pub struct Project {
     pub last_modified_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>Information about the user who created or modified a SageMaker resource.</p>
     pub last_modified_by: ::std::option::Option<crate::types::UserContext>,
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub project_type: ::std::option::Option<crate::types::ProjectType>,
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub project_config_details: ::std::option::Option<crate::types::ProjectConfigDetails>,
 }
 impl Project {
     /// <p>The Amazon Resource Name (ARN) of the project.</p>
@@ -88,6 +92,14 @@ impl Project {
     pub fn last_modified_by(&self) -> ::std::option::Option<&crate::types::UserContext> {
         self.last_modified_by.as_ref()
     }
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub fn project_type(&self) -> ::std::option::Option<&crate::types::ProjectType> {
+        self.project_type.as_ref()
+    }
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub fn project_config_details(&self) -> ::std::option::Option<&crate::types::ProjectConfigDetails> {
+        self.project_config_details.as_ref()
+    }
 }
 impl Project {
     /// Creates a new builder-style object to manufacture [`Project`](crate::types::Project).
@@ -113,6 +125,8 @@ pub struct ProjectBuilder {
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     pub(crate) last_modified_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) last_modified_by: ::std::option::Option<crate::types::UserContext>,
+    pub(crate) project_type: ::std::option::Option<crate::types::ProjectType>,
+    pub(crate) project_config_details: ::std::option::Option<crate::types::ProjectConfigDetails>,
 }
 impl ProjectBuilder {
     /// <p>The Amazon Resource Name (ARN) of the project.</p>
@@ -312,6 +326,34 @@ impl ProjectBuilder {
     pub fn get_last_modified_by(&self) -> &::std::option::Option<crate::types::UserContext> {
         &self.last_modified_by
     }
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub fn project_type(mut self, input: crate::types::ProjectType) -> Self {
+        self.project_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub fn set_project_type(mut self, input: ::std::option::Option<crate::types::ProjectType>) -> Self {
+        self.project_type = input;
+        self
+    }
+    /// <p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>
+    pub fn get_project_type(&self) -> &::std::option::Option<crate::types::ProjectType> {
+        &self.project_type
+    }
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub fn project_config_details(mut self, input: crate::types::ProjectConfigDetails) -> Self {
+        self.project_config_details = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub fn set_project_config_details(mut self, input: ::std::option::Option<crate::types::ProjectConfigDetails>) -> Self {
+        self.project_config_details = input;
+        self
+    }
+    /// <p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>
+    pub fn get_project_config_details(&self) -> &::std::option::Option<crate::types::ProjectConfigDetails> {
+        &self.project_config_details
+    }
     /// Consumes the builder and constructs a [`Project`](crate::types::Project).
     pub fn build(self) -> crate::types::Project {
         crate::types::Project {
@@ -328,6 +370,8 @@ impl ProjectBuilder {
             tags: self.tags,
             last_modified_time: self.last_modified_time,
             last_modified_by: self.last_modified_by,
+            project_type: self.project_type,
+            project_config_details: self.project_config_details,
         }
     }
 }

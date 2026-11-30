@@ -3,6 +3,8 @@ pub(crate) mod shape_accelerator_partition_config;
 
 pub(crate) mod shape_accelerator_partition_layout;
 
+pub(crate) mod shape_access_control_configuration;
+
 pub(crate) mod shape_action_source;
 
 pub(crate) mod shape_action_summary;
@@ -10,6 +12,10 @@ pub(crate) mod shape_action_summary;
 pub(crate) mod shape_add_association_input_input;
 
 pub(crate) mod shape_add_association_output_output;
+
+pub(crate) mod shape_add_candidate_input_input;
+
+pub(crate) mod shape_add_candidate_output_output;
 
 pub(crate) mod shape_add_cluster_node_specification;
 
@@ -273,6 +279,8 @@ pub(crate) mod shape_bedrock_custom_model_metadata;
 
 pub(crate) mod shape_bedrock_model_import_metadata;
 
+pub(crate) mod shape_bedrock_model_source;
+
 pub(crate) mod shape_bedrock_provisioned_model_throughput_metadata;
 
 pub(crate) mod shape_best_objective_not_improving;
@@ -464,6 +472,8 @@ pub(crate) mod shape_cluster_spot_options;
 pub(crate) mod shape_cluster_summary;
 
 pub(crate) mod shape_cluster_tiered_storage_config;
+
+pub(crate) mod shape_code_commit_config;
 
 pub(crate) mod shape_code_editor_app_image_config;
 
@@ -679,6 +689,10 @@ pub(crate) mod shape_create_labeling_job_input_input;
 
 pub(crate) mod shape_create_labeling_job_output_output;
 
+pub(crate) mod shape_create_leaderboard_input_input;
+
+pub(crate) mod shape_create_leaderboard_output_output;
+
 pub(crate) mod shape_create_mlflow_app_input_input;
 
 pub(crate) mod shape_create_mlflow_app_output_output;
@@ -704,6 +718,10 @@ pub(crate) mod shape_create_model_explainability_job_definition_input_input;
 pub(crate) mod shape_create_model_explainability_job_definition_output_output;
 
 pub(crate) mod shape_create_model_input_input;
+
+pub(crate) mod shape_create_model_monitor_config_input_input;
+
+pub(crate) mod shape_create_model_monitor_config_output_output;
 
 pub(crate) mod shape_create_model_output_output;
 
@@ -899,6 +917,10 @@ pub(crate) mod shape_delete_association_input_input;
 
 pub(crate) mod shape_delete_association_output_output;
 
+pub(crate) mod shape_delete_candidate_input_input;
+
+pub(crate) mod shape_delete_candidate_output_output;
+
 pub(crate) mod shape_delete_cluster_extension_input_input;
 
 pub(crate) mod shape_delete_cluster_extension_output_output;
@@ -1019,6 +1041,10 @@ pub(crate) mod shape_delete_job_input_input;
 
 pub(crate) mod shape_delete_job_output_output;
 
+pub(crate) mod shape_delete_leaderboard_input_input;
+
+pub(crate) mod shape_delete_leaderboard_output_output;
+
 pub(crate) mod shape_delete_mlflow_app_input_input;
 
 pub(crate) mod shape_delete_mlflow_app_output_output;
@@ -1040,6 +1066,10 @@ pub(crate) mod shape_delete_model_explainability_job_definition_input_input;
 pub(crate) mod shape_delete_model_explainability_job_definition_output_output;
 
 pub(crate) mod shape_delete_model_input_input;
+
+pub(crate) mod shape_delete_model_monitor_config_input_input;
+
+pub(crate) mod shape_delete_model_monitor_config_output_output;
 
 pub(crate) mod shape_delete_model_output_output;
 
@@ -1607,6 +1637,10 @@ pub(crate) mod shape_environment_parameter_ranges;
 
 pub(crate) mod shape_error_info;
 
+pub(crate) mod shape_eval_criteria_config;
+
+pub(crate) mod shape_evaluation_config;
+
 pub(crate) mod shape_event_details;
 
 pub(crate) mod shape_event_metadata;
@@ -1679,6 +1713,10 @@ pub(crate) mod shape_for_each_step_metadata;
 
 pub(crate) mod shape_generative_ai_settings;
 
+pub(crate) mod shape_get_candidate_input_input;
+
+pub(crate) mod shape_get_candidate_output_output;
+
 pub(crate) mod shape_get_capacity_reservation_usage_input_input;
 
 pub(crate) mod shape_get_capacity_reservation_usage_output_output;
@@ -1691,9 +1729,21 @@ pub(crate) mod shape_get_endpoint_policy_input_input;
 
 pub(crate) mod shape_get_endpoint_policy_output_output;
 
+pub(crate) mod shape_get_leaderboard_input_input;
+
+pub(crate) mod shape_get_leaderboard_output_output;
+
 pub(crate) mod shape_get_lineage_group_policy_input_input;
 
 pub(crate) mod shape_get_lineage_group_policy_output_output;
+
+pub(crate) mod shape_get_model_monitor_config_input_input;
+
+pub(crate) mod shape_get_model_monitor_config_output_output;
+
+pub(crate) mod shape_get_model_monitor_execution_input_input;
+
+pub(crate) mod shape_get_model_monitor_execution_output_output;
 
 pub(crate) mod shape_get_model_package_group_policy_input_input;
 
@@ -1959,6 +2009,26 @@ pub(crate) mod shape_lambda_step_metadata;
 
 pub(crate) mod shape_last_update_status;
 
+pub(crate) mod shape_leaderboard_candidate_config;
+
+pub(crate) mod shape_leaderboard_candidate_dimension;
+
+pub(crate) mod shape_leaderboard_candidate_evaluation_result;
+
+pub(crate) mod shape_leaderboard_candidate_filters;
+
+pub(crate) mod shape_leaderboard_candidate_summary;
+
+pub(crate) mod shape_leaderboard_customer_model_config;
+
+pub(crate) mod shape_leaderboard_evaluation_result;
+
+pub(crate) mod shape_leaderboard_required_metric;
+
+pub(crate) mod shape_leaderboard_sort_metric;
+
+pub(crate) mod shape_leaderboard_summary;
+
 pub(crate) mod shape_lineage_group_summary;
 
 pub(crate) mod shape_lineage_metadata;
@@ -2010,6 +2080,10 @@ pub(crate) mod shape_list_auto_ml_jobs_output_output;
 pub(crate) mod shape_list_candidates_for_auto_ml_job_input_input;
 
 pub(crate) mod shape_list_candidates_for_auto_ml_job_output_output;
+
+pub(crate) mod shape_list_candidates_input_input;
+
+pub(crate) mod shape_list_candidates_output_output;
 
 pub(crate) mod shape_list_capacity_reservations_input_input;
 
@@ -2175,6 +2249,10 @@ pub(crate) mod shape_list_labeling_jobs_input_input;
 
 pub(crate) mod shape_list_labeling_jobs_output_output;
 
+pub(crate) mod shape_list_leaderboards_input_input;
+
+pub(crate) mod shape_list_leaderboards_output_output;
+
 pub(crate) mod shape_list_lineage_groups_input_input;
 
 pub(crate) mod shape_list_lineage_groups_output_output;
@@ -2210,6 +2288,14 @@ pub(crate) mod shape_list_model_explainability_job_definitions_output_output;
 pub(crate) mod shape_list_model_metadata_input_input;
 
 pub(crate) mod shape_list_model_metadata_output_output;
+
+pub(crate) mod shape_list_model_monitor_configs_input_input;
+
+pub(crate) mod shape_list_model_monitor_configs_output_output;
+
+pub(crate) mod shape_list_model_monitor_executions_input_input;
+
+pub(crate) mod shape_list_model_monitor_executions_output_output;
 
 pub(crate) mod shape_list_model_package_groups_input_input;
 
@@ -2459,6 +2545,18 @@ pub(crate) mod shape_model_metadata_summary;
 
 pub(crate) mod shape_model_metrics;
 
+pub(crate) mod shape_model_monitor_config_summary;
+
+pub(crate) mod shape_model_monitor_execution_summary;
+
+pub(crate) mod shape_model_monitor_sampling;
+
+pub(crate) mod shape_model_monitor_schedule_config;
+
+pub(crate) mod shape_model_monitor_scorer_stat;
+
+pub(crate) mod shape_model_monitor_target;
+
 pub(crate) mod shape_model_package;
 
 pub(crate) mod shape_model_package_config;
@@ -2556,6 +2654,8 @@ pub(crate) mod shape_monitoring_schedule;
 pub(crate) mod shape_monitoring_schedule_config;
 
 pub(crate) mod shape_monitoring_schedule_summary;
+
+pub(crate) mod shape_monitoring_source;
 
 pub(crate) mod shape_monitoring_statistics_resource;
 
@@ -2745,6 +2845,10 @@ pub(crate) mod shape_profiler_rule_evaluation_status;
 
 pub(crate) mod shape_project;
 
+pub(crate) mod shape_project_config;
+
+pub(crate) mod shape_project_config_details;
+
 pub(crate) mod shape_project_summary;
 
 pub(crate) mod shape_property_name_query;
@@ -2829,6 +2933,8 @@ pub(crate) mod shape_rendering_error;
 
 pub(crate) mod shape_repository_auth_config;
 
+pub(crate) mod shape_repository_config;
+
 pub(crate) mod shape_reserved_capacity_offering;
 
 pub(crate) mod shape_reserved_capacity_summary;
@@ -2890,6 +2996,8 @@ pub(crate) mod shape_s3_model_data_source;
 pub(crate) mod shape_s3_presign;
 
 pub(crate) mod shape_s3_storage_config;
+
+pub(crate) mod shape_sage_maker_endpoint_source;
 
 pub(crate) mod shape_scaling_policy;
 
@@ -3139,6 +3247,8 @@ pub(crate) mod shape_time_series_transformations;
 
 pub(crate) mod shape_total_hits;
 
+pub(crate) mod shape_tracing_config;
+
 pub(crate) mod shape_tracking_server_summary;
 
 pub(crate) mod shape_traffic_pattern;
@@ -3373,6 +3483,10 @@ pub(crate) mod shape_update_model_card_input_input;
 
 pub(crate) mod shape_update_model_card_output_output;
 
+pub(crate) mod shape_update_model_monitor_config_input_input;
+
+pub(crate) mod shape_update_model_monitor_config_output_output;
+
 pub(crate) mod shape_update_model_package_input_input;
 
 pub(crate) mod shape_update_model_package_output_output;
@@ -3456,6 +3570,8 @@ pub(crate) mod shape_variant_property;
 pub(crate) mod shape_vector_config;
 
 pub(crate) mod shape_vertex;
+
+pub(crate) mod shape_vertex_source;
 
 pub(crate) mod shape_visibility_conditions;
 

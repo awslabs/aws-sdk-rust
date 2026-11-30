@@ -40,6 +40,22 @@ static REGISTRY_MEMBER_ALIASES: ::aws_smithy_schema::Schema<'static> = ::aws_smi
     4,
 )
 .with_list_member(&REGISTRY_MEMBER_ALIASES_MEMBER);
+static REGISTRY_MEMBER_PREMIUM_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Registry$premiumStatus", "com.amazonaws.ecrpublic", "Registry"),
+    ::aws_smithy_schema::ShapeType::String,
+    "premiumStatus",
+    5,
+);
+static REGISTRY_MEMBER_PREMIUM_REGISTRY_URI: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#Registry$premiumRegistryUri",
+        "com.amazonaws.ecrpublic",
+        "Registry",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "premiumRegistryUri",
+    6,
+);
 static REGISTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Registry", "com.amazonaws.ecrpublic", "Registry"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -49,6 +65,8 @@ static REGISTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sche
         &REGISTRY_MEMBER_REGISTRY_URI,
         &REGISTRY_MEMBER_VERIFIED,
         &REGISTRY_MEMBER_ALIASES,
+        &REGISTRY_MEMBER_PREMIUM_STATUS,
+        &REGISTRY_MEMBER_PREMIUM_REGISTRY_URI,
     ],
 );
 impl crate::types::Registry {
@@ -91,6 +109,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Registry {
                 Ok(())
             })?;
         }
+        if let Some(ref val) = self.premium_status {
+            ser.write_string(&REGISTRY_MEMBER_PREMIUM_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.premium_registry_uri {
+            ser.write_string(&REGISTRY_MEMBER_PREMIUM_REGISTRY_URI, val)?;
+        }
         Ok(())
     }
 }
@@ -129,6 +153,20 @@ impl crate::types::builders::RegistryBuilder {
                         })?;
                         container
                     });
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.premium_status = Some(crate::types::RegistryPremiumStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.premium_registry_uri = Some(deser.read_string(member)?);
+                    }
                 }
                 _ => {}
             }

@@ -10,9 +10,9 @@ pub struct S3BucketMountConfiguration {
     pub mount_path: ::std::string::String,
     /// <p>The key prefix to mount. Only objects under this prefix are visible at the mount path. To give each session its own prefix, include <code>{runtimeSessionId}</code> (for example, <code>data/{runtimeSessionId}/</code>). If you omit the prefix, the whole bucket is mounted.</p>
     pub prefix: ::std::option::Option<::std::string::String>,
-    /// <p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
     pub s3_bucket_owner: ::std::option::Option<::std::string::String>,
-    /// <p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
     pub s3_bucket_region: ::std::option::Option<::std::string::String>,
 }
 impl S3BucketMountConfiguration {
@@ -30,11 +30,11 @@ impl S3BucketMountConfiguration {
     pub fn prefix(&self) -> ::std::option::Option<&str> {
         self.prefix.as_deref()
     }
-    /// <p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
     pub fn s3_bucket_owner(&self) -> ::std::option::Option<&str> {
         self.s3_bucket_owner.as_deref()
     }
-    /// <p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
     pub fn s3_bucket_region(&self) -> ::std::option::Option<&str> {
         self.s3_bucket_region.as_deref()
     }
@@ -101,31 +101,31 @@ impl S3BucketMountConfigurationBuilder {
     pub fn get_prefix(&self) -> &::std::option::Option<::std::string::String> {
         &self.prefix
     }
-    /// <p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
     pub fn s3_bucket_owner(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.s3_bucket_owner = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
     pub fn set_s3_bucket_owner(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.s3_bucket_owner = input;
         self
     }
-    /// <p>The AWS account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.</p>
     pub fn get_s3_bucket_owner(&self) -> &::std::option::Option<::std::string::String> {
         &self.s3_bucket_owner
     }
-    /// <p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
     pub fn s3_bucket_region(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.s3_bucket_region = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
     pub fn set_s3_bucket_region(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.s3_bucket_region = input;
         self
     }
-    /// <p>The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
+    /// <p>The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.</p>
     pub fn get_s3_bucket_region(&self) -> &::std::option::Option<::std::string::String> {
         &self.s3_bucket_region
     }

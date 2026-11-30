@@ -15,6 +15,7 @@
 ///     Visibility::All => { /* ... */ },
 ///     Visibility::Assigned => { /* ... */ },
 ///     Visibility::None => { /* ... */ },
+///     Visibility::Public => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -49,6 +50,8 @@ pub enum Visibility {
     Assigned,
     #[allow(missing_docs)] // documentation missing in model
     None,
+    #[allow(missing_docs)] // documentation missing in model
+    Public,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -59,6 +62,7 @@ impl ::std::convert::From<&str> for Visibility {
             "ALL" => Visibility::All,
             "ASSIGNED" => Visibility::Assigned,
             "NONE" => Visibility::None,
+            "PUBLIC" => Visibility::Public,
             other => Visibility::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -77,12 +81,13 @@ impl Visibility {
             Visibility::All => "ALL",
             Visibility::Assigned => "ASSIGNED",
             Visibility::None => "NONE",
+            Visibility::Public => "PUBLIC",
             Visibility::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ALL", "ASSIGNED", "NONE"]
+        &["ALL", "ASSIGNED", "NONE", "PUBLIC"]
     }
 }
 impl ::std::convert::AsRef<str> for Visibility {
@@ -108,6 +113,7 @@ impl ::std::fmt::Display for Visibility {
             Visibility::All => write!(f, "ALL"),
             Visibility::Assigned => write!(f, "ASSIGNED"),
             Visibility::None => write!(f, "NONE"),
+            Visibility::Public => write!(f, "PUBLIC"),
             Visibility::Unknown(value) => write!(f, "{value}"),
         }
     }

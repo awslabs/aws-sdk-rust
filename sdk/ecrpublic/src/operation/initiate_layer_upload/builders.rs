@@ -139,4 +139,36 @@ impl InitiateLayerUploadFluentBuilder {
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_repository_name()
     }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.inner = self.inner.repository_type(input);
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.inner = self.inner.set_repository_type(input);
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        self.inner.get_repository_type()
+    }
 }

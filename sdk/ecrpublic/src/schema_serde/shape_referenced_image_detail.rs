@@ -49,6 +49,26 @@ static REFERENCEDIMAGEDETAIL_MEMBER_ARTIFACT_MEDIA_TYPE: ::aws_smithy_schema::Sc
     "artifactMediaType",
     4,
 );
+static REFERENCEDIMAGEDETAIL_MEMBER_IMAGE_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#ReferencedImageDetail$imageStatus",
+        "com.amazonaws.ecrpublic",
+        "ReferencedImageDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "imageStatus",
+    5,
+);
+static REFERENCEDIMAGEDETAIL_MEMBER_SCHEDULED_DELETION_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#ReferencedImageDetail$scheduledDeletionAt",
+        "com.amazonaws.ecrpublic",
+        "ReferencedImageDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "scheduledDeletionAt",
+    6,
+);
 static REFERENCEDIMAGEDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic#ReferencedImageDetail",
@@ -62,6 +82,8 @@ static REFERENCEDIMAGEDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         &REFERENCEDIMAGEDETAIL_MEMBER_IMAGE_PUSHED_AT,
         &REFERENCEDIMAGEDETAIL_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE,
         &REFERENCEDIMAGEDETAIL_MEMBER_ARTIFACT_MEDIA_TYPE,
+        &REFERENCEDIMAGEDETAIL_MEMBER_IMAGE_STATUS,
+        &REFERENCEDIMAGEDETAIL_MEMBER_SCHEDULED_DELETION_AT,
     ],
 );
 impl crate::types::ReferencedImageDetail {
@@ -92,6 +114,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Referenced
         }
         if let Some(ref val) = self.artifact_media_type {
             ser.write_string(&REFERENCEDIMAGEDETAIL_MEMBER_ARTIFACT_MEDIA_TYPE, val)?;
+        }
+        if let Some(ref val) = self.image_status {
+            ser.write_string(&REFERENCEDIMAGEDETAIL_MEMBER_IMAGE_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.scheduled_deletion_at {
+            ser.write_timestamp(&REFERENCEDIMAGEDETAIL_MEMBER_SCHEDULED_DELETION_AT, val)?;
         }
         Ok(())
     }
@@ -143,6 +171,20 @@ impl crate::types::builders::ReferencedImageDetailBuilder {
                         deser.read_null()?;
                     } else {
                         self.artifact_media_type = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.image_status = Some(crate::types::ImageStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.scheduled_deletion_at = Some(deser.read_timestamp(member)?);
                     }
                 }
                 _ => {}

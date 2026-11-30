@@ -14,6 +14,8 @@ pub struct Repository {
     pub repository_uri: ::std::option::Option<::std::string::String>,
     /// <p>The date and time, in JavaScript date format, when the repository was created.</p>
     pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The repositories that are associated with this repository.</p>
+    pub associated_repositories: ::std::option::Option<::std::vec::Vec<crate::types::AssociatedRepository>>,
 }
 impl Repository {
     /// <p>The Amazon Resource Name (ARN) that identifies the repository. The ARN contains the <code>arn:aws:ecr</code> namespace, followed by the region of the repository, Amazon Web Services account ID of the repository owner, repository namespace, and repository name. For example, <code>arn:aws:ecr:region:012345678910:repository/test</code>.</p>
@@ -36,6 +38,12 @@ impl Repository {
     pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.created_at.as_ref()
     }
+    /// <p>The repositories that are associated with this repository.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.associated_repositories.is_none()`.
+    pub fn associated_repositories(&self) -> &[crate::types::AssociatedRepository] {
+        self.associated_repositories.as_deref().unwrap_or_default()
+    }
 }
 impl Repository {
     /// Creates a new builder-style object to manufacture [`Repository`](crate::types::Repository).
@@ -53,6 +61,7 @@ pub struct RepositoryBuilder {
     pub(crate) repository_name: ::std::option::Option<::std::string::String>,
     pub(crate) repository_uri: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) associated_repositories: ::std::option::Option<::std::vec::Vec<crate::types::AssociatedRepository>>,
 }
 impl RepositoryBuilder {
     /// <p>The Amazon Resource Name (ARN) that identifies the repository. The ARN contains the <code>arn:aws:ecr</code> namespace, followed by the region of the repository, Amazon Web Services account ID of the repository owner, repository namespace, and repository name. For example, <code>arn:aws:ecr:region:012345678910:repository/test</code>.</p>
@@ -125,6 +134,26 @@ impl RepositoryBuilder {
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
+    /// Appends an item to `associated_repositories`.
+    ///
+    /// To override the contents of this collection use [`set_associated_repositories`](Self::set_associated_repositories).
+    ///
+    /// <p>The repositories that are associated with this repository.</p>
+    pub fn associated_repositories(mut self, input: crate::types::AssociatedRepository) -> Self {
+        let mut v = self.associated_repositories.unwrap_or_default();
+        v.push(input);
+        self.associated_repositories = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The repositories that are associated with this repository.</p>
+    pub fn set_associated_repositories(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::AssociatedRepository>>) -> Self {
+        self.associated_repositories = input;
+        self
+    }
+    /// <p>The repositories that are associated with this repository.</p>
+    pub fn get_associated_repositories(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AssociatedRepository>> {
+        &self.associated_repositories
+    }
     /// Consumes the builder and constructs a [`Repository`](crate::types::Repository).
     pub fn build(self) -> crate::types::Repository {
         crate::types::Repository {
@@ -133,6 +162,7 @@ impl RepositoryBuilder {
             repository_name: self.repository_name,
             repository_uri: self.repository_uri,
             created_at: self.created_at,
+            associated_repositories: self.associated_repositories,
         }
     }
 }

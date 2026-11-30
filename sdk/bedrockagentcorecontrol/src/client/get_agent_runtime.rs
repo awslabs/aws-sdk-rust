@@ -31,6 +31,7 @@ impl super::Client {
     ///   - [`platform_version(Option<String>)`](crate::operation::get_agent_runtime::GetAgentRuntimeOutput::platform_version): <p>The version of the runtime platform used by the AgentCore Runtime.</p>
     ///   - [`allowed_ports(Option<Vec::<AllowedPort>>)`](crate::operation::get_agent_runtime::GetAgentRuntimeOutput::allowed_ports): <p>The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL.</p>
     ///   - [`resource_configurations(Option<Vec::<ResourceConfiguration>>)`](crate::operation::get_agent_runtime::GetAgentRuntimeOutput::resource_configurations): <p>The resource configurations for the AgentCore Runtime.</p>
+    ///   - [`cpu_configurations(Option<Vec::<CpuConfiguration>>)`](crate::operation::get_agent_runtime::GetAgentRuntimeOutput::cpu_configurations): <p>The CPU configurations for the AgentCore Runtime.</p>
     /// - On failure, responds with [`SdkError<GetAgentRuntimeError>`](crate::operation::get_agent_runtime::GetAgentRuntimeError)
     pub fn get_agent_runtime(&self) -> crate::operation::get_agent_runtime::builders::GetAgentRuntimeFluentBuilder {
         crate::operation::get_agent_runtime::builders::GetAgentRuntimeFluentBuilder::new(self.handle.clone())

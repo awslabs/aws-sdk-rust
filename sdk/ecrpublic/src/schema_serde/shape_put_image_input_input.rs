@@ -19,6 +19,16 @@ static PUTIMAGEINPUT_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Schema<'static
     "repositoryName",
     1,
 );
+static PUTIMAGEINPUT_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#PutImageInput$repositoryType",
+        "com.amazonaws.ecrpublic.synthetic",
+        "PutImageInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static PUTIMAGEINPUT_MEMBER_IMAGE_MANIFEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic.synthetic#PutImageInput$imageManifest",
@@ -27,7 +37,7 @@ static PUTIMAGEINPUT_MEMBER_IMAGE_MANIFEST: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::String,
     "imageManifest",
-    2,
+    3,
 );
 static PUTIMAGEINPUT_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -37,7 +47,7 @@ static PUTIMAGEINPUT_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "imageManifestMediaType",
-    3,
+    4,
 );
 static PUTIMAGEINPUT_MEMBER_IMAGE_TAG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -47,7 +57,7 @@ static PUTIMAGEINPUT_MEMBER_IMAGE_TAG: ::aws_smithy_schema::Schema<'static> = ::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "imageTag",
-    4,
+    5,
 );
 static PUTIMAGEINPUT_MEMBER_IMAGE_DIGEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static PUTIMAGEINPUT_MEMBER_IMAGE_DIGEST: ::aws_smithy_schema::Schema<'static> =
     ),
     ::aws_smithy_schema::ShapeType::String,
     "imageDigest",
-    5,
+    6,
 );
 static PUTIMAGEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -69,6 +79,7 @@ static PUTIMAGEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
     &[
         &PUTIMAGEINPUT_MEMBER_REGISTRY_ID,
         &PUTIMAGEINPUT_MEMBER_REPOSITORY_NAME,
+        &PUTIMAGEINPUT_MEMBER_REPOSITORY_TYPE,
         &PUTIMAGEINPUT_MEMBER_IMAGE_MANIFEST,
         &PUTIMAGEINPUT_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE,
         &PUTIMAGEINPUT_MEMBER_IMAGE_TAG,
@@ -96,6 +107,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::put_im
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&PUTIMAGEINPUT_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&PUTIMAGEINPUT_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.image_manifest {
             ser.write_string(&PUTIMAGEINPUT_MEMBER_IMAGE_MANIFEST, val)?;
@@ -144,24 +158,31 @@ impl crate::operation::put_image::builders::PutImageInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_manifest = Some(deser.read_string(member)?);
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_manifest_media_type = Some(deser.read_string(member)?);
+                        self.image_manifest = Some(deser.read_string(member)?);
                     }
                 }
                 Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_tag = Some(deser.read_string(member)?);
+                        self.image_manifest_media_type = Some(deser.read_string(member)?);
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.image_tag = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

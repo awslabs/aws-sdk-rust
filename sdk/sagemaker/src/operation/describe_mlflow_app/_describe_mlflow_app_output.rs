@@ -15,6 +15,8 @@ pub struct DescribeMlflowAppOutput {
     pub role_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. This field is absent if the MLflow App is not encrypted with a customer-managed key.</p>
     pub kms_key_id: ::std::option::Option<::std::string::String>,
+    /// <p>Contains the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the ARN of the Platform Admin.</p>
+    pub access_control_configuration: ::std::option::Option<crate::types::AccessControlConfiguration>,
     /// <p>The current creation status of the described MLflow App.</p>
     pub status: ::std::option::Option<crate::types::MlflowAppStatus>,
     /// <p>Whether automatic registration of new MLflow models to the SageMaker Model Registry is enabled.</p>
@@ -61,6 +63,10 @@ impl DescribeMlflowAppOutput {
     /// <p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. This field is absent if the MLflow App is not encrypted with a customer-managed key.</p>
     pub fn kms_key_id(&self) -> ::std::option::Option<&str> {
         self.kms_key_id.as_deref()
+    }
+    /// <p>Contains the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the ARN of the Platform Admin.</p>
+    pub fn access_control_configuration(&self) -> ::std::option::Option<&crate::types::AccessControlConfiguration> {
+        self.access_control_configuration.as_ref()
     }
     /// <p>The current creation status of the described MLflow App.</p>
     pub fn status(&self) -> ::std::option::Option<&crate::types::MlflowAppStatus> {
@@ -127,6 +133,7 @@ pub struct DescribeMlflowAppOutputBuilder {
     pub(crate) mlflow_version: ::std::option::Option<::std::string::String>,
     pub(crate) role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) kms_key_id: ::std::option::Option<::std::string::String>,
+    pub(crate) access_control_configuration: ::std::option::Option<crate::types::AccessControlConfiguration>,
     pub(crate) status: ::std::option::Option<crate::types::MlflowAppStatus>,
     pub(crate) model_registration_mode: ::std::option::Option<crate::types::ModelRegistrationMode>,
     pub(crate) account_default_status: ::std::option::Option<crate::types::AccountDefaultStatus>,
@@ -223,6 +230,20 @@ impl DescribeMlflowAppOutputBuilder {
     /// <p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. This field is absent if the MLflow App is not encrypted with a customer-managed key.</p>
     pub fn get_kms_key_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.kms_key_id
+    }
+    /// <p>Contains the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the ARN of the Platform Admin.</p>
+    pub fn access_control_configuration(mut self, input: crate::types::AccessControlConfiguration) -> Self {
+        self.access_control_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Contains the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the ARN of the Platform Admin.</p>
+    pub fn set_access_control_configuration(mut self, input: ::std::option::Option<crate::types::AccessControlConfiguration>) -> Self {
+        self.access_control_configuration = input;
+        self
+    }
+    /// <p>Contains the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the ARN of the Platform Admin.</p>
+    pub fn get_access_control_configuration(&self) -> &::std::option::Option<crate::types::AccessControlConfiguration> {
+        &self.access_control_configuration
     }
     /// <p>The current creation status of the described MLflow App.</p>
     pub fn status(mut self, input: crate::types::MlflowAppStatus) -> Self {
@@ -388,6 +409,7 @@ impl DescribeMlflowAppOutputBuilder {
             mlflow_version: self.mlflow_version,
             role_arn: self.role_arn,
             kms_key_id: self.kms_key_id,
+            access_control_configuration: self.access_control_configuration,
             status: self.status,
             model_registration_mode: self.model_registration_mode,
             account_default_status: self.account_default_status,

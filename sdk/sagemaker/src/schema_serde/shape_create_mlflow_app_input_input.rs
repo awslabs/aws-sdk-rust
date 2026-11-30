@@ -39,6 +39,16 @@ static CREATEMLFLOWAPPINPUT_MEMBER_KMS_KEY_ID: ::aws_smithy_schema::Schema<'stat
     "KmsKeyId",
     3,
 );
+static CREATEMLFLOWAPPINPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#CreateMlflowAppInput$AccessControlConfiguration",
+        "com.amazonaws.sagemaker.synthetic",
+        "CreateMlflowAppInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "AccessControlConfiguration",
+    4,
+);
 static CREATEMLFLOWAPPINPUT_MEMBER_MODEL_REGISTRATION_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#CreateMlflowAppInput$ModelRegistrationMode",
@@ -47,7 +57,7 @@ static CREATEMLFLOWAPPINPUT_MEMBER_MODEL_REGISTRATION_MODE: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ModelRegistrationMode",
-    4,
+    5,
 );
 static CREATEMLFLOWAPPINPUT_MEMBER_WEEKLY_MAINTENANCE_WINDOW_START: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static CREATEMLFLOWAPPINPUT_MEMBER_WEEKLY_MAINTENANCE_WINDOW_START: ::aws_smithy
     ),
     ::aws_smithy_schema::ShapeType::String,
     "WeeklyMaintenanceWindowStart",
-    5,
+    6,
 );
 static CREATEMLFLOWAPPINPUT_MEMBER_ACCOUNT_DEFAULT_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -67,7 +77,7 @@ static CREATEMLFLOWAPPINPUT_MEMBER_ACCOUNT_DEFAULT_STATUS: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "AccountDefaultStatus",
-    6,
+    7,
 );
 static CREATEMLFLOWAPPINPUT_MEMBER_DEFAULT_DOMAIN_ID_LIST_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -87,7 +97,7 @@ static CREATEMLFLOWAPPINPUT_MEMBER_DEFAULT_DOMAIN_ID_LIST: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::List,
     "DefaultDomainIdList",
-    7,
+    8,
 )
 .with_list_member(&CREATEMLFLOWAPPINPUT_MEMBER_DEFAULT_DOMAIN_ID_LIST_MEMBER);
 static CREATEMLFLOWAPPINPUT_MEMBER_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -104,7 +114,7 @@ static CREATEMLFLOWAPPINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = 
     ),
     ::aws_smithy_schema::ShapeType::List,
     "Tags",
-    8,
+    9,
 )
 .with_list_member(&CREATEMLFLOWAPPINPUT_MEMBER_TAGS_MEMBER);
 static CREATEMLFLOWAPPINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -119,6 +129,7 @@ static CREATEMLFLOWAPPINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &CREATEMLFLOWAPPINPUT_MEMBER_ARTIFACT_STORE_URI,
         &CREATEMLFLOWAPPINPUT_MEMBER_ROLE_ARN,
         &CREATEMLFLOWAPPINPUT_MEMBER_KMS_KEY_ID,
+        &CREATEMLFLOWAPPINPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION,
         &CREATEMLFLOWAPPINPUT_MEMBER_MODEL_REGISTRATION_MODE,
         &CREATEMLFLOWAPPINPUT_MEMBER_WEEKLY_MAINTENANCE_WINDOW_START,
         &CREATEMLFLOWAPPINPUT_MEMBER_ACCOUNT_DEFAULT_STATUS,
@@ -153,6 +164,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.kms_key_id {
             ser.write_string(&CREATEMLFLOWAPPINPUT_MEMBER_KMS_KEY_ID, val)?;
+        }
+        if let Some(ref val) = self.access_control_configuration {
+            ser.write_struct(&CREATEMLFLOWAPPINPUT_MEMBER_ACCESS_CONTROL_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.model_registration_mode {
             ser.write_string(&CREATEMLFLOWAPPINPUT_MEMBER_MODEL_REGISTRATION_MODE, val.as_str())?;
@@ -234,31 +248,38 @@ impl crate::operation::create_mlflow_app::builders::CreateMlflowAppInputBuilder 
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.model_registration_mode = Some(crate::types::ModelRegistrationMode::from(deser.read_string(member)?.as_str()));
+                        self.access_control_configuration = Some(crate::types::AccessControlConfiguration::deserialize(deser)?);
                     }
                 }
                 Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.weekly_maintenance_window_start = Some(deser.read_string(member)?);
+                        self.model_registration_mode = Some(crate::types::ModelRegistrationMode::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.account_default_status = Some(crate::types::AccountDefaultStatus::from(deser.read_string(member)?.as_str()));
+                        self.weekly_maintenance_window_start = Some(deser.read_string(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.default_domain_id_list = Some(deser.read_string_list(member)?);
+                        self.account_default_status = Some(crate::types::AccountDefaultStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.default_domain_id_list = Some(deser.read_string_list(member)?);
+                    }
+                }
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

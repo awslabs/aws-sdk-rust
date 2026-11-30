@@ -159,6 +159,16 @@ static EVALUATIONFORMSEARCHSUMMARY_MEMBER_CONTACT_INTERACTION_TYPE: ::aws_smithy
     "ContactInteractionType",
     15,
 );
+static EVALUATIONFORMSEARCHSUMMARY_MEMBER_AUTOMATED_PARTICIPANT_ROLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#EvaluationFormSearchSummary$AutomatedParticipantRole",
+        "com.amazonaws.connect",
+        "EvaluationFormSearchSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "AutomatedParticipantRole",
+    16,
+);
 static EVALUATIONFORMSEARCHSUMMARY_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.connect#TagMap$key", "com.amazonaws.connect", "TagMap"),
     ::aws_smithy_schema::ShapeType::String,
@@ -179,7 +189,7 @@ static EVALUATIONFORMSEARCHSUMMARY_MEMBER_TAGS: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    16,
+    17,
 )
 .with_map_members(
     &EVALUATIONFORMSEARCHSUMMARY_MEMBER_TAGS_KEY,
@@ -193,7 +203,7 @@ static EVALUATIONFORMSEARCHSUMMARY_MEMBER_AI_VERSION: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "AIVersion",
-    17,
+    18,
 );
 static EVALUATIONFORMSEARCHSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -219,6 +229,7 @@ static EVALUATIONFORMSEARCHSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         &EVALUATIONFORMSEARCHSUMMARY_MEMBER_AUTO_EVALUATION_ENABLED,
         &EVALUATIONFORMSEARCHSUMMARY_MEMBER_EVALUATION_FORM_LANGUAGE,
         &EVALUATIONFORMSEARCHSUMMARY_MEMBER_CONTACT_INTERACTION_TYPE,
+        &EVALUATIONFORMSEARCHSUMMARY_MEMBER_AUTOMATED_PARTICIPANT_ROLE,
         &EVALUATIONFORMSEARCHSUMMARY_MEMBER_TAGS,
         &EVALUATIONFORMSEARCHSUMMARY_MEMBER_AI_VERSION,
     ],
@@ -294,6 +305,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Evaluation
         }
         if let Some(ref val) = self.contact_interaction_type {
             ser.write_string(&EVALUATIONFORMSEARCHSUMMARY_MEMBER_CONTACT_INTERACTION_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.automated_participant_role {
+            ser.write_string(&EVALUATIONFORMSEARCHSUMMARY_MEMBER_AUTOMATED_PARTICIPANT_ROLE, val.as_str())?;
         }
         if let Some(ref val) = self.tags {
             ser.write_map(
@@ -403,10 +417,19 @@ impl crate::types::builders::EvaluationFormSearchSummaryBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.tags = Some(deser.read_string_string_map(member)?);
+                        self.automated_participant_role = Some(crate::types::EvaluationFormAutomatedParticipantRole::from(
+                            deser.read_string(member)?.as_str(),
+                        ));
                     }
                 }
                 Some(17) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tags = Some(deser.read_string_string_map(member)?);
+                    }
+                }
+                Some(18) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

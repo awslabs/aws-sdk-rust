@@ -142,6 +142,38 @@ impl DescribeImageTagsFluentBuilder {
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_repository_name()
     }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.inner = self.inner.repository_type(input);
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.inner = self.inner.set_repository_type(input);
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        self.inner.get_repository_type()
+    }
     /// <p>The <code>nextToken</code> value that's returned from a previous paginated <code>DescribeImageTags</code> request where <code>maxResults</code> was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the <code>nextToken</code> value. If there are no more results to return, this value is <code>null</code>. If you specify images with <code>imageIds</code>, you can't use this option.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.next_token(input.into());

@@ -19,6 +19,16 @@ static DESCRIBEIMAGETAGSINPUT_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Schem
     "repositoryName",
     1,
 );
+static DESCRIBEIMAGETAGSINPUT_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#DescribeImageTagsInput$repositoryType",
+        "com.amazonaws.ecrpublic.synthetic",
+        "DescribeImageTagsInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static DESCRIBEIMAGETAGSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic.synthetic#DescribeImageTagsInput$nextToken",
@@ -27,7 +37,7 @@ static DESCRIBEIMAGETAGSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "nextToken",
-    2,
+    3,
 );
 static DESCRIBEIMAGETAGSINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -37,7 +47,7 @@ static DESCRIBEIMAGETAGSINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "maxResults",
-    3,
+    4,
 );
 static DESCRIBEIMAGETAGSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -49,6 +59,7 @@ static DESCRIBEIMAGETAGSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
     &[
         &DESCRIBEIMAGETAGSINPUT_MEMBER_REGISTRY_ID,
         &DESCRIBEIMAGETAGSINPUT_MEMBER_REPOSITORY_NAME,
+        &DESCRIBEIMAGETAGSINPUT_MEMBER_REPOSITORY_TYPE,
         &DESCRIBEIMAGETAGSINPUT_MEMBER_NEXT_TOKEN,
         &DESCRIBEIMAGETAGSINPUT_MEMBER_MAX_RESULTS,
     ],
@@ -74,6 +85,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&DESCRIBEIMAGETAGSINPUT_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&DESCRIBEIMAGETAGSINPUT_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.next_token {
             ser.write_string(&DESCRIBEIMAGETAGSINPUT_MEMBER_NEXT_TOKEN, val)?;
@@ -116,10 +130,17 @@ impl crate::operation::describe_image_tags::builders::DescribeImageTagsInputBuil
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.next_token = Some(deser.read_string(member)?);
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.next_token = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

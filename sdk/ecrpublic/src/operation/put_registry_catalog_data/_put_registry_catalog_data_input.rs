@@ -7,6 +7,10 @@ pub struct PutRegistryCatalogDataInput {
     /// <p>The registry display name is only publicly visible in the Amazon ECR Public Gallery for verified accounts.</p>
     /// </note>
     pub display_name: ::std::option::Option<::std::string::String>,
+    /// <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+    pub description: ::std::option::Option<::std::string::String>,
+    /// <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+    pub logo_image_blob: ::std::option::Option<::aws_smithy_types::Blob>,
 }
 impl PutRegistryCatalogDataInput {
     /// <p>The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.</p><note>
@@ -14,6 +18,14 @@ impl PutRegistryCatalogDataInput {
     /// </note>
     pub fn display_name(&self) -> ::std::option::Option<&str> {
         self.display_name.as_deref()
+    }
+    /// <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+    pub fn description(&self) -> ::std::option::Option<&str> {
+        self.description.as_deref()
+    }
+    /// <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+    pub fn logo_image_blob(&self) -> ::std::option::Option<&::aws_smithy_types::Blob> {
+        self.logo_image_blob.as_ref()
     }
 }
 impl PutRegistryCatalogDataInput {
@@ -28,6 +40,8 @@ impl PutRegistryCatalogDataInput {
 #[non_exhaustive]
 pub struct PutRegistryCatalogDataInputBuilder {
     pub(crate) display_name: ::std::option::Option<::std::string::String>,
+    pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) logo_image_blob: ::std::option::Option<::aws_smithy_types::Blob>,
 }
 impl PutRegistryCatalogDataInputBuilder {
     /// <p>The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.</p><note>
@@ -50,6 +64,34 @@ impl PutRegistryCatalogDataInputBuilder {
     pub fn get_display_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.display_name
     }
+    /// <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.description = input;
+        self
+    }
+    /// <p>A description of the public registry. This description is shown in the Amazon ECR Public Gallery.</p>
+    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.description
+    }
+    /// <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+    pub fn logo_image_blob(mut self, input: ::aws_smithy_types::Blob) -> Self {
+        self.logo_image_blob = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+    pub fn set_logo_image_blob(mut self, input: ::std::option::Option<::aws_smithy_types::Blob>) -> Self {
+        self.logo_image_blob = input;
+        self
+    }
+    /// <p>The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.</p>
+    pub fn get_logo_image_blob(&self) -> &::std::option::Option<::aws_smithy_types::Blob> {
+        &self.logo_image_blob
+    }
     /// Consumes the builder and constructs a [`PutRegistryCatalogDataInput`](crate::operation::put_registry_catalog_data::PutRegistryCatalogDataInput).
     pub fn build(
         self,
@@ -59,6 +101,8 @@ impl PutRegistryCatalogDataInputBuilder {
     > {
         ::std::result::Result::Ok(crate::operation::put_registry_catalog_data::PutRegistryCatalogDataInput {
             display_name: self.display_name,
+            description: self.description,
+            logo_image_blob: self.logo_image_blob,
         })
     }
 }

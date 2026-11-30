@@ -189,6 +189,8 @@ pub(crate) mod shape_auto_evaluation_configuration;
 
 pub(crate) mod shape_auto_evaluation_details;
 
+pub(crate) mod shape_auto_evaluation_participant_selection;
+
 pub(crate) mod shape_automatic_fail_configuration;
 
 pub(crate) mod shape_available_filter;
@@ -2127,6 +2129,10 @@ pub(crate) mod shape_rules_search_filter;
 
 pub(crate) mod shape_s3_config;
 
+pub(crate) mod shape_scenario_known_input;
+
+pub(crate) mod shape_scenario_stop_conditions;
+
 pub(crate) mod shape_search_agent_statuses_input_input;
 
 pub(crate) mod shape_search_agent_statuses_output_output;
@@ -2424,6 +2430,12 @@ pub(crate) mod shape_summary_configuration;
 pub(crate) mod shape_suspend_contact_recording_input_input;
 
 pub(crate) mod shape_suspend_contact_recording_output_output;
+
+pub(crate) mod shape_synthetic_customer_configuration;
+
+pub(crate) mod shape_synthetic_customer_persona;
+
+pub(crate) mod shape_synthetic_customer_scenario;
 
 pub(crate) mod shape_tag_condition;
 

@@ -51,6 +51,16 @@ static VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN: ::aws_smithy_s
     "customRoleArn",
     4,
 );
+static VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecr.synthetic#ValidatePullThroughCacheRuleOutput$upstreamRoleArn",
+        "com.amazonaws.ecr.synthetic",
+        "ValidatePullThroughCacheRuleOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "upstreamRoleArn",
+    5,
+);
 static VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -60,7 +70,7 @@ static VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX: ::a
         ),
         ::aws_smithy_schema::ShapeType::String,
         "upstreamRepositoryPrefix",
-        5,
+        6,
     );
 static VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_IS_VALID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -70,7 +80,7 @@ static VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_IS_VALID: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::Boolean,
     "isValid",
-    6,
+    7,
 );
 static VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_FAILURE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -80,7 +90,7 @@ static VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_FAILURE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "failure",
-    7,
+    8,
 );
 static VALIDATEPULLTHROUGHCACHERULEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -95,6 +105,7 @@ static VALIDATEPULLTHROUGHCACHERULEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'s
         &VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REGISTRY_URL,
         &VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CREDENTIAL_ARN,
         &VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN,
+        &VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN,
         &VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX,
         &VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_IS_VALID,
         &VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_FAILURE,
@@ -129,6 +140,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::valida
         }
         if let Some(ref val) = self.custom_role_arn {
             ser.write_string(&VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_CUSTOM_ROLE_ARN, val)?;
+        }
+        if let Some(ref val) = self.upstream_role_arn {
+            ser.write_string(&VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_ROLE_ARN, val)?;
         }
         if let Some(ref val) = self.upstream_repository_prefix {
             ser.write_string(&VALIDATEPULLTHROUGHCACHERULEOUTPUT_MEMBER_UPSTREAM_REPOSITORY_PREFIX, val)?;
@@ -196,13 +210,20 @@ impl crate::operation::validate_pull_through_cache_rule::builders::ValidatePullT
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.upstream_repository_prefix = Some(deser.read_string(member)?);
+                        self.upstream_role_arn = Some(deser.read_string(member)?);
                     }
                 }
                 Some(6) => {
-                    self.is_valid = Some(deser.read_boolean(member)?);
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.upstream_repository_prefix = Some(deser.read_string(member)?);
+                    }
                 }
                 Some(7) => {
+                    self.is_valid = Some(deser.read_boolean(member)?);
+                }
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

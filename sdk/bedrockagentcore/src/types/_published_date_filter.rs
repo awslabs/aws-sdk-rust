@@ -6,7 +6,7 @@
 pub struct PublishedDateFilter {
     /// <p>The earliest publication time of the results, inclusive.</p>
     pub published_after: ::std::option::Option<::aws_smithy_types::DateTime>,
-    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
+    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
     pub published_before: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl PublishedDateFilter {
@@ -14,7 +14,7 @@ impl PublishedDateFilter {
     pub fn published_after(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.published_after.as_ref()
     }
-    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
+    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
     pub fn published_before(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.published_before.as_ref()
     }
@@ -48,17 +48,17 @@ impl PublishedDateFilterBuilder {
     pub fn get_published_after(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.published_after
     }
-    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
+    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
     pub fn published_before(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.published_before = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
+    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
     pub fn set_published_before(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.published_before = input;
         self
     }
-    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
+    /// <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
     pub fn get_published_before(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.published_before
     }

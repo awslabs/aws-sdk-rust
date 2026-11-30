@@ -198,6 +198,20 @@ impl CreateEventTriggerFluentBuilder {
     pub fn get_segment_filter(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_segment_filter()
     }
+    /// <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
+    pub fn intent_filter_definition(mut self, input: crate::types::IntentFilterDefinition) -> Self {
+        self.inner = self.inner.intent_filter_definition(input);
+        self
+    }
+    /// <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
+    pub fn set_intent_filter_definition(mut self, input: ::std::option::Option<crate::types::IntentFilterDefinition>) -> Self {
+        self.inner = self.inner.set_intent_filter_definition(input);
+        self
+    }
+    /// <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
+    pub fn get_intent_filter_definition(&self) -> &::std::option::Option<crate::types::IntentFilterDefinition> {
+        self.inner.get_intent_filter_definition()
+    }
     /// <p>Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.</p>
     pub fn event_trigger_limits(mut self, input: crate::types::EventTriggerLimits) -> Self {
         self.inner = self.inner.event_trigger_limits(input);

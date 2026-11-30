@@ -10,6 +10,8 @@ pub struct VoiceCallEntryPointParameters {
     pub destination_phone_number: ::std::option::Option<::std::string::String>,
     /// <p>The flow identifier for the test.</p>
     pub flow_id: ::std::option::Option<::std::string::String>,
+    /// <p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.</p>
+    pub transcription_language_codes: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl VoiceCallEntryPointParameters {
     /// <p>The source phone number for the test.</p>
@@ -23,6 +25,12 @@ impl VoiceCallEntryPointParameters {
     /// <p>The flow identifier for the test.</p>
     pub fn flow_id(&self) -> ::std::option::Option<&str> {
         self.flow_id.as_deref()
+    }
+    /// <p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.transcription_language_codes.is_none()`.
+    pub fn transcription_language_codes(&self) -> &[::std::string::String] {
+        self.transcription_language_codes.as_deref().unwrap_or_default()
     }
 }
 impl VoiceCallEntryPointParameters {
@@ -39,6 +47,7 @@ pub struct VoiceCallEntryPointParametersBuilder {
     pub(crate) source_phone_number: ::std::option::Option<::std::string::String>,
     pub(crate) destination_phone_number: ::std::option::Option<::std::string::String>,
     pub(crate) flow_id: ::std::option::Option<::std::string::String>,
+    pub(crate) transcription_language_codes: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl VoiceCallEntryPointParametersBuilder {
     /// <p>The source phone number for the test.</p>
@@ -83,12 +92,33 @@ impl VoiceCallEntryPointParametersBuilder {
     pub fn get_flow_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.flow_id
     }
+    /// Appends an item to `transcription_language_codes`.
+    ///
+    /// To override the contents of this collection use [`set_transcription_language_codes`](Self::set_transcription_language_codes).
+    ///
+    /// <p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.</p>
+    pub fn transcription_language_codes(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.transcription_language_codes.unwrap_or_default();
+        v.push(input.into());
+        self.transcription_language_codes = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.</p>
+    pub fn set_transcription_language_codes(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.transcription_language_codes = input;
+        self
+    }
+    /// <p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.</p>
+    pub fn get_transcription_language_codes(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.transcription_language_codes
+    }
     /// Consumes the builder and constructs a [`VoiceCallEntryPointParameters`](crate::types::VoiceCallEntryPointParameters).
     pub fn build(self) -> crate::types::VoiceCallEntryPointParameters {
         crate::types::VoiceCallEntryPointParameters {
             source_phone_number: self.source_phone_number,
             destination_phone_number: self.destination_phone_number,
             flow_id: self.flow_id,
+            transcription_language_codes: self.transcription_language_codes,
         }
     }
 }

@@ -107,6 +107,22 @@ static PROJECT_MEMBER_LAST_MODIFIED_BY: ::aws_smithy_schema::Schema<'static> = :
     "LastModifiedBy",
     12,
 );
+static PROJECT_MEMBER_PROJECT_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#Project$ProjectType", "com.amazonaws.sagemaker", "Project"),
+    ::aws_smithy_schema::ShapeType::String,
+    "ProjectType",
+    13,
+);
+static PROJECT_MEMBER_PROJECT_CONFIG_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#Project$ProjectConfigDetails",
+        "com.amazonaws.sagemaker",
+        "Project",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ProjectConfigDetails",
+    14,
+);
 static PROJECT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sagemaker#Project", "com.amazonaws.sagemaker", "Project"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -124,6 +140,8 @@ static PROJECT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schem
         &PROJECT_MEMBER_TAGS,
         &PROJECT_MEMBER_LAST_MODIFIED_TIME,
         &PROJECT_MEMBER_LAST_MODIFIED_BY,
+        &PROJECT_MEMBER_PROJECT_TYPE,
+        &PROJECT_MEMBER_PROJECT_CONFIG_DETAILS,
     ],
 );
 impl crate::types::Project {
@@ -191,6 +209,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Project {
         }
         if let Some(ref val) = self.last_modified_by {
             ser.write_struct(&PROJECT_MEMBER_LAST_MODIFIED_BY, val)?;
+        }
+        if let Some(ref val) = self.project_type {
+            ser.write_string(&PROJECT_MEMBER_PROJECT_TYPE, val.as_str())?;
+        }
+        if let Some(ref val) = self.project_config_details {
+            ser.write_struct(&PROJECT_MEMBER_PROJECT_CONFIG_DETAILS, val)?;
         }
         Ok(())
     }
@@ -313,6 +337,20 @@ impl crate::types::builders::ProjectBuilder {
                         deser.read_null()?;
                     } else {
                         self.last_modified_by = Some(crate::types::UserContext::deserialize(deser)?);
+                    }
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.project_type = Some(crate::types::ProjectType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(14) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.project_config_details = Some(crate::types::ProjectConfigDetails::deserialize(deser)?);
                     }
                 }
                 _ => {}

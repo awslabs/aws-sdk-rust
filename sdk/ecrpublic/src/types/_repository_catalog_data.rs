@@ -22,6 +22,12 @@ pub struct RepositoryCatalogData {
     pub usage_text: ::std::option::Option<::std::string::String>,
     /// <p>Indicates whether the repository is certified by Amazon Web Services Marketplace.</p>
     pub marketplace_certified: ::std::option::Option<bool>,
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery.</p>
+    pub categories: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryCategory>>,
+    /// <p>The badges that apply to the repository, such as <code>FIPS</code> or <code>SBOM</code>.</p>
+    pub badges: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryBadge>>,
+    /// <p>The types of artifacts that the repository contains, such as <code>IMAGE</code> or <code>HELM</code>.</p>
+    pub artifact_types: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryArtifactType>>,
 }
 impl RepositoryCatalogData {
     /// <p>The short description of the repository.</p>
@@ -60,6 +66,24 @@ impl RepositoryCatalogData {
     pub fn marketplace_certified(&self) -> ::std::option::Option<bool> {
         self.marketplace_certified
     }
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.categories.is_none()`.
+    pub fn categories(&self) -> &[crate::types::RepositoryCategory] {
+        self.categories.as_deref().unwrap_or_default()
+    }
+    /// <p>The badges that apply to the repository, such as <code>FIPS</code> or <code>SBOM</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.badges.is_none()`.
+    pub fn badges(&self) -> &[crate::types::RepositoryBadge] {
+        self.badges.as_deref().unwrap_or_default()
+    }
+    /// <p>The types of artifacts that the repository contains, such as <code>IMAGE</code> or <code>HELM</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.artifact_types.is_none()`.
+    pub fn artifact_types(&self) -> &[crate::types::RepositoryArtifactType] {
+        self.artifact_types.as_deref().unwrap_or_default()
+    }
 }
 impl RepositoryCatalogData {
     /// Creates a new builder-style object to manufacture [`RepositoryCatalogData`](crate::types::RepositoryCatalogData).
@@ -79,6 +103,9 @@ pub struct RepositoryCatalogDataBuilder {
     pub(crate) about_text: ::std::option::Option<::std::string::String>,
     pub(crate) usage_text: ::std::option::Option<::std::string::String>,
     pub(crate) marketplace_certified: ::std::option::Option<bool>,
+    pub(crate) categories: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryCategory>>,
+    pub(crate) badges: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryBadge>>,
+    pub(crate) artifact_types: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryArtifactType>>,
 }
 impl RepositoryCatalogDataBuilder {
     /// <p>The short description of the repository.</p>
@@ -203,6 +230,66 @@ impl RepositoryCatalogDataBuilder {
     pub fn get_marketplace_certified(&self) -> &::std::option::Option<bool> {
         &self.marketplace_certified
     }
+    /// Appends an item to `categories`.
+    ///
+    /// To override the contents of this collection use [`set_categories`](Self::set_categories).
+    ///
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery.</p>
+    pub fn categories(mut self, input: crate::types::RepositoryCategory) -> Self {
+        let mut v = self.categories.unwrap_or_default();
+        v.push(input);
+        self.categories = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery.</p>
+    pub fn set_categories(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryCategory>>) -> Self {
+        self.categories = input;
+        self
+    }
+    /// <p>The categories that the repository belongs to in the Amazon ECR Public Gallery.</p>
+    pub fn get_categories(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RepositoryCategory>> {
+        &self.categories
+    }
+    /// Appends an item to `badges`.
+    ///
+    /// To override the contents of this collection use [`set_badges`](Self::set_badges).
+    ///
+    /// <p>The badges that apply to the repository, such as <code>FIPS</code> or <code>SBOM</code>.</p>
+    pub fn badges(mut self, input: crate::types::RepositoryBadge) -> Self {
+        let mut v = self.badges.unwrap_or_default();
+        v.push(input);
+        self.badges = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The badges that apply to the repository, such as <code>FIPS</code> or <code>SBOM</code>.</p>
+    pub fn set_badges(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryBadge>>) -> Self {
+        self.badges = input;
+        self
+    }
+    /// <p>The badges that apply to the repository, such as <code>FIPS</code> or <code>SBOM</code>.</p>
+    pub fn get_badges(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RepositoryBadge>> {
+        &self.badges
+    }
+    /// Appends an item to `artifact_types`.
+    ///
+    /// To override the contents of this collection use [`set_artifact_types`](Self::set_artifact_types).
+    ///
+    /// <p>The types of artifacts that the repository contains, such as <code>IMAGE</code> or <code>HELM</code>.</p>
+    pub fn artifact_types(mut self, input: crate::types::RepositoryArtifactType) -> Self {
+        let mut v = self.artifact_types.unwrap_or_default();
+        v.push(input);
+        self.artifact_types = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The types of artifacts that the repository contains, such as <code>IMAGE</code> or <code>HELM</code>.</p>
+    pub fn set_artifact_types(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::RepositoryArtifactType>>) -> Self {
+        self.artifact_types = input;
+        self
+    }
+    /// <p>The types of artifacts that the repository contains, such as <code>IMAGE</code> or <code>HELM</code>.</p>
+    pub fn get_artifact_types(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::RepositoryArtifactType>> {
+        &self.artifact_types
+    }
     /// Consumes the builder and constructs a [`RepositoryCatalogData`](crate::types::RepositoryCatalogData).
     pub fn build(self) -> crate::types::RepositoryCatalogData {
         crate::types::RepositoryCatalogData {
@@ -213,6 +300,9 @@ impl RepositoryCatalogDataBuilder {
             about_text: self.about_text,
             usage_text: self.usage_text,
             marketplace_certified: self.marketplace_certified,
+            categories: self.categories,
+            badges: self.badges,
+            artifact_types: self.artifact_types,
         }
     }
 }

@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum PaymentOutput {
-    /// <p>Output from an AWS Billing x402 payment.</p>
+    /// <p>Output from an Amazon Web Services Billing x402 payment.</p>
     AwsBillingX402(crate::types::AwsBillingX402PaymentOutput),
     /// <p>Output from a crypto X402 payment.</p>
     CryptoX402(crate::types::CryptoX402PaymentOutput),

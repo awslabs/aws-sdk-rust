@@ -59,14 +59,14 @@ pub(crate) struct Handle {
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`BatchCreateMemoryRecords`](crate::operation::batch_create_memory_records) operation has
-/// a [`Client::batch_create_memory_records`], function which returns a builder for that operation.
+/// For example, the [`AuthorizePaymentIntent`](crate::operation::authorize_payment_intent) operation has
+/// a [`Client::authorize_payment_intent`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.batch_create_memory_records()
-///     .memory_id("example")
+/// let result = client.authorize_payment_intent()
+///     .user_id("example")
 ///     .send()
 ///     .await;
 /// ```
@@ -136,19 +136,29 @@ impl Client {
     }
 }
 
+mod authorize_payment_intent;
+
 mod batch_create_memory_records;
 
 mod batch_delete_memory_records;
 
 mod batch_update_memory_records;
 
+mod cancel_payment_intent;
+
+mod capture_payment_intent;
+
 mod complete_resource_token_auth;
 
 mod create_ab_test;
 
+mod create_buyer_approval_url;
+
 mod create_event;
 
 mod create_payment_instrument;
+
+mod create_payment_intent;
 
 mod create_payment_session;
 
@@ -163,7 +173,7 @@ mod create_payment_session;
 /// # let client: aws_sdk_bedrockagentcore::Client = unimplemented!();
 /// use ::http_1x::header::{HeaderName, HeaderValue};
 ///
-/// let result = client.batch_create_memory_records()
+/// let result = client.authorize_payment_intent()
 ///     .customize()
 ///     .mutate_request(|req| {
 ///         // Add `x-example-header` with value
@@ -221,6 +231,8 @@ mod get_payment_instrument;
 
 mod get_payment_instrument_balance;
 
+mod get_payment_intent;
+
 mod get_payment_session;
 
 mod get_recommendation;
@@ -238,6 +250,8 @@ mod get_workload_access_token_for_jwt;
 mod get_workload_access_token_for_user_id;
 
 mod ingest_data;
+
+mod initiate_payment_intent;
 
 mod invoke_agent_runtime;
 

@@ -6,8 +6,12 @@
 pub enum PaymentTokenRequestInput {
     /// <p>The Coinbase CDP token request.</p>
     CoinbaseCdpTokenRequest(crate::types::CoinbaseCdpTokenRequestInput),
+    /// Request for a short-lived PayPal OAuth2 access token.
+    PayPalTokenRequest(crate::types::PayPalTokenRequestInput),
     /// <p>The Stripe Privy token request.</p>
     StripePrivyTokenRequest(crate::types::StripePrivyTokenRequestInput),
+    /// Request for the Stripe restricted key that the credential provider stores.
+    StripeTokenRequest(crate::types::StripeTokenRequestInput),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -32,6 +36,19 @@ impl PaymentTokenRequestInput {
     pub fn is_coinbase_cdp_token_request(&self) -> bool {
         self.as_coinbase_cdp_token_request().is_ok()
     }
+    /// Tries to convert the enum instance into [`PayPalTokenRequest`](crate::types::PaymentTokenRequestInput::PayPalTokenRequest), extracting the inner [`PayPalTokenRequestInput`](crate::types::PayPalTokenRequestInput).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_pay_pal_token_request(&self) -> ::std::result::Result<&crate::types::PayPalTokenRequestInput, &Self> {
+        if let PaymentTokenRequestInput::PayPalTokenRequest(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`PayPalTokenRequest`](crate::types::PaymentTokenRequestInput::PayPalTokenRequest).
+    pub fn is_pay_pal_token_request(&self) -> bool {
+        self.as_pay_pal_token_request().is_ok()
+    }
     /// Tries to convert the enum instance into [`StripePrivyTokenRequest`](crate::types::PaymentTokenRequestInput::StripePrivyTokenRequest), extracting the inner [`StripePrivyTokenRequestInput`](crate::types::StripePrivyTokenRequestInput).
     /// Returns `Err(&Self)` if it can't be converted.
     pub fn as_stripe_privy_token_request(&self) -> ::std::result::Result<&crate::types::StripePrivyTokenRequestInput, &Self> {
@@ -44,6 +61,19 @@ impl PaymentTokenRequestInput {
     /// Returns true if this is a [`StripePrivyTokenRequest`](crate::types::PaymentTokenRequestInput::StripePrivyTokenRequest).
     pub fn is_stripe_privy_token_request(&self) -> bool {
         self.as_stripe_privy_token_request().is_ok()
+    }
+    /// Tries to convert the enum instance into [`StripeTokenRequest`](crate::types::PaymentTokenRequestInput::StripeTokenRequest), extracting the inner [`StripeTokenRequestInput`](crate::types::StripeTokenRequestInput).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_stripe_token_request(&self) -> ::std::result::Result<&crate::types::StripeTokenRequestInput, &Self> {
+        if let PaymentTokenRequestInput::StripeTokenRequest(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`StripeTokenRequest`](crate::types::PaymentTokenRequestInput::StripeTokenRequest).
+    pub fn is_stripe_token_request(&self) -> bool {
+        self.as_stripe_token_request().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

@@ -5,7 +5,7 @@
 pub struct CreateRepositoryOutput {
     /// <p>The repository that was created.</p>
     pub repository: ::std::option::Option<crate::types::Repository>,
-    /// <p>The catalog data for a repository. This data is publicly visible in the Amazon ECR Public Gallery.</p>
+    /// <p>The catalog data for the repository that was created.</p>
     pub catalog_data: ::std::option::Option<crate::types::RepositoryCatalogData>,
     _request_id: Option<String>,
 }
@@ -14,7 +14,7 @@ impl CreateRepositoryOutput {
     pub fn repository(&self) -> ::std::option::Option<&crate::types::Repository> {
         self.repository.as_ref()
     }
-    /// <p>The catalog data for a repository. This data is publicly visible in the Amazon ECR Public Gallery.</p>
+    /// <p>The catalog data for the repository that was created.</p>
     pub fn catalog_data(&self) -> ::std::option::Option<&crate::types::RepositoryCatalogData> {
         self.catalog_data.as_ref()
     }
@@ -54,17 +54,17 @@ impl CreateRepositoryOutputBuilder {
     pub fn get_repository(&self) -> &::std::option::Option<crate::types::Repository> {
         &self.repository
     }
-    /// <p>The catalog data for a repository. This data is publicly visible in the Amazon ECR Public Gallery.</p>
+    /// <p>The catalog data for the repository that was created.</p>
     pub fn catalog_data(mut self, input: crate::types::RepositoryCatalogData) -> Self {
         self.catalog_data = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The catalog data for a repository. This data is publicly visible in the Amazon ECR Public Gallery.</p>
+    /// <p>The catalog data for the repository that was created.</p>
     pub fn set_catalog_data(mut self, input: ::std::option::Option<crate::types::RepositoryCatalogData>) -> Self {
         self.catalog_data = input;
         self
     }
-    /// <p>The catalog data for a repository. This data is publicly visible in the Amazon ECR Public Gallery.</p>
+    /// <p>The catalog data for the repository that was created.</p>
     pub fn get_catalog_data(&self) -> &::std::option::Option<crate::types::RepositoryCatalogData> {
         &self.catalog_data
     }

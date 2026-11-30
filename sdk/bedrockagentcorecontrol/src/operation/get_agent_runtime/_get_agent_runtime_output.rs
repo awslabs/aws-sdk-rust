@@ -53,6 +53,8 @@ pub struct GetAgentRuntimeOutput {
     pub allowed_ports: ::std::option::Option<::std::vec::Vec<crate::types::AllowedPort>>,
     /// <p>The resource configurations for the AgentCore Runtime.</p>
     pub resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
+    /// <p>The CPU configurations for the AgentCore Runtime.</p>
+    pub cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
     _request_id: Option<String>,
 }
 impl GetAgentRuntimeOutput {
@@ -167,6 +169,12 @@ impl GetAgentRuntimeOutput {
     pub fn resource_configurations(&self) -> &[crate::types::ResourceConfiguration] {
         self.resource_configurations.as_deref().unwrap_or_default()
     }
+    /// <p>The CPU configurations for the AgentCore Runtime.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.cpu_configurations.is_none()`.
+    pub fn cpu_configurations(&self) -> &[crate::types::CpuConfiguration] {
+        self.cpu_configurations.as_deref().unwrap_or_default()
+    }
 }
 impl ::std::fmt::Debug for GetAgentRuntimeOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -196,6 +204,7 @@ impl ::std::fmt::Debug for GetAgentRuntimeOutput {
         formatter.field("platform_version", &self.platform_version);
         formatter.field("allowed_ports", &self.allowed_ports);
         formatter.field("resource_configurations", &self.resource_configurations);
+        formatter.field("cpu_configurations", &self.cpu_configurations);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -241,6 +250,7 @@ pub struct GetAgentRuntimeOutputBuilder {
     pub(crate) platform_version: ::std::option::Option<::std::string::String>,
     pub(crate) allowed_ports: ::std::option::Option<::std::vec::Vec<crate::types::AllowedPort>>,
     pub(crate) resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
+    pub(crate) cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
     _request_id: Option<String>,
 }
 impl GetAgentRuntimeOutputBuilder {
@@ -634,6 +644,26 @@ impl GetAgentRuntimeOutputBuilder {
     pub fn get_resource_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>> {
         &self.resource_configurations
     }
+    /// Appends an item to `cpu_configurations`.
+    ///
+    /// To override the contents of this collection use [`set_cpu_configurations`](Self::set_cpu_configurations).
+    ///
+    /// <p>The CPU configurations for the AgentCore Runtime.</p>
+    pub fn cpu_configurations(mut self, input: crate::types::CpuConfiguration) -> Self {
+        let mut v = self.cpu_configurations.unwrap_or_default();
+        v.push(input);
+        self.cpu_configurations = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime.</p>
+    pub fn set_cpu_configurations(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>) -> Self {
+        self.cpu_configurations = input;
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime.</p>
+    pub fn get_cpu_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>> {
+        &self.cpu_configurations
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -722,6 +752,7 @@ impl GetAgentRuntimeOutputBuilder {
             platform_version: self.platform_version,
             allowed_ports: self.allowed_ports,
             resource_configurations: self.resource_configurations,
+            cpu_configurations: self.cpu_configurations,
             _request_id: self._request_id,
         })
     }
@@ -754,6 +785,7 @@ impl ::std::fmt::Debug for GetAgentRuntimeOutputBuilder {
         formatter.field("platform_version", &self.platform_version);
         formatter.field("allowed_ports", &self.allowed_ports);
         formatter.field("resource_configurations", &self.resource_configurations);
+        formatter.field("cpu_configurations", &self.cpu_configurations);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

@@ -12,6 +12,7 @@
 /// ```text
 /// # let imagefailurecode = unimplemented!();
 /// match imagefailurecode {
+///     ImageFailureCode::ImageNotEligibleForDeletion => { /* ... */ },
 ///     ImageFailureCode::ImageNotFound => { /* ... */ },
 ///     ImageFailureCode::ImageReferencedByManifestList => { /* ... */ },
 ///     ImageFailureCode::ImageTagDoesNotMatchDigest => { /* ... */ },
@@ -48,6 +49,8 @@
 )]
 pub enum ImageFailureCode {
     #[allow(missing_docs)] // documentation missing in model
+    ImageNotEligibleForDeletion,
+    #[allow(missing_docs)] // documentation missing in model
     ImageNotFound,
     #[allow(missing_docs)] // documentation missing in model
     ImageReferencedByManifestList,
@@ -68,6 +71,7 @@ pub enum ImageFailureCode {
 impl ::std::convert::From<&str> for ImageFailureCode {
     fn from(s: &str) -> Self {
         match s {
+            "ImageNotEligibleForDeletion" => ImageFailureCode::ImageNotEligibleForDeletion,
             "ImageNotFound" => ImageFailureCode::ImageNotFound,
             "ImageReferencedByManifestList" => ImageFailureCode::ImageReferencedByManifestList,
             "ImageTagDoesNotMatchDigest" => ImageFailureCode::ImageTagDoesNotMatchDigest,
@@ -90,6 +94,7 @@ impl ImageFailureCode {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            ImageFailureCode::ImageNotEligibleForDeletion => "ImageNotEligibleForDeletion",
             ImageFailureCode::ImageNotFound => "ImageNotFound",
             ImageFailureCode::ImageReferencedByManifestList => "ImageReferencedByManifestList",
             ImageFailureCode::ImageTagDoesNotMatchDigest => "ImageTagDoesNotMatchDigest",
@@ -103,6 +108,7 @@ impl ImageFailureCode {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "ImageNotEligibleForDeletion",
             "ImageNotFound",
             "ImageReferencedByManifestList",
             "ImageTagDoesNotMatchDigest",
@@ -133,6 +139,7 @@ impl ImageFailureCode {
 impl ::std::fmt::Display for ImageFailureCode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            ImageFailureCode::ImageNotEligibleForDeletion => write!(f, "ImageNotEligibleForDeletion"),
             ImageFailureCode::ImageNotFound => write!(f, "ImageNotFound"),
             ImageFailureCode::ImageReferencedByManifestList => write!(f, "ImageReferencedByManifestList"),
             ImageFailureCode::ImageTagDoesNotMatchDigest => write!(f, "ImageTagDoesNotMatchDigest"),

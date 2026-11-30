@@ -19,6 +19,16 @@ static COMPLETELAYERUPLOADOUTPUT_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Sc
     "repositoryName",
     1,
 );
+static COMPLETELAYERUPLOADOUTPUT_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#CompleteLayerUploadOutput$repositoryType",
+        "com.amazonaws.ecrpublic.synthetic",
+        "CompleteLayerUploadOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static COMPLETELAYERUPLOADOUTPUT_MEMBER_UPLOAD_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic.synthetic#CompleteLayerUploadOutput$uploadId",
@@ -27,7 +37,7 @@ static COMPLETELAYERUPLOADOUTPUT_MEMBER_UPLOAD_ID: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "uploadId",
-    2,
+    3,
 );
 static COMPLETELAYERUPLOADOUTPUT_MEMBER_LAYER_DIGEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -37,7 +47,7 @@ static COMPLETELAYERUPLOADOUTPUT_MEMBER_LAYER_DIGEST: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "layerDigest",
-    3,
+    4,
 );
 static COMPLETELAYERUPLOADOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -49,6 +59,7 @@ static COMPLETELAYERUPLOADOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = 
     &[
         &COMPLETELAYERUPLOADOUTPUT_MEMBER_REGISTRY_ID,
         &COMPLETELAYERUPLOADOUTPUT_MEMBER_REPOSITORY_NAME,
+        &COMPLETELAYERUPLOADOUTPUT_MEMBER_REPOSITORY_TYPE,
         &COMPLETELAYERUPLOADOUTPUT_MEMBER_UPLOAD_ID,
         &COMPLETELAYERUPLOADOUTPUT_MEMBER_LAYER_DIGEST,
     ],
@@ -73,6 +84,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::comple
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&COMPLETELAYERUPLOADOUTPUT_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&COMPLETELAYERUPLOADOUTPUT_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.upload_id {
             ser.write_string(&COMPLETELAYERUPLOADOUTPUT_MEMBER_UPLOAD_ID, val)?;
@@ -115,10 +129,17 @@ impl crate::operation::complete_layer_upload::builders::CompleteLayerUploadOutpu
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.upload_id = Some(deser.read_string(member)?);
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.upload_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

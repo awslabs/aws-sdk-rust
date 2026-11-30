@@ -19,6 +19,8 @@ pub struct CreatePullThroughCacheRuleInput {
     /// <li>
     /// <p>Amazon ECR Public (<code>ecr-public</code>) – <code>public.ecr.aws</code></p></li>
     /// <li>
+    /// <p>Amazon ECR Public Premium (<code>ecr-public-premium</code>) – <code>ecr-premium.aws.com</code>, the registry endpoint for Amazon ECR Public Premium images</p></li>
+    /// <li>
     /// <p>Docker Hub (<code>docker-hub</code>) – <code>registry-1.docker.io</code></p></li>
     /// <li>
     /// <p>GitHub Container Registry (<code>github-container-registry</code>) – <code>ghcr.io</code></p></li>
@@ -38,10 +40,13 @@ pub struct CreatePullThroughCacheRuleInput {
     pub registry_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the upstream registry.</p>
     pub upstream_registry: ::std::option::Option<crate::types::UpstreamRegistry>,
-    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.</p>
     pub credential_arn: ::std::option::Option<::std::string::String>,
-    /// <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>For an Amazon ECR Public Premium upstream registry, specify this role together with <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked role.</p>
     pub custom_role_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires <code>customRoleArn</code>.</p>
+    pub upstream_role_arn: ::std::option::Option<::std::string::String>,
     /// <p>The repository name prefix of the upstream registry to match with the upstream repository name. When this field isn't specified, Amazon ECR will use the <code>ROOT</code>.</p>
     pub upstream_repository_prefix: ::std::option::Option<::std::string::String>,
 }
@@ -63,6 +68,8 @@ impl CreatePullThroughCacheRuleInput {
     /// </accountid></code></p></li>
     /// <li>
     /// <p>Amazon ECR Public (<code>ecr-public</code>) – <code>public.ecr.aws</code></p></li>
+    /// <li>
+    /// <p>Amazon ECR Public Premium (<code>ecr-public-premium</code>) – <code>ecr-premium.aws.com</code>, the registry endpoint for Amazon ECR Public Premium images</p></li>
     /// <li>
     /// <p>Docker Hub (<code>docker-hub</code>) – <code>registry-1.docker.io</code></p></li>
     /// <li>
@@ -89,13 +96,18 @@ impl CreatePullThroughCacheRuleInput {
     pub fn upstream_registry(&self) -> ::std::option::Option<&crate::types::UpstreamRegistry> {
         self.upstream_registry.as_ref()
     }
-    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.</p>
     pub fn credential_arn(&self) -> ::std::option::Option<&str> {
         self.credential_arn.as_deref()
     }
-    /// <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>For an Amazon ECR Public Premium upstream registry, specify this role together with <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked role.</p>
     pub fn custom_role_arn(&self) -> ::std::option::Option<&str> {
         self.custom_role_arn.as_deref()
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires <code>customRoleArn</code>.</p>
+    pub fn upstream_role_arn(&self) -> ::std::option::Option<&str> {
+        self.upstream_role_arn.as_deref()
     }
     /// <p>The repository name prefix of the upstream registry to match with the upstream repository name. When this field isn't specified, Amazon ECR will use the <code>ROOT</code>.</p>
     pub fn upstream_repository_prefix(&self) -> ::std::option::Option<&str> {
@@ -119,6 +131,7 @@ pub struct CreatePullThroughCacheRuleInputBuilder {
     pub(crate) upstream_registry: ::std::option::Option<crate::types::UpstreamRegistry>,
     pub(crate) credential_arn: ::std::option::Option<::std::string::String>,
     pub(crate) custom_role_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) upstream_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) upstream_repository_prefix: ::std::option::Option<::std::string::String>,
 }
 impl CreatePullThroughCacheRuleInputBuilder {
@@ -155,6 +168,8 @@ impl CreatePullThroughCacheRuleInputBuilder {
     /// <li>
     /// <p>Amazon ECR Public (<code>ecr-public</code>) – <code>public.ecr.aws</code></p></li>
     /// <li>
+    /// <p>Amazon ECR Public Premium (<code>ecr-public-premium</code>) – <code>ecr-premium.aws.com</code>, the registry endpoint for Amazon ECR Public Premium images</p></li>
+    /// <li>
     /// <p>Docker Hub (<code>docker-hub</code>) – <code>registry-1.docker.io</code></p></li>
     /// <li>
     /// <p>GitHub Container Registry (<code>github-container-registry</code>) – <code>ghcr.io</code></p></li>
@@ -186,6 +201,8 @@ impl CreatePullThroughCacheRuleInputBuilder {
     /// <li>
     /// <p>Amazon ECR Public (<code>ecr-public</code>) – <code>public.ecr.aws</code></p></li>
     /// <li>
+    /// <p>Amazon ECR Public Premium (<code>ecr-public-premium</code>) – <code>ecr-premium.aws.com</code>, the registry endpoint for Amazon ECR Public Premium images</p></li>
+    /// <li>
     /// <p>Docker Hub (<code>docker-hub</code>) – <code>registry-1.docker.io</code></p></li>
     /// <li>
     /// <p>GitHub Container Registry (<code>github-container-registry</code>) – <code>ghcr.io</code></p></li>
@@ -215,6 +232,8 @@ impl CreatePullThroughCacheRuleInputBuilder {
     /// </accountid></code></p></li>
     /// <li>
     /// <p>Amazon ECR Public (<code>ecr-public</code>) – <code>public.ecr.aws</code></p></li>
+    /// <li>
+    /// <p>Amazon ECR Public Premium (<code>ecr-public-premium</code>) – <code>ecr-premium.aws.com</code>, the registry endpoint for Amazon ECR Public Premium images</p></li>
     /// <li>
     /// <p>Docker Hub (<code>docker-hub</code>) – <code>registry-1.docker.io</code></p></li>
     /// <li>
@@ -261,33 +280,50 @@ impl CreatePullThroughCacheRuleInputBuilder {
     pub fn get_upstream_registry(&self) -> &::std::option::Option<crate::types::UpstreamRegistry> {
         &self.upstream_registry
     }
-    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.</p>
     pub fn credential_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.credential_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.</p>
     pub fn set_credential_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.credential_arn = input;
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.</p>
     pub fn get_credential_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.credential_arn
     }
-    /// <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>For an Amazon ECR Public Premium upstream registry, specify this role together with <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked role.</p>
     pub fn custom_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.custom_role_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>For an Amazon ECR Public Premium upstream registry, specify this role together with <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked role.</p>
     pub fn set_custom_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.custom_role_arn = input;
         self
     }
-    /// <p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.</p>
+    /// <p>For an Amazon ECR Public Premium upstream registry, specify this role together with <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked role.</p>
     pub fn get_custom_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.custom_role_arn
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires <code>customRoleArn</code>.</p>
+    pub fn upstream_role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.upstream_role_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires <code>customRoleArn</code>.</p>
+    pub fn set_upstream_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.upstream_role_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires <code>customRoleArn</code>.</p>
+    pub fn get_upstream_role_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.upstream_role_arn
     }
     /// <p>The repository name prefix of the upstream registry to match with the upstream repository name. When this field isn't specified, Amazon ECR will use the <code>ROOT</code>.</p>
     pub fn upstream_repository_prefix(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -317,6 +353,7 @@ impl CreatePullThroughCacheRuleInputBuilder {
             upstream_registry: self.upstream_registry,
             credential_arn: self.credential_arn,
             custom_role_arn: self.custom_role_arn,
+            upstream_role_arn: self.upstream_role_arn,
             upstream_repository_prefix: self.upstream_repository_prefix,
         })
     }

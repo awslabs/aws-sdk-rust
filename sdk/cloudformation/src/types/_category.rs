@@ -13,6 +13,7 @@
 /// # let category = unimplemented!();
 /// match category {
 ///     Category::Activated => { /* ... */ },
+///     Category::AwsManaged => { /* ... */ },
 ///     Category::AwsTypes => { /* ... */ },
 ///     Category::Registered => { /* ... */ },
 ///     Category::ThirdParty => { /* ... */ },
@@ -47,6 +48,8 @@ pub enum Category {
     #[allow(missing_docs)] // documentation missing in model
     Activated,
     #[allow(missing_docs)] // documentation missing in model
+    AwsManaged,
+    #[allow(missing_docs)] // documentation missing in model
     AwsTypes,
     #[allow(missing_docs)] // documentation missing in model
     Registered,
@@ -60,6 +63,7 @@ impl ::std::convert::From<&str> for Category {
     fn from(s: &str) -> Self {
         match s {
             "ACTIVATED" => Category::Activated,
+            "AWS_MANAGED" => Category::AwsManaged,
             "AWS_TYPES" => Category::AwsTypes,
             "REGISTERED" => Category::Registered,
             "THIRD_PARTY" => Category::ThirdParty,
@@ -79,6 +83,7 @@ impl Category {
     pub fn as_str(&self) -> &str {
         match self {
             Category::Activated => "ACTIVATED",
+            Category::AwsManaged => "AWS_MANAGED",
             Category::AwsTypes => "AWS_TYPES",
             Category::Registered => "REGISTERED",
             Category::ThirdParty => "THIRD_PARTY",
@@ -87,7 +92,7 @@ impl Category {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ACTIVATED", "AWS_TYPES", "REGISTERED", "THIRD_PARTY"]
+        &["ACTIVATED", "AWS_MANAGED", "AWS_TYPES", "REGISTERED", "THIRD_PARTY"]
     }
 }
 impl ::std::convert::AsRef<str> for Category {
@@ -111,6 +116,7 @@ impl ::std::fmt::Display for Category {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             Category::Activated => write!(f, "ACTIVATED"),
+            Category::AwsManaged => write!(f, "AWS_MANAGED"),
             Category::AwsTypes => write!(f, "AWS_TYPES"),
             Category::Registered => write!(f, "REGISTERED"),
             Category::ThirdParty => write!(f, "THIRD_PARTY"),

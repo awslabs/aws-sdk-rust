@@ -361,6 +361,8 @@ pub use crate::types::_quick_response_filter_field::QuickResponseFilterField;
 
 pub use crate::types::_connect_configuration::ConnectConfiguration;
 
+pub use crate::types::_context_configuration::ContextConfiguration;
+
 pub use crate::types::_guardrail_topic_config::GuardrailTopicConfig;
 
 pub use crate::types::_guardrail_content_filter_config::GuardrailContentFilterConfig;
@@ -527,6 +529,8 @@ pub use crate::types::_annotation::Annotation;
 
 pub use crate::types::_user_interaction_configuration::UserInteractionConfiguration;
 
+pub use crate::types::_context_configuration_entry::ContextConfigurationEntry;
+
 pub use crate::types::_delegate_agent_configuration::DelegateAgentConfiguration;
 
 pub use crate::types::_handoff_agent_configuration::HandoffAgentConfiguration;
@@ -559,6 +563,10 @@ pub use crate::types::_tool_override_input_value::ToolOverrideInputValue;
 
 pub use crate::types::_tool_output_filter::ToolOutputFilter;
 
+pub use crate::types::_destination_configuration::DestinationConfiguration;
+
+pub use crate::types::_data_configuration::DataConfiguration;
+
 pub use crate::types::_agent_target::AgentTarget;
 
 pub use crate::types::_multi_agent_instruction::MultiAgentInstruction;
@@ -579,15 +587,29 @@ pub use crate::types::_tool_override_input_value_configuration::ToolOverrideInpu
 
 pub use crate::types::_tool_output_configuration::ToolOutputConfiguration;
 
+pub use crate::types::_destination_type::DestinationType;
+
+pub use crate::types::_destination_type_configuration::DestinationTypeConfiguration;
+
+pub use crate::types::_context_fulfillment_timing::ContextFulfillmentTiming;
+
+pub use crate::types::_context_fulfillment_configuration::ContextFulfillmentConfiguration;
+
 pub use crate::types::_guardrail_policy_result::GuardrailPolicyResult;
 
 pub use crate::types::_tool_override_constant_input_value::ToolOverrideConstantInputValue;
+
+pub use crate::types::_context_data_destination_configuration::ContextDataDestinationConfiguration;
+
+pub use crate::types::_data_request_fulfillment_configuration::DataRequestFulfillmentConfiguration;
 
 pub use crate::types::_span_citation::SpanCitation;
 
 pub use crate::types::_guardrail_policy_type::GuardrailPolicyType;
 
 pub use crate::types::_tool_override_input_value_type::ToolOverrideInputValueType;
+
+pub use crate::types::_data_request_type::DataRequestType;
 
 mod _agent_attributes;
 
@@ -723,6 +745,16 @@ mod _content_status;
 
 mod _content_summary;
 
+mod _context_configuration;
+
+mod _context_configuration_entry;
+
+mod _context_data_destination_configuration;
+
+mod _context_fulfillment_configuration;
+
+mod _context_fulfillment_timing;
+
 mod _conversation_context;
 
 mod _conversation_state;
@@ -735,13 +767,25 @@ mod _cross_region_status;
 
 mod _customer_profile_attributes;
 
+mod _data_configuration;
+
 mod _data_details;
 
 mod _data_reference;
 
+mod _data_request_fulfillment_configuration;
+
+mod _data_request_type;
+
 mod _data_summary;
 
 mod _delegate_agent_configuration;
+
+mod _destination_configuration;
+
+mod _destination_type;
+
+mod _destination_type_configuration;
 
 mod _document;
 

@@ -6,11 +6,17 @@
 pub struct EvaluationFormTargetConfiguration {
     /// <p>The contact interaction type for this evaluation form.</p>
     pub contact_interaction_type: crate::types::ContactInteractionType,
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub automated_participant_role: ::std::option::Option<crate::types::EvaluationFormAutomatedParticipantRole>,
 }
 impl EvaluationFormTargetConfiguration {
     /// <p>The contact interaction type for this evaluation form.</p>
     pub fn contact_interaction_type(&self) -> &crate::types::ContactInteractionType {
         &self.contact_interaction_type
+    }
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub fn automated_participant_role(&self) -> ::std::option::Option<&crate::types::EvaluationFormAutomatedParticipantRole> {
+        self.automated_participant_role.as_ref()
     }
 }
 impl EvaluationFormTargetConfiguration {
@@ -25,6 +31,7 @@ impl EvaluationFormTargetConfiguration {
 #[non_exhaustive]
 pub struct EvaluationFormTargetConfigurationBuilder {
     pub(crate) contact_interaction_type: ::std::option::Option<crate::types::ContactInteractionType>,
+    pub(crate) automated_participant_role: ::std::option::Option<crate::types::EvaluationFormAutomatedParticipantRole>,
 }
 impl EvaluationFormTargetConfigurationBuilder {
     /// <p>The contact interaction type for this evaluation form.</p>
@@ -42,6 +49,20 @@ impl EvaluationFormTargetConfigurationBuilder {
     pub fn get_contact_interaction_type(&self) -> &::std::option::Option<crate::types::ContactInteractionType> {
         &self.contact_interaction_type
     }
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub fn automated_participant_role(mut self, input: crate::types::EvaluationFormAutomatedParticipantRole) -> Self {
+        self.automated_participant_role = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub fn set_automated_participant_role(mut self, input: ::std::option::Option<crate::types::EvaluationFormAutomatedParticipantRole>) -> Self {
+        self.automated_participant_role = input;
+        self
+    }
+    /// <p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>
+    pub fn get_automated_participant_role(&self) -> &::std::option::Option<crate::types::EvaluationFormAutomatedParticipantRole> {
+        &self.automated_participant_role
+    }
     /// Consumes the builder and constructs a [`EvaluationFormTargetConfiguration`](crate::types::EvaluationFormTargetConfiguration).
     /// This method will fail if any of the following fields are not set:
     /// - [`contact_interaction_type`](crate::types::builders::EvaluationFormTargetConfigurationBuilder::contact_interaction_type)
@@ -53,6 +74,7 @@ impl EvaluationFormTargetConfigurationBuilder {
                     "contact_interaction_type was not specified but it is required when building EvaluationFormTargetConfiguration",
                 )
             })?,
+            automated_participant_role: self.automated_participant_role,
         })
     }
 }

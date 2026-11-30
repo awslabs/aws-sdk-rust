@@ -101,6 +101,8 @@ pub use crate::types::_warnings::Warnings;
 
 pub use crate::types::_list_hook_results_target_type::ListHookResultsTargetType;
 
+pub use crate::types::_hook_category::HookCategory;
+
 pub use crate::types::_scan_type::ScanType;
 
 pub use crate::types::_stack_set_status::StackSetStatus;
@@ -454,6 +456,8 @@ mod _generated_template_status;
 mod _generated_template_update_replace_policy;
 
 mod _handler_error_code;
+
+mod _hook_category;
 
 mod _hook_failure_mode;
 

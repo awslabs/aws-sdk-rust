@@ -17,6 +17,8 @@ pub struct ListProjectsInput {
     pub sort_by: ::std::option::Option<crate::types::ProjectSortBy>,
     /// <p>The sort order for results. The default is <code>Ascending</code>.</p>
     pub sort_order: ::std::option::Option<crate::types::ProjectSortOrder>,
+    /// <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+    pub project_type: ::std::option::Option<crate::types::ProjectType>,
 }
 impl ListProjectsInput {
     /// <p>A filter that returns the projects that were created after a specified time.</p>
@@ -47,6 +49,10 @@ impl ListProjectsInput {
     pub fn sort_order(&self) -> ::std::option::Option<&crate::types::ProjectSortOrder> {
         self.sort_order.as_ref()
     }
+    /// <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+    pub fn project_type(&self) -> ::std::option::Option<&crate::types::ProjectType> {
+        self.project_type.as_ref()
+    }
 }
 impl ListProjectsInput {
     /// Creates a new builder-style object to manufacture [`ListProjectsInput`](crate::operation::list_projects::ListProjectsInput).
@@ -66,6 +72,7 @@ pub struct ListProjectsInputBuilder {
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
     pub(crate) sort_by: ::std::option::Option<crate::types::ProjectSortBy>,
     pub(crate) sort_order: ::std::option::Option<crate::types::ProjectSortOrder>,
+    pub(crate) project_type: ::std::option::Option<crate::types::ProjectType>,
 }
 impl ListProjectsInputBuilder {
     /// <p>A filter that returns the projects that were created after a specified time.</p>
@@ -166,6 +173,20 @@ impl ListProjectsInputBuilder {
     pub fn get_sort_order(&self) -> &::std::option::Option<crate::types::ProjectSortOrder> {
         &self.sort_order
     }
+    /// <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+    pub fn project_type(mut self, input: crate::types::ProjectType) -> Self {
+        self.project_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+    pub fn set_project_type(mut self, input: ::std::option::Option<crate::types::ProjectType>) -> Self {
+        self.project_type = input;
+        self
+    }
+    /// <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+    pub fn get_project_type(&self) -> &::std::option::Option<crate::types::ProjectType> {
+        &self.project_type
+    }
     /// Consumes the builder and constructs a [`ListProjectsInput`](crate::operation::list_projects::ListProjectsInput).
     pub fn build(
         self,
@@ -178,6 +199,7 @@ impl ListProjectsInputBuilder {
             next_token: self.next_token,
             sort_by: self.sort_by,
             sort_order: self.sort_order,
+            project_type: self.project_type,
         })
     }
 }

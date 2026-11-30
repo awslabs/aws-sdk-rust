@@ -11,23 +11,35 @@ static IMAGE_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Schema<'static> = ::aw
     "repositoryName",
     1,
 );
+static IMAGE_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Image$repositoryType", "com.amazonaws.ecrpublic", "Image"),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static IMAGE_MEMBER_IMAGE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Image$imageId", "com.amazonaws.ecrpublic", "Image"),
     ::aws_smithy_schema::ShapeType::Structure,
     "imageId",
-    2,
+    3,
 );
 static IMAGE_MEMBER_IMAGE_MANIFEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Image$imageManifest", "com.amazonaws.ecrpublic", "Image"),
     ::aws_smithy_schema::ShapeType::String,
     "imageManifest",
-    3,
+    4,
 );
 static IMAGE_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Image$imageManifestMediaType", "com.amazonaws.ecrpublic", "Image"),
     ::aws_smithy_schema::ShapeType::String,
     "imageManifestMediaType",
-    4,
+    5,
+);
+static IMAGE_MEMBER_SUBJECT_MANIFEST_DIGEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Image$subjectManifestDigest", "com.amazonaws.ecrpublic", "Image"),
+    ::aws_smithy_schema::ShapeType::String,
+    "subjectManifestDigest",
+    6,
 );
 static IMAGE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#Image", "com.amazonaws.ecrpublic", "Image"),
@@ -35,9 +47,11 @@ static IMAGE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema:
     &[
         &IMAGE_MEMBER_REGISTRY_ID,
         &IMAGE_MEMBER_REPOSITORY_NAME,
+        &IMAGE_MEMBER_REPOSITORY_TYPE,
         &IMAGE_MEMBER_IMAGE_ID,
         &IMAGE_MEMBER_IMAGE_MANIFEST,
         &IMAGE_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE,
+        &IMAGE_MEMBER_SUBJECT_MANIFEST_DIGEST,
     ],
 );
 impl crate::types::Image {
@@ -60,6 +74,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Image {
         if let Some(ref val) = self.repository_name {
             ser.write_string(&IMAGE_MEMBER_REPOSITORY_NAME, val)?;
         }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&IMAGE_MEMBER_REPOSITORY_TYPE, val.as_str())?;
+        }
         if let Some(ref val) = self.image_id {
             ser.write_struct(&IMAGE_MEMBER_IMAGE_ID, val)?;
         }
@@ -68,6 +85,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Image {
         }
         if let Some(ref val) = self.image_manifest_media_type {
             ser.write_string(&IMAGE_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE, val)?;
+        }
+        if let Some(ref val) = self.subject_manifest_digest {
+            ser.write_string(&IMAGE_MEMBER_SUBJECT_MANIFEST_DIGEST, val)?;
         }
         Ok(())
     }
@@ -104,21 +124,35 @@ impl crate::types::builders::ImageBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_id = Some(crate::types::ImageIdentifier::deserialize(deser)?);
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_manifest = Some(deser.read_string(member)?);
+                        self.image_id = Some(crate::types::ImageIdentifier::deserialize(deser)?);
                     }
                 }
                 Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.image_manifest = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.image_manifest_media_type = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subject_manifest_digest = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

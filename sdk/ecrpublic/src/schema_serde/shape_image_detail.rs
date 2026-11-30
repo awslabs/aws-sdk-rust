@@ -15,6 +15,16 @@ static IMAGEDETAIL_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Schema<'static> 
     "repositoryName",
     1,
 );
+static IMAGEDETAIL_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#ImageDetail$repositoryType",
+        "com.amazonaws.ecrpublic",
+        "ImageDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static IMAGEDETAIL_MEMBER_IMAGE_DIGEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic#ImageDetail$imageDigest",
@@ -23,7 +33,7 @@ static IMAGEDETAIL_MEMBER_IMAGE_DIGEST: ::aws_smithy_schema::Schema<'static> = :
     ),
     ::aws_smithy_schema::ShapeType::String,
     "imageDigest",
-    2,
+    3,
 );
 static IMAGEDETAIL_MEMBER_IMAGE_TAGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#ImageTagList$member", "com.amazonaws.ecrpublic", "ImageTagList"),
@@ -35,7 +45,7 @@ static IMAGEDETAIL_MEMBER_IMAGE_TAGS: ::aws_smithy_schema::Schema<'static> = ::a
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#ImageDetail$imageTags", "com.amazonaws.ecrpublic", "ImageDetail"),
     ::aws_smithy_schema::ShapeType::List,
     "imageTags",
-    3,
+    4,
 )
 .with_list_member(&IMAGEDETAIL_MEMBER_IMAGE_TAGS_MEMBER);
 static IMAGEDETAIL_MEMBER_IMAGE_SIZE_IN_BYTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -46,7 +56,7 @@ static IMAGEDETAIL_MEMBER_IMAGE_SIZE_IN_BYTES: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "imageSizeInBytes",
-    4,
+    5,
 );
 static IMAGEDETAIL_MEMBER_IMAGE_PUSHED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -56,7 +66,7 @@ static IMAGEDETAIL_MEMBER_IMAGE_PUSHED_AT: ::aws_smithy_schema::Schema<'static> 
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "imagePushedAt",
-    5,
+    6,
 );
 static IMAGEDETAIL_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -66,7 +76,7 @@ static IMAGEDETAIL_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "imageManifestMediaType",
-    6,
+    7,
 );
 static IMAGEDETAIL_MEMBER_ARTIFACT_MEDIA_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -76,7 +86,37 @@ static IMAGEDETAIL_MEMBER_ARTIFACT_MEDIA_TYPE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "artifactMediaType",
-    7,
+    8,
+);
+static IMAGEDETAIL_MEMBER_SUBJECT_MANIFEST_DIGEST: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#ImageDetail$subjectManifestDigest",
+        "com.amazonaws.ecrpublic",
+        "ImageDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "subjectManifestDigest",
+    9,
+);
+static IMAGEDETAIL_MEMBER_IMAGE_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#ImageDetail$imageStatus",
+        "com.amazonaws.ecrpublic",
+        "ImageDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "imageStatus",
+    10,
+);
+static IMAGEDETAIL_MEMBER_SCHEDULED_DELETION_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic#ImageDetail$scheduledDeletionAt",
+        "com.amazonaws.ecrpublic",
+        "ImageDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "scheduledDeletionAt",
+    11,
 );
 static IMAGEDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.ecrpublic#ImageDetail", "com.amazonaws.ecrpublic", "ImageDetail"),
@@ -84,12 +124,16 @@ static IMAGEDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_s
     &[
         &IMAGEDETAIL_MEMBER_REGISTRY_ID,
         &IMAGEDETAIL_MEMBER_REPOSITORY_NAME,
+        &IMAGEDETAIL_MEMBER_REPOSITORY_TYPE,
         &IMAGEDETAIL_MEMBER_IMAGE_DIGEST,
         &IMAGEDETAIL_MEMBER_IMAGE_TAGS,
         &IMAGEDETAIL_MEMBER_IMAGE_SIZE_IN_BYTES,
         &IMAGEDETAIL_MEMBER_IMAGE_PUSHED_AT,
         &IMAGEDETAIL_MEMBER_IMAGE_MANIFEST_MEDIA_TYPE,
         &IMAGEDETAIL_MEMBER_ARTIFACT_MEDIA_TYPE,
+        &IMAGEDETAIL_MEMBER_SUBJECT_MANIFEST_DIGEST,
+        &IMAGEDETAIL_MEMBER_IMAGE_STATUS,
+        &IMAGEDETAIL_MEMBER_SCHEDULED_DELETION_AT,
     ],
 );
 impl crate::types::ImageDetail {
@@ -111,6 +155,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ImageDetai
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&IMAGEDETAIL_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&IMAGEDETAIL_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         if let Some(ref val) = self.image_digest {
             ser.write_string(&IMAGEDETAIL_MEMBER_IMAGE_DIGEST, val)?;
@@ -137,6 +184,15 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ImageDetai
         }
         if let Some(ref val) = self.artifact_media_type {
             ser.write_string(&IMAGEDETAIL_MEMBER_ARTIFACT_MEDIA_TYPE, val)?;
+        }
+        if let Some(ref val) = self.subject_manifest_digest {
+            ser.write_string(&IMAGEDETAIL_MEMBER_SUBJECT_MANIFEST_DIGEST, val)?;
+        }
+        if let Some(ref val) = self.image_status {
+            ser.write_string(&IMAGEDETAIL_MEMBER_IMAGE_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.scheduled_deletion_at {
+            ser.write_timestamp(&IMAGEDETAIL_MEMBER_SCHEDULED_DELETION_AT, val)?;
         }
         Ok(())
     }
@@ -173,42 +229,70 @@ impl crate::types::builders::ImageDetailBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_digest = Some(deser.read_string(member)?);
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_tags = Some(deser.read_string_list(member)?);
+                        self.image_digest = Some(deser.read_string(member)?);
                     }
                 }
                 Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_size_in_bytes = Some(deser.read_long(member)?);
+                        self.image_tags = Some(deser.read_string_list(member)?);
                     }
                 }
                 Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_pushed_at = Some(deser.read_timestamp(member)?);
+                        self.image_size_in_bytes = Some(deser.read_long(member)?);
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.image_manifest_media_type = Some(deser.read_string(member)?);
+                        self.image_pushed_at = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.image_manifest_media_type = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.artifact_media_type = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subject_manifest_digest = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.image_status = Some(crate::types::ImageStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.scheduled_deletion_at = Some(deser.read_timestamp(member)?);
                     }
                 }
                 _ => {}

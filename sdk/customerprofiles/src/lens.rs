@@ -49,6 +49,16 @@ pub(crate) fn reflens_list_event_triggers_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_intent_types_output_output_next_token(
+    input: &crate::operation::list_intent_types::ListIntentTypesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_object_type_attributes_output_output_next_token(
     input: &crate::operation::list_object_type_attributes::ListObjectTypeAttributesOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -171,6 +181,13 @@ pub(crate) fn lens_list_event_triggers_output_output_items(
     input: crate::operation::list_event_triggers::ListEventTriggersOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::EventTriggerSummaryItem>> {
     let input = input.items?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_intent_types_output_output_items(
+    input: crate::operation::list_intent_types::ListIntentTypesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::IntentTypeGroup>> {
+    let input = input.items;
     ::std::option::Option::Some(input)
 }
 

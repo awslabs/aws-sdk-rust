@@ -16,6 +16,8 @@
 ///     JobCategory::AgentRftEvaluation => { /* ... */ },
 ///     JobCategory::DataQualityEvaluation => { /* ... */ },
 ///     JobCategory::DataTransformation => { /* ... */ },
+///     JobCategory::GapAnalysis => { /* ... */ },
+///     JobCategory::GenAiEvaluation => { /* ... */ },
 ///     JobCategory::SyntheticDataGeneration => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -54,6 +56,10 @@ pub enum JobCategory {
     #[allow(missing_docs)] // documentation missing in model
     DataTransformation,
     #[allow(missing_docs)] // documentation missing in model
+    GapAnalysis,
+    #[allow(missing_docs)] // documentation missing in model
+    GenAiEvaluation,
+    #[allow(missing_docs)] // documentation missing in model
     SyntheticDataGeneration,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -66,6 +72,8 @@ impl ::std::convert::From<&str> for JobCategory {
             "AgentRFTEvaluation" => JobCategory::AgentRftEvaluation,
             "DataQualityEvaluation" => JobCategory::DataQualityEvaluation,
             "DataTransformation" => JobCategory::DataTransformation,
+            "GapAnalysis" => JobCategory::GapAnalysis,
+            "GenAIEvaluation" => JobCategory::GenAiEvaluation,
             "SyntheticDataGeneration" => JobCategory::SyntheticDataGeneration,
             other => JobCategory::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -86,6 +94,8 @@ impl JobCategory {
             JobCategory::AgentRftEvaluation => "AgentRFTEvaluation",
             JobCategory::DataQualityEvaluation => "DataQualityEvaluation",
             JobCategory::DataTransformation => "DataTransformation",
+            JobCategory::GapAnalysis => "GapAnalysis",
+            JobCategory::GenAiEvaluation => "GenAIEvaluation",
             JobCategory::SyntheticDataGeneration => "SyntheticDataGeneration",
             JobCategory::Unknown(value) => value.as_str(),
         }
@@ -97,6 +107,8 @@ impl JobCategory {
             "AgentRFTEvaluation",
             "DataQualityEvaluation",
             "DataTransformation",
+            "GapAnalysis",
+            "GenAIEvaluation",
             "SyntheticDataGeneration",
         ]
     }
@@ -125,6 +137,8 @@ impl ::std::fmt::Display for JobCategory {
             JobCategory::AgentRftEvaluation => write!(f, "AgentRFTEvaluation"),
             JobCategory::DataQualityEvaluation => write!(f, "DataQualityEvaluation"),
             JobCategory::DataTransformation => write!(f, "DataTransformation"),
+            JobCategory::GapAnalysis => write!(f, "GapAnalysis"),
+            JobCategory::GenAiEvaluation => write!(f, "GenAIEvaluation"),
             JobCategory::SyntheticDataGeneration => write!(f, "SyntheticDataGeneration"),
             JobCategory::Unknown(value) => write!(f, "{value}"),
         }

@@ -4,8 +4,14 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum PaymentProviderConfigurationInput {
+    /// Configuration for an Amazon Pay payment credential provider.
+    AmazonPayConfiguration(crate::types::AmazonPayConfigurationInput),
     /// <p>The Coinbase CDP configuration.</p>
     CoinbaseCdpConfiguration(crate::types::CoinbaseCdpConfigurationInput),
+    /// Configuration for a PayPal payment credential provider.
+    PayPalConfiguration(crate::types::PayPalConfigurationInput),
+    /// Configuration for a Stripe payment credential provider.
+    StripeConfiguration(crate::types::StripeConfigurationInput),
     /// <p>The Stripe Privy configuration.</p>
     StripePrivyConfiguration(crate::types::StripePrivyConfigurationInput),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
@@ -19,6 +25,19 @@ pub enum PaymentProviderConfigurationInput {
     Unknown,
 }
 impl PaymentProviderConfigurationInput {
+    /// Tries to convert the enum instance into [`AmazonPayConfiguration`](crate::types::PaymentProviderConfigurationInput::AmazonPayConfiguration), extracting the inner [`AmazonPayConfigurationInput`](crate::types::AmazonPayConfigurationInput).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_amazon_pay_configuration(&self) -> ::std::result::Result<&crate::types::AmazonPayConfigurationInput, &Self> {
+        if let PaymentProviderConfigurationInput::AmazonPayConfiguration(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`AmazonPayConfiguration`](crate::types::PaymentProviderConfigurationInput::AmazonPayConfiguration).
+    pub fn is_amazon_pay_configuration(&self) -> bool {
+        self.as_amazon_pay_configuration().is_ok()
+    }
     /// Tries to convert the enum instance into [`CoinbaseCdpConfiguration`](crate::types::PaymentProviderConfigurationInput::CoinbaseCdpConfiguration), extracting the inner [`CoinbaseCdpConfigurationInput`](crate::types::CoinbaseCdpConfigurationInput).
     /// Returns `Err(&Self)` if it can't be converted.
     pub fn as_coinbase_cdp_configuration(&self) -> ::std::result::Result<&crate::types::CoinbaseCdpConfigurationInput, &Self> {
@@ -31,6 +50,32 @@ impl PaymentProviderConfigurationInput {
     /// Returns true if this is a [`CoinbaseCdpConfiguration`](crate::types::PaymentProviderConfigurationInput::CoinbaseCdpConfiguration).
     pub fn is_coinbase_cdp_configuration(&self) -> bool {
         self.as_coinbase_cdp_configuration().is_ok()
+    }
+    /// Tries to convert the enum instance into [`PayPalConfiguration`](crate::types::PaymentProviderConfigurationInput::PayPalConfiguration), extracting the inner [`PayPalConfigurationInput`](crate::types::PayPalConfigurationInput).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_pay_pal_configuration(&self) -> ::std::result::Result<&crate::types::PayPalConfigurationInput, &Self> {
+        if let PaymentProviderConfigurationInput::PayPalConfiguration(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`PayPalConfiguration`](crate::types::PaymentProviderConfigurationInput::PayPalConfiguration).
+    pub fn is_pay_pal_configuration(&self) -> bool {
+        self.as_pay_pal_configuration().is_ok()
+    }
+    /// Tries to convert the enum instance into [`StripeConfiguration`](crate::types::PaymentProviderConfigurationInput::StripeConfiguration), extracting the inner [`StripeConfigurationInput`](crate::types::StripeConfigurationInput).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_stripe_configuration(&self) -> ::std::result::Result<&crate::types::StripeConfigurationInput, &Self> {
+        if let PaymentProviderConfigurationInput::StripeConfiguration(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`StripeConfiguration`](crate::types::PaymentProviderConfigurationInput::StripeConfiguration).
+    pub fn is_stripe_configuration(&self) -> bool {
+        self.as_stripe_configuration().is_ok()
     }
     /// Tries to convert the enum instance into [`StripePrivyConfiguration`](crate::types::PaymentProviderConfigurationInput::StripePrivyConfiguration), extracting the inner [`StripePrivyConfigurationInput`](crate::types::StripePrivyConfigurationInput).
     /// Returns `Err(&Self)` if it can't be converted.

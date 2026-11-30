@@ -19,6 +19,16 @@ static INITIATELAYERUPLOADINPUT_MEMBER_REPOSITORY_NAME: ::aws_smithy_schema::Sch
     "repositoryName",
     1,
 );
+static INITIATELAYERUPLOADINPUT_MEMBER_REPOSITORY_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.ecrpublic.synthetic#InitiateLayerUploadInput$repositoryType",
+        "com.amazonaws.ecrpublic.synthetic",
+        "InitiateLayerUploadInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "repositoryType",
+    2,
+);
 static INITIATELAYERUPLOADINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.ecrpublic.synthetic#InitiateLayerUploadInput",
@@ -29,6 +39,7 @@ static INITIATELAYERUPLOADINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
     &[
         &INITIATELAYERUPLOADINPUT_MEMBER_REGISTRY_ID,
         &INITIATELAYERUPLOADINPUT_MEMBER_REPOSITORY_NAME,
+        &INITIATELAYERUPLOADINPUT_MEMBER_REPOSITORY_TYPE,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -52,6 +63,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::initia
         }
         if let Some(ref val) = self.repository_name {
             ser.write_string(&INITIATELAYERUPLOADINPUT_MEMBER_REPOSITORY_NAME, val)?;
+        }
+        if let Some(ref val) = self.repository_type {
+            ser.write_string(&INITIATELAYERUPLOADINPUT_MEMBER_REPOSITORY_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -82,6 +96,13 @@ impl crate::operation::initiate_layer_upload::builders::InitiateLayerUploadInput
                         deser.read_null()?;
                     } else {
                         self.repository_name = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.repository_type = Some(crate::types::RepositoryType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

@@ -104,6 +104,41 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::authorize_payment_intent::AuthorizePaymentIntentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::authorize_payment_intent::AuthorizePaymentIntentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::authorize_payment_intent::AuthorizePaymentIntentError> for Error {
+    fn from(err: crate::operation::authorize_payment_intent::AuthorizePaymentIntentError) -> Self {
+        match err {
+            crate::operation::authorize_payment_intent::AuthorizePaymentIntentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::authorize_payment_intent::AuthorizePaymentIntentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::authorize_payment_intent::AuthorizePaymentIntentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::authorize_payment_intent::AuthorizePaymentIntentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::authorize_payment_intent::AuthorizePaymentIntentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::authorize_payment_intent::AuthorizePaymentIntentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::authorize_payment_intent::AuthorizePaymentIntentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::batch_create_memory_records::BatchCreateMemoryRecordsError, R>>
     for Error
 where
@@ -224,6 +259,68 @@ impl From<crate::operation::batch_update_memory_records::BatchUpdateMemoryRecord
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_payment_intent::CancelPaymentIntentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_payment_intent::CancelPaymentIntentError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::cancel_payment_intent::CancelPaymentIntentError> for Error {
+    fn from(err: crate::operation::cancel_payment_intent::CancelPaymentIntentError) -> Self {
+        match err {
+            crate::operation::cancel_payment_intent::CancelPaymentIntentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::cancel_payment_intent::CancelPaymentIntentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::cancel_payment_intent::CancelPaymentIntentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::cancel_payment_intent::CancelPaymentIntentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::cancel_payment_intent::CancelPaymentIntentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::cancel_payment_intent::CancelPaymentIntentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::cancel_payment_intent::CancelPaymentIntentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::capture_payment_intent::CapturePaymentIntentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::capture_payment_intent::CapturePaymentIntentError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::capture_payment_intent::CapturePaymentIntentError> for Error {
+    fn from(err: crate::operation::capture_payment_intent::CapturePaymentIntentError) -> Self {
+        match err {
+            crate::operation::capture_payment_intent::CapturePaymentIntentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::capture_payment_intent::CapturePaymentIntentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::capture_payment_intent::CapturePaymentIntentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::capture_payment_intent::CapturePaymentIntentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::capture_payment_intent::CapturePaymentIntentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::capture_payment_intent::CapturePaymentIntentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::capture_payment_intent::CapturePaymentIntentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::complete_resource_token_auth::CompleteResourceTokenAuthError, R>>
     for Error
 where
@@ -291,6 +388,42 @@ impl From<crate::operation::create_ab_test::CreateABTestError> for Error {
             crate::operation::create_ab_test::CreateABTestError::UnauthorizedException(inner) => Error::UnauthorizedException(inner),
             crate::operation::create_ab_test::CreateABTestError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::create_ab_test::CreateABTestError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError> for Error {
+    fn from(err: crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError) -> Self {
+        match err {
+            crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_buyer_approval_url::CreateBuyerApprovalUrlError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -366,6 +499,40 @@ impl From<crate::operation::create_payment_instrument::CreatePaymentInstrumentEr
                 Error::ValidationException(inner)
             }
             crate::operation::create_payment_instrument::CreatePaymentInstrumentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_payment_intent::CreatePaymentIntentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_payment_intent::CreatePaymentIntentError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_payment_intent::CreatePaymentIntentError> for Error {
+    fn from(err: crate::operation::create_payment_intent::CreatePaymentIntentError) -> Self {
+        match err {
+            crate::operation::create_payment_intent::CreatePaymentIntentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_payment_intent::CreatePaymentIntentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_payment_intent::CreatePaymentIntentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_payment_intent::CreatePaymentIntentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_payment_intent::CreatePaymentIntentError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_payment_intent::CreatePaymentIntentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_payment_intent::CreatePaymentIntentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_payment_intent::CreatePaymentIntentError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1086,6 +1253,32 @@ impl From<crate::operation::get_payment_instrument_balance::GetPaymentInstrument
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_payment_intent::GetPaymentIntentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_payment_intent::GetPaymentIntentError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_payment_intent::GetPaymentIntentError> for Error {
+    fn from(err: crate::operation::get_payment_intent::GetPaymentIntentError) -> Self {
+        match err {
+            crate::operation::get_payment_intent::GetPaymentIntentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_payment_intent::GetPaymentIntentError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_payment_intent::GetPaymentIntentError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_payment_intent::GetPaymentIntentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_payment_intent::GetPaymentIntentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_payment_intent::GetPaymentIntentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_payment_session::GetPaymentSessionError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1410,6 +1603,41 @@ impl From<crate::operation::ingest_data::IngestDataError> for Error {
             crate::operation::ingest_data::IngestDataError::ThrottledException(inner) => Error::ThrottledException(inner),
             crate::operation::ingest_data::IngestDataError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::ingest_data::IngestDataError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::initiate_payment_intent::InitiatePaymentIntentError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::initiate_payment_intent::InitiatePaymentIntentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::initiate_payment_intent::InitiatePaymentIntentError> for Error {
+    fn from(err: crate::operation::initiate_payment_intent::InitiatePaymentIntentError) -> Self {
+        match err {
+            crate::operation::initiate_payment_intent::InitiatePaymentIntentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::initiate_payment_intent::InitiatePaymentIntentError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::initiate_payment_intent::InitiatePaymentIntentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::initiate_payment_intent::InitiatePaymentIntentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::initiate_payment_intent::InitiatePaymentIntentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::initiate_payment_intent::InitiatePaymentIntentError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::initiate_payment_intent::InitiatePaymentIntentError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

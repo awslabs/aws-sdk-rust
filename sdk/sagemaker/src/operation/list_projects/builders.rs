@@ -212,4 +212,18 @@ impl ListProjectsFluentBuilder {
     pub fn get_sort_order(&self) -> &::std::option::Option<crate::types::ProjectSortOrder> {
         self.inner.get_sort_order()
     }
+    /// <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+    pub fn project_type(mut self, input: crate::types::ProjectType) -> Self {
+        self.inner = self.inner.project_type(input);
+        self
+    }
+    /// <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+    pub fn set_project_type(mut self, input: ::std::option::Option<crate::types::ProjectType>) -> Self {
+        self.inner = self.inner.set_project_type(input);
+        self
+    }
+    /// <p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>
+    pub fn get_project_type(&self) -> &::std::option::Option<crate::types::ProjectType> {
+        self.inner.get_project_type()
+    }
 }

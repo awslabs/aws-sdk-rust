@@ -280,6 +280,8 @@ impl Client {
 
 mod add_association;
 
+mod add_candidate;
+
 mod add_inference_gateway;
 
 mod add_tags;
@@ -384,6 +386,8 @@ mod create_job;
 
 mod create_labeling_job;
 
+mod create_leaderboard;
+
 mod create_mlflow_app;
 
 mod create_mlflow_tracking_server;
@@ -397,6 +401,8 @@ mod create_model_card;
 mod create_model_card_export_job;
 
 mod create_model_explainability_job_definition;
+
+mod create_model_monitor_config;
 
 mod create_model_package;
 
@@ -497,6 +503,8 @@ mod delete_artifact;
 
 mod delete_association;
 
+mod delete_candidate;
+
 mod delete_cluster;
 
 mod delete_cluster_extension;
@@ -557,6 +565,8 @@ mod delete_inference_router;
 
 mod delete_job;
 
+mod delete_leaderboard;
+
 mod delete_mlflow_app;
 
 mod delete_mlflow_tracking_server;
@@ -568,6 +578,8 @@ mod delete_model_bias_job_definition;
 mod delete_model_card;
 
 mod delete_model_explainability_job_definition;
+
+mod delete_model_monitor_config;
 
 mod delete_model_package;
 
@@ -791,13 +803,21 @@ mod enable_sagemaker_servicecatalog_portfolio;
 
 mod extend_training_plan;
 
+mod get_candidate;
+
 mod get_capacity_reservation_usage;
 
 mod get_device_fleet_report;
 
 mod get_endpoint_policy;
 
+mod get_leaderboard;
+
 mod get_lineage_group_policy;
+
+mod get_model_monitor_config;
+
+mod get_model_monitor_execution;
 
 mod get_model_package_group_policy;
 
@@ -830,6 +850,8 @@ mod list_artifacts;
 mod list_associations;
 
 mod list_auto_ml_jobs;
+
+mod list_candidates;
 
 mod list_candidates_for_auto_ml_job;
 
@@ -915,6 +937,8 @@ mod list_labeling_jobs;
 
 mod list_labeling_jobs_for_workteam;
 
+mod list_leaderboards;
+
 mod list_lineage_groups;
 
 mod list_mlflow_apps;
@@ -932,6 +956,10 @@ mod list_model_cards;
 mod list_model_explainability_job_definitions;
 
 mod list_model_metadata;
+
+mod list_model_monitor_configs;
+
+mod list_model_monitor_executions;
 
 mod list_model_package_groups;
 
@@ -1146,6 +1174,8 @@ mod update_mlflow_app;
 mod update_mlflow_tracking_server;
 
 mod update_model_card;
+
+mod update_model_monitor_config;
 
 mod update_model_package;
 

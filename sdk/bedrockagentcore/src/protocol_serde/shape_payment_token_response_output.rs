@@ -56,6 +56,18 @@ where
                                 ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'stripePrivyTokenResponse' cannot be null")
                             })?,
                         )),
+                        "stripeTokenResponse" => Some(crate::types::PaymentTokenResponseOutput::StripeTokenResponse(
+                            crate::protocol_serde::shape_stripe_token_response_output::de_stripe_token_response_output(tokens, _value, depth + 1)?
+                                .ok_or_else(|| {
+                                    ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'stripeTokenResponse' cannot be null")
+                                })?,
+                        )),
+                        "payPalTokenResponse" => Some(crate::types::PaymentTokenResponseOutput::PayPalTokenResponse(
+                            crate::protocol_serde::shape_pay_pal_token_response_output::de_pay_pal_token_response_output(tokens, _value, depth + 1)?
+                                .ok_or_else(|| {
+                                    ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'payPalTokenResponse' cannot be null")
+                                })?,
+                        )),
                         _ => {
                             ::aws_smithy_json::deserialize::token::skip_value(tokens)?;
                             Some(crate::types::PaymentTokenResponseOutput::Unknown)

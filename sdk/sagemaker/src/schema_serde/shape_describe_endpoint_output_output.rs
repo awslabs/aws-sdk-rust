@@ -172,6 +172,16 @@ static DESCRIBEENDPOINTOUTPUT_MEMBER_METRICS_CONFIG: ::aws_smithy_schema::Schema
     "MetricsConfig",
     14,
 );
+static DESCRIBEENDPOINTOUTPUT_MEMBER_TRACING_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#DescribeEndpointOutput$TracingConfig",
+        "com.amazonaws.sagemaker.synthetic",
+        "DescribeEndpointOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "TracingConfig",
+    15,
+);
 static DESCRIBEENDPOINTOUTPUT_MEMBER_CROSS_REGION_TRAFFIC_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#DescribeEndpointOutput$CrossRegionTrafficConfig",
@@ -180,7 +190,7 @@ static DESCRIBEENDPOINTOUTPUT_MEMBER_CROSS_REGION_TRAFFIC_CONFIG: ::aws_smithy_s
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "CrossRegionTrafficConfig",
-    15,
+    16,
 );
 static DESCRIBEENDPOINTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -205,6 +215,7 @@ static DESCRIBEENDPOINTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &DESCRIBEENDPOINTOUTPUT_MEMBER_EXPLAINER_CONFIG,
         &DESCRIBEENDPOINTOUTPUT_MEMBER_SHADOW_PRODUCTION_VARIANTS,
         &DESCRIBEENDPOINTOUTPUT_MEMBER_METRICS_CONFIG,
+        &DESCRIBEENDPOINTOUTPUT_MEMBER_TRACING_CONFIG,
         &DESCRIBEENDPOINTOUTPUT_MEMBER_CROSS_REGION_TRAFFIC_CONFIG,
     ],
 )
@@ -283,6 +294,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.metrics_config {
             ser.write_struct(&DESCRIBEENDPOINTOUTPUT_MEMBER_METRICS_CONFIG, val)?;
+        }
+        if let Some(ref val) = self.tracing_config {
+            ser.write_struct(&DESCRIBEENDPOINTOUTPUT_MEMBER_TRACING_CONFIG, val)?;
         }
         if let Some(ref val) = self.cross_region_traffic_config {
             ser.write_struct(&DESCRIBEENDPOINTOUTPUT_MEMBER_CROSS_REGION_TRAFFIC_CONFIG, val)?;
@@ -424,6 +438,13 @@ impl crate::operation::describe_endpoint::builders::DescribeEndpointOutputBuilde
                     }
                 }
                 Some(15) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tracing_config = Some(crate::types::TracingConfig::deserialize(deser)?);
+                    }
+                }
+                Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

@@ -47,6 +47,12 @@ pub use crate::types::_coinbase_cdp_configuration_output::CoinbaseCdpConfigurati
 
 pub use crate::types::_stripe_privy_configuration_output::StripePrivyConfigurationOutput;
 
+pub use crate::types::_stripe_configuration_output::StripeConfigurationOutput;
+
+pub use crate::types::_pay_pal_configuration_output::PayPalConfigurationOutput;
+
+pub use crate::types::_amazon_pay_configuration_output::AmazonPayConfigurationOutput;
+
 pub use crate::types::_agent_runtime_endpoint_status::AgentRuntimeEndpointStatus;
 
 pub use crate::types::_agent_insight_store_status::AgentInsightStoreStatus;
@@ -281,6 +287,12 @@ pub use crate::types::_client_authentication_method_type::ClientAuthenticationMe
 
 pub use crate::types::_private_key_jwt_config::PrivateKeyJwtConfig;
 
+pub use crate::types::_pay_pal_environment_type::PayPalEnvironmentType;
+
+pub use crate::types::_amazon_pay_environment_type::AmazonPayEnvironmentType;
+
+pub use crate::types::_amazon_pay_region_type::AmazonPayRegionType;
+
 pub use crate::types::_payment_connector_type::PaymentConnectorType;
 
 pub use crate::types::_payment_connector_provision_mode::PaymentConnectorProvisionMode;
@@ -314,6 +326,8 @@ pub use crate::types::_build_lifecycle_hooks::BuildLifecycleHooks;
 pub use crate::types::_filesystem_configuration::FilesystemConfiguration;
 
 pub use crate::types::_operating_system_configuration::OperatingSystemConfiguration;
+
+pub use crate::types::_cpu_configuration::CpuConfiguration;
 
 pub use crate::types::_allowed_port::AllowedPort;
 
@@ -499,6 +513,12 @@ pub use crate::types::_coinbase_cdp_configuration_input::CoinbaseCdpConfiguratio
 
 pub use crate::types::_stripe_privy_configuration_input::StripePrivyConfigurationInput;
 
+pub use crate::types::_stripe_configuration_input::StripeConfigurationInput;
+
+pub use crate::types::_pay_pal_configuration_input::PayPalConfigurationInput;
+
+pub use crate::types::_amazon_pay_configuration_input::AmazonPayConfigurationInput;
+
 pub use crate::types::_payment_credential_provider_item::PaymentCredentialProviderItem;
 
 pub use crate::types::_payment_manager_summary::PaymentManagerSummary;
@@ -580,6 +600,8 @@ pub use crate::types::_capacity_provider_volume_configuration::CapacityProviderV
 pub use crate::types::_s3_bucket_mount_configuration::S3BucketMountConfiguration;
 
 pub use crate::types::_linux_operating_system_configuration::LinuxOperatingSystemConfiguration;
+
+pub use crate::types::_agent_runtime_architecture::AgentRuntimeArchitecture;
 
 pub use crate::types::_port_range::PortRange;
 
@@ -1153,6 +1175,8 @@ mod _agent_managed_runtime_type;
 
 mod _agent_runtime;
 
+mod _agent_runtime_architecture;
+
 mod _agent_runtime_artifact;
 
 mod _agent_runtime_endpoint;
@@ -1168,6 +1192,14 @@ mod _agent_skills_descriptor;
 mod _allowed_port;
 
 mod _allowed_workload_configuration;
+
+mod _amazon_pay_configuration_input;
+
+mod _amazon_pay_configuration_output;
+
+mod _amazon_pay_environment_type;
+
+mod _amazon_pay_region_type;
 
 mod _api_gateway_target_configuration;
 
@@ -1336,6 +1368,8 @@ mod _content_configuration;
 mod _content_level;
 
 mod _content_type;
+
+mod _cpu_configuration;
 
 mod _cpu_options;
 
@@ -1889,6 +1923,12 @@ mod _passthrough_protocol_type;
 
 mod _passthrough_target_configuration;
 
+mod _pay_pal_configuration_input;
+
+mod _pay_pal_configuration_output;
+
+mod _pay_pal_environment_type;
+
 mod _payment_connector_provision_mode;
 
 mod _payment_connector_status;
@@ -2126,6 +2166,10 @@ mod _streaming_configuration;
 mod _string_list_validation;
 
 mod _string_validation;
+
+mod _stripe_configuration_input;
+
+mod _stripe_configuration_output;
 
 mod _stripe_privy_configuration_input;
 

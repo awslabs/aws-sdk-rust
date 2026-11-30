@@ -67,6 +67,16 @@ static CREATEPROJECTINPUT_MEMBER_TEMPLATE_PROVIDERS: ::aws_smithy_schema::Schema
     4,
 )
 .with_list_member(&CREATEPROJECTINPUT_MEMBER_TEMPLATE_PROVIDERS_MEMBER);
+static CREATEPROJECTINPUT_MEMBER_PROJECT_CONFIG: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#CreateProjectInput$ProjectConfig",
+        "com.amazonaws.sagemaker.synthetic",
+        "CreateProjectInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "ProjectConfig",
+    5,
+);
 static CREATEPROJECTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#CreateProjectInput",
@@ -80,6 +90,7 @@ static CREATEPROJECTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &CREATEPROJECTINPUT_MEMBER_SERVICE_CATALOG_PROVISIONING_DETAILS,
         &CREATEPROJECTINPUT_MEMBER_TAGS,
         &CREATEPROJECTINPUT_MEMBER_TEMPLATE_PROVIDERS,
+        &CREATEPROJECTINPUT_MEMBER_PROJECT_CONFIG,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -128,6 +139,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.project_config {
+            ser.write_struct(&CREATEPROJECTINPUT_MEMBER_PROJECT_CONFIG, val)?;
         }
         Ok(())
     }
@@ -193,6 +207,13 @@ impl crate::operation::create_project::builders::CreateProjectInputBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.project_config = Some(crate::types::ProjectConfig::deserialize(deser)?);
                     }
                 }
                 _ => {}

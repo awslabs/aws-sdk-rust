@@ -185,6 +185,20 @@ pub fn de_hook_result_summary(
                 builder = builder.set_hook_execution_target(var_13);
             }
             ,
+            s if s.matches("HookCategory") /* HookCategory com.amazonaws.cloudformation#HookResultSummary$HookCategory */ =>  {
+                let var_14 =
+                    Some(
+                        Result::<crate::types::HookCategory, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::HookCategory::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_hook_category(var_14);
+            }
+            ,
             _ => {}
         }
     }

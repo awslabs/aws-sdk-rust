@@ -39,6 +39,8 @@ pub struct UpdateAgentRuntimeInput {
     pub resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
     /// <p>A unique, case-sensitive identifier to ensure idempotency of the request.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
+    /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
 }
 impl UpdateAgentRuntimeInput {
     /// <p>The unique identifier of the AgentCore Runtime to update.</p>
@@ -119,6 +121,12 @@ impl UpdateAgentRuntimeInput {
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
     }
+    /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.cpu_configurations.is_none()`.
+    pub fn cpu_configurations(&self) -> &[crate::types::CpuConfiguration] {
+        self.cpu_configurations.as_deref().unwrap_or_default()
+    }
 }
 impl ::std::fmt::Debug for UpdateAgentRuntimeInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -141,6 +149,7 @@ impl ::std::fmt::Debug for UpdateAgentRuntimeInput {
         formatter.field("allowed_ports", &self.allowed_ports);
         formatter.field("resource_configurations", &self.resource_configurations);
         formatter.field("client_token", &self.client_token);
+        formatter.field("cpu_configurations", &self.cpu_configurations);
         formatter.finish()
     }
 }
@@ -173,6 +182,7 @@ pub struct UpdateAgentRuntimeInputBuilder {
     pub(crate) allowed_ports: ::std::option::Option<::std::vec::Vec<crate::types::AllowedPort>>,
     pub(crate) resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
+    pub(crate) cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
 }
 impl UpdateAgentRuntimeInputBuilder {
     /// <p>The unique identifier of the AgentCore Runtime to update.</p>
@@ -461,6 +471,26 @@ impl UpdateAgentRuntimeInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
+    /// Appends an item to `cpu_configurations`.
+    ///
+    /// To override the contents of this collection use [`set_cpu_configurations`](Self::set_cpu_configurations).
+    ///
+    /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn cpu_configurations(mut self, input: crate::types::CpuConfiguration) -> Self {
+        let mut v = self.cpu_configurations.unwrap_or_default();
+        v.push(input);
+        self.cpu_configurations = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn set_cpu_configurations(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>) -> Self {
+        self.cpu_configurations = input;
+        self
+    }
+    /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
+    pub fn get_cpu_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>> {
+        &self.cpu_configurations
+    }
     /// Consumes the builder and constructs a [`UpdateAgentRuntimeInput`](crate::operation::update_agent_runtime::UpdateAgentRuntimeInput).
     pub fn build(
         self,
@@ -485,6 +515,7 @@ impl UpdateAgentRuntimeInputBuilder {
             allowed_ports: self.allowed_ports,
             resource_configurations: self.resource_configurations,
             client_token: self.client_token,
+            cpu_configurations: self.cpu_configurations,
         })
     }
 }
@@ -509,6 +540,7 @@ impl ::std::fmt::Debug for UpdateAgentRuntimeInputBuilder {
         formatter.field("allowed_ports", &self.allowed_ports);
         formatter.field("resource_configurations", &self.resource_configurations);
         formatter.field("client_token", &self.client_token);
+        formatter.field("cpu_configurations", &self.cpu_configurations);
         formatter.finish()
     }
 }

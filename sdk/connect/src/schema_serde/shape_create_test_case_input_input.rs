@@ -60,6 +60,16 @@ static CREATETESTCASEINPUT_MEMBER_INITIALIZATION_DATA: ::aws_smithy_schema::Sche
     "InitializationData",
     5,
 );
+static CREATETESTCASEINPUT_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect.synthetic#CreateTestCaseInput$SyntheticCustomerConfiguration",
+        "com.amazonaws.connect.synthetic",
+        "CreateTestCaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "SyntheticCustomerConfiguration",
+    6,
+);
 static CREATETESTCASEINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect.synthetic#CreateTestCaseInput$Status",
@@ -68,7 +78,7 @@ static CREATETESTCASEINPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> =
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Status",
-    6,
+    7,
 );
 static CREATETESTCASEINPUT_MEMBER_TEST_CASE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -78,7 +88,7 @@ static CREATETESTCASEINPUT_MEMBER_TEST_CASE_ID: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "TestCaseId",
-    7,
+    8,
 )
 .with_http_header("x-amz-resource-id");
 static CREATETESTCASEINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -101,7 +111,7 @@ static CREATETESTCASEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = :
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    8,
+    9,
 )
 .with_map_members(&CREATETESTCASEINPUT_MEMBER_TAGS_KEY, &CREATETESTCASEINPUT_MEMBER_TAGS_VALUE);
 static CREATETESTCASEINPUT_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -112,7 +122,7 @@ static CREATETESTCASEINPUT_MEMBER_LAST_MODIFIED_TIME: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastModifiedTime",
-    9,
+    10,
 )
 .with_http_header("x-amz-last-modified-time");
 static CREATETESTCASEINPUT_MEMBER_LAST_MODIFIED_REGION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -123,7 +133,7 @@ static CREATETESTCASEINPUT_MEMBER_LAST_MODIFIED_REGION: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "LastModifiedRegion",
-    10,
+    11,
 )
 .with_http_header("x-amz-last-modified-region");
 static CREATETESTCASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -140,6 +150,7 @@ static CREATETESTCASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &CREATETESTCASEINPUT_MEMBER_CONTENT,
         &CREATETESTCASEINPUT_MEMBER_ENTRY_POINT,
         &CREATETESTCASEINPUT_MEMBER_INITIALIZATION_DATA,
+        &CREATETESTCASEINPUT_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION,
         &CREATETESTCASEINPUT_MEMBER_STATUS,
         &CREATETESTCASEINPUT_MEMBER_TEST_CASE_ID,
         &CREATETESTCASEINPUT_MEMBER_TAGS,
@@ -181,6 +192,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.initialization_data {
             ser.write_string(&CREATETESTCASEINPUT_MEMBER_INITIALIZATION_DATA, val)?;
+        }
+        if let Some(ref val) = self.synthetic_customer_configuration {
+            ser.write_struct(&CREATETESTCASEINPUT_MEMBER_SYNTHETIC_CUSTOMER_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.status {
             ser.write_string(&CREATETESTCASEINPUT_MEMBER_STATUS, val.as_str())?;
@@ -269,31 +283,38 @@ impl crate::operation::create_test_case::builders::CreateTestCaseInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.status = Some(crate::types::TestCaseStatus::from(deser.read_string(member)?.as_str()));
+                        self.synthetic_customer_configuration = Some(crate::types::SyntheticCustomerConfiguration::deserialize(deser)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.test_case_id = Some(deser.read_string(member)?);
+                        self.status = Some(crate::types::TestCaseStatus::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.tags = Some(deser.read_string_string_map(member)?);
+                        self.test_case_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.last_modified_time = Some(deser.read_timestamp(member)?);
+                        self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
                 Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.last_modified_time = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

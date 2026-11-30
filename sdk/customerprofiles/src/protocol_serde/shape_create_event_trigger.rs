@@ -178,6 +178,11 @@ pub(crate) fn de_create_event_trigger(
                             .transpose()?,
                     );
                 }
+                "IntentFilterDefinition" => {
+                    builder = builder.set_intent_filter_definition(
+                        crate::protocol_serde::shape_intent_filter_definition::de_intent_filter_definition(tokens, _value, depth + 1)?,
+                    );
+                }
                 "LastUpdatedAt" => {
                     builder = builder.set_last_updated_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(
                         tokens.next(),

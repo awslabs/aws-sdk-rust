@@ -7,11 +7,19 @@ pub struct PutImageInput {
     pub registry_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the repository where the image is put.</p>
     pub repository_name: ::std::option::Option<::std::string::String>,
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub repository_type: ::std::option::Option<crate::types::RepositoryType>,
     /// <p>The image manifest that corresponds to the image to be uploaded.</p>
     pub image_manifest: ::std::option::Option<::std::string::String>,
     /// <p>The media type of the image manifest. If you push an image manifest that doesn't contain the <code>mediaType</code> field, you must specify the <code>imageManifestMediaType</code> in the request.</p>
     pub image_manifest_media_type: ::std::option::Option<::std::string::String>,
-    /// <p>The tag to associate with the image. This parameter is required for images that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI) formats.</p>
+    /// <p>The tag to associate with the image. This parameter is optional.</p>
     pub image_tag: ::std::option::Option<::std::string::String>,
     /// <p>The image digest of the image manifest that corresponds to the image.</p>
     pub image_digest: ::std::option::Option<::std::string::String>,
@@ -25,6 +33,16 @@ impl PutImageInput {
     pub fn repository_name(&self) -> ::std::option::Option<&str> {
         self.repository_name.as_deref()
     }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(&self) -> ::std::option::Option<&crate::types::RepositoryType> {
+        self.repository_type.as_ref()
+    }
     /// <p>The image manifest that corresponds to the image to be uploaded.</p>
     pub fn image_manifest(&self) -> ::std::option::Option<&str> {
         self.image_manifest.as_deref()
@@ -33,7 +51,7 @@ impl PutImageInput {
     pub fn image_manifest_media_type(&self) -> ::std::option::Option<&str> {
         self.image_manifest_media_type.as_deref()
     }
-    /// <p>The tag to associate with the image. This parameter is required for images that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI) formats.</p>
+    /// <p>The tag to associate with the image. This parameter is optional.</p>
     pub fn image_tag(&self) -> ::std::option::Option<&str> {
         self.image_tag.as_deref()
     }
@@ -55,6 +73,7 @@ impl PutImageInput {
 pub struct PutImageInputBuilder {
     pub(crate) registry_id: ::std::option::Option<::std::string::String>,
     pub(crate) repository_name: ::std::option::Option<::std::string::String>,
+    pub(crate) repository_type: ::std::option::Option<crate::types::RepositoryType>,
     pub(crate) image_manifest: ::std::option::Option<::std::string::String>,
     pub(crate) image_manifest_media_type: ::std::option::Option<::std::string::String>,
     pub(crate) image_tag: ::std::option::Option<::std::string::String>,
@@ -90,6 +109,38 @@ impl PutImageInputBuilder {
     pub fn get_repository_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.repository_name
     }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn repository_type(mut self, input: crate::types::RepositoryType) -> Self {
+        self.repository_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn set_repository_type(mut self, input: ::std::option::Option<crate::types::RepositoryType>) -> Self {
+        self.repository_type = input;
+        self
+    }
+    /// <p>The type of the repository. If you don't specify a type, Amazon ECR uses <code>FREE</code>. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>FREE</code>: A free repository.</p></li>
+    /// <li>
+    /// <p><code>PREMIUM</code>: A premium repository that holds paid content.</p></li>
+    /// </ul>
+    pub fn get_repository_type(&self) -> &::std::option::Option<crate::types::RepositoryType> {
+        &self.repository_type
+    }
     /// <p>The image manifest that corresponds to the image to be uploaded.</p>
     /// This field is required.
     pub fn image_manifest(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -119,17 +170,17 @@ impl PutImageInputBuilder {
     pub fn get_image_manifest_media_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.image_manifest_media_type
     }
-    /// <p>The tag to associate with the image. This parameter is required for images that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI) formats.</p>
+    /// <p>The tag to associate with the image. This parameter is optional.</p>
     pub fn image_tag(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.image_tag = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The tag to associate with the image. This parameter is required for images that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI) formats.</p>
+    /// <p>The tag to associate with the image. This parameter is optional.</p>
     pub fn set_image_tag(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.image_tag = input;
         self
     }
-    /// <p>The tag to associate with the image. This parameter is required for images that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI) formats.</p>
+    /// <p>The tag to associate with the image. This parameter is optional.</p>
     pub fn get_image_tag(&self) -> &::std::option::Option<::std::string::String> {
         &self.image_tag
     }
@@ -152,6 +203,7 @@ impl PutImageInputBuilder {
         ::std::result::Result::Ok(crate::operation::put_image::PutImageInput {
             registry_id: self.registry_id,
             repository_name: self.repository_name,
+            repository_type: self.repository_type,
             image_manifest: self.image_manifest,
             image_manifest_media_type: self.image_manifest_media_type,
             image_tag: self.image_tag,
