@@ -41,6 +41,10 @@ pub struct KnowledgeBase {
     /// <p>The custom metadata field configurations of the knowledge base. Each configuration specifies whether its field is searchable (<code>ENABLED</code> or <code>DISABLED</code>).</p>
     /// <p>If the update fails, the knowledge base status becomes <code>UPDATE_UNSUCCESSFUL</code>, the field configurations revert to their previous values, and <code>failureReasons</code> describes the cause. You can retry the update from <code>UPDATE_UNSUCCESSFUL</code>.</p>
     pub metadata_configurations: ::std::option::Option<::std::vec::Vec<crate::types::MetadataConfiguration>>,
+    /// <p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>
+    pub user_context_mode_for_retrieval: ::std::option::Option<crate::types::UserContextModeForRetrieval>,
+    /// <p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>
+    pub trusted_identity_sources: ::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>>,
 }
 impl KnowledgeBase {
     /// <p>The unique identifier of the knowledge base.</p>
@@ -112,6 +116,16 @@ impl KnowledgeBase {
     pub fn metadata_configurations(&self) -> &[crate::types::MetadataConfiguration] {
         self.metadata_configurations.as_deref().unwrap_or_default()
     }
+    /// <p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>
+    pub fn user_context_mode_for_retrieval(&self) -> ::std::option::Option<&crate::types::UserContextModeForRetrieval> {
+        self.user_context_mode_for_retrieval.as_ref()
+    }
+    /// <p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.trusted_identity_sources.is_none()`.
+    pub fn trusted_identity_sources(&self) -> &[crate::types::TrustedIdentitySource] {
+        self.trusted_identity_sources.as_deref().unwrap_or_default()
+    }
 }
 impl KnowledgeBase {
     /// Creates a new builder-style object to manufacture [`KnowledgeBase`](crate::types::KnowledgeBase).
@@ -136,6 +150,8 @@ pub struct KnowledgeBaseBuilder {
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) failure_reasons: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) metadata_configurations: ::std::option::Option<::std::vec::Vec<crate::types::MetadataConfiguration>>,
+    pub(crate) user_context_mode_for_retrieval: ::std::option::Option<crate::types::UserContextModeForRetrieval>,
+    pub(crate) trusted_identity_sources: ::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>>,
 }
 impl KnowledgeBaseBuilder {
     /// <p>The unique identifier of the knowledge base.</p>
@@ -365,6 +381,40 @@ impl KnowledgeBaseBuilder {
     pub fn get_metadata_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MetadataConfiguration>> {
         &self.metadata_configurations
     }
+    /// <p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>
+    pub fn user_context_mode_for_retrieval(mut self, input: crate::types::UserContextModeForRetrieval) -> Self {
+        self.user_context_mode_for_retrieval = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>
+    pub fn set_user_context_mode_for_retrieval(mut self, input: ::std::option::Option<crate::types::UserContextModeForRetrieval>) -> Self {
+        self.user_context_mode_for_retrieval = input;
+        self
+    }
+    /// <p>The end-user identity that your knowledge base uses to filter retrieval results by document access controls.</p>
+    pub fn get_user_context_mode_for_retrieval(&self) -> &::std::option::Option<crate::types::UserContextModeForRetrieval> {
+        &self.user_context_mode_for_retrieval
+    }
+    /// Appends an item to `trusted_identity_sources`.
+    ///
+    /// To override the contents of this collection use [`set_trusted_identity_sources`](Self::set_trusted_identity_sources).
+    ///
+    /// <p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>
+    pub fn trusted_identity_sources(mut self, input: crate::types::TrustedIdentitySource) -> Self {
+        let mut v = self.trusted_identity_sources.unwrap_or_default();
+        v.push(input);
+        self.trusted_identity_sources = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>
+    pub fn set_trusted_identity_sources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>>) -> Self {
+        self.trusted_identity_sources = input;
+        self
+    }
+    /// <p>The identity sources that your knowledge base trusts for identity-enhanced sessions, in addition to identity sources in your account.</p>
+    pub fn get_trusted_identity_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>> {
+        &self.trusted_identity_sources
+    }
     /// Consumes the builder and constructs a [`KnowledgeBase`](crate::types::KnowledgeBase).
     /// This method will fail if any of the following fields are not set:
     /// - [`knowledge_base_id`](crate::types::builders::KnowledgeBaseBuilder::knowledge_base_id)
@@ -423,6 +473,8 @@ impl KnowledgeBaseBuilder {
             })?,
             failure_reasons: self.failure_reasons,
             metadata_configurations: self.metadata_configurations,
+            user_context_mode_for_retrieval: self.user_context_mode_for_retrieval,
+            trusted_identity_sources: self.trusted_identity_sources,
         })
     }
 }

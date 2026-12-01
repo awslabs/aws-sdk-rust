@@ -19,6 +19,7 @@ impl super::Client {
     ///   - [`reversed_direction_source_server_arn(Option<String>)`](crate::operation::retry_data_replication::RetryDataReplicationOutput::reversed_direction_source_server_arn): <p>For EC2-originated Source Servers which have been failed over and then failed back, this value will mean the ARN of the Source Server on the opposite replication direction.</p>
     ///   - [`source_network_id(Option<String>)`](crate::operation::retry_data_replication::RetryDataReplicationOutput::source_network_id): <p>ID of the Source Network which is protecting this Source Server's network.</p>
     ///   - [`agent_version(Option<String>)`](crate::operation::retry_data_replication::RetryDataReplicationOutput::agent_version): <p>The version of the DRS agent installed on the source server</p>
+    ///   - [`multi_az_enabled_type(Option<MultiAzEnabledType>)`](crate::operation::retry_data_replication::RetryDataReplicationOutput::multi_az_enabled_type): <p>Specifies whether Multi-AZ is enabled for the source server.</p>
     /// - On failure, responds with [`SdkError<RetryDataReplicationError>`](crate::operation::retry_data_replication::RetryDataReplicationError)
     #[deprecated(note = "WARNING: RetryDataReplication is deprecated")]
     pub fn retry_data_replication(&self) -> crate::operation::retry_data_replication::builders::RetryDataReplicationFluentBuilder {

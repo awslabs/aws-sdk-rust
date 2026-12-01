@@ -25,6 +25,8 @@ pub fn parse_http_error_metadata(
 
 pub(crate) mod shape_add_lf_tags_to_resource;
 
+pub(crate) mod shape_analyze_access;
+
 pub(crate) mod shape_assume_decorated_role_with_saml;
 
 pub(crate) mod shape_attach_rls_policy;
@@ -179,6 +181,8 @@ pub(crate) mod shape_add_lf_tags_to_resource_input;
 
 pub(crate) mod shape_already_exists_exception;
 
+pub(crate) mod shape_analyze_access_input;
+
 pub(crate) mod shape_assume_decorated_role_with_saml_input;
 
 pub(crate) mod shape_attach_rls_policy_input;
@@ -236,6 +240,10 @@ pub(crate) mod shape_entity_not_found_exception;
 pub(crate) mod shape_expired_exception;
 
 pub(crate) mod shape_extend_transaction_input;
+
+pub(crate) mod shape_federation_source_exception;
+
+pub(crate) mod shape_federation_source_retryable_exception;
 
 pub(crate) mod shape_get_data_cells_filter_input;
 
@@ -353,6 +361,8 @@ pub(crate) mod shape_update_table_storage_optimizer_input;
 
 pub(crate) mod shape_work_units_not_ready_yet_exception;
 
+pub(crate) mod shape_access_decision;
+
 pub(crate) mod shape_audit_context;
 
 pub(crate) mod shape_batch_permissions_failure_list;
@@ -364,6 +374,8 @@ pub(crate) mod shape_column;
 pub(crate) mod shape_column_lf_tags_list;
 
 pub(crate) mod shape_condition;
+
+pub(crate) mod shape_context_attribute;
 
 pub(crate) mod shape_data_cells_filter;
 
@@ -447,6 +459,8 @@ pub(crate) mod shape_work_unit_range_list;
 
 pub(crate) mod shape_write_operation;
 
+pub(crate) mod shape_access_contribution_list;
+
 pub(crate) mod shape_add_object_input;
 
 pub(crate) mod shape_any_resource;
@@ -473,6 +487,8 @@ pub(crate) mod shape_database_resource;
 
 pub(crate) mod shape_delete_object_input;
 
+pub(crate) mod shape_idp_settings;
+
 pub(crate) mod shape_lake_formation_opt_ins_info;
 
 pub(crate) mod shape_lf_tag_error;
@@ -489,6 +505,8 @@ pub(crate) mod shape_parameters_map;
 
 pub(crate) mod shape_partition_objects;
 
+pub(crate) mod shape_permission_list;
+
 pub(crate) mod shape_principal_permissions;
 
 pub(crate) mod shape_principal_permissions_list;
@@ -497,6 +515,8 @@ pub(crate) mod shape_principal_resource_permissions;
 
 pub(crate) mod shape_redshift_scope_union;
 
+pub(crate) mod shape_rls_contribution_list;
+
 pub(crate) mod shape_rls_policy_attachment;
 
 pub(crate) mod shape_rls_policy_resource;
@@ -504,6 +524,8 @@ pub(crate) mod shape_rls_policy_resource;
 pub(crate) mod shape_row_filter;
 
 pub(crate) mod shape_scope_targets;
+
+pub(crate) mod shape_select_action_details;
 
 pub(crate) mod shape_storage_optimizer;
 
@@ -521,25 +543,33 @@ pub(crate) mod shape_user_defined_function_resource;
 
 pub(crate) mod shape_work_unit_range;
 
+pub(crate) mod shape_access_contribution;
+
 pub(crate) mod shape_all_rows_wildcard;
+
+pub(crate) mod shape_cell_filters;
 
 pub(crate) mod shape_details_map;
 
 pub(crate) mod shape_error_detail;
 
-pub(crate) mod shape_partition_values_list;
+pub(crate) mod shape_idp_scope_list;
 
-pub(crate) mod shape_permission_list;
+pub(crate) mod shape_partition_values_list;
 
 pub(crate) mod shape_redshift_connect;
 
 pub(crate) mod shape_redshift_service_integrations;
+
+pub(crate) mod shape_rls_contribution;
 
 pub(crate) mod shape_storage_optimizer_config;
 
 pub(crate) mod shape_table_object_list;
 
 pub(crate) mod shape_user_defined_function_wildcard;
+
+pub(crate) mod shape_cell_filter;
 
 pub(crate) mod shape_resource_share_list;
 

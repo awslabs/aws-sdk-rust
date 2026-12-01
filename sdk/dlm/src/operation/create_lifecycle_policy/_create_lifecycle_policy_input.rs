@@ -11,6 +11,7 @@ pub struct CreateLifecyclePolicyInput {
     pub state: ::std::option::Option<crate::types::SettablePolicyStateValues>,
     /// <p>The configuration details of the lifecycle policy.</p><important>
     /// <p>If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.</p>
+    /// <p>If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.</p>
     /// </important>
     pub policy_details: ::std::option::Option<crate::types::PolicyDetails>,
     /// <p>The tags to apply to the lifecycle policy during creation.</p>
@@ -23,13 +24,19 @@ pub struct CreateLifecyclePolicyInput {
     /// <p>To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify <code>INSTANCE</code>.</p></li>
     /// </ul>
     pub default_policy: ::std::option::Option<crate::types::DefaultPolicyTypeValues>,
+    /// <p>Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.</p></li>
+    /// </ul>
+    pub policy_class: ::std::option::Option<crate::types::PolicyClassValues>,
     /// <p><b>\[Default policies only\]</b> Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.</p>
     /// <p>Default: 1</p>
     pub create_interval: ::std::option::Option<i32>,
     /// <p><b>\[Default policies only\]</b> Specifies how long the policy should retain snapshots or AMIs before deleting them. The retention period can range from 2 to 14 days, but it must be greater than the creation frequency to ensure that the policy retains at least 1 snapshot or AMI at any given time. If you do not specify a value, the default is 7.</p>
     /// <p>Default: 7</p>
     pub retain_interval: ::std::option::Option<i32>,
-    /// <p><b>\[Default policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
     /// <p>Default: false</p>
     pub copy_tags: ::std::option::Option<bool>,
     /// <p><b>\[Default policies only\]</b> Defines the snapshot or AMI retention behavior for the policy if the source volume or instance is deleted, or if the policy enters the error, disabled, or deleted state.</p>
@@ -45,8 +52,11 @@ pub struct CreateLifecyclePolicyInput {
     /// <p>Default: false</p>
     pub extend_deletion: ::std::option::Option<bool>,
     /// <p><b>\[Default policies only\]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
     pub cross_region_copy_targets: ::std::option::Option<::std::vec::Vec<crate::types::CrossRegionCopyTarget>>,
-    /// <p><b>\[Default policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.</p>
+    pub cross_region_copy_configuration: ::std::option::Option<crate::types::CrossRegionCopyConfiguration>,
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
     pub exclusions: ::std::option::Option<crate::types::Exclusions>,
 }
 impl CreateLifecyclePolicyInput {
@@ -64,6 +74,7 @@ impl CreateLifecyclePolicyInput {
     }
     /// <p>The configuration details of the lifecycle policy.</p><important>
     /// <p>If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.</p>
+    /// <p>If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.</p>
     /// </important>
     pub fn policy_details(&self) -> ::std::option::Option<&crate::types::PolicyDetails> {
         self.policy_details.as_ref()
@@ -82,6 +93,14 @@ impl CreateLifecyclePolicyInput {
     pub fn default_policy(&self) -> ::std::option::Option<&crate::types::DefaultPolicyTypeValues> {
         self.default_policy.as_ref()
     }
+    /// <p>Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.</p></li>
+    /// </ul>
+    pub fn policy_class(&self) -> ::std::option::Option<&crate::types::PolicyClassValues> {
+        self.policy_class.as_ref()
+    }
     /// <p><b>\[Default policies only\]</b> Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.</p>
     /// <p>Default: 1</p>
     pub fn create_interval(&self) -> ::std::option::Option<i32> {
@@ -92,7 +111,7 @@ impl CreateLifecyclePolicyInput {
     pub fn retain_interval(&self) -> ::std::option::Option<i32> {
         self.retain_interval
     }
-    /// <p><b>\[Default policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
     /// <p>Default: false</p>
     pub fn copy_tags(&self) -> ::std::option::Option<bool> {
         self.copy_tags
@@ -112,12 +131,17 @@ impl CreateLifecyclePolicyInput {
         self.extend_deletion
     }
     /// <p><b>\[Default policies only\]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.cross_region_copy_targets.is_none()`.
     pub fn cross_region_copy_targets(&self) -> &[crate::types::CrossRegionCopyTarget] {
         self.cross_region_copy_targets.as_deref().unwrap_or_default()
     }
-    /// <p><b>\[Default policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.</p>
+    pub fn cross_region_copy_configuration(&self) -> ::std::option::Option<&crate::types::CrossRegionCopyConfiguration> {
+        self.cross_region_copy_configuration.as_ref()
+    }
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
     pub fn exclusions(&self) -> ::std::option::Option<&crate::types::Exclusions> {
         self.exclusions.as_ref()
     }
@@ -139,11 +163,13 @@ pub struct CreateLifecyclePolicyInputBuilder {
     pub(crate) policy_details: ::std::option::Option<crate::types::PolicyDetails>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) default_policy: ::std::option::Option<crate::types::DefaultPolicyTypeValues>,
+    pub(crate) policy_class: ::std::option::Option<crate::types::PolicyClassValues>,
     pub(crate) create_interval: ::std::option::Option<i32>,
     pub(crate) retain_interval: ::std::option::Option<i32>,
     pub(crate) copy_tags: ::std::option::Option<bool>,
     pub(crate) extend_deletion: ::std::option::Option<bool>,
     pub(crate) cross_region_copy_targets: ::std::option::Option<::std::vec::Vec<crate::types::CrossRegionCopyTarget>>,
+    pub(crate) cross_region_copy_configuration: ::std::option::Option<crate::types::CrossRegionCopyConfiguration>,
     pub(crate) exclusions: ::std::option::Option<crate::types::Exclusions>,
 }
 impl CreateLifecyclePolicyInputBuilder {
@@ -194,6 +220,7 @@ impl CreateLifecyclePolicyInputBuilder {
     }
     /// <p>The configuration details of the lifecycle policy.</p><important>
     /// <p>If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.</p>
+    /// <p>If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.</p>
     /// </important>
     pub fn policy_details(mut self, input: crate::types::PolicyDetails) -> Self {
         self.policy_details = ::std::option::Option::Some(input);
@@ -201,6 +228,7 @@ impl CreateLifecyclePolicyInputBuilder {
     }
     /// <p>The configuration details of the lifecycle policy.</p><important>
     /// <p>If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.</p>
+    /// <p>If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.</p>
     /// </important>
     pub fn set_policy_details(mut self, input: ::std::option::Option<crate::types::PolicyDetails>) -> Self {
         self.policy_details = input;
@@ -208,6 +236,7 @@ impl CreateLifecyclePolicyInputBuilder {
     }
     /// <p>The configuration details of the lifecycle policy.</p><important>
     /// <p>If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.</p>
+    /// <p>If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.</p>
     /// </important>
     pub fn get_policy_details(&self) -> &::std::option::Option<crate::types::PolicyDetails> {
         &self.policy_details
@@ -264,6 +293,32 @@ impl CreateLifecyclePolicyInputBuilder {
     pub fn get_default_policy(&self) -> &::std::option::Option<crate::types::DefaultPolicyTypeValues> {
         &self.default_policy
     }
+    /// <p>Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.</p></li>
+    /// </ul>
+    pub fn policy_class(mut self, input: crate::types::PolicyClassValues) -> Self {
+        self.policy_class = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.</p></li>
+    /// </ul>
+    pub fn set_policy_class(mut self, input: ::std::option::Option<crate::types::PolicyClassValues>) -> Self {
+        self.policy_class = input;
+        self
+    }
+    /// <p>Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.</p></li>
+    /// </ul>
+    pub fn get_policy_class(&self) -> &::std::option::Option<crate::types::PolicyClassValues> {
+        &self.policy_class
+    }
     /// <p><b>\[Default policies only\]</b> Specifies how often the policy should run and create snapshots or AMIs. The creation frequency can range from 1 to 7 days. If you do not specify a value, the default is 1.</p>
     /// <p>Default: 1</p>
     pub fn create_interval(mut self, input: i32) -> Self {
@@ -298,19 +353,19 @@ impl CreateLifecyclePolicyInputBuilder {
     pub fn get_retain_interval(&self) -> &::std::option::Option<i32> {
         &self.retain_interval
     }
-    /// <p><b>\[Default policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
     /// <p>Default: false</p>
     pub fn copy_tags(mut self, input: bool) -> Self {
         self.copy_tags = ::std::option::Option::Some(input);
         self
     }
-    /// <p><b>\[Default policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
     /// <p>Default: false</p>
     pub fn set_copy_tags(mut self, input: ::std::option::Option<bool>) -> Self {
         self.copy_tags = input;
         self
     }
-    /// <p><b>\[Default policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is <code>false</code>.</p>
     /// <p>Default: false</p>
     pub fn get_copy_tags(&self) -> &::std::option::Option<bool> {
         &self.copy_tags
@@ -364,6 +419,7 @@ impl CreateLifecyclePolicyInputBuilder {
     /// To override the contents of this collection use [`set_cross_region_copy_targets`](Self::set_cross_region_copy_targets).
     ///
     /// <p><b>\[Default policies only\]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
     pub fn cross_region_copy_targets(mut self, input: crate::types::CrossRegionCopyTarget) -> Self {
         let mut v = self.cross_region_copy_targets.unwrap_or_default();
         v.push(input);
@@ -371,25 +427,41 @@ impl CreateLifecyclePolicyInputBuilder {
         self
     }
     /// <p><b>\[Default policies only\]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
     pub fn set_cross_region_copy_targets(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CrossRegionCopyTarget>>) -> Self {
         self.cross_region_copy_targets = input;
         self
     }
     /// <p><b>\[Default policies only\]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
     pub fn get_cross_region_copy_targets(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CrossRegionCopyTarget>> {
         &self.cross_region_copy_targets
     }
-    /// <p><b>\[Default policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.</p>
+    pub fn cross_region_copy_configuration(mut self, input: crate::types::CrossRegionCopyConfiguration) -> Self {
+        self.cross_region_copy_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.</p>
+    pub fn set_cross_region_copy_configuration(mut self, input: ::std::option::Option<crate::types::CrossRegionCopyConfiguration>) -> Self {
+        self.cross_region_copy_configuration = input;
+        self
+    }
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.</p>
+    pub fn get_cross_region_copy_configuration(&self) -> &::std::option::Option<crate::types::CrossRegionCopyConfiguration> {
+        &self.cross_region_copy_configuration
+    }
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
     pub fn exclusions(mut self, input: crate::types::Exclusions) -> Self {
         self.exclusions = ::std::option::Option::Some(input);
         self
     }
-    /// <p><b>\[Default policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
     pub fn set_exclusions(mut self, input: ::std::option::Option<crate::types::Exclusions>) -> Self {
         self.exclusions = input;
         self
     }
-    /// <p><b>\[Default policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
     pub fn get_exclusions(&self) -> &::std::option::Option<crate::types::Exclusions> {
         &self.exclusions
     }
@@ -405,11 +477,13 @@ impl CreateLifecyclePolicyInputBuilder {
             policy_details: self.policy_details,
             tags: self.tags,
             default_policy: self.default_policy,
+            policy_class: self.policy_class,
             create_interval: self.create_interval,
             retain_interval: self.retain_interval,
             copy_tags: self.copy_tags,
             extend_deletion: self.extend_deletion,
             cross_region_copy_targets: self.cross_region_copy_targets,
+            cross_region_copy_configuration: self.cross_region_copy_configuration,
             exclusions: self.exclusions,
         })
     }

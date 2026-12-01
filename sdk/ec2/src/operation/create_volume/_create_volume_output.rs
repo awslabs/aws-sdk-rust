@@ -10,7 +10,7 @@ pub struct CreateVolumeOutput {
     pub outpost_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the source volume from which the volume copy was created. Only for volume copies.</p>
     pub source_volume_id: ::std::option::Option<::std::string::String>,
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     pub iops: ::std::option::Option<i32>,
     /// <p>Any tags assigned to the volume.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
@@ -38,6 +38,17 @@ pub struct CreateVolumeOutput {
     pub volume_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the Amazon Web Services account that owns the volume.</p>
     pub owner_id: ::std::option::Option<::std::string::String>,
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
     /// <p>The ID of the volume.</p>
     pub volume_id: ::std::option::Option<::std::string::String>,
     /// <p>The size of the volume, in GiBs.</p>
@@ -74,7 +85,7 @@ impl CreateVolumeOutput {
     pub fn source_volume_id(&self) -> ::std::option::Option<&str> {
         self.source_volume_id.as_deref()
     }
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     pub fn iops(&self) -> ::std::option::Option<i32> {
         self.iops
     }
@@ -125,6 +136,21 @@ impl CreateVolumeOutput {
     /// <p>The ID of the Amazon Web Services account that owns the volume.</p>
     pub fn owner_id(&self) -> ::std::option::Option<&str> {
         self.owner_id.as_deref()
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        self.multi_availability_zone_configuration.as_ref()
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_on_attach(&self) -> ::std::option::Option<&crate::types::TrimOnAttach> {
+        self.trim_on_attach.as_ref()
     }
     /// <p>The ID of the volume.</p>
     pub fn volume_id(&self) -> ::std::option::Option<&str> {
@@ -198,6 +224,8 @@ pub struct CreateVolumeOutputBuilder {
     pub(crate) volume_initialization_rate: ::std::option::Option<i32>,
     pub(crate) volume_arn: ::std::option::Option<::std::string::String>,
     pub(crate) owner_id: ::std::option::Option<::std::string::String>,
+    pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    pub(crate) trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
     pub(crate) volume_id: ::std::option::Option<::std::string::String>,
     pub(crate) size: ::std::option::Option<i32>,
     pub(crate) snapshot_id: ::std::option::Option<::std::string::String>,
@@ -252,17 +280,17 @@ impl CreateVolumeOutputBuilder {
     pub fn get_source_volume_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.source_volume_id
     }
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     pub fn iops(mut self, input: i32) -> Self {
         self.iops = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     pub fn set_iops(mut self, input: ::std::option::Option<i32>) -> Self {
         self.iops = input;
         self
     }
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     pub fn get_iops(&self) -> &::std::option::Option<i32> {
         &self.iops
     }
@@ -429,6 +457,58 @@ impl CreateVolumeOutputBuilder {
     /// <p>The ID of the Amazon Web Services account that owns the volume.</p>
     pub fn get_owner_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.owner_id
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfiguration) -> Self {
+        self.multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn set_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    ) -> Self {
+        self.multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn get_multi_availability_zone_configuration(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        &self.multi_availability_zone_configuration
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_on_attach(mut self, input: crate::types::TrimOnAttach) -> Self {
+        self.trim_on_attach = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn set_trim_on_attach(mut self, input: ::std::option::Option<crate::types::TrimOnAttach>) -> Self {
+        self.trim_on_attach = input;
+        self
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn get_trim_on_attach(&self) -> &::std::option::Option<crate::types::TrimOnAttach> {
+        &self.trim_on_attach
     }
     /// <p>The ID of the volume.</p>
     pub fn volume_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -597,6 +677,8 @@ impl CreateVolumeOutputBuilder {
             volume_initialization_rate: self.volume_initialization_rate,
             volume_arn: self.volume_arn,
             owner_id: self.owner_id,
+            multi_availability_zone_configuration: self.multi_availability_zone_configuration,
+            trim_on_attach: self.trim_on_attach,
             volume_id: self.volume_id,
             size: self.size,
             snapshot_id: self.snapshot_id,

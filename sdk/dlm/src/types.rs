@@ -5,6 +5,10 @@ pub use crate::types::_policy_details::PolicyDetails;
 
 pub use crate::types::_default_policy_type_values::DefaultPolicyTypeValues;
 
+pub use crate::types::_policy_class_values::PolicyClassValues;
+
+pub use crate::types::_cross_region_copy_configuration::CrossRegionCopyConfiguration;
+
 pub use crate::types::_exclusions::Exclusions;
 
 pub use crate::types::_gettable_policy_state_values::GettablePolicyStateValues;
@@ -25,6 +29,8 @@ pub use crate::types::_resource_type_values::ResourceTypeValues;
 
 pub use crate::types::_cross_region_copy_target::CrossRegionCopyTarget;
 
+pub use crate::types::_copy_interval::CopyInterval;
+
 pub use crate::types::_lifecycle_policy_summary::LifecyclePolicySummary;
 
 pub use crate::types::_resource_location_values::ResourceLocationValues;
@@ -38,6 +44,8 @@ pub use crate::types::_event_source_values::EventSourceValues;
 pub use crate::types::_event_parameters::EventParameters;
 
 pub use crate::types::_action::Action;
+
+pub use crate::types::_copy_interval_unit_values::CopyIntervalUnitValues;
 
 pub use crate::types::_create_rule::CreateRule;
 
@@ -85,9 +93,15 @@ mod _archive_retain_rule;
 
 mod _archive_rule;
 
+mod _copy_interval;
+
+mod _copy_interval_unit_values;
+
 mod _create_rule;
 
 mod _cross_region_copy_action;
+
+mod _cross_region_copy_configuration;
 
 mod _cross_region_copy_deprecate_rule;
 
@@ -130,6 +144,8 @@ mod _lifecycle_policy_summary;
 mod _location_values;
 
 mod _parameters;
+
+mod _policy_class_values;
 
 mod _policy_details;
 

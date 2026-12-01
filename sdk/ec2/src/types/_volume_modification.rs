@@ -38,6 +38,14 @@ pub struct VolumeModification {
     pub end_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The service provider that manages the resource.</p>
     pub operator: ::std::option::Option<crate::types::OperatorResponse>,
+    /// <p>The Multi-Availability Zone configuration of the volume before the modification.</p>
+    pub original_multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    /// <p>The Multi-Availability Zone configuration that the volume is being modified to.</p>
+    pub target_multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    /// <p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>
+    pub target_trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
+    /// <p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>
+    pub original_trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
 }
 impl VolumeModification {
     /// <p>The ID of the volume.</p>
@@ -108,6 +116,22 @@ impl VolumeModification {
     pub fn operator(&self) -> ::std::option::Option<&crate::types::OperatorResponse> {
         self.operator.as_ref()
     }
+    /// <p>The Multi-Availability Zone configuration of the volume before the modification.</p>
+    pub fn original_multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        self.original_multi_availability_zone_configuration.as_ref()
+    }
+    /// <p>The Multi-Availability Zone configuration that the volume is being modified to.</p>
+    pub fn target_multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        self.target_multi_availability_zone_configuration.as_ref()
+    }
+    /// <p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>
+    pub fn target_trim_on_attach(&self) -> ::std::option::Option<&crate::types::TrimOnAttach> {
+        self.target_trim_on_attach.as_ref()
+    }
+    /// <p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>
+    pub fn original_trim_on_attach(&self) -> ::std::option::Option<&crate::types::TrimOnAttach> {
+        self.original_trim_on_attach.as_ref()
+    }
 }
 impl VolumeModification {
     /// Creates a new builder-style object to manufacture [`VolumeModification`](crate::types::VolumeModification).
@@ -137,6 +161,10 @@ pub struct VolumeModificationBuilder {
     pub(crate) start_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) end_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) operator: ::std::option::Option<crate::types::OperatorResponse>,
+    pub(crate) original_multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    pub(crate) target_multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    pub(crate) target_trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
+    pub(crate) original_trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
 }
 impl VolumeModificationBuilder {
     /// <p>The ID of the volume.</p>
@@ -377,6 +405,70 @@ impl VolumeModificationBuilder {
     pub fn get_operator(&self) -> &::std::option::Option<crate::types::OperatorResponse> {
         &self.operator
     }
+    /// <p>The Multi-Availability Zone configuration of the volume before the modification.</p>
+    pub fn original_multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfiguration) -> Self {
+        self.original_multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume before the modification.</p>
+    pub fn set_original_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    ) -> Self {
+        self.original_multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume before the modification.</p>
+    pub fn get_original_multi_availability_zone_configuration(
+        &self,
+    ) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        &self.original_multi_availability_zone_configuration
+    }
+    /// <p>The Multi-Availability Zone configuration that the volume is being modified to.</p>
+    pub fn target_multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfiguration) -> Self {
+        self.target_multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration that the volume is being modified to.</p>
+    pub fn set_target_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    ) -> Self {
+        self.target_multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration that the volume is being modified to.</p>
+    pub fn get_target_multi_availability_zone_configuration(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        &self.target_multi_availability_zone_configuration
+    }
+    /// <p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>
+    pub fn target_trim_on_attach(mut self, input: crate::types::TrimOnAttach) -> Self {
+        self.target_trim_on_attach = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>
+    pub fn set_target_trim_on_attach(mut self, input: ::std::option::Option<crate::types::TrimOnAttach>) -> Self {
+        self.target_trim_on_attach = input;
+        self
+    }
+    /// <p>The <code>TrimOnAttach</code> setting that the volume is being modified to.</p>
+    pub fn get_target_trim_on_attach(&self) -> &::std::option::Option<crate::types::TrimOnAttach> {
+        &self.target_trim_on_attach
+    }
+    /// <p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>
+    pub fn original_trim_on_attach(mut self, input: crate::types::TrimOnAttach) -> Self {
+        self.original_trim_on_attach = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>
+    pub fn set_original_trim_on_attach(mut self, input: ::std::option::Option<crate::types::TrimOnAttach>) -> Self {
+        self.original_trim_on_attach = input;
+        self
+    }
+    /// <p>The <code>TrimOnAttach</code> setting of the volume before the modification.</p>
+    pub fn get_original_trim_on_attach(&self) -> &::std::option::Option<crate::types::TrimOnAttach> {
+        &self.original_trim_on_attach
+    }
     /// Consumes the builder and constructs a [`VolumeModification`](crate::types::VolumeModification).
     pub fn build(self) -> crate::types::VolumeModification {
         crate::types::VolumeModification {
@@ -397,6 +489,10 @@ impl VolumeModificationBuilder {
             start_time: self.start_time,
             end_time: self.end_time,
             operator: self.operator,
+            original_multi_availability_zone_configuration: self.original_multi_availability_zone_configuration,
+            target_multi_availability_zone_configuration: self.target_multi_availability_zone_configuration,
+            target_trim_on_attach: self.target_trim_on_attach,
+            original_trim_on_attach: self.original_trim_on_attach,
         }
     }
 }

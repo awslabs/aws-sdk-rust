@@ -224,4 +224,40 @@ impl UpdateKnowledgeBaseFluentBuilder {
     pub fn get_metadata_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MetadataConfiguration>> {
         self.inner.get_metadata_configurations()
     }
+    /// <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
+    pub fn user_context_mode_for_retrieval(mut self, input: crate::types::UserContextModeForRetrieval) -> Self {
+        self.inner = self.inner.user_context_mode_for_retrieval(input);
+        self
+    }
+    /// <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
+    pub fn set_user_context_mode_for_retrieval(mut self, input: ::std::option::Option<crate::types::UserContextModeForRetrieval>) -> Self {
+        self.inner = self.inner.set_user_context_mode_for_retrieval(input);
+        self
+    }
+    /// <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base keeps its current value.</p>
+    pub fn get_user_context_mode_for_retrieval(&self) -> &::std::option::Option<crate::types::UserContextModeForRetrieval> {
+        self.inner.get_user_context_mode_for_retrieval()
+    }
+    ///
+    /// Appends an item to `trustedIdentitySources`.
+    ///
+    /// To override the contents of this collection use [`set_trusted_identity_sources`](Self::set_trusted_identity_sources).
+    ///
+    /// <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p>
+    /// <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
+    pub fn trusted_identity_sources(mut self, input: crate::types::TrustedIdentitySource) -> Self {
+        self.inner = self.inner.trusted_identity_sources(input);
+        self
+    }
+    /// <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p>
+    /// <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
+    pub fn set_trusted_identity_sources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>>) -> Self {
+        self.inner = self.inner.set_trusted_identity_sources(input);
+        self
+    }
+    /// <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p>
+    /// <p>The list that you specify replaces the existing list. To remove all identity sources, specify an empty list. If you don't specify a list, the knowledge base keeps its current identity sources.</p>
+    pub fn get_trusted_identity_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>> {
+        self.inner.get_trusted_identity_sources()
+    }
 }

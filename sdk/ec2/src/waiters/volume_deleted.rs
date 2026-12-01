@@ -181,7 +181,7 @@ impl VolumeDeletedFluentBuilder {
     /// <li>
     /// <p><code>volume-id</code> - The volume ID.</p></li>
     /// <li>
-    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
+    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
     /// </ul>
     pub fn filters(mut self, input: crate::types::Filter) -> Self {
         self.inner = self.inner.filters(input);
@@ -234,7 +234,7 @@ impl VolumeDeletedFluentBuilder {
     /// <li>
     /// <p><code>volume-id</code> - The volume ID.</p></li>
     /// <li>
-    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
+    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
     /// </ul>
     pub fn set_filters(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Filter>>) -> Self {
         self.inner = self.inner.set_filters(input);
@@ -287,7 +287,7 @@ impl VolumeDeletedFluentBuilder {
     /// <li>
     /// <p><code>volume-id</code> - The volume ID.</p></li>
     /// <li>
-    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
+    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
     /// </ul>
     pub fn get_filters(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Filter>> {
         self.inner.get_filters()

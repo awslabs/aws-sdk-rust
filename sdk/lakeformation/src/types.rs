@@ -3,6 +3,10 @@ pub use crate::types::_resource::Resource;
 
 pub use crate::types::_data_lake_principal::DataLakePrincipal;
 
+pub use crate::types::_access_decision::AccessDecision;
+
+pub use crate::types::_federation_source_error_code::FederationSourceErrorCode;
+
 pub use crate::types::_condition::Condition;
 
 pub use crate::types::_transaction_status::TransactionStatus;
@@ -77,6 +81,10 @@ pub use crate::types::_lf_tag_pair::LfTagPair;
 
 pub use crate::types::_lf_tag_error::LfTagError;
 
+pub use crate::types::_context_attribute::ContextAttribute;
+
+pub use crate::types::_select_action_details::SelectActionDetails;
+
 pub use crate::types::_batch_permissions_request_entry::BatchPermissionsRequestEntry;
 
 pub use crate::types::_batch_permissions_failure_entry::BatchPermissionsFailureEntry;
@@ -96,6 +104,8 @@ pub use crate::types::_column::Column;
 pub use crate::types::_virtual_object::VirtualObject;
 
 pub use crate::types::_verification_status::VerificationStatus;
+
+pub use crate::types::_idp_settings::IdpSettings;
 
 pub use crate::types::_principal_resource_permissions::PrincipalResourcePermissions;
 
@@ -139,6 +149,12 @@ pub use crate::types::_user_defined_function_wildcard::UserDefinedFunctionWildca
 
 pub use crate::types::_error_detail::ErrorDetail;
 
+pub use crate::types::_context_attribute_provider_type::ContextAttributeProviderType;
+
+pub use crate::types::_access_contribution::AccessContribution;
+
+pub use crate::types::_rls_contribution::RlsContribution;
+
 pub use crate::types::_all_rows_wildcard::AllRowsWildcard;
 
 pub use crate::types::_principal_permissions::PrincipalPermissions;
@@ -153,6 +169,8 @@ pub use crate::types::_add_object_input::AddObjectInput;
 
 pub use crate::types::_delete_object_input::DeleteObjectInput;
 
+pub use crate::types::_cell_filter::CellFilter;
+
 pub use crate::types::_redshift_scope_union::RedshiftScopeUnion;
 
 pub use crate::types::_table_object::TableObject;
@@ -160,6 +178,10 @@ pub use crate::types::_table_object::TableObject;
 pub use crate::types::_redshift_connect::RedshiftConnect;
 
 pub use crate::types::_service_authorization::ServiceAuthorization;
+
+mod _access_contribution;
+
+mod _access_decision;
 
 mod _add_object_input;
 
@@ -179,6 +201,8 @@ mod _batch_permissions_request_entry;
 
 mod _catalog_resource;
 
+mod _cell_filter;
+
 mod _column;
 
 mod _column_lf_tag;
@@ -188,6 +212,10 @@ mod _column_wildcard;
 mod _comparison_operator;
 
 mod _condition;
+
+mod _context_attribute;
+
+mod _context_attribute_provider_type;
 
 mod _credentials_scope;
 
@@ -217,9 +245,13 @@ mod _execution_statistics;
 
 mod _external_filtering_configuration;
 
+mod _federation_source_error_code;
+
 mod _field_name_string;
 
 mod _filter_condition;
+
+mod _idp_settings;
 
 mod _lake_formation_opt_ins_info;
 
@@ -271,6 +303,8 @@ mod _resource_share_type;
 
 mod _resource_type;
 
+mod _rls_contribution;
+
 mod _rls_policy;
 
 mod _rls_policy_attachment;
@@ -282,6 +316,8 @@ mod _rls_policy_status;
 mod _rls_policy_status_reason;
 
 mod _row_filter;
+
+mod _select_action_details;
 
 mod _service_authorization;
 

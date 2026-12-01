@@ -12,47 +12,53 @@ pub fn ser_update_lifecycle_policy_input_input(
             ::aws_smithy_types::Number::NegInt((*var_2).into()),
         );
     }
-    if let Some(var_3) = &input.cross_region_copy_targets {
-        let mut array_4 = object.key("CrossRegionCopyTargets").start_array();
-        for item_5 in var_3 {
+    if let Some(var_3) = &input.cross_region_copy_configuration {
+        #[allow(unused_mut)]
+        let mut object_4 = object.key("CrossRegionCopyConfiguration").start_object();
+        crate::protocol_serde::shape_cross_region_copy_configuration::ser_cross_region_copy_configuration(&mut object_4, var_3)?;
+        object_4.finish();
+    }
+    if let Some(var_5) = &input.cross_region_copy_targets {
+        let mut array_6 = object.key("CrossRegionCopyTargets").start_array();
+        for item_7 in var_5 {
             {
                 #[allow(unused_mut)]
-                let mut object_6 = array_4.value().start_object();
-                crate::protocol_serde::shape_cross_region_copy_target::ser_cross_region_copy_target(&mut object_6, item_5)?;
-                object_6.finish();
+                let mut object_8 = array_6.value().start_object();
+                crate::protocol_serde::shape_cross_region_copy_target::ser_cross_region_copy_target(&mut object_8, item_7)?;
+                object_8.finish();
             }
         }
-        array_4.finish();
+        array_6.finish();
     }
-    if let Some(var_7) = &input.description {
-        object.key("Description").string(var_7.as_str());
+    if let Some(var_9) = &input.description {
+        object.key("Description").string(var_9.as_str());
     }
-    if let Some(var_8) = &input.exclusions {
+    if let Some(var_10) = &input.exclusions {
         #[allow(unused_mut)]
-        let mut object_9 = object.key("Exclusions").start_object();
-        crate::protocol_serde::shape_exclusions::ser_exclusions(&mut object_9, var_8)?;
-        object_9.finish();
+        let mut object_11 = object.key("Exclusions").start_object();
+        crate::protocol_serde::shape_exclusions::ser_exclusions(&mut object_11, var_10)?;
+        object_11.finish();
     }
-    if let Some(var_10) = &input.execution_role_arn {
-        object.key("ExecutionRoleArn").string(var_10.as_str());
+    if let Some(var_12) = &input.execution_role_arn {
+        object.key("ExecutionRoleArn").string(var_12.as_str());
     }
-    if let Some(var_11) = &input.extend_deletion {
-        object.key("ExtendDeletion").boolean(*var_11);
+    if let Some(var_13) = &input.extend_deletion {
+        object.key("ExtendDeletion").boolean(*var_13);
     }
-    if let Some(var_12) = &input.policy_details {
+    if let Some(var_14) = &input.policy_details {
         #[allow(unused_mut)]
-        let mut object_13 = object.key("PolicyDetails").start_object();
-        crate::protocol_serde::shape_policy_details::ser_policy_details(&mut object_13, var_12)?;
-        object_13.finish();
+        let mut object_15 = object.key("PolicyDetails").start_object();
+        crate::protocol_serde::shape_policy_details::ser_policy_details(&mut object_15, var_14)?;
+        object_15.finish();
     }
-    if let Some(var_14) = &input.retain_interval {
+    if let Some(var_16) = &input.retain_interval {
         object.key("RetainInterval").number(
             #[allow(clippy::useless_conversion)]
-            ::aws_smithy_types::Number::NegInt((*var_14).into()),
+            ::aws_smithy_types::Number::NegInt((*var_16).into()),
         );
     }
-    if let Some(var_15) = &input.state {
-        object.key("State").string(var_15.as_str());
+    if let Some(var_17) = &input.state {
+        object.key("State").string(var_17.as_str());
     }
     Ok(())
 }

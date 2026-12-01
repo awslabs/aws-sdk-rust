@@ -49,6 +49,7 @@
 ///     ExportableIdleField::UtilizationMetricsPacketsInFromSourceMaximum => { /* ... */ },
 ///     ExportableIdleField::UtilizationMetricsSetTypeCmdsSum => { /* ... */ },
 ///     ExportableIdleField::UtilizationMetricsUserConnectedSum => { /* ... */ },
+///     ExportableIdleField::UtilizationMetricsVolumeConsumedBytesMaximum => { /* ... */ },
 ///     ExportableIdleField::UtilizationMetricsVolumeReadOpsPerSecondMaximum => { /* ... */ },
 ///     ExportableIdleField::UtilizationMetricsVolumeWriteOpsPerSecondMaximum => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -154,6 +155,8 @@ pub enum ExportableIdleField {
     #[allow(missing_docs)] // documentation missing in model
     UtilizationMetricsUserConnectedSum,
     #[allow(missing_docs)] // documentation missing in model
+    UtilizationMetricsVolumeConsumedBytesMaximum,
+    #[allow(missing_docs)] // documentation missing in model
     UtilizationMetricsVolumeReadOpsPerSecondMaximum,
     #[allow(missing_docs)] // documentation missing in model
     UtilizationMetricsVolumeWriteOpsPerSecondMaximum,
@@ -201,6 +204,7 @@ impl ::std::convert::From<&str> for ExportableIdleField {
             "UtilizationMetricsPacketsInFromSourceMaximum" => ExportableIdleField::UtilizationMetricsPacketsInFromSourceMaximum,
             "UtilizationMetricsSetTypeCmdsSum" => ExportableIdleField::UtilizationMetricsSetTypeCmdsSum,
             "UtilizationMetricsUserConnectedSum" => ExportableIdleField::UtilizationMetricsUserConnectedSum,
+            "UtilizationMetricsVolumeConsumedBytesMaximum" => ExportableIdleField::UtilizationMetricsVolumeConsumedBytesMaximum,
             "UtilizationMetricsVolumeReadOpsPerSecondMaximum" => ExportableIdleField::UtilizationMetricsVolumeReadOpsPerSecondMaximum,
             "UtilizationMetricsVolumeWriteOpsPerSecondMaximum" => ExportableIdleField::UtilizationMetricsVolumeWriteOpsPerSecondMaximum,
             other => ExportableIdleField::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -255,6 +259,7 @@ impl ExportableIdleField {
             ExportableIdleField::UtilizationMetricsPacketsInFromSourceMaximum => "UtilizationMetricsPacketsInFromSourceMaximum",
             ExportableIdleField::UtilizationMetricsSetTypeCmdsSum => "UtilizationMetricsSetTypeCmdsSum",
             ExportableIdleField::UtilizationMetricsUserConnectedSum => "UtilizationMetricsUserConnectedSum",
+            ExportableIdleField::UtilizationMetricsVolumeConsumedBytesMaximum => "UtilizationMetricsVolumeConsumedBytesMaximum",
             ExportableIdleField::UtilizationMetricsVolumeReadOpsPerSecondMaximum => "UtilizationMetricsVolumeReadOpsPerSecondMaximum",
             ExportableIdleField::UtilizationMetricsVolumeWriteOpsPerSecondMaximum => "UtilizationMetricsVolumeWriteOpsPerSecondMaximum",
             ExportableIdleField::Unknown(value) => value.as_str(),
@@ -300,6 +305,7 @@ impl ExportableIdleField {
             "UtilizationMetricsPacketsInFromSourceMaximum",
             "UtilizationMetricsSetTypeCmdsSum",
             "UtilizationMetricsUserConnectedSum",
+            "UtilizationMetricsVolumeConsumedBytesMaximum",
             "UtilizationMetricsVolumeReadOpsPerSecondMaximum",
             "UtilizationMetricsVolumeWriteOpsPerSecondMaximum",
         ]
@@ -362,6 +368,7 @@ impl ::std::fmt::Display for ExportableIdleField {
             ExportableIdleField::UtilizationMetricsPacketsInFromSourceMaximum => write!(f, "UtilizationMetricsPacketsInFromSourceMaximum"),
             ExportableIdleField::UtilizationMetricsSetTypeCmdsSum => write!(f, "UtilizationMetricsSetTypeCmdsSum"),
             ExportableIdleField::UtilizationMetricsUserConnectedSum => write!(f, "UtilizationMetricsUserConnectedSum"),
+            ExportableIdleField::UtilizationMetricsVolumeConsumedBytesMaximum => write!(f, "UtilizationMetricsVolumeConsumedBytesMaximum"),
             ExportableIdleField::UtilizationMetricsVolumeReadOpsPerSecondMaximum => write!(f, "UtilizationMetricsVolumeReadOpsPerSecondMaximum"),
             ExportableIdleField::UtilizationMetricsVolumeWriteOpsPerSecondMaximum => write!(f, "UtilizationMetricsVolumeWriteOpsPerSecondMaximum"),
             ExportableIdleField::Unknown(value) => write!(f, "{value}"),

@@ -118,6 +118,30 @@ pub fn de_ebs_instance_block_device(
                 builder = builder.set_ebs_card_index(var_8);
             }
             ,
+            s if s.matches("multiAvailabilityZoneConfiguration") /* MultiAvailabilityZoneConfiguration com.amazonaws.ec2#EbsInstanceBlockDevice$MultiAvailabilityZoneConfiguration */ =>  {
+                let var_9 =
+                    Some(
+                        crate::protocol_serde::shape_multi_availability_zone_volume_configuration::de_multi_availability_zone_volume_configuration(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_multi_availability_zone_configuration(var_9);
+            }
+            ,
+            s if s.matches("trimState") /* TrimState com.amazonaws.ec2#EbsInstanceBlockDevice$TrimState */ =>  {
+                let var_10 =
+                    Some(
+                        Result::<crate::types::TrimState, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::TrimState::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_trim_state(var_10);
+            }
+            ,
             _ => {}
         }
     }

@@ -156,6 +156,16 @@ pub fn de_launch_template_ebs_block_device(
                 builder = builder.set_ebs_card_index(var_10);
             }
             ,
+            s if s.matches("multiAvailabilityZoneConfiguration") /* MultiAvailabilityZoneConfiguration com.amazonaws.ec2#LaunchTemplateEbsBlockDevice$MultiAvailabilityZoneConfiguration */ =>  {
+                let var_11 =
+                    Some(
+                        crate::protocol_serde::shape_multi_availability_zone_volume_configuration::de_multi_availability_zone_volume_configuration(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_multi_availability_zone_configuration(var_11);
+            }
+            ,
             _ => {}
         }
     }

@@ -73,6 +73,10 @@ where
                                 )?,
                             );
                         }
+                        "IdpSettings" => {
+                            builder =
+                                builder.set_idp_settings(crate::protocol_serde::shape_idp_settings::de_idp_settings(tokens, _value, depth + 1)?);
+                        }
                         _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
                     },
                     other => {
@@ -187,6 +191,12 @@ pub fn ser_data_lake_settings(
             }
         }
         array_31.finish();
+    }
+    if let Some(var_33) = &input.idp_settings {
+        #[allow(unused_mut)]
+        let mut object_34 = object.key("IdpSettings").start_object();
+        crate::protocol_serde::shape_idp_settings::ser_idp_settings(&mut object_34, var_33)?;
+        object_34.finish();
     }
     Ok(())
 }

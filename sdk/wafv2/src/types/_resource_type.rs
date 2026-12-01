@@ -14,6 +14,7 @@
 /// match resourcetype {
 ///     ResourceType::AgentcoreGateway => { /* ... */ },
 ///     ResourceType::Amplify => { /* ... */ },
+///     ResourceType::AmplifyGen3 => { /* ... */ },
 ///     ResourceType::ApiGateway => { /* ... */ },
 ///     ResourceType::ApplicationLoadBalancer => { /* ... */ },
 ///     ResourceType::Appsync => { /* ... */ },
@@ -54,6 +55,8 @@ pub enum ResourceType {
     #[allow(missing_docs)] // documentation missing in model
     Amplify,
     #[allow(missing_docs)] // documentation missing in model
+    AmplifyGen3,
+    #[allow(missing_docs)] // documentation missing in model
     ApiGateway,
     #[allow(missing_docs)] // documentation missing in model
     ApplicationLoadBalancer,
@@ -76,6 +79,7 @@ impl ::std::convert::From<&str> for ResourceType {
         match s {
             "AGENTCORE_GATEWAY" => ResourceType::AgentcoreGateway,
             "AMPLIFY" => ResourceType::Amplify,
+            "AMPLIFY_GEN_3" => ResourceType::AmplifyGen3,
             "API_GATEWAY" => ResourceType::ApiGateway,
             "APPLICATION_LOAD_BALANCER" => ResourceType::ApplicationLoadBalancer,
             "APPSYNC" => ResourceType::Appsync,
@@ -100,6 +104,7 @@ impl ResourceType {
         match self {
             ResourceType::AgentcoreGateway => "AGENTCORE_GATEWAY",
             ResourceType::Amplify => "AMPLIFY",
+            ResourceType::AmplifyGen3 => "AMPLIFY_GEN_3",
             ResourceType::ApiGateway => "API_GATEWAY",
             ResourceType::ApplicationLoadBalancer => "APPLICATION_LOAD_BALANCER",
             ResourceType::Appsync => "APPSYNC",
@@ -115,6 +120,7 @@ impl ResourceType {
         &[
             "AGENTCORE_GATEWAY",
             "AMPLIFY",
+            "AMPLIFY_GEN_3",
             "API_GATEWAY",
             "APPLICATION_LOAD_BALANCER",
             "APPSYNC",
@@ -147,6 +153,7 @@ impl ::std::fmt::Display for ResourceType {
         match self {
             ResourceType::AgentcoreGateway => write!(f, "AGENTCORE_GATEWAY"),
             ResourceType::Amplify => write!(f, "AMPLIFY"),
+            ResourceType::AmplifyGen3 => write!(f, "AMPLIFY_GEN_3"),
             ResourceType::ApiGateway => write!(f, "API_GATEWAY"),
             ResourceType::ApplicationLoadBalancer => write!(f, "APPLICATION_LOAD_BALANCER"),
             ResourceType::Appsync => write!(f, "APPSYNC"),

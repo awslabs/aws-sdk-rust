@@ -2407,6 +2407,10 @@ pub(crate) mod shape_export_verified_access_instance_client_configuration;
 
 pub(crate) mod shape_export_verified_access_instance_client_configuration_input;
 
+pub(crate) mod shape_failover_volumes;
+
+pub(crate) mod shape_failover_volumes_input;
+
 pub(crate) mod shape_get_active_vpn_tunnel_status;
 
 pub(crate) mod shape_get_active_vpn_tunnel_status_input;
@@ -3683,6 +3687,10 @@ pub(crate) mod shape_modify_verified_access_trust_provider_oidc_options;
 
 pub(crate) mod shape_modify_vpn_tunnel_options_specification;
 
+pub(crate) mod shape_multi_availability_zone_volume_configuration_modify_request;
+
+pub(crate) mod shape_multi_availability_zone_volume_configuration_request;
+
 pub(crate) mod shape_nat_flex_cost_allocation_policy_document;
 
 pub(crate) mod shape_network_interface_attachment_changes;
@@ -4427,6 +4435,8 @@ pub(crate) mod shape_modify_verified_access_endpoint_port_range;
 
 pub(crate) mod shape_moving_address_status_set;
 
+pub(crate) mod shape_multi_availability_zone_volume_configuration;
+
 pub(crate) mod shape_nat_gateway;
 
 pub(crate) mod shape_nat_gateway_address_list;
@@ -4671,6 +4681,8 @@ pub(crate) mod shape_spot_price_history_list;
 
 pub(crate) mod shape_stale_security_group_set;
 
+pub(crate) mod shape_standby_volume_availability_zone_request;
+
 pub(crate) mod shape_store_image_task_result_set;
 
 pub(crate) mod shape_subnet;
@@ -4914,6 +4926,8 @@ pub(crate) mod shape_virtual_edge_network_route_server_peer_bfd_configuration_re
 pub(crate) mod shape_virtual_edge_network_route_server_peer_list;
 
 pub(crate) mod shape_volume_attachment_list;
+
+pub(crate) mod shape_volume_failover_info_list;
 
 pub(crate) mod shape_volume_list;
 
@@ -5549,6 +5563,8 @@ pub(crate) mod shape_spot_price;
 
 pub(crate) mod shape_stale_security_group;
 
+pub(crate) mod shape_standby_volume_availability_zone_list;
+
 pub(crate) mod shape_state_reason;
 
 pub(crate) mod shape_store_image_task_result;
@@ -5672,6 +5688,8 @@ pub(crate) mod shape_virtual_edge_network_route_server_peer_bgp_options;
 pub(crate) mod shape_volume;
 
 pub(crate) mod shape_volume_attachment;
+
+pub(crate) mod shape_volume_failover_info;
 
 pub(crate) mod shape_volume_recycle_bin_info;
 
@@ -5849,6 +5867,8 @@ pub(crate) mod shape_excluded_instance_type_set;
 
 pub(crate) mod shape_explanation;
 
+pub(crate) mod shape_failover_availability_zone_list;
+
 pub(crate) mod shape_filter_port_range;
 
 pub(crate) mod shape_fleet_ebs_block_device_request;
@@ -6003,6 +6023,8 @@ pub(crate) mod shape_modification_reservation_update;
 
 pub(crate) mod shape_monitoring;
 
+pub(crate) mod shape_multi_availability_zone_status_details;
+
 pub(crate) mod shape_nat_gateway_attached_appliance;
 
 pub(crate) mod shape_network_acl_association;
@@ -6120,6 +6142,8 @@ pub(crate) mod shape_spot_instance_status;
 pub(crate) mod shape_spot_options;
 
 pub(crate) mod shape_stale_ip_permission_set;
+
+pub(crate) mod shape_standby_volume_availability_zone;
 
 pub(crate) mod shape_subnet_association;
 
@@ -6290,6 +6314,8 @@ pub(crate) mod shape_elastic_gpu_association;
 pub(crate) mod shape_elastic_inference_accelerator_association;
 
 pub(crate) mod shape_enable_fast_snapshot_restore_state_error_item;
+
+pub(crate) mod shape_failover_availability_zone;
 
 pub(crate) mod shape_firewall_stateful_rule;
 

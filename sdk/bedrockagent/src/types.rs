@@ -77,6 +77,8 @@ pub use crate::types::_knowledge_base_configuration::KnowledgeBaseConfiguration;
 
 pub use crate::types::_storage_configuration::StorageConfiguration;
 
+pub use crate::types::_user_context_mode_for_retrieval::UserContextModeForRetrieval;
+
 pub use crate::types::_knowledge_base::KnowledgeBase;
 
 pub use crate::types::_knowledge_base_status::KnowledgeBaseStatus;
@@ -186,6 +188,8 @@ pub use crate::types::_mongo_db_atlas_configuration::MongoDbAtlasConfiguration;
 pub use crate::types::_neptune_analytics_configuration::NeptuneAnalyticsConfiguration;
 
 pub use crate::types::_s3_vectors_configuration::S3VectorsConfiguration;
+
+pub use crate::types::_trusted_identity_source::TrustedIdentitySource;
 
 pub use crate::types::_agent_knowledge_base_summary::AgentKnowledgeBaseSummary;
 
@@ -1315,6 +1319,8 @@ mod _transformation_function;
 
 mod _transformation_lambda_configuration;
 
+mod _trusted_identity_source;
+
 mod _type_;
 
 mod _unfulfilled_node_input_flow_validation_details;
@@ -1340,6 +1346,8 @@ mod _unsatisfied_connection_conditions_flow_validation_details;
 mod _unspecified_flow_validation_details;
 
 mod _url_configuration;
+
+mod _user_context_mode_for_retrieval;
 
 mod _validation_exception_field;
 

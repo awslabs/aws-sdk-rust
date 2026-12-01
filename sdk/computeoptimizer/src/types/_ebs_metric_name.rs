@@ -12,6 +12,7 @@
 /// ```text
 /// # let ebsmetricname = unimplemented!();
 /// match ebsmetricname {
+///     EbsMetricName::VolumeConsumedBytes => { /* ... */ },
 ///     EbsMetricName::VolumeIopsExceeded => { /* ... */ },
 ///     EbsMetricName::VolumeReadBytesPerSecond => { /* ... */ },
 ///     EbsMetricName::VolumeReadOpsPerSecond => { /* ... */ },
@@ -47,6 +48,8 @@
 )]
 pub enum EbsMetricName {
     #[allow(missing_docs)] // documentation missing in model
+    VolumeConsumedBytes,
+    #[allow(missing_docs)] // documentation missing in model
     VolumeIopsExceeded,
     #[allow(missing_docs)] // documentation missing in model
     VolumeReadBytesPerSecond,
@@ -65,6 +68,7 @@ pub enum EbsMetricName {
 impl ::std::convert::From<&str> for EbsMetricName {
     fn from(s: &str) -> Self {
         match s {
+            "VolumeConsumedBytes" => EbsMetricName::VolumeConsumedBytes,
             "VolumeIOPSExceeded" => EbsMetricName::VolumeIopsExceeded,
             "VolumeReadBytesPerSecond" => EbsMetricName::VolumeReadBytesPerSecond,
             "VolumeReadOpsPerSecond" => EbsMetricName::VolumeReadOpsPerSecond,
@@ -86,6 +90,7 @@ impl EbsMetricName {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            EbsMetricName::VolumeConsumedBytes => "VolumeConsumedBytes",
             EbsMetricName::VolumeIopsExceeded => "VolumeIOPSExceeded",
             EbsMetricName::VolumeReadBytesPerSecond => "VolumeReadBytesPerSecond",
             EbsMetricName::VolumeReadOpsPerSecond => "VolumeReadOpsPerSecond",
@@ -98,6 +103,7 @@ impl EbsMetricName {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "VolumeConsumedBytes",
             "VolumeIOPSExceeded",
             "VolumeReadBytesPerSecond",
             "VolumeReadOpsPerSecond",
@@ -127,6 +133,7 @@ impl EbsMetricName {
 impl ::std::fmt::Display for EbsMetricName {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            EbsMetricName::VolumeConsumedBytes => write!(f, "VolumeConsumedBytes"),
             EbsMetricName::VolumeIopsExceeded => write!(f, "VolumeIOPSExceeded"),
             EbsMetricName::VolumeReadBytesPerSecond => write!(f, "VolumeReadBytesPerSecond"),
             EbsMetricName::VolumeReadOpsPerSecond => write!(f, "VolumeReadOpsPerSecond"),

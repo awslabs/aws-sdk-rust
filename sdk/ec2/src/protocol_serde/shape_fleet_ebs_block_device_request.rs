@@ -53,5 +53,12 @@ pub fn ser_fleet_ebs_block_device_request(
     if let Some(var_16) = &input.volume_type {
         scope_15.string(var_16.as_str());
     }
+    #[allow(unused_mut)]
+    let mut scope_17 = writer.prefix("MultiAvailabilityZoneConfiguration");
+    if let Some(var_18) = &input.multi_availability_zone_configuration {
+        crate::protocol_serde::shape_multi_availability_zone_volume_configuration_request::ser_multi_availability_zone_volume_configuration_request(
+            scope_17, var_18,
+        )?;
+    }
     Ok(())
 }

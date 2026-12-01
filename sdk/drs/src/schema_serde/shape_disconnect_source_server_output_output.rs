@@ -156,6 +156,16 @@ static DISCONNECTSOURCESERVEROUTPUT_MEMBER_AGENT_VERSION: ::aws_smithy_schema::S
     "agentVersion",
     13,
 );
+static DISCONNECTSOURCESERVEROUTPUT_MEMBER_MULTI_AZ_ENABLED_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.drs.synthetic#DisconnectSourceServerOutput$multiAzEnabledType",
+        "com.amazonaws.drs.synthetic",
+        "DisconnectSourceServerOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "multiAzEnabledType",
+    14,
+);
 static DISCONNECTSOURCESERVEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.drs.synthetic#DisconnectSourceServerOutput",
@@ -178,6 +188,7 @@ static DISCONNECTSOURCESERVEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static>
         &DISCONNECTSOURCESERVEROUTPUT_MEMBER_REVERSED_DIRECTION_SOURCE_SERVER_ARN,
         &DISCONNECTSOURCESERVEROUTPUT_MEMBER_SOURCE_NETWORK_ID,
         &DISCONNECTSOURCESERVEROUTPUT_MEMBER_AGENT_VERSION,
+        &DISCONNECTSOURCESERVEROUTPUT_MEMBER_MULTI_AZ_ENABLED_TYPE,
     ],
 )
 .with_original_name("SourceServer");
@@ -245,6 +256,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::discon
         }
         if let Some(ref val) = self.agent_version {
             ser.write_string(&DISCONNECTSOURCESERVEROUTPUT_MEMBER_AGENT_VERSION, val)?;
+        }
+        if let Some(ref val) = self.multi_az_enabled_type {
+            ser.write_string(&DISCONNECTSOURCESERVEROUTPUT_MEMBER_MULTI_AZ_ENABLED_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -359,6 +373,13 @@ impl crate::operation::disconnect_source_server::builders::DisconnectSourceServe
                         deser.read_null()?;
                     } else {
                         self.agent_version = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(14) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.multi_az_enabled_type = Some(crate::types::MultiAzEnabledType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

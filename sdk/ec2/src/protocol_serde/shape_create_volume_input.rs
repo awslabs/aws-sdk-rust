@@ -101,9 +101,21 @@ pub fn ser_create_volume_input_input_input(
         crate::protocol_serde::shape_operator_request::ser_operator_request(scope_32, var_33)?;
     }
     #[allow(unused_mut)]
-    let mut scope_34 = writer.prefix("DryRun");
-    if let Some(var_35) = &input.dry_run {
-        scope_34.boolean(*var_35);
+    let mut scope_34 = writer.prefix("MultiAvailabilityZoneConfiguration");
+    if let Some(var_35) = &input.multi_availability_zone_configuration {
+        crate::protocol_serde::shape_multi_availability_zone_volume_configuration_request::ser_multi_availability_zone_volume_configuration_request(
+            scope_34, var_35,
+        )?;
+    }
+    #[allow(unused_mut)]
+    let mut scope_36 = writer.prefix("TrimOnAttach");
+    if let Some(var_37) = &input.trim_on_attach {
+        scope_36.string(var_37.as_str());
+    }
+    #[allow(unused_mut)]
+    let mut scope_38 = writer.prefix("DryRun");
+    if let Some(var_39) = &input.dry_run {
+        scope_38.boolean(*var_39);
     }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))

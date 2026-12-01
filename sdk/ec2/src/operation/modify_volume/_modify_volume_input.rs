@@ -15,9 +15,13 @@ pub struct ModifyVolumeInput {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -28,26 +32,42 @@ pub struct ModifyVolumeInput {
     /// <p>The target EBS volume type of the volume. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html">Amazon EBS volume types</a> in the <i>Amazon EBS User Guide</i>.</p>
     /// <p>Default: The existing type is retained.</p>
     pub volume_type: ::std::option::Option<crate::types::VolumeType>,
-    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes.</p>
+    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
-    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, or <code>gp3</code>, the default is 3,000.</p>
+    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, or <code>gp3a</code>, the default is 3,000.</p>
     pub iops: ::std::option::Option<i32>,
-    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. The maximum value is 2,000.</p>
-    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code>. Otherwise, the default value is 125.</p>
+    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes. The maximum value is 2,000.</p>
+    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code> or <code>gp3a</code>. Otherwise, the default value is 125.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub throughput: ::std::option::Option<i32>,
-    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub multi_attach_enabled: ::std::option::Option<bool>,
+    /// <p>The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in <code>StandbyAvailabilityZones</code>.</p>
+    pub multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationModifyRequest>,
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you use <code>ModifyVolume</code> to change this setting, you must detach and reattach the volume to the EC2 instance.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
 }
 impl ModifyVolumeInput {
     /// <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
@@ -66,9 +86,13 @@ impl ModifyVolumeInput {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -83,31 +107,53 @@ impl ModifyVolumeInput {
     pub fn volume_type(&self) -> ::std::option::Option<&crate::types::VolumeType> {
         self.volume_type.as_ref()
     }
-    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes.</p>
+    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
-    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, or <code>gp3</code>, the default is 3,000.</p>
+    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, or <code>gp3a</code>, the default is 3,000.</p>
     pub fn iops(&self) -> ::std::option::Option<i32> {
         self.iops
     }
-    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. The maximum value is 2,000.</p>
-    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code>. Otherwise, the default value is 125.</p>
+    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes. The maximum value is 2,000.</p>
+    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code> or <code>gp3a</code>. Otherwise, the default value is 125.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub fn throughput(&self) -> ::std::option::Option<i32> {
         self.throughput
     }
-    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub fn multi_attach_enabled(&self) -> ::std::option::Option<bool> {
         self.multi_attach_enabled
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in <code>StandbyAvailabilityZones</code>.</p>
+    pub fn multi_availability_zone_configuration(
+        &self,
+    ) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfigurationModifyRequest> {
+        self.multi_availability_zone_configuration.as_ref()
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you use <code>ModifyVolume</code> to change this setting, you must detach and reattach the volume to the EC2 instance.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_on_attach(&self) -> ::std::option::Option<&crate::types::TrimOnAttach> {
+        self.trim_on_attach.as_ref()
     }
 }
 impl ModifyVolumeInput {
@@ -128,6 +174,8 @@ pub struct ModifyVolumeInputBuilder {
     pub(crate) iops: ::std::option::Option<i32>,
     pub(crate) throughput: ::std::option::Option<i32>,
     pub(crate) multi_attach_enabled: ::std::option::Option<bool>,
+    pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationModifyRequest>,
+    pub(crate) trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
 }
 impl ModifyVolumeInputBuilder {
     /// <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
@@ -167,9 +215,13 @@ impl ModifyVolumeInputBuilder {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -188,9 +240,13 @@ impl ModifyVolumeInputBuilder {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -209,9 +265,13 @@ impl ModifyVolumeInputBuilder {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -238,89 +298,158 @@ impl ModifyVolumeInputBuilder {
     pub fn get_volume_type(&self) -> &::std::option::Option<crate::types::VolumeType> {
         &self.volume_type
     }
-    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes.</p>
+    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
-    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, or <code>gp3</code>, the default is 3,000.</p>
+    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, or <code>gp3a</code>, the default is 3,000.</p>
     pub fn iops(mut self, input: i32) -> Self {
         self.iops = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes.</p>
+    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
-    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, or <code>gp3</code>, the default is 3,000.</p>
+    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, or <code>gp3a</code>, the default is 3,000.</p>
     pub fn set_iops(mut self, input: ::std::option::Option<i32>) -> Self {
         self.iops = input;
         self
     }
-    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes.</p>
+    /// <p>The target IOPS rate of the volume. This parameter is valid only for <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
-    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, or <code>gp3</code>, the default is 3,000.</p>
+    /// <p>Default: The existing value is retained if you keep the same volume type. If you change the volume type to <code>io1</code>, <code>io2</code>, <code>io2a</code>, <code>gp3</code>, or <code>gp3a</code>, the default is 3,000.</p>
     pub fn get_iops(&self) -> &::std::option::Option<i32> {
         &self.iops
     }
-    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. The maximum value is 2,000.</p>
-    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code>. Otherwise, the default value is 125.</p>
+    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes. The maximum value is 2,000.</p>
+    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code> or <code>gp3a</code>. Otherwise, the default value is 125.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub fn throughput(mut self, input: i32) -> Self {
         self.throughput = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. The maximum value is 2,000.</p>
-    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code>. Otherwise, the default value is 125.</p>
+    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes. The maximum value is 2,000.</p>
+    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code> or <code>gp3a</code>. Otherwise, the default value is 125.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub fn set_throughput(mut self, input: ::std::option::Option<i32>) -> Self {
         self.throughput = input;
         self
     }
-    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> volumes. The maximum value is 2,000.</p>
-    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code>. Otherwise, the default value is 125.</p>
+    /// <p>The target throughput of the volume, in MiB/s. This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes. The maximum value is 2,000.</p>
+    /// <p>Default: The existing value is retained if the source and target volume type is <code>gp3</code> or <code>gp3a</code>. Otherwise, the default value is 125.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub fn get_throughput(&self) -> &::std::option::Option<i32> {
         &self.throughput
     }
-    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub fn multi_attach_enabled(mut self, input: bool) -> Self {
         self.multi_attach_enabled = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub fn set_multi_attach_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.multi_attach_enabled = input;
         self
     }
-    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Nitro-based instances</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub fn get_multi_attach_enabled(&self) -> &::std::option::Option<bool> {
         &self.multi_attach_enabled
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in <code>StandbyAvailabilityZones</code>.</p>
+    pub fn multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfigurationModifyRequest) -> Self {
+        self.multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in <code>StandbyAvailabilityZones</code>.</p>
+    pub fn set_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationModifyRequest>,
+    ) -> Self {
+        self.multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in <code>StandbyAvailabilityZones</code>.</p>
+    pub fn get_multi_availability_zone_configuration(
+        &self,
+    ) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationModifyRequest> {
+        &self.multi_availability_zone_configuration
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you use <code>ModifyVolume</code> to change this setting, you must detach and reattach the volume to the EC2 instance.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_on_attach(mut self, input: crate::types::TrimOnAttach) -> Self {
+        self.trim_on_attach = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you use <code>ModifyVolume</code> to change this setting, you must detach and reattach the volume to the EC2 instance.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn set_trim_on_attach(mut self, input: ::std::option::Option<crate::types::TrimOnAttach>) -> Self {
+        self.trim_on_attach = input;
+        self
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you use <code>ModifyVolume</code> to change this setting, you must detach and reattach the volume to the EC2 instance.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn get_trim_on_attach(&self) -> &::std::option::Option<crate::types::TrimOnAttach> {
+        &self.trim_on_attach
     }
     /// Consumes the builder and constructs a [`ModifyVolumeInput`](crate::operation::modify_volume::ModifyVolumeInput).
     pub fn build(
@@ -334,6 +463,8 @@ impl ModifyVolumeInputBuilder {
             iops: self.iops,
             throughput: self.throughput,
             multi_attach_enabled: self.multi_attach_enabled,
+            multi_availability_zone_configuration: self.multi_availability_zone_configuration,
+            trim_on_attach: self.trim_on_attach,
         })
     }
 }

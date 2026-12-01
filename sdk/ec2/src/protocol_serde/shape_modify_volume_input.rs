@@ -49,6 +49,16 @@ pub fn ser_modify_volume_input_input_input(
     if let Some(var_14) = &input.multi_attach_enabled {
         scope_13.boolean(*var_14);
     }
+    #[allow(unused_mut)]
+    let mut scope_15 = writer.prefix("MultiAvailabilityZoneConfiguration");
+    if let Some(var_16) = &input.multi_availability_zone_configuration {
+        crate::protocol_serde::shape_multi_availability_zone_volume_configuration_modify_request::ser_multi_availability_zone_volume_configuration_modify_request(scope_15, var_16)?;
+    }
+    #[allow(unused_mut)]
+    let mut scope_17 = writer.prefix("TrimOnAttach");
+    if let Some(var_18) = &input.trim_on_attach {
+        scope_17.string(var_18.as_str());
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

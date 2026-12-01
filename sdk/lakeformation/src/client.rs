@@ -138,6 +138,8 @@ impl Client {
 
 mod add_lf_tags_to_resource;
 
+mod analyze_access;
+
 mod assume_decorated_role_with_saml;
 
 mod attach_rls_policy;

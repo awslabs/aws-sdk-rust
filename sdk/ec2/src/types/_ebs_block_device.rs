@@ -6,18 +6,22 @@
 pub struct EbsBlockDevice {
     /// <p>Indicates whether the EBS volume is deleted on instance termination. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/terminating-instances.html#preserving-volumes-on-termination">Preserving Amazon EBS volumes on instance termination</a> in the <i>Amazon EC2 User Guide</i>.</p>
     pub delete_on_termination: ::std::option::Option<bool>,
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul>
-    /// <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
-    /// <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes is 3,000 IOPS.</p>
+    /// <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
+    /// <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes is 3,000 IOPS.</p>
     pub iops: ::std::option::Option<i32>,
     /// <p>The ID of the snapshot.</p>
     pub snapshot_id: ::std::option::Option<::std::string::String>,
@@ -29,9 +33,13 @@ pub struct EbsBlockDevice {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -44,7 +52,7 @@ pub struct EbsBlockDevice {
     /// <p>This parameter is only supported on <code>BlockDeviceMapping</code> objects called by <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html">RunInstances</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet.html">RequestSpotFleet</a>, and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html">RequestSpotInstances</a>.</p>
     pub kms_key_id: ::std::option::Option<::std::string::String>,
     /// <p>The throughput that the volume supports, in MiB/s.</p>
-    /// <p>This parameter is valid only for <code>gp3</code> volumes.</p>
+    /// <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub throughput: ::std::option::Option<i32>,
     /// <p>The ARN of the Outpost on which the snapshot is stored.</p>
@@ -54,6 +62,8 @@ pub struct EbsBlockDevice {
     /// <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> can be specified, but not both. If neither is specified, Amazon EC2 automatically selects an Availability Zone within the Region.</p>
     /// <p>This parameter is not supported when using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet.html">CreateFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html">DescribeImages</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet.html">RequestSpotFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html">RequestSpotInstances</a>, and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html">RunInstances</a>.</p>
     pub availability_zone: ::std::option::Option<::std::string::String>,
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
     /// <p>Indicates whether the encryption state of an EBS volume is changed while being restored from a backing snapshot. The effect of setting the encryption state to <code>true</code> depends on the volume origin (new or from a snapshot), starting encryption state, ownership, and whether encryption by default is enabled. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html#encryption-parameters">Amazon EBS encryption</a> in the <i>Amazon EBS User Guide</i>.</p>
     /// <p>In no case can you remove encryption from an encrypted volume.</p>
     /// <p>Encrypted volumes can only be attached to instances that support Amazon EBS encryption. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html#ebs-encryption_supported_instances">Supported instance types</a>.</p>
@@ -95,18 +105,22 @@ impl EbsBlockDevice {
     pub fn delete_on_termination(&self) -> ::std::option::Option<bool> {
         self.delete_on_termination
     }
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul>
-    /// <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
-    /// <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes is 3,000 IOPS.</p>
+    /// <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
+    /// <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes is 3,000 IOPS.</p>
     pub fn iops(&self) -> ::std::option::Option<i32> {
         self.iops
     }
@@ -122,9 +136,13 @@ impl EbsBlockDevice {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -143,7 +161,7 @@ impl EbsBlockDevice {
         self.kms_key_id.as_deref()
     }
     /// <p>The throughput that the volume supports, in MiB/s.</p>
-    /// <p>This parameter is valid only for <code>gp3</code> volumes.</p>
+    /// <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub fn throughput(&self) -> ::std::option::Option<i32> {
         self.throughput
@@ -158,6 +176,10 @@ impl EbsBlockDevice {
     /// <p>This parameter is not supported when using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet.html">CreateFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html">DescribeImages</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet.html">RequestSpotFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html">RequestSpotInstances</a>, and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html">RunInstances</a>.</p>
     pub fn availability_zone(&self) -> ::std::option::Option<&str> {
         self.availability_zone.as_deref()
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub fn multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        self.multi_availability_zone_configuration.as_ref()
     }
     /// <p>Indicates whether the encryption state of an EBS volume is changed while being restored from a backing snapshot. The effect of setting the encryption state to <code>true</code> depends on the volume origin (new or from a snapshot), starting encryption state, ownership, and whether encryption by default is enabled. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html#encryption-parameters">Amazon EBS encryption</a> in the <i>Amazon EBS User Guide</i>.</p>
     /// <p>In no case can you remove encryption from an encrypted volume.</p>
@@ -223,6 +245,7 @@ pub struct EbsBlockDeviceBuilder {
     pub(crate) throughput: ::std::option::Option<i32>,
     pub(crate) outpost_arn: ::std::option::Option<::std::string::String>,
     pub(crate) availability_zone: ::std::option::Option<::std::string::String>,
+    pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
     pub(crate) encrypted: ::std::option::Option<bool>,
     pub(crate) volume_initialization_rate: ::std::option::Option<i32>,
     pub(crate) availability_zone_id: ::std::option::Option<::std::string::String>,
@@ -243,50 +266,62 @@ impl EbsBlockDeviceBuilder {
     pub fn get_delete_on_termination(&self) -> &::std::option::Option<bool> {
         &self.delete_on_termination
     }
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul>
-    /// <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
-    /// <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes is 3,000 IOPS.</p>
+    /// <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
+    /// <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes is 3,000 IOPS.</p>
     pub fn iops(mut self, input: i32) -> Self {
         self.iops = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul>
-    /// <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
-    /// <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes is 3,000 IOPS.</p>
+    /// <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
+    /// <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes is 3,000 IOPS.</p>
     pub fn set_iops(mut self, input: ::std::option::Option<i32>) -> Self {
         self.iops = input;
         self
     }
-    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>io1</code>, and <code>io2</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
+    /// <p>The number of I/O operations per second (IOPS). For <code>gp3</code>, <code>gp3a</code>, <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes, this represents the number of IOPS that are provisioned for the volume. For <code>gp2</code> volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.</p>
     /// <p>The following are the supported values for each volume type:</p>
     /// <ul>
     /// <li>
     /// <p><code>gp3</code>: 3,000 - 80,000 IOPS</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1,000 - 80,000 IOPS</p></li>
+    /// <li>
     /// <p><code>io1</code>: 100 - 64,000 IOPS</p></li>
     /// <li>
     /// <p><code>io2</code>: 100 - 256,000 IOPS</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 100 - 256,000 IOPS</p></li>
     /// </ul>
-    /// <p>For <code>io2</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
-    /// <p>This parameter is required for <code>io1</code> and <code>io2</code> volumes. The default for <code>gp3</code> volumes is 3,000 IOPS.</p>
+    /// <p>For <code>io2</code> and <code>io2a</code> volumes, you can achieve up to 256,000 IOPS on <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances">instances built on the Nitro System</a>. On other instances, you can achieve performance up to 32,000 IOPS.</p>
+    /// <p>This parameter is required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. The default for <code>gp3</code> and <code>gp3a</code> volumes is 3,000 IOPS.</p>
     pub fn get_iops(&self) -> &::std::option::Option<i32> {
         &self.iops
     }
@@ -312,9 +347,13 @@ impl EbsBlockDeviceBuilder {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -332,9 +371,13 @@ impl EbsBlockDeviceBuilder {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -352,9 +395,13 @@ impl EbsBlockDeviceBuilder {
     /// <li>
     /// <p><code>gp3</code>: 1 - 65,536 GiB</p></li>
     /// <li>
+    /// <p><code>gp3a</code>: 1 - 65,536 GiB</p></li>
+    /// <li>
     /// <p><code>io1</code>: 4 - 16,384 GiB</p></li>
     /// <li>
     /// <p><code>io2</code>: 4 - 65,536 GiB</p></li>
+    /// <li>
+    /// <p><code>io2a</code>: 4 - 65,536 GiB</p></li>
     /// <li>
     /// <p><code>st1</code> and <code>sc1</code>: 125 - 16,384 GiB</p></li>
     /// <li>
@@ -395,21 +442,21 @@ impl EbsBlockDeviceBuilder {
         &self.kms_key_id
     }
     /// <p>The throughput that the volume supports, in MiB/s.</p>
-    /// <p>This parameter is valid only for <code>gp3</code> volumes.</p>
+    /// <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub fn throughput(mut self, input: i32) -> Self {
         self.throughput = ::std::option::Option::Some(input);
         self
     }
     /// <p>The throughput that the volume supports, in MiB/s.</p>
-    /// <p>This parameter is valid only for <code>gp3</code> volumes.</p>
+    /// <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub fn set_throughput(mut self, input: ::std::option::Option<i32>) -> Self {
         self.throughput = input;
         self
     }
     /// <p>The throughput that the volume supports, in MiB/s.</p>
-    /// <p>This parameter is valid only for <code>gp3</code> volumes.</p>
+    /// <p>This parameter is valid only for <code>gp3</code> and <code>gp3a</code> volumes.</p>
     /// <p>Valid Range: Minimum value of 125. Maximum value of 2,000.</p>
     pub fn get_throughput(&self) -> &::std::option::Option<i32> {
         &self.throughput
@@ -450,6 +497,23 @@ impl EbsBlockDeviceBuilder {
     /// <p>This parameter is not supported when using <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet.html">CreateFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateImage.html">CreateImage</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeImages.html">DescribeImages</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotFleet.html">RequestSpotFleet</a>, <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RequestSpotInstances.html">RequestSpotInstances</a>, and <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_RunInstances.html">RunInstances</a>.</p>
     pub fn get_availability_zone(&self) -> &::std::option::Option<::std::string::String> {
         &self.availability_zone
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub fn multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfiguration) -> Self {
+        self.multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub fn set_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    ) -> Self {
+        self.multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub fn get_multi_availability_zone_configuration(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        &self.multi_availability_zone_configuration
     }
     /// <p>Indicates whether the encryption state of an EBS volume is changed while being restored from a backing snapshot. The effect of setting the encryption state to <code>true</code> depends on the volume origin (new or from a snapshot), starting encryption state, ownership, and whether encryption by default is enabled. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html#encryption-parameters">Amazon EBS encryption</a> in the <i>Amazon EBS User Guide</i>.</p>
     /// <p>In no case can you remove encryption from an encrypted volume.</p>
@@ -600,6 +664,7 @@ impl EbsBlockDeviceBuilder {
             throughput: self.throughput,
             outpost_arn: self.outpost_arn,
             availability_zone: self.availability_zone,
+            multi_availability_zone_configuration: self.multi_availability_zone_configuration,
             encrypted: self.encrypted,
             volume_initialization_rate: self.volume_initialization_rate,
             availability_zone_id: self.availability_zone_id,

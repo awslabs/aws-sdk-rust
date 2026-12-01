@@ -11,6 +11,7 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Abuse Signal API | [aws-sdk-abusesignal](https://crates.io/crates/aws-sdk-abusesignal) ([docs](https://docs.rs/aws-sdk-abusesignal)) |
 | AWS Account | [aws-sdk-account](https://crates.io/crates/aws-sdk-account) ([docs](https://docs.rs/aws-sdk-account)) |
 | AWS Amplify | [aws-sdk-amplify](https://crates.io/crates/aws-sdk-amplify) ([docs](https://docs.rs/aws-sdk-amplify)) |
+| AWS Amplify Gen 3 | [aws-sdk-amplifygen3](https://crates.io/crates/aws-sdk-amplifygen3) ([docs](https://docs.rs/aws-sdk-amplifygen3)) |
 | AWS Amplify UI Builder | [aws-sdk-amplifyuibuilder](https://crates.io/crates/aws-sdk-amplifyuibuilder) ([docs](https://docs.rs/aws-sdk-amplifyuibuilder)) |
 | AWS App Mesh | [aws-sdk-appmesh](https://crates.io/crates/aws-sdk-appmesh) ([docs](https://docs.rs/aws-sdk-appmesh)) |
 | AWS App Monetization | [aws-sdk-appmonetization](https://crates.io/crates/aws-sdk-appmonetization) ([docs](https://docs.rs/aws-sdk-appmonetization)) |

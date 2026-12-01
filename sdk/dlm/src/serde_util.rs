@@ -16,6 +16,16 @@ pub(crate) fn action_correct_errors(mut builder: crate::types::builders::ActionB
     builder
 }
 
+pub(crate) fn copy_interval_correct_errors(mut builder: crate::types::builders::CopyIntervalBuilder) -> crate::types::builders::CopyIntervalBuilder {
+    if builder.interval.is_none() {
+        builder.interval = Some(Default::default())
+    }
+    if builder.interval_unit.is_none() {
+        builder.interval_unit = "no value was set".parse::<crate::types::CopyIntervalUnitValues>().ok()
+    }
+    builder
+}
+
 pub(crate) fn event_parameters_correct_errors(
     mut builder: crate::types::builders::EventParametersBuilder,
 ) -> crate::types::builders::EventParametersBuilder {

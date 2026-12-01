@@ -24,6 +24,8 @@ pub struct LaunchTemplateEbsBlockDevice {
     pub volume_initialization_rate: ::std::option::Option<i32>,
     /// <p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>
     pub ebs_card_index: ::std::option::Option<i32>,
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
 }
 impl LaunchTemplateEbsBlockDevice {
     /// <p>Indicates whether the EBS volume is encrypted.</p>
@@ -66,6 +68,10 @@ impl LaunchTemplateEbsBlockDevice {
     pub fn ebs_card_index(&self) -> ::std::option::Option<i32> {
         self.ebs_card_index
     }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        self.multi_availability_zone_configuration.as_ref()
+    }
 }
 impl LaunchTemplateEbsBlockDevice {
     /// Creates a new builder-style object to manufacture [`LaunchTemplateEbsBlockDevice`](crate::types::LaunchTemplateEbsBlockDevice).
@@ -88,6 +94,7 @@ pub struct LaunchTemplateEbsBlockDeviceBuilder {
     pub(crate) throughput: ::std::option::Option<i32>,
     pub(crate) volume_initialization_rate: ::std::option::Option<i32>,
     pub(crate) ebs_card_index: ::std::option::Option<i32>,
+    pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
 }
 impl LaunchTemplateEbsBlockDeviceBuilder {
     /// <p>Indicates whether the EBS volume is encrypted.</p>
@@ -230,6 +237,23 @@ impl LaunchTemplateEbsBlockDeviceBuilder {
     pub fn get_ebs_card_index(&self) -> &::std::option::Option<i32> {
         &self.ebs_card_index
     }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfiguration) -> Self {
+        self.multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn set_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    ) -> Self {
+        self.multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn get_multi_availability_zone_configuration(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        &self.multi_availability_zone_configuration
+    }
     /// Consumes the builder and constructs a [`LaunchTemplateEbsBlockDevice`](crate::types::LaunchTemplateEbsBlockDevice).
     pub fn build(self) -> crate::types::LaunchTemplateEbsBlockDevice {
         crate::types::LaunchTemplateEbsBlockDevice {
@@ -243,6 +267,7 @@ impl LaunchTemplateEbsBlockDeviceBuilder {
             throughput: self.throughput,
             volume_initialization_rate: self.volume_initialization_rate,
             ebs_card_index: self.ebs_card_index,
+            multi_availability_zone_configuration: self.multi_availability_zone_configuration,
         }
     }
 }

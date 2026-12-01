@@ -81,6 +81,39 @@ static UPDATEKNOWLEDGEBASEINPUT_MEMBER_METADATA_CONFIGURATIONS: ::aws_smithy_sch
     6,
 )
 .with_list_member(&UPDATEKNOWLEDGEBASEINPUT_MEMBER_METADATA_CONFIGURATIONS_MEMBER);
+static UPDATEKNOWLEDGEBASEINPUT_MEMBER_USER_CONTEXT_MODE_FOR_RETRIEVAL: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.bedrockagent.synthetic#UpdateKnowledgeBaseInput$userContextModeForRetrieval",
+            "com.amazonaws.bedrockagent.synthetic",
+            "UpdateKnowledgeBaseInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "userContextModeForRetrieval",
+        7,
+    );
+static UPDATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.bedrockagent#TrustedIdentitySources$member",
+            "com.amazonaws.bedrockagent",
+            "TrustedIdentitySources",
+        ),
+        ::aws_smithy_schema::ShapeType::Union,
+        "member",
+        0,
+    );
+static UPDATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.bedrockagent.synthetic#UpdateKnowledgeBaseInput$trustedIdentitySources",
+        "com.amazonaws.bedrockagent.synthetic",
+        "UpdateKnowledgeBaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "trustedIdentitySources",
+    8,
+)
+.with_list_member(&UPDATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES_MEMBER);
 static UPDATEKNOWLEDGEBASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.bedrockagent.synthetic#UpdateKnowledgeBaseInput",
@@ -96,6 +129,8 @@ static UPDATEKNOWLEDGEBASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
         &UPDATEKNOWLEDGEBASEINPUT_MEMBER_KNOWLEDGE_BASE_CONFIGURATION,
         &UPDATEKNOWLEDGEBASEINPUT_MEMBER_STORAGE_CONFIGURATION,
         &UPDATEKNOWLEDGEBASEINPUT_MEMBER_METADATA_CONFIGURATIONS,
+        &UPDATEKNOWLEDGEBASEINPUT_MEMBER_USER_CONTEXT_MODE_FOR_RETRIEVAL,
+        &UPDATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -143,6 +178,20 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_struct(crate::types::MetadataConfiguration::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.user_context_mode_for_retrieval {
+            ser.write_string(&UPDATEKNOWLEDGEBASEINPUT_MEMBER_USER_CONTEXT_MODE_FOR_RETRIEVAL, val.as_str())?;
+        }
+        if let Some(ref val) = self.trusted_identity_sources {
+            ser.write_list(
+                &UPDATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::TrustedIdentitySource::SCHEMA, item)?;
                     }
                     Ok(())
                 },
@@ -215,6 +264,28 @@ impl crate::operation::update_knowledge_base::builders::UpdateKnowledgeBaseInput
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
                                 container.push(crate::types::MetadataConfiguration::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.user_context_mode_for_retrieval =
+                            Some(crate::types::UserContextModeForRetrieval::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.trusted_identity_sources = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::TrustedIdentitySource::deserialize(deser)?);
                                 Ok(())
                             })?;
                             container

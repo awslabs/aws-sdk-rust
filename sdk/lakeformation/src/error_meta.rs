@@ -15,6 +15,10 @@ pub enum Error {
     EntityNotFoundException(crate::types::error::EntityNotFoundException),
     /// <p>Contains details about an error where the query request expired.</p>
     ExpiredException(crate::types::error::ExpiredException),
+    /// <p>A generic exception encapsulating exceptions from the federation source that are not actionable by query engines.</p>
+    FederationSourceException(crate::types::error::FederationSourceException),
+    /// <p>The federation source failed. This failure might be temporary. Retry the request.</p>
+    FederationSourceRetryableException(crate::types::error::FederationSourceRetryableException),
     /// <p>An encryption operation failed.</p>
     GlueEncryptionException(crate::types::error::GlueEncryptionException),
     /// <p>An internal service error occurred.</p>
@@ -59,6 +63,8 @@ impl ::std::fmt::Display for Error {
             Error::ConflictException(inner) => inner.fmt(f),
             Error::EntityNotFoundException(inner) => inner.fmt(f),
             Error::ExpiredException(inner) => inner.fmt(f),
+            Error::FederationSourceException(inner) => inner.fmt(f),
+            Error::FederationSourceRetryableException(inner) => inner.fmt(f),
             Error::GlueEncryptionException(inner) => inner.fmt(f),
             Error::InternalServiceException(inner) => inner.fmt(f),
             Error::InvalidInputException(inner) => inner.fmt(f),
@@ -99,6 +105,8 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::ConflictException(inner) => inner.meta(),
             Self::EntityNotFoundException(inner) => inner.meta(),
             Self::ExpiredException(inner) => inner.meta(),
+            Self::FederationSourceException(inner) => inner.meta(),
+            Self::FederationSourceRetryableException(inner) => inner.meta(),
             Self::GlueEncryptionException(inner) => inner.meta(),
             Self::InternalServiceException(inner) => inner.meta(),
             Self::InvalidInputException(inner) => inner.meta(),
@@ -148,6 +156,37 @@ impl From<crate::operation::add_lf_tags_to_resource::AddLFTagsToResourceError> f
                 Error::OperationTimeoutException(inner)
             }
             crate::operation::add_lf_tags_to_resource::AddLFTagsToResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::analyze_access::AnalyzeAccessError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::analyze_access::AnalyzeAccessError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::analyze_access::AnalyzeAccessError> for Error {
+    fn from(err: crate::operation::analyze_access::AnalyzeAccessError) -> Self {
+        match err {
+            crate::operation::analyze_access::AnalyzeAccessError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::analyze_access::AnalyzeAccessError::EntityNotFoundException(inner) => Error::EntityNotFoundException(inner),
+            crate::operation::analyze_access::AnalyzeAccessError::FederationSourceException(inner) => Error::FederationSourceException(inner),
+            crate::operation::analyze_access::AnalyzeAccessError::FederationSourceRetryableException(inner) => {
+                Error::FederationSourceRetryableException(inner)
+            }
+            crate::operation::analyze_access::AnalyzeAccessError::GlueEncryptionException(inner) => Error::GlueEncryptionException(inner),
+            crate::operation::analyze_access::AnalyzeAccessError::InternalServiceException(inner) => Error::InternalServiceException(inner),
+            crate::operation::analyze_access::AnalyzeAccessError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::analyze_access::AnalyzeAccessError::OperationTimeoutException(inner) => Error::OperationTimeoutException(inner),
+            crate::operation::analyze_access::AnalyzeAccessError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2530,6 +2569,8 @@ impl ::std::error::Error for Error {
             Error::ConflictException(inner) => inner.source(),
             Error::EntityNotFoundException(inner) => inner.source(),
             Error::ExpiredException(inner) => inner.source(),
+            Error::FederationSourceException(inner) => inner.source(),
+            Error::FederationSourceRetryableException(inner) => inner.source(),
             Error::GlueEncryptionException(inner) => inner.source(),
             Error::InternalServiceException(inner) => inner.source(),
             Error::InvalidInputException(inner) => inner.source(),
@@ -2556,6 +2597,8 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::ConflictException(e) => e.request_id(),
             Self::EntityNotFoundException(e) => e.request_id(),
             Self::ExpiredException(e) => e.request_id(),
+            Self::FederationSourceException(e) => e.request_id(),
+            Self::FederationSourceRetryableException(e) => e.request_id(),
             Self::GlueEncryptionException(e) => e.request_id(),
             Self::InternalServiceException(e) => e.request_id(),
             Self::InvalidInputException(e) => e.request_id(),

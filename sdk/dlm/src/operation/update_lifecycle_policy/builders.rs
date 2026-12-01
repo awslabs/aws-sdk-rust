@@ -207,17 +207,17 @@ impl UpdateLifecyclePolicyFluentBuilder {
     pub fn get_retain_interval(&self) -> &::std::option::Option<i32> {
         self.inner.get_retain_interval()
     }
-    /// <p><b>\[Default policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.</p>
     pub fn copy_tags(mut self, input: bool) -> Self {
         self.inner = self.inner.copy_tags(input);
         self
     }
-    /// <p><b>\[Default policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.</p>
     pub fn set_copy_tags(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_copy_tags(input);
         self
     }
-    /// <p><b>\[Default policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.</p>
     pub fn get_copy_tags(&self) -> &::std::option::Option<bool> {
         self.inner.get_copy_tags()
     }
@@ -268,30 +268,47 @@ impl UpdateLifecyclePolicyFluentBuilder {
     /// To override the contents of this collection use [`set_cross_region_copy_targets`](Self::set_cross_region_copy_targets).
     ///
     /// <p><b>\[Default policies only\]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
     pub fn cross_region_copy_targets(mut self, input: crate::types::CrossRegionCopyTarget) -> Self {
         self.inner = self.inner.cross_region_copy_targets(input);
         self
     }
     /// <p><b>\[Default policies only\]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
     pub fn set_cross_region_copy_targets(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CrossRegionCopyTarget>>) -> Self {
         self.inner = self.inner.set_cross_region_copy_targets(input);
         self
     }
     /// <p><b>\[Default policies only\]</b> Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Use <code>CrossRegionCopyConfiguration</code> instead.</p>
     pub fn get_cross_region_copy_targets(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CrossRegionCopyTarget>> {
         self.inner.get_cross_region_copy_targets()
     }
-    /// <p><b>\[Default policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Specifies a new <code>CrossRegionCopyConfiguration</code> for the policy. The value you specify replaces the existing <code>CrossRegionCopyConfiguration</code> on the policy. To stop creating cross-Region copies, specify an empty configuration (<code>{}</code>). To leave the existing configuration unchanged, omit this parameter.</p>
+    pub fn cross_region_copy_configuration(mut self, input: crate::types::CrossRegionCopyConfiguration) -> Self {
+        self.inner = self.inner.cross_region_copy_configuration(input);
+        self
+    }
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Specifies a new <code>CrossRegionCopyConfiguration</code> for the policy. The value you specify replaces the existing <code>CrossRegionCopyConfiguration</code> on the policy. To stop creating cross-Region copies, specify an empty configuration (<code>{}</code>). To leave the existing configuration unchanged, omit this parameter.</p>
+    pub fn set_cross_region_copy_configuration(mut self, input: ::std::option::Option<crate::types::CrossRegionCopyConfiguration>) -> Self {
+        self.inner = self.inner.set_cross_region_copy_configuration(input);
+        self
+    }
+    /// <p><b>\[MultiAvailabilityZone policies only\]</b> Specifies a new <code>CrossRegionCopyConfiguration</code> for the policy. The value you specify replaces the existing <code>CrossRegionCopyConfiguration</code> on the policy. To stop creating cross-Region copies, specify an empty configuration (<code>{}</code>). To leave the existing configuration unchanged, omit this parameter.</p>
+    pub fn get_cross_region_copy_configuration(&self) -> &::std::option::Option<crate::types::CrossRegionCopyConfiguration> {
+        self.inner.get_cross_region_copy_configuration()
+    }
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
     pub fn exclusions(mut self, input: crate::types::Exclusions) -> Self {
         self.inner = self.inner.exclusions(input);
         self
     }
-    /// <p><b>\[Default policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
     pub fn set_exclusions(mut self, input: ::std::option::Option<crate::types::Exclusions>) -> Self {
         self.inner = self.inner.set_exclusions(input);
         self
     }
-    /// <p><b>\[Default policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
+    /// <p><b>\[Default and MultiAvailabilityZone policies only\]</b> Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.</p>
     pub fn get_exclusions(&self) -> &::std::option::Option<crate::types::Exclusions> {
         self.inner.get_exclusions()
     }

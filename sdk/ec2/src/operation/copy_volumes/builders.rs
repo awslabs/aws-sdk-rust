@@ -122,15 +122,19 @@ impl CopyVolumesFluentBuilder {
     pub fn get_source_volume_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_source_volume_id()
     }
-    /// <p>The number of I/O operations per second (IOPS) to provision for the volume copy. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized.</p>
+    /// <p>The number of I/O operations per second (IOPS) to provision for the volume copy. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized.</p>
     /// <p>Valid ranges:</p>
     /// <ul>
     /// <li>
     /// <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p></li>
     /// <li>
+    /// <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code></p></li>
+    /// <li>
     /// <p>io1: <code>100 - 64,000</code> IOPS</p></li>
     /// <li>
     /// <p>io2: <code>100 - 256,000</code> IOPS</p></li>
+    /// <li>
+    /// <p>io2a: <code>100 - 256,000</code> IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
@@ -138,15 +142,19 @@ impl CopyVolumesFluentBuilder {
         self.inner = self.inner.iops(input);
         self
     }
-    /// <p>The number of I/O operations per second (IOPS) to provision for the volume copy. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized.</p>
+    /// <p>The number of I/O operations per second (IOPS) to provision for the volume copy. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized.</p>
     /// <p>Valid ranges:</p>
     /// <ul>
     /// <li>
     /// <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p></li>
     /// <li>
+    /// <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code></p></li>
+    /// <li>
     /// <p>io1: <code>100 - 64,000</code> IOPS</p></li>
     /// <li>
     /// <p>io2: <code>100 - 256,000</code> IOPS</p></li>
+    /// <li>
+    /// <p>io2a: <code>100 - 256,000</code> IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
@@ -154,15 +162,19 @@ impl CopyVolumesFluentBuilder {
         self.inner = self.inner.set_iops(input);
         self
     }
-    /// <p>The number of I/O operations per second (IOPS) to provision for the volume copy. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized.</p>
+    /// <p>The number of I/O operations per second (IOPS) to provision for the volume copy. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types. Full provisioned IOPS performance can be achieved only once the volume copy is fully initialized.</p>
     /// <p>Valid ranges:</p>
     /// <ul>
     /// <li>
     /// <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p></li>
     /// <li>
+    /// <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code></p></li>
+    /// <li>
     /// <p>io1: <code>100 - 64,000</code> IOPS</p></li>
     /// <li>
     /// <p>io2: <code>100 - 256,000</code> IOPS</p></li>
+    /// <li>
+    /// <p>io2a: <code>100 - 256,000</code> IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
@@ -177,9 +189,13 @@ impl CopyVolumesFluentBuilder {
     /// <li>
     /// <p>gp3: <code>65,536</code> GiB</p></li>
     /// <li>
+    /// <p>gp3a: <code>65,536</code> GiB</p></li>
+    /// <li>
     /// <p>io1: <code>16,384</code> GiB</p></li>
     /// <li>
     /// <p>io2: <code>65,536</code> GiB</p></li>
+    /// <li>
+    /// <p>io2a: <code>65,536</code> GiB</p></li>
     /// <li>
     /// <p>st1 and sc1: <code>16,384</code> GiB</p></li>
     /// <li>
@@ -197,9 +213,13 @@ impl CopyVolumesFluentBuilder {
     /// <li>
     /// <p>gp3: <code>65,536</code> GiB</p></li>
     /// <li>
+    /// <p>gp3a: <code>65,536</code> GiB</p></li>
+    /// <li>
     /// <p>io1: <code>16,384</code> GiB</p></li>
     /// <li>
     /// <p>io2: <code>65,536</code> GiB</p></li>
+    /// <li>
+    /// <p>io2a: <code>65,536</code> GiB</p></li>
     /// <li>
     /// <p>st1 and sc1: <code>16,384</code> GiB</p></li>
     /// <li>
@@ -217,9 +237,13 @@ impl CopyVolumesFluentBuilder {
     /// <li>
     /// <p>gp3: <code>65,536</code> GiB</p></li>
     /// <li>
+    /// <p>gp3a: <code>65,536</code> GiB</p></li>
+    /// <li>
     /// <p>io1: <code>16,384</code> GiB</p></li>
     /// <li>
     /// <p>io2: <code>65,536</code> GiB</p></li>
+    /// <li>
+    /// <p>io2a: <code>65,536</code> GiB</p></li>
     /// <li>
     /// <p>st1 and sc1: <code>16,384</code> GiB</p></li>
     /// <li>
@@ -275,35 +299,35 @@ impl CopyVolumesFluentBuilder {
     pub fn get_tag_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>> {
         self.inner.get_tag_specifications()
     }
-    /// <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a>.</p>
+    /// <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a>.</p>
     pub fn multi_attach_enabled(mut self, input: bool) -> Self {
         self.inner = self.inner.multi_attach_enabled(input);
         self
     }
-    /// <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a>.</p>
+    /// <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a>.</p>
     pub fn set_multi_attach_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_multi_attach_enabled(input);
         self
     }
-    /// <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a>.</p>
+    /// <p>Indicates whether to enable Amazon EBS Multi-Attach for the volume copy. If you enable Multi-Attach, you can attach the volume to up to 16 Nitro instances in the same Availability Zone simultaneously. Supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a>.</p>
     pub fn get_multi_attach_enabled(&self) -> &::std::option::Option<bool> {
         self.inner.get_multi_attach_enabled()
     }
-    /// <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.</p>
+    /// <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.</p>
     /// <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
     /// <p></p>
     pub fn throughput(mut self, input: i32) -> Self {
         self.inner = self.inner.throughput(input);
         self
     }
-    /// <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.</p>
+    /// <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.</p>
     /// <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
     /// <p></p>
     pub fn set_throughput(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_throughput(input);
         self
     }
-    /// <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.</p>
+    /// <p>The throughput to provision for the volume copy, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types. Full provisioned throughput performance can be achieved only once the volume copy is fully initialized.</p>
     /// <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
     /// <p></p>
     pub fn get_throughput(&self) -> &::std::option::Option<i32> {

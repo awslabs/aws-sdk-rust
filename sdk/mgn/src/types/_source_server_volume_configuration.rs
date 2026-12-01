@@ -6,9 +6,9 @@
 pub struct SourceServerVolumeConfiguration {
     /// <p>EBS volume type.</p>
     pub volume_type: ::std::option::Option<crate::types::VolumeType>,
-    /// <p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>
+    /// <p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>
     pub iops: ::std::option::Option<i64>,
-    /// <p>Throughput in MiB/s, for gp3 volumes only.</p>
+    /// <p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>
     pub throughput: ::std::option::Option<i64>,
     /// <p>Provisioned rate for volume initialization, in MiB/s.</p>
     pub volume_initialization_rate: ::std::option::Option<i64>,
@@ -20,11 +20,11 @@ impl SourceServerVolumeConfiguration {
     pub fn volume_type(&self) -> ::std::option::Option<&crate::types::VolumeType> {
         self.volume_type.as_ref()
     }
-    /// <p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>
+    /// <p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>
     pub fn iops(&self) -> ::std::option::Option<i64> {
         self.iops
     }
-    /// <p>Throughput in MiB/s, for gp3 volumes only.</p>
+    /// <p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>
     pub fn throughput(&self) -> ::std::option::Option<i64> {
         self.throughput
     }
@@ -69,31 +69,31 @@ impl SourceServerVolumeConfigurationBuilder {
     pub fn get_volume_type(&self) -> &::std::option::Option<crate::types::VolumeType> {
         &self.volume_type
     }
-    /// <p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>
+    /// <p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>
     pub fn iops(mut self, input: i64) -> Self {
         self.iops = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>
+    /// <p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>
     pub fn set_iops(mut self, input: ::std::option::Option<i64>) -> Self {
         self.iops = input;
         self
     }
-    /// <p>Provisioned IOPS, for io1, io2 and gp3 volumes.</p>
+    /// <p>Provisioned IOPS, for io1, io2, io2a, gp3 and gp3a volumes.</p>
     pub fn get_iops(&self) -> &::std::option::Option<i64> {
         &self.iops
     }
-    /// <p>Throughput in MiB/s, for gp3 volumes only.</p>
+    /// <p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>
     pub fn throughput(mut self, input: i64) -> Self {
         self.throughput = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Throughput in MiB/s, for gp3 volumes only.</p>
+    /// <p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>
     pub fn set_throughput(mut self, input: ::std::option::Option<i64>) -> Self {
         self.throughput = input;
         self
     }
-    /// <p>Throughput in MiB/s, for gp3 volumes only.</p>
+    /// <p>Throughput in MiB/s, for gp3 and gp3a volumes only.</p>
     pub fn get_throughput(&self) -> &::std::option::Option<i64> {
         &self.throughput
     }

@@ -29,9 +29,11 @@ pub struct LifecyclePolicy {
     /// <li>
     /// <p><code>true</code> - the policy is a default policy.</p></li>
     /// <li>
-    /// <p><code>false</code> - the policy is a custom policy.</p></li>
+    /// <p><code>false</code> - the policy is a custom policy or a MultiAvailabilityZone policy.</p></li>
     /// </ul>
     pub default_policy: ::std::option::Option<bool>,
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub policy_class: ::std::option::Option<crate::types::PolicyClassValues>,
 }
 impl LifecyclePolicy {
     /// <p>The identifier of the lifecycle policy.</p>
@@ -79,10 +81,14 @@ impl LifecyclePolicy {
     /// <li>
     /// <p><code>true</code> - the policy is a default policy.</p></li>
     /// <li>
-    /// <p><code>false</code> - the policy is a custom policy.</p></li>
+    /// <p><code>false</code> - the policy is a custom policy or a MultiAvailabilityZone policy.</p></li>
     /// </ul>
     pub fn default_policy(&self) -> ::std::option::Option<bool> {
         self.default_policy
+    }
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub fn policy_class(&self) -> ::std::option::Option<&crate::types::PolicyClassValues> {
+        self.policy_class.as_ref()
     }
 }
 impl LifecyclePolicy {
@@ -107,6 +113,7 @@ pub struct LifecyclePolicyBuilder {
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) policy_arn: ::std::option::Option<::std::string::String>,
     pub(crate) default_policy: ::std::option::Option<bool>,
+    pub(crate) policy_class: ::std::option::Option<crate::types::PolicyClassValues>,
 }
 impl LifecyclePolicyBuilder {
     /// <p>The identifier of the lifecycle policy.</p>
@@ -260,7 +267,7 @@ impl LifecyclePolicyBuilder {
     /// <li>
     /// <p><code>true</code> - the policy is a default policy.</p></li>
     /// <li>
-    /// <p><code>false</code> - the policy is a custom policy.</p></li>
+    /// <p><code>false</code> - the policy is a custom policy or a MultiAvailabilityZone policy.</p></li>
     /// </ul>
     pub fn default_policy(mut self, input: bool) -> Self {
         self.default_policy = ::std::option::Option::Some(input);
@@ -271,7 +278,7 @@ impl LifecyclePolicyBuilder {
     /// <li>
     /// <p><code>true</code> - the policy is a default policy.</p></li>
     /// <li>
-    /// <p><code>false</code> - the policy is a custom policy.</p></li>
+    /// <p><code>false</code> - the policy is a custom policy or a MultiAvailabilityZone policy.</p></li>
     /// </ul>
     pub fn set_default_policy(mut self, input: ::std::option::Option<bool>) -> Self {
         self.default_policy = input;
@@ -282,10 +289,24 @@ impl LifecyclePolicyBuilder {
     /// <li>
     /// <p><code>true</code> - the policy is a default policy.</p></li>
     /// <li>
-    /// <p><code>false</code> - the policy is a custom policy.</p></li>
+    /// <p><code>false</code> - the policy is a custom policy or a MultiAvailabilityZone policy.</p></li>
     /// </ul>
     pub fn get_default_policy(&self) -> &::std::option::Option<bool> {
         &self.default_policy
+    }
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub fn policy_class(mut self, input: crate::types::PolicyClassValues) -> Self {
+        self.policy_class = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub fn set_policy_class(mut self, input: ::std::option::Option<crate::types::PolicyClassValues>) -> Self {
+        self.policy_class = input;
+        self
+    }
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub fn get_policy_class(&self) -> &::std::option::Option<crate::types::PolicyClassValues> {
+        &self.policy_class
     }
     /// Consumes the builder and constructs a [`LifecyclePolicy`](crate::types::LifecyclePolicy).
     pub fn build(self) -> crate::types::LifecyclePolicy {
@@ -301,6 +322,7 @@ impl LifecyclePolicyBuilder {
             tags: self.tags,
             policy_arn: self.policy_arn,
             default_policy: self.default_policy,
+            policy_class: self.policy_class,
         }
     }
 }

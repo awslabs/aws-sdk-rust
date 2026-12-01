@@ -4,13 +4,13 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct EventSource {
-    /// <p>The source of the event. Currently only managed CloudWatch Events rules are supported.</p>
+    /// <p>The source of the event. Currently only managed Amazon EventBridge (formerly known as Amazon CloudWatch) events are supported.</p>
     pub r#type: ::std::option::Option<crate::types::EventSourceValues>,
     /// <p>Information about the event.</p>
     pub parameters: ::std::option::Option<crate::types::EventParameters>,
 }
 impl EventSource {
-    /// <p>The source of the event. Currently only managed CloudWatch Events rules are supported.</p>
+    /// <p>The source of the event. Currently only managed Amazon EventBridge (formerly known as Amazon CloudWatch) events are supported.</p>
     pub fn r#type(&self) -> ::std::option::Option<&crate::types::EventSourceValues> {
         self.r#type.as_ref()
     }
@@ -34,18 +34,18 @@ pub struct EventSourceBuilder {
     pub(crate) parameters: ::std::option::Option<crate::types::EventParameters>,
 }
 impl EventSourceBuilder {
-    /// <p>The source of the event. Currently only managed CloudWatch Events rules are supported.</p>
+    /// <p>The source of the event. Currently only managed Amazon EventBridge (formerly known as Amazon CloudWatch) events are supported.</p>
     /// This field is required.
     pub fn r#type(mut self, input: crate::types::EventSourceValues) -> Self {
         self.r#type = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The source of the event. Currently only managed CloudWatch Events rules are supported.</p>
+    /// <p>The source of the event. Currently only managed Amazon EventBridge (formerly known as Amazon CloudWatch) events are supported.</p>
     pub fn set_type(mut self, input: ::std::option::Option<crate::types::EventSourceValues>) -> Self {
         self.r#type = input;
         self
     }
-    /// <p>The source of the event. Currently only managed CloudWatch Events rules are supported.</p>
+    /// <p>The source of the event. Currently only managed Amazon EventBridge (formerly known as Amazon CloudWatch) events are supported.</p>
     pub fn get_type(&self) -> &::std::option::Option<crate::types::EventSourceValues> {
         &self.r#type
     }

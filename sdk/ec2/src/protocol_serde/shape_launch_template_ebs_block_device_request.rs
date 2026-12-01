@@ -69,5 +69,12 @@ pub fn ser_launch_template_ebs_block_device_request(
             ::aws_smithy_types::Number::NegInt((*var_20).into()),
         );
     }
+    #[allow(unused_mut)]
+    let mut scope_21 = writer.prefix("MultiAvailabilityZoneConfiguration");
+    if let Some(var_22) = &input.multi_availability_zone_configuration {
+        crate::protocol_serde::shape_multi_availability_zone_volume_configuration_request::ser_multi_availability_zone_volume_configuration_request(
+            scope_21, var_22,
+        )?;
+    }
     Ok(())
 }

@@ -16,6 +16,7 @@
 ///     ReplicationConfigurationReplicatedDiskStagingDiskType::Gp2 => { /* ... */ },
 ///     ReplicationConfigurationReplicatedDiskStagingDiskType::Gp3 => { /* ... */ },
 ///     ReplicationConfigurationReplicatedDiskStagingDiskType::Io1 => { /* ... */ },
+///     ReplicationConfigurationReplicatedDiskStagingDiskType::Io2 => { /* ... */ },
 ///     ReplicationConfigurationReplicatedDiskStagingDiskType::Sc1 => { /* ... */ },
 ///     ReplicationConfigurationReplicatedDiskStagingDiskType::St1 => { /* ... */ },
 ///     ReplicationConfigurationReplicatedDiskStagingDiskType::Standard => { /* ... */ },
@@ -56,6 +57,8 @@ pub enum ReplicationConfigurationReplicatedDiskStagingDiskType {
     #[allow(missing_docs)] // documentation missing in model
     Io1,
     #[allow(missing_docs)] // documentation missing in model
+    Io2,
+    #[allow(missing_docs)] // documentation missing in model
     Sc1,
     #[allow(missing_docs)] // documentation missing in model
     St1,
@@ -72,6 +75,7 @@ impl ::std::convert::From<&str> for ReplicationConfigurationReplicatedDiskStagin
             "GP2" => ReplicationConfigurationReplicatedDiskStagingDiskType::Gp2,
             "GP3" => ReplicationConfigurationReplicatedDiskStagingDiskType::Gp3,
             "IO1" => ReplicationConfigurationReplicatedDiskStagingDiskType::Io1,
+            "IO2" => ReplicationConfigurationReplicatedDiskStagingDiskType::Io2,
             "SC1" => ReplicationConfigurationReplicatedDiskStagingDiskType::Sc1,
             "ST1" => ReplicationConfigurationReplicatedDiskStagingDiskType::St1,
             "STANDARD" => ReplicationConfigurationReplicatedDiskStagingDiskType::Standard,
@@ -96,6 +100,7 @@ impl ReplicationConfigurationReplicatedDiskStagingDiskType {
             ReplicationConfigurationReplicatedDiskStagingDiskType::Gp2 => "GP2",
             ReplicationConfigurationReplicatedDiskStagingDiskType::Gp3 => "GP3",
             ReplicationConfigurationReplicatedDiskStagingDiskType::Io1 => "IO1",
+            ReplicationConfigurationReplicatedDiskStagingDiskType::Io2 => "IO2",
             ReplicationConfigurationReplicatedDiskStagingDiskType::Sc1 => "SC1",
             ReplicationConfigurationReplicatedDiskStagingDiskType::St1 => "ST1",
             ReplicationConfigurationReplicatedDiskStagingDiskType::Standard => "STANDARD",
@@ -104,7 +109,7 @@ impl ReplicationConfigurationReplicatedDiskStagingDiskType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AUTO", "GP2", "GP3", "IO1", "SC1", "ST1", "STANDARD"]
+        &["AUTO", "GP2", "GP3", "IO1", "IO2", "SC1", "ST1", "STANDARD"]
     }
 }
 impl ::std::convert::AsRef<str> for ReplicationConfigurationReplicatedDiskStagingDiskType {
@@ -131,6 +136,7 @@ impl ::std::fmt::Display for ReplicationConfigurationReplicatedDiskStagingDiskTy
             ReplicationConfigurationReplicatedDiskStagingDiskType::Gp2 => write!(f, "GP2"),
             ReplicationConfigurationReplicatedDiskStagingDiskType::Gp3 => write!(f, "GP3"),
             ReplicationConfigurationReplicatedDiskStagingDiskType::Io1 => write!(f, "IO1"),
+            ReplicationConfigurationReplicatedDiskStagingDiskType::Io2 => write!(f, "IO2"),
             ReplicationConfigurationReplicatedDiskStagingDiskType::Sc1 => write!(f, "SC1"),
             ReplicationConfigurationReplicatedDiskStagingDiskType::St1 => write!(f, "ST1"),
             ReplicationConfigurationReplicatedDiskStagingDiskType::Standard => write!(f, "STANDARD"),

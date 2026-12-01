@@ -12,60 +12,69 @@ pub fn ser_create_lifecycle_policy_input_input(
             ::aws_smithy_types::Number::NegInt((*var_2).into()),
         );
     }
-    if let Some(var_3) = &input.cross_region_copy_targets {
-        let mut array_4 = object.key("CrossRegionCopyTargets").start_array();
-        for item_5 in var_3 {
+    if let Some(var_3) = &input.cross_region_copy_configuration {
+        #[allow(unused_mut)]
+        let mut object_4 = object.key("CrossRegionCopyConfiguration").start_object();
+        crate::protocol_serde::shape_cross_region_copy_configuration::ser_cross_region_copy_configuration(&mut object_4, var_3)?;
+        object_4.finish();
+    }
+    if let Some(var_5) = &input.cross_region_copy_targets {
+        let mut array_6 = object.key("CrossRegionCopyTargets").start_array();
+        for item_7 in var_5 {
             {
                 #[allow(unused_mut)]
-                let mut object_6 = array_4.value().start_object();
-                crate::protocol_serde::shape_cross_region_copy_target::ser_cross_region_copy_target(&mut object_6, item_5)?;
-                object_6.finish();
+                let mut object_8 = array_6.value().start_object();
+                crate::protocol_serde::shape_cross_region_copy_target::ser_cross_region_copy_target(&mut object_8, item_7)?;
+                object_8.finish();
             }
         }
-        array_4.finish();
+        array_6.finish();
     }
-    if let Some(var_7) = &input.default_policy {
-        object.key("DefaultPolicy").string(var_7.as_str());
+    if let Some(var_9) = &input.default_policy {
+        object.key("DefaultPolicy").string(var_9.as_str());
     }
-    if let Some(var_8) = &input.description {
-        object.key("Description").string(var_8.as_str());
+    if let Some(var_10) = &input.description {
+        object.key("Description").string(var_10.as_str());
     }
-    if let Some(var_9) = &input.exclusions {
+    if let Some(var_11) = &input.exclusions {
         #[allow(unused_mut)]
-        let mut object_10 = object.key("Exclusions").start_object();
-        crate::protocol_serde::shape_exclusions::ser_exclusions(&mut object_10, var_9)?;
-        object_10.finish();
+        let mut object_12 = object.key("Exclusions").start_object();
+        crate::protocol_serde::shape_exclusions::ser_exclusions(&mut object_12, var_11)?;
+        object_12.finish();
     }
-    if let Some(var_11) = &input.execution_role_arn {
-        object.key("ExecutionRoleArn").string(var_11.as_str());
+    if let Some(var_13) = &input.execution_role_arn {
+        object.key("ExecutionRoleArn").string(var_13.as_str());
     }
-    if let Some(var_12) = &input.extend_deletion {
-        object.key("ExtendDeletion").boolean(*var_12);
+    if let Some(var_14) = &input.extend_deletion {
+        object.key("ExtendDeletion").boolean(*var_14);
     }
-    if let Some(var_13) = &input.policy_details {
+    if let Some(var_15) = &input.policy_class {
+        object.key("PolicyClass").string(var_15.as_str());
+    }
+    if let Some(var_16) = &input.policy_details {
         #[allow(unused_mut)]
-        let mut object_14 = object.key("PolicyDetails").start_object();
-        crate::protocol_serde::shape_policy_details::ser_policy_details(&mut object_14, var_13)?;
-        object_14.finish();
+        let mut object_17 = object.key("PolicyDetails").start_object();
+        crate::protocol_serde::shape_policy_details::ser_policy_details(&mut object_17, var_16)?;
+        object_17.finish();
     }
-    if let Some(var_15) = &input.retain_interval {
+    if let Some(var_18) = &input.retain_interval {
         object.key("RetainInterval").number(
             #[allow(clippy::useless_conversion)]
-            ::aws_smithy_types::Number::NegInt((*var_15).into()),
+            ::aws_smithy_types::Number::NegInt((*var_18).into()),
         );
     }
-    if let Some(var_16) = &input.state {
-        object.key("State").string(var_16.as_str());
+    if let Some(var_19) = &input.state {
+        object.key("State").string(var_19.as_str());
     }
-    if let Some(var_17) = &input.tags {
+    if let Some(var_20) = &input.tags {
         #[allow(unused_mut)]
-        let mut object_18 = object.key("Tags").start_object();
-        for (key_19, value_20) in var_17 {
+        let mut object_21 = object.key("Tags").start_object();
+        for (key_22, value_23) in var_20 {
             {
-                object_18.key(key_19.as_str()).string(value_20.as_str());
+                object_21.key(key_22.as_str()).string(value_23.as_str());
             }
         }
-        object_18.finish();
+        object_21.finish();
     }
     Ok(())
 }

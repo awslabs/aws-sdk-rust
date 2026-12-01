@@ -105,14 +105,20 @@ pub fn ser_policy_details(
         }
         array_30.finish();
     }
-    if let Some(var_33) = &input.extend_deletion {
-        object.key("ExtendDeletion").boolean(*var_33);
-    }
-    if let Some(var_34) = &input.exclusions {
+    if let Some(var_33) = &input.cross_region_copy_configuration {
         #[allow(unused_mut)]
-        let mut object_35 = object.key("Exclusions").start_object();
-        crate::protocol_serde::shape_exclusions::ser_exclusions(&mut object_35, var_34)?;
-        object_35.finish();
+        let mut object_34 = object.key("CrossRegionCopyConfiguration").start_object();
+        crate::protocol_serde::shape_cross_region_copy_configuration::ser_cross_region_copy_configuration(&mut object_34, var_33)?;
+        object_34.finish();
+    }
+    if let Some(var_35) = &input.extend_deletion {
+        object.key("ExtendDeletion").boolean(*var_35);
+    }
+    if let Some(var_36) = &input.exclusions {
+        #[allow(unused_mut)]
+        let mut object_37 = object.key("Exclusions").start_object();
+        crate::protocol_serde::shape_exclusions::ser_exclusions(&mut object_37, var_36)?;
+        object_37.finish();
     }
     Ok(())
 }
@@ -212,6 +218,15 @@ where
                         "CrossRegionCopyTargets" => {
                             builder = builder.set_cross_region_copy_targets(
                                 crate::protocol_serde::shape_cross_region_copy_target_list::de_cross_region_copy_target_list(
+                                    tokens,
+                                    _value,
+                                    depth + 1,
+                                )?,
+                            );
+                        }
+                        "CrossRegionCopyConfiguration" => {
+                            builder = builder.set_cross_region_copy_configuration(
+                                crate::protocol_serde::shape_cross_region_copy_configuration::de_cross_region_copy_configuration(
                                     tokens,
                                     _value,
                                     depth + 1,

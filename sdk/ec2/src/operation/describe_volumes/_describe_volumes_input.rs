@@ -56,7 +56,7 @@ pub struct DescribeVolumesInput {
     /// <li>
     /// <p><code>volume-id</code> - The volume ID.</p></li>
     /// <li>
-    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
+    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
     /// </ul>
     pub filters: ::std::option::Option<::std::vec::Vec<crate::types::Filter>>,
     /// <p>The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.</p>
@@ -126,7 +126,7 @@ impl DescribeVolumesInput {
     /// <li>
     /// <p><code>volume-id</code> - The volume ID.</p></li>
     /// <li>
-    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
+    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
     /// </ul>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.filters.is_none()`.
@@ -260,7 +260,7 @@ impl DescribeVolumesInputBuilder {
     /// <li>
     /// <p><code>volume-id</code> - The volume ID.</p></li>
     /// <li>
-    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
+    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
     /// </ul>
     pub fn filters(mut self, input: crate::types::Filter) -> Self {
         let mut v = self.filters.unwrap_or_default();
@@ -315,7 +315,7 @@ impl DescribeVolumesInputBuilder {
     /// <li>
     /// <p><code>volume-id</code> - The volume ID.</p></li>
     /// <li>
-    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
+    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
     /// </ul>
     pub fn set_filters(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Filter>>) -> Self {
         self.filters = input;
@@ -368,7 +368,7 @@ impl DescribeVolumesInputBuilder {
     /// <li>
     /// <p><code>volume-id</code> - The volume ID.</p></li>
     /// <li>
-    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>io1</code> | <code>io2</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
+    /// <p><code>volume-type</code> - The Amazon EBS volume type (<code>gp2</code> | <code>gp3</code> | <code>gp3a</code> | <code>io1</code> | <code>io2</code> | <code>io2a</code> | <code>st1</code> | <code>sc1</code>| <code>standard</code>)</p></li>
     /// </ul>
     pub fn get_filters(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Filter>> {
         &self.filters

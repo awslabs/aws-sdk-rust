@@ -67,6 +67,8 @@ pub use crate::types::_verified_access_trust_provider::VerifiedAccessTrustProvid
 
 pub use crate::types::_verified_access_instance::VerifiedAccessInstance;
 
+pub use crate::types::_trim_state::TrimState;
+
 pub use crate::types::_volume_attachment_state::VolumeAttachmentState;
 
 pub use crate::types::_vpc_attachment::VpcAttachment;
@@ -479,7 +481,13 @@ pub use crate::types::_virtual_edge_network_route_server_peer_endpoint::VirtualE
 
 pub use crate::types::_virtual_edge_network_route_server_peer::VirtualEdgeNetworkRouteServerPeer;
 
+pub use crate::types::_multi_availability_zone_volume_configuration_request::MultiAvailabilityZoneVolumeConfigurationRequest;
+
+pub use crate::types::_trim_on_attach::TrimOnAttach;
+
 pub use crate::types::_operator_response::OperatorResponse;
+
+pub use crate::types::_multi_availability_zone_volume_configuration::MultiAvailabilityZoneVolumeConfiguration;
 
 pub use crate::types::_volume_state::VolumeState;
 
@@ -816,6 +824,8 @@ pub use crate::types::_modify_verified_access_trust_provider_oidc_options::Modif
 pub use crate::types::_modify_verified_access_trust_provider_device_options::ModifyVerifiedAccessTrustProviderDeviceOptions;
 
 pub use crate::types::_modify_verified_access_native_application_oidc_options::ModifyVerifiedAccessNativeApplicationOidcOptions;
+
+pub use crate::types::_multi_availability_zone_volume_configuration_modify_request::MultiAvailabilityZoneVolumeConfigurationModifyRequest;
 
 pub use crate::types::_volume_modification::VolumeModification;
 
@@ -1429,6 +1439,8 @@ pub use crate::types::_virtual_edge_network_route_server_peer_bgp_options::Virtu
 
 pub use crate::types::_virtual_edge_network_route_server_peer_state::VirtualEdgeNetworkRouteServerPeerState;
 
+pub use crate::types::_multi_az_configuration_type::MultiAzConfigurationType;
+
 pub use crate::types::_volume_attachment::VolumeAttachment;
 
 pub use crate::types::_vpc_block_public_access_exclusion_state::VpcBlockPublicAccessExclusionState;
@@ -1710,6 +1722,8 @@ pub use crate::types::_enable_fast_snapshot_restore_error_item::EnableFastSnapsh
 pub use crate::types::_client_certificate_revocation_list_status_code::ClientCertificateRevocationListStatusCode;
 
 pub use crate::types::_verified_access_instance_open_vpn_client_configuration::VerifiedAccessInstanceOpenVpnClientConfiguration;
+
+pub use crate::types::_volume_failover_info::VolumeFailoverInfo;
 
 pub use crate::types::_vpn_tunnel_provisioning_status::VpnTunnelProvisioningStatus;
 
@@ -2199,6 +2213,10 @@ pub use crate::types::_virtual_edge_network_gateway_route_table_association_rout
 
 pub use crate::types::_virtual_edge_network_route_server_peer_bfd_configuration::VirtualEdgeNetworkRouteServerPeerBfdConfiguration;
 
+pub use crate::types::_standby_volume_availability_zone_request::StandbyVolumeAvailabilityZoneRequest;
+
+pub use crate::types::_standby_volume_availability_zone::StandbyVolumeAvailabilityZone;
+
 pub use crate::types::_vpc_encryption_control_exclusion::VpcEncryptionControlExclusion;
 
 pub use crate::types::_security_group_identifier::SecurityGroupIdentifier;
@@ -2436,6 +2454,8 @@ pub use crate::types::_virtual_edge_network_gateway_route_filtered_reason::Virtu
 pub use crate::types::_volume_status_info::VolumeStatusInfo;
 
 pub use crate::types::_initialization_status_details::InitializationStatusDetails;
+
+pub use crate::types::_multi_availability_zone_status_details::MultiAvailabilityZoneStatusDetails;
 
 pub use crate::types::_principal_type::PrincipalType;
 
@@ -2827,6 +2847,10 @@ pub use crate::types::_volume_status_attachment_status::VolumeStatusAttachmentSt
 
 pub use crate::types::_initialization_type::InitializationType;
 
+pub use crate::types::_replication_data_state::ReplicationDataState;
+
+pub use crate::types::_failover_readiness::FailoverReadiness;
+
 pub use crate::types::_private_dns_details::PrivateDnsDetails;
 
 pub use crate::types::_disable_fast_snapshot_restore_state_error_item::DisableFastSnapshotRestoreStateErrorItem;
@@ -2834,6 +2858,8 @@ pub use crate::types::_disable_fast_snapshot_restore_state_error_item::DisableFa
 pub use crate::types::_enable_fast_snapshot_restore_state_error_item::EnableFastSnapshotRestoreStateErrorItem;
 
 pub use crate::types::_verified_access_instance_open_vpn_client_configuration_route::VerifiedAccessInstanceOpenVpnClientConfigurationRoute;
+
+pub use crate::types::_failover_availability_zone::FailoverAvailabilityZone;
 
 pub use crate::types::_image_watermark_filter_response::ImageWatermarkFilterResponse;
 
@@ -3939,6 +3965,10 @@ mod _failed_capacity_reservation_fleet_cancellation_result;
 
 mod _failed_queued_purchase_deletion;
 
+mod _failover_availability_zone;
+
+mod _failover_readiness;
+
 mod _fast_launch_launch_template_specification_request;
 
 mod _fast_launch_launch_template_specification_response;
@@ -4939,6 +4969,16 @@ mod _move_status;
 
 mod _moving_address_status;
 
+mod _multi_availability_zone_status_details;
+
+mod _multi_availability_zone_volume_configuration;
+
+mod _multi_availability_zone_volume_configuration_modify_request;
+
+mod _multi_availability_zone_volume_configuration_request;
+
+mod _multi_az_configuration_type;
+
 mod _multicast_support_value;
 
 mod _multipath_resilience_mode;
@@ -5252,6 +5292,8 @@ mod _replace_root_volume_task;
 mod _replace_root_volume_task_state;
 
 mod _replacement_strategy;
+
+mod _replication_data_state;
 
 mod _report_instance_reason_codes;
 
@@ -5643,6 +5685,10 @@ mod _stale_ip_permission;
 
 mod _stale_security_group;
 
+mod _standby_volume_availability_zone;
+
+mod _standby_volume_availability_zone_request;
+
 mod _state;
 
 mod _state_reason;
@@ -5945,6 +5991,10 @@ mod _transit_gateway_vpc_attachment_options;
 
 mod _transport_protocol;
 
+mod _trim_on_attach;
+
+mod _trim_state;
+
 mod _trunk_interface_association;
 
 mod _trust_provider_type;
@@ -6144,6 +6194,8 @@ mod _volume_attachment_state;
 mod _volume_attribute_name;
 
 mod _volume_detail;
+
+mod _volume_failover_info;
 
 mod _volume_modification;
 

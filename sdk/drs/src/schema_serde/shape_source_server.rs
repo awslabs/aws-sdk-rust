@@ -104,6 +104,12 @@ static SOURCESERVER_MEMBER_AGENT_VERSION: ::aws_smithy_schema::Schema<'static> =
     "agentVersion",
     13,
 );
+static SOURCESERVER_MEMBER_MULTI_AZ_ENABLED_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.drs#SourceServer$multiAzEnabledType", "com.amazonaws.drs", "SourceServer"),
+    ::aws_smithy_schema::ShapeType::String,
+    "multiAzEnabledType",
+    14,
+);
 static SOURCESERVER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.drs#SourceServer", "com.amazonaws.drs", "SourceServer"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -122,6 +128,7 @@ static SOURCESERVER_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &SOURCESERVER_MEMBER_REVERSED_DIRECTION_SOURCE_SERVER_ARN,
         &SOURCESERVER_MEMBER_SOURCE_NETWORK_ID,
         &SOURCESERVER_MEMBER_AGENT_VERSION,
+        &SOURCESERVER_MEMBER_MULTI_AZ_ENABLED_TYPE,
     ],
 );
 impl crate::types::SourceServer {
@@ -185,6 +192,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::SourceServ
         }
         if let Some(ref val) = self.agent_version {
             ser.write_string(&SOURCESERVER_MEMBER_AGENT_VERSION, val)?;
+        }
+        if let Some(ref val) = self.multi_az_enabled_type {
+            ser.write_string(&SOURCESERVER_MEMBER_MULTI_AZ_ENABLED_TYPE, val.as_str())?;
         }
         Ok(())
     }
@@ -299,6 +309,13 @@ impl crate::types::builders::SourceServerBuilder {
                         deser.read_null()?;
                     } else {
                         self.agent_version = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(14) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.multi_az_enabled_type = Some(crate::types::MultiAzEnabledType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

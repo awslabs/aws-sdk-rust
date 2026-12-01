@@ -75,6 +75,8 @@ pub use crate::types::_source_cloud_properties::SourceCloudProperties;
 
 pub use crate::types::_replication_direction::ReplicationDirection;
 
+pub use crate::types::_multi_az_enabled_type::MultiAzEnabledType;
+
 pub use crate::types::_launch_into_instance_properties::LaunchIntoInstanceProperties;
 
 pub use crate::types::_error_detail::ErrorDetail;
@@ -354,6 +356,8 @@ mod _life_cycle_last_launch;
 mod _life_cycle_last_launch_initiated;
 
 mod _list_recovery_plan_execution_steps_filter;
+
+mod _multi_az_enabled_type;
 
 mod _network_interface;
 

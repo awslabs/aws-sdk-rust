@@ -15,6 +15,11 @@ pub struct CreateKnowledgeBaseInput {
     pub knowledge_base_configuration: ::std::option::Option<crate::types::KnowledgeBaseConfiguration>,
     /// <p>Contains details about the configuration of the vector database used for the knowledge base.</p>
     pub storage_configuration: ::std::option::Option<crate::types::StorageConfiguration>,
+    /// <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+    pub user_context_mode_for_retrieval: ::std::option::Option<crate::types::UserContextModeForRetrieval>,
+    /// <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p>
+    /// <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+    pub trusted_identity_sources: ::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>>,
     /// <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
@@ -43,6 +48,17 @@ impl CreateKnowledgeBaseInput {
     pub fn storage_configuration(&self) -> ::std::option::Option<&crate::types::StorageConfiguration> {
         self.storage_configuration.as_ref()
     }
+    /// <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+    pub fn user_context_mode_for_retrieval(&self) -> ::std::option::Option<&crate::types::UserContextModeForRetrieval> {
+        self.user_context_mode_for_retrieval.as_ref()
+    }
+    /// <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p>
+    /// <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.trusted_identity_sources.is_none()`.
+    pub fn trusted_identity_sources(&self) -> &[crate::types::TrustedIdentitySource] {
+        self.trusted_identity_sources.as_deref().unwrap_or_default()
+    }
     /// <p>Specify the key-value pairs for the tags that you want to attach to your knowledge base in this object.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
@@ -65,6 +81,8 @@ pub struct CreateKnowledgeBaseInputBuilder {
     pub(crate) role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) knowledge_base_configuration: ::std::option::Option<crate::types::KnowledgeBaseConfiguration>,
     pub(crate) storage_configuration: ::std::option::Option<crate::types::StorageConfiguration>,
+    pub(crate) user_context_mode_for_retrieval: ::std::option::Option<crate::types::UserContextModeForRetrieval>,
+    pub(crate) trusted_identity_sources: ::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
 impl CreateKnowledgeBaseInputBuilder {
@@ -155,6 +173,43 @@ impl CreateKnowledgeBaseInputBuilder {
     pub fn get_storage_configuration(&self) -> &::std::option::Option<crate::types::StorageConfiguration> {
         &self.storage_configuration
     }
+    /// <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+    pub fn user_context_mode_for_retrieval(mut self, input: crate::types::UserContextModeForRetrieval) -> Self {
+        self.user_context_mode_for_retrieval = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+    pub fn set_user_context_mode_for_retrieval(mut self, input: ::std::option::Option<crate::types::UserContextModeForRetrieval>) -> Self {
+        self.user_context_mode_for_retrieval = input;
+        self
+    }
+    /// <p>Specifies the end-user identity that you want the knowledge base to use to filter retrieval results by document access controls. If you don't specify a value, the knowledge base uses <code>API_INPUT_ONLY</code>.</p>
+    pub fn get_user_context_mode_for_retrieval(&self) -> &::std::option::Option<crate::types::UserContextModeForRetrieval> {
+        &self.user_context_mode_for_retrieval
+    }
+    /// Appends an item to `trusted_identity_sources`.
+    ///
+    /// To override the contents of this collection use [`set_trusted_identity_sources`](Self::set_trusted_identity_sources).
+    ///
+    /// <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p>
+    /// <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+    pub fn trusted_identity_sources(mut self, input: crate::types::TrustedIdentitySource) -> Self {
+        let mut v = self.trusted_identity_sources.unwrap_or_default();
+        v.push(input);
+        self.trusted_identity_sources = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p>
+    /// <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+    pub fn set_trusted_identity_sources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>>) -> Self {
+        self.trusted_identity_sources = input;
+        self
+    }
+    /// <p>Specifies up to 5 identity sources that you want the knowledge base to trust for identity-enhanced sessions. An identity source is an AWS IAM Identity Center identity store or an AWS Identity and Access Management (IAM) identity provider.</p>
+    /// <p>By default, the knowledge base trusts sessions from an identity store or identity provider in your account. Use this list to also trust identity sources in other accounts. The list applies only when <code>userContextModeForRetrieval</code> isn't <code>API_INPUT_ONLY</code>.</p>
+    pub fn get_trusted_identity_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TrustedIdentitySource>> {
+        &self.trusted_identity_sources
+    }
     /// Adds a key-value pair to `tags`.
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
@@ -187,6 +242,8 @@ impl CreateKnowledgeBaseInputBuilder {
             role_arn: self.role_arn,
             knowledge_base_configuration: self.knowledge_base_configuration,
             storage_configuration: self.storage_configuration,
+            user_context_mode_for_retrieval: self.user_context_mode_for_retrieval,
+            trusted_identity_sources: self.trusted_identity_sources,
             tags: self.tags,
         })
     }

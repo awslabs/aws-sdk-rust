@@ -43,6 +43,7 @@
 ///     ExportableVolumeField::RecommendationOptionsSavingsOpportunityPercentage => { /* ... */ },
 ///     ExportableVolumeField::RootVolume => { /* ... */ },
 ///     ExportableVolumeField::Tags => { /* ... */ },
+///     ExportableVolumeField::UtilizationMetricsVolumeConsumedBytesMaximum => { /* ... */ },
 ///     ExportableVolumeField::UtilizationMetricsVolumeIopsExceededMaximum => { /* ... */ },
 ///     ExportableVolumeField::UtilizationMetricsVolumeReadBytesPerSecondMaximum => { /* ... */ },
 ///     ExportableVolumeField::UtilizationMetricsVolumeReadOpsPerSecondMaximum => { /* ... */ },
@@ -141,6 +142,8 @@ pub enum ExportableVolumeField {
     #[allow(missing_docs)] // documentation missing in model
     Tags,
     #[allow(missing_docs)] // documentation missing in model
+    UtilizationMetricsVolumeConsumedBytesMaximum,
+    #[allow(missing_docs)] // documentation missing in model
     UtilizationMetricsVolumeIopsExceededMaximum,
     #[allow(missing_docs)] // documentation missing in model
     UtilizationMetricsVolumeReadBytesPerSecondMaximum,
@@ -204,6 +207,7 @@ impl ::std::convert::From<&str> for ExportableVolumeField {
             "RecommendationOptionsSavingsOpportunityPercentage" => ExportableVolumeField::RecommendationOptionsSavingsOpportunityPercentage,
             "RootVolume" => ExportableVolumeField::RootVolume,
             "Tags" => ExportableVolumeField::Tags,
+            "UtilizationMetricsVolumeConsumedBytesMaximum" => ExportableVolumeField::UtilizationMetricsVolumeConsumedBytesMaximum,
             "UtilizationMetricsVolumeIOPSExceededMaximum" => ExportableVolumeField::UtilizationMetricsVolumeIopsExceededMaximum,
             "UtilizationMetricsVolumeReadBytesPerSecondMaximum" => ExportableVolumeField::UtilizationMetricsVolumeReadBytesPerSecondMaximum,
             "UtilizationMetricsVolumeReadOpsPerSecondMaximum" => ExportableVolumeField::UtilizationMetricsVolumeReadOpsPerSecondMaximum,
@@ -269,6 +273,7 @@ impl ExportableVolumeField {
             ExportableVolumeField::RecommendationOptionsSavingsOpportunityPercentage => "RecommendationOptionsSavingsOpportunityPercentage",
             ExportableVolumeField::RootVolume => "RootVolume",
             ExportableVolumeField::Tags => "Tags",
+            ExportableVolumeField::UtilizationMetricsVolumeConsumedBytesMaximum => "UtilizationMetricsVolumeConsumedBytesMaximum",
             ExportableVolumeField::UtilizationMetricsVolumeIopsExceededMaximum => "UtilizationMetricsVolumeIOPSExceededMaximum",
             ExportableVolumeField::UtilizationMetricsVolumeReadBytesPerSecondMaximum => "UtilizationMetricsVolumeReadBytesPerSecondMaximum",
             ExportableVolumeField::UtilizationMetricsVolumeReadOpsPerSecondMaximum => "UtilizationMetricsVolumeReadOpsPerSecondMaximum",
@@ -313,6 +318,7 @@ impl ExportableVolumeField {
             "RecommendationOptionsSavingsOpportunityPercentage",
             "RootVolume",
             "Tags",
+            "UtilizationMetricsVolumeConsumedBytesMaximum",
             "UtilizationMetricsVolumeIOPSExceededMaximum",
             "UtilizationMetricsVolumeReadBytesPerSecondMaximum",
             "UtilizationMetricsVolumeReadOpsPerSecondMaximum",
@@ -396,6 +402,7 @@ impl ::std::fmt::Display for ExportableVolumeField {
             }
             ExportableVolumeField::RootVolume => write!(f, "RootVolume"),
             ExportableVolumeField::Tags => write!(f, "Tags"),
+            ExportableVolumeField::UtilizationMetricsVolumeConsumedBytesMaximum => write!(f, "UtilizationMetricsVolumeConsumedBytesMaximum"),
             ExportableVolumeField::UtilizationMetricsVolumeIopsExceededMaximum => write!(f, "UtilizationMetricsVolumeIOPSExceededMaximum"),
             ExportableVolumeField::UtilizationMetricsVolumeReadBytesPerSecondMaximum => {
                 write!(f, "UtilizationMetricsVolumeReadBytesPerSecondMaximum")

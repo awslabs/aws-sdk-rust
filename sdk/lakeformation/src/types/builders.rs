@@ -3,6 +3,8 @@ pub use crate::types::_resource::ResourceBuilder;
 
 pub use crate::types::_data_lake_principal::DataLakePrincipalBuilder;
 
+pub use crate::types::_access_decision::AccessDecisionBuilder;
+
 pub use crate::types::_condition::ConditionBuilder;
 
 pub use crate::types::_data_cells_filter::DataCellsFilterBuilder;
@@ -59,6 +61,10 @@ pub use crate::types::_lf_tag_pair::LfTagPairBuilder;
 
 pub use crate::types::_lf_tag_error::LfTagErrorBuilder;
 
+pub use crate::types::_context_attribute::ContextAttributeBuilder;
+
+pub use crate::types::_select_action_details::SelectActionDetailsBuilder;
+
 pub use crate::types::_batch_permissions_request_entry::BatchPermissionsRequestEntryBuilder;
 
 pub use crate::types::_batch_permissions_failure_entry::BatchPermissionsFailureEntryBuilder;
@@ -72,6 +78,8 @@ pub use crate::types::_lf_tag::LfTagBuilder;
 pub use crate::types::_column::ColumnBuilder;
 
 pub use crate::types::_virtual_object::VirtualObjectBuilder;
+
+pub use crate::types::_idp_settings::IdpSettingsBuilder;
 
 pub use crate::types::_principal_resource_permissions::PrincipalResourcePermissionsBuilder;
 
@@ -103,6 +111,10 @@ pub use crate::types::_user_defined_function_wildcard::UserDefinedFunctionWildca
 
 pub use crate::types::_error_detail::ErrorDetailBuilder;
 
+pub use crate::types::_access_contribution::AccessContributionBuilder;
+
+pub use crate::types::_rls_contribution::RlsContributionBuilder;
+
 pub use crate::types::_all_rows_wildcard::AllRowsWildcardBuilder;
 
 pub use crate::types::_principal_permissions::PrincipalPermissionsBuilder;
@@ -112,6 +124,8 @@ pub use crate::types::_details_map::DetailsMapBuilder;
 pub use crate::types::_add_object_input::AddObjectInputBuilder;
 
 pub use crate::types::_delete_object_input::DeleteObjectInputBuilder;
+
+pub use crate::types::_cell_filter::CellFilterBuilder;
 
 pub use crate::types::_table_object::TableObjectBuilder;
 

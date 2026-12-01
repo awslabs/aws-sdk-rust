@@ -13,6 +13,19 @@ pub struct VolumeAttachment {
     pub instance_owning_service: ::std::option::Option<::std::string::String>,
     /// <p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>
     pub ebs_card_index: ::std::option::Option<i32>,
+    /// <p>The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZone</code> (the active Availability Zone) and the standby Availability Zone in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub availability_zone: ::std::option::Option<::std::string::String>,
+    /// <p>The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZoneId</code> (the active Availability Zone) and the standby Availability Zone ID in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub availability_zone_id: ::std::option::Option<::std::string::String>,
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub trim_state: ::std::option::Option<crate::types::TrimState>,
     /// <p>The ID of the volume.</p>
     pub volume_id: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the instance.</p>
@@ -43,6 +56,25 @@ impl VolumeAttachment {
     /// <p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>
     pub fn ebs_card_index(&self) -> ::std::option::Option<i32> {
         self.ebs_card_index
+    }
+    /// <p>The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZone</code> (the active Availability Zone) and the standby Availability Zone in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub fn availability_zone(&self) -> ::std::option::Option<&str> {
+        self.availability_zone.as_deref()
+    }
+    /// <p>The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZoneId</code> (the active Availability Zone) and the standby Availability Zone ID in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub fn availability_zone_id(&self) -> ::std::option::Option<&str> {
+        self.availability_zone_id.as_deref()
+    }
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_state(&self) -> ::std::option::Option<&crate::types::TrimState> {
+        self.trim_state.as_ref()
     }
     /// <p>The ID of the volume.</p>
     pub fn volume_id(&self) -> ::std::option::Option<&str> {
@@ -82,6 +114,9 @@ pub struct VolumeAttachmentBuilder {
     pub(crate) associated_resource: ::std::option::Option<::std::string::String>,
     pub(crate) instance_owning_service: ::std::option::Option<::std::string::String>,
     pub(crate) ebs_card_index: ::std::option::Option<i32>,
+    pub(crate) availability_zone: ::std::option::Option<::std::string::String>,
+    pub(crate) availability_zone_id: ::std::option::Option<::std::string::String>,
+    pub(crate) trim_state: ::std::option::Option<crate::types::TrimState>,
     pub(crate) volume_id: ::std::option::Option<::std::string::String>,
     pub(crate) instance_id: ::std::option::Option<::std::string::String>,
     pub(crate) device: ::std::option::Option<::std::string::String>,
@@ -147,6 +182,69 @@ impl VolumeAttachmentBuilder {
     /// <p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>
     pub fn get_ebs_card_index(&self) -> &::std::option::Option<i32> {
         &self.ebs_card_index
+    }
+    /// <p>The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZone</code> (the active Availability Zone) and the standby Availability Zone in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub fn availability_zone(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.availability_zone = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZone</code> (the active Availability Zone) and the standby Availability Zone in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub fn set_availability_zone(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.availability_zone = input;
+        self
+    }
+    /// <p>The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZone</code> (the active Availability Zone) and the standby Availability Zone in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub fn get_availability_zone(&self) -> &::std::option::Option<::std::string::String> {
+        &self.availability_zone
+    }
+    /// <p>The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZoneId</code> (the active Availability Zone) and the standby Availability Zone ID in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub fn availability_zone_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.availability_zone_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZoneId</code> (the active Availability Zone) and the standby Availability Zone ID in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub fn set_availability_zone_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.availability_zone_id = input;
+        self
+    }
+    /// <p>The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's <code>AvailabilityZoneId</code> (the active Availability Zone) and the standby Availability Zone ID in its <code>MultiAvailabilityZoneConfiguration</code> to determine whether the instance is in the active or the standby Availability Zone.</p>
+    pub fn get_availability_zone_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.availability_zone_id
+    }
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_state(mut self, input: crate::types::TrimState) -> Self {
+        self.trim_state = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn set_trim_state(mut self, input: ::std::option::Option<crate::types::TrimState>) -> Self {
+        self.trim_state = input;
+        self
+    }
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn get_trim_state(&self) -> &::std::option::Option<crate::types::TrimState> {
+        &self.trim_state
     }
     /// <p>The ID of the volume.</p>
     pub fn volume_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -231,6 +329,9 @@ impl VolumeAttachmentBuilder {
             associated_resource: self.associated_resource,
             instance_owning_service: self.instance_owning_service,
             ebs_card_index: self.ebs_card_index,
+            availability_zone: self.availability_zone,
+            availability_zone_id: self.availability_zone_id,
+            trim_state: self.trim_state,
             volume_id: self.volume_id,
             instance_id: self.instance_id,
             device: self.device,

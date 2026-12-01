@@ -25,6 +25,8 @@ pub struct AssociateWebAclInput {
     /// <li>
     /// <p>For an Amplify application: <code>arn:<i>partition</i>:amplify:<i>region</i>:<i>account-id</i>:apps/<i>app-id</i> </code></p></li>
     /// <li>
+    /// <p>For an Amazon Web Services Amplify Gen 3 application: <code>arn:<i>partition</i>:amplifygen3:<i>region</i>:<i>account-id</i>:app/<i>app-name</i> </code></p></li>
+    /// <li>
     /// <p>For an Amazon Bedrock AgentCore Gateway: <code>arn:<i>partition</i>:bedrock-agentcore:<i>region</i>:<i>account-id</i>:gateway/<i>gateway-id</i> </code></p></li>
     /// </ul>
     pub resource_arn: ::std::option::Option<::std::string::String>,
@@ -53,6 +55,8 @@ impl AssociateWebAclInput {
     /// <p>For an Amazon Web Services Verified Access instance: <code>arn:<i>partition</i>:ec2:<i>region</i>:<i>account-id</i>:verified-access-instance/<i>instance-id</i> </code></p></li>
     /// <li>
     /// <p>For an Amplify application: <code>arn:<i>partition</i>:amplify:<i>region</i>:<i>account-id</i>:apps/<i>app-id</i> </code></p></li>
+    /// <li>
+    /// <p>For an Amazon Web Services Amplify Gen 3 application: <code>arn:<i>partition</i>:amplifygen3:<i>region</i>:<i>account-id</i>:app/<i>app-name</i> </code></p></li>
     /// <li>
     /// <p>For an Amazon Bedrock AgentCore Gateway: <code>arn:<i>partition</i>:bedrock-agentcore:<i>region</i>:<i>account-id</i>:gateway/<i>gateway-id</i> </code></p></li>
     /// </ul>
@@ -110,6 +114,8 @@ impl AssociateWebAclInputBuilder {
     /// <li>
     /// <p>For an Amplify application: <code>arn:<i>partition</i>:amplify:<i>region</i>:<i>account-id</i>:apps/<i>app-id</i> </code></p></li>
     /// <li>
+    /// <p>For an Amazon Web Services Amplify Gen 3 application: <code>arn:<i>partition</i>:amplifygen3:<i>region</i>:<i>account-id</i>:app/<i>app-name</i> </code></p></li>
+    /// <li>
     /// <p>For an Amazon Bedrock AgentCore Gateway: <code>arn:<i>partition</i>:bedrock-agentcore:<i>region</i>:<i>account-id</i>:gateway/<i>gateway-id</i> </code></p></li>
     /// </ul>
     /// This field is required.
@@ -137,6 +143,8 @@ impl AssociateWebAclInputBuilder {
     /// <li>
     /// <p>For an Amplify application: <code>arn:<i>partition</i>:amplify:<i>region</i>:<i>account-id</i>:apps/<i>app-id</i> </code></p></li>
     /// <li>
+    /// <p>For an Amazon Web Services Amplify Gen 3 application: <code>arn:<i>partition</i>:amplifygen3:<i>region</i>:<i>account-id</i>:app/<i>app-name</i> </code></p></li>
+    /// <li>
     /// <p>For an Amazon Bedrock AgentCore Gateway: <code>arn:<i>partition</i>:bedrock-agentcore:<i>region</i>:<i>account-id</i>:gateway/<i>gateway-id</i> </code></p></li>
     /// </ul>
     pub fn set_resource_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
@@ -162,6 +170,8 @@ impl AssociateWebAclInputBuilder {
     /// <p>For an Amazon Web Services Verified Access instance: <code>arn:<i>partition</i>:ec2:<i>region</i>:<i>account-id</i>:verified-access-instance/<i>instance-id</i> </code></p></li>
     /// <li>
     /// <p>For an Amplify application: <code>arn:<i>partition</i>:amplify:<i>region</i>:<i>account-id</i>:apps/<i>app-id</i> </code></p></li>
+    /// <li>
+    /// <p>For an Amazon Web Services Amplify Gen 3 application: <code>arn:<i>partition</i>:amplifygen3:<i>region</i>:<i>account-id</i>:app/<i>app-name</i> </code></p></li>
     /// <li>
     /// <p>For an Amazon Bedrock AgentCore Gateway: <code>arn:<i>partition</i>:bedrock-agentcore:<i>region</i>:<i>account-id</i>:gateway/<i>gateway-id</i> </code></p></li>
     /// </ul>

@@ -26,6 +26,8 @@ pub struct VolumeStatusItem {
     pub availability_zone_id: ::std::option::Option<::std::string::String>,
     /// <p>The service provider that manages the resource.</p>
     pub operator: ::std::option::Option<crate::types::OperatorResponse>,
+    /// <p>The status information related to the Multi-Availability Zone volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub multi_availability_zone_status_details: ::std::option::Option<crate::types::MultiAvailabilityZoneStatusDetails>,
 }
 impl VolumeStatusItem {
     /// <p>The details of the operation.</p>
@@ -76,6 +78,10 @@ impl VolumeStatusItem {
     pub fn operator(&self) -> ::std::option::Option<&crate::types::OperatorResponse> {
         self.operator.as_ref()
     }
+    /// <p>The status information related to the Multi-Availability Zone volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_status_details(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneStatusDetails> {
+        self.multi_availability_zone_status_details.as_ref()
+    }
 }
 impl VolumeStatusItem {
     /// Creates a new builder-style object to manufacture [`VolumeStatusItem`](crate::types::VolumeStatusItem).
@@ -98,6 +104,7 @@ pub struct VolumeStatusItemBuilder {
     pub(crate) initialization_status_details: ::std::option::Option<crate::types::InitializationStatusDetails>,
     pub(crate) availability_zone_id: ::std::option::Option<::std::string::String>,
     pub(crate) operator: ::std::option::Option<crate::types::OperatorResponse>,
+    pub(crate) multi_availability_zone_status_details: ::std::option::Option<crate::types::MultiAvailabilityZoneStatusDetails>,
 }
 impl VolumeStatusItemBuilder {
     /// Appends an item to `actions`.
@@ -264,6 +271,23 @@ impl VolumeStatusItemBuilder {
     pub fn get_operator(&self) -> &::std::option::Option<crate::types::OperatorResponse> {
         &self.operator
     }
+    /// <p>The status information related to the Multi-Availability Zone volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_status_details(mut self, input: crate::types::MultiAvailabilityZoneStatusDetails) -> Self {
+        self.multi_availability_zone_status_details = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The status information related to the Multi-Availability Zone volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn set_multi_availability_zone_status_details(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneStatusDetails>,
+    ) -> Self {
+        self.multi_availability_zone_status_details = input;
+        self
+    }
+    /// <p>The status information related to the Multi-Availability Zone volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn get_multi_availability_zone_status_details(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneStatusDetails> {
+        &self.multi_availability_zone_status_details
+    }
     /// Consumes the builder and constructs a [`VolumeStatusItem`](crate::types::VolumeStatusItem).
     pub fn build(self) -> crate::types::VolumeStatusItem {
         crate::types::VolumeStatusItem {
@@ -277,6 +301,7 @@ impl VolumeStatusItemBuilder {
             initialization_status_details: self.initialization_status_details,
             availability_zone_id: self.availability_zone_id,
             operator: self.operator,
+            multi_availability_zone_status_details: self.multi_availability_zone_status_details,
         }
     }
 }

@@ -4,6 +4,9 @@ pub use ::aws_types::request_id::RequestId;
 /// Types for the `AddLFTagsToResource` operation.
 pub mod add_lf_tags_to_resource;
 
+/// Types for the `AnalyzeAccess` operation.
+pub mod analyze_access;
+
 /// Types for the `AssumeDecoratedRoleWithSAML` operation.
 pub mod assume_decorated_role_with_saml;
 

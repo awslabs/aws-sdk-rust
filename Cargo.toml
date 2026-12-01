@@ -1,10 +1,10 @@
 [workspace]
 resolver = "2"
 exclude = [
-    "tests/webassembly-no-os",
-    "tests/telemetry",
     "tests/webassembly-wstd",
-    "tests/no-default-features"
+    "tests/no-default-features",
+    "tests/webassembly-no-os",
+    "tests/telemetry"
 ]
 members = [
     "sdk/abusesignal",
@@ -21,6 +21,7 @@ members = [
     "sdk/amp",
     "sdk/amplify",
     "sdk/amplifybackend",
+    "sdk/amplifygen3",
     "sdk/amplifyuibuilder",
     "sdk/apigateway",
     "sdk/apigatewaymanagement",

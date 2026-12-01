@@ -14,8 +14,10 @@
 /// match volumetype {
 ///     VolumeType::Gp2 => { /* ... */ },
 ///     VolumeType::Gp3 => { /* ... */ },
+///     VolumeType::Gp3a => { /* ... */ },
 ///     VolumeType::Io1 => { /* ... */ },
 ///     VolumeType::Io2 => { /* ... */ },
+///     VolumeType::Io2a => { /* ... */ },
 ///     VolumeType::Sc1 => { /* ... */ },
 ///     VolumeType::St1 => { /* ... */ },
 ///     VolumeType::Standard => { /* ... */ },
@@ -52,9 +54,13 @@ pub enum VolumeType {
     #[allow(missing_docs)] // documentation missing in model
     Gp3,
     #[allow(missing_docs)] // documentation missing in model
+    Gp3a,
+    #[allow(missing_docs)] // documentation missing in model
     Io1,
     #[allow(missing_docs)] // documentation missing in model
     Io2,
+    #[allow(missing_docs)] // documentation missing in model
+    Io2a,
     #[allow(missing_docs)] // documentation missing in model
     Sc1,
     #[allow(missing_docs)] // documentation missing in model
@@ -70,8 +76,10 @@ impl ::std::convert::From<&str> for VolumeType {
         match s {
             "gp2" => VolumeType::Gp2,
             "gp3" => VolumeType::Gp3,
+            "gp3a" => VolumeType::Gp3a,
             "io1" => VolumeType::Io1,
             "io2" => VolumeType::Io2,
+            "io2a" => VolumeType::Io2a,
             "sc1" => VolumeType::Sc1,
             "st1" => VolumeType::St1,
             "standard" => VolumeType::Standard,
@@ -92,8 +100,10 @@ impl VolumeType {
         match self {
             VolumeType::Gp2 => "gp2",
             VolumeType::Gp3 => "gp3",
+            VolumeType::Gp3a => "gp3a",
             VolumeType::Io1 => "io1",
             VolumeType::Io2 => "io2",
+            VolumeType::Io2a => "io2a",
             VolumeType::Sc1 => "sc1",
             VolumeType::St1 => "st1",
             VolumeType::Standard => "standard",
@@ -102,7 +112,7 @@ impl VolumeType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["gp2", "gp3", "io1", "io2", "sc1", "st1", "standard"]
+        &["gp2", "gp3", "gp3a", "io1", "io2", "io2a", "sc1", "st1", "standard"]
     }
 }
 impl ::std::convert::AsRef<str> for VolumeType {
@@ -127,8 +137,10 @@ impl ::std::fmt::Display for VolumeType {
         match self {
             VolumeType::Gp2 => write!(f, "gp2"),
             VolumeType::Gp3 => write!(f, "gp3"),
+            VolumeType::Gp3a => write!(f, "gp3a"),
             VolumeType::Io1 => write!(f, "io1"),
             VolumeType::Io2 => write!(f, "io2"),
+            VolumeType::Io2a => write!(f, "io2a"),
             VolumeType::Sc1 => write!(f, "sc1"),
             VolumeType::St1 => write!(f, "st1"),
             VolumeType::Standard => write!(f, "standard"),

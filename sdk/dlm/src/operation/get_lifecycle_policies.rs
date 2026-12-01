@@ -240,6 +240,11 @@ impl ::aws_smithy_runtime_api::client::ser_de::SerializeRequest for GetLifecycle
                         query.push_kv("defaultPolicyType", &::aws_smithy_http::query::fmt_string(inner_10.as_str()));
                     }
                 }
+                if let ::std::option::Option::Some(inner_11) = &_input.policy_class {
+                    {
+                        query.push_kv("policyClass", &::aws_smithy_http::query::fmt_string(inner_11.as_str()));
+                    }
+                }
                 ::std::result::Result::Ok(())
             }
             #[allow(clippy::unnecessary_wraps)]

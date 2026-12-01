@@ -246,4 +246,30 @@ impl GetLifecyclePoliciesFluentBuilder {
     pub fn get_default_policy_type(&self) -> &::std::option::Option<crate::types::DefaultPoliciesTypeValues> {
         self.inner.get_default_policy_type()
     }
+    /// <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p></li>
+    /// </ul>
+    pub fn policy_class(mut self, input: crate::types::PolicyClassValues) -> Self {
+        self.inner = self.inner.policy_class(input);
+        self
+    }
+    /// <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p></li>
+    /// </ul>
+    pub fn set_policy_class(mut self, input: ::std::option::Option<crate::types::PolicyClassValues>) -> Self {
+        self.inner = self.inner.set_policy_class(input);
+        self
+    }
+    /// <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p></li>
+    /// </ul>
+    pub fn get_policy_class(&self) -> &::std::option::Option<crate::types::PolicyClassValues> {
+        self.inner.get_policy_class()
+    }
 }

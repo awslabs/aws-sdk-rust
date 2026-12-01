@@ -162,7 +162,7 @@ impl DescribeVolumesModificationsFluentBuilder {
     /// <li>
     /// <p><code>original-size</code> - The original size of the volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>original-volume-type</code> - The original volume type of the volume (standard | io1 | io2 | gp2 | sc1 | st1).</p></li>
+    /// <p><code>original-volume-type</code> - The original volume type of the volume (standard | io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p></li>
     /// <li>
     /// <p><code>originalMultiAttachEnabled</code> - Indicates whether Multi-Attach support was enabled (true | false).</p></li>
     /// <li>
@@ -172,7 +172,7 @@ impl DescribeVolumesModificationsFluentBuilder {
     /// <li>
     /// <p><code>target-size</code> - The target size of the volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>target-volume-type</code> - The target volume type of the volume (standard | io1 | io2 | gp2 | sc1 | st1).</p></li>
+    /// <p><code>target-volume-type</code> - The target volume type of the volume (standard | io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p></li>
     /// <li>
     /// <p><code>targetMultiAttachEnabled</code> - Indicates whether Multi-Attach support is to be enabled (true | false).</p></li>
     /// <li>
@@ -191,7 +191,7 @@ impl DescribeVolumesModificationsFluentBuilder {
     /// <li>
     /// <p><code>original-size</code> - The original size of the volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>original-volume-type</code> - The original volume type of the volume (standard | io1 | io2 | gp2 | sc1 | st1).</p></li>
+    /// <p><code>original-volume-type</code> - The original volume type of the volume (standard | io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p></li>
     /// <li>
     /// <p><code>originalMultiAttachEnabled</code> - Indicates whether Multi-Attach support was enabled (true | false).</p></li>
     /// <li>
@@ -201,7 +201,7 @@ impl DescribeVolumesModificationsFluentBuilder {
     /// <li>
     /// <p><code>target-size</code> - The target size of the volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>target-volume-type</code> - The target volume type of the volume (standard | io1 | io2 | gp2 | sc1 | st1).</p></li>
+    /// <p><code>target-volume-type</code> - The target volume type of the volume (standard | io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p></li>
     /// <li>
     /// <p><code>targetMultiAttachEnabled</code> - Indicates whether Multi-Attach support is to be enabled (true | false).</p></li>
     /// <li>
@@ -220,7 +220,7 @@ impl DescribeVolumesModificationsFluentBuilder {
     /// <li>
     /// <p><code>original-size</code> - The original size of the volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>original-volume-type</code> - The original volume type of the volume (standard | io1 | io2 | gp2 | sc1 | st1).</p></li>
+    /// <p><code>original-volume-type</code> - The original volume type of the volume (standard | io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p></li>
     /// <li>
     /// <p><code>originalMultiAttachEnabled</code> - Indicates whether Multi-Attach support was enabled (true | false).</p></li>
     /// <li>
@@ -230,7 +230,7 @@ impl DescribeVolumesModificationsFluentBuilder {
     /// <li>
     /// <p><code>target-size</code> - The target size of the volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>target-volume-type</code> - The target volume type of the volume (standard | io1 | io2 | gp2 | sc1 | st1).</p></li>
+    /// <p><code>target-volume-type</code> - The target volume type of the volume (standard | io1 | io2 | io2a | gp2 | gp3 | gp3a | sc1 | st1).</p></li>
     /// <li>
     /// <p><code>targetMultiAttachEnabled</code> - Indicates whether Multi-Attach support is to be enabled (true | false).</p></li>
     /// <li>

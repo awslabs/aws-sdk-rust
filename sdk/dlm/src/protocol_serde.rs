@@ -61,6 +61,8 @@ pub(crate) mod shape_tag_resource_input;
 
 pub(crate) mod shape_update_lifecycle_policy_input;
 
+pub(crate) mod shape_cross_region_copy_configuration;
+
 pub(crate) mod shape_cross_region_copy_target;
 
 pub(crate) mod shape_exclusions;
@@ -78,6 +80,8 @@ pub(crate) mod shape_policy_id_list;
 pub(crate) mod shape_tag_map;
 
 pub(crate) mod shape_action;
+
+pub(crate) mod shape_copy_interval;
 
 pub(crate) mod shape_event_source;
 
@@ -122,6 +126,8 @@ pub(crate) mod shape_target_tag_list;
 pub(crate) mod shape_archive_retain_rule;
 
 pub(crate) mod shape_cross_region_copy_deprecate_rule;
+
+pub(crate) mod shape_cross_region_copy_destination_list;
 
 pub(crate) mod shape_cross_region_copy_retain_rule;
 

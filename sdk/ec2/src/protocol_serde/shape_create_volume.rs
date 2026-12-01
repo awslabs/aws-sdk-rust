@@ -239,8 +239,32 @@ pub fn de_create_volume(
                 builder = builder.set_owner_id(var_14);
             }
             ,
-            s if s.matches("volumeId") /* VolumeId com.amazonaws.ec2.synthetic#CreateVolumeOutput$VolumeId */ =>  {
+            s if s.matches("multiAvailabilityZoneConfiguration") /* MultiAvailabilityZoneConfiguration com.amazonaws.ec2.synthetic#CreateVolumeOutput$MultiAvailabilityZoneConfiguration */ =>  {
                 let var_15 =
+                    Some(
+                        crate::protocol_serde::shape_multi_availability_zone_volume_configuration::de_multi_availability_zone_volume_configuration(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_multi_availability_zone_configuration(var_15);
+            }
+            ,
+            s if s.matches("trimOnAttach") /* TrimOnAttach com.amazonaws.ec2.synthetic#CreateVolumeOutput$TrimOnAttach */ =>  {
+                let var_16 =
+                    Some(
+                        Result::<crate::types::TrimOnAttach, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::TrimOnAttach::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_trim_on_attach(var_16);
+            }
+            ,
+            s if s.matches("volumeId") /* VolumeId com.amazonaws.ec2.synthetic#CreateVolumeOutput$VolumeId */ =>  {
+                let var_17 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -249,11 +273,11 @@ pub fn de_create_volume(
                         ?
                     )
                 ;
-                builder = builder.set_volume_id(var_15);
+                builder = builder.set_volume_id(var_17);
             }
             ,
             s if s.matches("size") /* Size com.amazonaws.ec2.synthetic#CreateVolumeOutput$Size */ =>  {
-                let var_16 =
+                let var_18 =
                     Some(
                          {
                             <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -264,11 +288,11 @@ pub fn de_create_volume(
                         ?
                     )
                 ;
-                builder = builder.set_size(var_16);
+                builder = builder.set_size(var_18);
             }
             ,
             s if s.matches("snapshotId") /* SnapshotId com.amazonaws.ec2.synthetic#CreateVolumeOutput$SnapshotId */ =>  {
-                let var_17 =
+                let var_19 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -277,11 +301,11 @@ pub fn de_create_volume(
                         ?
                     )
                 ;
-                builder = builder.set_snapshot_id(var_17);
+                builder = builder.set_snapshot_id(var_19);
             }
             ,
             s if s.matches("availabilityZone") /* AvailabilityZone com.amazonaws.ec2.synthetic#CreateVolumeOutput$AvailabilityZone */ =>  {
-                let var_18 =
+                let var_20 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -290,11 +314,11 @@ pub fn de_create_volume(
                         ?
                     )
                 ;
-                builder = builder.set_availability_zone(var_18);
+                builder = builder.set_availability_zone(var_20);
             }
             ,
             s if s.matches("status") /* State com.amazonaws.ec2.synthetic#CreateVolumeOutput$State */ =>  {
-                let var_19 =
+                let var_21 =
                     Some(
                         Result::<crate::types::VolumeState, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::VolumeState::from(
@@ -304,11 +328,11 @@ pub fn de_create_volume(
                         ?
                     )
                 ;
-                builder = builder.set_state(var_19);
+                builder = builder.set_state(var_21);
             }
             ,
             s if s.matches("createTime") /* CreateTime com.amazonaws.ec2.synthetic#CreateVolumeOutput$CreateTime */ =>  {
-                let var_20 =
+                let var_22 =
                     Some(
                         ::aws_smithy_types::DateTime::from_str(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -318,21 +342,21 @@ pub fn de_create_volume(
                         ?
                     )
                 ;
-                builder = builder.set_create_time(var_20);
+                builder = builder.set_create_time(var_22);
             }
             ,
             s if s.matches("attachmentSet") /* Attachments com.amazonaws.ec2.synthetic#CreateVolumeOutput$Attachments */ =>  {
-                let var_21 =
+                let var_23 =
                     Some(
                         crate::protocol_serde::shape_volume_attachment_list::de_volume_attachment_list(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_attachments(var_21);
+                builder = builder.set_attachments(var_23);
             }
             ,
             s if s.matches("encrypted") /* Encrypted com.amazonaws.ec2.synthetic#CreateVolumeOutput$Encrypted */ =>  {
-                let var_22 =
+                let var_24 =
                     Some(
                          {
                             <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -343,11 +367,11 @@ pub fn de_create_volume(
                         ?
                     )
                 ;
-                builder = builder.set_encrypted(var_22);
+                builder = builder.set_encrypted(var_24);
             }
             ,
             s if s.matches("kmsKeyId") /* KmsKeyId com.amazonaws.ec2.synthetic#CreateVolumeOutput$KmsKeyId */ =>  {
-                let var_23 =
+                let var_25 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -356,7 +380,7 @@ pub fn de_create_volume(
                         ?
                     )
                 ;
-                builder = builder.set_kms_key_id(var_23);
+                builder = builder.set_kms_key_id(var_25);
             }
             ,
             _ => {}

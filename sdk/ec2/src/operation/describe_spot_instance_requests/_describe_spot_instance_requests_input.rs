@@ -35,7 +35,7 @@ pub struct DescribeSpotInstanceRequestsInput {
     /// <li>
     /// <p><code>launch.block-device-mapping.volume-size</code> - The size of the EBS volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
+    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code> for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
     /// <li>
     /// <p><code>launch.group-id</code> - The ID of the security group for the instance.</p></li>
     /// <li>
@@ -139,7 +139,7 @@ impl DescribeSpotInstanceRequestsInput {
     /// <li>
     /// <p><code>launch.block-device-mapping.volume-size</code> - The size of the EBS volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
+    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code> for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
     /// <li>
     /// <p><code>launch.group-id</code> - The ID of the security group for the instance.</p></li>
     /// <li>
@@ -312,7 +312,7 @@ impl DescribeSpotInstanceRequestsInputBuilder {
     /// <li>
     /// <p><code>launch.block-device-mapping.volume-size</code> - The size of the EBS volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
+    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code> for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
     /// <li>
     /// <p><code>launch.group-id</code> - The ID of the security group for the instance.</p></li>
     /// <li>
@@ -401,7 +401,7 @@ impl DescribeSpotInstanceRequestsInputBuilder {
     /// <li>
     /// <p><code>launch.block-device-mapping.volume-size</code> - The size of the EBS volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
+    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code> for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
     /// <li>
     /// <p><code>launch.group-id</code> - The ID of the security group for the instance.</p></li>
     /// <li>
@@ -488,7 +488,7 @@ impl DescribeSpotInstanceRequestsInputBuilder {
     /// <li>
     /// <p><code>launch.block-device-mapping.volume-size</code> - The size of the EBS volume, in GiB.</p></li>
     /// <li>
-    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
+    /// <p><code>launch.block-device-mapping.volume-type</code> - The type of EBS volume: <code>gp2</code> or <code>gp3</code> for General Purpose SSD, <code>gp3a</code> for General Purpose Adaptive SSD, <code>io1</code> or <code>io2</code> for Provisioned IOPS SSD, <code>io2a</code> for Provisioned IOPS Adaptive SSD, <code>st1</code> for Throughput Optimized HDD, <code>sc1</code> for Cold HDD, or <code>standard</code> for Magnetic.</p></li>
     /// <li>
     /// <p><code>launch.group-id</code> - The ID of the security group for the instance.</p></li>
     /// <li>

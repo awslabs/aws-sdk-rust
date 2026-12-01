@@ -3,7 +3,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CreateVolumeInput {
-    /// <p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
+    /// <p>The name of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
     /// <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not both.</p>
     pub availability_zone: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the Availability Zone in which to create the volume. For example, <code>use1-az1</code>.</p>
@@ -12,15 +12,19 @@ pub struct CreateVolumeInput {
     /// <p>Indicates whether the volume should be encrypted. The effect of setting the encryption state to <code>true</code> depends on the volume origin (new or from a snapshot), starting encryption state, ownership, and whether encryption by default is enabled. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/work-with-ebs-encr.html#encryption-by-default">Encryption by default</a> in the <i>Amazon EBS User Guide</i>.</p>
     /// <p>Encrypted Amazon EBS volumes must be attached to instances that support Amazon EBS encryption. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption-requirements.html#ebs-encryption_supported_instances">Supported instance types</a>.</p>
     pub encrypted: ::std::option::Option<bool>,
-    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types.</p>
+    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types.</p>
     /// <p>Valid ranges:</p>
     /// <ul>
     /// <li>
     /// <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p></li>
     /// <li>
+    /// <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code></p></li>
+    /// <li>
     /// <p>io1: <code>100 - 64,000</code> IOPS</p></li>
     /// <li>
     /// <p>io2: <code>100 - 256,000</code> IOPS</p></li>
+    /// <li>
+    /// <p>io2a: <code>100 - 256,000</code> IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
@@ -50,9 +54,13 @@ pub struct CreateVolumeInput {
     /// <li>
     /// <p>gp3: <code>1 - 65,536</code> GiB</p></li>
     /// <li>
+    /// <p>gp3a: <code>1 - 65,536</code> GiB</p></li>
+    /// <li>
     /// <p>io1: <code>4 - 16,384</code> GiB</p></li>
     /// <li>
     /// <p>io2: <code>4 - 65,536</code> GiB</p></li>
+    /// <li>
+    /// <p>io2a: <code>4 - 65,536</code> GiB</p></li>
     /// <li>
     /// <p>st1 and sc1: <code>125 - 16,384</code> GiB</p></li>
     /// <li>
@@ -66,7 +74,11 @@ pub struct CreateVolumeInput {
     /// <li>
     /// <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code></p></li>
     /// <li>
+    /// <p>General Purpose Adaptive SSD: <code>gp3a</code></p></li>
+    /// <li>
     /// <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code></p></li>
+    /// <li>
+    /// <p>Provisioned IOPS Adaptive SSD: <code>io2a</code></p></li>
     /// <li>
     /// <p>Throughput Optimized HDD: <code>st1</code></p></li>
     /// <li>
@@ -81,9 +93,9 @@ pub struct CreateVolumeInput {
     pub volume_type: ::std::option::Option<crate::types::VolumeType>,
     /// <p>The tags to apply to the volume during creation.</p>
     pub tag_specifications: ::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>>,
-    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub multi_attach_enabled: ::std::option::Option<bool>,
-    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types.</p>
+    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types.</p>
     /// <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
     pub throughput: ::std::option::Option<i32>,
     /// <p>Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. For more information, see <a href="https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html">Ensure Idempotency</a>.</p>
@@ -103,11 +115,23 @@ pub struct CreateVolumeInput {
     pub volume_initialization_rate: ::std::option::Option<i32>,
     /// <p>Reserved for internal use.</p>
     pub operator: ::std::option::Option<crate::types::OperatorRequest>,
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationRequest>,
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you omit this parameter, the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code> volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>, <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code> volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
     /// <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
     pub dry_run: ::std::option::Option<bool>,
 }
 impl CreateVolumeInput {
-    /// <p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
+    /// <p>The name of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
     /// <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not both.</p>
     pub fn availability_zone(&self) -> ::std::option::Option<&str> {
         self.availability_zone.as_deref()
@@ -122,15 +146,19 @@ impl CreateVolumeInput {
     pub fn encrypted(&self) -> ::std::option::Option<bool> {
         self.encrypted
     }
-    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types.</p>
+    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types.</p>
     /// <p>Valid ranges:</p>
     /// <ul>
     /// <li>
     /// <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p></li>
     /// <li>
+    /// <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code></p></li>
+    /// <li>
     /// <p>io1: <code>100 - 64,000</code> IOPS</p></li>
     /// <li>
     /// <p>io2: <code>100 - 256,000</code> IOPS</p></li>
+    /// <li>
+    /// <p>io2a: <code>100 - 256,000</code> IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
@@ -166,9 +194,13 @@ impl CreateVolumeInput {
     /// <li>
     /// <p>gp3: <code>1 - 65,536</code> GiB</p></li>
     /// <li>
+    /// <p>gp3a: <code>1 - 65,536</code> GiB</p></li>
+    /// <li>
     /// <p>io1: <code>4 - 16,384</code> GiB</p></li>
     /// <li>
     /// <p>io2: <code>4 - 65,536</code> GiB</p></li>
+    /// <li>
+    /// <p>io2a: <code>4 - 65,536</code> GiB</p></li>
     /// <li>
     /// <p>st1 and sc1: <code>125 - 16,384</code> GiB</p></li>
     /// <li>
@@ -186,7 +218,11 @@ impl CreateVolumeInput {
     /// <li>
     /// <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code></p></li>
     /// <li>
+    /// <p>General Purpose Adaptive SSD: <code>gp3a</code></p></li>
+    /// <li>
     /// <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code></p></li>
+    /// <li>
+    /// <p>Provisioned IOPS Adaptive SSD: <code>io2a</code></p></li>
     /// <li>
     /// <p>Throughput Optimized HDD: <code>st1</code></p></li>
     /// <li>
@@ -207,11 +243,11 @@ impl CreateVolumeInput {
     pub fn tag_specifications(&self) -> &[crate::types::TagSpecification] {
         self.tag_specifications.as_deref().unwrap_or_default()
     }
-    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub fn multi_attach_enabled(&self) -> ::std::option::Option<bool> {
         self.multi_attach_enabled
     }
-    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types.</p>
+    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types.</p>
     /// <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
     pub fn throughput(&self) -> ::std::option::Option<i32> {
         self.throughput
@@ -238,6 +274,22 @@ impl CreateVolumeInput {
     /// <p>Reserved for internal use.</p>
     pub fn operator(&self) -> ::std::option::Option<&crate::types::OperatorRequest> {
         self.operator.as_ref()
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub fn multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfigurationRequest> {
+        self.multi_availability_zone_configuration.as_ref()
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you omit this parameter, the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code> volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>, <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code> volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_on_attach(&self) -> ::std::option::Option<&crate::types::TrimOnAttach> {
+        self.trim_on_attach.as_ref()
     }
     /// <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
     pub fn dry_run(&self) -> ::std::option::Option<bool> {
@@ -270,22 +322,24 @@ pub struct CreateVolumeInputBuilder {
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
     pub(crate) volume_initialization_rate: ::std::option::Option<i32>,
     pub(crate) operator: ::std::option::Option<crate::types::OperatorRequest>,
+    pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationRequest>,
+    pub(crate) trim_on_attach: ::std::option::Option<crate::types::TrimOnAttach>,
     pub(crate) dry_run: ::std::option::Option<bool>,
 }
 impl CreateVolumeInputBuilder {
-    /// <p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
+    /// <p>The name of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
     /// <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not both.</p>
     pub fn availability_zone(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.availability_zone = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
+    /// <p>The name of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
     /// <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not both.</p>
     pub fn set_availability_zone(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.availability_zone = input;
         self
     }
-    /// <p>The ID of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
+    /// <p>The name of the Availability Zone in which to create the volume. For example, <code>us-east-1a</code>.</p>
     /// <p>Either <code>AvailabilityZone</code> or <code>AvailabilityZoneId</code> must be specified, but not both.</p>
     pub fn get_availability_zone(&self) -> &::std::option::Option<::std::string::String> {
         &self.availability_zone
@@ -324,15 +378,19 @@ impl CreateVolumeInputBuilder {
     pub fn get_encrypted(&self) -> &::std::option::Option<bool> {
         &self.encrypted
     }
-    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types.</p>
+    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types.</p>
     /// <p>Valid ranges:</p>
     /// <ul>
     /// <li>
     /// <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p></li>
     /// <li>
+    /// <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code></p></li>
+    /// <li>
     /// <p>io1: <code>100 - 64,000</code> IOPS</p></li>
     /// <li>
     /// <p>io2: <code>100 - 256,000</code> IOPS</p></li>
+    /// <li>
+    /// <p>io2a: <code>100 - 256,000</code> IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
@@ -340,15 +398,19 @@ impl CreateVolumeInputBuilder {
         self.iops = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types.</p>
+    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types.</p>
     /// <p>Valid ranges:</p>
     /// <ul>
     /// <li>
     /// <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p></li>
     /// <li>
+    /// <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code></p></li>
+    /// <li>
     /// <p>io1: <code>100 - 64,000</code> IOPS</p></li>
     /// <li>
     /// <p>io2: <code>100 - 256,000</code> IOPS</p></li>
+    /// <li>
+    /// <p>io2a: <code>100 - 256,000</code> IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
@@ -356,15 +418,19 @@ impl CreateVolumeInputBuilder {
         self.iops = input;
         self
     }
-    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code> and <code>io2</code> volumes. Optional for <code>gp3</code> volumes. Omit for all other volume types.</p>
+    /// <p>The number of I/O operations per second (IOPS) to provision for the volume. Required for <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes. Optional for <code>gp3</code> and <code>gp3a</code> volumes. Omit for all other volume types.</p>
     /// <p>Valid ranges:</p>
     /// <ul>
     /// <li>
     /// <p>gp3: <code>3,000 </code>(<i>default</i>)<code> - 80,000</code> IOPS</p></li>
     /// <li>
+    /// <p>gp3a: <code>1,000 - 80,000</code> IOPS. Default: <code>3,000</code></p></li>
+    /// <li>
     /// <p>io1: <code>100 - 64,000</code> IOPS</p></li>
     /// <li>
     /// <p>io2: <code>100 - 256,000</code> IOPS</p></li>
+    /// <li>
+    /// <p>io2a: <code>100 - 256,000</code> IOPS</p></li>
     /// </ul><note>
     /// <p><a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html"> Instances built on the Nitro System</a> can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.</p>
     /// </note>
@@ -446,9 +512,13 @@ impl CreateVolumeInputBuilder {
     /// <li>
     /// <p>gp3: <code>1 - 65,536</code> GiB</p></li>
     /// <li>
+    /// <p>gp3a: <code>1 - 65,536</code> GiB</p></li>
+    /// <li>
     /// <p>io1: <code>4 - 16,384</code> GiB</p></li>
     /// <li>
     /// <p>io2: <code>4 - 65,536</code> GiB</p></li>
+    /// <li>
+    /// <p>io2a: <code>4 - 65,536</code> GiB</p></li>
     /// <li>
     /// <p>st1 and sc1: <code>125 - 16,384</code> GiB</p></li>
     /// <li>
@@ -466,9 +536,13 @@ impl CreateVolumeInputBuilder {
     /// <li>
     /// <p>gp3: <code>1 - 65,536</code> GiB</p></li>
     /// <li>
+    /// <p>gp3a: <code>1 - 65,536</code> GiB</p></li>
+    /// <li>
     /// <p>io1: <code>4 - 16,384</code> GiB</p></li>
     /// <li>
     /// <p>io2: <code>4 - 65,536</code> GiB</p></li>
+    /// <li>
+    /// <p>io2a: <code>4 - 65,536</code> GiB</p></li>
     /// <li>
     /// <p>st1 and sc1: <code>125 - 16,384</code> GiB</p></li>
     /// <li>
@@ -486,9 +560,13 @@ impl CreateVolumeInputBuilder {
     /// <li>
     /// <p>gp3: <code>1 - 65,536</code> GiB</p></li>
     /// <li>
+    /// <p>gp3a: <code>1 - 65,536</code> GiB</p></li>
+    /// <li>
     /// <p>io1: <code>4 - 16,384</code> GiB</p></li>
     /// <li>
     /// <p>io2: <code>4 - 65,536</code> GiB</p></li>
+    /// <li>
+    /// <p>io2a: <code>4 - 65,536</code> GiB</p></li>
     /// <li>
     /// <p>st1 and sc1: <code>125 - 16,384</code> GiB</p></li>
     /// <li>
@@ -516,7 +594,11 @@ impl CreateVolumeInputBuilder {
     /// <li>
     /// <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code></p></li>
     /// <li>
+    /// <p>General Purpose Adaptive SSD: <code>gp3a</code></p></li>
+    /// <li>
     /// <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code></p></li>
+    /// <li>
+    /// <p>Provisioned IOPS Adaptive SSD: <code>io2a</code></p></li>
     /// <li>
     /// <p>Throughput Optimized HDD: <code>st1</code></p></li>
     /// <li>
@@ -537,7 +619,11 @@ impl CreateVolumeInputBuilder {
     /// <li>
     /// <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code></p></li>
     /// <li>
+    /// <p>General Purpose Adaptive SSD: <code>gp3a</code></p></li>
+    /// <li>
     /// <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code></p></li>
+    /// <li>
+    /// <p>Provisioned IOPS Adaptive SSD: <code>io2a</code></p></li>
     /// <li>
     /// <p>Throughput Optimized HDD: <code>st1</code></p></li>
     /// <li>
@@ -558,7 +644,11 @@ impl CreateVolumeInputBuilder {
     /// <li>
     /// <p>General Purpose SSD: <code>gp2</code> | <code>gp3</code></p></li>
     /// <li>
+    /// <p>General Purpose Adaptive SSD: <code>gp3a</code></p></li>
+    /// <li>
     /// <p>Provisioned IOPS SSD: <code>io1</code> | <code>io2</code></p></li>
+    /// <li>
+    /// <p>Provisioned IOPS Adaptive SSD: <code>io2a</code></p></li>
     /// <li>
     /// <p>Throughput Optimized HDD: <code>st1</code></p></li>
     /// <li>
@@ -593,33 +683,33 @@ impl CreateVolumeInputBuilder {
     pub fn get_tag_specifications(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::TagSpecification>> {
         &self.tag_specifications
     }
-    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub fn multi_attach_enabled(mut self, input: bool) -> Self {
         self.multi_attach_enabled = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub fn set_multi_attach_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.multi_attach_enabled = input;
         self
     }
-    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code> and <code>io2</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 <a href="https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html">Instances built on the Nitro System</a> in the same Availability Zone. This parameter is supported with <code>io1</code>, <code>io2</code>, and <code>io2a</code> volumes only. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"> Amazon EBS Multi-Attach</a> in the <i>Amazon EBS User Guide</i>.</p>
     pub fn get_multi_attach_enabled(&self) -> &::std::option::Option<bool> {
         &self.multi_attach_enabled
     }
-    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types.</p>
+    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types.</p>
     /// <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
     pub fn throughput(mut self, input: i32) -> Self {
         self.throughput = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types.</p>
+    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types.</p>
     /// <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
     pub fn set_throughput(mut self, input: ::std::option::Option<i32>) -> Self {
         self.throughput = input;
         self
     }
-    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> volumes only. Omit for all other volume types.</p>
+    /// <p>The throughput to provision for the volume, in MiB/s. Supported for <code>gp3</code> and <code>gp3a</code> volumes only. Omit for all other volume types.</p>
     /// <p>Valid Range: <code>125 - 2000</code> MiB/s</p>
     pub fn get_throughput(&self) -> &::std::option::Option<i32> {
         &self.throughput
@@ -699,6 +789,61 @@ impl CreateVolumeInputBuilder {
     pub fn get_operator(&self) -> &::std::option::Option<crate::types::OperatorRequest> {
         &self.operator
     }
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub fn multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfigurationRequest) -> Self {
+        self.multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub fn set_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationRequest>,
+    ) -> Self {
+        self.multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.</p>
+    pub fn get_multi_availability_zone_configuration(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfigurationRequest> {
+        &self.multi_availability_zone_configuration
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you omit this parameter, the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code> volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>, <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code> volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_on_attach(mut self, input: crate::types::TrimOnAttach) -> Self {
+        self.trim_on_attach = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you omit this parameter, the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code> volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>, <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code> volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn set_trim_on_attach(mut self, input: ::std::option::Option<crate::types::TrimOnAttach>) -> Self {
+        self.trim_on_attach = input;
+        self
+    }
+    /// <p>Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use <code>TrimState</code> in the attachments of the volume using <code>DescribeVolumes</code>. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see <a href="https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html">Amazon EBS TRIM</a> in the <i>Amazon EBS User Guide</i>.</p>
+    /// <p>If you omit this parameter, the default is <code>enabled</code> for <code>gp3a</code> and <code>io2a</code> volumes, and <code>disabled</code> for <code>gp2</code>, <code>gp3</code>, <code>io1</code>, <code>io2</code>, <code>sc1</code>, and <code>st1</code> volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn get_trim_on_attach(&self) -> &::std::option::Option<crate::types::TrimOnAttach> {
+        &self.trim_on_attach
+    }
     /// <p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>UnauthorizedOperation</code>.</p>
     pub fn dry_run(mut self, input: bool) -> Self {
         self.dry_run = ::std::option::Option::Some(input);
@@ -733,6 +878,8 @@ impl CreateVolumeInputBuilder {
             client_token: self.client_token,
             volume_initialization_rate: self.volume_initialization_rate,
             operator: self.operator,
+            multi_availability_zone_configuration: self.multi_availability_zone_configuration,
+            trim_on_attach: self.trim_on_attach,
             dry_run: self.dry_run,
         })
     }

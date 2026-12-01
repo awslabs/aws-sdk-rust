@@ -38,6 +38,7 @@
 ///     IdleMetricName::PacketsInFromSource => { /* ... */ },
 ///     IdleMetricName::SetTypeCmds => { /* ... */ },
 ///     IdleMetricName::UserConnected => { /* ... */ },
+///     IdleMetricName::VolumeConsumedBytes => { /* ... */ },
 ///     IdleMetricName::VolumeReadOpsPerSecond => { /* ... */ },
 ///     IdleMetricName::VolumeWriteOpsPerSecond => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -121,6 +122,8 @@ pub enum IdleMetricName {
     #[allow(missing_docs)] // documentation missing in model
     UserConnected,
     #[allow(missing_docs)] // documentation missing in model
+    VolumeConsumedBytes,
+    #[allow(missing_docs)] // documentation missing in model
     VolumeReadOpsPerSecond,
     #[allow(missing_docs)] // documentation missing in model
     VolumeWriteOpsPerSecond,
@@ -157,6 +160,7 @@ impl ::std::convert::From<&str> for IdleMetricName {
             "PacketsInFromSource" => IdleMetricName::PacketsInFromSource,
             "SetTypeCmds" => IdleMetricName::SetTypeCmds,
             "UserConnected" => IdleMetricName::UserConnected,
+            "VolumeConsumedBytes" => IdleMetricName::VolumeConsumedBytes,
             "VolumeReadOpsPerSecond" => IdleMetricName::VolumeReadOpsPerSecond,
             "VolumeWriteOpsPerSecond" => IdleMetricName::VolumeWriteOpsPerSecond,
             other => IdleMetricName::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -200,6 +204,7 @@ impl IdleMetricName {
             IdleMetricName::PacketsInFromSource => "PacketsInFromSource",
             IdleMetricName::SetTypeCmds => "SetTypeCmds",
             IdleMetricName::UserConnected => "UserConnected",
+            IdleMetricName::VolumeConsumedBytes => "VolumeConsumedBytes",
             IdleMetricName::VolumeReadOpsPerSecond => "VolumeReadOpsPerSecond",
             IdleMetricName::VolumeWriteOpsPerSecond => "VolumeWriteOpsPerSecond",
             IdleMetricName::Unknown(value) => value.as_str(),
@@ -234,6 +239,7 @@ impl IdleMetricName {
             "PacketsInFromSource",
             "SetTypeCmds",
             "UserConnected",
+            "VolumeConsumedBytes",
             "VolumeReadOpsPerSecond",
             "VolumeWriteOpsPerSecond",
         ]
@@ -285,6 +291,7 @@ impl ::std::fmt::Display for IdleMetricName {
             IdleMetricName::PacketsInFromSource => write!(f, "PacketsInFromSource"),
             IdleMetricName::SetTypeCmds => write!(f, "SetTypeCmds"),
             IdleMetricName::UserConnected => write!(f, "UserConnected"),
+            IdleMetricName::VolumeConsumedBytes => write!(f, "VolumeConsumedBytes"),
             IdleMetricName::VolumeReadOpsPerSecond => write!(f, "VolumeReadOpsPerSecond"),
             IdleMetricName::VolumeWriteOpsPerSecond => write!(f, "VolumeWriteOpsPerSecond"),
             IdleMetricName::Unknown(value) => write!(f, "{value}"),

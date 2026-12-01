@@ -769,6 +769,8 @@ pub(crate) mod shape_transformation_function;
 
 pub(crate) mod shape_transformation_lambda_configuration;
 
+pub(crate) mod shape_trusted_identity_source;
+
 pub(crate) mod shape_unfulfilled_node_input_flow_validation_details;
 
 pub(crate) mod shape_unknown_connection_condition_flow_validation_details;

@@ -123,6 +123,16 @@ pub fn de_volume_status_item(
                 builder = builder.set_operator(var_10);
             }
             ,
+            s if s.matches("multiAvailabilityZoneStatusDetails") /* MultiAvailabilityZoneStatusDetails com.amazonaws.ec2#VolumeStatusItem$MultiAvailabilityZoneStatusDetails */ =>  {
+                let var_11 =
+                    Some(
+                        crate::protocol_serde::shape_multi_availability_zone_status_details::de_multi_availability_zone_status_details(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_multi_availability_zone_status_details(var_11);
+            }
+            ,
             _ => {}
         }
     }

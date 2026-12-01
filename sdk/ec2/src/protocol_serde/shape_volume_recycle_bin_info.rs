@@ -214,6 +214,16 @@ pub fn de_volume_recycle_bin_info(
                 builder = builder.set_recycle_bin_exit_time(var_15);
             }
             ,
+            s if s.matches("multiAvailabilityZoneConfiguration") /* MultiAvailabilityZoneConfiguration com.amazonaws.ec2#VolumeRecycleBinInfo$MultiAvailabilityZoneConfiguration */ =>  {
+                let var_16 =
+                    Some(
+                        crate::protocol_serde::shape_multi_availability_zone_volume_configuration::de_multi_availability_zone_volume_configuration(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_multi_availability_zone_configuration(var_16);
+            }
+            ,
             _ => {}
         }
     }

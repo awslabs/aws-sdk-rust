@@ -31,6 +31,8 @@ pub struct RetryDataReplicationOutput {
     pub source_network_id: ::std::option::Option<::std::string::String>,
     /// <p>The version of the DRS agent installed on the source server</p>
     pub agent_version: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies whether Multi-AZ is enabled for the source server.</p>
+    pub multi_az_enabled_type: ::std::option::Option<crate::types::MultiAzEnabledType>,
     _request_id: Option<String>,
 }
 impl RetryDataReplicationOutput {
@@ -90,6 +92,10 @@ impl RetryDataReplicationOutput {
     pub fn agent_version(&self) -> ::std::option::Option<&str> {
         self.agent_version.as_deref()
     }
+    /// <p>Specifies whether Multi-AZ is enabled for the source server.</p>
+    pub fn multi_az_enabled_type(&self) -> ::std::option::Option<&crate::types::MultiAzEnabledType> {
+        self.multi_az_enabled_type.as_ref()
+    }
 }
 impl ::std::fmt::Debug for RetryDataReplicationOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -108,6 +114,7 @@ impl ::std::fmt::Debug for RetryDataReplicationOutput {
         formatter.field("reversed_direction_source_server_arn", &self.reversed_direction_source_server_arn);
         formatter.field("source_network_id", &self.source_network_id);
         formatter.field("agent_version", &self.agent_version);
+        formatter.field("multi_az_enabled_type", &self.multi_az_enabled_type);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -142,6 +149,7 @@ pub struct RetryDataReplicationOutputBuilder {
     pub(crate) reversed_direction_source_server_arn: ::std::option::Option<::std::string::String>,
     pub(crate) source_network_id: ::std::option::Option<::std::string::String>,
     pub(crate) agent_version: ::std::option::Option<::std::string::String>,
+    pub(crate) multi_az_enabled_type: ::std::option::Option<crate::types::MultiAzEnabledType>,
     _request_id: Option<String>,
 }
 impl RetryDataReplicationOutputBuilder {
@@ -347,6 +355,20 @@ impl RetryDataReplicationOutputBuilder {
     pub fn get_agent_version(&self) -> &::std::option::Option<::std::string::String> {
         &self.agent_version
     }
+    /// <p>Specifies whether Multi-AZ is enabled for the source server.</p>
+    pub fn multi_az_enabled_type(mut self, input: crate::types::MultiAzEnabledType) -> Self {
+        self.multi_az_enabled_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether Multi-AZ is enabled for the source server.</p>
+    pub fn set_multi_az_enabled_type(mut self, input: ::std::option::Option<crate::types::MultiAzEnabledType>) -> Self {
+        self.multi_az_enabled_type = input;
+        self
+    }
+    /// <p>Specifies whether Multi-AZ is enabled for the source server.</p>
+    pub fn get_multi_az_enabled_type(&self) -> &::std::option::Option<crate::types::MultiAzEnabledType> {
+        &self.multi_az_enabled_type
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -373,6 +395,7 @@ impl RetryDataReplicationOutputBuilder {
             reversed_direction_source_server_arn: self.reversed_direction_source_server_arn,
             source_network_id: self.source_network_id,
             agent_version: self.agent_version,
+            multi_az_enabled_type: self.multi_az_enabled_type,
             _request_id: self._request_id,
         }
     }
@@ -394,6 +417,7 @@ impl ::std::fmt::Debug for RetryDataReplicationOutputBuilder {
         formatter.field("reversed_direction_source_server_arn", &self.reversed_direction_source_server_arn);
         formatter.field("source_network_id", &self.source_network_id);
         formatter.field("agent_version", &self.agent_version);
+        formatter.field("multi_az_enabled_type", &self.multi_az_enabled_type);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

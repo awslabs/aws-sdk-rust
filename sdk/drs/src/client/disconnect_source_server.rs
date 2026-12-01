@@ -19,6 +19,7 @@ impl super::Client {
     ///   - [`reversed_direction_source_server_arn(Option<String>)`](crate::operation::disconnect_source_server::DisconnectSourceServerOutput::reversed_direction_source_server_arn): <p>For EC2-originated Source Servers which have been failed over and then failed back, this value will mean the ARN of the Source Server on the opposite replication direction.</p>
     ///   - [`source_network_id(Option<String>)`](crate::operation::disconnect_source_server::DisconnectSourceServerOutput::source_network_id): <p>ID of the Source Network which is protecting this Source Server's network.</p>
     ///   - [`agent_version(Option<String>)`](crate::operation::disconnect_source_server::DisconnectSourceServerOutput::agent_version): <p>The version of the DRS agent installed on the source server</p>
+    ///   - [`multi_az_enabled_type(Option<MultiAzEnabledType>)`](crate::operation::disconnect_source_server::DisconnectSourceServerOutput::multi_az_enabled_type): <p>Specifies whether Multi-AZ is enabled for the source server.</p>
     /// - On failure, responds with [`SdkError<DisconnectSourceServerError>`](crate::operation::disconnect_source_server::DisconnectSourceServerError)
     pub fn disconnect_source_server(&self) -> crate::operation::disconnect_source_server::builders::DisconnectSourceServerFluentBuilder {
         crate::operation::disconnect_source_server::builders::DisconnectSourceServerFluentBuilder::new(self.handle.clone())

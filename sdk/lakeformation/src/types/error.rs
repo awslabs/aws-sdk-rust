@@ -11,6 +11,12 @@ pub use crate::types::error::_invalid_input_exception::InvalidInputException;
 
 pub use crate::types::error::_operation_timeout_exception::OperationTimeoutException;
 
+pub use crate::types::error::_federation_source_exception::FederationSourceException;
+
+pub use crate::types::error::_federation_source_retryable_exception::FederationSourceRetryableException;
+
+pub use crate::types::error::_glue_encryption_exception::GlueEncryptionException;
+
 pub use crate::types::error::_already_exists_exception::AlreadyExistsException;
 
 pub use crate::types::error::_resource_number_limit_exceeded_exception::ResourceNumberLimitExceededException;
@@ -29,8 +35,6 @@ pub use crate::types::error::_statistics_not_ready_yet_exception::StatisticsNotR
 
 pub use crate::types::error::_throttled_exception::ThrottledException;
 
-pub use crate::types::error::_glue_encryption_exception::GlueEncryptionException;
-
 pub use crate::types::error::_conflict_exception::ConflictException;
 
 pub use crate::types::error::_permission_type_mismatch_exception::PermissionTypeMismatchException;
@@ -48,6 +52,10 @@ mod _conflict_exception;
 mod _entity_not_found_exception;
 
 mod _expired_exception;
+
+mod _federation_source_exception;
+
+mod _federation_source_retryable_exception;
 
 mod _glue_encryption_exception;
 

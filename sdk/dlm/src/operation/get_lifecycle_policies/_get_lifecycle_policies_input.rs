@@ -26,6 +26,12 @@ pub struct GetLifecyclePoliciesInput {
     /// <p><code>ALL</code> - To get all default policies</p></li>
     /// </ul>
     pub default_policy_type: ::std::option::Option<crate::types::DefaultPoliciesTypeValues>,
+    /// <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p></li>
+    /// </ul>
+    pub policy_class: ::std::option::Option<crate::types::PolicyClassValues>,
 }
 impl GetLifecyclePoliciesInput {
     /// <p>The identifiers of the data lifecycle policies.</p>
@@ -71,6 +77,14 @@ impl GetLifecyclePoliciesInput {
     pub fn default_policy_type(&self) -> ::std::option::Option<&crate::types::DefaultPoliciesTypeValues> {
         self.default_policy_type.as_ref()
     }
+    /// <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p></li>
+    /// </ul>
+    pub fn policy_class(&self) -> ::std::option::Option<&crate::types::PolicyClassValues> {
+        self.policy_class.as_ref()
+    }
 }
 impl GetLifecyclePoliciesInput {
     /// Creates a new builder-style object to manufacture [`GetLifecyclePoliciesInput`](crate::operation::get_lifecycle_policies::GetLifecyclePoliciesInput).
@@ -89,6 +103,7 @@ pub struct GetLifecyclePoliciesInputBuilder {
     pub(crate) target_tags: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) tags_to_add: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) default_policy_type: ::std::option::Option<crate::types::DefaultPoliciesTypeValues>,
+    pub(crate) policy_class: ::std::option::Option<crate::types::PolicyClassValues>,
 }
 impl GetLifecyclePoliciesInputBuilder {
     /// Appends an item to `policy_ids`.
@@ -232,6 +247,32 @@ impl GetLifecyclePoliciesInputBuilder {
     pub fn get_default_policy_type(&self) -> &::std::option::Option<crate::types::DefaultPoliciesTypeValues> {
         &self.default_policy_type
     }
+    /// <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p></li>
+    /// </ul>
+    pub fn policy_class(mut self, input: crate::types::PolicyClassValues) -> Self {
+        self.policy_class = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p></li>
+    /// </ul>
+    pub fn set_policy_class(mut self, input: ::std::option::Option<crate::types::PolicyClassValues>) -> Self {
+        self.policy_class = input;
+        self
+    }
+    /// <p>Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>MULTI_AVAILABILITY_ZONE_POLICY</code> - To get only the MultiAvailabilityZone policy.</p></li>
+    /// </ul>
+    pub fn get_policy_class(&self) -> &::std::option::Option<crate::types::PolicyClassValues> {
+        &self.policy_class
+    }
     /// Consumes the builder and constructs a [`GetLifecyclePoliciesInput`](crate::operation::get_lifecycle_policies::GetLifecyclePoliciesInput).
     pub fn build(
         self,
@@ -244,6 +285,7 @@ impl GetLifecyclePoliciesInputBuilder {
             target_tags: self.target_tags,
             tags_to_add: self.tags_to_add,
             default_policy_type: self.default_policy_type,
+            policy_class: self.policy_class,
         })
     }
 }

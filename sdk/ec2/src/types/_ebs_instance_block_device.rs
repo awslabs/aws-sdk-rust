@@ -21,6 +21,17 @@ pub struct EbsInstanceBlockDevice {
     pub operator: ::std::option::Option<crate::types::OperatorResponse>,
     /// <p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>
     pub ebs_card_index: ::std::option::Option<i32>,
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub trim_state: ::std::option::Option<crate::types::TrimState>,
 }
 impl EbsInstanceBlockDevice {
     /// <p>The time stamp when the attachment initiated.</p>
@@ -56,6 +67,21 @@ impl EbsInstanceBlockDevice {
     pub fn ebs_card_index(&self) -> ::std::option::Option<i32> {
         self.ebs_card_index
     }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        self.multi_availability_zone_configuration.as_ref()
+    }
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_state(&self) -> ::std::option::Option<&crate::types::TrimState> {
+        self.trim_state.as_ref()
+    }
 }
 impl EbsInstanceBlockDevice {
     /// Creates a new builder-style object to manufacture [`EbsInstanceBlockDevice`](crate::types::EbsInstanceBlockDevice).
@@ -76,6 +102,8 @@ pub struct EbsInstanceBlockDeviceBuilder {
     pub(crate) volume_owner_id: ::std::option::Option<::std::string::String>,
     pub(crate) operator: ::std::option::Option<crate::types::OperatorResponse>,
     pub(crate) ebs_card_index: ::std::option::Option<i32>,
+    pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    pub(crate) trim_state: ::std::option::Option<crate::types::TrimState>,
 }
 impl EbsInstanceBlockDeviceBuilder {
     /// <p>The time stamp when the attachment initiated.</p>
@@ -193,6 +221,58 @@ impl EbsInstanceBlockDeviceBuilder {
     pub fn get_ebs_card_index(&self) -> &::std::option::Option<i32> {
         &self.ebs_card_index
     }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfiguration) -> Self {
+        self.multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn set_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    ) -> Self {
+        self.multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn get_multi_availability_zone_configuration(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        &self.multi_availability_zone_configuration
+    }
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn trim_state(mut self, input: crate::types::TrimState) -> Self {
+        self.trim_state = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn set_trim_state(mut self, input: ::std::option::Option<crate::types::TrimState>) -> Self {
+        self.trim_state = input;
+        self
+    }
+    /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
+    /// <p>Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>enabled</code>: The volume reports TRIM support to the operating system.</p></li>
+    /// <li>
+    /// <p><code>disabled</code>: The volume does not report TRIM support to the operating system.</p></li>
+    /// </ul>
+    pub fn get_trim_state(&self) -> &::std::option::Option<crate::types::TrimState> {
+        &self.trim_state
+    }
     /// Consumes the builder and constructs a [`EbsInstanceBlockDevice`](crate::types::EbsInstanceBlockDevice).
     pub fn build(self) -> crate::types::EbsInstanceBlockDevice {
         crate::types::EbsInstanceBlockDevice {
@@ -204,6 +284,8 @@ impl EbsInstanceBlockDeviceBuilder {
             volume_owner_id: self.volume_owner_id,
             operator: self.operator,
             ebs_card_index: self.ebs_card_index,
+            multi_availability_zone_configuration: self.multi_availability_zone_configuration,
+            trim_state: self.trim_state,
         }
     }
 }

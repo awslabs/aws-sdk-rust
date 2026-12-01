@@ -11,9 +11,9 @@ pub struct NetworkFirewallAssociation {
     /// <li>
     /// <p><code>active</code>: The firewall inspects traffic for the VPC.</p></li>
     /// <li>
-    /// <p><code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p></li>
+    /// <p><code>disabling</code>: AWS is removing the firewall from the VPC.</p></li>
     /// <li>
-    /// <p><code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
+    /// <p><code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
     /// </ul>
     pub firewall_onboarding_status: ::std::option::Option<crate::types::FirewallOnboardingStatus>,
     /// <p>The mode of the firewall. Possible values:</p>
@@ -35,9 +35,9 @@ impl NetworkFirewallAssociation {
     /// <li>
     /// <p><code>active</code>: The firewall inspects traffic for the VPC.</p></li>
     /// <li>
-    /// <p><code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p></li>
+    /// <p><code>disabling</code>: AWS is removing the firewall from the VPC.</p></li>
     /// <li>
-    /// <p><code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
+    /// <p><code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
     /// </ul>
     pub fn firewall_onboarding_status(&self) -> ::std::option::Option<&crate::types::FirewallOnboardingStatus> {
         self.firewall_onboarding_status.as_ref()
@@ -88,9 +88,9 @@ impl NetworkFirewallAssociationBuilder {
     /// <li>
     /// <p><code>active</code>: The firewall inspects traffic for the VPC.</p></li>
     /// <li>
-    /// <p><code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p></li>
+    /// <p><code>disabling</code>: AWS is removing the firewall from the VPC.</p></li>
     /// <li>
-    /// <p><code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
+    /// <p><code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
     /// </ul>
     pub fn firewall_onboarding_status(mut self, input: crate::types::FirewallOnboardingStatus) -> Self {
         self.firewall_onboarding_status = ::std::option::Option::Some(input);
@@ -101,9 +101,9 @@ impl NetworkFirewallAssociationBuilder {
     /// <li>
     /// <p><code>active</code>: The firewall inspects traffic for the VPC.</p></li>
     /// <li>
-    /// <p><code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p></li>
+    /// <p><code>disabling</code>: AWS is removing the firewall from the VPC.</p></li>
     /// <li>
-    /// <p><code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
+    /// <p><code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
     /// </ul>
     pub fn set_firewall_onboarding_status(mut self, input: ::std::option::Option<crate::types::FirewallOnboardingStatus>) -> Self {
         self.firewall_onboarding_status = input;
@@ -114,9 +114,9 @@ impl NetworkFirewallAssociationBuilder {
     /// <li>
     /// <p><code>active</code>: The firewall inspects traffic for the VPC.</p></li>
     /// <li>
-    /// <p><code>disabling</code>: Amazon Web Services is removing the firewall from the VPC.</p></li>
+    /// <p><code>disabling</code>: AWS is removing the firewall from the VPC.</p></li>
     /// <li>
-    /// <p><code>pending</code>: Amazon Web Services is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
+    /// <p><code>pending</code>: AWS is setting up the firewall for the VPC. The firewall might not inspect traffic yet.</p></li>
     /// </ul>
     pub fn get_firewall_onboarding_status(&self) -> &::std::option::Option<crate::types::FirewallOnboardingStatus> {
         &self.firewall_onboarding_status

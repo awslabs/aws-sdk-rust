@@ -67,7 +67,7 @@ pub fn de_volume_attachment(
                 builder = builder.set_ebs_card_index(var_4);
             }
             ,
-            s if s.matches("volumeId") /* VolumeId com.amazonaws.ec2#VolumeAttachment$VolumeId */ =>  {
+            s if s.matches("availabilityZone") /* AvailabilityZone com.amazonaws.ec2#VolumeAttachment$AvailabilityZone */ =>  {
                 let var_5 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -77,10 +77,10 @@ pub fn de_volume_attachment(
                         ?
                     )
                 ;
-                builder = builder.set_volume_id(var_5);
+                builder = builder.set_availability_zone(var_5);
             }
             ,
-            s if s.matches("instanceId") /* InstanceId com.amazonaws.ec2#VolumeAttachment$InstanceId */ =>  {
+            s if s.matches("availabilityZoneId") /* AvailabilityZoneId com.amazonaws.ec2#VolumeAttachment$AvailabilityZoneId */ =>  {
                 let var_6 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -90,11 +90,25 @@ pub fn de_volume_attachment(
                         ?
                     )
                 ;
-                builder = builder.set_instance_id(var_6);
+                builder = builder.set_availability_zone_id(var_6);
             }
             ,
-            s if s.matches("device") /* Device com.amazonaws.ec2#VolumeAttachment$Device */ =>  {
+            s if s.matches("trimState") /* TrimState com.amazonaws.ec2#VolumeAttachment$TrimState */ =>  {
                 let var_7 =
+                    Some(
+                        Result::<crate::types::TrimState, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::TrimState::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_trim_state(var_7);
+            }
+            ,
+            s if s.matches("volumeId") /* VolumeId com.amazonaws.ec2#VolumeAttachment$VolumeId */ =>  {
+                let var_8 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -103,11 +117,37 @@ pub fn de_volume_attachment(
                         ?
                     )
                 ;
-                builder = builder.set_device(var_7);
+                builder = builder.set_volume_id(var_8);
+            }
+            ,
+            s if s.matches("instanceId") /* InstanceId com.amazonaws.ec2#VolumeAttachment$InstanceId */ =>  {
+                let var_9 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_instance_id(var_9);
+            }
+            ,
+            s if s.matches("device") /* Device com.amazonaws.ec2#VolumeAttachment$Device */ =>  {
+                let var_10 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_device(var_10);
             }
             ,
             s if s.matches("status") /* State com.amazonaws.ec2#VolumeAttachment$State */ =>  {
-                let var_8 =
+                let var_11 =
                     Some(
                         Result::<crate::types::VolumeAttachmentState, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::VolumeAttachmentState::from(
@@ -117,11 +157,11 @@ pub fn de_volume_attachment(
                         ?
                     )
                 ;
-                builder = builder.set_state(var_8);
+                builder = builder.set_state(var_11);
             }
             ,
             s if s.matches("attachTime") /* AttachTime com.amazonaws.ec2#VolumeAttachment$AttachTime */ =>  {
-                let var_9 =
+                let var_12 =
                     Some(
                         ::aws_smithy_types::DateTime::from_str(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -131,7 +171,7 @@ pub fn de_volume_attachment(
                         ?
                     )
                 ;
-                builder = builder.set_attach_time(var_9);
+                builder = builder.set_attach_time(var_12);
             }
             ,
             _ => {}

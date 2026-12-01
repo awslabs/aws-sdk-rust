@@ -22,6 +22,8 @@ pub struct LifecyclePolicySummary {
     /// <p><code>INSTANCE</code> - Default policy for EBS-backed AMIs</p></li>
     /// </ul>
     pub default_policy: ::std::option::Option<bool>,
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub policy_class: ::std::option::Option<crate::types::PolicyClassValues>,
 }
 impl LifecyclePolicySummary {
     /// <p>The identifier of the lifecycle policy.</p>
@@ -54,6 +56,10 @@ impl LifecyclePolicySummary {
     pub fn default_policy(&self) -> ::std::option::Option<bool> {
         self.default_policy
     }
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub fn policy_class(&self) -> ::std::option::Option<&crate::types::PolicyClassValues> {
+        self.policy_class.as_ref()
+    }
 }
 impl LifecyclePolicySummary {
     /// Creates a new builder-style object to manufacture [`LifecyclePolicySummary`](crate::types::LifecyclePolicySummary).
@@ -72,6 +78,7 @@ pub struct LifecyclePolicySummaryBuilder {
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) policy_type: ::std::option::Option<crate::types::PolicyTypeValues>,
     pub(crate) default_policy: ::std::option::Option<bool>,
+    pub(crate) policy_class: ::std::option::Option<crate::types::PolicyClassValues>,
 }
 impl LifecyclePolicySummaryBuilder {
     /// <p>The identifier of the lifecycle policy.</p>
@@ -182,6 +189,20 @@ impl LifecyclePolicySummaryBuilder {
     pub fn get_default_policy(&self) -> &::std::option::Option<bool> {
         &self.default_policy
     }
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub fn policy_class(mut self, input: crate::types::PolicyClassValues) -> Self {
+        self.policy_class = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub fn set_policy_class(mut self, input: ::std::option::Option<crate::types::PolicyClassValues>) -> Self {
+        self.policy_class = input;
+        self
+    }
+    /// <p>The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is <code>MULTI_AVAILABILITY_ZONE_POLICY</code>.</p>
+    pub fn get_policy_class(&self) -> &::std::option::Option<crate::types::PolicyClassValues> {
+        &self.policy_class
+    }
     /// Consumes the builder and constructs a [`LifecyclePolicySummary`](crate::types::LifecyclePolicySummary).
     pub fn build(self) -> crate::types::LifecyclePolicySummary {
         crate::types::LifecyclePolicySummary {
@@ -191,6 +212,7 @@ impl LifecyclePolicySummaryBuilder {
             tags: self.tags,
             policy_type: self.policy_type,
             default_policy: self.default_policy,
+            policy_class: self.policy_class,
         }
     }
 }

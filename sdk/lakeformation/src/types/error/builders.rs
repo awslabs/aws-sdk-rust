@@ -11,6 +11,12 @@ pub use crate::types::error::_invalid_input_exception::InvalidInputExceptionBuil
 
 pub use crate::types::error::_operation_timeout_exception::OperationTimeoutExceptionBuilder;
 
+pub use crate::types::error::_federation_source_exception::FederationSourceExceptionBuilder;
+
+pub use crate::types::error::_federation_source_retryable_exception::FederationSourceRetryableExceptionBuilder;
+
+pub use crate::types::error::_glue_encryption_exception::GlueEncryptionExceptionBuilder;
+
 pub use crate::types::error::_already_exists_exception::AlreadyExistsExceptionBuilder;
 
 pub use crate::types::error::_resource_number_limit_exceeded_exception::ResourceNumberLimitExceededExceptionBuilder;
@@ -28,8 +34,6 @@ pub use crate::types::error::_expired_exception::ExpiredExceptionBuilder;
 pub use crate::types::error::_statistics_not_ready_yet_exception::StatisticsNotReadyYetExceptionBuilder;
 
 pub use crate::types::error::_throttled_exception::ThrottledExceptionBuilder;
-
-pub use crate::types::error::_glue_encryption_exception::GlueEncryptionExceptionBuilder;
 
 pub use crate::types::error::_conflict_exception::ConflictExceptionBuilder;
 

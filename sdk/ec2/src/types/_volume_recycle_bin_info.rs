@@ -34,6 +34,8 @@ pub struct VolumeRecycleBinInfo {
     pub recycle_bin_enter_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The date and time when the volume is to be permanently deleted from the Recycle Bin.</p>
     pub recycle_bin_exit_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone volumes.</p>
+    pub multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
 }
 impl VolumeRecycleBinInfo {
     /// <p>The ID of the volume.</p>
@@ -96,6 +98,10 @@ impl VolumeRecycleBinInfo {
     pub fn recycle_bin_exit_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.recycle_bin_exit_time.as_ref()
     }
+    /// <p>The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        self.multi_availability_zone_configuration.as_ref()
+    }
 }
 impl VolumeRecycleBinInfo {
     /// Creates a new builder-style object to manufacture [`VolumeRecycleBinInfo`](crate::types::VolumeRecycleBinInfo).
@@ -123,6 +129,7 @@ pub struct VolumeRecycleBinInfoBuilder {
     pub(crate) create_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) recycle_bin_enter_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) recycle_bin_exit_time: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
 }
 impl VolumeRecycleBinInfoBuilder {
     /// <p>The ID of the volume.</p>
@@ -335,6 +342,23 @@ impl VolumeRecycleBinInfoBuilder {
     pub fn get_recycle_bin_exit_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.recycle_bin_exit_time
     }
+    /// <p>The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfiguration) -> Self {
+        self.multi_availability_zone_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn set_multi_availability_zone_configuration(
+        mut self,
+        input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
+    ) -> Self {
+        self.multi_availability_zone_configuration = input;
+        self
+    }
+    /// <p>The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone volumes.</p>
+    pub fn get_multi_availability_zone_configuration(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration> {
+        &self.multi_availability_zone_configuration
+    }
     /// Consumes the builder and constructs a [`VolumeRecycleBinInfo`](crate::types::VolumeRecycleBinInfo).
     pub fn build(self) -> crate::types::VolumeRecycleBinInfo {
         crate::types::VolumeRecycleBinInfo {
@@ -353,6 +377,7 @@ impl VolumeRecycleBinInfoBuilder {
             create_time: self.create_time,
             recycle_bin_enter_time: self.recycle_bin_enter_time,
             recycle_bin_exit_time: self.recycle_bin_exit_time,
+            multi_availability_zone_configuration: self.multi_availability_zone_configuration,
         }
     }
 }

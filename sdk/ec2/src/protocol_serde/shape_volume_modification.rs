@@ -252,6 +252,54 @@ pub fn de_volume_modification(
                 builder = builder.set_operator(var_17);
             }
             ,
+            s if s.matches("originalMultiAvailabilityZoneConfiguration") /* OriginalMultiAvailabilityZoneConfiguration com.amazonaws.ec2#VolumeModification$OriginalMultiAvailabilityZoneConfiguration */ =>  {
+                let var_18 =
+                    Some(
+                        crate::protocol_serde::shape_multi_availability_zone_volume_configuration::de_multi_availability_zone_volume_configuration(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_original_multi_availability_zone_configuration(var_18);
+            }
+            ,
+            s if s.matches("targetMultiAvailabilityZoneConfiguration") /* TargetMultiAvailabilityZoneConfiguration com.amazonaws.ec2#VolumeModification$TargetMultiAvailabilityZoneConfiguration */ =>  {
+                let var_19 =
+                    Some(
+                        crate::protocol_serde::shape_multi_availability_zone_volume_configuration::de_multi_availability_zone_volume_configuration(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_target_multi_availability_zone_configuration(var_19);
+            }
+            ,
+            s if s.matches("targetTrimOnAttach") /* TargetTrimOnAttach com.amazonaws.ec2#VolumeModification$TargetTrimOnAttach */ =>  {
+                let var_20 =
+                    Some(
+                        Result::<crate::types::TrimOnAttach, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::TrimOnAttach::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_target_trim_on_attach(var_20);
+            }
+            ,
+            s if s.matches("originalTrimOnAttach") /* OriginalTrimOnAttach com.amazonaws.ec2#VolumeModification$OriginalTrimOnAttach */ =>  {
+                let var_21 =
+                    Some(
+                        Result::<crate::types::TrimOnAttach, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::TrimOnAttach::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_original_trim_on_attach(var_21);
+            }
+            ,
             _ => {}
         }
     }

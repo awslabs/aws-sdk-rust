@@ -40,6 +40,9 @@ pub struct DataLakeSettings {
     pub external_data_filtering_allow_list: ::std::option::Option<::std::vec::Vec<crate::types::DataLakePrincipal>>,
     /// <p>Lake Formation relies on a privileged process secured by Amazon EMR or the third party integrator to tag the user's role while assuming it. Lake Formation will publish the acceptable key-value pair, for example key = "LakeFormationTrustedCaller" and value = "TRUE" and the third party integrator must properly tag the temporary security credentials that will be used to call Lake Formation's administrative APIs.</p>
     pub authorized_session_tag_value_list: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    /// <p>Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).</p>
+    /// <p>If you omit <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake Formation preserves your stored IdP settings.</p>
+    pub idp_settings: ::std::option::Option<crate::types::IdpSettings>,
 }
 impl DataLakeSettings {
     /// <p>A list of Lake Formation principals. Supported principals are IAM users or IAM roles.</p>
@@ -112,6 +115,11 @@ impl DataLakeSettings {
     pub fn authorized_session_tag_value_list(&self) -> &[::std::string::String] {
         self.authorized_session_tag_value_list.as_deref().unwrap_or_default()
     }
+    /// <p>Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).</p>
+    /// <p>If you omit <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake Formation preserves your stored IdP settings.</p>
+    pub fn idp_settings(&self) -> ::std::option::Option<&crate::types::IdpSettings> {
+        self.idp_settings.as_ref()
+    }
 }
 impl DataLakeSettings {
     /// Creates a new builder-style object to manufacture [`DataLakeSettings`](crate::types::DataLakeSettings).
@@ -134,6 +142,7 @@ pub struct DataLakeSettingsBuilder {
     pub(crate) allow_full_table_external_data_access: ::std::option::Option<bool>,
     pub(crate) external_data_filtering_allow_list: ::std::option::Option<::std::vec::Vec<crate::types::DataLakePrincipal>>,
     pub(crate) authorized_session_tag_value_list: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    pub(crate) idp_settings: ::std::option::Option<crate::types::IdpSettings>,
 }
 impl DataLakeSettingsBuilder {
     /// Appends an item to `data_lake_admins`.
@@ -375,6 +384,23 @@ impl DataLakeSettingsBuilder {
     pub fn get_authorized_session_tag_value_list(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.authorized_session_tag_value_list
     }
+    /// <p>Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).</p>
+    /// <p>If you omit <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake Formation preserves your stored IdP settings.</p>
+    pub fn idp_settings(mut self, input: crate::types::IdpSettings) -> Self {
+        self.idp_settings = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).</p>
+    /// <p>If you omit <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake Formation preserves your stored IdP settings.</p>
+    pub fn set_idp_settings(mut self, input: ::std::option::Option<crate::types::IdpSettings>) -> Self {
+        self.idp_settings = input;
+        self
+    }
+    /// <p>Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).</p>
+    /// <p>If you omit <code>IdpSettings</code> from a <code>PutDataLakeSettings</code> request, Lake Formation preserves your stored IdP settings.</p>
+    pub fn get_idp_settings(&self) -> &::std::option::Option<crate::types::IdpSettings> {
+        &self.idp_settings
+    }
     /// Consumes the builder and constructs a [`DataLakeSettings`](crate::types::DataLakeSettings).
     pub fn build(self) -> crate::types::DataLakeSettings {
         crate::types::DataLakeSettings {
@@ -388,6 +414,7 @@ impl DataLakeSettingsBuilder {
             allow_full_table_external_data_access: self.allow_full_table_external_data_access,
             external_data_filtering_allow_list: self.external_data_filtering_allow_list,
             authorized_session_tag_value_list: self.authorized_session_tag_value_list,
+            idp_settings: self.idp_settings,
         }
     }
 }

@@ -59,6 +59,39 @@ static CREATEKNOWLEDGEBASEINPUT_MEMBER_STORAGE_CONFIGURATION: ::aws_smithy_schem
     "storageConfiguration",
     5,
 );
+static CREATEKNOWLEDGEBASEINPUT_MEMBER_USER_CONTEXT_MODE_FOR_RETRIEVAL: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.bedrockagent.synthetic#CreateKnowledgeBaseInput$userContextModeForRetrieval",
+            "com.amazonaws.bedrockagent.synthetic",
+            "CreateKnowledgeBaseInput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "userContextModeForRetrieval",
+        6,
+    );
+static CREATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.bedrockagent#TrustedIdentitySources$member",
+            "com.amazonaws.bedrockagent",
+            "TrustedIdentitySources",
+        ),
+        ::aws_smithy_schema::ShapeType::Union,
+        "member",
+        0,
+    );
+static CREATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.bedrockagent.synthetic#CreateKnowledgeBaseInput$trustedIdentitySources",
+        "com.amazonaws.bedrockagent.synthetic",
+        "CreateKnowledgeBaseInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "trustedIdentitySources",
+    7,
+)
+.with_list_member(&CREATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES_MEMBER);
 static CREATEKNOWLEDGEBASEINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.bedrockagent#TagsMap$key", "com.amazonaws.bedrockagent", "TagsMap"),
     ::aws_smithy_schema::ShapeType::String,
@@ -79,7 +112,7 @@ static CREATEKNOWLEDGEBASEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "tags",
-    6,
+    8,
 )
 .with_map_members(&CREATEKNOWLEDGEBASEINPUT_MEMBER_TAGS_KEY, &CREATEKNOWLEDGEBASEINPUT_MEMBER_TAGS_VALUE);
 static CREATEKNOWLEDGEBASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -96,6 +129,8 @@ static CREATEKNOWLEDGEBASEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
         &CREATEKNOWLEDGEBASEINPUT_MEMBER_ROLE_ARN,
         &CREATEKNOWLEDGEBASEINPUT_MEMBER_KNOWLEDGE_BASE_CONFIGURATION,
         &CREATEKNOWLEDGEBASEINPUT_MEMBER_STORAGE_CONFIGURATION,
+        &CREATEKNOWLEDGEBASEINPUT_MEMBER_USER_CONTEXT_MODE_FOR_RETRIEVAL,
+        &CREATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES,
         &CREATEKNOWLEDGEBASEINPUT_MEMBER_TAGS,
     ],
 )
@@ -133,6 +168,20 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.storage_configuration {
             ser.write_struct(&CREATEKNOWLEDGEBASEINPUT_MEMBER_STORAGE_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.user_context_mode_for_retrieval {
+            ser.write_string(&CREATEKNOWLEDGEBASEINPUT_MEMBER_USER_CONTEXT_MODE_FOR_RETRIEVAL, val.as_str())?;
+        }
+        if let Some(ref val) = self.trusted_identity_sources {
+            ser.write_list(
+                &CREATEKNOWLEDGEBASEINPUT_MEMBER_TRUSTED_IDENTITY_SOURCES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::TrustedIdentitySource::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         if let Some(ref val) = self.tags {
             ser.write_map(
@@ -206,6 +255,28 @@ impl crate::operation::create_knowledge_base::builders::CreateKnowledgeBaseInput
                     }
                 }
                 Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.user_context_mode_for_retrieval =
+                            Some(crate::types::UserContextModeForRetrieval::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.trusted_identity_sources = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::TrustedIdentitySource::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

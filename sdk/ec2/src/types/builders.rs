@@ -321,7 +321,11 @@ pub use crate::types::_virtual_edge_network_route_server_peer_bgp_options_reques
 
 pub use crate::types::_virtual_edge_network_route_server_peer::VirtualEdgeNetworkRouteServerPeerBuilder;
 
+pub use crate::types::_multi_availability_zone_volume_configuration_request::MultiAvailabilityZoneVolumeConfigurationRequestBuilder;
+
 pub use crate::types::_operator_response::OperatorResponseBuilder;
+
+pub use crate::types::_multi_availability_zone_volume_configuration::MultiAvailabilityZoneVolumeConfigurationBuilder;
 
 pub use crate::types::_vpc_encryption_control_configuration::VpcEncryptionControlConfigurationBuilder;
 
@@ -496,6 +500,8 @@ pub use crate::types::_modify_verified_access_trust_provider_oidc_options::Modif
 pub use crate::types::_modify_verified_access_trust_provider_device_options::ModifyVerifiedAccessTrustProviderDeviceOptionsBuilder;
 
 pub use crate::types::_modify_verified_access_native_application_oidc_options::ModifyVerifiedAccessNativeApplicationOidcOptionsBuilder;
+
+pub use crate::types::_multi_availability_zone_volume_configuration_modify_request::MultiAvailabilityZoneVolumeConfigurationModifyRequestBuilder;
 
 pub use crate::types::_volume_modification::VolumeModificationBuilder;
 
@@ -1071,6 +1077,8 @@ pub use crate::types::_enable_fast_snapshot_restore_error_item::EnableFastSnapsh
 
 pub use crate::types::_verified_access_instance_open_vpn_client_configuration::VerifiedAccessInstanceOpenVpnClientConfigurationBuilder;
 
+pub use crate::types::_volume_failover_info::VolumeFailoverInfoBuilder;
+
 pub use crate::types::_image_criterion::ImageCriterionBuilder;
 
 pub use crate::types::_associated_role::AssociatedRoleBuilder;
@@ -1435,6 +1443,10 @@ pub use crate::types::_virtual_edge_network_gateway_route_table_association_rout
 
 pub use crate::types::_virtual_edge_network_route_server_peer_bfd_configuration::VirtualEdgeNetworkRouteServerPeerBfdConfigurationBuilder;
 
+pub use crate::types::_standby_volume_availability_zone_request::StandbyVolumeAvailabilityZoneRequestBuilder;
+
+pub use crate::types::_standby_volume_availability_zone::StandbyVolumeAvailabilityZoneBuilder;
+
 pub use crate::types::_vpc_encryption_control_exclusion::VpcEncryptionControlExclusionBuilder;
 
 pub use crate::types::_security_group_identifier::SecurityGroupIdentifierBuilder;
@@ -1560,6 +1572,8 @@ pub use crate::types::_spot_instance_status::SpotInstanceStatusBuilder;
 pub use crate::types::_volume_status_info::VolumeStatusInfoBuilder;
 
 pub use crate::types::_initialization_status_details::InitializationStatusDetailsBuilder;
+
+pub use crate::types::_multi_availability_zone_status_details::MultiAvailabilityZoneStatusDetailsBuilder;
 
 pub use crate::types::_active_vpn_tunnel_additional_key_exchange::ActiveVpnTunnelAdditionalKeyExchangeBuilder;
 
@@ -1830,6 +1844,8 @@ pub use crate::types::_disable_fast_snapshot_restore_state_error_item::DisableFa
 pub use crate::types::_enable_fast_snapshot_restore_state_error_item::EnableFastSnapshotRestoreStateErrorItemBuilder;
 
 pub use crate::types::_verified_access_instance_open_vpn_client_configuration_route::VerifiedAccessInstanceOpenVpnClientConfigurationRouteBuilder;
+
+pub use crate::types::_failover_availability_zone::FailoverAvailabilityZoneBuilder;
 
 pub use crate::types::_image_watermark_filter_response::ImageWatermarkFilterResponseBuilder;
 
