@@ -14,10 +14,12 @@
 /// match metric {
 ///     Metric::AmortizedCost => { /* ... */ },
 ///     Metric::BlendedCost => { /* ... */ },
+///     Metric::EstimatedContractedCost => { /* ... */ },
 ///     Metric::Hours => { /* ... */ },
 ///     Metric::NetAmortizedCost => { /* ... */ },
 ///     Metric::NetUnblendedCost => { /* ... */ },
 ///     Metric::NormalizedUsageAmount => { /* ... */ },
+///     Metric::PublicOnDemandCost => { /* ... */ },
 ///     Metric::UnblendedCost => { /* ... */ },
 ///     Metric::UsageQuantity => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -53,6 +55,8 @@ pub enum Metric {
     #[allow(missing_docs)] // documentation missing in model
     BlendedCost,
     #[allow(missing_docs)] // documentation missing in model
+    EstimatedContractedCost,
+    #[allow(missing_docs)] // documentation missing in model
     Hours,
     #[allow(missing_docs)] // documentation missing in model
     NetAmortizedCost,
@@ -60,6 +64,8 @@ pub enum Metric {
     NetUnblendedCost,
     #[allow(missing_docs)] // documentation missing in model
     NormalizedUsageAmount,
+    #[allow(missing_docs)] // documentation missing in model
+    PublicOnDemandCost,
     #[allow(missing_docs)] // documentation missing in model
     UnblendedCost,
     #[allow(missing_docs)] // documentation missing in model
@@ -73,10 +79,12 @@ impl ::std::convert::From<&str> for Metric {
         match s {
             "AmortizedCost" => Metric::AmortizedCost,
             "BlendedCost" => Metric::BlendedCost,
+            "EstimatedContractedCost" => Metric::EstimatedContractedCost,
             "Hours" => Metric::Hours,
             "NetAmortizedCost" => Metric::NetAmortizedCost,
             "NetUnblendedCost" => Metric::NetUnblendedCost,
             "NormalizedUsageAmount" => Metric::NormalizedUsageAmount,
+            "PublicOnDemandCost" => Metric::PublicOnDemandCost,
             "UnblendedCost" => Metric::UnblendedCost,
             "UsageQuantity" => Metric::UsageQuantity,
             other => Metric::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -96,10 +104,12 @@ impl Metric {
         match self {
             Metric::AmortizedCost => "AmortizedCost",
             Metric::BlendedCost => "BlendedCost",
+            Metric::EstimatedContractedCost => "EstimatedContractedCost",
             Metric::Hours => "Hours",
             Metric::NetAmortizedCost => "NetAmortizedCost",
             Metric::NetUnblendedCost => "NetUnblendedCost",
             Metric::NormalizedUsageAmount => "NormalizedUsageAmount",
+            Metric::PublicOnDemandCost => "PublicOnDemandCost",
             Metric::UnblendedCost => "UnblendedCost",
             Metric::UsageQuantity => "UsageQuantity",
             Metric::Unknown(value) => value.as_str(),
@@ -110,10 +120,12 @@ impl Metric {
         &[
             "AmortizedCost",
             "BlendedCost",
+            "EstimatedContractedCost",
             "Hours",
             "NetAmortizedCost",
             "NetUnblendedCost",
             "NormalizedUsageAmount",
+            "PublicOnDemandCost",
             "UnblendedCost",
             "UsageQuantity",
         ]
@@ -141,10 +153,12 @@ impl ::std::fmt::Display for Metric {
         match self {
             Metric::AmortizedCost => write!(f, "AmortizedCost"),
             Metric::BlendedCost => write!(f, "BlendedCost"),
+            Metric::EstimatedContractedCost => write!(f, "EstimatedContractedCost"),
             Metric::Hours => write!(f, "Hours"),
             Metric::NetAmortizedCost => write!(f, "NetAmortizedCost"),
             Metric::NetUnblendedCost => write!(f, "NetUnblendedCost"),
             Metric::NormalizedUsageAmount => write!(f, "NormalizedUsageAmount"),
+            Metric::PublicOnDemandCost => write!(f, "PublicOnDemandCost"),
             Metric::UnblendedCost => write!(f, "UnblendedCost"),
             Metric::UsageQuantity => write!(f, "UsageQuantity"),
             Metric::Unknown(value) => write!(f, "{value}"),

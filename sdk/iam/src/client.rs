@@ -230,6 +230,12 @@ mod create_user;
 
 mod create_virtual_mfa_device;
 
+mod create_workload_identity_provider;
+
+mod create_workload_identity_provider_outbound_signer;
+
+mod create_workload_identity_template;
+
 /// Operation customization and supporting types.
 ///
 /// The underlying HTTP requests made during an operation can be customized
@@ -305,11 +311,23 @@ mod delete_user_policy;
 
 mod delete_virtual_mfa_device;
 
+mod delete_workload_identity_provider;
+
+mod delete_workload_identity_provider_outbound_signer;
+
+mod delete_workload_identity_provider_resource_policy;
+
+mod delete_workload_identity_template;
+
+mod delete_workload_identity_template_attestation_policy;
+
 mod detach_group_policy;
 
 mod detach_role_policy;
 
 mod detach_user_policy;
+
+mod disable_organization_level_resources;
 
 mod disable_organizations_root_credentials_management;
 
@@ -317,13 +335,19 @@ mod disable_organizations_root_sessions;
 
 mod disable_outbound_web_identity_federation;
 
+mod disable_workload_identity_provider_outbound_signer;
+
 mod enable_mfa_device;
+
+mod enable_organization_level_resources;
 
 mod enable_organizations_root_credentials_management;
 
 mod enable_organizations_root_sessions;
 
 mod enable_outbound_web_identity_federation;
+
+mod enable_workload_identity_provider_outbound_signer;
 
 mod generate_credential_report;
 
@@ -392,6 +416,16 @@ mod get_ssh_public_key;
 mod get_user;
 
 mod get_user_policy;
+
+mod get_workload_identity_provider;
+
+mod get_workload_identity_provider_deletion_status;
+
+mod get_workload_identity_provider_resource_policy;
+
+mod get_workload_identity_template;
+
+mod get_workload_identity_template_attestation_policy;
 
 mod list_access_keys;
 
@@ -465,6 +499,16 @@ mod list_users;
 
 mod list_virtual_mfa_devices;
 
+mod list_workload_identity_provider_outbound_signers;
+
+mod list_workload_identity_provider_tags;
+
+mod list_workload_identity_providers;
+
+mod list_workload_identity_template_tags;
+
+mod list_workload_identity_templates;
+
 mod put_account_properties;
 
 mod put_group_policy;
@@ -476,6 +520,10 @@ mod put_role_policy;
 mod put_user_permissions_boundary;
 
 mod put_user_policy;
+
+mod put_workload_identity_provider_resource_policy;
+
+mod put_workload_identity_template_attestation_policy;
 
 mod reject_delegation_request;
 
@@ -515,6 +563,10 @@ mod tag_server_certificate;
 
 mod tag_user;
 
+mod tag_workload_identity_provider;
+
+mod tag_workload_identity_template;
+
 mod untag_instance_profile;
 
 mod untag_mfa_device;
@@ -530,6 +582,10 @@ mod untag_saml_provider;
 mod untag_server_certificate;
 
 mod untag_user;
+
+mod untag_workload_identity_provider;
+
+mod untag_workload_identity_template;
 
 mod update_access_key;
 
@@ -562,6 +618,8 @@ mod update_signing_certificate;
 mod update_ssh_public_key;
 
 mod update_user;
+
+mod update_workload_identity_provider_outbound_signer;
 
 mod upload_server_certificate;
 

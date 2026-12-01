@@ -9,6 +9,8 @@ pub enum Error {
     InvalidRequestException(crate::types::error::InvalidRequestException),
     /// <p>An exception that Athena received when it called a custom metastore. Occurs if the error is not caused by user input (<code>InvalidRequestException</code>) or from the Athena platform (<code>InternalServerException</code>). For example, if a user-created Lambda function is missing permissions, the Lambda <code>4XX</code> exception is returned in a <code>MetadataException</code>.</p>
     MetadataException(crate::types::error::MetadataException),
+    /// <p>The byte range specified in the <code>Range</code> header cannot be satisfied for the query result. Returned with HTTP status code 416.</p>
+    RangeNotSatisfiableException(crate::types::error::RangeNotSatisfiableException),
     /// <p>A resource, such as a workgroup, was not found.</p>
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
     /// <p>The specified session already exists.</p>
@@ -30,6 +32,7 @@ impl ::std::fmt::Display for Error {
             Error::InternalServerException(inner) => inner.fmt(f),
             Error::InvalidRequestException(inner) => inner.fmt(f),
             Error::MetadataException(inner) => inner.fmt(f),
+            Error::RangeNotSatisfiableException(inner) => inner.fmt(f),
             Error::ResourceNotFoundException(inner) => inner.fmt(f),
             Error::SessionAlreadyExistsException(inner) => inner.fmt(f),
             Error::TooManyRequestsException(inner) => inner.fmt(f),
@@ -57,6 +60,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::InternalServerException(inner) => inner.meta(),
             Self::InvalidRequestException(inner) => inner.meta(),
             Self::MetadataException(inner) => inner.meta(),
+            Self::RangeNotSatisfiableException(inner) => inner.meta(),
             Self::ResourceNotFoundException(inner) => inner.meta(),
             Self::SessionAlreadyExistsException(inner) => inner.meta(),
             Self::TooManyRequestsException(inner) => inner.meta(),
@@ -976,6 +980,41 @@ impl From<crate::operation::get_query_results::GetQueryResultsError> for Error {
             crate::operation::get_query_results::GetQueryResultsError::InvalidRequestException(inner) => Error::InvalidRequestException(inner),
             crate::operation::get_query_results::GetQueryResultsError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
             crate::operation::get_query_results::GetQueryResultsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_query_result_stream::GetQueryResultStreamError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_query_result_stream::GetQueryResultStreamError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_query_result_stream::GetQueryResultStreamError> for Error {
+    fn from(err: crate::operation::get_query_result_stream::GetQueryResultStreamError) -> Self {
+        match err {
+            crate::operation::get_query_result_stream::GetQueryResultStreamError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_query_result_stream::GetQueryResultStreamError::InvalidRequestException(inner) => {
+                Error::InvalidRequestException(inner)
+            }
+            crate::operation::get_query_result_stream::GetQueryResultStreamError::RangeNotSatisfiableException(inner) => {
+                Error::RangeNotSatisfiableException(inner)
+            }
+            crate::operation::get_query_result_stream::GetQueryResultStreamError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::get_query_result_stream::GetQueryResultStreamError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2182,6 +2221,7 @@ impl ::std::error::Error for Error {
             Error::InternalServerException(inner) => inner.source(),
             Error::InvalidRequestException(inner) => inner.source(),
             Error::MetadataException(inner) => inner.source(),
+            Error::RangeNotSatisfiableException(inner) => inner.source(),
             Error::ResourceNotFoundException(inner) => inner.source(),
             Error::SessionAlreadyExistsException(inner) => inner.source(),
             Error::TooManyRequestsException(inner) => inner.source(),
@@ -2195,6 +2235,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::InternalServerException(e) => e.request_id(),
             Self::InvalidRequestException(e) => e.request_id(),
             Self::MetadataException(e) => e.request_id(),
+            Self::RangeNotSatisfiableException(e) => e.request_id(),
             Self::ResourceNotFoundException(e) => e.request_id(),
             Self::SessionAlreadyExistsException(e) => e.request_id(),
             Self::TooManyRequestsException(e) => e.request_id(),

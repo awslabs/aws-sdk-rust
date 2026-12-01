@@ -209,4 +209,18 @@ impl UpdateRegistryFluentBuilder {
     pub fn get_auto_detection_configuration(&self) -> &::std::option::Option<crate::types::UpdatedAutoDetectionConfiguration> {
         self.inner.get_auto_detection_configuration()
     }
+    /// <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+    pub fn record_visibility_configuration(mut self, input: crate::types::RecordVisibilityConfigurationUpdate) -> Self {
+        self.inner = self.inner.record_visibility_configuration(input);
+        self
+    }
+    /// <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+    pub fn set_record_visibility_configuration(mut self, input: ::std::option::Option<crate::types::RecordVisibilityConfigurationUpdate>) -> Self {
+        self.inner = self.inner.set_record_visibility_configuration(input);
+        self
+    }
+    /// <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+    pub fn get_record_visibility_configuration(&self) -> &::std::option::Option<crate::types::RecordVisibilityConfigurationUpdate> {
+        self.inner.get_record_visibility_configuration()
+    }
 }

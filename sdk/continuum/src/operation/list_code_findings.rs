@@ -340,15 +340,15 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for ListCodeFindi
 #[non_exhaustive]
 #[derive(::std::fmt::Debug)]
 pub enum ListCodeFindingsError {
-    /// The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+    /// <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
     AccessDeniedException(crate::types::error::AccessDeniedException),
-    /// The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+    /// <p>An unexpected error occurred on the server. Try the request again.</p>
     InternalServerException(crate::types::error::InternalServerException),
-    /// The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
+    /// <p>The resource you requested doesn't exist. Check the identifier and try again.</p>
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
-    /// The request was denied due to request throttling.
+    /// <p>The request was denied due to request throttling.</p>
     ThrottlingException(crate::types::error::ThrottlingException),
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The request isn't valid. Check the request parameters and try again.</p>
     ValidationException(crate::types::error::ValidationException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \

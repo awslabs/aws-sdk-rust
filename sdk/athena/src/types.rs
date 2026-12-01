@@ -97,11 +97,17 @@ pub use crate::types::_capacity_reservation_status::CapacityReservationStatus;
 
 pub use crate::types::_capacity_allocation::CapacityAllocation;
 
+pub use crate::types::_named_query_compatibility_result::NamedQueryCompatibilityResult;
+
 pub use crate::types::_statement_type::StatementType;
 
 pub use crate::types::_query_execution_status::QueryExecutionStatus;
 
 pub use crate::types::_query_execution_statistics::QueryExecutionStatistics;
+
+pub use crate::types::_compatibility_result::CompatibilityResult;
+
+pub use crate::types::_compatibility_context::CompatibilityContext;
 
 pub use crate::types::_result_set_metadata::ResultSetMetadata;
 
@@ -156,6 +162,10 @@ pub use crate::types::_managed_query_results_encryption_configuration::ManagedQu
 pub use crate::types::_authentication_type::AuthenticationType;
 
 pub use crate::types::_capacity_allocation_status::CapacityAllocationStatus;
+
+pub use crate::types::_compatibility_status::CompatibilityStatus;
+
+pub use crate::types::_compatibility_confidence::CompatibilityConfidence;
 
 pub use crate::types::_query_execution_state::QueryExecutionState;
 
@@ -227,6 +237,14 @@ mod _column_info;
 
 mod _column_nullable;
 
+mod _compatibility_confidence;
+
+mod _compatibility_context;
+
+mod _compatibility_result;
+
+mod _compatibility_status;
+
 mod _connection_type;
 
 mod _customer_content_encryption_configuration;
@@ -274,6 +292,8 @@ mod _managed_query_results_encryption_configuration;
 mod _monitoring_configuration;
 
 mod _named_query;
+
+mod _named_query_compatibility_result;
 
 mod _notebook_metadata;
 

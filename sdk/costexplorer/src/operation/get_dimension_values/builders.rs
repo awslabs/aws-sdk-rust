@@ -138,18 +138,21 @@ impl GetDimensionValuesFluentBuilder {
     }
     /// <p>The name of the dimension. Each <code>Dimension</code> is available for a different <code>Context</code>. For more information, see <code>Context</code>. <code>LINK_ACCOUNT_NAME</code> and <code>SERVICE_CODE</code> can only be used in <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/AAPI_CostCategoryRule.html">CostCategoryRule</a>.</p>
     /// <p><code>PRODUCT_ATTRIBUTE</code> returns the product attribute keys that are available for your costs of supported services, or the values of the key that you specify in <code>DimensionKey</code>. <code>PRODUCT_ATTRIBUTE</code> is supported only in the <code>COST_AND_USAGE</code> context.</p>
+    /// <p><code>IAM_PRINCIPAL</code>, <code>IDENTITY_CENTER_GROUP</code>, and <code>IDENTITY_CENTER_USER</code> return values from your artificial intelligence (AI) usage only.</p>
     pub fn dimension(mut self, input: crate::types::Dimension) -> Self {
         self.inner = self.inner.dimension(input);
         self
     }
     /// <p>The name of the dimension. Each <code>Dimension</code> is available for a different <code>Context</code>. For more information, see <code>Context</code>. <code>LINK_ACCOUNT_NAME</code> and <code>SERVICE_CODE</code> can only be used in <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/AAPI_CostCategoryRule.html">CostCategoryRule</a>.</p>
     /// <p><code>PRODUCT_ATTRIBUTE</code> returns the product attribute keys that are available for your costs of supported services, or the values of the key that you specify in <code>DimensionKey</code>. <code>PRODUCT_ATTRIBUTE</code> is supported only in the <code>COST_AND_USAGE</code> context.</p>
+    /// <p><code>IAM_PRINCIPAL</code>, <code>IDENTITY_CENTER_GROUP</code>, and <code>IDENTITY_CENTER_USER</code> return values from your artificial intelligence (AI) usage only.</p>
     pub fn set_dimension(mut self, input: ::std::option::Option<crate::types::Dimension>) -> Self {
         self.inner = self.inner.set_dimension(input);
         self
     }
     /// <p>The name of the dimension. Each <code>Dimension</code> is available for a different <code>Context</code>. For more information, see <code>Context</code>. <code>LINK_ACCOUNT_NAME</code> and <code>SERVICE_CODE</code> can only be used in <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/AAPI_CostCategoryRule.html">CostCategoryRule</a>.</p>
     /// <p><code>PRODUCT_ATTRIBUTE</code> returns the product attribute keys that are available for your costs of supported services, or the values of the key that you specify in <code>DimensionKey</code>. <code>PRODUCT_ATTRIBUTE</code> is supported only in the <code>COST_AND_USAGE</code> context.</p>
+    /// <p><code>IAM_PRINCIPAL</code>, <code>IDENTITY_CENTER_GROUP</code>, and <code>IDENTITY_CENTER_USER</code> return values from your artificial intelligence (AI) usage only.</p>
     pub fn get_dimension(&self) -> &::std::option::Option<crate::types::Dimension> {
         self.inner.get_dimension()
     }
@@ -173,7 +176,7 @@ impl GetDimensionValuesFluentBuilder {
     pub fn get_dimension_key(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_dimension_key()
     }
-    /// <p>The context for the call to <code>GetDimensionValues</code>. This can be <code>RESERVATIONS</code> or <code>COST_AND_USAGE</code>. The default value is <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>, the resulting dimension values can be used in the <code>GetReservationUtilization</code> operation. If the context is set to <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the <code>GetCostAndUsage</code> operation.</p>
+    /// <p>The context for the call to <code>GetDimensionValues</code>. This can be <code>COST_AND_USAGE</code>, <code>RESERVATIONS</code>, or <code>SAVINGS_PLANS</code>. The default value is <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>, the resulting dimension values can be used in the <code>GetReservationUtilization</code> operation. <code>GetReservationCoverage</code> filters match cost and usage data, so use <code>COST_AND_USAGE</code> values for them. If the context is set to <code>SAVINGS_PLANS</code>, the resulting dimension values can be used in the <code>GetSavingsPlansUtilization</code> and <code>GetSavingsPlansUtilizationDetails</code> operations. If the context is set to <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the <code>GetCostAndUsage</code> operation.</p>
     /// <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
@@ -184,15 +187,15 @@ impl GetDimensionValuesFluentBuilder {
     /// <p>- AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity that's an acting reseller for Amazon Web Services services in India.</p>
     /// <p>- Amazon Web Services Marketplace: The entity that supports the sale of solutions that are built on Amazon Web Services by third-party software providers.</p></li>
     /// <li>
-    /// <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or Linux.</p></li>
+    /// <p>CACHE_ENGINE - The Amazon ElastiCache engine. Examples are <code>Redis</code>, <code>Valkey</code>, and <code>Memcached</code>.</p></li>
     /// <li>
-    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p></li>
+    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Examples are <code>Single-AZ</code> and <code>Multi-AZ</code>.</p></li>
     /// <li>
-    /// <p>DATABASE_ENGINE - The Amazon Relational Database Service database. Examples are Aurora or MySQL.</p></li>
+    /// <p>DATABASE_ENGINE - The Amazon Relational Database Service database engine. Examples are <code>Aurora MySQL</code>, <code>Aurora PostgreSQL</code>, and <code>MySQL</code>.</p></li>
     /// <li>
     /// <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is <code>m4.xlarge</code>.</p></li>
     /// <li>
-    /// <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use cases. Examples are <code>Compute Optimized</code> (for example, <code>C4</code>, <code>C5</code>, <code>C6g</code>, and <code>C7g</code>), <code>Memory Optimization</code> (for example, <code>R4</code>, <code>R5n</code>, <code>R5b</code>, and <code>R6g</code>).</p></li>
+    /// <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use cases. The value is the family code, such as <code>m5</code> or <code>c6g</code> for Amazon EC2. The casing of the code follows each service's product catalog, for example <code>R6G</code> for Amazon Relational Database Service.</p></li>
     /// <li>
     /// <p>INVOICING_ENTITY - The name of the entity that issues the Amazon Web Services invoice.</p></li>
     /// <li>
@@ -200,25 +203,25 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
     /// <li>
-    /// <p>OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.</p></li>
+    /// <p>OPERATING_SYSTEM - The operating system. Examples are <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p></li>
     /// <li>
     /// <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and <code>CreateBucket</code>.</p></li>
     /// <li>
-    /// <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.</p></li>
+    /// <p>PLATFORM - The operating system or platform of the usage. Examples are <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p></li>
     /// <li>
     /// <p>PRODUCT_ATTRIBUTE - The product attributes of supported services, such as the model provider or the model for Amazon Bedrock.</p></li>
     /// <li>
-    /// <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to. Examples include On-Demand Instances and Standard Reserved Instances.</p></li>
+    /// <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to. Examples include <code>On Demand Instances</code>, <code>Standard Reserved Instances</code>, <code>Spot Instances</code>, and <code>Savings Plans</code>.</p></li>
     /// <li>
     /// <p>RESERVATION_ID - The unique identifier for an Amazon Web Services Reservation Instance.</p></li>
     /// <li>
     /// <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p></li>
     /// <li>
-    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute).</p></li>
+    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are <code>ComputeSavingsPlans</code> and <code>EC2InstanceSavingsPlans</code>.</p></li>
     /// <li>
     /// <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p></li>
     /// <li>
-    /// <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p></li>
+    /// <p>TENANCY - The tenancy of a resource. Examples are <code>Shared</code>, <code>Dedicated</code>, and <code>Host</code>.</p></li>
     /// <li>
     /// <p>USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The response for the <code>GetDimensionValues</code> operation includes a unit attribute. Examples include GB and Hrs.</p></li>
     /// <li>
@@ -226,37 +229,42 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>REGION - The Amazon Web Services Region.</p></li>
     /// <li>
-    /// <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees, usage costs, tax refunds, and credits.</p></li>
+    /// <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees, usage costs, tax refunds, and credits. Examples include <code>Usage</code>, <code>Credit</code>, <code>Tax</code>, <code>Recurring</code>, <code>Upfront</code>, and <code>Support</code>.</p></li>
     /// <li>
-    /// <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in feature only available for last 14 days for EC2-Compute Service.</p></li>
+    /// <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in feature that is available for the last 14 days, for the services that you opt in to in Cost Management Console preferences.</p></li>
+    /// <li>
+    /// <p>IAM_PRINCIPAL – The IAM principal that made your AI requests. Cost Explorer removes the session name from an assumed role, and keeps it for an IAM Identity Center session.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage. Your usage counts under every group that its IAM Identity Center user belongs to.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p></li>
     /// </ul>
+    /// <p>Dimension values are case-sensitive and must match exactly when you use them in a filter. Use <code>GetDimensionValues</code> to list the values that are available for your account.</p>
     /// <p>If you set the context to <code>RESERVATIONS</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
     /// <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p></li>
     /// <li>
-    /// <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or Linux.</p></li>
-    /// <li>
-    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p></li>
-    /// <li>
     /// <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is <code>m4.xlarge</code>.</p></li>
     /// <li>
-    /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
+    /// <p>INSTANCE_TYPE_FAMILY - The family of the instance type. An example is <code>m5</code>.</p></li>
     /// <li>
-    /// <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.</p></li>
+    /// <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The <code>name</code> attribute contains the full name of the member account.</p></li>
+    /// <li>
+    /// <p>PLATFORM - The platform of the reservation. For Amazon EC2, examples are <code>Linux/UNIX</code>, <code>Windows</code>, and <code>Red Hat Enterprise Linux</code>. For Amazon Relational Database Service and Amazon ElastiCache, the value is the engine, such as <code>MySQL</code> or <code>Redis</code>. These values can differ from the <code>COST_AND_USAGE</code> values, for example <code>Windows</code> instead of <code>Windows (Amazon VPC)</code>.</p></li>
     /// <li>
     /// <p>REGION - The Amazon Web Services Region.</p></li>
     /// <li>
-    /// <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are regional or a single Availability Zone.</p></li>
+    /// <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are <code>Region</code> and <code>Availability Zone</code>.</p></li>
     /// <li>
-    /// <p>TAG (Coverage only) - The tags that are associated with a Reserved Instance (RI).</p></li>
+    /// <p>SERVICE - The Amazon Web Services service of the reservation, such as Amazon Relational Database Service.</p></li>
     /// <li>
-    /// <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p></li>
+    /// <p>TENANCY - The tenancy of the reservation. Values are <code>Shared</code> and <code>Dedicated</code>.</p></li>
     /// </ul>
     /// <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
-    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)</p></li>
+    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are <code>ComputeSavingsPlans</code>, <code>EC2InstanceSavingsPlans</code>, <code>SageMakerSavingsPlans</code>, and <code>DatabaseSavingsPlans</code>.</p></li>
     /// <li>
     /// <p>PAYMENT_OPTION - The payment option for the given Savings Plans (for example, All Upfront)</p></li>
     /// <li>
@@ -264,7 +272,7 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>INSTANCE_TYPE_FAMILY - The family of instances (For example, <code>m5</code>)</p></li>
     /// <li>
-    /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
+    /// <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The <code>name</code> attribute contains the full name of the member account.</p></li>
     /// <li>
     /// <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p></li>
     /// </ul>
@@ -272,7 +280,7 @@ impl GetDimensionValuesFluentBuilder {
         self.inner = self.inner.context(input);
         self
     }
-    /// <p>The context for the call to <code>GetDimensionValues</code>. This can be <code>RESERVATIONS</code> or <code>COST_AND_USAGE</code>. The default value is <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>, the resulting dimension values can be used in the <code>GetReservationUtilization</code> operation. If the context is set to <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the <code>GetCostAndUsage</code> operation.</p>
+    /// <p>The context for the call to <code>GetDimensionValues</code>. This can be <code>COST_AND_USAGE</code>, <code>RESERVATIONS</code>, or <code>SAVINGS_PLANS</code>. The default value is <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>, the resulting dimension values can be used in the <code>GetReservationUtilization</code> operation. <code>GetReservationCoverage</code> filters match cost and usage data, so use <code>COST_AND_USAGE</code> values for them. If the context is set to <code>SAVINGS_PLANS</code>, the resulting dimension values can be used in the <code>GetSavingsPlansUtilization</code> and <code>GetSavingsPlansUtilizationDetails</code> operations. If the context is set to <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the <code>GetCostAndUsage</code> operation.</p>
     /// <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
@@ -283,15 +291,15 @@ impl GetDimensionValuesFluentBuilder {
     /// <p>- AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity that's an acting reseller for Amazon Web Services services in India.</p>
     /// <p>- Amazon Web Services Marketplace: The entity that supports the sale of solutions that are built on Amazon Web Services by third-party software providers.</p></li>
     /// <li>
-    /// <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or Linux.</p></li>
+    /// <p>CACHE_ENGINE - The Amazon ElastiCache engine. Examples are <code>Redis</code>, <code>Valkey</code>, and <code>Memcached</code>.</p></li>
     /// <li>
-    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p></li>
+    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Examples are <code>Single-AZ</code> and <code>Multi-AZ</code>.</p></li>
     /// <li>
-    /// <p>DATABASE_ENGINE - The Amazon Relational Database Service database. Examples are Aurora or MySQL.</p></li>
+    /// <p>DATABASE_ENGINE - The Amazon Relational Database Service database engine. Examples are <code>Aurora MySQL</code>, <code>Aurora PostgreSQL</code>, and <code>MySQL</code>.</p></li>
     /// <li>
     /// <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is <code>m4.xlarge</code>.</p></li>
     /// <li>
-    /// <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use cases. Examples are <code>Compute Optimized</code> (for example, <code>C4</code>, <code>C5</code>, <code>C6g</code>, and <code>C7g</code>), <code>Memory Optimization</code> (for example, <code>R4</code>, <code>R5n</code>, <code>R5b</code>, and <code>R6g</code>).</p></li>
+    /// <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use cases. The value is the family code, such as <code>m5</code> or <code>c6g</code> for Amazon EC2. The casing of the code follows each service's product catalog, for example <code>R6G</code> for Amazon Relational Database Service.</p></li>
     /// <li>
     /// <p>INVOICING_ENTITY - The name of the entity that issues the Amazon Web Services invoice.</p></li>
     /// <li>
@@ -299,25 +307,25 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
     /// <li>
-    /// <p>OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.</p></li>
+    /// <p>OPERATING_SYSTEM - The operating system. Examples are <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p></li>
     /// <li>
     /// <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and <code>CreateBucket</code>.</p></li>
     /// <li>
-    /// <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.</p></li>
+    /// <p>PLATFORM - The operating system or platform of the usage. Examples are <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p></li>
     /// <li>
     /// <p>PRODUCT_ATTRIBUTE - The product attributes of supported services, such as the model provider or the model for Amazon Bedrock.</p></li>
     /// <li>
-    /// <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to. Examples include On-Demand Instances and Standard Reserved Instances.</p></li>
+    /// <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to. Examples include <code>On Demand Instances</code>, <code>Standard Reserved Instances</code>, <code>Spot Instances</code>, and <code>Savings Plans</code>.</p></li>
     /// <li>
     /// <p>RESERVATION_ID - The unique identifier for an Amazon Web Services Reservation Instance.</p></li>
     /// <li>
     /// <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p></li>
     /// <li>
-    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute).</p></li>
+    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are <code>ComputeSavingsPlans</code> and <code>EC2InstanceSavingsPlans</code>.</p></li>
     /// <li>
     /// <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p></li>
     /// <li>
-    /// <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p></li>
+    /// <p>TENANCY - The tenancy of a resource. Examples are <code>Shared</code>, <code>Dedicated</code>, and <code>Host</code>.</p></li>
     /// <li>
     /// <p>USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The response for the <code>GetDimensionValues</code> operation includes a unit attribute. Examples include GB and Hrs.</p></li>
     /// <li>
@@ -325,37 +333,42 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>REGION - The Amazon Web Services Region.</p></li>
     /// <li>
-    /// <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees, usage costs, tax refunds, and credits.</p></li>
+    /// <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees, usage costs, tax refunds, and credits. Examples include <code>Usage</code>, <code>Credit</code>, <code>Tax</code>, <code>Recurring</code>, <code>Upfront</code>, and <code>Support</code>.</p></li>
     /// <li>
-    /// <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in feature only available for last 14 days for EC2-Compute Service.</p></li>
+    /// <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in feature that is available for the last 14 days, for the services that you opt in to in Cost Management Console preferences.</p></li>
+    /// <li>
+    /// <p>IAM_PRINCIPAL – The IAM principal that made your AI requests. Cost Explorer removes the session name from an assumed role, and keeps it for an IAM Identity Center session.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage. Your usage counts under every group that its IAM Identity Center user belongs to.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p></li>
     /// </ul>
+    /// <p>Dimension values are case-sensitive and must match exactly when you use them in a filter. Use <code>GetDimensionValues</code> to list the values that are available for your account.</p>
     /// <p>If you set the context to <code>RESERVATIONS</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
     /// <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p></li>
     /// <li>
-    /// <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or Linux.</p></li>
-    /// <li>
-    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p></li>
-    /// <li>
     /// <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is <code>m4.xlarge</code>.</p></li>
     /// <li>
-    /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
+    /// <p>INSTANCE_TYPE_FAMILY - The family of the instance type. An example is <code>m5</code>.</p></li>
     /// <li>
-    /// <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.</p></li>
+    /// <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The <code>name</code> attribute contains the full name of the member account.</p></li>
+    /// <li>
+    /// <p>PLATFORM - The platform of the reservation. For Amazon EC2, examples are <code>Linux/UNIX</code>, <code>Windows</code>, and <code>Red Hat Enterprise Linux</code>. For Amazon Relational Database Service and Amazon ElastiCache, the value is the engine, such as <code>MySQL</code> or <code>Redis</code>. These values can differ from the <code>COST_AND_USAGE</code> values, for example <code>Windows</code> instead of <code>Windows (Amazon VPC)</code>.</p></li>
     /// <li>
     /// <p>REGION - The Amazon Web Services Region.</p></li>
     /// <li>
-    /// <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are regional or a single Availability Zone.</p></li>
+    /// <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are <code>Region</code> and <code>Availability Zone</code>.</p></li>
     /// <li>
-    /// <p>TAG (Coverage only) - The tags that are associated with a Reserved Instance (RI).</p></li>
+    /// <p>SERVICE - The Amazon Web Services service of the reservation, such as Amazon Relational Database Service.</p></li>
     /// <li>
-    /// <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p></li>
+    /// <p>TENANCY - The tenancy of the reservation. Values are <code>Shared</code> and <code>Dedicated</code>.</p></li>
     /// </ul>
     /// <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
-    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)</p></li>
+    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are <code>ComputeSavingsPlans</code>, <code>EC2InstanceSavingsPlans</code>, <code>SageMakerSavingsPlans</code>, and <code>DatabaseSavingsPlans</code>.</p></li>
     /// <li>
     /// <p>PAYMENT_OPTION - The payment option for the given Savings Plans (for example, All Upfront)</p></li>
     /// <li>
@@ -363,7 +376,7 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>INSTANCE_TYPE_FAMILY - The family of instances (For example, <code>m5</code>)</p></li>
     /// <li>
-    /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
+    /// <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The <code>name</code> attribute contains the full name of the member account.</p></li>
     /// <li>
     /// <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p></li>
     /// </ul>
@@ -371,7 +384,7 @@ impl GetDimensionValuesFluentBuilder {
         self.inner = self.inner.set_context(input);
         self
     }
-    /// <p>The context for the call to <code>GetDimensionValues</code>. This can be <code>RESERVATIONS</code> or <code>COST_AND_USAGE</code>. The default value is <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>, the resulting dimension values can be used in the <code>GetReservationUtilization</code> operation. If the context is set to <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the <code>GetCostAndUsage</code> operation.</p>
+    /// <p>The context for the call to <code>GetDimensionValues</code>. This can be <code>COST_AND_USAGE</code>, <code>RESERVATIONS</code>, or <code>SAVINGS_PLANS</code>. The default value is <code>COST_AND_USAGE</code>. If the context is set to <code>RESERVATIONS</code>, the resulting dimension values can be used in the <code>GetReservationUtilization</code> operation. <code>GetReservationCoverage</code> filters match cost and usage data, so use <code>COST_AND_USAGE</code> values for them. If the context is set to <code>SAVINGS_PLANS</code>, the resulting dimension values can be used in the <code>GetSavingsPlansUtilization</code> and <code>GetSavingsPlansUtilizationDetails</code> operations. If the context is set to <code>COST_AND_USAGE</code>, the resulting dimension values can be used in the <code>GetCostAndUsage</code> operation.</p>
     /// <p>If you set the context to <code>COST_AND_USAGE</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
@@ -382,15 +395,15 @@ impl GetDimensionValuesFluentBuilder {
     /// <p>- AISPL (Amazon Internet Services Pvt. Ltd.): The local Indian entity that's an acting reseller for Amazon Web Services services in India.</p>
     /// <p>- Amazon Web Services Marketplace: The entity that supports the sale of solutions that are built on Amazon Web Services by third-party software providers.</p></li>
     /// <li>
-    /// <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or Linux.</p></li>
+    /// <p>CACHE_ENGINE - The Amazon ElastiCache engine. Examples are <code>Redis</code>, <code>Valkey</code>, and <code>Memcached</code>.</p></li>
     /// <li>
-    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p></li>
+    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Examples are <code>Single-AZ</code> and <code>Multi-AZ</code>.</p></li>
     /// <li>
-    /// <p>DATABASE_ENGINE - The Amazon Relational Database Service database. Examples are Aurora or MySQL.</p></li>
+    /// <p>DATABASE_ENGINE - The Amazon Relational Database Service database engine. Examples are <code>Aurora MySQL</code>, <code>Aurora PostgreSQL</code>, and <code>MySQL</code>.</p></li>
     /// <li>
     /// <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is <code>m4.xlarge</code>.</p></li>
     /// <li>
-    /// <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use cases. Examples are <code>Compute Optimized</code> (for example, <code>C4</code>, <code>C5</code>, <code>C6g</code>, and <code>C7g</code>), <code>Memory Optimization</code> (for example, <code>R4</code>, <code>R5n</code>, <code>R5b</code>, and <code>R6g</code>).</p></li>
+    /// <p>INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit different use cases. The value is the family code, such as <code>m5</code> or <code>c6g</code> for Amazon EC2. The casing of the code follows each service's product catalog, for example <code>R6G</code> for Amazon Relational Database Service.</p></li>
     /// <li>
     /// <p>INVOICING_ENTITY - The name of the entity that issues the Amazon Web Services invoice.</p></li>
     /// <li>
@@ -398,25 +411,25 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
     /// <li>
-    /// <p>OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.</p></li>
+    /// <p>OPERATING_SYSTEM - The operating system. Examples are <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p></li>
     /// <li>
     /// <p>OPERATION - The action performed. Examples include <code>RunInstance</code> and <code>CreateBucket</code>.</p></li>
     /// <li>
-    /// <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.</p></li>
+    /// <p>PLATFORM - The operating system or platform of the usage. Examples are <code>Linux/UNIX</code>, <code>Windows (Amazon VPC)</code>, and <code>Red Hat Enterprise Linux</code>.</p></li>
     /// <li>
     /// <p>PRODUCT_ATTRIBUTE - The product attributes of supported services, such as the model provider or the model for Amazon Bedrock.</p></li>
     /// <li>
-    /// <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to. Examples include On-Demand Instances and Standard Reserved Instances.</p></li>
+    /// <p>PURCHASE_TYPE - The reservation type of the purchase that this usage is related to. Examples include <code>On Demand Instances</code>, <code>Standard Reserved Instances</code>, <code>Spot Instances</code>, and <code>Savings Plans</code>.</p></li>
     /// <li>
     /// <p>RESERVATION_ID - The unique identifier for an Amazon Web Services Reservation Instance.</p></li>
     /// <li>
     /// <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p></li>
     /// <li>
-    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute).</p></li>
+    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are <code>ComputeSavingsPlans</code> and <code>EC2InstanceSavingsPlans</code>.</p></li>
     /// <li>
     /// <p>SERVICE - The Amazon Web Services service such as Amazon DynamoDB.</p></li>
     /// <li>
-    /// <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p></li>
+    /// <p>TENANCY - The tenancy of a resource. Examples are <code>Shared</code>, <code>Dedicated</code>, and <code>Host</code>.</p></li>
     /// <li>
     /// <p>USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The response for the <code>GetDimensionValues</code> operation includes a unit attribute. Examples include GB and Hrs.</p></li>
     /// <li>
@@ -424,37 +437,42 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>REGION - The Amazon Web Services Region.</p></li>
     /// <li>
-    /// <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees, usage costs, tax refunds, and credits.</p></li>
+    /// <p>RECORD_TYPE - The different types of charges such as Reserved Instance (RI) fees, usage costs, tax refunds, and credits. Examples include <code>Usage</code>, <code>Credit</code>, <code>Tax</code>, <code>Recurring</code>, <code>Upfront</code>, and <code>Support</code>.</p></li>
     /// <li>
-    /// <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in feature only available for last 14 days for EC2-Compute Service.</p></li>
+    /// <p>RESOURCE_ID - The unique identifier of the resource. ResourceId is an opt-in feature that is available for the last 14 days, for the services that you opt in to in Cost Management Console preferences.</p></li>
+    /// <li>
+    /// <p>IAM_PRINCIPAL – The IAM principal that made your AI requests. Cost Explorer removes the session name from an assumed role, and keeps it for an IAM Identity Center session.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage. Your usage counts under every group that its IAM Identity Center user belongs to.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p></li>
     /// </ul>
+    /// <p>Dimension values are case-sensitive and must match exactly when you use them in a filter. Use <code>GetDimensionValues</code> to list the values that are available for your account.</p>
     /// <p>If you set the context to <code>RESERVATIONS</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
     /// <p>AZ - The Availability Zone. An example is <code>us-east-1a</code>.</p></li>
     /// <li>
-    /// <p>CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are Windows or Linux.</p></li>
-    /// <li>
-    /// <p>DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service deployments. Valid values are <code>SingleAZ</code> and <code>MultiAZ</code>.</p></li>
-    /// <li>
     /// <p>INSTANCE_TYPE - The type of Amazon EC2 instance. An example is <code>m4.xlarge</code>.</p></li>
     /// <li>
-    /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
+    /// <p>INSTANCE_TYPE_FAMILY - The family of the instance type. An example is <code>m5</code>.</p></li>
     /// <li>
-    /// <p>PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.</p></li>
+    /// <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The <code>name</code> attribute contains the full name of the member account.</p></li>
+    /// <li>
+    /// <p>PLATFORM - The platform of the reservation. For Amazon EC2, examples are <code>Linux/UNIX</code>, <code>Windows</code>, and <code>Red Hat Enterprise Linux</code>. For Amazon Relational Database Service and Amazon ElastiCache, the value is the engine, such as <code>MySQL</code> or <code>Redis</code>. These values can differ from the <code>COST_AND_USAGE</code> values, for example <code>Windows</code> instead of <code>Windows (Amazon VPC)</code>.</p></li>
     /// <li>
     /// <p>REGION - The Amazon Web Services Region.</p></li>
     /// <li>
-    /// <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are regional or a single Availability Zone.</p></li>
+    /// <p>SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values are <code>Region</code> and <code>Availability Zone</code>.</p></li>
     /// <li>
-    /// <p>TAG (Coverage only) - The tags that are associated with a Reserved Instance (RI).</p></li>
+    /// <p>SERVICE - The Amazon Web Services service of the reservation, such as Amazon Relational Database Service.</p></li>
     /// <li>
-    /// <p>TENANCY - The tenancy of a resource. Examples are shared or dedicated.</p></li>
+    /// <p>TENANCY - The tenancy of the reservation. Values are <code>Shared</code> and <code>Dedicated</code>.</p></li>
     /// </ul>
     /// <p>If you set the context to <code>SAVINGS_PLANS</code>, you can use the following dimensions for searching:</p>
     /// <ul>
     /// <li>
-    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)</p></li>
+    /// <p>SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are <code>ComputeSavingsPlans</code>, <code>EC2InstanceSavingsPlans</code>, <code>SageMakerSavingsPlans</code>, and <code>DatabaseSavingsPlans</code>.</p></li>
     /// <li>
     /// <p>PAYMENT_OPTION - The payment option for the given Savings Plans (for example, All Upfront)</p></li>
     /// <li>
@@ -462,186 +480,51 @@ impl GetDimensionValuesFluentBuilder {
     /// <li>
     /// <p>INSTANCE_TYPE_FAMILY - The family of instances (For example, <code>m5</code>)</p></li>
     /// <li>
-    /// <p>LINKED_ACCOUNT - The description in the attribute map that includes the full name of the member account. The value field contains the Amazon Web Services ID of the member account.</p></li>
+    /// <p>LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The <code>name</code> attribute contains the full name of the member account.</p></li>
     /// <li>
     /// <p>SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.</p></li>
     /// </ul>
     pub fn get_context(&self) -> &::std::option::Option<crate::types::Context> {
         self.inner.get_context()
     }
-    /// <p>Use <code>Expression</code> to filter in various Cost Explorer APIs.</p>
-    /// <p>Not all <code>Expression</code> types are supported in each API. Refer to the documentation for each specific API to see what is supported.</p>
-    /// <p>There are two patterns:</p>
+    /// <p>To filter your results, use an <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object.</p>
+    /// <p>The supported filter shapes depend on <code>Context</code> and on whether you specify <code>SortBy</code>:</p>
     /// <ul>
     /// <li>
-    /// <p>Simple dimension values.</p>
-    /// <ul>
+    /// <p><code>COST_AND_USAGE</code> without <code>SortBy</code>: a single <code>Dimensions</code>, <code>Tags</code>, or <code>CostCategories</code> expression, or one <code>And</code> of such expressions. <code>Or</code>, <code>Not</code>, and an <code>And</code> inside another <code>And</code> aren't supported.</p></li>
     /// <li>
-    /// <p>There are four types of simple dimension values: <code>CostCategories</code>, <code>Tags</code>, <code>Dimensions</code>, and <code>ProductAttributes</code>.</p>
-    /// <ul>
+    /// <p><code>COST_AND_USAGE</code> with <code>SortBy</code>: <code>And</code>, <code>Or</code>, and <code>Not</code> are supported, nested up to four levels.</p></li>
     /// <li>
-    /// <p>Specify the <code>CostCategories</code> field to define a filter that acts on Cost Categories.</p></li>
-    /// <li>
-    /// <p>Specify the <code>Tags</code> field to define a filter that acts on Cost Allocation Tags.</p></li>
-    /// <li>
-    /// <p>Specify the <code>Dimensions</code> field to define a filter that acts on the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html"> <code>DimensionValues</code> </a>.</p></li>
-    /// <li>
-    /// <p>Specify the <code>ProductAttributes</code> field to define a filter that acts on the product attributes of supported services, such as Amazon Bedrock. Only <code>GetCostAndUsage</code>, <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and <code>GetCostCategories</code> support <code>ProductAttributes</code>. For the supported services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html"> <code>ProductAttributeValues</code> </a>.</p></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>For each filter type, you can set the dimension name and values for the filters that you plan to use.</p>
-    /// <ul>
-    /// <li>
-    /// <p>For example, you can filter for <code>REGION==us-east-1 OR REGION==us-west-1</code>. For <code>GetRightsizingRecommendation</code>, the Region is a full name (for example, <code>REGION==US East (N. Virginia)</code>.</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "Dimensions": { "Key": "REGION", "Values": \[ "us-east-1", "us-west-1" \] } }</code></p></li>
-    /// <li>
-    /// <p>As shown in the previous example, lists of dimension values are combined with <code>OR</code> when applying the filter.</p></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>You can also set different match options to further control how the filter behaves. Not all APIs support match options. Refer to the documentation for each specific API to see what is supported.</p>
-    /// <ul>
-    /// <li>
-    /// <p>For example, you can filter for linked account names that start with "a".</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": \[ "STARTS_WITH" \], "Values": \[ "a" \] } }</code></p></li>
-    /// </ul></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>Compound <code>Expression</code> types with logical operations.</p>
-    /// <ul>
-    /// <li>
-    /// <p>You can use multiple <code>Expression</code> types and the logical operators <code>AND/OR/NOT</code> to create a list of one or more <code>Expression</code> objects. By doing this, you can filter by more advanced options.</p></li>
-    /// <li>
-    /// <p>For example, you can filter by <code>((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)</code>.</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "And": \[ {"Or": \[ {"Dimensions": { "Key": "REGION", "Values": \[ "us-east-1", "us-west-1" \] }}, {"Tags": { "Key": "TagName", "Values": \["Value1"\] } } \]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": \["DataTransfer"\] }}} \] }</code></p></li>
-    /// </ul><note>
-    /// <p>Because each <code>Expression</code> can have only one operator, the service returns an error if more than one is specified. The following example shows an <code>Expression</code> object that creates an error: <code>{ "And": \[ ... \], "Dimensions": { "Key": "USAGE_TYPE", "Values": \[ "DataTransfer" \] } }</code></p>
-    /// <p>The following is an example of the corresponding error message: <code>"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"</code></p>
-    /// </note></li>
-    /// </ul><note>
-    /// <p>For the <code>GetRightsizingRecommendation</code> action, a combination of OR and NOT isn't supported. OR isn't supported between different dimensions, or dimensions and tags. NOT operators aren't supported. Dimensions are also limited to <code>LINKED_ACCOUNT</code>, <code>REGION</code>, or <code>RIGHTSIZING_TYPE</code>.</p>
-    /// <p>For the <code>GetReservationPurchaseRecommendation</code> action, only NOT is supported. AND and OR aren't supported. Dimensions are limited to <code>LINKED_ACCOUNT</code>.</p>
-    /// </note>
+    /// <p><code>RESERVATIONS</code> and <code>SAVINGS_PLANS</code>: a single <code>Dimensions</code> expression, a <code>Not</code> expression that contains one <code>Dimensions</code> expression, or one <code>And</code> of such expressions. Each dimension can appear only once. <code>Or</code>, <code>Tags</code>, <code>CostCategories</code>, and an <code>And</code> inside another <code>And</code> aren't supported. For <code>RESERVATIONS</code>, don't specify <code>MatchOptions</code>. For <code>SAVINGS_PLANS</code>, <code>MatchOptions</code> can be only <code>EQUALS</code>, or <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. <code>SortBy</code> isn't supported in these contexts.</p></li>
+    /// </ul>
     pub fn filter(mut self, input: crate::types::Expression) -> Self {
         self.inner = self.inner.filter(input);
         self
     }
-    /// <p>Use <code>Expression</code> to filter in various Cost Explorer APIs.</p>
-    /// <p>Not all <code>Expression</code> types are supported in each API. Refer to the documentation for each specific API to see what is supported.</p>
-    /// <p>There are two patterns:</p>
+    /// <p>To filter your results, use an <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object.</p>
+    /// <p>The supported filter shapes depend on <code>Context</code> and on whether you specify <code>SortBy</code>:</p>
     /// <ul>
     /// <li>
-    /// <p>Simple dimension values.</p>
-    /// <ul>
+    /// <p><code>COST_AND_USAGE</code> without <code>SortBy</code>: a single <code>Dimensions</code>, <code>Tags</code>, or <code>CostCategories</code> expression, or one <code>And</code> of such expressions. <code>Or</code>, <code>Not</code>, and an <code>And</code> inside another <code>And</code> aren't supported.</p></li>
     /// <li>
-    /// <p>There are four types of simple dimension values: <code>CostCategories</code>, <code>Tags</code>, <code>Dimensions</code>, and <code>ProductAttributes</code>.</p>
-    /// <ul>
+    /// <p><code>COST_AND_USAGE</code> with <code>SortBy</code>: <code>And</code>, <code>Or</code>, and <code>Not</code> are supported, nested up to four levels.</p></li>
     /// <li>
-    /// <p>Specify the <code>CostCategories</code> field to define a filter that acts on Cost Categories.</p></li>
-    /// <li>
-    /// <p>Specify the <code>Tags</code> field to define a filter that acts on Cost Allocation Tags.</p></li>
-    /// <li>
-    /// <p>Specify the <code>Dimensions</code> field to define a filter that acts on the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html"> <code>DimensionValues</code> </a>.</p></li>
-    /// <li>
-    /// <p>Specify the <code>ProductAttributes</code> field to define a filter that acts on the product attributes of supported services, such as Amazon Bedrock. Only <code>GetCostAndUsage</code>, <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and <code>GetCostCategories</code> support <code>ProductAttributes</code>. For the supported services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html"> <code>ProductAttributeValues</code> </a>.</p></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>For each filter type, you can set the dimension name and values for the filters that you plan to use.</p>
-    /// <ul>
-    /// <li>
-    /// <p>For example, you can filter for <code>REGION==us-east-1 OR REGION==us-west-1</code>. For <code>GetRightsizingRecommendation</code>, the Region is a full name (for example, <code>REGION==US East (N. Virginia)</code>.</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "Dimensions": { "Key": "REGION", "Values": \[ "us-east-1", "us-west-1" \] } }</code></p></li>
-    /// <li>
-    /// <p>As shown in the previous example, lists of dimension values are combined with <code>OR</code> when applying the filter.</p></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>You can also set different match options to further control how the filter behaves. Not all APIs support match options. Refer to the documentation for each specific API to see what is supported.</p>
-    /// <ul>
-    /// <li>
-    /// <p>For example, you can filter for linked account names that start with "a".</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": \[ "STARTS_WITH" \], "Values": \[ "a" \] } }</code></p></li>
-    /// </ul></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>Compound <code>Expression</code> types with logical operations.</p>
-    /// <ul>
-    /// <li>
-    /// <p>You can use multiple <code>Expression</code> types and the logical operators <code>AND/OR/NOT</code> to create a list of one or more <code>Expression</code> objects. By doing this, you can filter by more advanced options.</p></li>
-    /// <li>
-    /// <p>For example, you can filter by <code>((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)</code>.</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "And": \[ {"Or": \[ {"Dimensions": { "Key": "REGION", "Values": \[ "us-east-1", "us-west-1" \] }}, {"Tags": { "Key": "TagName", "Values": \["Value1"\] } } \]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": \["DataTransfer"\] }}} \] }</code></p></li>
-    /// </ul><note>
-    /// <p>Because each <code>Expression</code> can have only one operator, the service returns an error if more than one is specified. The following example shows an <code>Expression</code> object that creates an error: <code>{ "And": \[ ... \], "Dimensions": { "Key": "USAGE_TYPE", "Values": \[ "DataTransfer" \] } }</code></p>
-    /// <p>The following is an example of the corresponding error message: <code>"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"</code></p>
-    /// </note></li>
-    /// </ul><note>
-    /// <p>For the <code>GetRightsizingRecommendation</code> action, a combination of OR and NOT isn't supported. OR isn't supported between different dimensions, or dimensions and tags. NOT operators aren't supported. Dimensions are also limited to <code>LINKED_ACCOUNT</code>, <code>REGION</code>, or <code>RIGHTSIZING_TYPE</code>.</p>
-    /// <p>For the <code>GetReservationPurchaseRecommendation</code> action, only NOT is supported. AND and OR aren't supported. Dimensions are limited to <code>LINKED_ACCOUNT</code>.</p>
-    /// </note>
+    /// <p><code>RESERVATIONS</code> and <code>SAVINGS_PLANS</code>: a single <code>Dimensions</code> expression, a <code>Not</code> expression that contains one <code>Dimensions</code> expression, or one <code>And</code> of such expressions. Each dimension can appear only once. <code>Or</code>, <code>Tags</code>, <code>CostCategories</code>, and an <code>And</code> inside another <code>And</code> aren't supported. For <code>RESERVATIONS</code>, don't specify <code>MatchOptions</code>. For <code>SAVINGS_PLANS</code>, <code>MatchOptions</code> can be only <code>EQUALS</code>, or <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. <code>SortBy</code> isn't supported in these contexts.</p></li>
+    /// </ul>
     pub fn set_filter(mut self, input: ::std::option::Option<crate::types::Expression>) -> Self {
         self.inner = self.inner.set_filter(input);
         self
     }
-    /// <p>Use <code>Expression</code> to filter in various Cost Explorer APIs.</p>
-    /// <p>Not all <code>Expression</code> types are supported in each API. Refer to the documentation for each specific API to see what is supported.</p>
-    /// <p>There are two patterns:</p>
+    /// <p>To filter your results, use an <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object.</p>
+    /// <p>The supported filter shapes depend on <code>Context</code> and on whether you specify <code>SortBy</code>:</p>
     /// <ul>
     /// <li>
-    /// <p>Simple dimension values.</p>
-    /// <ul>
+    /// <p><code>COST_AND_USAGE</code> without <code>SortBy</code>: a single <code>Dimensions</code>, <code>Tags</code>, or <code>CostCategories</code> expression, or one <code>And</code> of such expressions. <code>Or</code>, <code>Not</code>, and an <code>And</code> inside another <code>And</code> aren't supported.</p></li>
     /// <li>
-    /// <p>There are four types of simple dimension values: <code>CostCategories</code>, <code>Tags</code>, <code>Dimensions</code>, and <code>ProductAttributes</code>.</p>
-    /// <ul>
+    /// <p><code>COST_AND_USAGE</code> with <code>SortBy</code>: <code>And</code>, <code>Or</code>, and <code>Not</code> are supported, nested up to four levels.</p></li>
     /// <li>
-    /// <p>Specify the <code>CostCategories</code> field to define a filter that acts on Cost Categories.</p></li>
-    /// <li>
-    /// <p>Specify the <code>Tags</code> field to define a filter that acts on Cost Allocation Tags.</p></li>
-    /// <li>
-    /// <p>Specify the <code>Dimensions</code> field to define a filter that acts on the <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html"> <code>DimensionValues</code> </a>.</p></li>
-    /// <li>
-    /// <p>Specify the <code>ProductAttributes</code> field to define a filter that acts on the product attributes of supported services, such as Amazon Bedrock. Only <code>GetCostAndUsage</code>, <code>GetCostAndUsageWithResources</code>, <code>GetDimensionValues</code> (in the <code>COST_AND_USAGE</code> context), <code>GetTags</code>, and <code>GetCostCategories</code> support <code>ProductAttributes</code>. For the supported services, keys and <code>SERVICE</code> filter rules, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html"> <code>ProductAttributeValues</code> </a>.</p></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>For each filter type, you can set the dimension name and values for the filters that you plan to use.</p>
-    /// <ul>
-    /// <li>
-    /// <p>For example, you can filter for <code>REGION==us-east-1 OR REGION==us-west-1</code>. For <code>GetRightsizingRecommendation</code>, the Region is a full name (for example, <code>REGION==US East (N. Virginia)</code>.</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "Dimensions": { "Key": "REGION", "Values": \[ "us-east-1", "us-west-1" \] } }</code></p></li>
-    /// <li>
-    /// <p>As shown in the previous example, lists of dimension values are combined with <code>OR</code> when applying the filter.</p></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>You can also set different match options to further control how the filter behaves. Not all APIs support match options. Refer to the documentation for each specific API to see what is supported.</p>
-    /// <ul>
-    /// <li>
-    /// <p>For example, you can filter for linked account names that start with "a".</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": \[ "STARTS_WITH" \], "Values": \[ "a" \] } }</code></p></li>
-    /// </ul></li>
-    /// </ul></li>
-    /// <li>
-    /// <p>Compound <code>Expression</code> types with logical operations.</p>
-    /// <ul>
-    /// <li>
-    /// <p>You can use multiple <code>Expression</code> types and the logical operators <code>AND/OR/NOT</code> to create a list of one or more <code>Expression</code> objects. By doing this, you can filter by more advanced options.</p></li>
-    /// <li>
-    /// <p>For example, you can filter by <code>((REGION == us-east-1 OR REGION == us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer)</code>.</p></li>
-    /// <li>
-    /// <p>The corresponding <code>Expression</code> for this example is as follows: <code>{ "And": \[ {"Or": \[ {"Dimensions": { "Key": "REGION", "Values": \[ "us-east-1", "us-west-1" \] }}, {"Tags": { "Key": "TagName", "Values": \["Value1"\] } } \]}, {"Not": {"Dimensions": { "Key": "USAGE_TYPE", "Values": \["DataTransfer"\] }}} \] }</code></p></li>
-    /// </ul><note>
-    /// <p>Because each <code>Expression</code> can have only one operator, the service returns an error if more than one is specified. The following example shows an <code>Expression</code> object that creates an error: <code>{ "And": \[ ... \], "Dimensions": { "Key": "USAGE_TYPE", "Values": \[ "DataTransfer" \] } }</code></p>
-    /// <p>The following is an example of the corresponding error message: <code>"Expression has more than one roots. Only one root operator is allowed for each expression: And, Or, Not, Dimensions, Tags, CostCategories"</code></p>
-    /// </note></li>
-    /// </ul><note>
-    /// <p>For the <code>GetRightsizingRecommendation</code> action, a combination of OR and NOT isn't supported. OR isn't supported between different dimensions, or dimensions and tags. NOT operators aren't supported. Dimensions are also limited to <code>LINKED_ACCOUNT</code>, <code>REGION</code>, or <code>RIGHTSIZING_TYPE</code>.</p>
-    /// <p>For the <code>GetReservationPurchaseRecommendation</code> action, only NOT is supported. AND and OR aren't supported. Dimensions are limited to <code>LINKED_ACCOUNT</code>.</p>
-    /// </note>
+    /// <p><code>RESERVATIONS</code> and <code>SAVINGS_PLANS</code>: a single <code>Dimensions</code> expression, a <code>Not</code> expression that contains one <code>Dimensions</code> expression, or one <code>And</code> of such expressions. Each dimension can appear only once. <code>Or</code>, <code>Tags</code>, <code>CostCategories</code>, and an <code>And</code> inside another <code>And</code> aren't supported. For <code>RESERVATIONS</code>, don't specify <code>MatchOptions</code>. For <code>SAVINGS_PLANS</code>, <code>MatchOptions</code> can be only <code>EQUALS</code>, or <code>EQUALS</code> and <code>CASE_SENSITIVE</code>. <code>SortBy</code> isn't supported in these contexts.</p></li>
+    /// </ul>
     pub fn get_filter(&self) -> &::std::option::Option<crate::types::Expression> {
         self.inner.get_filter()
     }
@@ -765,19 +648,19 @@ impl GetDimensionValuesFluentBuilder {
     pub fn get_billing_view_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_billing_view_arn()
     }
-    /// <p>This field is only used when SortBy is provided in the request. The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter. This field takes effect only when you specify SortBy in the request. If you don't specify SortBy, Cost Explorer ignores MaxResults.</p>
     /// <p>For <code>GetDimensionValues</code>, MaxResults has an upper limit of 1000.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.inner = self.inner.max_results(input);
         self
     }
-    /// <p>This field is only used when SortBy is provided in the request. The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter. This field takes effect only when you specify SortBy in the request. If you don't specify SortBy, Cost Explorer ignores MaxResults.</p>
     /// <p>For <code>GetDimensionValues</code>, MaxResults has an upper limit of 1000.</p>
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_max_results(input);
         self
     }
-    /// <p>This field is only used when SortBy is provided in the request. The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter. This field takes effect only when you specify SortBy in the request. If you don't specify SortBy, Cost Explorer ignores MaxResults.</p>
     /// <p>For <code>GetDimensionValues</code>, MaxResults has an upper limit of 1000.</p>
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         self.inner.get_max_results()

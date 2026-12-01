@@ -45,6 +45,11 @@ where
                                 ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'github' cannot be null")
                             })?,
                         )),
+                        "gitlab" => Some(crate::types::DestinationTarget::Gitlab(
+                            crate::protocol_serde::shape_git_lab_target::de_git_lab_target(tokens, _value, depth + 1)?.ok_or_else(|| {
+                                ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'gitlab' cannot be null")
+                            })?,
+                        )),
                         _ => {
                             ::aws_smithy_json::deserialize::token::skip_value(tokens)?;
                             Some(crate::types::DestinationTarget::Unknown)

@@ -51,6 +51,8 @@ pub struct PodIdentityAssociation {
     pub external_id: ::std::option::Option<::std::string::String>,
     /// <p>An optional IAM policy in JSON format (as an escaped string) that applies additional restrictions to this pod identity association beyond the IAM policies attached to the IAM role. This policy is applied as the intersection of the role's policies and this policy, allowing you to reduce the permissions that applications in the pods can use. Use this policy to enforce least privilege access while still leveraging a shared IAM role across multiple applications.</p>
     pub policy: ::std::option::Option<::std::string::String>,
+    /// <p>The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.</p>
+    pub workload_identity_config: ::std::option::Option<crate::types::WorkloadIdentityConfigResponse>,
 }
 impl PodIdentityAssociation {
     /// <p>The name of the cluster that the association is in.</p>
@@ -128,6 +130,10 @@ impl PodIdentityAssociation {
     pub fn policy(&self) -> ::std::option::Option<&str> {
         self.policy.as_deref()
     }
+    /// <p>The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.</p>
+    pub fn workload_identity_config(&self) -> ::std::option::Option<&crate::types::WorkloadIdentityConfigResponse> {
+        self.workload_identity_config.as_ref()
+    }
 }
 impl PodIdentityAssociation {
     /// Creates a new builder-style object to manufacture [`PodIdentityAssociation`](crate::types::PodIdentityAssociation).
@@ -154,6 +160,7 @@ pub struct PodIdentityAssociationBuilder {
     pub(crate) target_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) external_id: ::std::option::Option<::std::string::String>,
     pub(crate) policy: ::std::option::Option<::std::string::String>,
+    pub(crate) workload_identity_config: ::std::option::Option<crate::types::WorkloadIdentityConfigResponse>,
 }
 impl PodIdentityAssociationBuilder {
     /// <p>The name of the cluster that the association is in.</p>
@@ -415,6 +422,20 @@ impl PodIdentityAssociationBuilder {
     pub fn get_policy(&self) -> &::std::option::Option<::std::string::String> {
         &self.policy
     }
+    /// <p>The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.</p>
+    pub fn workload_identity_config(mut self, input: crate::types::WorkloadIdentityConfigResponse) -> Self {
+        self.workload_identity_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.</p>
+    pub fn set_workload_identity_config(mut self, input: ::std::option::Option<crate::types::WorkloadIdentityConfigResponse>) -> Self {
+        self.workload_identity_config = input;
+        self
+    }
+    /// <p>The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.</p>
+    pub fn get_workload_identity_config(&self) -> &::std::option::Option<crate::types::WorkloadIdentityConfigResponse> {
+        &self.workload_identity_config
+    }
     /// Consumes the builder and constructs a [`PodIdentityAssociation`](crate::types::PodIdentityAssociation).
     pub fn build(self) -> crate::types::PodIdentityAssociation {
         crate::types::PodIdentityAssociation {
@@ -432,6 +453,7 @@ impl PodIdentityAssociationBuilder {
             target_role_arn: self.target_role_arn,
             external_id: self.external_id,
             policy: self.policy,
+            workload_identity_config: self.workload_identity_config,
         }
     }
 }

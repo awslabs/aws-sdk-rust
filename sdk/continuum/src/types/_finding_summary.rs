@@ -46,6 +46,8 @@ pub struct FindingSummary {
     pub category: ::std::option::Option<::std::string::String>,
     /// The file the finding is about, when it has a code location.
     pub file_path: ::std::option::Option<::std::string::String>,
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE.
+    pub not_pursued_reason: ::std::option::Option<crate::types::NotPursuedReason>,
 }
 impl FindingSummary {
     /// The unique identifier of the finding.
@@ -138,6 +140,10 @@ impl FindingSummary {
     pub fn file_path(&self) -> ::std::option::Option<&str> {
         self.file_path.as_deref()
     }
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE.
+    pub fn not_pursued_reason(&self) -> ::std::option::Option<&crate::types::NotPursuedReason> {
+        self.not_pursued_reason.as_ref()
+    }
 }
 impl FindingSummary {
     /// Creates a new builder-style object to manufacture [`FindingSummary`](crate::types::FindingSummary).
@@ -171,6 +177,7 @@ pub struct FindingSummaryBuilder {
     pub(crate) severity: ::std::option::Option<crate::types::FindingSeverityId>,
     pub(crate) category: ::std::option::Option<::std::string::String>,
     pub(crate) file_path: ::std::option::Option<::std::string::String>,
+    pub(crate) not_pursued_reason: ::std::option::Option<crate::types::NotPursuedReason>,
 }
 impl FindingSummaryBuilder {
     /// The unique identifier of the finding.
@@ -479,6 +486,20 @@ impl FindingSummaryBuilder {
     pub fn get_file_path(&self) -> &::std::option::Option<::std::string::String> {
         &self.file_path
     }
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE.
+    pub fn not_pursued_reason(mut self, input: crate::types::NotPursuedReason) -> Self {
+        self.not_pursued_reason = ::std::option::Option::Some(input);
+        self
+    }
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE.
+    pub fn set_not_pursued_reason(mut self, input: ::std::option::Option<crate::types::NotPursuedReason>) -> Self {
+        self.not_pursued_reason = input;
+        self
+    }
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS_MODE.
+    pub fn get_not_pursued_reason(&self) -> &::std::option::Option<crate::types::NotPursuedReason> {
+        &self.not_pursued_reason
+    }
     /// Consumes the builder and constructs a [`FindingSummary`](crate::types::FindingSummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`finding_id`](crate::types::builders::FindingSummaryBuilder::finding_id)
@@ -576,6 +597,7 @@ impl FindingSummaryBuilder {
             })?,
             category: self.category,
             file_path: self.file_path,
+            not_pursued_reason: self.not_pursued_reason,
         })
     }
 }

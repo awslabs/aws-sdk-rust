@@ -134,5 +134,8 @@ pub fn ser_create_agent_runtime_input_input(
         }
         object_43.finish();
     }
+    if let Some(var_46) = &input.workload_identity_template_arn {
+        object.key("workloadIdentityTemplateArn").string(var_46.as_str());
+    }
     Ok(())
 }

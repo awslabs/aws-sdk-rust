@@ -35,6 +35,22 @@ where
                                     .transpose()?,
                             );
                         }
+                        "diagram" => {
+                            builder = builder.set_diagram(
+                                ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                    .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                    .transpose()?,
+                            );
+                        }
+                        "references" => {
+                            builder = builder.set_references(
+                                crate::protocol_serde::shape_validation_source_references::de_validation_source_references(
+                                    tokens,
+                                    _value,
+                                    depth + 1,
+                                )?,
+                            );
+                        }
                         _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
                     },
                     other => {

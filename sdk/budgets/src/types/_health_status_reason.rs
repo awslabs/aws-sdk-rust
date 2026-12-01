@@ -15,6 +15,7 @@
 ///     HealthStatusReason::BillingViewNoAccess => { /* ... */ },
 ///     HealthStatusReason::BillingViewUnhealthy => { /* ... */ },
 ///     HealthStatusReason::FilterInvalid => { /* ... */ },
+///     HealthStatusReason::IdentityCenterPreferenceChanged => { /* ... */ },
 ///     HealthStatusReason::MultiYearHistoricalDataDisabled => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -51,6 +52,8 @@ pub enum HealthStatusReason {
     #[allow(missing_docs)] // documentation missing in model
     FilterInvalid,
     #[allow(missing_docs)] // documentation missing in model
+    IdentityCenterPreferenceChanged,
+    #[allow(missing_docs)] // documentation missing in model
     MultiYearHistoricalDataDisabled,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -62,6 +65,7 @@ impl ::std::convert::From<&str> for HealthStatusReason {
             "BILLING_VIEW_NO_ACCESS" => HealthStatusReason::BillingViewNoAccess,
             "BILLING_VIEW_UNHEALTHY" => HealthStatusReason::BillingViewUnhealthy,
             "FILTER_INVALID" => HealthStatusReason::FilterInvalid,
+            "IDENTITY_CENTER_PREFERENCE_CHANGED" => HealthStatusReason::IdentityCenterPreferenceChanged,
             "MULTI_YEAR_HISTORICAL_DATA_DISABLED" => HealthStatusReason::MultiYearHistoricalDataDisabled,
             other => HealthStatusReason::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -81,6 +85,7 @@ impl HealthStatusReason {
             HealthStatusReason::BillingViewNoAccess => "BILLING_VIEW_NO_ACCESS",
             HealthStatusReason::BillingViewUnhealthy => "BILLING_VIEW_UNHEALTHY",
             HealthStatusReason::FilterInvalid => "FILTER_INVALID",
+            HealthStatusReason::IdentityCenterPreferenceChanged => "IDENTITY_CENTER_PREFERENCE_CHANGED",
             HealthStatusReason::MultiYearHistoricalDataDisabled => "MULTI_YEAR_HISTORICAL_DATA_DISABLED",
             HealthStatusReason::Unknown(value) => value.as_str(),
         }
@@ -91,6 +96,7 @@ impl HealthStatusReason {
             "BILLING_VIEW_NO_ACCESS",
             "BILLING_VIEW_UNHEALTHY",
             "FILTER_INVALID",
+            "IDENTITY_CENTER_PREFERENCE_CHANGED",
             "MULTI_YEAR_HISTORICAL_DATA_DISABLED",
         ]
     }
@@ -118,6 +124,7 @@ impl ::std::fmt::Display for HealthStatusReason {
             HealthStatusReason::BillingViewNoAccess => write!(f, "BILLING_VIEW_NO_ACCESS"),
             HealthStatusReason::BillingViewUnhealthy => write!(f, "BILLING_VIEW_UNHEALTHY"),
             HealthStatusReason::FilterInvalid => write!(f, "FILTER_INVALID"),
+            HealthStatusReason::IdentityCenterPreferenceChanged => write!(f, "IDENTITY_CENTER_PREFERENCE_CHANGED"),
             HealthStatusReason::MultiYearHistoricalDataDisabled => write!(f, "MULTI_YEAR_HISTORICAL_DATA_DISABLED"),
             HealthStatusReason::Unknown(value) => write!(f, "{value}"),
         }

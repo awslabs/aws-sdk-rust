@@ -180,6 +180,15 @@ pub(crate) fn de_get_registry(
                             .transpose()?,
                     );
                 }
+                "recordVisibilityConfigurationState" => {
+                    builder = builder.set_record_visibility_configuration_state(
+                        crate::protocol_serde::shape_record_visibility_configuration_state::de_record_visibility_configuration_state(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?,
+                    );
+                }
                 "registryArn" => {
                     builder = builder.set_registry_arn(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?

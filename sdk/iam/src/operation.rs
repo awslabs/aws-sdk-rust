@@ -76,6 +76,15 @@ pub mod create_user;
 /// Types for the `CreateVirtualMFADevice` operation.
 pub mod create_virtual_mfa_device;
 
+/// Types for the `CreateWorkloadIdentityProvider` operation.
+pub mod create_workload_identity_provider;
+
+/// Types for the `CreateWorkloadIdentityProviderOutboundSigner` operation.
+pub mod create_workload_identity_provider_outbound_signer;
+
+/// Types for the `CreateWorkloadIdentityTemplate` operation.
+pub mod create_workload_identity_template;
+
 /// Types for the `DeactivateMFADevice` operation.
 pub mod deactivate_mfa_device;
 
@@ -148,6 +157,21 @@ pub mod delete_user_policy;
 /// Types for the `DeleteVirtualMFADevice` operation.
 pub mod delete_virtual_mfa_device;
 
+/// Types for the `DeleteWorkloadIdentityProvider` operation.
+pub mod delete_workload_identity_provider;
+
+/// Types for the `DeleteWorkloadIdentityProviderOutboundSigner` operation.
+pub mod delete_workload_identity_provider_outbound_signer;
+
+/// Types for the `DeleteWorkloadIdentityProviderResourcePolicy` operation.
+pub mod delete_workload_identity_provider_resource_policy;
+
+/// Types for the `DeleteWorkloadIdentityTemplate` operation.
+pub mod delete_workload_identity_template;
+
+/// Types for the `DeleteWorkloadIdentityTemplateAttestationPolicy` operation.
+pub mod delete_workload_identity_template_attestation_policy;
+
 /// Types for the `DetachGroupPolicy` operation.
 pub mod detach_group_policy;
 
@@ -156,6 +180,9 @@ pub mod detach_role_policy;
 
 /// Types for the `DetachUserPolicy` operation.
 pub mod detach_user_policy;
+
+/// Types for the `DisableOrganizationLevelResources` operation.
+pub mod disable_organization_level_resources;
 
 /// Types for the `DisableOrganizationsRootCredentialsManagement` operation.
 pub mod disable_organizations_root_credentials_management;
@@ -166,8 +193,14 @@ pub mod disable_organizations_root_sessions;
 /// Types for the `DisableOutboundWebIdentityFederation` operation.
 pub mod disable_outbound_web_identity_federation;
 
+/// Types for the `DisableWorkloadIdentityProviderOutboundSigner` operation.
+pub mod disable_workload_identity_provider_outbound_signer;
+
 /// Types for the `EnableMFADevice` operation.
 pub mod enable_mfa_device;
+
+/// Types for the `EnableOrganizationLevelResources` operation.
+pub mod enable_organization_level_resources;
 
 /// Types for the `EnableOrganizationsRootCredentialsManagement` operation.
 pub mod enable_organizations_root_credentials_management;
@@ -177,6 +210,9 @@ pub mod enable_organizations_root_sessions;
 
 /// Types for the `EnableOutboundWebIdentityFederation` operation.
 pub mod enable_outbound_web_identity_federation;
+
+/// Types for the `EnableWorkloadIdentityProviderOutboundSigner` operation.
+pub mod enable_workload_identity_provider_outbound_signer;
 
 /// Types for the `GenerateCredentialReport` operation.
 pub mod generate_credential_report;
@@ -279,6 +315,21 @@ pub mod get_user;
 
 /// Types for the `GetUserPolicy` operation.
 pub mod get_user_policy;
+
+/// Types for the `GetWorkloadIdentityProvider` operation.
+pub mod get_workload_identity_provider;
+
+/// Types for the `GetWorkloadIdentityProviderDeletionStatus` operation.
+pub mod get_workload_identity_provider_deletion_status;
+
+/// Types for the `GetWorkloadIdentityProviderResourcePolicy` operation.
+pub mod get_workload_identity_provider_resource_policy;
+
+/// Types for the `GetWorkloadIdentityTemplate` operation.
+pub mod get_workload_identity_template;
+
+/// Types for the `GetWorkloadIdentityTemplateAttestationPolicy` operation.
+pub mod get_workload_identity_template_attestation_policy;
 
 /// Types for the `ListAccessKeys` operation.
 pub mod list_access_keys;
@@ -388,6 +439,21 @@ pub mod list_users;
 /// Types for the `ListVirtualMFADevices` operation.
 pub mod list_virtual_mfa_devices;
 
+/// Types for the `ListWorkloadIdentityProviderOutboundSigners` operation.
+pub mod list_workload_identity_provider_outbound_signers;
+
+/// Types for the `ListWorkloadIdentityProviderTags` operation.
+pub mod list_workload_identity_provider_tags;
+
+/// Types for the `ListWorkloadIdentityProviders` operation.
+pub mod list_workload_identity_providers;
+
+/// Types for the `ListWorkloadIdentityTemplateTags` operation.
+pub mod list_workload_identity_template_tags;
+
+/// Types for the `ListWorkloadIdentityTemplates` operation.
+pub mod list_workload_identity_templates;
+
 /// Types for the `PutAccountProperties` operation.
 pub mod put_account_properties;
 
@@ -405,6 +471,12 @@ pub mod put_user_permissions_boundary;
 
 /// Types for the `PutUserPolicy` operation.
 pub mod put_user_policy;
+
+/// Types for the `PutWorkloadIdentityProviderResourcePolicy` operation.
+pub mod put_workload_identity_provider_resource_policy;
+
+/// Types for the `PutWorkloadIdentityTemplateAttestationPolicy` operation.
+pub mod put_workload_identity_template_attestation_policy;
 
 /// Types for the `RejectDelegationRequest` operation.
 pub mod reject_delegation_request;
@@ -463,6 +535,12 @@ pub mod tag_server_certificate;
 /// Types for the `TagUser` operation.
 pub mod tag_user;
 
+/// Types for the `TagWorkloadIdentityProvider` operation.
+pub mod tag_workload_identity_provider;
+
+/// Types for the `TagWorkloadIdentityTemplate` operation.
+pub mod tag_workload_identity_template;
+
 /// Types for the `UntagInstanceProfile` operation.
 pub mod untag_instance_profile;
 
@@ -486,6 +564,12 @@ pub mod untag_server_certificate;
 
 /// Types for the `UntagUser` operation.
 pub mod untag_user;
+
+/// Types for the `UntagWorkloadIdentityProvider` operation.
+pub mod untag_workload_identity_provider;
+
+/// Types for the `UntagWorkloadIdentityTemplate` operation.
+pub mod untag_workload_identity_template;
 
 /// Types for the `UpdateAccessKey` operation.
 pub mod update_access_key;
@@ -534,6 +618,9 @@ pub mod update_ssh_public_key;
 
 /// Types for the `UpdateUser` operation.
 pub mod update_user;
+
+/// Types for the `UpdateWorkloadIdentityProviderOutboundSigner` operation.
+pub mod update_workload_identity_provider_outbound_signer;
 
 /// Types for the `UploadServerCertificate` operation.
 pub mod upload_server_certificate;

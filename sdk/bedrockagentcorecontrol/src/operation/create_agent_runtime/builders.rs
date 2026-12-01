@@ -411,4 +411,18 @@ impl CreateAgentRuntimeFluentBuilder {
     pub fn get_resource_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>> {
         self.inner.get_resource_configurations()
     }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.workload_identity_template_arn(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_workload_identity_template_arn(input);
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_workload_identity_template_arn()
+    }
 }

@@ -177,6 +177,12 @@ mod create_environment;
 
 mod create_integration;
 
+mod create_package_decision;
+
+mod create_supply_chain_policy;
+
+mod create_supply_chain_policy_exception;
+
 /// Operation customization and supporting types.
 ///
 /// The underlying HTTP requests made during an operation can be customized
@@ -210,6 +216,10 @@ mod delete_environment;
 
 mod delete_integration;
 
+mod delete_supply_chain_policy;
+
+mod delete_supply_chain_policy_exception;
+
 mod disassociate_collector;
 
 mod get_code_finding;
@@ -228,7 +238,17 @@ mod get_environment;
 
 mod get_integration;
 
+mod get_package_decision;
+
 mod get_resource_policy;
+
+mod get_supply_chain_managed_policy;
+
+mod get_supply_chain_policy;
+
+mod get_supply_chain_policy_exception;
+
+mod get_vulnerability;
 
 mod list_associated_collectors;
 
@@ -244,16 +264,34 @@ mod list_code_scans;
 
 mod list_collectors;
 
+mod list_decision_evidence;
+
 mod list_environments;
 
 mod list_integrations;
 
+mod list_package_decisions;
+
+mod list_supply_chain_policies;
+
+mod list_supply_chain_policy_exceptions;
+
+mod list_tags_for_resource;
+
 mod put_resource_policy;
 
 mod start_integration_authorization;
+
+mod tag_resource;
+
+mod untag_resource;
 
 mod update_collector;
 
 mod update_environment;
 
 mod update_integration;
+
+mod update_supply_chain_policy;
+
+mod update_supply_chain_policy_exception;

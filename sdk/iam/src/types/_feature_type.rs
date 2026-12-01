@@ -12,6 +12,7 @@
 /// ```text
 /// # let featuretype = unimplemented!();
 /// match featuretype {
+///     FeatureType::OrganizationIamResources => { /* ... */ },
 ///     FeatureType::RootCredentialsManagement => { /* ... */ },
 ///     FeatureType::RootSessions => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -43,6 +44,8 @@
 )]
 pub enum FeatureType {
     #[allow(missing_docs)] // documentation missing in model
+    OrganizationIamResources,
+    #[allow(missing_docs)] // documentation missing in model
     RootCredentialsManagement,
     #[allow(missing_docs)] // documentation missing in model
     RootSessions,
@@ -53,6 +56,7 @@ pub enum FeatureType {
 impl ::std::convert::From<&str> for FeatureType {
     fn from(s: &str) -> Self {
         match s {
+            "OrganizationIamResources" => FeatureType::OrganizationIamResources,
             "RootCredentialsManagement" => FeatureType::RootCredentialsManagement,
             "RootSessions" => FeatureType::RootSessions,
             other => FeatureType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -70,6 +74,7 @@ impl FeatureType {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            FeatureType::OrganizationIamResources => "OrganizationIamResources",
             FeatureType::RootCredentialsManagement => "RootCredentialsManagement",
             FeatureType::RootSessions => "RootSessions",
             FeatureType::Unknown(value) => value.as_str(),
@@ -77,7 +82,7 @@ impl FeatureType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["RootCredentialsManagement", "RootSessions"]
+        &["OrganizationIamResources", "RootCredentialsManagement", "RootSessions"]
     }
 }
 impl ::std::convert::AsRef<str> for FeatureType {
@@ -100,6 +105,7 @@ impl FeatureType {
 impl ::std::fmt::Display for FeatureType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            FeatureType::OrganizationIamResources => write!(f, "OrganizationIamResources"),
             FeatureType::RootCredentialsManagement => write!(f, "RootCredentialsManagement"),
             FeatureType::RootSessions => write!(f, "RootSessions"),
             FeatureType::Unknown(value) => write!(f, "{value}"),

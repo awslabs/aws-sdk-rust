@@ -248,21 +248,38 @@ impl CreateCertificateAuthorityFluentBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         self.inner.get_tags()
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn usage_mode(mut self, input: crate::types::CertificateAuthorityUsageMode) -> Self {
         self.inner = self.inner.usage_mode(input);
         self
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn set_usage_mode(mut self, input: ::std::option::Option<crate::types::CertificateAuthorityUsageMode>) -> Self {
         self.inner = self.inner.set_usage_mode(input);
         self
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn get_usage_mode(&self) -> &::std::option::Option<crate::types::CertificateAuthorityUsageMode> {
         self.inner.get_usage_mode()
+    }
+    /// <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+    pub fn service_affiliation(mut self, input: crate::types::ServiceAffiliation) -> Self {
+        self.inner = self.inner.service_affiliation(input);
+        self
+    }
+    /// <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+    pub fn set_service_affiliation(mut self, input: ::std::option::Option<crate::types::ServiceAffiliation>) -> Self {
+        self.inner = self.inner.set_service_affiliation(input);
+        self
+    }
+    /// <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+    pub fn get_service_affiliation(&self) -> &::std::option::Option<crate::types::ServiceAffiliation> {
+        self.inner.get_service_affiliation()
     }
 }

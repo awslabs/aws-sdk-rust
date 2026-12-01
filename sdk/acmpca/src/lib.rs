@@ -41,7 +41,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-acmpca = "1.131.0"
+//! aws-sdk-acmpca = "1.132.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -158,14 +158,14 @@ pub use config::Config;
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`CreateCertificateAuthority`](crate::operation::create_certificate_authority) operation has
-/// a [`Client::create_certificate_authority`], function which returns a builder for that operation.
+/// For example, the [`BatchCreateCertificateAuthorityReplica`](crate::operation::batch_create_certificate_authority_replica) operation has
+/// a [`Client::batch_create_certificate_authority_replica`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.create_certificate_authority()
-///     .certificate_authority_type("example")
+/// let result = client.batch_create_certificate_authority_replica()
+///     .certificate_authority_arn("example")
 ///     .send()
 ///     .await;
 /// ```
@@ -209,6 +209,10 @@ pub mod primitives;
 /// Data structures used by operation inputs/outputs.
 pub mod types;
 
+pub(crate) mod client_idempotency_token;
+
+mod idempotency_token;
+
 mod observability_feature;
 
 pub(crate) mod protocol_serde;
@@ -223,12 +227,12 @@ mod endpoint_lib;
 
 mod lens;
 
+mod serde_util;
+
 /// Supporting types for waiters.
 ///
 /// Note: to use waiters, import the [`Waiters`](crate::client::Waiters) trait, which adds methods prefixed with `wait_until` to the client.
 pub mod waiters;
-
-mod serde_util;
 
 #[doc(inline)]
 pub use client::Client;

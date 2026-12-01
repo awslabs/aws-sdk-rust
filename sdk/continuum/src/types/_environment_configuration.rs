@@ -10,6 +10,10 @@ pub struct EnvironmentConfiguration {
     pub scan_frequency: ::std::option::Option<::std::string::String>,
     /// Whether Continuum creates a patch for a proposed remediation. Defaults to DISABLED.
     pub patch_creation_policy: ::std::option::Option<crate::types::PatchCreationPolicy>,
+    /// Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.
+    pub focus_mode: ::std::option::Option<crate::types::FocusMode>,
+    /// Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+    pub issue_budget: ::std::option::Option<crate::types::IssueBudget>,
 }
 impl EnvironmentConfiguration {
     /// Network policy for agent execution.
@@ -23,6 +27,14 @@ impl EnvironmentConfiguration {
     /// Whether Continuum creates a patch for a proposed remediation. Defaults to DISABLED.
     pub fn patch_creation_policy(&self) -> ::std::option::Option<&crate::types::PatchCreationPolicy> {
         self.patch_creation_policy.as_ref()
+    }
+    /// Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.
+    pub fn focus_mode(&self) -> ::std::option::Option<&crate::types::FocusMode> {
+        self.focus_mode.as_ref()
+    }
+    /// Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+    pub fn issue_budget(&self) -> ::std::option::Option<&crate::types::IssueBudget> {
+        self.issue_budget.as_ref()
     }
 }
 impl EnvironmentConfiguration {
@@ -39,6 +51,8 @@ pub struct EnvironmentConfigurationBuilder {
     pub(crate) network: ::std::option::Option<crate::types::EnvironmentNetworkConfiguration>,
     pub(crate) scan_frequency: ::std::option::Option<::std::string::String>,
     pub(crate) patch_creation_policy: ::std::option::Option<crate::types::PatchCreationPolicy>,
+    pub(crate) focus_mode: ::std::option::Option<crate::types::FocusMode>,
+    pub(crate) issue_budget: ::std::option::Option<crate::types::IssueBudget>,
 }
 impl EnvironmentConfigurationBuilder {
     /// Network policy for agent execution.
@@ -83,12 +97,42 @@ impl EnvironmentConfigurationBuilder {
     pub fn get_patch_creation_policy(&self) -> &::std::option::Option<crate::types::PatchCreationPolicy> {
         &self.patch_creation_policy
     }
+    /// Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.
+    pub fn focus_mode(mut self, input: crate::types::FocusMode) -> Self {
+        self.focus_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.
+    pub fn set_focus_mode(mut self, input: ::std::option::Option<crate::types::FocusMode>) -> Self {
+        self.focus_mode = input;
+        self
+    }
+    /// Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.
+    pub fn get_focus_mode(&self) -> &::std::option::Option<crate::types::FocusMode> {
+        &self.focus_mode
+    }
+    /// Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+    pub fn issue_budget(mut self, input: crate::types::IssueBudget) -> Self {
+        self.issue_budget = ::std::option::Option::Some(input);
+        self
+    }
+    /// Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+    pub fn set_issue_budget(mut self, input: ::std::option::Option<crate::types::IssueBudget>) -> Self {
+        self.issue_budget = input;
+        self
+    }
+    /// Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+    pub fn get_issue_budget(&self) -> &::std::option::Option<crate::types::IssueBudget> {
+        &self.issue_budget
+    }
     /// Consumes the builder and constructs a [`EnvironmentConfiguration`](crate::types::EnvironmentConfiguration).
     pub fn build(self) -> crate::types::EnvironmentConfiguration {
         crate::types::EnvironmentConfiguration {
             network: self.network,
             scan_frequency: self.scan_frequency,
             patch_creation_policy: self.patch_creation_policy,
+            focus_mode: self.focus_mode,
+            issue_budget: self.issue_budget,
         }
     }
 }

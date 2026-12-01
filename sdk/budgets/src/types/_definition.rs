@@ -10,6 +10,8 @@ pub struct Definition {
     pub scp_action_definition: ::std::option::Option<crate::types::ScpActionDefinition>,
     /// <p>The Amazon Web Services Systems Manager (SSM) action definition details.</p>
     pub ssm_action_definition: ::std::option::Option<crate::types::SsmActionDefinition>,
+    /// <p>The block service action definition details.</p>
+    pub block_service_action_definition: ::std::option::Option<crate::types::BlockServiceActionDefinition>,
 }
 impl Definition {
     /// <p>The Identity and Access Management (IAM) action definition details.</p>
@@ -23,6 +25,10 @@ impl Definition {
     /// <p>The Amazon Web Services Systems Manager (SSM) action definition details.</p>
     pub fn ssm_action_definition(&self) -> ::std::option::Option<&crate::types::SsmActionDefinition> {
         self.ssm_action_definition.as_ref()
+    }
+    /// <p>The block service action definition details.</p>
+    pub fn block_service_action_definition(&self) -> ::std::option::Option<&crate::types::BlockServiceActionDefinition> {
+        self.block_service_action_definition.as_ref()
     }
 }
 impl Definition {
@@ -39,6 +45,7 @@ pub struct DefinitionBuilder {
     pub(crate) iam_action_definition: ::std::option::Option<crate::types::IamActionDefinition>,
     pub(crate) scp_action_definition: ::std::option::Option<crate::types::ScpActionDefinition>,
     pub(crate) ssm_action_definition: ::std::option::Option<crate::types::SsmActionDefinition>,
+    pub(crate) block_service_action_definition: ::std::option::Option<crate::types::BlockServiceActionDefinition>,
 }
 impl DefinitionBuilder {
     /// <p>The Identity and Access Management (IAM) action definition details.</p>
@@ -83,12 +90,27 @@ impl DefinitionBuilder {
     pub fn get_ssm_action_definition(&self) -> &::std::option::Option<crate::types::SsmActionDefinition> {
         &self.ssm_action_definition
     }
+    /// <p>The block service action definition details.</p>
+    pub fn block_service_action_definition(mut self, input: crate::types::BlockServiceActionDefinition) -> Self {
+        self.block_service_action_definition = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The block service action definition details.</p>
+    pub fn set_block_service_action_definition(mut self, input: ::std::option::Option<crate::types::BlockServiceActionDefinition>) -> Self {
+        self.block_service_action_definition = input;
+        self
+    }
+    /// <p>The block service action definition details.</p>
+    pub fn get_block_service_action_definition(&self) -> &::std::option::Option<crate::types::BlockServiceActionDefinition> {
+        &self.block_service_action_definition
+    }
     /// Consumes the builder and constructs a [`Definition`](crate::types::Definition).
     pub fn build(self) -> crate::types::Definition {
         crate::types::Definition {
             iam_action_definition: self.iam_action_definition,
             scp_action_definition: self.scp_action_definition,
             ssm_action_definition: self.ssm_action_definition,
+            block_service_action_definition: self.block_service_action_definition,
         }
     }
 }

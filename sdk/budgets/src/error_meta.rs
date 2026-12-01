@@ -667,6 +667,90 @@ impl From<crate::operation::describe_budgets::DescribeBudgetsError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_budget_spend::DescribeBudgetSpendError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_budget_spend::DescribeBudgetSpendError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_budget_spend::DescribeBudgetSpendError> for Error {
+    fn from(err: crate::operation::describe_budget_spend::DescribeBudgetSpendError) -> Self {
+        match err {
+            crate::operation::describe_budget_spend::DescribeBudgetSpendError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::describe_budget_spend::DescribeBudgetSpendError::ExpiredNextTokenException(inner) => {
+                Error::ExpiredNextTokenException(inner)
+            }
+            crate::operation::describe_budget_spend::DescribeBudgetSpendError::InternalErrorException(inner) => Error::InternalErrorException(inner),
+            crate::operation::describe_budget_spend::DescribeBudgetSpendError::InvalidNextTokenException(inner) => {
+                Error::InvalidNextTokenException(inner)
+            }
+            crate::operation::describe_budget_spend::DescribeBudgetSpendError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::describe_budget_spend::DescribeBudgetSpendError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::describe_budget_spend::DescribeBudgetSpendError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::describe_budget_spend::DescribeBudgetSpendError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError> for Error {
+    fn from(err: crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError) -> Self {
+        match err {
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError::ExpiredNextTokenException(inner) => {
+                Error::ExpiredNextTokenException(inner)
+            }
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError::InternalErrorException(inner) => {
+                Error::InternalErrorException(inner)
+            }
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError::InvalidNextTokenException(inner) => {
+                Error::InvalidNextTokenException(inner)
+            }
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError::InvalidParameterException(inner) => {
+                Error::InvalidParameterException(inner)
+            }
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<

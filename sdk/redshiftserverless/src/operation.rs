@@ -16,6 +16,9 @@ pub mod create_namespace;
 /// Types for the `CreateReservation` operation.
 pub mod create_reservation;
 
+/// Types for the `CreateRoleAssociation` operation.
+pub mod create_role_association;
+
 /// Types for the `CreateScheduledAction` operation.
 pub mod create_scheduled_action;
 
@@ -43,6 +46,9 @@ pub mod delete_namespace;
 /// Types for the `DeleteResourcePolicy` operation.
 pub mod delete_resource_policy;
 
+/// Types for the `DeleteRoleAssociation` operation.
+pub mod delete_role_association;
+
 /// Types for the `DeleteScheduledAction` operation.
 pub mod delete_scheduled_action;
 
@@ -66,6 +72,9 @@ pub mod get_custom_domain_association;
 
 /// Types for the `GetEndpointAccess` operation.
 pub mod get_endpoint_access;
+
+/// Types for the `GetExpressConfiguration` operation.
+pub mod get_express_configuration;
 
 /// Types for the `GetIdentityCenterAuthToken` operation.
 pub mod get_identity_center_auth_token;
@@ -124,6 +133,9 @@ pub mod list_reservation_offerings;
 /// Types for the `ListReservations` operation.
 pub mod list_reservations;
 
+/// Types for the `ListRoleAssociations` operation.
+pub mod list_role_associations;
+
 /// Types for the `ListScheduledActions` operation.
 pub mod list_scheduled_actions;
 
@@ -174,6 +186,9 @@ pub mod update_custom_domain_association;
 
 /// Types for the `UpdateEndpointAccess` operation.
 pub mod update_endpoint_access;
+
+/// Types for the `UpdateExpressConfiguration` operation.
+pub mod update_express_configuration;
 
 /// Types for the `UpdateLakehouseConfiguration` operation.
 pub mod update_lakehouse_configuration;

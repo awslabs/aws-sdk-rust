@@ -7,6 +7,8 @@ pub enum Error {
     CertificateMismatchException(crate::types::error::CertificateMismatchException),
     /// <p>A previous update to your private CA is still ongoing.</p>
     ConcurrentModificationException(crate::types::error::ConcurrentModificationException),
+    /// <p>The request was rejected because it conflicts with the current state of the specified resource.</p>
+    ConflictException(crate::types::error::ConflictException),
     /// <p>One or more of the specified arguments was not valid.</p>
     InvalidArgsException(crate::types::error::InvalidArgsException),
     /// <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
@@ -37,6 +39,8 @@ pub enum Error {
     RequestFailedException(crate::types::error::RequestFailedException),
     /// <p>Your request is already in progress.</p>
     RequestInProgressException(crate::types::error::RequestInProgressException),
+    /// <p>The requested resource can not be deleted or modified because it is currently in use.</p>
+    ResourceInUseException(crate::types::error::ResourceInUseException),
     /// <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
     /// <p>You can associate up to 50 tags with a private CA. Exception information is contained in the exception message field.</p>
@@ -55,6 +59,7 @@ impl ::std::fmt::Display for Error {
         match self {
             Error::CertificateMismatchException(inner) => inner.fmt(f),
             Error::ConcurrentModificationException(inner) => inner.fmt(f),
+            Error::ConflictException(inner) => inner.fmt(f),
             Error::InvalidArgsException(inner) => inner.fmt(f),
             Error::InvalidArnException(inner) => inner.fmt(f),
             Error::InvalidNextTokenException(inner) => inner.fmt(f),
@@ -70,6 +75,7 @@ impl ::std::fmt::Display for Error {
             Error::RequestAlreadyProcessedException(inner) => inner.fmt(f),
             Error::RequestFailedException(inner) => inner.fmt(f),
             Error::RequestInProgressException(inner) => inner.fmt(f),
+            Error::ResourceInUseException(inner) => inner.fmt(f),
             Error::ResourceNotFoundException(inner) => inner.fmt(f),
             Error::TooManyTagsException(inner) => inner.fmt(f),
             Error::Unhandled(_) => {
@@ -95,6 +101,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
         match self {
             Self::CertificateMismatchException(inner) => inner.meta(),
             Self::ConcurrentModificationException(inner) => inner.meta(),
+            Self::ConflictException(inner) => inner.meta(),
             Self::InvalidArgsException(inner) => inner.meta(),
             Self::InvalidArnException(inner) => inner.meta(),
             Self::InvalidNextTokenException(inner) => inner.meta(),
@@ -110,9 +117,56 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::RequestAlreadyProcessedException(inner) => inner.meta(),
             Self::RequestFailedException(inner) => inner.meta(),
             Self::RequestInProgressException(inner) => inner.meta(),
+            Self::ResourceInUseException(inner) => inner.meta(),
             Self::ResourceNotFoundException(inner) => inner.meta(),
             Self::TooManyTagsException(inner) => inner.meta(),
             Self::Unhandled(inner) => &inner.meta,
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError> for Error {
+    fn from(err: crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError) -> Self {
+        match err {
+            crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError::InvalidArgsException(
+                inner,
+            ) => Error::InvalidArgsException(inner),
+            crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError::InvalidArnException(inner) => {
+                Error::InvalidArnException(inner)
+            }
+            crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError::InvalidStateException(
+                inner,
+            ) => Error::InvalidStateException(inner),
+            crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::batch_create_certificate_authority_replica::BatchCreateCertificateAuthorityReplicaError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
         }
     }
 }
@@ -155,6 +209,55 @@ impl From<crate::operation::create_certificate_authority::CreateCertificateAutho
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError> for Error {
+    fn from(err: crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError) -> Self {
+        match err {
+            crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError::InvalidArgsException(inner) => {
+                Error::InvalidArgsException(inner)
+            }
+            crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError::InvalidArnException(inner) => {
+                Error::InvalidArnException(inner)
+            }
+            crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError::InvalidStateException(inner) => {
+                Error::InvalidStateException(inner)
+            }
+            crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::create_certificate_authority_association::CreateCertificateAuthorityAssociationError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReportError,
             R,
         >,
@@ -186,6 +289,9 @@ impl From<crate::operation::create_certificate_authority_audit_report::CreateCer
             crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReportError::InvalidArnException(inner) => {
                 Error::InvalidArnException(inner)
             }
+            crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReportError::InvalidRequestException(
+                inner,
+            ) => Error::InvalidRequestException(inner),
             crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReportError::InvalidStateException(inner) => {
                 Error::InvalidStateException(inner)
             }
@@ -199,6 +305,64 @@ impl From<crate::operation::create_certificate_authority_audit_report::CreateCer
                 inner,
             ) => Error::ResourceNotFoundException(inner),
             crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReportError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError> for Error {
+    fn from(err: crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError) -> Self {
+        match err {
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::InvalidArgsException(inner) => {
+                Error::InvalidArgsException(inner)
+            }
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::InvalidArnException(inner) => {
+                Error::InvalidArnException(inner)
+            }
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::InvalidStateException(inner) => {
+                Error::InvalidStateException(inner)
+            }
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::InvalidTagException(inner) => {
+                Error::InvalidTagException(inner)
+            }
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::RequestInProgressException(inner) => {
+                Error::RequestInProgressException(inner)
+            }
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_certificate_authority_replica::CreateCertificateAuthorityReplicaError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
         }
@@ -222,6 +386,7 @@ impl From<crate::operation::create_permission::CreatePermissionError> for Error 
     fn from(err: crate::operation::create_permission::CreatePermissionError) -> Self {
         match err {
             crate::operation::create_permission::CreatePermissionError::InvalidArnException(inner) => Error::InvalidArnException(inner),
+            crate::operation::create_permission::CreatePermissionError::InvalidRequestException(inner) => Error::InvalidRequestException(inner),
             crate::operation::create_permission::CreatePermissionError::InvalidStateException(inner) => Error::InvalidStateException(inner),
             crate::operation::create_permission::CreatePermissionError::LimitExceededException(inner) => Error::LimitExceededException(inner),
             crate::operation::create_permission::CreatePermissionError::PermissionAlreadyExistsException(inner) => {
@@ -262,10 +427,56 @@ impl From<crate::operation::delete_certificate_authority::DeleteCertificateAutho
             crate::operation::delete_certificate_authority::DeleteCertificateAuthorityError::InvalidStateException(inner) => {
                 Error::InvalidStateException(inner)
             }
+            crate::operation::delete_certificate_authority::DeleteCertificateAuthorityError::ResourceInUseException(inner) => {
+                Error::ResourceInUseException(inner)
+            }
             crate::operation::delete_certificate_authority::DeleteCertificateAuthorityError::ResourceNotFoundException(inner) => {
                 Error::ResourceNotFoundException(inner)
             }
             crate::operation::delete_certificate_authority::DeleteCertificateAuthorityError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_certificate_authority_association::DeleteCertificateAuthorityAssociationError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_certificate_authority_association::DeleteCertificateAuthorityAssociationError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_certificate_authority_association::DeleteCertificateAuthorityAssociationError> for Error {
+    fn from(err: crate::operation::delete_certificate_authority_association::DeleteCertificateAuthorityAssociationError) -> Self {
+        match err {
+            crate::operation::delete_certificate_authority_association::DeleteCertificateAuthorityAssociationError::InvalidArnException(inner) => {
+                Error::InvalidArnException(inner)
+            }
+            crate::operation::delete_certificate_authority_association::DeleteCertificateAuthorityAssociationError::InvalidStateException(inner) => {
+                Error::InvalidStateException(inner)
+            }
+            crate::operation::delete_certificate_authority_association::DeleteCertificateAuthorityAssociationError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::delete_certificate_authority_association::DeleteCertificateAuthorityAssociationError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
         }
     }
 }
@@ -315,6 +526,7 @@ impl From<crate::operation::delete_policy::DeletePolicyError> for Error {
                 Error::ConcurrentModificationException(inner)
             }
             crate::operation::delete_policy::DeletePolicyError::InvalidArnException(inner) => Error::InvalidArnException(inner),
+            crate::operation::delete_policy::DeletePolicyError::InvalidRequestException(inner) => Error::InvalidRequestException(inner),
             crate::operation::delete_policy::DeletePolicyError::InvalidStateException(inner) => Error::InvalidStateException(inner),
             crate::operation::delete_policy::DeletePolicyError::LockoutPreventedException(inner) => Error::LockoutPreventedException(inner),
             crate::operation::delete_policy::DeletePolicyError::RequestFailedException(inner) => Error::RequestFailedException(inner),
@@ -583,11 +795,14 @@ where
 impl From<crate::operation::issue_certificate::IssueCertificateError> for Error {
     fn from(err: crate::operation::issue_certificate::IssueCertificateError) -> Self {
         match err {
+            crate::operation::issue_certificate::IssueCertificateError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::issue_certificate::IssueCertificateError::InvalidArgsException(inner) => Error::InvalidArgsException(inner),
             crate::operation::issue_certificate::IssueCertificateError::InvalidArnException(inner) => Error::InvalidArnException(inner),
             crate::operation::issue_certificate::IssueCertificateError::InvalidStateException(inner) => Error::InvalidStateException(inner),
             crate::operation::issue_certificate::IssueCertificateError::LimitExceededException(inner) => Error::LimitExceededException(inner),
             crate::operation::issue_certificate::IssueCertificateError::MalformedCsrException(inner) => Error::MalformedCsrException(inner),
+            crate::operation::issue_certificate::IssueCertificateError::RequestFailedException(inner) => Error::RequestFailedException(inner),
+            crate::operation::issue_certificate::IssueCertificateError::RequestInProgressException(inner) => Error::RequestInProgressException(inner),
             crate::operation::issue_certificate::IssueCertificateError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::issue_certificate::IssueCertificateError::Unhandled(inner) => Error::Unhandled(inner),
         }
@@ -617,6 +832,93 @@ impl From<crate::operation::list_certificate_authorities::ListCertificateAuthori
                 Error::InvalidNextTokenException(inner)
             }
             crate::operation::list_certificate_authorities::ListCertificateAuthoritiesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsError> for Error {
+    fn from(err: crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsError) -> Self {
+        match err {
+            crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsError::InvalidArnException(inner) => {
+                Error::InvalidArnException(inner)
+            }
+            crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsError::InvalidNextTokenException(
+                inner,
+            ) => Error::InvalidNextTokenException(inner),
+            crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError> for Error {
+    fn from(err: crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError) -> Self {
+        match err {
+            crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError::InvalidArgsException(inner) => {
+                Error::InvalidArgsException(inner)
+            }
+            crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError::InvalidArnException(inner) => {
+                Error::InvalidArnException(inner)
+            }
+            crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError::InvalidNextTokenException(inner) => {
+                Error::InvalidNextTokenException(inner)
+            }
+            crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -691,6 +993,7 @@ impl From<crate::operation::put_policy::PutPolicyError> for Error {
             crate::operation::put_policy::PutPolicyError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
             crate::operation::put_policy::PutPolicyError::InvalidArnException(inner) => Error::InvalidArnException(inner),
             crate::operation::put_policy::PutPolicyError::InvalidPolicyException(inner) => Error::InvalidPolicyException(inner),
+            crate::operation::put_policy::PutPolicyError::InvalidRequestException(inner) => Error::InvalidRequestException(inner),
             crate::operation::put_policy::PutPolicyError::InvalidStateException(inner) => Error::InvalidStateException(inner),
             crate::operation::put_policy::PutPolicyError::LockoutPreventedException(inner) => Error::LockoutPreventedException(inner),
             crate::operation::put_policy::PutPolicyError::RequestFailedException(inner) => Error::RequestFailedException(inner),
@@ -902,6 +1205,7 @@ impl ::std::error::Error for Error {
         match self {
             Error::CertificateMismatchException(inner) => inner.source(),
             Error::ConcurrentModificationException(inner) => inner.source(),
+            Error::ConflictException(inner) => inner.source(),
             Error::InvalidArgsException(inner) => inner.source(),
             Error::InvalidArnException(inner) => inner.source(),
             Error::InvalidNextTokenException(inner) => inner.source(),
@@ -917,6 +1221,7 @@ impl ::std::error::Error for Error {
             Error::RequestAlreadyProcessedException(inner) => inner.source(),
             Error::RequestFailedException(inner) => inner.source(),
             Error::RequestInProgressException(inner) => inner.source(),
+            Error::ResourceInUseException(inner) => inner.source(),
             Error::ResourceNotFoundException(inner) => inner.source(),
             Error::TooManyTagsException(inner) => inner.source(),
             Error::Unhandled(inner) => ::std::option::Option::Some(&*inner.source),
@@ -928,6 +1233,7 @@ impl ::aws_types::request_id::RequestId for Error {
         match self {
             Self::CertificateMismatchException(e) => e.request_id(),
             Self::ConcurrentModificationException(e) => e.request_id(),
+            Self::ConflictException(e) => e.request_id(),
             Self::InvalidArgsException(e) => e.request_id(),
             Self::InvalidArnException(e) => e.request_id(),
             Self::InvalidNextTokenException(e) => e.request_id(),
@@ -943,6 +1249,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::RequestAlreadyProcessedException(e) => e.request_id(),
             Self::RequestFailedException(e) => e.request_id(),
             Self::RequestInProgressException(e) => e.request_id(),
+            Self::ResourceInUseException(e) => e.request_id(),
             Self::ResourceNotFoundException(e) => e.request_id(),
             Self::TooManyTagsException(e) => e.request_id(),
             Self::Unhandled(e) => e.meta.request_id(),

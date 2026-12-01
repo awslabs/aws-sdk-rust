@@ -127,5 +127,8 @@ pub fn ser_update_agent_runtime_input_input(
     if let Some(var_42) = &input.role_arn {
         object.key("roleArn").string(var_42.as_str());
     }
+    if let Some(var_43) = &input.workload_identity_template_arn {
+        object.key("workloadIdentityTemplateArn").string(var_43.as_str());
+    }
     Ok(())
 }

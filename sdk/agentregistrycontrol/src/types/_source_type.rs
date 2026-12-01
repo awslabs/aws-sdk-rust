@@ -14,6 +14,9 @@
 /// match sourcetype {
 ///     SourceType::AwsBedrockAgentcoreGateway => { /* ... */ },
 ///     SourceType::AwsBedrockAgentcoreRuntime => { /* ... */ },
+///     SourceType::AwsDevopsagentAgentspace => { /* ... */ },
+///     SourceType::AwsEksDeployment => { /* ... */ },
+///     SourceType::AwsQuickAgent => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -46,6 +49,12 @@ pub enum SourceType {
     AwsBedrockAgentcoreGateway,
     #[allow(missing_docs)] // documentation missing in model
     AwsBedrockAgentcoreRuntime,
+    #[allow(missing_docs)] // documentation missing in model
+    AwsDevopsagentAgentspace,
+    #[allow(missing_docs)] // documentation missing in model
+    AwsEksDeployment,
+    #[allow(missing_docs)] // documentation missing in model
+    AwsQuickAgent,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -55,6 +64,9 @@ impl ::std::convert::From<&str> for SourceType {
         match s {
             "AWS::BedrockAgentCore::Gateway" => SourceType::AwsBedrockAgentcoreGateway,
             "AWS::BedrockAgentCore::Runtime" => SourceType::AwsBedrockAgentcoreRuntime,
+            "AWS::DevOpsAgent::AgentSpace" => SourceType::AwsDevopsagentAgentspace,
+            "AWS::EKS::Deployment" => SourceType::AwsEksDeployment,
+            "AWS::QuickSight::Agent" => SourceType::AwsQuickAgent,
             other => SourceType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -72,12 +84,21 @@ impl SourceType {
         match self {
             SourceType::AwsBedrockAgentcoreGateway => "AWS::BedrockAgentCore::Gateway",
             SourceType::AwsBedrockAgentcoreRuntime => "AWS::BedrockAgentCore::Runtime",
+            SourceType::AwsDevopsagentAgentspace => "AWS::DevOpsAgent::AgentSpace",
+            SourceType::AwsEksDeployment => "AWS::EKS::Deployment",
+            SourceType::AwsQuickAgent => "AWS::QuickSight::Agent",
             SourceType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AWS::BedrockAgentCore::Gateway", "AWS::BedrockAgentCore::Runtime"]
+        &[
+            "AWS::BedrockAgentCore::Gateway",
+            "AWS::BedrockAgentCore::Runtime",
+            "AWS::DevOpsAgent::AgentSpace",
+            "AWS::EKS::Deployment",
+            "AWS::QuickSight::Agent",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for SourceType {
@@ -102,6 +123,9 @@ impl ::std::fmt::Display for SourceType {
         match self {
             SourceType::AwsBedrockAgentcoreGateway => write!(f, "AWS::BedrockAgentCore::Gateway"),
             SourceType::AwsBedrockAgentcoreRuntime => write!(f, "AWS::BedrockAgentCore::Runtime"),
+            SourceType::AwsDevopsagentAgentspace => write!(f, "AWS::DevOpsAgent::AgentSpace"),
+            SourceType::AwsEksDeployment => write!(f, "AWS::EKS::Deployment"),
+            SourceType::AwsQuickAgent => write!(f, "AWS::QuickSight::Agent"),
             SourceType::Unknown(value) => write!(f, "{value}"),
         }
     }

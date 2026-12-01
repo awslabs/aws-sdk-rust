@@ -187,6 +187,8 @@ mod create_namespace;
 
 mod create_reservation;
 
+mod create_role_association;
+
 mod create_scheduled_action;
 
 mod create_snapshot;
@@ -232,6 +234,8 @@ mod delete_namespace;
 
 mod delete_resource_policy;
 
+mod delete_role_association;
+
 mod delete_scheduled_action;
 
 mod delete_snapshot;
@@ -247,6 +251,8 @@ mod get_credentials;
 mod get_custom_domain_association;
 
 mod get_endpoint_access;
+
+mod get_express_configuration;
 
 mod get_identity_center_auth_token;
 
@@ -286,6 +292,8 @@ mod list_reservation_offerings;
 
 mod list_reservations;
 
+mod list_role_associations;
+
 mod list_scheduled_actions;
 
 mod list_snapshot_copy_configurations;
@@ -319,6 +327,8 @@ mod untag_resource;
 mod update_custom_domain_association;
 
 mod update_endpoint_access;
+
+mod update_express_configuration;
 
 mod update_lakehouse_configuration;
 

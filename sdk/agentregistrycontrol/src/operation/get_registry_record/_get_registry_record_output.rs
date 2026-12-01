@@ -40,6 +40,16 @@ pub struct GetRegistryRecordOutput {
     pub custom_metadata: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Indicates whether this record's custom metadata conforms to the registry's current schema. This status is computed at read time against the latest schema.</p>
     pub custom_metadata_schema_compliance_status: ::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus>,
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub quarantine_status: ::std::option::Option<crate::types::QuarantineStatus>,
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub quarantined_by: ::std::option::Option<::std::string::String>,
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub quarantined_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub quarantine_reason: ::std::option::Option<::std::string::String>,
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub publisher_association: ::std::option::Option<crate::types::RegistryRecordPublisherAssociation>,
     /// <p>The skill package of the record's latest revision, including a revision in <code>DRAFT</code> or <code>PENDING_APPROVAL</code> status, as a download URL and a SHA-256 checksum. While an update of the record is in progress or after it fails, this is the last package that passed validation, unless the update switches between an uploaded package and a synchronized one: then it is absent until the update succeeds. Absent while the record is being created or after its creation fails, and when the record has no package, for example when its content is inline or it synchronizes only SKILL.md.</p>
     pub artifact: ::std::option::Option<crate::types::RegistryRecordArtifactDownload>,
     /// <p>The source that the registry last synchronized the record's skill content from, including when the registry read the source and which version it read. Absent until the first successful synchronization, and after an update replaces the synchronized content, for example with an uploaded package. A failed synchronization leaves this member unchanged. After you change the source, this member shows the previous source until the registry successfully synchronizes from the new source.</p>
@@ -125,6 +135,26 @@ impl GetRegistryRecordOutput {
     pub fn custom_metadata_schema_compliance_status(&self) -> ::std::option::Option<&crate::types::CustomMetadataSchemaComplianceStatus> {
         self.custom_metadata_schema_compliance_status.as_ref()
     }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn quarantine_status(&self) -> ::std::option::Option<&crate::types::QuarantineStatus> {
+        self.quarantine_status.as_ref()
+    }
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub fn quarantined_by(&self) -> ::std::option::Option<&str> {
+        self.quarantined_by.as_deref()
+    }
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub fn quarantined_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.quarantined_at.as_ref()
+    }
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub fn quarantine_reason(&self) -> ::std::option::Option<&str> {
+        self.quarantine_reason.as_deref()
+    }
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub fn publisher_association(&self) -> ::std::option::Option<&crate::types::RegistryRecordPublisherAssociation> {
+        self.publisher_association.as_ref()
+    }
     /// <p>The skill package of the record's latest revision, including a revision in <code>DRAFT</code> or <code>PENDING_APPROVAL</code> status, as a download URL and a SHA-256 checksum. While an update of the record is in progress or after it fails, this is the last package that passed validation, unless the update switches between an uploaded package and a synchronized one: then it is absent until the update succeeds. Absent while the record is being created or after its creation fails, and when the record has no package, for example when its content is inline or it synchronizes only SKILL.md.</p>
     pub fn artifact(&self) -> ::std::option::Option<&crate::types::RegistryRecordArtifactDownload> {
         self.artifact.as_ref()
@@ -155,6 +185,11 @@ impl ::std::fmt::Debug for GetRegistryRecordOutput {
         formatter.field("created_by", &self.created_by);
         formatter.field("custom_metadata", &"*** Sensitive Data Redacted ***");
         formatter.field("custom_metadata_schema_compliance_status", &self.custom_metadata_schema_compliance_status);
+        formatter.field("quarantine_status", &self.quarantine_status);
+        formatter.field("quarantined_by", &self.quarantined_by);
+        formatter.field("quarantined_at", &self.quarantined_at);
+        formatter.field("quarantine_reason", &"*** Sensitive Data Redacted ***");
+        formatter.field("publisher_association", &self.publisher_association);
         formatter.field("artifact", &self.artifact);
         formatter.field("synchronized_source", &self.synchronized_source);
         formatter.field("_request_id", &self._request_id);
@@ -195,6 +230,11 @@ pub struct GetRegistryRecordOutputBuilder {
     pub(crate) created_by: ::std::option::Option<::std::string::String>,
     pub(crate) custom_metadata: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) custom_metadata_schema_compliance_status: ::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus>,
+    pub(crate) quarantine_status: ::std::option::Option<crate::types::QuarantineStatus>,
+    pub(crate) quarantined_by: ::std::option::Option<::std::string::String>,
+    pub(crate) quarantined_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) quarantine_reason: ::std::option::Option<::std::string::String>,
+    pub(crate) publisher_association: ::std::option::Option<crate::types::RegistryRecordPublisherAssociation>,
     pub(crate) artifact: ::std::option::Option<crate::types::RegistryRecordArtifactDownload>,
     pub(crate) synchronized_source: ::std::option::Option<crate::types::RegistryRecordSynchronizedSource>,
     _request_id: Option<String>,
@@ -469,6 +509,76 @@ impl GetRegistryRecordOutputBuilder {
     pub fn get_custom_metadata_schema_compliance_status(&self) -> &::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus> {
         &self.custom_metadata_schema_compliance_status
     }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn quarantine_status(mut self, input: crate::types::QuarantineStatus) -> Self {
+        self.quarantine_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn set_quarantine_status(mut self, input: ::std::option::Option<crate::types::QuarantineStatus>) -> Self {
+        self.quarantine_status = input;
+        self
+    }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn get_quarantine_status(&self) -> &::std::option::Option<crate::types::QuarantineStatus> {
+        &self.quarantine_status
+    }
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub fn quarantined_by(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.quarantined_by = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub fn set_quarantined_by(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.quarantined_by = input;
+        self
+    }
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub fn get_quarantined_by(&self) -> &::std::option::Option<::std::string::String> {
+        &self.quarantined_by
+    }
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub fn quarantined_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.quarantined_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub fn set_quarantined_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.quarantined_at = input;
+        self
+    }
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub fn get_quarantined_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.quarantined_at
+    }
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub fn quarantine_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.quarantine_reason = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub fn set_quarantine_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.quarantine_reason = input;
+        self
+    }
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub fn get_quarantine_reason(&self) -> &::std::option::Option<::std::string::String> {
+        &self.quarantine_reason
+    }
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub fn publisher_association(mut self, input: crate::types::RegistryRecordPublisherAssociation) -> Self {
+        self.publisher_association = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub fn set_publisher_association(mut self, input: ::std::option::Option<crate::types::RegistryRecordPublisherAssociation>) -> Self {
+        self.publisher_association = input;
+        self
+    }
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub fn get_publisher_association(&self) -> &::std::option::Option<crate::types::RegistryRecordPublisherAssociation> {
+        &self.publisher_association
+    }
     /// <p>The skill package of the record's latest revision, including a revision in <code>DRAFT</code> or <code>PENDING_APPROVAL</code> status, as a download URL and a SHA-256 checksum. While an update of the record is in progress or after it fails, this is the last package that passed validation, unless the update switches between an uploaded package and a synchronized one: then it is absent until the update succeeds. Absent while the record is being created or after its creation fails, and when the record has no package, for example when its content is inline or it synchronizes only SKILL.md.</p>
     pub fn artifact(mut self, input: crate::types::RegistryRecordArtifactDownload) -> Self {
         self.artifact = ::std::option::Option::Some(input);
@@ -578,6 +688,11 @@ impl GetRegistryRecordOutputBuilder {
             created_by: self.created_by,
             custom_metadata: self.custom_metadata,
             custom_metadata_schema_compliance_status: self.custom_metadata_schema_compliance_status,
+            quarantine_status: self.quarantine_status,
+            quarantined_by: self.quarantined_by,
+            quarantined_at: self.quarantined_at,
+            quarantine_reason: self.quarantine_reason,
+            publisher_association: self.publisher_association,
             artifact: self.artifact,
             synchronized_source: self.synchronized_source,
             _request_id: self._request_id,
@@ -605,6 +720,11 @@ impl ::std::fmt::Debug for GetRegistryRecordOutputBuilder {
         formatter.field("created_by", &self.created_by);
         formatter.field("custom_metadata", &"*** Sensitive Data Redacted ***");
         formatter.field("custom_metadata_schema_compliance_status", &self.custom_metadata_schema_compliance_status);
+        formatter.field("quarantine_status", &self.quarantine_status);
+        formatter.field("quarantined_by", &self.quarantined_by);
+        formatter.field("quarantined_at", &self.quarantined_at);
+        formatter.field("quarantine_reason", &"*** Sensitive Data Redacted ***");
+        formatter.field("publisher_association", &self.publisher_association);
         formatter.field("artifact", &self.artifact);
         formatter.field("synchronized_source", &self.synchronized_source);
         formatter.field("_request_id", &self._request_id);

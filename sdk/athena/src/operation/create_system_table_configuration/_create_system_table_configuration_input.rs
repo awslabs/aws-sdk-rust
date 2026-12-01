@@ -7,7 +7,7 @@ pub struct CreateSystemTableConfigurationInput {
     pub client_request_token: ::std::option::Option<::std::string::String>,
     /// <p>The system table configuration to create. The only accepted value is <code>ALL</code>, the reserved keyword that enables all system tables for the account.</p>
     pub table_name: ::std::option::Option<crate::types::SystemTableName>,
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>
     pub kms_key_arn: ::std::option::Option<::std::string::String>,
     /// <p>The tags to add to the system table configuration.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
@@ -21,7 +21,7 @@ impl CreateSystemTableConfigurationInput {
     pub fn table_name(&self) -> ::std::option::Option<&crate::types::SystemTableName> {
         self.table_name.as_ref()
     }
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>
     pub fn kms_key_arn(&self) -> ::std::option::Option<&str> {
         self.kms_key_arn.as_deref()
     }
@@ -78,17 +78,17 @@ impl CreateSystemTableConfigurationInputBuilder {
     pub fn get_table_name(&self) -> &::std::option::Option<crate::types::SystemTableName> {
         &self.table_name
     }
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>
     pub fn kms_key_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.kms_key_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>
     pub fn set_kms_key_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.kms_key_arn = input;
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data.</p>
     pub fn get_kms_key_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.kms_key_arn
     }

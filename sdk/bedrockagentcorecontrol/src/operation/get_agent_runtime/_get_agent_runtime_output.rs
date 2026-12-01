@@ -31,6 +31,8 @@ pub struct GetAgentRuntimeOutput {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>The workload identity details for the AgentCore Runtime.</p>
     pub workload_identity_details: ::std::option::Option<crate::types::WorkloadIdentityDetails>,
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>
+    pub workload_identity_template_arn: ::std::option::Option<::std::string::String>,
     /// <p>The artifact of the AgentCore Runtime.</p>
     pub agent_runtime_artifact: ::std::option::Option<crate::types::AgentRuntimeArtifact>,
     /// <p>The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.</p>
@@ -55,6 +57,8 @@ pub struct GetAgentRuntimeOutput {
     pub resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
     /// <p>The CPU configurations for the AgentCore Runtime.</p>
     pub cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
+    /// <p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>
+    pub quarantine_status: ::std::option::Option<crate::types::AgentRuntimeQuarantineStatus>,
     _request_id: Option<String>,
 }
 impl GetAgentRuntimeOutput {
@@ -119,6 +123,10 @@ impl GetAgentRuntimeOutput {
     pub fn workload_identity_details(&self) -> ::std::option::Option<&crate::types::WorkloadIdentityDetails> {
         self.workload_identity_details.as_ref()
     }
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>
+    pub fn workload_identity_template_arn(&self) -> ::std::option::Option<&str> {
+        self.workload_identity_template_arn.as_deref()
+    }
     /// <p>The artifact of the AgentCore Runtime.</p>
     pub fn agent_runtime_artifact(&self) -> ::std::option::Option<&crate::types::AgentRuntimeArtifact> {
         self.agent_runtime_artifact.as_ref()
@@ -175,6 +183,10 @@ impl GetAgentRuntimeOutput {
     pub fn cpu_configurations(&self) -> &[crate::types::CpuConfiguration] {
         self.cpu_configurations.as_deref().unwrap_or_default()
     }
+    /// <p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>
+    pub fn quarantine_status(&self) -> ::std::option::Option<&crate::types::AgentRuntimeQuarantineStatus> {
+        self.quarantine_status.as_ref()
+    }
 }
 impl ::std::fmt::Debug for GetAgentRuntimeOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -193,6 +205,7 @@ impl ::std::fmt::Debug for GetAgentRuntimeOutput {
         formatter.field("failure_reason", &self.failure_reason);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
         formatter.field("workload_identity_details", &self.workload_identity_details);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.field("agent_runtime_artifact", &self.agent_runtime_artifact);
         formatter.field("protocol_configuration", &self.protocol_configuration);
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
@@ -205,6 +218,7 @@ impl ::std::fmt::Debug for GetAgentRuntimeOutput {
         formatter.field("allowed_ports", &self.allowed_ports);
         formatter.field("resource_configurations", &self.resource_configurations);
         formatter.field("cpu_configurations", &self.cpu_configurations);
+        formatter.field("quarantine_status", &self.quarantine_status);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -239,6 +253,7 @@ pub struct GetAgentRuntimeOutputBuilder {
     pub(crate) failure_reason: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) workload_identity_details: ::std::option::Option<crate::types::WorkloadIdentityDetails>,
+    pub(crate) workload_identity_template_arn: ::std::option::Option<::std::string::String>,
     pub(crate) agent_runtime_artifact: ::std::option::Option<crate::types::AgentRuntimeArtifact>,
     pub(crate) protocol_configuration: ::std::option::Option<crate::types::ProtocolConfiguration>,
     pub(crate) environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
@@ -251,6 +266,7 @@ pub struct GetAgentRuntimeOutputBuilder {
     pub(crate) allowed_ports: ::std::option::Option<::std::vec::Vec<crate::types::AllowedPort>>,
     pub(crate) resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
     pub(crate) cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
+    pub(crate) quarantine_status: ::std::option::Option<crate::types::AgentRuntimeQuarantineStatus>,
     _request_id: Option<String>,
 }
 impl GetAgentRuntimeOutputBuilder {
@@ -459,6 +475,20 @@ impl GetAgentRuntimeOutputBuilder {
     pub fn get_workload_identity_details(&self) -> &::std::option::Option<crate::types::WorkloadIdentityDetails> {
         &self.workload_identity_details
     }
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so <code>workloadIdentityDetails</code> isn't returned for it.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.workload_identity_template_arn
+    }
     /// <p>The artifact of the AgentCore Runtime.</p>
     pub fn agent_runtime_artifact(mut self, input: crate::types::AgentRuntimeArtifact) -> Self {
         self.agent_runtime_artifact = ::std::option::Option::Some(input);
@@ -664,6 +694,20 @@ impl GetAgentRuntimeOutputBuilder {
     pub fn get_cpu_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>> {
         &self.cpu_configurations
     }
+    /// <p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>
+    pub fn quarantine_status(mut self, input: crate::types::AgentRuntimeQuarantineStatus) -> Self {
+        self.quarantine_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>
+    pub fn set_quarantine_status(mut self, input: ::std::option::Option<crate::types::AgentRuntimeQuarantineStatus>) -> Self {
+        self.quarantine_status = input;
+        self
+    }
+    /// <p>The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.</p>
+    pub fn get_quarantine_status(&self) -> &::std::option::Option<crate::types::AgentRuntimeQuarantineStatus> {
+        &self.quarantine_status
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -741,6 +785,7 @@ impl GetAgentRuntimeOutputBuilder {
             failure_reason: self.failure_reason,
             description: self.description,
             workload_identity_details: self.workload_identity_details,
+            workload_identity_template_arn: self.workload_identity_template_arn,
             agent_runtime_artifact: self.agent_runtime_artifact,
             protocol_configuration: self.protocol_configuration,
             environment_variables: self.environment_variables,
@@ -753,6 +798,7 @@ impl GetAgentRuntimeOutputBuilder {
             allowed_ports: self.allowed_ports,
             resource_configurations: self.resource_configurations,
             cpu_configurations: self.cpu_configurations,
+            quarantine_status: self.quarantine_status,
             _request_id: self._request_id,
         })
     }
@@ -774,6 +820,7 @@ impl ::std::fmt::Debug for GetAgentRuntimeOutputBuilder {
         formatter.field("failure_reason", &self.failure_reason);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
         formatter.field("workload_identity_details", &self.workload_identity_details);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.field("agent_runtime_artifact", &self.agent_runtime_artifact);
         formatter.field("protocol_configuration", &self.protocol_configuration);
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
@@ -786,6 +833,7 @@ impl ::std::fmt::Debug for GetAgentRuntimeOutputBuilder {
         formatter.field("allowed_ports", &self.allowed_ports);
         formatter.field("resource_configurations", &self.resource_configurations);
         formatter.field("cpu_configurations", &self.cpu_configurations);
+        formatter.field("quarantine_status", &self.quarantine_status);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

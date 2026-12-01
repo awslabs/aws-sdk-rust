@@ -15,7 +15,11 @@ pub use crate::types::_time_period::TimePeriodBuilder;
 
 pub use crate::types::_budget_performance_history::BudgetPerformanceHistoryBuilder;
 
+pub use crate::types::_expression::ExpressionBuilder;
+
 pub use crate::types::_spend::SpendBuilder;
+
+pub use crate::types::_spend_principal::SpendPrincipalBuilder;
 
 pub use crate::types::_cost_types::CostTypesBuilder;
 
@@ -23,9 +27,9 @@ pub use crate::types::_calculated_spend::CalculatedSpendBuilder;
 
 pub use crate::types::_auto_adjust_data::AutoAdjustDataBuilder;
 
-pub use crate::types::_expression::ExpressionBuilder;
-
 pub use crate::types::_health_status::HealthStatusBuilder;
+
+pub use crate::types::_spend_summary::SpendSummaryBuilder;
 
 pub use crate::types::_notification_with_subscribers::NotificationWithSubscribersBuilder;
 
@@ -37,19 +41,31 @@ pub use crate::types::_scp_action_definition::ScpActionDefinitionBuilder;
 
 pub use crate::types::_ssm_action_definition::SsmActionDefinitionBuilder;
 
+pub use crate::types::_block_service_action_definition::BlockServiceActionDefinitionBuilder;
+
 pub use crate::types::_action_history::ActionHistoryBuilder;
 
 pub use crate::types::_budget_notifications_for_account::BudgetNotificationsForAccountBuilder;
 
-pub use crate::types::_historical_options::HistoricalOptionsBuilder;
+pub use crate::types::_group_definition::GroupDefinitionBuilder;
 
 pub use crate::types::_expression_dimension_values::ExpressionDimensionValuesBuilder;
+
+pub use crate::types::_identity_center_attribute_values::IdentityCenterAttributeValuesBuilder;
 
 pub use crate::types::_tag_values::TagValuesBuilder;
 
 pub use crate::types::_cost_category_values::CostCategoryValuesBuilder;
 
 pub use crate::types::_product_attribute_values::ProductAttributeValuesBuilder;
+
+pub use crate::types::_budget_limit_dimension::BudgetLimitDimensionBuilder;
+
+pub use crate::types::_spend_group::SpendGroupBuilder;
+
+pub use crate::types::_per_budget_spend_item::PerBudgetSpendItemBuilder;
+
+pub use crate::types::_historical_options::HistoricalOptionsBuilder;
 
 pub use crate::types::_action_history_details::ActionHistoryDetailsBuilder;
 

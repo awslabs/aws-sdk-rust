@@ -167,6 +167,81 @@ pub(crate) fn create_integration_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn create_package_decision_output_output_correct_errors(
+    mut builder: crate::operation::create_package_decision::builders::CreatePackageDecisionOutputBuilder,
+) -> crate::operation::create_package_decision::builders::CreatePackageDecisionOutputBuilder {
+    if builder.decision_id.is_none() {
+        builder.decision_id = Some(Default::default())
+    }
+    if builder.canonical_purl.is_none() {
+        builder.canonical_purl = Some(Default::default())
+    }
+    if builder.evaluated_action.is_none() {
+        builder.evaluated_action = "no value was set".parse::<crate::types::PackageAction>().ok()
+    }
+    if builder.enforcement_action.is_none() {
+        builder.enforcement_action = "no value was set".parse::<crate::types::PackageAction>().ok()
+    }
+    if builder.enforcement_mode.is_none() {
+        builder.enforcement_mode = "no value was set".parse::<crate::types::EnforcementMode>().ok()
+    }
+    if builder.reason.is_none() {
+        builder.reason = "no value was set".parse::<crate::types::DecisionReason>().ok()
+    }
+    builder
+}
+
+pub(crate) fn create_supply_chain_policy_output_output_correct_errors(
+    mut builder: crate::operation::create_supply_chain_policy::builders::CreateSupplyChainPolicyOutputBuilder,
+) -> crate::operation::create_supply_chain_policy::builders::CreateSupplyChainPolicyOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.policy.is_none() {
+        builder.policy = {
+            let builder = crate::types::builders::SupplyChainPolicyBuilder::default();
+            crate::serde_util::supply_chain_policy_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn create_supply_chain_policy_exception_output_output_correct_errors(
+    mut builder: crate::operation::create_supply_chain_policy_exception::builders::CreateSupplyChainPolicyExceptionOutputBuilder,
+) -> crate::operation::create_supply_chain_policy_exception::builders::CreateSupplyChainPolicyExceptionOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.exception.is_none() {
+        builder.exception = {
+            let builder = crate::types::builders::SupplyChainPolicyExceptionBuilder::default();
+            crate::serde_util::supply_chain_policy_exception_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::ExceptionStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn get_code_finding_output_output_correct_errors(
     mut builder: crate::operation::get_code_finding::builders::GetCodeFindingOutputBuilder,
 ) -> crate::operation::get_code_finding::builders::GetCodeFindingOutputBuilder {
@@ -362,6 +437,36 @@ pub(crate) fn get_integration_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_package_decision_output_output_correct_errors(
+    mut builder: crate::operation::get_package_decision::builders::GetPackageDecisionOutputBuilder,
+) -> crate::operation::get_package_decision::builders::GetPackageDecisionOutputBuilder {
+    if builder.decision_id.is_none() {
+        builder.decision_id = Some(Default::default())
+    }
+    if builder.evaluated_at.is_none() {
+        builder.evaluated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.completed_at.is_none() {
+        builder.completed_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.canonical_purl.is_none() {
+        builder.canonical_purl = Some(Default::default())
+    }
+    if builder.evaluated_action.is_none() {
+        builder.evaluated_action = "no value was set".parse::<crate::types::PackageAction>().ok()
+    }
+    if builder.enforcement_action.is_none() {
+        builder.enforcement_action = "no value was set".parse::<crate::types::PackageAction>().ok()
+    }
+    if builder.enforcement_mode.is_none() {
+        builder.enforcement_mode = "no value was set".parse::<crate::types::EnforcementMode>().ok()
+    }
+    if builder.reason.is_none() {
+        builder.reason = "no value was set".parse::<crate::types::DecisionReason>().ok()
+    }
+    builder
+}
+
 pub(crate) fn get_resource_policy_output_output_correct_errors(
     mut builder: crate::operation::get_resource_policy::builders::GetResourcePolicyOutputBuilder,
 ) -> crate::operation::get_resource_policy::builders::GetResourcePolicyOutputBuilder {
@@ -373,6 +478,87 @@ pub(crate) fn get_resource_policy_output_output_correct_errors(
     }
     if builder.revision_id.is_none() {
         builder.revision_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_supply_chain_managed_policy_output_output_correct_errors(
+    mut builder: crate::operation::get_supply_chain_managed_policy::builders::GetSupplyChainManagedPolicyOutputBuilder,
+) -> crate::operation::get_supply_chain_managed_policy::builders::GetSupplyChainManagedPolicyOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.managed_by.is_none() {
+        builder.managed_by = Some(Default::default())
+    }
+    if builder.policy.is_none() {
+        builder.policy = {
+            let builder = crate::types::builders::SupplyChainPolicyBuilder::default();
+            crate::serde_util::supply_chain_policy_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn get_supply_chain_policy_output_output_correct_errors(
+    mut builder: crate::operation::get_supply_chain_policy::builders::GetSupplyChainPolicyOutputBuilder,
+) -> crate::operation::get_supply_chain_policy::builders::GetSupplyChainPolicyOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.policy.is_none() {
+        builder.policy = {
+            let builder = crate::types::builders::SupplyChainPolicyBuilder::default();
+            crate::serde_util::supply_chain_policy_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_supply_chain_policy_exception_output_output_correct_errors(
+    mut builder: crate::operation::get_supply_chain_policy_exception::builders::GetSupplyChainPolicyExceptionOutputBuilder,
+) -> crate::operation::get_supply_chain_policy_exception::builders::GetSupplyChainPolicyExceptionOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.exception.is_none() {
+        builder.exception = {
+            let builder = crate::types::builders::SupplyChainPolicyExceptionBuilder::default();
+            crate::serde_util::supply_chain_policy_exception_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::ExceptionStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_vulnerability_output_output_correct_errors(
+    mut builder: crate::operation::get_vulnerability::builders::GetVulnerabilityOutputBuilder,
+) -> crate::operation::get_vulnerability::builders::GetVulnerabilityOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
     }
     builder
 }
@@ -440,6 +626,15 @@ pub(crate) fn list_collectors_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_decision_evidence_output_output_correct_errors(
+    mut builder: crate::operation::list_decision_evidence::builders::ListDecisionEvidenceOutputBuilder,
+) -> crate::operation::list_decision_evidence::builders::ListDecisionEvidenceOutputBuilder {
+    if builder.evidence.is_none() {
+        builder.evidence = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_environments_output_output_correct_errors(
     mut builder: crate::operation::list_environments::builders::ListEnvironmentsOutputBuilder,
 ) -> crate::operation::list_environments::builders::ListEnvironmentsOutputBuilder {
@@ -454,6 +649,33 @@ pub(crate) fn list_integrations_output_output_correct_errors(
 ) -> crate::operation::list_integrations::builders::ListIntegrationsOutputBuilder {
     if builder.items.is_none() {
         builder.items = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_package_decisions_output_output_correct_errors(
+    mut builder: crate::operation::list_package_decisions::builders::ListPackageDecisionsOutputBuilder,
+) -> crate::operation::list_package_decisions::builders::ListPackageDecisionsOutputBuilder {
+    if builder.decisions.is_none() {
+        builder.decisions = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_supply_chain_policies_output_output_correct_errors(
+    mut builder: crate::operation::list_supply_chain_policies::builders::ListSupplyChainPoliciesOutputBuilder,
+) -> crate::operation::list_supply_chain_policies::builders::ListSupplyChainPoliciesOutputBuilder {
+    if builder.policies.is_none() {
+        builder.policies = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_supply_chain_policy_exceptions_output_output_correct_errors(
+    mut builder: crate::operation::list_supply_chain_policy_exceptions::builders::ListSupplyChainPolicyExceptionsOutputBuilder,
+) -> crate::operation::list_supply_chain_policy_exceptions::builders::ListSupplyChainPolicyExceptionsOutputBuilder {
+    if builder.exceptions.is_none() {
+        builder.exceptions = Some(Default::default())
     }
     builder
 }
@@ -572,6 +794,57 @@ pub(crate) fn update_integration_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn update_supply_chain_policy_output_output_correct_errors(
+    mut builder: crate::operation::update_supply_chain_policy::builders::UpdateSupplyChainPolicyOutputBuilder,
+) -> crate::operation::update_supply_chain_policy::builders::UpdateSupplyChainPolicyOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.policy.is_none() {
+        builder.policy = {
+            let builder = crate::types::builders::SupplyChainPolicyBuilder::default();
+            crate::serde_util::supply_chain_policy_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn update_supply_chain_policy_exception_output_output_correct_errors(
+    mut builder: crate::operation::update_supply_chain_policy_exception::builders::UpdateSupplyChainPolicyExceptionOutputBuilder,
+) -> crate::operation::update_supply_chain_policy_exception::builders::UpdateSupplyChainPolicyExceptionOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.exception.is_none() {
+        builder.exception = {
+            let builder = crate::types::builders::SupplyChainPolicyExceptionBuilder::default();
+            crate::serde_util::supply_chain_policy_exception_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::ExceptionStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn associated_collector_correct_errors(
     mut builder: crate::types::builders::AssociatedCollectorBuilder,
 ) -> crate::types::builders::AssociatedCollectorBuilder {
@@ -598,6 +871,45 @@ pub(crate) fn code_scan_summary_correct_errors(
     }
     if builder.created_at.is_none() {
         builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn supply_chain_policy_correct_errors(
+    mut builder: crate::types::builders::SupplyChainPolicyBuilder,
+) -> crate::types::builders::SupplyChainPolicyBuilder {
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.rules.is_none() {
+        builder.rules = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn supply_chain_policy_exception_correct_errors(
+    mut builder: crate::types::builders::SupplyChainPolicyExceptionBuilder,
+) -> crate::types::builders::SupplyChainPolicyExceptionBuilder {
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.policy_arn.is_none() {
+        builder.policy_arn = Some(Default::default())
+    }
+    if builder.rule_ids.is_none() {
+        builder.rule_ids = Some(Default::default())
+    }
+    if builder.package.is_none() {
+        builder.package = {
+            let builder = crate::types::builders::PackageIdentityBuilder::default();
+            crate::serde_util::package_identity_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.justification.is_none() {
+        builder.justification = Some(Default::default())
+    }
+    if builder.expires_at.is_none() {
+        builder.expires_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }
@@ -650,6 +962,18 @@ pub(crate) fn issue_patch_delivery_correct_errors(
     }
     if builder.failed_count.is_none() {
         builder.failed_count = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn package_identity_correct_errors(
+    mut builder: crate::types::builders::PackageIdentityBuilder,
+) -> crate::types::builders::PackageIdentityBuilder {
+    if builder.ecosystem.is_none() {
+        builder.ecosystem = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
     }
     builder
 }
@@ -862,6 +1186,36 @@ pub(crate) fn issue_summary_correct_errors(mut builder: crate::types::builders::
     builder
 }
 
+pub(crate) fn package_decision_summary_correct_errors(
+    mut builder: crate::types::builders::PackageDecisionSummaryBuilder,
+) -> crate::types::builders::PackageDecisionSummaryBuilder {
+    if builder.decision_id.is_none() {
+        builder.decision_id = Some(Default::default())
+    }
+    if builder.evaluated_at.is_none() {
+        builder.evaluated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.completed_at.is_none() {
+        builder.completed_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.canonical_purl.is_none() {
+        builder.canonical_purl = Some(Default::default())
+    }
+    if builder.evaluated_action.is_none() {
+        builder.evaluated_action = "no value was set".parse::<crate::types::PackageAction>().ok()
+    }
+    if builder.enforcement_action.is_none() {
+        builder.enforcement_action = "no value was set".parse::<crate::types::PackageAction>().ok()
+    }
+    if builder.enforcement_mode.is_none() {
+        builder.enforcement_mode = "no value was set".parse::<crate::types::EnforcementMode>().ok()
+    }
+    if builder.reason.is_none() {
+        builder.reason = "no value was set".parse::<crate::types::DecisionReason>().ok()
+    }
+    builder
+}
+
 pub(crate) fn patch_body_correct_errors(mut builder: crate::types::builders::PatchBodyBuilder) -> crate::types::builders::PatchBodyBuilder {
     if builder.patch.is_none() {
         builder.patch = Some(Default::default())
@@ -871,6 +1225,39 @@ pub(crate) fn patch_body_correct_errors(mut builder: crate::types::builders::Pat
     }
     if builder.size_bytes.is_none() {
         builder.size_bytes = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn policy_exception_summary_correct_errors(
+    mut builder: crate::types::builders::PolicyExceptionSummaryBuilder,
+) -> crate::types::builders::PolicyExceptionSummaryBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.policy_arn.is_none() {
+        builder.policy_arn = Some(Default::default())
+    }
+    if builder.rule_ids.is_none() {
+        builder.rule_ids = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::ExceptionStatus>().ok()
+    }
+    if builder.expires_at.is_none() {
+        builder.expires_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }
@@ -915,6 +1302,36 @@ pub(crate) fn validation_exception_field_correct_errors(
     builder
 }
 
+pub(crate) fn managed_policy_summary_correct_errors(
+    mut builder: crate::types::builders::ManagedPolicySummaryBuilder,
+) -> crate::types::builders::ManagedPolicySummaryBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.policy_type.is_none() {
+        builder.policy_type = "no value was set".parse::<crate::types::SupplyChainPolicyType>().ok()
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.managed_by.is_none() {
+        builder.managed_by = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn mandatory_baseline_evidence_correct_errors(
+    mut builder: crate::types::builders::MandatoryBaselineEvidenceBuilder,
+) -> crate::types::builders::MandatoryBaselineEvidenceBuilder {
+    if builder.baseline_arn.is_none() {
+        builder.baseline_arn = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn patch_delivery_correct_errors(
     mut builder: crate::types::builders::PatchDeliveryBuilder,
 ) -> crate::types::builders::PatchDeliveryBuilder {
@@ -923,6 +1340,76 @@ pub(crate) fn patch_delivery_correct_errors(
     }
     if builder.updated_at.is_none() {
         builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn policy_exception_evidence_correct_errors(
+    mut builder: crate::types::builders::PolicyExceptionEvidenceBuilder,
+) -> crate::types::builders::PolicyExceptionEvidenceBuilder {
+    if builder.exception_arn.is_none() {
+        builder.exception_arn = Some(Default::default())
+    }
+    if builder.policy_arn.is_none() {
+        builder.policy_arn = Some(Default::default())
+    }
+    if builder.rule_ids.is_none() {
+        builder.rule_ids = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn policy_rule_match_evidence_correct_errors(
+    mut builder: crate::types::builders::PolicyRuleMatchEvidenceBuilder,
+) -> crate::types::builders::PolicyRuleMatchEvidenceBuilder {
+    if builder.policy_arn.is_none() {
+        builder.policy_arn = Some(Default::default())
+    }
+    if builder.rule_id.is_none() {
+        builder.rule_id = Some(Default::default())
+    }
+    if builder.enforcement_mode.is_none() {
+        builder.enforcement_mode = "no value was set".parse::<crate::types::EnforcementMode>().ok()
+    }
+    builder
+}
+
+pub(crate) fn policy_summary_correct_errors(
+    mut builder: crate::types::builders::PolicySummaryBuilder,
+) -> crate::types::builders::PolicySummaryBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.policy_type.is_none() {
+        builder.policy_type = "no value was set".parse::<crate::types::SupplyChainPolicyType>().ok()
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn rule_correct_errors(mut builder: crate::types::builders::RuleBuilder) -> crate::types::builders::RuleBuilder {
+    if builder.rule_id.is_none() {
+        builder.rule_id = Some(Default::default())
+    }
+    if builder.enforcement_mode.is_none() {
+        builder.enforcement_mode = "no value was set".parse::<crate::types::PolicyEnforcementMode>().ok()
+    }
+    if builder.deny_when.is_none() {
+        builder.deny_when = {
+            let builder = crate::types::builders::DenyWhenBuilder::default();
+            crate::serde_util::deny_when_correct_errors(builder).build().ok()
+        }
     }
     builder
 }
@@ -966,12 +1453,38 @@ pub(crate) fn validation_source_analysis_correct_errors(
     builder
 }
 
+pub(crate) fn delivered_change_request_correct_errors(
+    mut builder: crate::types::builders::DeliveredChangeRequestBuilder,
+) -> crate::types::builders::DeliveredChangeRequestBuilder {
+    if builder.state.is_none() {
+        builder.state = "no value was set".parse::<crate::types::DeliveredChangeRequestState>().ok()
+    }
+    if builder.checked_at.is_none() {
+        builder.checked_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn deny_when_correct_errors(mut builder: crate::types::builders::DenyWhenBuilder) -> crate::types::builders::DenyWhenBuilder {
+    if builder.all_of.is_none() {
+        builder.all_of = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn flow_verdict_correct_errors(mut builder: crate::types::builders::FlowVerdictBuilder) -> crate::types::builders::FlowVerdictBuilder {
     if builder.flow_id.is_none() {
         builder.flow_id = Some(Default::default())
     }
     if builder.verdict.is_none() {
         builder.verdict = "no value was set".parse::<crate::types::FlowVerdictValue>().ok()
+    }
+    builder
+}
+
+pub(crate) fn issue_budget_correct_errors(mut builder: crate::types::builders::IssueBudgetBuilder) -> crate::types::builders::IssueBudgetBuilder {
+    if builder.max_issues_per_scan.is_none() {
+        builder.max_issues_per_scan = Some(Default::default())
     }
     builder
 }
@@ -1002,6 +1515,21 @@ pub(crate) fn validation_proof_output_correct_errors(
 ) -> crate::types::builders::ValidationProofOutputBuilder {
     if builder.console_output.is_none() {
         builder.console_output = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn validation_proof_setting_correct_errors(
+    mut builder: crate::types::builders::ValidationProofSettingBuilder,
+) -> crate::types::builders::ValidationProofSettingBuilder {
+    if builder.test_boundary.is_none() {
+        builder.test_boundary = Some(Default::default())
+    }
+    if builder.conditions.is_none() {
+        builder.conditions = Some(Default::default())
+    }
+    if builder.substitutions.is_none() {
+        builder.substitutions = Some(Default::default())
     }
     builder
 }
@@ -1037,6 +1565,13 @@ pub(crate) fn git_hub_target_correct_errors(mut builder: crate::types::builders:
     builder
 }
 
+pub(crate) fn git_lab_target_correct_errors(mut builder: crate::types::builders::GitLabTargetBuilder) -> crate::types::builders::GitLabTargetBuilder {
+    if builder.project_path.is_none() {
+        builder.project_path = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn s3_target_correct_errors(mut builder: crate::types::builders::S3TargetBuilder) -> crate::types::builders::S3TargetBuilder {
     if builder.bucket.is_none() {
         builder.bucket = Some(Default::default())
@@ -1052,6 +1587,46 @@ pub(crate) fn signal_confidence_reasoning_correct_errors(
 ) -> crate::types::builders::SignalConfidenceReasoningBuilder {
     if builder.summary.is_none() {
         builder.summary = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn validation_proof_result_material_correct_errors(
+    mut builder: crate::types::builders::ValidationProofResultMaterialBuilder,
+) -> crate::types::builders::ValidationProofResultMaterialBuilder {
+    if builder.path.is_none() {
+        builder.path = Some(Default::default())
+    }
+    if builder.change.is_none() {
+        builder.change = "no value was set".parse::<crate::types::ValidationProofResultChange>().ok()
+    }
+    builder
+}
+
+pub(crate) fn validation_source_reference_correct_errors(
+    mut builder: crate::types::builders::ValidationSourceReferenceBuilder,
+) -> crate::types::builders::ValidationSourceReferenceBuilder {
+    if builder.node_id.is_none() {
+        builder.node_id = Some(Default::default())
+    }
+    if builder.path.is_none() {
+        builder.path = Some(Default::default())
+    }
+    if builder.start_line.is_none() {
+        builder.start_line = Some(Default::default())
+    }
+    if builder.excerpt.is_none() {
+        builder.excerpt = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn condition_correct_errors(mut builder: crate::types::builders::ConditionBuilder) -> crate::types::builders::ConditionBuilder {
+    if builder.signal.is_none() {
+        builder.signal = "no value was set".parse::<crate::types::Signal>().ok()
+    }
+    if builder.operator.is_none() {
+        builder.operator = "no value was set".parse::<crate::types::Operator>().ok()
     }
     builder
 }

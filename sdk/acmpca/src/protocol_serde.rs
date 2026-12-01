@@ -15,13 +15,21 @@ where
         .map_err(::std::convert::Into::into)
 }
 
+pub(crate) mod shape_batch_create_certificate_authority_replica;
+
 pub(crate) mod shape_create_certificate_authority;
 
+pub(crate) mod shape_create_certificate_authority_association;
+
 pub(crate) mod shape_create_certificate_authority_audit_report;
+
+pub(crate) mod shape_create_certificate_authority_replica;
 
 pub(crate) mod shape_create_permission;
 
 pub(crate) mod shape_delete_certificate_authority;
+
+pub(crate) mod shape_delete_certificate_authority_association;
 
 pub(crate) mod shape_delete_permission;
 
@@ -45,6 +53,10 @@ pub(crate) mod shape_issue_certificate;
 
 pub(crate) mod shape_list_certificate_authorities;
 
+pub(crate) mod shape_list_certificate_authority_associations;
+
+pub(crate) mod shape_list_certificate_authority_replicas;
+
 pub(crate) mod shape_list_permissions;
 
 pub(crate) mod shape_list_tags;
@@ -61,15 +73,25 @@ pub(crate) mod shape_untag_certificate_authority;
 
 pub(crate) mod shape_update_certificate_authority;
 
+pub(crate) mod shape_batch_create_certificate_authority_replica_input;
+
 pub(crate) mod shape_certificate_mismatch_exception;
 
 pub(crate) mod shape_concurrent_modification_exception;
+
+pub(crate) mod shape_conflict_exception;
+
+pub(crate) mod shape_create_certificate_authority_association_input;
 
 pub(crate) mod shape_create_certificate_authority_audit_report_input;
 
 pub(crate) mod shape_create_certificate_authority_input;
 
+pub(crate) mod shape_create_certificate_authority_replica_input;
+
 pub(crate) mod shape_create_permission_input;
+
+pub(crate) mod shape_delete_certificate_authority_association_input;
 
 pub(crate) mod shape_delete_certificate_authority_input;
 
@@ -111,6 +133,10 @@ pub(crate) mod shape_limit_exceeded_exception;
 
 pub(crate) mod shape_list_certificate_authorities_input;
 
+pub(crate) mod shape_list_certificate_authority_associations_input;
+
+pub(crate) mod shape_list_certificate_authority_replicas_input;
+
 pub(crate) mod shape_list_permissions_input;
 
 pub(crate) mod shape_list_tags_input;
@@ -131,6 +157,8 @@ pub(crate) mod shape_request_failed_exception;
 
 pub(crate) mod shape_request_in_progress_exception;
 
+pub(crate) mod shape_resource_in_use_exception;
+
 pub(crate) mod shape_resource_not_found_exception;
 
 pub(crate) mod shape_restore_certificate_authority_input;
@@ -147,15 +175,27 @@ pub(crate) mod shape_update_certificate_authority_input;
 
 pub(crate) mod shape_api_passthrough;
 
+pub(crate) mod shape_association_list;
+
+pub(crate) mod shape_batch_create_certificate_authority_replica_request_entry;
+
 pub(crate) mod shape_certificate_authorities;
 
 pub(crate) mod shape_certificate_authority;
 
 pub(crate) mod shape_certificate_authority_configuration;
 
+pub(crate) mod shape_failed_replicas;
+
 pub(crate) mod shape_permission_list;
 
+pub(crate) mod shape_replica;
+
+pub(crate) mod shape_replicas;
+
 pub(crate) mod shape_revocation_configuration;
+
+pub(crate) mod shape_service_affiliation;
 
 pub(crate) mod shape_tag;
 
@@ -165,11 +205,17 @@ pub(crate) mod shape_validity;
 
 pub(crate) mod shape_asn1_subject;
 
+pub(crate) mod shape_association;
+
 pub(crate) mod shape_crl_configuration;
 
 pub(crate) mod shape_csr_extensions;
 
 pub(crate) mod shape_extensions;
+
+pub(crate) mod shape_failed_replica;
+
+pub(crate) mod shape_multi_region_configuration;
 
 pub(crate) mod shape_ocsp_configuration;
 

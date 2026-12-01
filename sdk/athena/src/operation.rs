@@ -94,6 +94,9 @@ pub mod get_prepared_statement;
 /// Types for the `GetQueryExecution` operation.
 pub mod get_query_execution;
 
+/// Types for the `GetQueryResultStream` operation.
+pub mod get_query_result_stream;
+
 /// Types for the `GetQueryResults` operation.
 pub mod get_query_results;
 

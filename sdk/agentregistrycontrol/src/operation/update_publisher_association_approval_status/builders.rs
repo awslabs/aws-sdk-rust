@@ -22,7 +22,7 @@ impl crate::operation::update_publisher_association_approval_status::builders::U
 }
 /// Fluent builder constructing a request to `UpdatePublisherAssociationApprovalStatus`.
 ///
-/// Record the curator's decision (APPROVED or REJECTED) on a registry record's publisher association. A successful call returns an empty response. Repeating the decision the association already holds changes nothing; the same approvalStatus with a different approvalStatusReason updates the reason. If the caller has no publisher association for the registry record, the request fails with AccessDeniedException. A ConflictException (HTTP 409) means the association is not in a state that accepts the decision (e.g. not PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the request was being applied; read it again before deciding whether to resubmit.
+/// <p>Records a curator's decision, <code>APPROVED</code> or <code>REJECTED</code>, on the publisher association of a registry record. Repeating the decision that the association already has changes nothing. The same <code>approvalStatus</code> with a different <code>approvalStatusReason</code> updates the reason. If you have no access to a publisher association for the registry record, the request fails with <code>AccessDeniedException</code>. The request fails with <code>ConflictException</code> if the association isn't in a status that accepts the decision, such as <code>SUSPENDED</code>, or if it changed while the request was being applied. Get the association again before you decide whether to resubmit.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdatePublisherAssociationApprovalStatusFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -112,45 +112,45 @@ impl UpdatePublisherAssociationApprovalStatusFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record whose publisher association you're deciding on.</p>
     pub fn record_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.record_arn(input.into());
         self
     }
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record whose publisher association you're deciding on.</p>
     pub fn set_record_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_record_arn(input);
         self
     }
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record whose publisher association you're deciding on.</p>
     pub fn get_record_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_record_arn()
     }
-    /// The curator's decision on a Record's Publisher association.
+    /// <p>The decision on the association: <code>APPROVED</code> or <code>REJECTED</code>.</p>
     pub fn approval_status(mut self, input: crate::types::AssociationApprovalStatus) -> Self {
         self.inner = self.inner.approval_status(input);
         self
     }
-    /// The curator's decision on a Record's Publisher association.
+    /// <p>The decision on the association: <code>APPROVED</code> or <code>REJECTED</code>.</p>
     pub fn set_approval_status(mut self, input: ::std::option::Option<crate::types::AssociationApprovalStatus>) -> Self {
         self.inner = self.inner.set_approval_status(input);
         self
     }
-    /// The curator's decision on a Record's Publisher association.
+    /// <p>The decision on the association: <code>APPROVED</code> or <code>REJECTED</code>.</p>
     pub fn get_approval_status(&self) -> &::std::option::Option<crate::types::AssociationApprovalStatus> {
         self.inner.get_approval_status()
     }
-    /// The curator's reason for the decision; may be empty.
+    /// <p>The reason for the decision. Can be an empty string, and can be up to 255 characters long.</p>
     pub fn approval_status_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.approval_status_reason(input.into());
         self
     }
-    /// The curator's reason for the decision; may be empty.
+    /// <p>The reason for the decision. Can be an empty string, and can be up to 255 characters long.</p>
     pub fn set_approval_status_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_approval_status_reason(input);
         self
     }
-    /// The curator's reason for the decision; may be empty.
+    /// <p>The reason for the decision. Can be an empty string, and can be up to 255 characters long.</p>
     pub fn get_approval_status_reason(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_approval_status_reason()
     }

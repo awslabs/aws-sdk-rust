@@ -55,9 +55,13 @@ pub(crate) mod shape_list_registry_records;
 
 pub(crate) mod shape_list_tags_for_resource;
 
+pub(crate) mod shape_quarantine_registered_workload;
+
 pub(crate) mod shape_submit_registry_record_for_approval;
 
 pub(crate) mod shape_tag_resource;
+
+pub(crate) mod shape_unquarantine_registered_workload;
 
 pub(crate) mod shape_untag_resource;
 
@@ -98,6 +102,8 @@ pub(crate) mod shape_internal_server_exception;
 pub(crate) mod shape_list_registries_input;
 
 pub(crate) mod shape_list_registry_records_input;
+
+pub(crate) mod shape_quarantine_registered_workload_input;
 
 pub(crate) mod shape_resource_not_found_exception;
 
@@ -145,6 +151,10 @@ pub(crate) mod shape_publisher_association_list;
 
 pub(crate) mod shape_publisher_summary_list;
 
+pub(crate) mod shape_record_visibility_configuration_state;
+
+pub(crate) mod shape_record_visibility_configuration_update;
+
 pub(crate) mod shape_registry_filter;
 
 pub(crate) mod shape_registry_record_artifact_download;
@@ -152,6 +162,8 @@ pub(crate) mod shape_registry_record_artifact_download;
 pub(crate) mod shape_registry_record_artifact_upload;
 
 pub(crate) mod shape_registry_record_filter;
+
+pub(crate) mod shape_registry_record_publisher_association;
 
 pub(crate) mod shape_registry_record_summary_list;
 
@@ -193,6 +205,8 @@ pub(crate) mod shape_authorizer_configuration;
 
 pub(crate) mod shape_auto_approval_rule_list;
 
+pub(crate) mod shape_current_record_visibility_configuration;
+
 pub(crate) mod shape_custom_descriptor;
 
 pub(crate) mod shape_git_hub_synchronized_source;
@@ -203,6 +217,8 @@ pub(crate) mod shape_mcp_server_descriptor;
 
 pub(crate) mod shape_o_auth2_authorization_data;
 
+pub(crate) mod shape_pending_record_visibility_configuration;
+
 pub(crate) mod shape_publisher_association;
 
 pub(crate) mod shape_publisher_summary;
@@ -210,6 +226,10 @@ pub(crate) mod shape_publisher_summary;
 pub(crate) mod shape_record_type_schema_override;
 
 pub(crate) mod shape_record_type_schema_override_list;
+
+pub(crate) mod shape_record_visibility_configuration_delete;
+
+pub(crate) mod shape_record_visibility_configuration_put;
 
 pub(crate) mod shape_registry_record_summary;
 
@@ -237,9 +257,15 @@ pub(crate) mod shape_custom_jwt_authorizer_configuration;
 
 pub(crate) mod shape_descriptor_source;
 
+pub(crate) mod shape_dev_ops_agent_agent_space_source_details;
+
+pub(crate) mod shape_eks_deployment_source_details;
+
 pub(crate) mod shape_mcp_server_additional_data;
 
 pub(crate) mod shape_provenance_summary_list;
+
+pub(crate) mod shape_quick_agent_source_details;
 
 pub(crate) mod shape_signature_agent_card_additional_data;
 

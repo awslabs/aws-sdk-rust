@@ -5,7 +5,7 @@
 pub struct UpdateSystemTableConfigurationInput {
     /// <p>The system table configuration to update. The only accepted value is <code>ALL</code>.</p>
     pub table_name: ::std::option::Option<crate::types::SystemTableName>,
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
     pub kms_key_arn: ::std::option::Option<::std::string::String>,
 }
 impl UpdateSystemTableConfigurationInput {
@@ -13,7 +13,7 @@ impl UpdateSystemTableConfigurationInput {
     pub fn table_name(&self) -> ::std::option::Option<&crate::types::SystemTableName> {
         self.table_name.as_ref()
     }
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
     pub fn kms_key_arn(&self) -> ::std::option::Option<&str> {
         self.kms_key_arn.as_deref()
     }
@@ -48,17 +48,17 @@ impl UpdateSystemTableConfigurationInputBuilder {
     pub fn get_table_name(&self) -> &::std::option::Option<crate::types::SystemTableName> {
         &self.table_name
     }
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
     pub fn kms_key_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.kms_key_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
     pub fn set_kms_key_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.kms_key_arn = input;
         self
     }
-    /// <p>The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
+    /// <p>The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use for encrypting the system table data. The encryption key is immutable while the system table exists, so a change takes effect only after the table has been deleted.</p>
     pub fn get_kms_key_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.kms_key_arn
     }

@@ -9,7 +9,7 @@ pub struct GetTagsOutput {
     pub tags: ::std::vec::Vec<::std::string::String>,
     /// <p>The number of query results that Amazon Web Services returns at a time.</p>
     pub return_size: i32,
-    /// <p>The total number of query results.</p>
+    /// <p>The total number of query results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>, <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>
     pub total_size: i32,
     _request_id: Option<String>,
 }
@@ -27,7 +27,7 @@ impl GetTagsOutput {
     pub fn return_size(&self) -> i32 {
         self.return_size
     }
-    /// <p>The total number of query results.</p>
+    /// <p>The total number of query results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>, <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>
     pub fn total_size(&self) -> i32 {
         self.total_size
     }
@@ -104,18 +104,18 @@ impl GetTagsOutputBuilder {
     pub fn get_return_size(&self) -> &::std::option::Option<i32> {
         &self.return_size
     }
-    /// <p>The total number of query results.</p>
+    /// <p>The total number of query results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>, <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>
     /// This field is required.
     pub fn total_size(mut self, input: i32) -> Self {
         self.total_size = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The total number of query results.</p>
+    /// <p>The total number of query results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>, <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>
     pub fn set_total_size(mut self, input: ::std::option::Option<i32>) -> Self {
         self.total_size = input;
         self
     }
-    /// <p>The total number of query results.</p>
+    /// <p>The total number of query results. When you specify <code>SortBy</code>, <code>TotalSize</code> equals <code>ReturnSize</code>: the number of values that Cost Explorer returns after it applies the <code>MaxResults</code> limit, not the number of values that match the request. Without <code>SortBy</code>, <code>TotalSize</code> can be greater than <code>ReturnSize</code>.</p>
     pub fn get_total_size(&self) -> &::std::option::Option<i32> {
         &self.total_size
     }

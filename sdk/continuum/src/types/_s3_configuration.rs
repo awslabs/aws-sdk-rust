@@ -6,9 +6,9 @@
 pub struct S3Configuration {
     /// Customer-managed source bucket name.
     pub bucket: ::std::string::String,
-    /// Role Continuum will assume to read from the source bucket.
+    /// IAM role Continuum assumes to read from the source bucket.
     pub role_arn: ::std::string::String,
-    /// Caller-provided external ID required by the role trust policy.
+    /// Caller-provided external ID required by the role's trust policy. Sensitive; never returned on read operations.
     pub external_id: ::std::string::String,
 }
 impl S3Configuration {
@@ -17,12 +17,12 @@ impl S3Configuration {
         use std::ops::Deref;
         self.bucket.deref()
     }
-    /// Role Continuum will assume to read from the source bucket.
+    /// IAM role Continuum assumes to read from the source bucket.
     pub fn role_arn(&self) -> &str {
         use std::ops::Deref;
         self.role_arn.deref()
     }
-    /// Caller-provided external ID required by the role trust policy.
+    /// Caller-provided external ID required by the role's trust policy. Sensitive; never returned on read operations.
     pub fn external_id(&self) -> &str {
         use std::ops::Deref;
         self.external_id.deref()
@@ -68,33 +68,33 @@ impl S3ConfigurationBuilder {
     pub fn get_bucket(&self) -> &::std::option::Option<::std::string::String> {
         &self.bucket
     }
-    /// Role Continuum will assume to read from the source bucket.
+    /// IAM role Continuum assumes to read from the source bucket.
     /// This field is required.
     pub fn role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.role_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// Role Continuum will assume to read from the source bucket.
+    /// IAM role Continuum assumes to read from the source bucket.
     pub fn set_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.role_arn = input;
         self
     }
-    /// Role Continuum will assume to read from the source bucket.
+    /// IAM role Continuum assumes to read from the source bucket.
     pub fn get_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.role_arn
     }
-    /// Caller-provided external ID required by the role trust policy.
+    /// Caller-provided external ID required by the role's trust policy. Sensitive; never returned on read operations.
     /// This field is required.
     pub fn external_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.external_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// Caller-provided external ID required by the role trust policy.
+    /// Caller-provided external ID required by the role's trust policy. Sensitive; never returned on read operations.
     pub fn set_external_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.external_id = input;
         self
     }
-    /// Caller-provided external ID required by the role trust policy.
+    /// Caller-provided external ID required by the role's trust policy. Sensitive; never returned on read operations.
     pub fn get_external_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.external_id
     }

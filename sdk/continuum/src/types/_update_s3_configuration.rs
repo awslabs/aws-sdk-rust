@@ -4,18 +4,18 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct UpdateS3Configuration {
-    /// The role to use. Supply the current role when rotating only the external ID. The caller must be allowed to pass this exact role to Continuum.
+    /// Role to use. Supply the current role when rotating only the external ID.
     pub role_arn: ::std::string::String,
-    /// The replacement external ID used when assuming the supplied role. If omitted, the existing external ID is preserved. This value is sensitive and is never included in the public integration response.
+    /// If omitted, the existing external ID is preserved. Sensitive; never included on read.
     pub external_id: ::std::option::Option<::std::string::String>,
 }
 impl UpdateS3Configuration {
-    /// The role to use. Supply the current role when rotating only the external ID. The caller must be allowed to pass this exact role to Continuum.
+    /// Role to use. Supply the current role when rotating only the external ID.
     pub fn role_arn(&self) -> &str {
         use std::ops::Deref;
         self.role_arn.deref()
     }
-    /// The replacement external ID used when assuming the supplied role. If omitted, the existing external ID is preserved. This value is sensitive and is never included in the public integration response.
+    /// If omitted, the existing external ID is preserved. Sensitive; never included on read.
     pub fn external_id(&self) -> ::std::option::Option<&str> {
         self.external_id.as_deref()
     }
@@ -43,32 +43,32 @@ pub struct UpdateS3ConfigurationBuilder {
     pub(crate) external_id: ::std::option::Option<::std::string::String>,
 }
 impl UpdateS3ConfigurationBuilder {
-    /// The role to use. Supply the current role when rotating only the external ID. The caller must be allowed to pass this exact role to Continuum.
+    /// Role to use. Supply the current role when rotating only the external ID.
     /// This field is required.
     pub fn role_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.role_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// The role to use. Supply the current role when rotating only the external ID. The caller must be allowed to pass this exact role to Continuum.
+    /// Role to use. Supply the current role when rotating only the external ID.
     pub fn set_role_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.role_arn = input;
         self
     }
-    /// The role to use. Supply the current role when rotating only the external ID. The caller must be allowed to pass this exact role to Continuum.
+    /// Role to use. Supply the current role when rotating only the external ID.
     pub fn get_role_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.role_arn
     }
-    /// The replacement external ID used when assuming the supplied role. If omitted, the existing external ID is preserved. This value is sensitive and is never included in the public integration response.
+    /// If omitted, the existing external ID is preserved. Sensitive; never included on read.
     pub fn external_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.external_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The replacement external ID used when assuming the supplied role. If omitted, the existing external ID is preserved. This value is sensitive and is never included in the public integration response.
+    /// If omitted, the existing external ID is preserved. Sensitive; never included on read.
     pub fn set_external_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.external_id = input;
         self
     }
-    /// The replacement external ID used when assuming the supplied role. If omitted, the existing external ID is preserved. This value is sensitive and is never included in the public integration response.
+    /// If omitted, the existing external ID is preserved. Sensitive; never included on read.
     pub fn get_external_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.external_id
     }

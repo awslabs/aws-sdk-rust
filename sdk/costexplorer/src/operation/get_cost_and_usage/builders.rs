@@ -169,8 +169,9 @@ impl GetCostAndUsageFluentBuilder {
     /// To override the contents of this collection use [`set_metrics`](Self::set_metrics).
     ///
     /// <p>Which metrics are returned in the query. For more information about blended and unblended rates, see <a href="http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/">Why does the "blended" annotation appear on some line items in my bill?</a>.</p>
-    /// <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>, <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>, <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code>.</p>
-    /// <p><code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost analytics metrics. They use the same definitions as the cost analytics columns in Cost and Usage Report (CUR) 2.0.</p><note>
+    /// <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>, <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>, <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, <code>PublicOnDemandCost</code>, and <code>EstimatedContractedCost</code>.</p>
+    /// <p><code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost analytics metrics. They use the same definitions as the cost analytics columns in Cost and Usage Report (CUR) 2.0.</p>
+    /// <p><code>EstimatedContractedCost</code> is supported only in requests that filter on an artificial intelligence (AI) usage type group with the <code>USAGE_TYPE_GROUP</code> dimension, such as <code>Bedrock: Inference Model (Token)</code>. These requests can use only the <code>PublicOnDemandCost</code>, <code>EstimatedContractedCost</code>, and <code>UsageQuantity</code> metrics.</p><note>
     /// <p>If you return the <code>UsageQuantity</code> metric, the service aggregates all usage numbers without taking into account the units. For example, if you aggregate <code>usageQuantity</code> across all of Amazon EC2, the results aren't meaningful because Amazon EC2 compute hours and data transfer are measured in different units (for example, hours and GB). To get more meaningful <code>UsageQuantity</code> metrics, filter by <code>UsageType</code> or <code>UsageTypeGroups</code>.</p>
     /// </note>
     /// <p><code>Metrics</code> is required for <code>GetCostAndUsage</code> requests.</p>
@@ -179,8 +180,9 @@ impl GetCostAndUsageFluentBuilder {
         self
     }
     /// <p>Which metrics are returned in the query. For more information about blended and unblended rates, see <a href="http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/">Why does the "blended" annotation appear on some line items in my bill?</a>.</p>
-    /// <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>, <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>, <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code>.</p>
-    /// <p><code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost analytics metrics. They use the same definitions as the cost analytics columns in Cost and Usage Report (CUR) 2.0.</p><note>
+    /// <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>, <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>, <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, <code>PublicOnDemandCost</code>, and <code>EstimatedContractedCost</code>.</p>
+    /// <p><code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost analytics metrics. They use the same definitions as the cost analytics columns in Cost and Usage Report (CUR) 2.0.</p>
+    /// <p><code>EstimatedContractedCost</code> is supported only in requests that filter on an artificial intelligence (AI) usage type group with the <code>USAGE_TYPE_GROUP</code> dimension, such as <code>Bedrock: Inference Model (Token)</code>. These requests can use only the <code>PublicOnDemandCost</code>, <code>EstimatedContractedCost</code>, and <code>UsageQuantity</code> metrics.</p><note>
     /// <p>If you return the <code>UsageQuantity</code> metric, the service aggregates all usage numbers without taking into account the units. For example, if you aggregate <code>usageQuantity</code> across all of Amazon EC2, the results aren't meaningful because Amazon EC2 compute hours and data transfer are measured in different units (for example, hours and GB). To get more meaningful <code>UsageQuantity</code> metrics, filter by <code>UsageType</code> or <code>UsageTypeGroups</code>.</p>
     /// </note>
     /// <p><code>Metrics</code> is required for <code>GetCostAndUsage</code> requests.</p>
@@ -189,8 +191,9 @@ impl GetCostAndUsageFluentBuilder {
         self
     }
     /// <p>Which metrics are returned in the query. For more information about blended and unblended rates, see <a href="http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/">Why does the "blended" annotation appear on some line items in my bill?</a>.</p>
-    /// <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>, <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>, <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code>.</p>
-    /// <p><code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost analytics metrics. They use the same definitions as the cost analytics columns in Cost and Usage Report (CUR) 2.0.</p><note>
+    /// <p>Valid values are <code>AmortizedCost</code>, <code>BlendedCost</code>, <code>NetAmortizedCost</code>, <code>NetUnblendedCost</code>, <code>NormalizedUsageAmount</code>, <code>UnblendedCost</code>, <code>UsageQuantity</code>, <code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, <code>PublicOnDemandCost</code>, and <code>EstimatedContractedCost</code>.</p>
+    /// <p><code>BilledCost</code>, <code>ContractedCost</code>, <code>ListCost</code>, <code>PublicEquivalentBilledCost</code>, and <code>PublicOnDemandCost</code> are cost analytics metrics. They use the same definitions as the cost analytics columns in Cost and Usage Report (CUR) 2.0.</p>
+    /// <p><code>EstimatedContractedCost</code> is supported only in requests that filter on an artificial intelligence (AI) usage type group with the <code>USAGE_TYPE_GROUP</code> dimension, such as <code>Bedrock: Inference Model (Token)</code>. These requests can use only the <code>PublicOnDemandCost</code>, <code>EstimatedContractedCost</code>, and <code>UsageQuantity</code> metrics.</p><note>
     /// <p>If you return the <code>UsageQuantity</code> metric, the service aggregates all usage numbers without taking into account the units. For example, if you aggregate <code>usageQuantity</code> across all of Amazon EC2, the results aren't meaningful because Amazon EC2 compute hours and data transfer are measured in different units (for example, hours and GB). To get more meaningful <code>UsageQuantity</code> metrics, filter by <code>UsageType</code> or <code>UsageTypeGroups</code>.</p>
     /// </note>
     /// <p><code>Metrics</code> is required for <code>GetCostAndUsage</code> requests.</p>
@@ -204,6 +207,16 @@ impl GetCostAndUsageFluentBuilder {
     ///
     /// <p>You can group Amazon Web Services costs using up to two different groups, either dimensions, tag keys, cost categories, product attributes, or any two group by types.</p>
     /// <p>Valid values for the <code>DIMENSION</code> type are <code>AZ</code>, <code>INSTANCE_TYPE</code>, <code>LEGAL_ENTITY_NAME</code>, <code>INVOICING_ENTITY</code>, <code>LINKED_ACCOUNT</code>, <code>OPERATION</code>, <code>PLATFORM</code>, <code>PURCHASE_TYPE</code>, <code>SERVICE</code>, <code>TENANCY</code>, <code>RECORD_TYPE</code>, and <code>USAGE_TYPE</code>.</p>
+    /// <p>In requests that filter on an AI usage type group, the <code>DIMENSION</code> type also accepts the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>IAM_PRINCIPAL – The IAM principal that made your AI requests.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p></li>
+    /// </ul>
+    /// <p>These requests support only one group. For more information about these values, see <code>Context</code> in <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html">GetDimensionValues</a>.</p>
     /// <p>When you group by the <code>TAG</code> type and include a valid tag key, you get all tag values, including empty strings.</p>
     /// <p>To group by the <code>PRODUCT_ATTRIBUTE</code> type, set <code>Key</code> to a product attribute key, such as <code>model</code>. For the keys of each supported service, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">ProductAttributeValues</a>. The results include only the costs of supported services, and if you have no such costs, the response contains no groups.</p>
     /// <p>In the response, each group key has the format <code>key$value</code>, for example, <code>model$Claude Sonnet 5</code>. Costs that have no value for the key are in the group <code>key$</code>, for example, <code>model$</code>. Remove the <code>key$</code> prefix before you use a value in a <code>ProductAttributes</code> filter. Keys are case-sensitive: if you group by a key that doesn't exist, such as <code>Model</code>, all of your costs of supported services are in the group <code>Model$</code>.</p>
@@ -213,6 +226,16 @@ impl GetCostAndUsageFluentBuilder {
     }
     /// <p>You can group Amazon Web Services costs using up to two different groups, either dimensions, tag keys, cost categories, product attributes, or any two group by types.</p>
     /// <p>Valid values for the <code>DIMENSION</code> type are <code>AZ</code>, <code>INSTANCE_TYPE</code>, <code>LEGAL_ENTITY_NAME</code>, <code>INVOICING_ENTITY</code>, <code>LINKED_ACCOUNT</code>, <code>OPERATION</code>, <code>PLATFORM</code>, <code>PURCHASE_TYPE</code>, <code>SERVICE</code>, <code>TENANCY</code>, <code>RECORD_TYPE</code>, and <code>USAGE_TYPE</code>.</p>
+    /// <p>In requests that filter on an AI usage type group, the <code>DIMENSION</code> type also accepts the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>IAM_PRINCIPAL – The IAM principal that made your AI requests.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p></li>
+    /// </ul>
+    /// <p>These requests support only one group. For more information about these values, see <code>Context</code> in <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html">GetDimensionValues</a>.</p>
     /// <p>When you group by the <code>TAG</code> type and include a valid tag key, you get all tag values, including empty strings.</p>
     /// <p>To group by the <code>PRODUCT_ATTRIBUTE</code> type, set <code>Key</code> to a product attribute key, such as <code>model</code>. For the keys of each supported service, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">ProductAttributeValues</a>. The results include only the costs of supported services, and if you have no such costs, the response contains no groups.</p>
     /// <p>In the response, each group key has the format <code>key$value</code>, for example, <code>model$Claude Sonnet 5</code>. Costs that have no value for the key are in the group <code>key$</code>, for example, <code>model$</code>. Remove the <code>key$</code> prefix before you use a value in a <code>ProductAttributes</code> filter. Keys are case-sensitive: if you group by a key that doesn't exist, such as <code>Model</code>, all of your costs of supported services are in the group <code>Model$</code>.</p>
@@ -222,6 +245,16 @@ impl GetCostAndUsageFluentBuilder {
     }
     /// <p>You can group Amazon Web Services costs using up to two different groups, either dimensions, tag keys, cost categories, product attributes, or any two group by types.</p>
     /// <p>Valid values for the <code>DIMENSION</code> type are <code>AZ</code>, <code>INSTANCE_TYPE</code>, <code>LEGAL_ENTITY_NAME</code>, <code>INVOICING_ENTITY</code>, <code>LINKED_ACCOUNT</code>, <code>OPERATION</code>, <code>PLATFORM</code>, <code>PURCHASE_TYPE</code>, <code>SERVICE</code>, <code>TENANCY</code>, <code>RECORD_TYPE</code>, and <code>USAGE_TYPE</code>.</p>
+    /// <p>In requests that filter on an AI usage type group, the <code>DIMENSION</code> type also accepts the following values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>IAM_PRINCIPAL – The IAM principal that made your AI requests.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.</p></li>
+    /// <li>
+    /// <p>IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.</p></li>
+    /// </ul>
+    /// <p>These requests support only one group. For more information about these values, see <code>Context</code> in <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html">GetDimensionValues</a>.</p>
     /// <p>When you group by the <code>TAG</code> type and include a valid tag key, you get all tag values, including empty strings.</p>
     /// <p>To group by the <code>PRODUCT_ATTRIBUTE</code> type, set <code>Key</code> to a product attribute key, such as <code>model</code>. For the keys of each supported service, see <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html">ProductAttributeValues</a>. The results include only the costs of supported services, and if you have no such costs, the response contains no groups.</p>
     /// <p>In the response, each group key has the format <code>key$value</code>, for example, <code>model$Claude Sonnet 5</code>. Costs that have no value for the key are in the group <code>key$</code>, for example, <code>model$</code>. Remove the <code>key$</code> prefix before you use a value in a <code>ProductAttributes</code> filter. Keys are case-sensitive: if you group by a key that doesn't exist, such as <code>Model</code>, all of your costs of supported services are in the group <code>Model$</code>.</p>

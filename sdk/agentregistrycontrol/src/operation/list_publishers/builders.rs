@@ -22,7 +22,7 @@ impl crate::operation::list_publishers::builders::ListPublishersInputBuilder {
 }
 /// Fluent builder constructing a request to `ListPublishers`.
 ///
-/// List the publishers your account owns, followed by the ACTIVE publishers shared with your account.
+/// <p>Lists the publishers that your account owns, followed by the <code>ACTIVE</code> publishers that are shared with your account.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListPublishersFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -114,31 +114,31 @@ impl ListPublishersFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_publishers::paginator::ListPublishersPaginator {
         crate::operation::list_publishers::paginator::ListPublishersPaginator::new(self.handle, self.inner)
     }
-    /// <p>Maximum number of items to be listed</p>
+    /// <p>The maximum number of results to return in a single call.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.inner = self.inner.max_results(input);
         self
     }
-    /// <p>Maximum number of items to be listed</p>
+    /// <p>The maximum number of results to return in a single call.</p>
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_max_results(input);
         self
     }
-    /// <p>Maximum number of items to be listed</p>
+    /// <p>The maximum number of results to return in a single call.</p>
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         self.inner.get_max_results()
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token for the next page of results. Use the value returned in the previous response.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.next_token(input.into());
         self
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token for the next page of results. Use the value returned in the previous response.</p>
     pub fn set_next_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_next_token(input);
         self
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token for the next page of results. Use the value returned in the previous response.</p>
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_next_token()
     }

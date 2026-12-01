@@ -406,4 +406,18 @@ impl UpdateAgentRuntimeFluentBuilder {
     pub fn get_cpu_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>> {
         self.inner.get_cpu_configurations()
     }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.workload_identity_template_arn(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_workload_identity_template_arn(input);
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_workload_identity_template_arn()
+    }
 }

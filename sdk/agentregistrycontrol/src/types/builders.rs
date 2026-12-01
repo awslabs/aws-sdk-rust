@@ -5,6 +5,8 @@ pub use crate::types::_descriptors::DescriptorsBuilder;
 
 pub use crate::types::_registry_record_artifact_upload::RegistryRecordArtifactUploadBuilder;
 
+pub use crate::types::_registry_record_publisher_association::RegistryRecordPublisherAssociationBuilder;
+
 pub use crate::types::_registry_record_artifact_download::RegistryRecordArtifactDownloadBuilder;
 
 pub use crate::types::_updated_display_name::UpdatedDisplayNameBuilder;
@@ -28,6 +30,8 @@ pub use crate::types::_custom_metadata_schema_configuration::CustomMetadataSchem
 pub use crate::types::_auto_detection_configuration::AutoDetectionConfigurationBuilder;
 
 pub use crate::types::_auto_detection::AutoDetectionBuilder;
+
+pub use crate::types::_record_visibility_configuration_state::RecordVisibilityConfigurationStateBuilder;
 
 pub use crate::types::_updated_discovery_configuration::UpdatedDiscoveryConfigurationBuilder;
 
@@ -75,7 +79,15 @@ pub use crate::types::_registry_filter::RegistryFilterBuilder;
 
 pub use crate::types::_registry_summary::RegistrySummaryBuilder;
 
+pub use crate::types::_current_record_visibility_configuration::CurrentRecordVisibilityConfigurationBuilder;
+
+pub use crate::types::_pending_record_visibility_configuration::PendingRecordVisibilityConfigurationBuilder;
+
 pub use crate::types::_updated_authorizer_configuration::UpdatedAuthorizerConfigurationBuilder;
+
+pub use crate::types::_record_visibility_configuration_put::RecordVisibilityConfigurationPutBuilder;
+
+pub use crate::types::_record_visibility_configuration_delete::RecordVisibilityConfigurationDeleteBuilder;
 
 pub use crate::types::_mcp_server_additional_data::McpServerAdditionalDataBuilder;
 
@@ -116,6 +128,12 @@ pub use crate::types::_agent_skills_package_descriptor::AgentSkillsPackageDescri
 pub use crate::types::_agent_core_runtime_source_details::AgentCoreRuntimeSourceDetailsBuilder;
 
 pub use crate::types::_agent_core_gateway_source_details::AgentCoreGatewaySourceDetailsBuilder;
+
+pub use crate::types::_quick_agent_source_details::QuickAgentSourceDetailsBuilder;
+
+pub use crate::types::_dev_ops_agent_agent_space_source_details::DevOpsAgentAgentSpaceSourceDetailsBuilder;
+
+pub use crate::types::_eks_deployment_source_details::EksDeploymentSourceDetailsBuilder;
 
 pub use crate::types::_updated_mcp_server_descriptor_fields::UpdatedMcpServerDescriptorFieldsBuilder;
 

@@ -313,8 +313,20 @@ pub enum GetWebIdentityTokenError {
     JwtPayloadSizeExceededException(crate::types::error::JwtPayloadSizeExceededException),
     /// <p>The outbound web identity federation feature is not enabled for this account. To use this feature, you must first enable it through the Amazon Web Services Management Console or API.</p>
     OutboundWebIdentityFederationDisabledException(crate::types::error::OutboundWebIdentityFederationDisabledException),
+    /// <p>The workload identity provider has a signer of the requested type, but no signer in the Amazon Web Services Region that you sent the request to can sign it right now. This can happen for the following reasons:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The signer isn't active yet. A newly added signer doesn't start signing until its scheduled start time. Retry the request after that time.</p></li>
+    /// <li>
+    /// <p>The certificate authority (CA) that the signer uses for <code>GetCertificate</code> can't issue certificates in this Region, for example because you disabled the CA, it expired, or it doesn't exist in this Region. Make sure that the signing CA is active and properly configured, or ask your administrator to check its status.</p></li>
+    /// <li>
+    /// <p>The account that owns the workload identity provider for <code>GetCertificate</code> isn't active. For example, the account is suspended or closed.</p></li>
+    /// </ul>
+    RegionalSignerUnavailableException(crate::types::error::RegionalSignerUnavailableException),
     /// <p>The requested token duration would extend the session beyond its original expiration time. You cannot use this operation to extend the lifetime of a session beyond what was granted when the session was originally created.</p>
     SessionDurationEscalationException(crate::types::error::SessionDurationEscalationException),
+    /// <p>The workload identity provider for the calling session doesn't have a signer for the type of credential that you requested. To call <code>GetCertificate</code>, the provider must have an X.509 signer. To call <code>GetWebIdentityToken</code> with a <code>TokenType</code> of <code>JWT_SVID</code>, the provider must have a JWT signer. Add a signer of that type to the provider, or ask your administrator to add one, and then retry the request.</p>
+    SignerNotConfiguredException(crate::types::error::SignerNotConfiguredException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \
     variable wildcard pattern and check `.code()`:
@@ -350,7 +362,9 @@ impl GetWebIdentityTokenError {
         match self {
             Self::JwtPayloadSizeExceededException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::OutboundWebIdentityFederationDisabledException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::RegionalSignerUnavailableException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::SessionDurationEscalationException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::SignerNotConfiguredException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
         }
     }
@@ -362,9 +376,17 @@ impl GetWebIdentityTokenError {
     pub fn is_outbound_web_identity_federation_disabled_exception(&self) -> bool {
         matches!(self, Self::OutboundWebIdentityFederationDisabledException(_))
     }
+    /// Returns `true` if the error kind is `GetWebIdentityTokenError::RegionalSignerUnavailableException`.
+    pub fn is_regional_signer_unavailable_exception(&self) -> bool {
+        matches!(self, Self::RegionalSignerUnavailableException(_))
+    }
     /// Returns `true` if the error kind is `GetWebIdentityTokenError::SessionDurationEscalationException`.
     pub fn is_session_duration_escalation_exception(&self) -> bool {
         matches!(self, Self::SessionDurationEscalationException(_))
+    }
+    /// Returns `true` if the error kind is `GetWebIdentityTokenError::SignerNotConfiguredException`.
+    pub fn is_signer_not_configured_exception(&self) -> bool {
+        matches!(self, Self::SignerNotConfiguredException(_))
     }
 }
 impl ::std::error::Error for GetWebIdentityTokenError {
@@ -372,7 +394,9 @@ impl ::std::error::Error for GetWebIdentityTokenError {
         match self {
             Self::JwtPayloadSizeExceededException(_inner) => ::std::option::Option::Some(_inner),
             Self::OutboundWebIdentityFederationDisabledException(_inner) => ::std::option::Option::Some(_inner),
+            Self::RegionalSignerUnavailableException(_inner) => ::std::option::Option::Some(_inner),
             Self::SessionDurationEscalationException(_inner) => ::std::option::Option::Some(_inner),
+            Self::SignerNotConfiguredException(_inner) => ::std::option::Option::Some(_inner),
             Self::Unhandled(_inner) => ::std::option::Option::Some(&*_inner.source),
         }
     }
@@ -382,7 +406,9 @@ impl ::std::fmt::Display for GetWebIdentityTokenError {
         match self {
             Self::JwtPayloadSizeExceededException(_inner) => _inner.fmt(f),
             Self::OutboundWebIdentityFederationDisabledException(_inner) => _inner.fmt(f),
+            Self::RegionalSignerUnavailableException(_inner) => _inner.fmt(f),
             Self::SessionDurationEscalationException(_inner) => _inner.fmt(f),
+            Self::SignerNotConfiguredException(_inner) => _inner.fmt(f),
             Self::Unhandled(_inner) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
                     write!(f, "unhandled error ({code})")
@@ -406,7 +432,9 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for GetWebIdentit
         match self {
             Self::JwtPayloadSizeExceededException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::OutboundWebIdentityFederationDisabledException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::RegionalSignerUnavailableException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::SessionDurationEscalationException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::SignerNotConfiguredException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::Unhandled(_inner) => &_inner.meta,
         }
     }

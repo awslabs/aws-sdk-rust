@@ -3,11 +3,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct DeletePublisherInput {
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of the publisher to delete.</p>
     pub publisher_arn: ::std::option::Option<::std::string::String>,
 }
 impl DeletePublisherInput {
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of the publisher to delete.</p>
     pub fn publisher_arn(&self) -> ::std::option::Option<&str> {
         self.publisher_arn.as_deref()
     }
@@ -26,18 +26,18 @@ pub struct DeletePublisherInputBuilder {
     pub(crate) publisher_arn: ::std::option::Option<::std::string::String>,
 }
 impl DeletePublisherInputBuilder {
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of the publisher to delete.</p>
     /// This field is required.
     pub fn publisher_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.publisher_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of the publisher to delete.</p>
     pub fn set_publisher_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.publisher_arn = input;
         self
     }
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of the publisher to delete.</p>
     pub fn get_publisher_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.publisher_arn
     }

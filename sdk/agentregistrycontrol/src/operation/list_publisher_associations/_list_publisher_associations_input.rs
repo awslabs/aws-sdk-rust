@@ -3,23 +3,23 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListPublisherAssociationsInput {
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>
     pub publisher_arn: ::std::option::Option<::std::string::String>,
-    /// <p>Maximum number of items to be listed</p>
+    /// <p>The maximum number of results to return in a single call.</p>
     pub max_results: ::std::option::Option<i32>,
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token for the next page of results. Use the value returned in the previous response.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
 }
 impl ListPublisherAssociationsInput {
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>
     pub fn publisher_arn(&self) -> ::std::option::Option<&str> {
         self.publisher_arn.as_deref()
     }
-    /// <p>Maximum number of items to be listed</p>
+    /// <p>The maximum number of results to return in a single call.</p>
     pub fn max_results(&self) -> ::std::option::Option<i32> {
         self.max_results
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token for the next page of results. Use the value returned in the previous response.</p>
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
     }
@@ -40,45 +40,45 @@ pub struct ListPublisherAssociationsInputBuilder {
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
 }
 impl ListPublisherAssociationsInputBuilder {
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>
     pub fn publisher_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.publisher_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>
     pub fn set_publisher_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.publisher_arn = input;
         self
     }
-    /// ARN for an Identifier resource. Global (region-less) resource, so the region field is empty; the resource segment carries the identifier value, which may contain dots. Named `PublisherIdentifierArn` (RegionalCP's local name) so RegionalCP consumes it without a rename — which keeps its c2j/SDK model (generated from the un-projected source, where the top-level c2j plugin runs to preserve @idempotencyToken) showing the correct shape name. GlobalCP renames this to `identifierArn` in its own coral-export projection.
+    /// <p>The Amazon Resource Name (ARN) of a publisher. If you specify it, only the associations for this publisher are returned.</p>
     pub fn get_publisher_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.publisher_arn
     }
-    /// <p>Maximum number of items to be listed</p>
+    /// <p>The maximum number of results to return in a single call.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.max_results = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Maximum number of items to be listed</p>
+    /// <p>The maximum number of results to return in a single call.</p>
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.max_results = input;
         self
     }
-    /// <p>Maximum number of items to be listed</p>
+    /// <p>The maximum number of results to return in a single call.</p>
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         &self.max_results
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token for the next page of results. Use the value returned in the previous response.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.next_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token for the next page of results. Use the value returned in the previous response.</p>
     pub fn set_next_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.next_token = input;
         self
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token for the next page of results. Use the value returned in the previous response.</p>
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }

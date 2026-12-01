@@ -42,15 +42,18 @@ pub fn ser_create_registry_input_input(
     if let Some(var_13) = &input.name {
         object.key("name").string(var_13.as_str());
     }
-    if let Some(var_14) = &input.tags {
+    if let Some(var_14) = &input.record_visibility_configuration {
+        object.key("recordVisibilityConfiguration").string(var_14.as_str());
+    }
+    if let Some(var_15) = &input.tags {
         #[allow(unused_mut)]
-        let mut object_15 = object.key("tags").start_object();
-        for (key_16, value_17) in var_14 {
+        let mut object_16 = object.key("tags").start_object();
+        for (key_17, value_18) in var_15 {
             {
-                object_15.key(key_16.as_str()).string(value_17.as_str());
+                object_16.key(key_17.as_str()).string(value_18.as_str());
             }
         }
-        object_15.finish();
+        object_16.finish();
     }
     Ok(())
 }

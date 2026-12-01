@@ -338,6 +338,8 @@ pub enum CreateCertificateAuthorityAuditReportError {
     InvalidArgsException(crate::types::error::InvalidArgsException),
     /// <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
     InvalidArnException(crate::types::error::InvalidArnException),
+    /// <p>The request action cannot be performed or is prohibited.</p>
+    InvalidRequestException(crate::types::error::InvalidRequestException),
     /// <p>The state of the private CA does not allow this action to occur.</p>
     InvalidStateException(crate::types::error::InvalidStateException),
     /// <p>The request has failed for an unspecified reason.</p>
@@ -381,6 +383,7 @@ impl CreateCertificateAuthorityAuditReportError {
         match self {
             Self::InvalidArgsException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidArnException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::InvalidRequestException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidStateException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::RequestFailedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::RequestInProgressException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
@@ -395,6 +398,10 @@ impl CreateCertificateAuthorityAuditReportError {
     /// Returns `true` if the error kind is `CreateCertificateAuthorityAuditReportError::InvalidArnException`.
     pub fn is_invalid_arn_exception(&self) -> bool {
         matches!(self, Self::InvalidArnException(_))
+    }
+    /// Returns `true` if the error kind is `CreateCertificateAuthorityAuditReportError::InvalidRequestException`.
+    pub fn is_invalid_request_exception(&self) -> bool {
+        matches!(self, Self::InvalidRequestException(_))
     }
     /// Returns `true` if the error kind is `CreateCertificateAuthorityAuditReportError::InvalidStateException`.
     pub fn is_invalid_state_exception(&self) -> bool {
@@ -418,6 +425,7 @@ impl ::std::error::Error for CreateCertificateAuthorityAuditReportError {
         match self {
             Self::InvalidArgsException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidArnException(_inner) => ::std::option::Option::Some(_inner),
+            Self::InvalidRequestException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidStateException(_inner) => ::std::option::Option::Some(_inner),
             Self::RequestFailedException(_inner) => ::std::option::Option::Some(_inner),
             Self::RequestInProgressException(_inner) => ::std::option::Option::Some(_inner),
@@ -431,6 +439,7 @@ impl ::std::fmt::Display for CreateCertificateAuthorityAuditReportError {
         match self {
             Self::InvalidArgsException(_inner) => _inner.fmt(f),
             Self::InvalidArnException(_inner) => _inner.fmt(f),
+            Self::InvalidRequestException(_inner) => _inner.fmt(f),
             Self::InvalidStateException(_inner) => _inner.fmt(f),
             Self::RequestFailedException(_inner) => _inner.fmt(f),
             Self::RequestInProgressException(_inner) => _inner.fmt(f),
@@ -458,6 +467,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for CreateCertifi
         match self {
             Self::InvalidArgsException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidArnException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::InvalidRequestException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidStateException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::RequestFailedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::RequestInProgressException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

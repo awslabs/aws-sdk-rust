@@ -271,6 +271,13 @@ pub(crate) fn de_get_code_finding(
                         depth + 1,
                     )?);
                 }
+                "notPursuedReason" => {
+                    builder = builder.set_not_pursued_reason(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| crate::types::NotPursuedReason::from(u.as_ref())))
+                            .transpose()?,
+                    );
+                }
                 "ocsfClass" => {
                     builder = builder.set_ocsf_class(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?

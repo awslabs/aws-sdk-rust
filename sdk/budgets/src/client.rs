@@ -234,6 +234,10 @@ mod describe_budget_notifications_for_account;
 
 mod describe_budget_performance_history;
 
+mod describe_budget_spend;
+
+mod describe_budget_spend_for_principal;
+
 mod describe_budgets;
 
 mod describe_notifications_for_budget;

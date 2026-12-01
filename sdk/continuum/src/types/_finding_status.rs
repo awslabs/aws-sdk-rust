@@ -14,6 +14,7 @@
 /// match findingstatus {
 ///     FindingStatus::Confirmed => { /* ... */ },
 ///     FindingStatus::Discarded => { /* ... */ },
+///     FindingStatus::NotPursued => { /* ... */ },
 ///     FindingStatus::Submitted => { /* ... */ },
 ///     FindingStatus::Validating => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -38,7 +39,7 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states -- a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.
+/// The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED and NOT_PURSUED are terminal states -- a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that. Clients must tolerate status values added in the future.
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
@@ -48,6 +49,12 @@ pub enum FindingStatus {
     Confirmed,
     /// The finding is not actionable (false positive, not applicable, or customer-discarded).
     Discarded,
+    /// The environment's focus mode excluded the finding's reported severity when
+    /// it was created, so Continuum did not pursue it: no issue is created and no
+    /// exploitability validation, severity scoring or remediation runs. The finding
+    /// remains readable with the severity its producer assigned. A later focus
+    /// mode change does not revisit it.
+    NotPursued,
     /// The finding has been submitted and is queued for processing.
     Submitted,
     /// Continuum is actively checking exploitability.
@@ -61,6 +68,7 @@ impl ::std::convert::From<&str> for FindingStatus {
         match s {
             "CONFIRMED" => FindingStatus::Confirmed,
             "DISCARDED" => FindingStatus::Discarded,
+            "NOT_PURSUED" => FindingStatus::NotPursued,
             "SUBMITTED" => FindingStatus::Submitted,
             "VALIDATING" => FindingStatus::Validating,
             other => FindingStatus::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -80,6 +88,7 @@ impl FindingStatus {
         match self {
             FindingStatus::Confirmed => "CONFIRMED",
             FindingStatus::Discarded => "DISCARDED",
+            FindingStatus::NotPursued => "NOT_PURSUED",
             FindingStatus::Submitted => "SUBMITTED",
             FindingStatus::Validating => "VALIDATING",
             FindingStatus::Unknown(value) => value.as_str(),
@@ -87,7 +96,7 @@ impl FindingStatus {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["CONFIRMED", "DISCARDED", "SUBMITTED", "VALIDATING"]
+        &["CONFIRMED", "DISCARDED", "NOT_PURSUED", "SUBMITTED", "VALIDATING"]
     }
 }
 impl ::std::convert::AsRef<str> for FindingStatus {
@@ -112,6 +121,7 @@ impl ::std::fmt::Display for FindingStatus {
         match self {
             FindingStatus::Confirmed => write!(f, "CONFIRMED"),
             FindingStatus::Discarded => write!(f, "DISCARDED"),
+            FindingStatus::NotPursued => write!(f, "NOT_PURSUED"),
             FindingStatus::Submitted => write!(f, "SUBMITTED"),
             FindingStatus::Validating => write!(f, "VALIDATING"),
             FindingStatus::Unknown(value) => write!(f, "{value}"),

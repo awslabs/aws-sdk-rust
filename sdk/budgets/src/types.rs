@@ -21,9 +21,13 @@ pub use crate::types::_time_period::TimePeriod;
 
 pub use crate::types::_budget_performance_history::BudgetPerformanceHistory;
 
-pub use crate::types::_execution_type::ExecutionType;
+pub use crate::types::_expression::Expression;
 
 pub use crate::types::_spend::Spend;
+
+pub use crate::types::_spend_principal::SpendPrincipal;
+
+pub use crate::types::_execution_type::ExecutionType;
 
 pub use crate::types::_cost_types::CostTypes;
 
@@ -35,9 +39,9 @@ pub use crate::types::_budget_type::BudgetType;
 
 pub use crate::types::_auto_adjust_data::AutoAdjustData;
 
-pub use crate::types::_expression::Expression;
-
 pub use crate::types::_health_status::HealthStatus;
+
+pub use crate::types::_spend_summary::SpendSummary;
 
 pub use crate::types::_notification_with_subscribers::NotificationWithSubscribers;
 
@@ -51,6 +55,8 @@ pub use crate::types::_scp_action_definition::ScpActionDefinition;
 
 pub use crate::types::_ssm_action_definition::SsmActionDefinition;
 
+pub use crate::types::_block_service_action_definition::BlockServiceActionDefinition;
+
 pub use crate::types::_comparison_operator::ComparisonOperator;
 
 pub use crate::types::_notification_state::NotificationState;
@@ -61,13 +67,15 @@ pub use crate::types::_action_status::ActionStatus;
 
 pub use crate::types::_action_history::ActionHistory;
 
+pub use crate::types::_metric::Metric;
+
 pub use crate::types::_budget_notifications_for_account::BudgetNotificationsForAccount;
 
-pub use crate::types::_auto_adjust_type::AutoAdjustType;
-
-pub use crate::types::_historical_options::HistoricalOptions;
+pub use crate::types::_group_definition::GroupDefinition;
 
 pub use crate::types::_expression_dimension_values::ExpressionDimensionValues;
+
+pub use crate::types::_identity_center_attribute_values::IdentityCenterAttributeValues;
 
 pub use crate::types::_tag_values::TagValues;
 
@@ -75,7 +83,19 @@ pub use crate::types::_cost_category_values::CostCategoryValues;
 
 pub use crate::types::_product_attribute_values::ProductAttributeValues;
 
-pub use crate::types::_metric::Metric;
+pub use crate::types::_budget_limit_dimension::BudgetLimitDimension;
+
+pub use crate::types::_spend_group::SpendGroup;
+
+pub use crate::types::_spend_principal_type::SpendPrincipalType;
+
+pub use crate::types::_per_budget_spend_item::PerBudgetSpendItem;
+
+pub use crate::types::_spend_attribution::SpendAttribution;
+
+pub use crate::types::_auto_adjust_type::AutoAdjustType;
+
+pub use crate::types::_historical_options::HistoricalOptions;
 
 pub use crate::types::_health_status_value::HealthStatusValue;
 
@@ -83,13 +103,21 @@ pub use crate::types::_health_status_reason::HealthStatusReason;
 
 pub use crate::types::_action_sub_type::ActionSubType;
 
+pub use crate::types::_blocked_service::BlockedService;
+
 pub use crate::types::_event_type::EventType;
 
 pub use crate::types::_action_history_details::ActionHistoryDetails;
 
 pub use crate::types::_budgeted_and_actual_amounts::BudgetedAndActualAmounts;
 
+pub use crate::types::_budget_limit_dimension_type::BudgetLimitDimensionType;
+
 pub use crate::types::_dimension::Dimension;
+
+pub use crate::types::_identity_center_attribute_name::IdentityCenterAttributeName;
+
+pub use crate::types::_limit_status::LimitStatus;
 
 pub use crate::types::_match_option::MatchOption;
 
@@ -113,7 +141,15 @@ mod _auto_adjust_data;
 
 mod _auto_adjust_type;
 
+mod _block_service_action_definition;
+
+mod _blocked_service;
+
 mod _budget;
+
+mod _budget_limit_dimension;
+
+mod _budget_limit_dimension_type;
 
 mod _budget_notifications_for_account;
 
@@ -143,6 +179,8 @@ mod _expression;
 
 mod _expression_dimension_values;
 
+mod _group_definition;
+
 mod _health_status;
 
 mod _health_status_reason;
@@ -152,6 +190,12 @@ mod _health_status_value;
 mod _historical_options;
 
 mod _iam_action_definition;
+
+mod _identity_center_attribute_name;
+
+mod _identity_center_attribute_values;
+
+mod _limit_status;
 
 mod _match_option;
 
@@ -165,6 +209,8 @@ mod _notification_type;
 
 mod _notification_with_subscribers;
 
+mod _per_budget_spend_item;
+
 mod _product_attribute_values;
 
 mod _resource_tag;
@@ -172,6 +218,16 @@ mod _resource_tag;
 mod _scp_action_definition;
 
 mod _spend;
+
+mod _spend_attribution;
+
+mod _spend_group;
+
+mod _spend_principal;
+
+mod _spend_principal_type;
+
+mod _spend_summary;
 
 mod _ssm_action_definition;
 

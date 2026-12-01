@@ -621,6 +621,10 @@ pub(crate) mod shape_vpc_config_response;
 
 pub(crate) mod shape_warm_pool_config;
 
+pub(crate) mod shape_workload_identity_config_request;
+
+pub(crate) mod shape_workload_identity_config_response;
+
 pub(crate) mod shape_zonal_shift_config_request;
 
 pub(crate) mod shape_zonal_shift_config_response;

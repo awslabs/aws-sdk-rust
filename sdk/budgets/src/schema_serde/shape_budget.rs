@@ -11,6 +11,40 @@ static BUDGET_MEMBER_BUDGET_LIMIT: ::aws_smithy_schema::Schema<'static> = ::aws_
     "BudgetLimit",
     1,
 );
+static BUDGET_MEMBER_BUDGET_LIMIT_DIMENSIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.budgets#BudgetLimitDimensions$member",
+        "com.amazonaws.budgets",
+        "BudgetLimitDimensions",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static BUDGET_MEMBER_BUDGET_LIMIT_DIMENSIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$BudgetLimitDimensions", "com.amazonaws.budgets", "Budget"),
+    ::aws_smithy_schema::ShapeType::List,
+    "BudgetLimitDimensions",
+    2,
+)
+.with_list_member(&BUDGET_MEMBER_BUDGET_LIMIT_DIMENSIONS_MEMBER);
+static BUDGET_MEMBER_SPEND_ATTRIBUTIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.budgets#SpendAttributions$member",
+        "com.amazonaws.budgets",
+        "SpendAttributions",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static BUDGET_MEMBER_SPEND_ATTRIBUTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$SpendAttributions", "com.amazonaws.budgets", "Budget"),
+    ::aws_smithy_schema::ShapeType::List,
+    "SpendAttributions",
+    3,
+)
+.with_list_member(&BUDGET_MEMBER_SPEND_ATTRIBUTIONS_MEMBER);
 static BUDGET_MEMBER_PLANNED_BUDGET_LIMITS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.budgets#PlannedBudgetLimits$key",
@@ -35,7 +69,7 @@ static BUDGET_MEMBER_PLANNED_BUDGET_LIMITS: ::aws_smithy_schema::Schema<'static>
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$PlannedBudgetLimits", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Map,
     "PlannedBudgetLimits",
-    2,
+    4,
 )
 .with_map_members(&BUDGET_MEMBER_PLANNED_BUDGET_LIMITS_KEY, &BUDGET_MEMBER_PLANNED_BUDGET_LIMITS_VALUE);
 static BUDGET_MEMBER_COST_FILTERS_VALUE_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -61,56 +95,56 @@ static BUDGET_MEMBER_COST_FILTERS: ::aws_smithy_schema::Schema<'static> = ::aws_
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$CostFilters", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Map,
     "CostFilters",
-    3,
+    5,
 )
 .with_map_members(&BUDGET_MEMBER_COST_FILTERS_KEY, &BUDGET_MEMBER_COST_FILTERS_VALUE);
 static BUDGET_MEMBER_COST_TYPES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$CostTypes", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Structure,
     "CostTypes",
-    4,
+    6,
 );
 static BUDGET_MEMBER_TIME_UNIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$TimeUnit", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::String,
     "TimeUnit",
-    5,
+    7,
 );
 static BUDGET_MEMBER_TIME_PERIOD: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$TimePeriod", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Structure,
     "TimePeriod",
-    6,
+    8,
 );
 static BUDGET_MEMBER_CALCULATED_SPEND: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$CalculatedSpend", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Structure,
     "CalculatedSpend",
-    7,
+    9,
 );
 static BUDGET_MEMBER_BUDGET_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$BudgetType", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::String,
     "BudgetType",
-    8,
+    10,
 );
 static BUDGET_MEMBER_LAST_UPDATED_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$LastUpdatedTime", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "LastUpdatedTime",
-    9,
+    11,
 );
 static BUDGET_MEMBER_AUTO_ADJUST_DATA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$AutoAdjustData", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Structure,
     "AutoAdjustData",
-    10,
+    12,
 );
 static BUDGET_MEMBER_FILTER_EXPRESSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$FilterExpression", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Structure,
     "FilterExpression",
-    11,
+    13,
 );
 static BUDGET_MEMBER_METRICS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Metrics$member", "com.amazonaws.budgets", "Metrics"),
@@ -122,20 +156,26 @@ static BUDGET_MEMBER_METRICS: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$Metrics", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::List,
     "Metrics",
-    12,
+    14,
 )
 .with_list_member(&BUDGET_MEMBER_METRICS_MEMBER);
 static BUDGET_MEMBER_BILLING_VIEW_ARN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$BillingViewArn", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::String,
     "BillingViewArn",
-    13,
+    15,
 );
 static BUDGET_MEMBER_HEALTH_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$HealthStatus", "com.amazonaws.budgets", "Budget"),
     ::aws_smithy_schema::ShapeType::Structure,
     "HealthStatus",
-    14,
+    16,
+);
+static BUDGET_MEMBER_SPEND_SUMMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget$SpendSummary", "com.amazonaws.budgets", "Budget"),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "SpendSummary",
+    17,
 );
 static BUDGET_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Budget", "com.amazonaws.budgets", "Budget"),
@@ -143,6 +183,8 @@ static BUDGET_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema
     &[
         &BUDGET_MEMBER_BUDGET_NAME,
         &BUDGET_MEMBER_BUDGET_LIMIT,
+        &BUDGET_MEMBER_BUDGET_LIMIT_DIMENSIONS,
+        &BUDGET_MEMBER_SPEND_ATTRIBUTIONS,
         &BUDGET_MEMBER_PLANNED_BUDGET_LIMITS,
         &BUDGET_MEMBER_COST_FILTERS,
         &BUDGET_MEMBER_COST_TYPES,
@@ -156,6 +198,7 @@ static BUDGET_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema
         &BUDGET_MEMBER_METRICS,
         &BUDGET_MEMBER_BILLING_VIEW_ARN,
         &BUDGET_MEMBER_HEALTH_STATUS,
+        &BUDGET_MEMBER_SPEND_SUMMARY,
     ],
 );
 impl crate::types::Budget {
@@ -178,6 +221,28 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Budget {
         }
         if let Some(ref val) = self.budget_limit {
             ser.write_struct(&BUDGET_MEMBER_BUDGET_LIMIT, val)?;
+        }
+        if let Some(ref val) = self.budget_limit_dimensions {
+            ser.write_list(
+                &BUDGET_MEMBER_BUDGET_LIMIT_DIMENSIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::BudgetLimitDimension::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.spend_attributions {
+            ser.write_list(
+                &BUDGET_MEMBER_SPEND_ATTRIBUTIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         if let Some(ref val) = self.planned_budget_limits {
             ser.write_map(
@@ -252,6 +317,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Budget {
         if let Some(ref val) = self.health_status {
             ser.write_struct(&BUDGET_MEMBER_HEALTH_STATUS, val)?;
         }
+        if let Some(ref val) = self.spend_summary {
+            ser.write_struct(&BUDGET_MEMBER_SPEND_SUMMARY, val)?;
+        }
         Ok(())
     }
 }
@@ -283,6 +351,36 @@ impl crate::types::builders::BudgetBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.budget_limit_dimensions = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::BudgetLimitDimension::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.spend_attributions = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::SpendAttribution::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.planned_budget_limits = Some({
                             let mut container = std::collections::HashMap::new();
                             deser.read_map(member, &mut |key, deser| {
@@ -293,7 +391,7 @@ impl crate::types::builders::BudgetBuilder {
                         });
                     }
                 }
-                Some(3) => {
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -314,55 +412,55 @@ impl crate::types::builders::BudgetBuilder {
                         });
                     }
                 }
-                Some(4) => {
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.cost_types = Some(crate::types::CostTypes::deserialize(deser)?);
                     }
                 }
-                Some(5) => {
+                Some(7) => {
                     self.time_unit = Some(crate::types::TimeUnit::from(deser.read_string(member)?.as_str()));
                 }
-                Some(6) => {
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.time_period = Some(crate::types::TimePeriod::deserialize(deser)?);
                     }
                 }
-                Some(7) => {
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.calculated_spend = Some(crate::types::CalculatedSpend::deserialize(deser)?);
                     }
                 }
-                Some(8) => {
+                Some(10) => {
                     self.budget_type = Some(crate::types::BudgetType::from(deser.read_string(member)?.as_str()));
                 }
-                Some(9) => {
+                Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.last_updated_time = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(10) => {
+                Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.auto_adjust_data = Some(crate::types::AutoAdjustData::deserialize(deser)?);
                     }
                 }
-                Some(11) => {
+                Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.filter_expression = Some(crate::types::Expression::deserialize(deser)?);
                     }
                 }
-                Some(12) => {
+                Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -378,18 +476,25 @@ impl crate::types::builders::BudgetBuilder {
                         });
                     }
                 }
-                Some(13) => {
+                Some(15) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.billing_view_arn = Some(deser.read_string(member)?);
                     }
                 }
-                Some(14) => {
+                Some(16) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.health_status = Some(crate::types::HealthStatus::deserialize(deser)?);
+                    }
+                }
+                Some(17) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.spend_summary = Some(crate::types::SpendSummary::deserialize(deser)?);
                     }
                 }
                 _ => {}

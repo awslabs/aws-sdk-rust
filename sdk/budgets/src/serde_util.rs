@@ -77,6 +77,15 @@ pub(crate) fn describe_budget_actions_for_budget_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn describe_budget_spend_for_principal_output_output_correct_errors(
+    mut builder: crate::operation::describe_budget_spend_for_principal::builders::DescribeBudgetSpendForPrincipalOutputBuilder,
+) -> crate::operation::describe_budget_spend_for_principal::builders::DescribeBudgetSpendForPrincipalOutputBuilder {
+    if builder.spend_by_budget.is_none() {
+        builder.spend_by_budget = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn execute_budget_action_output_output_correct_errors(
     mut builder: crate::operation::execute_budget_action::builders::ExecuteBudgetActionOutputBuilder,
 ) -> crate::operation::execute_budget_action::builders::ExecuteBudgetActionOutputBuilder {

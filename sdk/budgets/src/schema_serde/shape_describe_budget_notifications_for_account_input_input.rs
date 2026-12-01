@@ -29,6 +29,24 @@ static DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_NEXT_TOKEN: ::aws_smith
     "NextToken",
     2,
 );
+static DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_METRICS_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#MetricsFilter$member", "com.amazonaws.budgets", "MetricsFilter"),
+        ::aws_smithy_schema::ShapeType::String,
+        "member",
+        0,
+    );
+static DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_METRICS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.budgets.synthetic#DescribeBudgetNotificationsForAccountInput$Metrics",
+        "com.amazonaws.budgets.synthetic",
+        "DescribeBudgetNotificationsForAccountInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "Metrics",
+    3,
+)
+.with_list_member(&DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_METRICS_MEMBER);
 static DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.budgets.synthetic#DescribeBudgetNotificationsForAccountInput",
@@ -40,6 +58,7 @@ static DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_SCHEMA: ::aws_smithy_schema::S
         &DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_ACCOUNT_ID,
         &DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_MAX_RESULTS,
         &DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_NEXT_TOKEN,
+        &DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_METRICS,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -68,6 +87,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct
         }
         if let Some(ref val) = self.next_token {
             ser.write_string(&DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_NEXT_TOKEN, val)?;
+        }
+        if let Some(ref val) = self.metrics {
+            ser.write_list(
+                &DESCRIBEBUDGETNOTIFICATIONSFORACCOUNTINPUT_MEMBER_METRICS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -105,6 +135,22 @@ impl crate::operation::describe_budget_notifications_for_account::builders::Desc
                         deser.read_null()?;
                     } else {
                         self.next_token = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.metrics = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::Metric::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

@@ -20,6 +20,8 @@ pub struct GatewaySummary {
     pub authorizer_type: crate::types::AuthorizerType,
     /// <p>The protocol type used by the gateway.</p>
     pub protocol_type: crate::types::GatewayProtocolType,
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl GatewaySummary {
     /// <p>The unique identifier of the gateway.</p>
@@ -56,6 +58,10 @@ impl GatewaySummary {
     pub fn protocol_type(&self) -> &crate::types::GatewayProtocolType {
         &self.protocol_type
     }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn workload_identity_template_arn(&self) -> ::std::option::Option<&str> {
+        self.workload_identity_template_arn.as_deref()
+    }
 }
 impl ::std::fmt::Debug for GatewaySummary {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -68,6 +74,7 @@ impl ::std::fmt::Debug for GatewaySummary {
         formatter.field("updated_at", &self.updated_at);
         formatter.field("authorizer_type", &self.authorizer_type);
         formatter.field("protocol_type", &self.protocol_type);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }
@@ -90,6 +97,7 @@ pub struct GatewaySummaryBuilder {
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) authorizer_type: ::std::option::Option<crate::types::AuthorizerType>,
     pub(crate) protocol_type: ::std::option::Option<crate::types::GatewayProtocolType>,
+    pub(crate) workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl GatewaySummaryBuilder {
     /// <p>The unique identifier of the gateway.</p>
@@ -210,6 +218,20 @@ impl GatewaySummaryBuilder {
     pub fn get_protocol_type(&self) -> &::std::option::Option<crate::types::GatewayProtocolType> {
         &self.protocol_type
     }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.workload_identity_template_arn
+    }
     /// Consumes the builder and constructs a [`GatewaySummary`](crate::types::GatewaySummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`gateway_id`](crate::types::builders::GatewaySummaryBuilder::gateway_id)
@@ -262,6 +284,7 @@ impl GatewaySummaryBuilder {
                     .parse::<crate::types::GatewayProtocolType>()
                     .expect("static value validated to member"),
             ),
+            workload_identity_template_arn: self.workload_identity_template_arn,
         })
     }
 }
@@ -276,6 +299,7 @@ impl ::std::fmt::Debug for GatewaySummaryBuilder {
         formatter.field("updated_at", &self.updated_at);
         formatter.field("authorizer_type", &self.authorizer_type);
         formatter.field("protocol_type", &self.protocol_type);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }

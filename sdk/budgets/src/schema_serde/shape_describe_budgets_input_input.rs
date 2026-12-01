@@ -39,6 +39,23 @@ static DESCRIBEBUDGETSINPUT_MEMBER_SHOW_FILTER_EXPRESSION: ::aws_smithy_schema::
     "ShowFilterExpression",
     3,
 );
+static DESCRIBEBUDGETSINPUT_MEMBER_METRICS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#MetricsFilter$member", "com.amazonaws.budgets", "MetricsFilter"),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static DESCRIBEBUDGETSINPUT_MEMBER_METRICS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.budgets.synthetic#DescribeBudgetsInput$Metrics",
+        "com.amazonaws.budgets.synthetic",
+        "DescribeBudgetsInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "Metrics",
+    4,
+)
+.with_list_member(&DESCRIBEBUDGETSINPUT_MEMBER_METRICS_MEMBER);
 static DESCRIBEBUDGETSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.budgets.synthetic#DescribeBudgetsInput",
@@ -51,6 +68,7 @@ static DESCRIBEBUDGETSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         &DESCRIBEBUDGETSINPUT_MEMBER_MAX_RESULTS,
         &DESCRIBEBUDGETSINPUT_MEMBER_NEXT_TOKEN,
         &DESCRIBEBUDGETSINPUT_MEMBER_SHOW_FILTER_EXPRESSION,
+        &DESCRIBEBUDGETSINPUT_MEMBER_METRICS,
     ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
@@ -80,6 +98,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.show_filter_expression {
             ser.write_boolean(&DESCRIBEBUDGETSINPUT_MEMBER_SHOW_FILTER_EXPRESSION, *val)?;
+        }
+        if let Some(ref val) = self.metrics {
+            ser.write_list(
+                &DESCRIBEBUDGETSINPUT_MEMBER_METRICS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -124,6 +153,22 @@ impl crate::operation::describe_budgets::builders::DescribeBudgetsInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.show_filter_expression = Some(deser.read_boolean(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.metrics = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::Metric::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

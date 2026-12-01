@@ -45,6 +45,8 @@ pub struct CreateGatewayInput {
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
     pub domain_override: ::std::option::Option<crate::types::DomainOverride>,
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl CreateGatewayInput {
     /// <p>The name of the gateway. The name must be unique within your account.</p>
@@ -119,6 +121,10 @@ impl CreateGatewayInput {
     pub fn domain_override(&self) -> ::std::option::Option<&crate::types::DomainOverride> {
         self.domain_override.as_ref()
     }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn workload_identity_template_arn(&self) -> ::std::option::Option<&str> {
+        self.workload_identity_template_arn.as_deref()
+    }
 }
 impl ::std::fmt::Debug for CreateGatewayInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -137,6 +143,7 @@ impl ::std::fmt::Debug for CreateGatewayInput {
         formatter.field("exception_level", &self.exception_level);
         formatter.field("tags", &self.tags);
         formatter.field("domain_override", &self.domain_override);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }
@@ -165,6 +172,7 @@ pub struct CreateGatewayInputBuilder {
     pub(crate) exception_level: ::std::option::Option<crate::types::ExceptionLevel>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) domain_override: ::std::option::Option<crate::types::DomainOverride>,
+    pub(crate) workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl CreateGatewayInputBuilder {
     /// <p>The name of the gateway. The name must be unique within your account.</p>
@@ -423,6 +431,20 @@ impl CreateGatewayInputBuilder {
     pub fn get_domain_override(&self) -> &::std::option::Option<crate::types::DomainOverride> {
         &self.domain_override
     }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.workload_identity_template_arn
+    }
     /// Consumes the builder and constructs a [`CreateGatewayInput`](crate::operation::create_gateway::CreateGatewayInput).
     pub fn build(
         self,
@@ -442,6 +464,7 @@ impl CreateGatewayInputBuilder {
             exception_level: self.exception_level,
             tags: self.tags,
             domain_override: self.domain_override,
+            workload_identity_template_arn: self.workload_identity_template_arn,
         })
     }
 }
@@ -462,6 +485,7 @@ impl ::std::fmt::Debug for CreateGatewayInputBuilder {
         formatter.field("exception_level", &self.exception_level);
         formatter.field("tags", &self.tags);
         formatter.field("domain_override", &self.domain_override);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }

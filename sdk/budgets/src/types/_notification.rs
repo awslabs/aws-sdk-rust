@@ -26,6 +26,8 @@ pub struct Notification {
     pub threshold_type: ::std::option::Option<crate::types::ThresholdType>,
     /// <p>Specifies whether this notification is in alarm. If a budget notification is in the <code>ALARM</code> state, you passed the set threshold for the budget.</p>
     pub notification_state: ::std::option::Option<crate::types::NotificationState>,
+    /// <p>The number of budget limits that are at or above the notification threshold in the current period. Amazon Web Services Budgets returns this field only for a budget that has <code>BudgetLimitDimensions</code> set and uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. Amazon Web Services Budgets ignores this field in a request.</p>
+    pub in_alarm_count: ::std::option::Option<i32>,
 }
 impl Notification {
     /// <p>Specifies whether the notification is for how much you have spent (<code>ACTUAL</code>) or for how much that you're forecasted to spend (<code>FORECASTED</code>).</p>
@@ -48,6 +50,10 @@ impl Notification {
     pub fn notification_state(&self) -> ::std::option::Option<&crate::types::NotificationState> {
         self.notification_state.as_ref()
     }
+    /// <p>The number of budget limits that are at or above the notification threshold in the current period. Amazon Web Services Budgets returns this field only for a budget that has <code>BudgetLimitDimensions</code> set and uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. Amazon Web Services Budgets ignores this field in a request.</p>
+    pub fn in_alarm_count(&self) -> ::std::option::Option<i32> {
+        self.in_alarm_count
+    }
 }
 impl Notification {
     /// Creates a new builder-style object to manufacture [`Notification`](crate::types::Notification).
@@ -65,6 +71,7 @@ pub struct NotificationBuilder {
     pub(crate) threshold: ::std::option::Option<f64>,
     pub(crate) threshold_type: ::std::option::Option<crate::types::ThresholdType>,
     pub(crate) notification_state: ::std::option::Option<crate::types::NotificationState>,
+    pub(crate) in_alarm_count: ::std::option::Option<i32>,
 }
 impl NotificationBuilder {
     /// <p>Specifies whether the notification is for how much you have spent (<code>ACTUAL</code>) or for how much that you're forecasted to spend (<code>FORECASTED</code>).</p>
@@ -140,6 +147,20 @@ impl NotificationBuilder {
     pub fn get_notification_state(&self) -> &::std::option::Option<crate::types::NotificationState> {
         &self.notification_state
     }
+    /// <p>The number of budget limits that are at or above the notification threshold in the current period. Amazon Web Services Budgets returns this field only for a budget that has <code>BudgetLimitDimensions</code> set and uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. Amazon Web Services Budgets ignores this field in a request.</p>
+    pub fn in_alarm_count(mut self, input: i32) -> Self {
+        self.in_alarm_count = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of budget limits that are at or above the notification threshold in the current period. Amazon Web Services Budgets returns this field only for a budget that has <code>BudgetLimitDimensions</code> set and uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. Amazon Web Services Budgets ignores this field in a request.</p>
+    pub fn set_in_alarm_count(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.in_alarm_count = input;
+        self
+    }
+    /// <p>The number of budget limits that are at or above the notification threshold in the current period. Amazon Web Services Budgets returns this field only for a budget that has <code>BudgetLimitDimensions</code> set and uses the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. Amazon Web Services Budgets ignores this field in a request.</p>
+    pub fn get_in_alarm_count(&self) -> &::std::option::Option<i32> {
+        &self.in_alarm_count
+    }
     /// Consumes the builder and constructs a [`Notification`](crate::types::Notification).
     /// This method will fail if any of the following fields are not set:
     /// - [`notification_type`](crate::types::builders::NotificationBuilder::notification_type)
@@ -161,6 +182,7 @@ impl NotificationBuilder {
             threshold: self.threshold.unwrap_or_default(),
             threshold_type: self.threshold_type,
             notification_state: self.notification_state,
+            in_alarm_count: self.in_alarm_count,
         })
     }
 }

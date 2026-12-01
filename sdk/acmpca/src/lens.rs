@@ -9,6 +9,26 @@ pub(crate) fn reflens_list_certificate_authorities_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_certificate_authority_associations_output_output_next_token(
+    input: &crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_certificate_authority_replicas_output_output_next_token(
+    input: &crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_permissions_output_output_next_token(
     input: &crate::operation::list_permissions::ListPermissionsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -33,6 +53,20 @@ pub(crate) fn lens_list_certificate_authorities_output_output_certificate_author
     input: crate::operation::list_certificate_authorities::ListCertificateAuthoritiesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::CertificateAuthority>> {
     let input = input.certificate_authorities?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_certificate_authority_associations_output_output_associations(
+    input: crate::operation::list_certificate_authority_associations::ListCertificateAuthorityAssociationsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::Association>> {
+    let input = input.associations?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_certificate_authority_replicas_output_output_replicas(
+    input: crate::operation::list_certificate_authority_replicas::ListCertificateAuthorityReplicasOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::Replica>> {
+    let input = input.replicas?;
     ::std::option::Option::Some(input)
 }
 

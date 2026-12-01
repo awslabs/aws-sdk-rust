@@ -6,7 +6,7 @@
 pub struct GitHubConfiguration {
     /// OAuth authorization used to establish the integration. Required on create; not returned on read operations.
     pub authorization: ::std::option::Option<crate::types::GitHubAuthorizationConfiguration>,
-    /// The name of the GitHub organization to associate with the integration. If not specified, the integration is associated with the authenticated user's personal account.
+    /// Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account.
     pub organization_name: ::std::option::Option<::std::string::String>,
 }
 impl GitHubConfiguration {
@@ -14,7 +14,7 @@ impl GitHubConfiguration {
     pub fn authorization(&self) -> ::std::option::Option<&crate::types::GitHubAuthorizationConfiguration> {
         self.authorization.as_ref()
     }
-    /// The name of the GitHub organization to associate with the integration. If not specified, the integration is associated with the authenticated user's personal account.
+    /// Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account.
     pub fn organization_name(&self) -> ::std::option::Option<&str> {
         self.organization_name.as_deref()
     }
@@ -49,17 +49,17 @@ impl GitHubConfigurationBuilder {
     pub fn get_authorization(&self) -> &::std::option::Option<crate::types::GitHubAuthorizationConfiguration> {
         &self.authorization
     }
-    /// The name of the GitHub organization to associate with the integration. If not specified, the integration is associated with the authenticated user's personal account.
+    /// Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account.
     pub fn organization_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.organization_name = ::std::option::Option::Some(input.into());
         self
     }
-    /// The name of the GitHub organization to associate with the integration. If not specified, the integration is associated with the authenticated user's personal account.
+    /// Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account.
     pub fn set_organization_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.organization_name = input;
         self
     }
-    /// The name of the GitHub organization to associate with the integration. If not specified, the integration is associated with the authenticated user's personal account.
+    /// Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account.
     pub fn get_organization_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.organization_name
     }

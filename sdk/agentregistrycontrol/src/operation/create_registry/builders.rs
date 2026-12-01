@@ -239,4 +239,18 @@ impl CreateRegistryFluentBuilder {
     pub fn get_auto_detection_configuration(&self) -> &::std::option::Option<crate::types::AutoDetectionConfiguration> {
         self.inner.get_auto_detection_configuration()
     }
+    /// <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+    pub fn record_visibility_configuration(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.record_visibility_configuration(input.into());
+        self
+    }
+    /// <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+    pub fn set_record_visibility_configuration(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_record_visibility_configuration(input);
+        self
+    }
+    /// <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+    pub fn get_record_visibility_configuration(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_record_visibility_configuration()
+    }
 }

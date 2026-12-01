@@ -22,7 +22,7 @@ impl crate::operation::disassociate_publisher::builders::DisassociatePublisherIn
 }
 /// Fluent builder constructing a request to `DisassociatePublisher`.
 ///
-/// Remove a registry record's publisher association and release its public identifier. A successful call returns an empty response. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with AccessDeniedException.
+/// <p>Removes the publisher association from a registry record and releases the record's public identifier. Disassociating a registry record that has no association succeeds. If another account created the association, the request fails with <code>AccessDeniedException</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DisassociatePublisherFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -108,17 +108,17 @@ impl DisassociatePublisherFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
     pub fn record_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.record_arn(input.into());
         self
     }
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
     pub fn set_record_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_record_arn(input);
         self
     }
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
     pub fn get_record_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_record_arn()
     }

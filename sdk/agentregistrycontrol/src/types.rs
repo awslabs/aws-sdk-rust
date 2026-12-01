@@ -25,6 +25,10 @@ pub use crate::types::_authorization_data::AuthorizationData;
 
 pub use crate::types::_custom_metadata_schema_compliance_status::CustomMetadataSchemaComplianceStatus;
 
+pub use crate::types::_quarantine_status::QuarantineStatus;
+
+pub use crate::types::_registry_record_publisher_association::RegistryRecordPublisherAssociation;
+
 pub use crate::types::_registry_record_artifact_download::RegistryRecordArtifactDownload;
 
 pub use crate::types::_registry_record_synchronized_source::RegistryRecordSynchronizedSource;
@@ -53,6 +57,8 @@ pub use crate::types::_registry_status::RegistryStatus;
 
 pub use crate::types::_auto_detection::AutoDetection;
 
+pub use crate::types::_record_visibility_configuration_state::RecordVisibilityConfigurationState;
+
 pub use crate::types::_updated_discovery_configuration::UpdatedDiscoveryConfiguration;
 
 pub use crate::types::_updated_approval_configuration::UpdatedApprovalConfiguration;
@@ -60,6 +66,8 @@ pub use crate::types::_updated_approval_configuration::UpdatedApprovalConfigurat
 pub use crate::types::_updated_custom_metadata_schema_configuration::UpdatedCustomMetadataSchemaConfiguration;
 
 pub use crate::types::_updated_auto_detection_configuration::UpdatedAutoDetectionConfiguration;
+
+pub use crate::types::_record_visibility_configuration_update::RecordVisibilityConfigurationUpdate;
 
 pub use crate::types::_validation_exception_field::ValidationExceptionField;
 
@@ -107,7 +115,15 @@ pub use crate::types::_auto_detection_scope::AutoDetectionScope;
 
 pub use crate::types::_auto_detection_status::AutoDetectionStatus;
 
+pub use crate::types::_current_record_visibility_configuration::CurrentRecordVisibilityConfiguration;
+
+pub use crate::types::_pending_record_visibility_configuration::PendingRecordVisibilityConfiguration;
+
 pub use crate::types::_updated_authorizer_configuration::UpdatedAuthorizerConfiguration;
+
+pub use crate::types::_record_visibility_configuration_put::RecordVisibilityConfigurationPut;
+
+pub use crate::types::_record_visibility_configuration_delete::RecordVisibilityConfigurationDelete;
 
 pub use crate::types::_registry_record_filter_name::RegistryRecordFilterName;
 
@@ -147,6 +163,8 @@ pub use crate::types::_auto_approval_rule::AutoApprovalRule;
 
 pub use crate::types::_record_type_schema_override::RecordTypeSchemaOverride;
 
+pub use crate::types::_record_visibility_configuration_change::RecordVisibilityConfigurationChange;
+
 pub use crate::types::_provenance_summary::ProvenanceSummary;
 
 pub use crate::types::_mcp_tools_descriptor::McpToolsDescriptor;
@@ -166,6 +184,12 @@ pub use crate::types::_bot_category::BotCategory;
 pub use crate::types::_agent_core_runtime_source_details::AgentCoreRuntimeSourceDetails;
 
 pub use crate::types::_agent_core_gateway_source_details::AgentCoreGatewaySourceDetails;
+
+pub use crate::types::_quick_agent_source_details::QuickAgentSourceDetails;
+
+pub use crate::types::_dev_ops_agent_agent_space_source_details::DevOpsAgentAgentSpaceSourceDetails;
+
+pub use crate::types::_eks_deployment_source_details::EksDeploymentSourceDetails;
 
 pub use crate::types::_updated_mcp_server_descriptor_fields::UpdatedMcpServerDescriptorFields;
 
@@ -311,6 +335,8 @@ mod _claim_match_operator_type;
 
 mod _claim_match_value_type;
 
+mod _current_record_visibility_configuration;
+
 mod _custom_claim_validation_type;
 
 mod _custom_descriptor;
@@ -327,9 +353,13 @@ mod _descriptor_source_from_url;
 
 mod _descriptors;
 
+mod _dev_ops_agent_agent_space_source_details;
+
 mod _discovery_configuration;
 
 mod _domain_challenge;
+
+mod _eks_deployment_source_details;
 
 mod _encryption_configuration;
 
@@ -355,6 +385,8 @@ mod _mcp_tools_descriptor;
 
 mod _o_auth2_authorization_data;
 
+mod _pending_record_visibility_configuration;
+
 mod _private_endpoint;
 
 mod _private_endpoint_override;
@@ -369,9 +401,23 @@ mod _publisher_association;
 
 mod _publisher_summary;
 
+mod _quarantine_status;
+
+mod _quick_agent_source_details;
+
 mod _record_type;
 
 mod _record_type_schema_override;
+
+mod _record_visibility_configuration_change;
+
+mod _record_visibility_configuration_delete;
+
+mod _record_visibility_configuration_put;
+
+mod _record_visibility_configuration_state;
+
+mod _record_visibility_configuration_update;
 
 mod _registry_authorizer_type;
 
@@ -398,6 +444,8 @@ mod _registry_record_iam_credential_provider;
 mod _registry_record_o_auth_credential_provider;
 
 mod _registry_record_o_auth_grant_type;
+
+mod _registry_record_publisher_association;
 
 mod _registry_record_status;
 

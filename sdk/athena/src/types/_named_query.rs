@@ -16,6 +16,8 @@ pub struct NamedQuery {
     pub named_query_id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the workgroup that contains the named query.</p>
     pub work_group: ::std::option::Option<::std::string::String>,
+    /// <p>The result of translating the named query to DuckDB, if a translation has been performed.</p>
+    pub compatibility_result: ::std::option::Option<crate::types::NamedQueryCompatibilityResult>,
 }
 impl NamedQuery {
     /// <p>The query name.</p>
@@ -45,6 +47,10 @@ impl NamedQuery {
     pub fn work_group(&self) -> ::std::option::Option<&str> {
         self.work_group.as_deref()
     }
+    /// <p>The result of translating the named query to DuckDB, if a translation has been performed.</p>
+    pub fn compatibility_result(&self) -> ::std::option::Option<&crate::types::NamedQueryCompatibilityResult> {
+        self.compatibility_result.as_ref()
+    }
 }
 impl NamedQuery {
     /// Creates a new builder-style object to manufacture [`NamedQuery`](crate::types::NamedQuery).
@@ -63,6 +69,7 @@ pub struct NamedQueryBuilder {
     pub(crate) query_string: ::std::option::Option<::std::string::String>,
     pub(crate) named_query_id: ::std::option::Option<::std::string::String>,
     pub(crate) work_group: ::std::option::Option<::std::string::String>,
+    pub(crate) compatibility_result: ::std::option::Option<crate::types::NamedQueryCompatibilityResult>,
 }
 impl NamedQueryBuilder {
     /// <p>The query name.</p>
@@ -152,6 +159,20 @@ impl NamedQueryBuilder {
     pub fn get_work_group(&self) -> &::std::option::Option<::std::string::String> {
         &self.work_group
     }
+    /// <p>The result of translating the named query to DuckDB, if a translation has been performed.</p>
+    pub fn compatibility_result(mut self, input: crate::types::NamedQueryCompatibilityResult) -> Self {
+        self.compatibility_result = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The result of translating the named query to DuckDB, if a translation has been performed.</p>
+    pub fn set_compatibility_result(mut self, input: ::std::option::Option<crate::types::NamedQueryCompatibilityResult>) -> Self {
+        self.compatibility_result = input;
+        self
+    }
+    /// <p>The result of translating the named query to DuckDB, if a translation has been performed.</p>
+    pub fn get_compatibility_result(&self) -> &::std::option::Option<crate::types::NamedQueryCompatibilityResult> {
+        &self.compatibility_result
+    }
     /// Consumes the builder and constructs a [`NamedQuery`](crate::types::NamedQuery).
     /// This method will fail if any of the following fields are not set:
     /// - [`name`](crate::types::builders::NamedQueryBuilder::name)
@@ -180,6 +201,7 @@ impl NamedQueryBuilder {
             })?,
             named_query_id: self.named_query_id,
             work_group: self.work_group,
+            compatibility_result: self.compatibility_result,
         })
     }
 }

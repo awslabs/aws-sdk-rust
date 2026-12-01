@@ -14,6 +14,7 @@
 /// match actiontype {
 ///     ActionType::Iam => { /* ... */ },
 ///     ActionType::Scp => { /* ... */ },
+///     ActionType::BlockService => { /* ... */ },
 ///     ActionType::Ssm => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -48,6 +49,8 @@ pub enum ActionType {
     #[allow(missing_docs)] // documentation missing in model
     Scp,
     #[allow(missing_docs)] // documentation missing in model
+    BlockService,
+    #[allow(missing_docs)] // documentation missing in model
     Ssm,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -58,6 +61,7 @@ impl ::std::convert::From<&str> for ActionType {
         match s {
             "APPLY_IAM_POLICY" => ActionType::Iam,
             "APPLY_SCP_POLICY" => ActionType::Scp,
+            "BLOCK_SERVICE" => ActionType::BlockService,
             "RUN_SSM_DOCUMENTS" => ActionType::Ssm,
             other => ActionType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -76,13 +80,14 @@ impl ActionType {
         match self {
             ActionType::Iam => "APPLY_IAM_POLICY",
             ActionType::Scp => "APPLY_SCP_POLICY",
+            ActionType::BlockService => "BLOCK_SERVICE",
             ActionType::Ssm => "RUN_SSM_DOCUMENTS",
             ActionType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "RUN_SSM_DOCUMENTS"]
+        &["APPLY_IAM_POLICY", "APPLY_SCP_POLICY", "BLOCK_SERVICE", "RUN_SSM_DOCUMENTS"]
     }
 }
 impl ::std::convert::AsRef<str> for ActionType {
@@ -107,6 +112,7 @@ impl ::std::fmt::Display for ActionType {
         match self {
             ActionType::Iam => write!(f, "APPLY_IAM_POLICY"),
             ActionType::Scp => write!(f, "APPLY_SCP_POLICY"),
+            ActionType::BlockService => write!(f, "BLOCK_SERVICE"),
             ActionType::Ssm => write!(f, "RUN_SSM_DOCUMENTS"),
             ActionType::Unknown(value) => write!(f, "{value}"),
         }

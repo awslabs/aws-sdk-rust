@@ -36,9 +36,14 @@ pub struct CertificateAuthority {
     /// <p>For information about security standard support in different Amazon Web Services Regions, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/data-protection.html#private-keys">Storage and security compliance of Amazon Web Services Private CA private keys</a>.</p>
     /// </note>
     pub key_storage_security_standard: ::std::option::Option<crate::types::KeyStorageSecurityStandard>,
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub usage_mode: ::std::option::Option<crate::types::CertificateAuthorityUsageMode>,
+    /// <p>Service-affiliation details for the CA. Present only when the CA is service-affiliated.</p>
+    pub service_affiliation: ::std::option::Option<crate::types::ServiceAffiliation>,
+    /// <p>The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.</p>
+    pub multi_region_configuration: ::std::option::Option<crate::types::MultiRegionConfiguration>,
 }
 impl CertificateAuthority {
     /// <p>Amazon Resource Name (ARN) for your private certificate authority (CA). The format is <code> <i>12345678-1234-1234-1234-123456789012</i> </code>.</p>
@@ -101,10 +106,19 @@ impl CertificateAuthority {
     pub fn key_storage_security_standard(&self) -> ::std::option::Option<&crate::types::KeyStorageSecurityStandard> {
         self.key_storage_security_standard.as_ref()
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn usage_mode(&self) -> ::std::option::Option<&crate::types::CertificateAuthorityUsageMode> {
         self.usage_mode.as_ref()
+    }
+    /// <p>Service-affiliation details for the CA. Present only when the CA is service-affiliated.</p>
+    pub fn service_affiliation(&self) -> ::std::option::Option<&crate::types::ServiceAffiliation> {
+        self.service_affiliation.as_ref()
+    }
+    /// <p>The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.</p>
+    pub fn multi_region_configuration(&self) -> ::std::option::Option<&crate::types::MultiRegionConfiguration> {
+        self.multi_region_configuration.as_ref()
     }
 }
 impl CertificateAuthority {
@@ -133,6 +147,8 @@ pub struct CertificateAuthorityBuilder {
     pub(crate) restorable_until: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) key_storage_security_standard: ::std::option::Option<crate::types::KeyStorageSecurityStandard>,
     pub(crate) usage_mode: ::std::option::Option<crate::types::CertificateAuthorityUsageMode>,
+    pub(crate) service_affiliation: ::std::option::Option<crate::types::ServiceAffiliation>,
+    pub(crate) multi_region_configuration: ::std::option::Option<crate::types::MultiRegionConfiguration>,
 }
 impl CertificateAuthorityBuilder {
     /// <p>Amazon Resource Name (ARN) for your private certificate authority (CA). The format is <code> <i>12345678-1234-1234-1234-123456789012</i> </code>.</p>
@@ -343,22 +359,53 @@ impl CertificateAuthorityBuilder {
     pub fn get_key_storage_security_standard(&self) -> &::std::option::Option<crate::types::KeyStorageSecurityStandard> {
         &self.key_storage_security_standard
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn usage_mode(mut self, input: crate::types::CertificateAuthorityUsageMode) -> Self {
         self.usage_mode = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn set_usage_mode(mut self, input: ::std::option::Option<crate::types::CertificateAuthorityUsageMode>) -> Self {
         self.usage_mode = input;
         self
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn get_usage_mode(&self) -> &::std::option::Option<crate::types::CertificateAuthorityUsageMode> {
         &self.usage_mode
+    }
+    /// <p>Service-affiliation details for the CA. Present only when the CA is service-affiliated.</p>
+    pub fn service_affiliation(mut self, input: crate::types::ServiceAffiliation) -> Self {
+        self.service_affiliation = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Service-affiliation details for the CA. Present only when the CA is service-affiliated.</p>
+    pub fn set_service_affiliation(mut self, input: ::std::option::Option<crate::types::ServiceAffiliation>) -> Self {
+        self.service_affiliation = input;
+        self
+    }
+    /// <p>Service-affiliation details for the CA. Present only when the CA is service-affiliated.</p>
+    pub fn get_service_affiliation(&self) -> &::std::option::Option<crate::types::ServiceAffiliation> {
+        &self.service_affiliation
+    }
+    /// <p>The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.</p>
+    pub fn multi_region_configuration(mut self, input: crate::types::MultiRegionConfiguration) -> Self {
+        self.multi_region_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.</p>
+    pub fn set_multi_region_configuration(mut self, input: ::std::option::Option<crate::types::MultiRegionConfiguration>) -> Self {
+        self.multi_region_configuration = input;
+        self
+    }
+    /// <p>The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.</p>
+    pub fn get_multi_region_configuration(&self) -> &::std::option::Option<crate::types::MultiRegionConfiguration> {
+        &self.multi_region_configuration
     }
     /// Consumes the builder and constructs a [`CertificateAuthority`](crate::types::CertificateAuthority).
     pub fn build(self) -> crate::types::CertificateAuthority {
@@ -378,6 +425,8 @@ impl CertificateAuthorityBuilder {
             restorable_until: self.restorable_until,
             key_storage_security_standard: self.key_storage_security_standard,
             usage_mode: self.usage_mode,
+            service_affiliation: self.service_affiliation,
+            multi_region_configuration: self.multi_region_configuration,
         }
     }
 }

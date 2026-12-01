@@ -131,6 +131,8 @@ mod get_access_key_info;
 
 mod get_caller_identity;
 
+mod get_certificate;
+
 mod get_delegated_access_token;
 
 mod get_federation_token;
@@ -139,4 +141,8 @@ mod get_scoped_credentials;
 
 mod get_session_token;
 
+mod get_trust_bundles;
+
 mod get_web_identity_token;
+
+mod issue_workload_identity_context;

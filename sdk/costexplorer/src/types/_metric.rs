@@ -16,6 +16,7 @@
 ///     Metric::BilledCost => { /* ... */ },
 ///     Metric::BlendedCost => { /* ... */ },
 ///     Metric::ContractedCost => { /* ... */ },
+///     Metric::EstimatedContractedCost => { /* ... */ },
 ///     Metric::ListCost => { /* ... */ },
 ///     Metric::NetAmortizedCost => { /* ... */ },
 ///     Metric::NetUnblendedCost => { /* ... */ },
@@ -61,6 +62,8 @@ pub enum Metric {
     #[allow(missing_docs)] // documentation missing in model
     ContractedCost,
     #[allow(missing_docs)] // documentation missing in model
+    EstimatedContractedCost,
+    #[allow(missing_docs)] // documentation missing in model
     ListCost,
     #[allow(missing_docs)] // documentation missing in model
     NetAmortizedCost,
@@ -87,6 +90,7 @@ impl ::std::convert::From<&str> for Metric {
             "BILLED_COST" => Metric::BilledCost,
             "BLENDED_COST" => Metric::BlendedCost,
             "CONTRACTED_COST" => Metric::ContractedCost,
+            "ESTIMATED_CONTRACTED_COST" => Metric::EstimatedContractedCost,
             "LIST_COST" => Metric::ListCost,
             "NET_AMORTIZED_COST" => Metric::NetAmortizedCost,
             "NET_UNBLENDED_COST" => Metric::NetUnblendedCost,
@@ -114,6 +118,7 @@ impl Metric {
             Metric::BilledCost => "BILLED_COST",
             Metric::BlendedCost => "BLENDED_COST",
             Metric::ContractedCost => "CONTRACTED_COST",
+            Metric::EstimatedContractedCost => "ESTIMATED_CONTRACTED_COST",
             Metric::ListCost => "LIST_COST",
             Metric::NetAmortizedCost => "NET_AMORTIZED_COST",
             Metric::NetUnblendedCost => "NET_UNBLENDED_COST",
@@ -132,6 +137,7 @@ impl Metric {
             "BILLED_COST",
             "BLENDED_COST",
             "CONTRACTED_COST",
+            "ESTIMATED_CONTRACTED_COST",
             "LIST_COST",
             "NET_AMORTIZED_COST",
             "NET_UNBLENDED_COST",
@@ -167,6 +173,7 @@ impl ::std::fmt::Display for Metric {
             Metric::BilledCost => write!(f, "BILLED_COST"),
             Metric::BlendedCost => write!(f, "BLENDED_COST"),
             Metric::ContractedCost => write!(f, "CONTRACTED_COST"),
+            Metric::EstimatedContractedCost => write!(f, "ESTIMATED_CONTRACTED_COST"),
             Metric::ListCost => write!(f, "LIST_COST"),
             Metric::NetAmortizedCost => write!(f, "NET_AMORTIZED_COST"),
             Metric::NetUnblendedCost => write!(f, "NET_UNBLENDED_COST"),

@@ -31,6 +31,9 @@ pub fn ser_issue_certificate_input_input(
     if let Some(var_8) = &input.idempotency_token {
         encoder.str("IdempotencyToken").str(var_8.as_str());
     }
+    if let Some(var_9) = &input.return_values {
+        encoder.str("ReturnValues").str(var_9.as_str());
+    }
     encoder.end();
     Ok(())
 }

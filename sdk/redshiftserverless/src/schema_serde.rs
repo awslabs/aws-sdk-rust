@@ -27,6 +27,10 @@ pub(crate) mod shape_create_reservation_input_input;
 
 pub(crate) mod shape_create_reservation_output_output;
 
+pub(crate) mod shape_create_role_association_input_input;
+
+pub(crate) mod shape_create_role_association_output_output;
+
 pub(crate) mod shape_create_scheduled_action_input_input;
 
 pub(crate) mod shape_create_scheduled_action_output_output;
@@ -65,6 +69,10 @@ pub(crate) mod shape_delete_resource_policy_input_input;
 
 pub(crate) mod shape_delete_resource_policy_output_output;
 
+pub(crate) mod shape_delete_role_association_input_input;
+
+pub(crate) mod shape_delete_role_association_output_output;
+
 pub(crate) mod shape_delete_scheduled_action_input_input;
 
 pub(crate) mod shape_delete_scheduled_action_output_output;
@@ -91,6 +99,10 @@ pub(crate) mod shape_endpoint;
 
 pub(crate) mod shape_endpoint_access;
 
+pub(crate) mod shape_express_configuration;
+
+pub(crate) mod shape_express_s3_table_publish_status;
+
 pub(crate) mod shape_get_credentials_input_input;
 
 pub(crate) mod shape_get_credentials_output_output;
@@ -102,6 +114,10 @@ pub(crate) mod shape_get_custom_domain_association_output_output;
 pub(crate) mod shape_get_endpoint_access_input_input;
 
 pub(crate) mod shape_get_endpoint_access_output_output;
+
+pub(crate) mod shape_get_express_configuration_input_input;
+
+pub(crate) mod shape_get_express_configuration_output_output;
 
 pub(crate) mod shape_get_identity_center_auth_token_input_input;
 
@@ -151,6 +167,10 @@ pub(crate) mod shape_get_workgroup_input_input;
 
 pub(crate) mod shape_get_workgroup_output_output;
 
+pub(crate) mod shape_iam_principal_input;
+
+pub(crate) mod shape_iam_principal_output;
+
 pub(crate) mod shape_identity_configuration;
 
 pub(crate) mod shape_identity_federation_setting;
@@ -191,6 +211,10 @@ pub(crate) mod shape_list_reservations_input_input;
 
 pub(crate) mod shape_list_reservations_output_output;
 
+pub(crate) mod shape_list_role_associations_input_input;
+
+pub(crate) mod shape_list_role_associations_output_output;
+
 pub(crate) mod shape_list_scheduled_actions_input_input;
 
 pub(crate) mod shape_list_scheduled_actions_output_output;
@@ -223,6 +247,10 @@ pub(crate) mod shape_list_workgroups_input_input;
 
 pub(crate) mod shape_list_workgroups_output_output;
 
+pub(crate) mod shape_logging_configuration;
+
+pub(crate) mod shape_logging_configuration_status;
+
 pub(crate) mod shape_managed_workgroup_list_item;
 
 pub(crate) mod shape_namespace;
@@ -230,6 +258,10 @@ pub(crate) mod shape_namespace;
 pub(crate) mod shape_network_interface;
 
 pub(crate) mod shape_performance_target;
+
+pub(crate) mod shape_principal_input;
+
+pub(crate) mod shape_principal_output;
 
 pub(crate) mod shape_put_resource_policy_input_input;
 
@@ -260,6 +292,8 @@ pub(crate) mod shape_restore_table_from_recovery_point_output_output;
 pub(crate) mod shape_restore_table_from_snapshot_input_input;
 
 pub(crate) mod shape_restore_table_from_snapshot_output_output;
+
+pub(crate) mod shape_role_association_entry;
 
 pub(crate) mod shape_s3_table_publish_status;
 
@@ -304,6 +338,10 @@ pub(crate) mod shape_update_custom_domain_association_output_output;
 pub(crate) mod shape_update_endpoint_access_input_input;
 
 pub(crate) mod shape_update_endpoint_access_output_output;
+
+pub(crate) mod shape_update_express_configuration_input_input;
+
+pub(crate) mod shape_update_express_configuration_output_output;
 
 pub(crate) mod shape_update_lakehouse_configuration_input_input;
 

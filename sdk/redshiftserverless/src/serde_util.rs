@@ -110,6 +110,18 @@ pub(crate) fn delete_workgroup_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_express_configuration_output_output_correct_errors(
+    mut builder: crate::operation::get_express_configuration::builders::GetExpressConfigurationOutputBuilder,
+) -> crate::operation::get_express_configuration::builders::GetExpressConfigurationOutputBuilder {
+    if builder.express_configuration.is_none() {
+        builder.express_configuration = {
+            let builder = crate::types::builders::ExpressConfigurationBuilder::default();
+            Some(builder.build())
+        }
+    }
+    builder
+}
+
 pub(crate) fn dry_run_exception_correct_errors(
     mut builder: crate::types::error::builders::DryRunExceptionBuilder,
 ) -> crate::types::error::builders::DryRunExceptionBuilder {
@@ -212,6 +224,15 @@ pub(crate) fn list_reservations_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_role_associations_output_output_correct_errors(
+    mut builder: crate::operation::list_role_associations::builders::ListRoleAssociationsOutputBuilder,
+) -> crate::operation::list_role_associations::builders::ListRoleAssociationsOutputBuilder {
+    if builder.role_associations.is_none() {
+        builder.role_associations = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_snapshot_copy_configurations_output_output_correct_errors(
     mut builder: crate::operation::list_snapshot_copy_configurations::builders::ListSnapshotCopyConfigurationsOutputBuilder,
 ) -> crate::operation::list_snapshot_copy_configurations::builders::ListSnapshotCopyConfigurationsOutputBuilder {
@@ -226,6 +247,18 @@ pub(crate) fn list_workgroups_output_output_correct_errors(
 ) -> crate::operation::list_workgroups::builders::ListWorkgroupsOutputBuilder {
     if builder.workgroups.is_none() {
         builder.workgroups = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn update_express_configuration_output_output_correct_errors(
+    mut builder: crate::operation::update_express_configuration::builders::UpdateExpressConfigurationOutputBuilder,
+) -> crate::operation::update_express_configuration::builders::UpdateExpressConfigurationOutputBuilder {
+    if builder.express_configuration.is_none() {
+        builder.express_configuration = {
+            let builder = crate::types::builders::ExpressConfigurationBuilder::default();
+            Some(builder.build())
+        }
     }
     builder
 }

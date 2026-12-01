@@ -164,4 +164,23 @@ impl DescribeBudgetNotificationsForAccountFluentBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_next_token()
     }
+    ///
+    /// Appends an item to `Metrics`.
+    ///
+    /// To override the contents of this collection use [`set_metrics`](Self::set_metrics).
+    ///
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+    pub fn metrics(mut self, input: crate::types::Metric) -> Self {
+        self.inner = self.inner.metrics(input);
+        self
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+    pub fn set_metrics(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>) -> Self {
+        self.inner = self.inner.set_metrics(input);
+        self
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+    pub fn get_metrics(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Metric>> {
+        self.inner.get_metrics()
+    }
 }

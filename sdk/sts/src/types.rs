@@ -13,19 +13,31 @@ pub use crate::types::_scoped_session::ScopedSession;
 
 pub use crate::types::_web_identity_token_subject_mode_type::WebIdentityTokenSubjectModeType;
 
-pub use crate::types::_tag::Tag;
+pub use crate::types::_web_identity_token_type_type::WebIdentityTokenTypeType;
 
 pub use crate::types::_provided_context::ProvidedContext;
+
+pub use crate::types::_invalid_attestation_document_reason::InvalidAttestationDocumentReason;
+
+pub use crate::types::_invalid_workload_identity_configuration_reason::InvalidWorkloadIdentityConfigurationReason;
+
+pub use crate::types::_tag::Tag;
 
 pub use crate::types::_origin_identity::OriginIdentity;
 
 pub use crate::types::_transaction_context::TransactionContext;
+
+pub use crate::types::_trust_bundle_entry::TrustBundleEntry;
 
 mod _assumed_role_user;
 
 mod _credentials;
 
 mod _federated_user;
+
+mod _invalid_attestation_document_reason;
+
+mod _invalid_workload_identity_configuration_reason;
 
 mod _origin_identity;
 
@@ -39,9 +51,13 @@ mod _tag;
 
 mod _transaction_context;
 
+mod _trust_bundle_entry;
+
 mod _trusted_identity_propagation_context;
 
 mod _web_identity_token_subject_mode_type;
+
+mod _web_identity_token_type_type;
 
 /// Builders
 pub mod builders;

@@ -32,8 +32,12 @@ pub struct RegistryRecordSummary {
     pub created_by: ::std::option::Option<::std::string::String>,
     /// <p>The condensed provenance lineage for the registry record. Each entry contains the source relation, source identifier, and source type of an auto-detection lineage entry. Populated for records created by auto-detection.</p>
     pub provenance_summary_list: ::std::option::Option<::std::vec::Vec<crate::types::ProvenanceSummary>>,
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub publisher_association: ::std::option::Option<crate::types::RegistryRecordPublisherAssociation>,
     /// <p>Indicates whether this record's custom metadata conforms to the registry's current schema.</p>
     pub custom_metadata_schema_compliance_status: ::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus>,
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub quarantine_status: ::std::option::Option<crate::types::QuarantineStatus>,
 }
 impl RegistryRecordSummary {
     /// <p>The Amazon Resource Name (ARN) of the parent registry that owns the record.</p>
@@ -99,9 +103,17 @@ impl RegistryRecordSummary {
     pub fn provenance_summary_list(&self) -> &[crate::types::ProvenanceSummary] {
         self.provenance_summary_list.as_deref().unwrap_or_default()
     }
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub fn publisher_association(&self) -> ::std::option::Option<&crate::types::RegistryRecordPublisherAssociation> {
+        self.publisher_association.as_ref()
+    }
     /// <p>Indicates whether this record's custom metadata conforms to the registry's current schema.</p>
     pub fn custom_metadata_schema_compliance_status(&self) -> ::std::option::Option<&crate::types::CustomMetadataSchemaComplianceStatus> {
         self.custom_metadata_schema_compliance_status.as_ref()
+    }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn quarantine_status(&self) -> ::std::option::Option<&crate::types::QuarantineStatus> {
+        self.quarantine_status.as_ref()
     }
 }
 impl ::std::fmt::Debug for RegistryRecordSummary {
@@ -121,7 +133,9 @@ impl ::std::fmt::Debug for RegistryRecordSummary {
         formatter.field("created_by_auto_detection", &self.created_by_auto_detection);
         formatter.field("created_by", &self.created_by);
         formatter.field("provenance_summary_list", &self.provenance_summary_list);
+        formatter.field("publisher_association", &self.publisher_association);
         formatter.field("custom_metadata_schema_compliance_status", &self.custom_metadata_schema_compliance_status);
+        formatter.field("quarantine_status", &self.quarantine_status);
         formatter.finish()
     }
 }
@@ -150,7 +164,9 @@ pub struct RegistryRecordSummaryBuilder {
     pub(crate) created_by_auto_detection: ::std::option::Option<bool>,
     pub(crate) created_by: ::std::option::Option<::std::string::String>,
     pub(crate) provenance_summary_list: ::std::option::Option<::std::vec::Vec<crate::types::ProvenanceSummary>>,
+    pub(crate) publisher_association: ::std::option::Option<crate::types::RegistryRecordPublisherAssociation>,
     pub(crate) custom_metadata_schema_compliance_status: ::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus>,
+    pub(crate) quarantine_status: ::std::option::Option<crate::types::QuarantineStatus>,
 }
 impl RegistryRecordSummaryBuilder {
     /// <p>The Amazon Resource Name (ARN) of the parent registry that owns the record.</p>
@@ -364,6 +380,20 @@ impl RegistryRecordSummaryBuilder {
     pub fn get_provenance_summary_list(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ProvenanceSummary>> {
         &self.provenance_summary_list
     }
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub fn publisher_association(mut self, input: crate::types::RegistryRecordPublisherAssociation) -> Self {
+        self.publisher_association = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub fn set_publisher_association(mut self, input: ::std::option::Option<crate::types::RegistryRecordPublisherAssociation>) -> Self {
+        self.publisher_association = input;
+        self
+    }
+    /// <p>The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.</p>
+    pub fn get_publisher_association(&self) -> &::std::option::Option<crate::types::RegistryRecordPublisherAssociation> {
+        &self.publisher_association
+    }
     /// <p>Indicates whether this record's custom metadata conforms to the registry's current schema.</p>
     pub fn custom_metadata_schema_compliance_status(mut self, input: crate::types::CustomMetadataSchemaComplianceStatus) -> Self {
         self.custom_metadata_schema_compliance_status = ::std::option::Option::Some(input);
@@ -380,6 +410,20 @@ impl RegistryRecordSummaryBuilder {
     /// <p>Indicates whether this record's custom metadata conforms to the registry's current schema.</p>
     pub fn get_custom_metadata_schema_compliance_status(&self) -> &::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus> {
         &self.custom_metadata_schema_compliance_status
+    }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn quarantine_status(mut self, input: crate::types::QuarantineStatus) -> Self {
+        self.quarantine_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn set_quarantine_status(mut self, input: ::std::option::Option<crate::types::QuarantineStatus>) -> Self {
+        self.quarantine_status = input;
+        self
+    }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn get_quarantine_status(&self) -> &::std::option::Option<crate::types::QuarantineStatus> {
+        &self.quarantine_status
     }
     /// Consumes the builder and constructs a [`RegistryRecordSummary`](crate::types::RegistryRecordSummary).
     /// This method will fail if any of the following fields are not set:
@@ -453,7 +497,9 @@ impl RegistryRecordSummaryBuilder {
             created_by_auto_detection: self.created_by_auto_detection,
             created_by: self.created_by,
             provenance_summary_list: self.provenance_summary_list,
+            publisher_association: self.publisher_association,
             custom_metadata_schema_compliance_status: self.custom_metadata_schema_compliance_status,
+            quarantine_status: self.quarantine_status,
         })
     }
 }
@@ -474,7 +520,9 @@ impl ::std::fmt::Debug for RegistryRecordSummaryBuilder {
         formatter.field("created_by_auto_detection", &self.created_by_auto_detection);
         formatter.field("created_by", &self.created_by);
         formatter.field("provenance_summary_list", &self.provenance_summary_list);
+        formatter.field("publisher_association", &self.publisher_association);
         formatter.field("custom_metadata_schema_compliance_status", &self.custom_metadata_schema_compliance_status);
+        formatter.field("quarantine_status", &self.quarantine_status);
         formatter.finish()
     }
 }

@@ -196,11 +196,6 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for UpdatePublish
                 captured.insert("recordArn", value);
             }
         }
-        if requested.should_capture("approvalStatusReason") {
-            if let ::std::option::Option::Some(value) = input.approval_status_reason.as_deref() {
-                captured.insert("approvalStatusReason", value);
-            }
-        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

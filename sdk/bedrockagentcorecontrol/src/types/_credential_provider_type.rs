@@ -16,6 +16,7 @@
 ///     CredentialProviderType::CallerIamCredentials => { /* ... */ },
 ///     CredentialProviderType::GatewayIamRole => { /* ... */ },
 ///     CredentialProviderType::JwtPassthrough => { /* ... */ },
+///     CredentialProviderType::JwtSvid => { /* ... */ },
 ///     CredentialProviderType::Oauth => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -54,6 +55,8 @@ pub enum CredentialProviderType {
     #[allow(missing_docs)] // documentation missing in model
     JwtPassthrough,
     #[allow(missing_docs)] // documentation missing in model
+    JwtSvid,
+    #[allow(missing_docs)] // documentation missing in model
     Oauth,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -66,6 +69,7 @@ impl ::std::convert::From<&str> for CredentialProviderType {
             "CALLER_IAM_CREDENTIALS" => CredentialProviderType::CallerIamCredentials,
             "GATEWAY_IAM_ROLE" => CredentialProviderType::GatewayIamRole,
             "JWT_PASSTHROUGH" => CredentialProviderType::JwtPassthrough,
+            "JWT_SVID" => CredentialProviderType::JwtSvid,
             "OAUTH" => CredentialProviderType::Oauth,
             other => CredentialProviderType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -86,13 +90,21 @@ impl CredentialProviderType {
             CredentialProviderType::CallerIamCredentials => "CALLER_IAM_CREDENTIALS",
             CredentialProviderType::GatewayIamRole => "GATEWAY_IAM_ROLE",
             CredentialProviderType::JwtPassthrough => "JWT_PASSTHROUGH",
+            CredentialProviderType::JwtSvid => "JWT_SVID",
             CredentialProviderType::Oauth => "OAUTH",
             CredentialProviderType::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["API_KEY", "CALLER_IAM_CREDENTIALS", "GATEWAY_IAM_ROLE", "JWT_PASSTHROUGH", "OAUTH"]
+        &[
+            "API_KEY",
+            "CALLER_IAM_CREDENTIALS",
+            "GATEWAY_IAM_ROLE",
+            "JWT_PASSTHROUGH",
+            "JWT_SVID",
+            "OAUTH",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for CredentialProviderType {
@@ -119,6 +131,7 @@ impl ::std::fmt::Display for CredentialProviderType {
             CredentialProviderType::CallerIamCredentials => write!(f, "CALLER_IAM_CREDENTIALS"),
             CredentialProviderType::GatewayIamRole => write!(f, "GATEWAY_IAM_ROLE"),
             CredentialProviderType::JwtPassthrough => write!(f, "JWT_PASSTHROUGH"),
+            CredentialProviderType::JwtSvid => write!(f, "JWT_SVID"),
             CredentialProviderType::Oauth => write!(f, "OAUTH"),
             CredentialProviderType::Unknown(value) => write!(f, "{value}"),
         }

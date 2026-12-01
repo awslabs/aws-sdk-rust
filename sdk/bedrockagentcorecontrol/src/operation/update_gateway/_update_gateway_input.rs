@@ -39,6 +39,8 @@ pub struct UpdateGatewayInput {
     pub waf_configuration: ::std::option::Option<crate::types::WafConfiguration>,
     /// <p>The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
     pub domain_override: ::std::option::Option<crate::types::DomainOverride>,
+    /// <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl UpdateGatewayInput {
     /// <p>The identifier of the gateway to update.</p>
@@ -109,6 +111,10 @@ impl UpdateGatewayInput {
     pub fn domain_override(&self) -> ::std::option::Option<&crate::types::DomainOverride> {
         self.domain_override.as_ref()
     }
+    /// <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn workload_identity_template_arn(&self) -> ::std::option::Option<&str> {
+        self.workload_identity_template_arn.as_deref()
+    }
 }
 impl ::std::fmt::Debug for UpdateGatewayInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -128,6 +134,7 @@ impl ::std::fmt::Debug for UpdateGatewayInput {
         formatter.field("exception_level", &self.exception_level);
         formatter.field("waf_configuration", &self.waf_configuration);
         formatter.field("domain_override", &self.domain_override);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }
@@ -157,6 +164,7 @@ pub struct UpdateGatewayInputBuilder {
     pub(crate) exception_level: ::std::option::Option<crate::types::ExceptionLevel>,
     pub(crate) waf_configuration: ::std::option::Option<crate::types::WafConfiguration>,
     pub(crate) domain_override: ::std::option::Option<crate::types::DomainOverride>,
+    pub(crate) workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl UpdateGatewayInputBuilder {
     /// <p>The identifier of the gateway to update.</p>
@@ -400,6 +408,20 @@ impl UpdateGatewayInputBuilder {
     pub fn get_domain_override(&self) -> &::std::option::Option<crate::types::DomainOverride> {
         &self.domain_override
     }
+    /// <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = input;
+        self
+    }
+    /// <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.workload_identity_template_arn
+    }
     /// Consumes the builder and constructs a [`UpdateGatewayInput`](crate::operation::update_gateway::UpdateGatewayInput).
     pub fn build(
         self,
@@ -420,6 +442,7 @@ impl UpdateGatewayInputBuilder {
             exception_level: self.exception_level,
             waf_configuration: self.waf_configuration,
             domain_override: self.domain_override,
+            workload_identity_template_arn: self.workload_identity_template_arn,
         })
     }
 }
@@ -441,6 +464,7 @@ impl ::std::fmt::Debug for UpdateGatewayInputBuilder {
         formatter.field("exception_level", &self.exception_level);
         formatter.field("waf_configuration", &self.waf_configuration);
         formatter.field("domain_override", &self.domain_override);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }

@@ -9,4 +9,6 @@ pub use crate::types::error::_resource_not_found_exception::ResourceNotFoundExce
 
 pub use crate::types::error::_metadata_exception::MetadataExceptionBuilder;
 
+pub use crate::types::error::_range_not_satisfiable_exception::RangeNotSatisfiableExceptionBuilder;
+
 pub use crate::types::error::_session_already_exists_exception::SessionAlreadyExistsExceptionBuilder;

@@ -6,6 +6,10 @@ pub struct IssueCertificateOutput {
     /// <p>The Amazon Resource Name (ARN) of the issued certificate and the certificate serial number. This is of the form:</p>
     /// <p><code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i>/certificate/<i>286535153982981100925020015808220737245</i> </code></p>
     pub certificate_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The base64 PEM-encoded issued certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub certificate: ::std::option::Option<::std::string::String>,
+    /// <p>The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub certificate_chain: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl IssueCertificateOutput {
@@ -13,6 +17,14 @@ impl IssueCertificateOutput {
     /// <p><code>arn:aws:acm-pca:<i>region</i>:<i>account</i>:certificate-authority/<i>12345678-1234-1234-1234-123456789012</i>/certificate/<i>286535153982981100925020015808220737245</i> </code></p>
     pub fn certificate_arn(&self) -> ::std::option::Option<&str> {
         self.certificate_arn.as_deref()
+    }
+    /// <p>The base64 PEM-encoded issued certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub fn certificate(&self) -> ::std::option::Option<&str> {
+        self.certificate.as_deref()
+    }
+    /// <p>The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub fn certificate_chain(&self) -> ::std::option::Option<&str> {
+        self.certificate_chain.as_deref()
     }
 }
 impl ::aws_types::request_id::RequestId for IssueCertificateOutput {
@@ -32,6 +44,8 @@ impl IssueCertificateOutput {
 #[non_exhaustive]
 pub struct IssueCertificateOutputBuilder {
     pub(crate) certificate_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) certificate: ::std::option::Option<::std::string::String>,
+    pub(crate) certificate_chain: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl IssueCertificateOutputBuilder {
@@ -52,6 +66,34 @@ impl IssueCertificateOutputBuilder {
     pub fn get_certificate_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.certificate_arn
     }
+    /// <p>The base64 PEM-encoded issued certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub fn certificate(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.certificate = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The base64 PEM-encoded issued certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub fn set_certificate(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.certificate = input;
+        self
+    }
+    /// <p>The base64 PEM-encoded issued certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub fn get_certificate(&self) -> &::std::option::Option<::std::string::String> {
+        &self.certificate
+    }
+    /// <p>The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub fn certificate_chain(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.certificate_chain = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub fn set_certificate_chain(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.certificate_chain = input;
+        self
+    }
+    /// <p>The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the <code>ReturnValues</code> parameter is <code>CERTIFICATE</code>.</p>
+    pub fn get_certificate_chain(&self) -> &::std::option::Option<::std::string::String> {
+        &self.certificate_chain
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -65,6 +107,8 @@ impl IssueCertificateOutputBuilder {
     pub fn build(self) -> crate::operation::issue_certificate::IssueCertificateOutput {
         crate::operation::issue_certificate::IssueCertificateOutput {
             certificate_arn: self.certificate_arn,
+            certificate: self.certificate,
+            certificate_chain: self.certificate_chain,
             _request_id: self._request_id,
         }
     }

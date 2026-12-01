@@ -24,6 +24,8 @@ pub struct QueryExecutionStatistics {
     pub result_reuse_information: ::std::option::Option<crate::types::ResultReuseInformation>,
     /// <p>The number of Data Processing Units (DPUs) that Athena used to run the query.</p>
     pub dpu_count: ::std::option::Option<f64>,
+    /// <p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).</p>
+    pub dpu_consumed_in_millis: ::std::option::Option<i64>,
 }
 impl QueryExecutionStatistics {
     /// <p>The number of milliseconds that the query took to execute.</p>
@@ -66,6 +68,10 @@ impl QueryExecutionStatistics {
     pub fn dpu_count(&self) -> ::std::option::Option<f64> {
         self.dpu_count
     }
+    /// <p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).</p>
+    pub fn dpu_consumed_in_millis(&self) -> ::std::option::Option<i64> {
+        self.dpu_consumed_in_millis
+    }
 }
 impl QueryExecutionStatistics {
     /// Creates a new builder-style object to manufacture [`QueryExecutionStatistics`](crate::types::QueryExecutionStatistics).
@@ -88,6 +94,7 @@ pub struct QueryExecutionStatisticsBuilder {
     pub(crate) service_processing_time_in_millis: ::std::option::Option<i64>,
     pub(crate) result_reuse_information: ::std::option::Option<crate::types::ResultReuseInformation>,
     pub(crate) dpu_count: ::std::option::Option<f64>,
+    pub(crate) dpu_consumed_in_millis: ::std::option::Option<i64>,
 }
 impl QueryExecutionStatisticsBuilder {
     /// <p>The number of milliseconds that the query took to execute.</p>
@@ -230,6 +237,20 @@ impl QueryExecutionStatisticsBuilder {
     pub fn get_dpu_count(&self) -> &::std::option::Option<f64> {
         &self.dpu_count
     }
+    /// <p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).</p>
+    pub fn dpu_consumed_in_millis(mut self, input: i64) -> Self {
+        self.dpu_consumed_in_millis = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).</p>
+    pub fn set_dpu_consumed_in_millis(mut self, input: ::std::option::Option<i64>) -> Self {
+        self.dpu_consumed_in_millis = input;
+        self
+    }
+    /// <p>The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).</p>
+    pub fn get_dpu_consumed_in_millis(&self) -> &::std::option::Option<i64> {
+        &self.dpu_consumed_in_millis
+    }
     /// Consumes the builder and constructs a [`QueryExecutionStatistics`](crate::types::QueryExecutionStatistics).
     pub fn build(self) -> crate::types::QueryExecutionStatistics {
         crate::types::QueryExecutionStatistics {
@@ -243,6 +264,7 @@ impl QueryExecutionStatisticsBuilder {
             service_processing_time_in_millis: self.service_processing_time_in_millis,
             result_reuse_information: self.result_reuse_information,
             dpu_count: self.dpu_count,
+            dpu_consumed_in_millis: self.dpu_consumed_in_millis,
         }
     }
 }

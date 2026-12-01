@@ -17,6 +17,7 @@
 ///     TimeUnit::Daily => { /* ... */ },
 ///     TimeUnit::Monthly => { /* ... */ },
 ///     TimeUnit::Quarterly => { /* ... */ },
+///     TimeUnit::Weekly => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -55,6 +56,8 @@ pub enum TimeUnit {
     Monthly,
     #[allow(missing_docs)] // documentation missing in model
     Quarterly,
+    #[allow(missing_docs)] // documentation missing in model
+    Weekly,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -67,6 +70,7 @@ impl ::std::convert::From<&str> for TimeUnit {
             "DAILY" => TimeUnit::Daily,
             "MONTHLY" => TimeUnit::Monthly,
             "QUARTERLY" => TimeUnit::Quarterly,
+            "WEEKLY" => TimeUnit::Weekly,
             other => TimeUnit::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -87,12 +91,13 @@ impl TimeUnit {
             TimeUnit::Daily => "DAILY",
             TimeUnit::Monthly => "MONTHLY",
             TimeUnit::Quarterly => "QUARTERLY",
+            TimeUnit::Weekly => "WEEKLY",
             TimeUnit::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ANNUALLY", "CUSTOM", "DAILY", "MONTHLY", "QUARTERLY"]
+        &["ANNUALLY", "CUSTOM", "DAILY", "MONTHLY", "QUARTERLY", "WEEKLY"]
     }
 }
 impl ::std::convert::AsRef<str> for TimeUnit {
@@ -120,6 +125,7 @@ impl ::std::fmt::Display for TimeUnit {
             TimeUnit::Daily => write!(f, "DAILY"),
             TimeUnit::Monthly => write!(f, "MONTHLY"),
             TimeUnit::Quarterly => write!(f, "QUARTERLY"),
+            TimeUnit::Weekly => write!(f, "WEEKLY"),
             TimeUnit::Unknown(value) => write!(f, "{value}"),
         }
     }

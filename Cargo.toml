@@ -1,9 +1,9 @@
 [workspace]
 resolver = "2"
 exclude = [
-    "tests/webassembly-wstd",
-    "tests/no-default-features",
     "tests/webassembly-no-os",
+    "tests/no-default-features",
+    "tests/webassembly-wstd",
     "tests/telemetry"
 ]
 members = [
@@ -46,6 +46,7 @@ members = [
     "sdk/arcregionswitch",
     "sdk/arczonalshift",
     "sdk/artifact",
+    "sdk/assurance",
     "sdk/athena",
     "sdk/auditmanager",
     "sdk/autoscaling",
@@ -156,6 +157,7 @@ members = [
     "sdk/connecthealth",
     "sdk/connectparticipant",
     "sdk/connectscheduling",
+    "sdk/context",
     "sdk/continuum",
     "sdk/controlcatalog",
     "sdk/controltower",

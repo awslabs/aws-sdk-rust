@@ -22,6 +22,8 @@ pub struct CreateRegistryInput {
     pub custom_metadata_schema_configuration: ::std::option::Option<crate::types::CustomMetadataSchemaConfiguration>,
     /// <p>The optional auto-detection configuration for the registry. When provided, the registry is automatically populated with resources discovered according to the configuration. Omit this field for registries whose records are managed exclusively through the Agent Registry Control API.</p>
     pub auto_detection_configuration: ::std::option::Option<crate::types::AutoDetectionConfiguration>,
+    /// <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+    pub record_visibility_configuration: ::std::option::Option<::std::string::String>,
 }
 impl CreateRegistryInput {
     /// <p>The name of the registry</p>
@@ -60,6 +62,10 @@ impl CreateRegistryInput {
     pub fn auto_detection_configuration(&self) -> ::std::option::Option<&crate::types::AutoDetectionConfiguration> {
         self.auto_detection_configuration.as_ref()
     }
+    /// <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+    pub fn record_visibility_configuration(&self) -> ::std::option::Option<&str> {
+        self.record_visibility_configuration.as_deref()
+    }
 }
 impl ::std::fmt::Debug for CreateRegistryInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -73,6 +79,7 @@ impl ::std::fmt::Debug for CreateRegistryInput {
         formatter.field("approval_configuration", &self.approval_configuration);
         formatter.field("custom_metadata_schema_configuration", &"*** Sensitive Data Redacted ***");
         formatter.field("auto_detection_configuration", &self.auto_detection_configuration);
+        formatter.field("record_visibility_configuration", &"*** Sensitive Data Redacted ***");
         formatter.finish()
     }
 }
@@ -96,6 +103,7 @@ pub struct CreateRegistryInputBuilder {
     pub(crate) approval_configuration: ::std::option::Option<crate::types::ApprovalConfiguration>,
     pub(crate) custom_metadata_schema_configuration: ::std::option::Option<crate::types::CustomMetadataSchemaConfiguration>,
     pub(crate) auto_detection_configuration: ::std::option::Option<crate::types::AutoDetectionConfiguration>,
+    pub(crate) record_visibility_configuration: ::std::option::Option<::std::string::String>,
 }
 impl CreateRegistryInputBuilder {
     /// <p>The name of the registry</p>
@@ -231,6 +239,20 @@ impl CreateRegistryInputBuilder {
     pub fn get_auto_detection_configuration(&self) -> &::std::option::Option<crate::types::AutoDetectionConfiguration> {
         &self.auto_detection_configuration
     }
+    /// <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+    pub fn record_visibility_configuration(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.record_visibility_configuration = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+    pub fn set_record_visibility_configuration(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.record_visibility_configuration = input;
+        self
+    }
+    /// <p>The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on <code>registry/*</code>.</p>
+    pub fn get_record_visibility_configuration(&self) -> &::std::option::Option<::std::string::String> {
+        &self.record_visibility_configuration
+    }
     /// Consumes the builder and constructs a [`CreateRegistryInput`](crate::operation::create_registry::CreateRegistryInput).
     pub fn build(
         self,
@@ -245,6 +267,7 @@ impl CreateRegistryInputBuilder {
             approval_configuration: self.approval_configuration,
             custom_metadata_schema_configuration: self.custom_metadata_schema_configuration,
             auto_detection_configuration: self.auto_detection_configuration,
+            record_visibility_configuration: self.record_visibility_configuration,
         })
     }
 }
@@ -260,6 +283,7 @@ impl ::std::fmt::Debug for CreateRegistryInputBuilder {
         formatter.field("approval_configuration", &self.approval_configuration);
         formatter.field("custom_metadata_schema_configuration", &"*** Sensitive Data Redacted ***");
         formatter.field("auto_detection_configuration", &self.auto_detection_configuration);
+        formatter.field("record_visibility_configuration", &"*** Sensitive Data Redacted ***");
         formatter.finish()
     }
 }

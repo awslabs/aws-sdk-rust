@@ -39,5 +39,11 @@ pub fn ser_update_registry_input_input(
     if let Some(var_11) = &input.name {
         object.key("name").string(var_11.as_str());
     }
+    if let Some(var_12) = &input.record_visibility_configuration {
+        #[allow(unused_mut)]
+        let mut object_13 = object.key("recordVisibilityConfiguration").start_object();
+        crate::protocol_serde::shape_record_visibility_configuration_update::ser_record_visibility_configuration_update(&mut object_13, var_12)?;
+        object_13.finish();
+    }
     Ok(())
 }

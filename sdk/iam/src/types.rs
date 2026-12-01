@@ -25,6 +25,24 @@ pub use crate::types::_user::User;
 
 pub use crate::types::_virtual_mfa_device::VirtualMfaDevice;
 
+pub use crate::types::_workload_identity_provider_scheme_type::WorkloadIdentityProviderSchemeType;
+
+pub use crate::types::_workload_identity_provider_scope_type::WorkloadIdentityProviderScopeType;
+
+pub use crate::types::_workload_identity_outbound_signers::WorkloadIdentityOutboundSigners;
+
+pub use crate::types::_workload_identity_outbound_signer_configuration::WorkloadIdentityOutboundSignerConfiguration;
+
+pub use crate::types::_workload_identity_resource_scope_type::WorkloadIdentityResourceScopeType;
+
+pub use crate::types::_workload_identity_template_definition_type::WorkloadIdentityTemplateDefinitionType;
+
+pub use crate::types::_workload_identity_outbound_signer_deletion_status_type::WorkloadIdentityOutboundSignerDeletionStatusType;
+
+pub use crate::types::_workload_identity_template_deletion_status_type::WorkloadIdentityTemplateDeletionStatusType;
+
+pub use crate::types::_workload_identity_outbound_signer_type_type::WorkloadIdentityOutboundSignerTypeType;
+
 pub use crate::types::_report_state_type::ReportStateType;
 
 pub use crate::types::_access_advisor_usage_granularity_type::AccessAdvisorUsageGranularityType;
@@ -87,6 +105,8 @@ pub use crate::types::_source_role_template::SourceRoleTemplate;
 
 pub use crate::types::_tag::Tag;
 
+pub use crate::types::_workload_identity_private_ca::WorkloadIdentityPrivateCa;
+
 pub use crate::types::_feature_type::FeatureType;
 
 pub use crate::types::_user_detail::UserDetail;
@@ -135,6 +155,12 @@ pub use crate::types::_service_specific_credential_metadata::ServiceSpecificCred
 
 pub use crate::types::_ssh_public_key_metadata::SshPublicKeyMetadata;
 
+pub use crate::types::_workload_identity_outbound_signer_summary::WorkloadIdentityOutboundSignerSummary;
+
+pub use crate::types::_workload_identity_provider_list_entry::WorkloadIdentityProviderListEntry;
+
+pub use crate::types::_workload_identity_template_summary::WorkloadIdentityTemplateSummary;
+
 pub use crate::types::_ordered_organization_policy_type::OrderedOrganizationPolicyType;
 
 pub use crate::types::_context_entry::ContextEntry;
@@ -149,6 +175,12 @@ pub use crate::types::_policy_parameter::PolicyParameter;
 
 pub use crate::types::_context_provider_key_definition::ContextProviderKeyDefinition;
 
+pub use crate::types::_workload_identity_x509_outbound_signer_detail::WorkloadIdentityX509OutboundSignerDetail;
+
+pub use crate::types::_workload_identity_jwt_outbound_signer_detail::WorkloadIdentityJwtOutboundSignerDetail;
+
+pub use crate::types::_workload_identity_replacement_value_entry::WorkloadIdentityReplacementValueEntry;
+
 pub use crate::types::_inline_policy::InlinePolicy;
 
 pub use crate::types::_parameter_definition::ParameterDefinition;
@@ -158,6 +190,10 @@ pub use crate::types::_tag_template::TagTemplate;
 pub use crate::types::_entity_info::EntityInfo;
 
 pub use crate::types::_role_usage_type::RoleUsageType;
+
+pub use crate::types::_workload_identity_outbound_signer_detail_configuration::WorkloadIdentityOutboundSignerDetailConfiguration;
+
+pub use crate::types::_workload_identity_outbound_signer_status_type::WorkloadIdentityOutboundSignerStatusType;
 
 pub use crate::types::_context_key_type_enum::ContextKeyTypeEnum;
 
@@ -172,6 +208,8 @@ pub use crate::types::_policy_identifier_policy_type::PolicyIdentifierPolicyType
 pub use crate::types::_inline_policy_identifier_type::InlinePolicyIdentifierType;
 
 pub use crate::types::_policy_parameter_type_enum::PolicyParameterTypeEnum;
+
+pub use crate::types::_workload_identity_jwt_signer_configuration::WorkloadIdentityJwtSignerConfiguration;
 
 pub use crate::types::_policy_detail::PolicyDetail;
 
@@ -390,6 +428,44 @@ mod _user;
 mod _user_detail;
 
 mod _virtual_mfa_device;
+
+mod _workload_identity_jwt_outbound_signer_detail;
+
+mod _workload_identity_jwt_signer_configuration;
+
+mod _workload_identity_outbound_signer_configuration;
+
+mod _workload_identity_outbound_signer_deletion_status_type;
+
+mod _workload_identity_outbound_signer_detail_configuration;
+
+mod _workload_identity_outbound_signer_status_type;
+
+mod _workload_identity_outbound_signer_summary;
+
+mod _workload_identity_outbound_signer_type_type;
+
+mod _workload_identity_outbound_signers;
+
+mod _workload_identity_private_ca;
+
+mod _workload_identity_provider_list_entry;
+
+mod _workload_identity_provider_scheme_type;
+
+mod _workload_identity_provider_scope_type;
+
+mod _workload_identity_replacement_value_entry;
+
+mod _workload_identity_resource_scope_type;
+
+mod _workload_identity_template_definition_type;
+
+mod _workload_identity_template_deletion_status_type;
+
+mod _workload_identity_template_summary;
+
+mod _workload_identity_x509_outbound_signer_detail;
 
 /// Builders
 pub mod builders;

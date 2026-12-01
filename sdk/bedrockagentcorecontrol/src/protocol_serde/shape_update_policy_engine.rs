@@ -81,6 +81,24 @@ pub fn de_update_policy_engine_http_error(
             }
             tmp
         }),
+        "ServiceQuotaExceededException" => crate::operation::update_policy_engine::UpdatePolicyEngineError::ServiceQuotaExceededException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::ServiceQuotaExceededExceptionBuilder::default();
+                output = crate::protocol_serde::shape_service_quota_exceeded_exception::de_service_quota_exceeded_exception_json_err(
+                    _response_body,
+                    output,
+                )
+                .map_err(crate::operation::update_policy_engine::UpdatePolicyEngineError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
         "ThrottlingException" => crate::operation::update_policy_engine::UpdatePolicyEngineError::ThrottlingException({
             #[allow(unused_mut)]
             let mut tmp = {
@@ -201,6 +219,15 @@ pub(crate) fn de_update_policy_engine(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
                             .map(|s| s.to_unescaped().map(|u| u.into_owned()))
                             .transpose()?,
+                    );
+                }
+                "policyInformationProviderConfiguration" => {
+                    builder = builder.set_policy_information_provider_configuration(
+                        crate::protocol_serde::shape_policy_information_provider_configurations::de_policy_information_provider_configurations(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?,
                     );
                 }
                 "status" => {

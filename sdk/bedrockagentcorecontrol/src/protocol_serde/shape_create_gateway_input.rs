@@ -73,5 +73,8 @@ pub fn ser_create_gateway_input_input(
         }
         object_22.finish();
     }
+    if let Some(var_25) = &input.workload_identity_template_arn {
+        object.key("workloadIdentityTemplateArn").string(var_25.as_str());
+    }
     Ok(())
 }

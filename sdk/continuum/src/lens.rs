@@ -59,6 +59,16 @@ pub(crate) fn reflens_list_code_scans_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_decision_evidence_output_output_next_token(
+    input: &crate::operation::list_decision_evidence::ListDecisionEvidenceOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_environments_output_output_next_token(
     input: &crate::operation::list_environments::ListEnvironmentsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -71,6 +81,36 @@ pub(crate) fn reflens_list_environments_output_output_next_token(
 
 pub(crate) fn reflens_list_integrations_output_output_next_token(
     input: &crate::operation::list_integrations::ListIntegrationsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_package_decisions_output_output_next_token(
+    input: &crate::operation::list_package_decisions::ListPackageDecisionsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_supply_chain_policies_output_output_next_token(
+    input: &crate::operation::list_supply_chain_policies::ListSupplyChainPoliciesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_supply_chain_policy_exceptions_output_output_next_token(
+    input: &crate::operation::list_supply_chain_policy_exceptions::ListSupplyChainPolicyExceptionsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.next_token {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -121,6 +161,13 @@ pub(crate) fn lens_list_code_scans_output_output_scans(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_decision_evidence_output_output_evidence(
+    input: crate::operation::list_decision_evidence::ListDecisionEvidenceOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DecisionEvidence>> {
+    let input = input.evidence;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_environments_output_output_items(
     input: crate::operation::list_environments::ListEnvironmentsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::EnvironmentListEntry>> {
@@ -132,5 +179,26 @@ pub(crate) fn lens_list_integrations_output_output_items(
     input: crate::operation::list_integrations::ListIntegrationsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::IntegrationSummary>> {
     let input = input.items;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_package_decisions_output_output_decisions(
+    input: crate::operation::list_package_decisions::ListPackageDecisionsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PackageDecisionSummary>> {
+    let input = input.decisions;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_supply_chain_policies_output_output_policies(
+    input: crate::operation::list_supply_chain_policies::ListSupplyChainPoliciesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PolicyListEntry>> {
+    let input = input.policies;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_supply_chain_policy_exceptions_output_output_exceptions(
+    input: crate::operation::list_supply_chain_policy_exceptions::ListSupplyChainPolicyExceptionsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PolicyExceptionSummary>> {
+    let input = input.exceptions;
     ::std::option::Option::Some(input)
 }

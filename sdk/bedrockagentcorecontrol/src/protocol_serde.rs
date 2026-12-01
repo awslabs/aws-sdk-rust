@@ -681,6 +681,8 @@ pub(crate) mod shape_cpu_configuration;
 
 pub(crate) mod shape_cpu_configurations;
 
+pub(crate) mod shape_create_policy_information_provider_configuration;
+
 pub(crate) mod shape_credential_provider_configuration;
 
 pub(crate) mod shape_credential_provider_configurations;
@@ -841,6 +843,8 @@ pub(crate) mod shape_policy_generation_summary_list;
 
 pub(crate) mod shape_policy_generations;
 
+pub(crate) mod shape_policy_information_provider_configurations;
+
 pub(crate) mod shape_policy_status_reasons;
 
 pub(crate) mod shape_policy_summary_list;
@@ -906,6 +910,8 @@ pub(crate) mod shape_updated_descriptors;
 pub(crate) mod shape_updated_harness_environment_artifact;
 
 pub(crate) mod shape_updated_harness_memory_configuration;
+
+pub(crate) mod shape_updated_policy_information_provider_configuration;
 
 pub(crate) mod shape_updated_synchronization_configuration;
 
@@ -1195,6 +1201,10 @@ pub(crate) mod shape_policy_generation_details;
 
 pub(crate) mod shape_policy_generation_summary;
 
+pub(crate) mod shape_policy_information_provider_configuration;
+
+pub(crate) mod shape_policy_information_provider_credential_provider;
+
 pub(crate) mod shape_policy_statement;
 
 pub(crate) mod shape_policy_summary;
@@ -1262,6 +1272,8 @@ pub(crate) mod shape_stripe_privy_configuration_output;
 pub(crate) mod shape_summary_memory_strategy_input;
 
 pub(crate) mod shape_target_summary;
+
+pub(crate) mod shape_update_policy_information_provider_configuration;
 
 pub(crate) mod shape_updated_descriptors_union;
 
@@ -1387,6 +1399,14 @@ pub(crate) mod shape_on_behalf_of_token_exchange_config_type;
 
 pub(crate) mod shape_passthrough_target_configuration;
 
+pub(crate) mod shape_policy_information_provider_api_key_credential_provider;
+
+pub(crate) mod shape_policy_information_provider_capabilities;
+
+pub(crate) mod shape_policy_information_provider_iam_credentials;
+
+pub(crate) mod shape_policy_information_provider_settings;
+
 pub(crate) mod shape_private_endpoint_override;
 
 pub(crate) mod shape_private_endpoint_overrides;
@@ -1435,6 +1455,8 @@ pub(crate) mod shape_subnet_ids;
 
 pub(crate) mod shape_subnets;
 
+pub(crate) mod shape_svid_credential_provider;
+
 pub(crate) mod shape_tools_definition;
 
 pub(crate) mod shape_updated_a2a_descriptor;
@@ -1444,6 +1466,8 @@ pub(crate) mod shape_updated_agent_skills_descriptor;
 pub(crate) mod shape_updated_custom_descriptor;
 
 pub(crate) mod shape_updated_mcp_descriptor;
+
+pub(crate) mod shape_updated_policy_information_provider_url;
 
 pub(crate) mod shape_volume_configuration;
 
@@ -1559,6 +1583,8 @@ pub(crate) mod shape_on_behalf_of_authentication_config;
 
 pub(crate) mod shape_open_responses_evaluator_model_config;
 
+pub(crate) mod shape_policy_information_provider_capability;
+
 pub(crate) mod shape_private_key_source;
 
 pub(crate) mod shape_registry_record_credential_provider_union;
@@ -1659,6 +1685,8 @@ pub(crate) mod shape_interceptor_payload_exclusion_selector_list;
 
 pub(crate) mod shape_invocation_configuration_input;
 
+pub(crate) mod shape_jwt_svid_audience_list;
+
 pub(crate) mod shape_kms_key_source_type;
 
 pub(crate) mod shape_license_specification;
@@ -1676,6 +1704,12 @@ pub(crate) mod shape_namespace_allowed_values_list;
 pub(crate) mod shape_o_auth_custom_parameters;
 
 pub(crate) mod shape_o_auth_scopes;
+
+pub(crate) mod shape_policy_information_provider_methods;
+
+pub(crate) mod shape_policy_information_provider_parameter_type;
+
+pub(crate) mod shape_policy_information_provider_parameter_types;
 
 pub(crate) mod shape_provider_prefix;
 
@@ -1752,6 +1786,12 @@ pub(crate) mod shape_message_based_trigger_input;
 pub(crate) mod shape_model_entries;
 
 pub(crate) mod shape_non_empty_string_list;
+
+pub(crate) mod shape_policy_information_provider_fields;
+
+pub(crate) mod shape_policy_information_provider_method;
+
+pub(crate) mod shape_policy_information_provider_required_fields;
 
 pub(crate) mod shape_schema_definition;
 

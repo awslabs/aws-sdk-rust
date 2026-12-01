@@ -22,7 +22,7 @@ impl crate::operation::get_savings_plans_coverage::builders::GetSavingsPlansCove
 }
 /// Fluent builder constructing a request to `GetSavingsPlansCoverage`.
 ///
-/// <p>Retrieves the Savings Plans covered for your account. This enables you to see how much of your cost is covered by a Savings Plan. An organization’s management account can see the coverage of the associated member accounts. This supports dimensions, cost categories, and nested expressions. For any time period, you can filter data for Savings Plans usage with the following dimensions:</p>
+/// <p>Retrieves the Savings Plans covered for your account. This enables you to see how much of your cost is covered by a Savings Plan. An organization’s management account can see the coverage of the associated member accounts. The filter supports dimensions and cost categories, combined with one level of <code>And</code> or <code>Not</code>. For details, see <code>Filter</code>. For any time period, you can filter data for Savings Plans usage with the following dimensions:</p>
 /// <ul>
 /// <li>
 /// <p><code>LINKED_ACCOUNT</code></p></li>
@@ -31,7 +31,7 @@ impl crate::operation::get_savings_plans_coverage::builders::GetSavingsPlansCove
 /// <li>
 /// <p><code>SERVICE</code></p></li>
 /// <li>
-/// <p><code>INSTANCE_FAMILY</code></p></li>
+/// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
 /// </ul>
 /// <p>To determine valid values for a dimension, use the <code>GetDimensionValues</code> operation.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
@@ -144,17 +144,17 @@ impl GetSavingsPlansCoverageFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_group_by`](Self::set_group_by).
     ///
-    /// <p>You can group the data using the attributes <code>INSTANCE_FAMILY</code>, <code>REGION</code>, or <code>SERVICE</code>.</p>
+    /// <p>You can group the data using the attributes <code>INSTANCE_TYPE_FAMILY</code>, <code>REGION</code>, or <code>SERVICE</code>.</p>
     pub fn group_by(mut self, input: crate::types::GroupDefinition) -> Self {
         self.inner = self.inner.group_by(input);
         self
     }
-    /// <p>You can group the data using the attributes <code>INSTANCE_FAMILY</code>, <code>REGION</code>, or <code>SERVICE</code>.</p>
+    /// <p>You can group the data using the attributes <code>INSTANCE_TYPE_FAMILY</code>, <code>REGION</code>, or <code>SERVICE</code>.</p>
     pub fn set_group_by(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::GroupDefinition>>) -> Self {
         self.inner = self.inner.set_group_by(input);
         self
     }
-    /// <p>You can group the data using the attributes <code>INSTANCE_FAMILY</code>, <code>REGION</code>, or <code>SERVICE</code>.</p>
+    /// <p>You can group the data using the attributes <code>INSTANCE_TYPE_FAMILY</code>, <code>REGION</code>, or <code>SERVICE</code>.</p>
     pub fn get_group_by(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::GroupDefinition>> {
         self.inner.get_group_by()
     }
@@ -184,10 +184,19 @@ impl GetSavingsPlansCoverageFluentBuilder {
     /// <li>
     /// <p><code>SERVICE</code></p></li>
     /// <li>
-    /// <p><code>INSTANCE_FAMILY</code></p></li>
+    /// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
     /// </ul>
-    /// <p><code>GetSavingsPlansCoverage</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations, but only <code>AND</code> is supported among each dimension. If there are multiple values for a dimension, they are OR'd together.</p>
-    /// <p>Cost category is also supported.</p>
+    /// <p><code>GetSavingsPlansCoverage</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations. The filter must have one of the following shapes:</p>
+    /// <ul>
+    /// <li>
+    /// <p>A <code>Dimensions</code> or <code>CostCategories</code> expression.</p></li>
+    /// <li>
+    /// <p>A <code>Not</code> expression that contains one <code>Dimensions</code> or <code>CostCategories</code> expression.</p></li>
+    /// <li>
+    /// <p>An <code>And</code> expression with two or more operands, where each operand has one of the two shapes above.</p></li>
+    /// </ul>
+    /// <p><code>Or</code> and <code>Tags</code> expressions aren't supported. An <code>And</code> expression can't contain another <code>And</code>, and a <code>Not</code> expression can't contain an <code>And</code> or another <code>Not</code>.</p>
+    /// <p>Each dimension can appear only once in the filter, including inside <code>Not</code>, and you can use only one <code>CostCategories</code> expression. To filter on several values of a dimension, put all of the values in one expression. Cost Explorer combines the values in one expression with OR.</p>
     pub fn filter(mut self, input: crate::types::Expression) -> Self {
         self.inner = self.inner.filter(input);
         self
@@ -201,10 +210,19 @@ impl GetSavingsPlansCoverageFluentBuilder {
     /// <li>
     /// <p><code>SERVICE</code></p></li>
     /// <li>
-    /// <p><code>INSTANCE_FAMILY</code></p></li>
+    /// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
     /// </ul>
-    /// <p><code>GetSavingsPlansCoverage</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations, but only <code>AND</code> is supported among each dimension. If there are multiple values for a dimension, they are OR'd together.</p>
-    /// <p>Cost category is also supported.</p>
+    /// <p><code>GetSavingsPlansCoverage</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations. The filter must have one of the following shapes:</p>
+    /// <ul>
+    /// <li>
+    /// <p>A <code>Dimensions</code> or <code>CostCategories</code> expression.</p></li>
+    /// <li>
+    /// <p>A <code>Not</code> expression that contains one <code>Dimensions</code> or <code>CostCategories</code> expression.</p></li>
+    /// <li>
+    /// <p>An <code>And</code> expression with two or more operands, where each operand has one of the two shapes above.</p></li>
+    /// </ul>
+    /// <p><code>Or</code> and <code>Tags</code> expressions aren't supported. An <code>And</code> expression can't contain another <code>And</code>, and a <code>Not</code> expression can't contain an <code>And</code> or another <code>Not</code>.</p>
+    /// <p>Each dimension can appear only once in the filter, including inside <code>Not</code>, and you can use only one <code>CostCategories</code> expression. To filter on several values of a dimension, put all of the values in one expression. Cost Explorer combines the values in one expression with OR.</p>
     pub fn set_filter(mut self, input: ::std::option::Option<crate::types::Expression>) -> Self {
         self.inner = self.inner.set_filter(input);
         self
@@ -218,10 +236,19 @@ impl GetSavingsPlansCoverageFluentBuilder {
     /// <li>
     /// <p><code>SERVICE</code></p></li>
     /// <li>
-    /// <p><code>INSTANCE_FAMILY</code></p></li>
+    /// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
     /// </ul>
-    /// <p><code>GetSavingsPlansCoverage</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations, but only <code>AND</code> is supported among each dimension. If there are multiple values for a dimension, they are OR'd together.</p>
-    /// <p>Cost category is also supported.</p>
+    /// <p><code>GetSavingsPlansCoverage</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations. The filter must have one of the following shapes:</p>
+    /// <ul>
+    /// <li>
+    /// <p>A <code>Dimensions</code> or <code>CostCategories</code> expression.</p></li>
+    /// <li>
+    /// <p>A <code>Not</code> expression that contains one <code>Dimensions</code> or <code>CostCategories</code> expression.</p></li>
+    /// <li>
+    /// <p>An <code>And</code> expression with two or more operands, where each operand has one of the two shapes above.</p></li>
+    /// </ul>
+    /// <p><code>Or</code> and <code>Tags</code> expressions aren't supported. An <code>And</code> expression can't contain another <code>And</code>, and a <code>Not</code> expression can't contain an <code>And</code> or another <code>Not</code>.</p>
+    /// <p>Each dimension can appear only once in the filter, including inside <code>Not</code>, and you can use only one <code>CostCategories</code> expression. To filter on several values of a dimension, put all of the values in one expression. Cost Explorer combines the values in one expression with OR.</p>
     pub fn get_filter(&self) -> &::std::option::Option<crate::types::Expression> {
         self.inner.get_filter()
     }

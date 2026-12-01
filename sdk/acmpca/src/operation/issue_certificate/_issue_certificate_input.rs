@@ -36,6 +36,8 @@ pub struct IssueCertificateInput {
     pub validity_not_before: ::std::option::Option<crate::types::Validity>,
     /// <p>Alphanumeric string that can be used to distinguish between calls to the <b>IssueCertificate</b> action. Idempotency tokens for <b>IssueCertificate</b> time out after five minutes. Therefore, if you call <b>IssueCertificate</b> multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificates.</p>
     pub idempotency_token: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+    pub return_values: ::std::option::Option<crate::types::IssueCertificateReturnValue>,
 }
 impl IssueCertificateInput {
     /// <p>Specifies X.509 certificate information to be included in the issued certificate. An <code>APIPassthrough</code> or <code>APICSRPassthrough</code> template variant must be selected, or else this parameter is ignored. For more information about using these templates, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/UsingTemplates.html">Understanding Certificate Templates</a>.</p>
@@ -87,6 +89,10 @@ impl IssueCertificateInput {
     pub fn idempotency_token(&self) -> ::std::option::Option<&str> {
         self.idempotency_token.as_deref()
     }
+    /// <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+    pub fn return_values(&self) -> ::std::option::Option<&crate::types::IssueCertificateReturnValue> {
+        self.return_values.as_ref()
+    }
 }
 impl IssueCertificateInput {
     /// Creates a new builder-style object to manufacture [`IssueCertificateInput`](crate::operation::issue_certificate::IssueCertificateInput).
@@ -107,6 +113,7 @@ pub struct IssueCertificateInputBuilder {
     pub(crate) validity: ::std::option::Option<crate::types::Validity>,
     pub(crate) validity_not_before: ::std::option::Option<crate::types::Validity>,
     pub(crate) idempotency_token: ::std::option::Option<::std::string::String>,
+    pub(crate) return_values: ::std::option::Option<crate::types::IssueCertificateReturnValue>,
 }
 impl IssueCertificateInputBuilder {
     /// <p>Specifies X.509 certificate information to be included in the issued certificate. An <code>APIPassthrough</code> or <code>APICSRPassthrough</code> template variant must be selected, or else this parameter is ignored. For more information about using these templates, see <a href="https://docs.aws.amazon.com/privateca/latest/userguide/UsingTemplates.html">Understanding Certificate Templates</a>.</p>
@@ -276,6 +283,20 @@ impl IssueCertificateInputBuilder {
     pub fn get_idempotency_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.idempotency_token
     }
+    /// <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+    pub fn return_values(mut self, input: crate::types::IssueCertificateReturnValue) -> Self {
+        self.return_values = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+    pub fn set_return_values(mut self, input: ::std::option::Option<crate::types::IssueCertificateReturnValue>) -> Self {
+        self.return_values = input;
+        self
+    }
+    /// <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+    pub fn get_return_values(&self) -> &::std::option::Option<crate::types::IssueCertificateReturnValue> {
+        &self.return_values
+    }
     /// Consumes the builder and constructs a [`IssueCertificateInput`](crate::operation::issue_certificate::IssueCertificateInput).
     pub fn build(
         self,
@@ -289,6 +310,7 @@ impl IssueCertificateInputBuilder {
             validity: self.validity,
             validity_not_before: self.validity_not_before,
             idempotency_token: self.idempotency_token,
+            return_values: self.return_values,
         })
     }
 }

@@ -3,7 +3,8 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetSavingsPlansUtilizationDetailsInput {
-    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date, and before the current date. Future dates can't be used as an <code>End</code> date.</p>
+    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date.</p>
+    /// <p>The <code>End</code> date is exclusive. If utilization data isn't complete for the whole period, Cost Explorer moves <code>End</code> earlier to the first day without complete data, unless <code>DataType</code> is only <code>ATTRIBUTES</code>. The response <code>TimePeriod</code> shows the period used.</p>
     pub time_period: ::std::option::Option<crate::types::DateInterval>,
     /// <p>Filters Savings Plans utilization coverage data for active Savings Plans dimensions. You can filter data with the following dimensions:</p>
     /// <ul>
@@ -12,13 +13,25 @@ pub struct GetSavingsPlansUtilizationDetailsInput {
     /// <li>
     /// <p><code>SAVINGS_PLAN_ARN</code></p></li>
     /// <li>
+    /// <p><code>SAVINGS_PLANS_TYPE</code></p></li>
+    /// <li>
     /// <p><code>REGION</code></p></li>
     /// <li>
     /// <p><code>PAYMENT_OPTION</code></p></li>
     /// <li>
     /// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
     /// </ul>
-    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations, but only <code>AND</code> is supported among each dimension.</p>
+    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations. The filter must have one of the following shapes:</p>
+    /// <ul>
+    /// <li>
+    /// <p>A <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>A <code>Not</code> expression that contains one <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>An <code>And</code> expression with two or more operands, where each operand has one of the two shapes above.</p></li>
+    /// </ul>
+    /// <p><code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't supported. An <code>And</code> expression can't contain another <code>And</code>, and a <code>Not</code> expression can't contain an <code>And</code> or another <code>Not</code>.</p>
+    /// <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To filter on several values of a dimension, put all of the values in one expression. Cost Explorer combines the values in one expression with OR.</p>
     pub filter: ::std::option::Option<crate::types::Expression>,
     /// <p>The data type.</p>
     pub data_type: ::std::option::Option<::std::vec::Vec<crate::types::SavingsPlansDataType>>,
@@ -48,7 +61,8 @@ pub struct GetSavingsPlansUtilizationDetailsInput {
     pub sort_by: ::std::option::Option<crate::types::SortDefinition>,
 }
 impl GetSavingsPlansUtilizationDetailsInput {
-    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date, and before the current date. Future dates can't be used as an <code>End</code> date.</p>
+    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date.</p>
+    /// <p>The <code>End</code> date is exclusive. If utilization data isn't complete for the whole period, Cost Explorer moves <code>End</code> earlier to the first day without complete data, unless <code>DataType</code> is only <code>ATTRIBUTES</code>. The response <code>TimePeriod</code> shows the period used.</p>
     pub fn time_period(&self) -> ::std::option::Option<&crate::types::DateInterval> {
         self.time_period.as_ref()
     }
@@ -59,13 +73,25 @@ impl GetSavingsPlansUtilizationDetailsInput {
     /// <li>
     /// <p><code>SAVINGS_PLAN_ARN</code></p></li>
     /// <li>
+    /// <p><code>SAVINGS_PLANS_TYPE</code></p></li>
+    /// <li>
     /// <p><code>REGION</code></p></li>
     /// <li>
     /// <p><code>PAYMENT_OPTION</code></p></li>
     /// <li>
     /// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
     /// </ul>
-    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations, but only <code>AND</code> is supported among each dimension.</p>
+    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations. The filter must have one of the following shapes:</p>
+    /// <ul>
+    /// <li>
+    /// <p>A <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>A <code>Not</code> expression that contains one <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>An <code>And</code> expression with two or more operands, where each operand has one of the two shapes above.</p></li>
+    /// </ul>
+    /// <p><code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't supported. An <code>And</code> expression can't contain another <code>And</code>, and a <code>Not</code> expression can't contain an <code>And</code> or another <code>Not</code>.</p>
+    /// <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To filter on several values of a dimension, put all of the values in one expression. Cost Explorer combines the values in one expression with OR.</p>
     pub fn filter(&self) -> ::std::option::Option<&crate::types::Expression> {
         self.filter.as_ref()
     }
@@ -125,18 +151,21 @@ pub struct GetSavingsPlansUtilizationDetailsInputBuilder {
     pub(crate) sort_by: ::std::option::Option<crate::types::SortDefinition>,
 }
 impl GetSavingsPlansUtilizationDetailsInputBuilder {
-    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date, and before the current date. Future dates can't be used as an <code>End</code> date.</p>
+    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date.</p>
+    /// <p>The <code>End</code> date is exclusive. If utilization data isn't complete for the whole period, Cost Explorer moves <code>End</code> earlier to the first day without complete data, unless <code>DataType</code> is only <code>ATTRIBUTES</code>. The response <code>TimePeriod</code> shows the period used.</p>
     /// This field is required.
     pub fn time_period(mut self, input: crate::types::DateInterval) -> Self {
         self.time_period = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date, and before the current date. Future dates can't be used as an <code>End</code> date.</p>
+    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date.</p>
+    /// <p>The <code>End</code> date is exclusive. If utilization data isn't complete for the whole period, Cost Explorer moves <code>End</code> earlier to the first day without complete data, unless <code>DataType</code> is only <code>ATTRIBUTES</code>. The response <code>TimePeriod</code> shows the period used.</p>
     pub fn set_time_period(mut self, input: ::std::option::Option<crate::types::DateInterval>) -> Self {
         self.time_period = input;
         self
     }
-    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date, and before the current date. Future dates can't be used as an <code>End</code> date.</p>
+    /// <p>The time period that you want the usage and costs for. The <code>Start</code> date must be within 13 months. The <code>End</code> date must be after the <code>Start</code> date.</p>
+    /// <p>The <code>End</code> date is exclusive. If utilization data isn't complete for the whole period, Cost Explorer moves <code>End</code> earlier to the first day without complete data, unless <code>DataType</code> is only <code>ATTRIBUTES</code>. The response <code>TimePeriod</code> shows the period used.</p>
     pub fn get_time_period(&self) -> &::std::option::Option<crate::types::DateInterval> {
         &self.time_period
     }
@@ -147,13 +176,25 @@ impl GetSavingsPlansUtilizationDetailsInputBuilder {
     /// <li>
     /// <p><code>SAVINGS_PLAN_ARN</code></p></li>
     /// <li>
+    /// <p><code>SAVINGS_PLANS_TYPE</code></p></li>
+    /// <li>
     /// <p><code>REGION</code></p></li>
     /// <li>
     /// <p><code>PAYMENT_OPTION</code></p></li>
     /// <li>
     /// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
     /// </ul>
-    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations, but only <code>AND</code> is supported among each dimension.</p>
+    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations. The filter must have one of the following shapes:</p>
+    /// <ul>
+    /// <li>
+    /// <p>A <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>A <code>Not</code> expression that contains one <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>An <code>And</code> expression with two or more operands, where each operand has one of the two shapes above.</p></li>
+    /// </ul>
+    /// <p><code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't supported. An <code>And</code> expression can't contain another <code>And</code>, and a <code>Not</code> expression can't contain an <code>And</code> or another <code>Not</code>.</p>
+    /// <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To filter on several values of a dimension, put all of the values in one expression. Cost Explorer combines the values in one expression with OR.</p>
     pub fn filter(mut self, input: crate::types::Expression) -> Self {
         self.filter = ::std::option::Option::Some(input);
         self
@@ -165,13 +206,25 @@ impl GetSavingsPlansUtilizationDetailsInputBuilder {
     /// <li>
     /// <p><code>SAVINGS_PLAN_ARN</code></p></li>
     /// <li>
+    /// <p><code>SAVINGS_PLANS_TYPE</code></p></li>
+    /// <li>
     /// <p><code>REGION</code></p></li>
     /// <li>
     /// <p><code>PAYMENT_OPTION</code></p></li>
     /// <li>
     /// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
     /// </ul>
-    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations, but only <code>AND</code> is supported among each dimension.</p>
+    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations. The filter must have one of the following shapes:</p>
+    /// <ul>
+    /// <li>
+    /// <p>A <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>A <code>Not</code> expression that contains one <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>An <code>And</code> expression with two or more operands, where each operand has one of the two shapes above.</p></li>
+    /// </ul>
+    /// <p><code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't supported. An <code>And</code> expression can't contain another <code>And</code>, and a <code>Not</code> expression can't contain an <code>And</code> or another <code>Not</code>.</p>
+    /// <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To filter on several values of a dimension, put all of the values in one expression. Cost Explorer combines the values in one expression with OR.</p>
     pub fn set_filter(mut self, input: ::std::option::Option<crate::types::Expression>) -> Self {
         self.filter = input;
         self
@@ -183,13 +236,25 @@ impl GetSavingsPlansUtilizationDetailsInputBuilder {
     /// <li>
     /// <p><code>SAVINGS_PLAN_ARN</code></p></li>
     /// <li>
+    /// <p><code>SAVINGS_PLANS_TYPE</code></p></li>
+    /// <li>
     /// <p><code>REGION</code></p></li>
     /// <li>
     /// <p><code>PAYMENT_OPTION</code></p></li>
     /// <li>
     /// <p><code>INSTANCE_TYPE_FAMILY</code></p></li>
     /// </ul>
-    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations, but only <code>AND</code> is supported among each dimension.</p>
+    /// <p><code>GetSavingsPlansUtilizationDetails</code> uses the same <a href="https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html">Expression</a> object as the other operations. The filter must have one of the following shapes:</p>
+    /// <ul>
+    /// <li>
+    /// <p>A <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>A <code>Not</code> expression that contains one <code>Dimensions</code> expression.</p></li>
+    /// <li>
+    /// <p>An <code>And</code> expression with two or more operands, where each operand has one of the two shapes above.</p></li>
+    /// </ul>
+    /// <p><code>Or</code>, <code>Tags</code>, and <code>CostCategories</code> expressions aren't supported. An <code>And</code> expression can't contain another <code>And</code>, and a <code>Not</code> expression can't contain an <code>And</code> or another <code>Not</code>.</p>
+    /// <p>Each dimension can appear only once in the filter, including inside <code>Not</code>. To filter on several values of a dimension, put all of the values in one expression. Cost Explorer combines the values in one expression with OR.</p>
     pub fn get_filter(&self) -> &::std::option::Option<crate::types::Expression> {
         &self.filter
     }

@@ -3,11 +3,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct DisassociatePublisherInput {
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
     pub record_arn: ::std::option::Option<::std::string::String>,
 }
 impl DisassociatePublisherInput {
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
     pub fn record_arn(&self) -> ::std::option::Option<&str> {
         self.record_arn.as_deref()
     }
@@ -26,18 +26,18 @@ pub struct DisassociatePublisherInputBuilder {
     pub(crate) record_arn: ::std::option::Option<::std::string::String>,
 }
 impl DisassociatePublisherInputBuilder {
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
     /// This field is required.
     pub fn record_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.record_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
     pub fn set_record_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.record_arn = input;
         self
     }
-    /// <p>Registry Record Amazon Resource Name</p>
+    /// <p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p>
     pub fn get_record_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.record_arn
     }

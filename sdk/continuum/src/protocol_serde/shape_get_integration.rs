@@ -154,6 +154,13 @@ pub(crate) fn de_get_integration(
                             .transpose()?,
                     );
                 }
+                "kmsKeyId" => {
+                    builder = builder.set_kms_key_id(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                            .transpose()?,
+                    );
+                }
                 "name" => {
                     builder = builder.set_name(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
@@ -167,6 +174,9 @@ pub(crate) fn de_get_integration(
                         _value,
                         depth + 1,
                     )?);
+                }
+                "tags" => {
+                    builder = builder.set_tags(crate::protocol_serde::shape_tag_map::de_tag_map(tokens, _value, depth + 1)?);
                 }
                 "updatedAt" => {
                     builder = builder.set_updated_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(

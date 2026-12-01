@@ -23,6 +23,10 @@ pub use crate::types::_user::UserBuilder;
 
 pub use crate::types::_virtual_mfa_device::VirtualMfaDeviceBuilder;
 
+pub use crate::types::_workload_identity_outbound_signers::WorkloadIdentityOutboundSignersBuilder;
+
+pub use crate::types::_workload_identity_template_definition_type::WorkloadIdentityTemplateDefinitionTypeBuilder;
+
 pub use crate::types::_access_key_last_used::AccessKeyLastUsedBuilder;
 
 pub use crate::types::_password_policy::PasswordPolicyBuilder;
@@ -52,6 +56,8 @@ pub use crate::types::_role_last_used::RoleLastUsedBuilder;
 pub use crate::types::_source_role_template::SourceRoleTemplateBuilder;
 
 pub use crate::types::_tag::TagBuilder;
+
+pub use crate::types::_workload_identity_private_ca::WorkloadIdentityPrivateCaBuilder;
 
 pub use crate::types::_user_detail::UserDetailBuilder;
 
@@ -93,6 +99,12 @@ pub use crate::types::_service_specific_credential_metadata::ServiceSpecificCred
 
 pub use crate::types::_ssh_public_key_metadata::SshPublicKeyMetadataBuilder;
 
+pub use crate::types::_workload_identity_outbound_signer_summary::WorkloadIdentityOutboundSignerSummaryBuilder;
+
+pub use crate::types::_workload_identity_provider_list_entry::WorkloadIdentityProviderListEntryBuilder;
+
+pub use crate::types::_workload_identity_template_summary::WorkloadIdentityTemplateSummaryBuilder;
+
 pub use crate::types::_ordered_organization_policy_type::OrderedOrganizationPolicyTypeBuilder;
 
 pub use crate::types::_context_entry::ContextEntryBuilder;
@@ -102,6 +114,12 @@ pub use crate::types::_evaluation_result::EvaluationResultBuilder;
 pub use crate::types::_policy_parameter::PolicyParameterBuilder;
 
 pub use crate::types::_context_provider_key_definition::ContextProviderKeyDefinitionBuilder;
+
+pub use crate::types::_workload_identity_x509_outbound_signer_detail::WorkloadIdentityX509OutboundSignerDetailBuilder;
+
+pub use crate::types::_workload_identity_jwt_outbound_signer_detail::WorkloadIdentityJwtOutboundSignerDetailBuilder;
+
+pub use crate::types::_workload_identity_replacement_value_entry::WorkloadIdentityReplacementValueEntryBuilder;
 
 pub use crate::types::_inline_policy::InlinePolicyBuilder;
 
@@ -118,6 +136,8 @@ pub use crate::types::_organizations_decision_detail::OrganizationsDecisionDetai
 pub use crate::types::_permissions_boundary_decision_detail::PermissionsBoundaryDecisionDetailBuilder;
 
 pub use crate::types::_inline_policy_identifier_type::InlinePolicyIdentifierTypeBuilder;
+
+pub use crate::types::_workload_identity_jwt_signer_configuration::WorkloadIdentityJwtSignerConfigurationBuilder;
 
 pub use crate::types::_policy_detail::PolicyDetailBuilder;
 

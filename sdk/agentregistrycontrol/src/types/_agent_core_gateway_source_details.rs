@@ -12,6 +12,8 @@ pub struct AgentCoreGatewaySourceDetails {
     pub authorizer_configuration: ::std::option::Option<crate::types::AuthorizerConfiguration>,
     /// <p>The workload identity details for the AgentCore Gateway resource. Present when the gateway has a workload identity configured.</p>
     pub workload_identity_details: ::std::option::Option<crate::types::WorkloadIdentityDetails>,
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.</p>
+    pub workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl AgentCoreGatewaySourceDetails {
     /// <p>The protocol type of the AgentCore Gateway resource that the registry record was detected from, for example <code>MCP</code>.</p>
@@ -30,6 +32,10 @@ impl AgentCoreGatewaySourceDetails {
     pub fn workload_identity_details(&self) -> ::std::option::Option<&crate::types::WorkloadIdentityDetails> {
         self.workload_identity_details.as_ref()
     }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.</p>
+    pub fn workload_identity_template_arn(&self) -> ::std::option::Option<&str> {
+        self.workload_identity_template_arn.as_deref()
+    }
 }
 impl AgentCoreGatewaySourceDetails {
     /// Creates a new builder-style object to manufacture [`AgentCoreGatewaySourceDetails`](crate::types::AgentCoreGatewaySourceDetails).
@@ -46,6 +52,7 @@ pub struct AgentCoreGatewaySourceDetailsBuilder {
     pub(crate) authorizer_type: ::std::option::Option<::std::string::String>,
     pub(crate) authorizer_configuration: ::std::option::Option<crate::types::AuthorizerConfiguration>,
     pub(crate) workload_identity_details: ::std::option::Option<crate::types::WorkloadIdentityDetails>,
+    pub(crate) workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl AgentCoreGatewaySourceDetailsBuilder {
     /// <p>The protocol type of the AgentCore Gateway resource that the registry record was detected from, for example <code>MCP</code>.</p>
@@ -104,6 +111,20 @@ impl AgentCoreGatewaySourceDetailsBuilder {
     pub fn get_workload_identity_details(&self) -> &::std::option::Option<crate::types::WorkloadIdentityDetails> {
         &self.workload_identity_details
     }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.workload_identity_template_arn
+    }
     /// Consumes the builder and constructs a [`AgentCoreGatewaySourceDetails`](crate::types::AgentCoreGatewaySourceDetails).
     pub fn build(self) -> crate::types::AgentCoreGatewaySourceDetails {
         crate::types::AgentCoreGatewaySourceDetails {
@@ -111,6 +132,7 @@ impl AgentCoreGatewaySourceDetailsBuilder {
             authorizer_type: self.authorizer_type,
             authorizer_configuration: self.authorizer_configuration,
             workload_identity_details: self.workload_identity_details,
+            workload_identity_template_arn: self.workload_identity_template_arn,
         }
     }
 }

@@ -40,6 +40,14 @@ pub struct UpdateRegistryRecordOutput {
     pub custom_metadata: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Indicates whether this record's custom metadata conforms to the registry's current schema. This status is computed at read time against the latest schema.</p>
     pub custom_metadata_schema_compliance_status: ::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus>,
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub quarantine_status: ::std::option::Option<crate::types::QuarantineStatus>,
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub quarantined_by: ::std::option::Option<::std::string::String>,
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub quarantined_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub quarantine_reason: ::std::option::Option<::std::string::String>,
     /// <p>The authorization that a GitHub user must complete before the record's synchronization starts. Present only in this response, and only while the status is <code>UPDATE_PENDING_AUTH</code>. If the status is <code>UPDATE_PENDING_AUTH</code> but this member is absent, call <code>UpdateRegistryRecord</code> again with <code>triggerSynchronization</code> to get a new authorization link.</p>
     pub authorization_data: ::std::option::Option<crate::types::AuthorizationData>,
     _request_id: Option<String>,
@@ -123,6 +131,22 @@ impl UpdateRegistryRecordOutput {
     pub fn custom_metadata_schema_compliance_status(&self) -> ::std::option::Option<&crate::types::CustomMetadataSchemaComplianceStatus> {
         self.custom_metadata_schema_compliance_status.as_ref()
     }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn quarantine_status(&self) -> ::std::option::Option<&crate::types::QuarantineStatus> {
+        self.quarantine_status.as_ref()
+    }
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub fn quarantined_by(&self) -> ::std::option::Option<&str> {
+        self.quarantined_by.as_deref()
+    }
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub fn quarantined_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.quarantined_at.as_ref()
+    }
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub fn quarantine_reason(&self) -> ::std::option::Option<&str> {
+        self.quarantine_reason.as_deref()
+    }
     /// <p>The authorization that a GitHub user must complete before the record's synchronization starts. Present only in this response, and only while the status is <code>UPDATE_PENDING_AUTH</code>. If the status is <code>UPDATE_PENDING_AUTH</code> but this member is absent, call <code>UpdateRegistryRecord</code> again with <code>triggerSynchronization</code> to get a new authorization link.</p>
     pub fn authorization_data(&self) -> ::std::option::Option<&crate::types::AuthorizationData> {
         self.authorization_data.as_ref()
@@ -149,6 +173,10 @@ impl ::std::fmt::Debug for UpdateRegistryRecordOutput {
         formatter.field("created_by", &self.created_by);
         formatter.field("custom_metadata", &"*** Sensitive Data Redacted ***");
         formatter.field("custom_metadata_schema_compliance_status", &self.custom_metadata_schema_compliance_status);
+        formatter.field("quarantine_status", &self.quarantine_status);
+        formatter.field("quarantined_by", &self.quarantined_by);
+        formatter.field("quarantined_at", &self.quarantined_at);
+        formatter.field("quarantine_reason", &"*** Sensitive Data Redacted ***");
         formatter.field("authorization_data", &self.authorization_data);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
@@ -188,6 +216,10 @@ pub struct UpdateRegistryRecordOutputBuilder {
     pub(crate) created_by: ::std::option::Option<::std::string::String>,
     pub(crate) custom_metadata: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) custom_metadata_schema_compliance_status: ::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus>,
+    pub(crate) quarantine_status: ::std::option::Option<crate::types::QuarantineStatus>,
+    pub(crate) quarantined_by: ::std::option::Option<::std::string::String>,
+    pub(crate) quarantined_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) quarantine_reason: ::std::option::Option<::std::string::String>,
     pub(crate) authorization_data: ::std::option::Option<crate::types::AuthorizationData>,
     _request_id: Option<String>,
 }
@@ -461,6 +493,62 @@ impl UpdateRegistryRecordOutputBuilder {
     pub fn get_custom_metadata_schema_compliance_status(&self) -> &::std::option::Option<crate::types::CustomMetadataSchemaComplianceStatus> {
         &self.custom_metadata_schema_compliance_status
     }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn quarantine_status(mut self, input: crate::types::QuarantineStatus) -> Self {
+        self.quarantine_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn set_quarantine_status(mut self, input: ::std::option::Option<crate::types::QuarantineStatus>) -> Self {
+        self.quarantine_status = input;
+        self
+    }
+    /// <p>The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.</p>
+    pub fn get_quarantine_status(&self) -> &::std::option::Option<crate::types::QuarantineStatus> {
+        &self.quarantine_status
+    }
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub fn quarantined_by(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.quarantined_by = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub fn set_quarantined_by(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.quarantined_by = input;
+        self
+    }
+    /// <p>The Amazon Web Services account ID that quarantined the workload.</p>
+    pub fn get_quarantined_by(&self) -> &::std::option::Option<::std::string::String> {
+        &self.quarantined_by
+    }
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub fn quarantined_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.quarantined_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub fn set_quarantined_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.quarantined_at = input;
+        self
+    }
+    /// <p>The timestamp when the workload was quarantined.</p>
+    pub fn get_quarantined_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.quarantined_at
+    }
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub fn quarantine_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.quarantine_reason = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub fn set_quarantine_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.quarantine_reason = input;
+        self
+    }
+    /// <p>The reason that the account in <code>quarantinedBy</code> gave for the quarantine.</p>
+    pub fn get_quarantine_reason(&self) -> &::std::option::Option<::std::string::String> {
+        &self.quarantine_reason
+    }
     /// <p>The authorization that a GitHub user must complete before the record's synchronization starts. Present only in this response, and only while the status is <code>UPDATE_PENDING_AUTH</code>. If the status is <code>UPDATE_PENDING_AUTH</code> but this member is absent, call <code>UpdateRegistryRecord</code> again with <code>triggerSynchronization</code> to get a new authorization link.</p>
     pub fn authorization_data(mut self, input: crate::types::AuthorizationData) -> Self {
         self.authorization_data = ::std::option::Option::Some(input);
@@ -557,6 +645,10 @@ impl UpdateRegistryRecordOutputBuilder {
             created_by: self.created_by,
             custom_metadata: self.custom_metadata,
             custom_metadata_schema_compliance_status: self.custom_metadata_schema_compliance_status,
+            quarantine_status: self.quarantine_status,
+            quarantined_by: self.quarantined_by,
+            quarantined_at: self.quarantined_at,
+            quarantine_reason: self.quarantine_reason,
             authorization_data: self.authorization_data,
             _request_id: self._request_id,
         })
@@ -583,6 +675,10 @@ impl ::std::fmt::Debug for UpdateRegistryRecordOutputBuilder {
         formatter.field("created_by", &self.created_by);
         formatter.field("custom_metadata", &"*** Sensitive Data Redacted ***");
         formatter.field("custom_metadata_schema_compliance_status", &self.custom_metadata_schema_compliance_status);
+        formatter.field("quarantine_status", &self.quarantine_status);
+        formatter.field("quarantined_by", &self.quarantined_by);
+        formatter.field("quarantined_at", &self.quarantined_at);
+        formatter.field("quarantine_reason", &"*** Sensitive Data Redacted ***");
         formatter.field("authorization_data", &self.authorization_data);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()

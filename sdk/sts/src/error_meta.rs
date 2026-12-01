@@ -14,6 +14,8 @@ pub enum Error {
     IdpRejectedClaimException(crate::types::error::IdpRejectedClaimException),
     /// <p>The request was rejected because the requested <code>DurationSeconds</code> is greater than the remaining lifetime of the calling session. <code>GetScopedCredentials</code> cannot extend a session beyond its original expiration. Request a duration that is less than or equal to the calling session's remaining lifetime, or omit <code>DurationSeconds</code> to inherit it.</p>
     InsufficientSessionLifetimeException(crate::types::error::InsufficientSessionLifetimeException),
+    /// <p>Amazon Web Services STS can't use the attestation document in the request. The <code>reason</code> member says why. Correct the attestation document and then retry the request.</p>
+    InvalidAttestationDocumentException(crate::types::error::InvalidAttestationDocumentException),
     /// <p>The error returned if the message passed to <code>DecodeAuthorizationMessage</code> was invalid. This can happen if the token contains invalid characters, such as line breaks, or if the message has expired.</p>
     InvalidAuthorizationMessageException(crate::types::error::InvalidAuthorizationMessageException),
     /// <p>The request was rejected because the context assertion that was provided is invalid. This can happen if the context assertion supplied in the <code>ProvidedContexts</code> parameter is malformed, has expired, or does not match a trusted context provider.</p>
@@ -22,8 +24,12 @@ pub enum Error {
     InvalidIdentityTokenException(crate::types::error::InvalidIdentityTokenException),
     /// <p>The request was rejected because the session used to call <code>GetScopedCredentials</code> is not a valid session. The calling session's credentials could not be validated or resolved.</p>
     InvalidSubjectCredentialsException(crate::types::error::InvalidSubjectCredentialsException),
+    /// <p>Amazon Web Services STS can't issue a workload identity context because the workload identity template or workload identity provider has a configuration that Amazon Web Services STS can't use, or that doesn't work with the values in the request. The <code>reason</code> member says why. Ask the administrator of the resource to correct it, and then retry the request.</p>
+    InvalidWorkloadIdentityConfigurationException(crate::types::error::InvalidWorkloadIdentityConfigurationException),
     /// <p>The requested token payload size exceeds the maximum allowed size. Reduce the number of request tags included in the <code>GetWebIdentityToken</code> API call to reduce the token payload size.</p>
     JwtPayloadSizeExceededException(crate::types::error::JwtPayloadSizeExceededException),
+    /// <p>The certificate signing request (CSR) isn't valid. The CSR is blank, isn't a valid PEM-encoded PKCS #10 request, has a signature that doesn't verify, or uses a key type or key size that the signer doesn't support. Correct the CSR and then retry the request.</p>
+    MalformedCertificateSigningRequestException(crate::types::error::MalformedCertificateSigningRequestException),
     /// <p>The request was rejected because the policy document was malformed. The error message describes the specific error.</p>
     MalformedPolicyDocumentException(crate::types::error::MalformedPolicyDocumentException),
     /// <p>The outbound web identity federation feature is not enabled for this account. To use this feature, you must first enable it through the Amazon Web Services Management Console or API.</p>
@@ -33,8 +39,22 @@ pub enum Error {
     PackedPolicyTooLargeException(crate::types::error::PackedPolicyTooLargeException),
     /// <p>STS is not activated in the requested region for the account that is being asked to generate credentials. The account administrator must use the IAM console to activate STS in that region. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html#sts-regions-activate-deactivate">Activating and Deactivating STS in an Amazon Web Services Region</a> in the <i>IAM User Guide</i>.</p>
     RegionDisabledException(crate::types::error::RegionDisabledException),
+    /// <p>The workload identity provider has a signer of the requested type, but no signer in the Amazon Web Services Region that you sent the request to can sign it right now. This can happen for the following reasons:</p>
+    /// <ul>
+    /// <li>
+    /// <p>The signer isn't active yet. A newly added signer doesn't start signing until its scheduled start time. Retry the request after that time.</p></li>
+    /// <li>
+    /// <p>The certificate authority (CA) that the signer uses for <code>GetCertificate</code> can't issue certificates in this Region, for example because you disabled the CA, it expired, or it doesn't exist in this Region. Make sure that the signing CA is active and properly configured, or ask your administrator to check its status.</p></li>
+    /// <li>
+    /// <p>The account that owns the workload identity provider for <code>GetCertificate</code> isn't active. For example, the account is suspended or closed.</p></li>
+    /// </ul>
+    RegionalSignerUnavailableException(crate::types::error::RegionalSignerUnavailableException),
+    /// <p>The specified resource doesn't exist, or you don't have access to it. Verify that the resource identifier is correct and that you have permission to access the resource.</p>
+    ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
     /// <p>The requested token duration would extend the session beyond its original expiration time. You cannot use this operation to extend the lifetime of a session beyond what was granted when the session was originally created.</p>
     SessionDurationEscalationException(crate::types::error::SessionDurationEscalationException),
+    /// <p>The workload identity provider for the calling session doesn't have a signer for the type of credential that you requested. To call <code>GetCertificate</code>, the provider must have an X.509 signer. To call <code>GetWebIdentityToken</code> with a <code>TokenType</code> of <code>JWT_SVID</code>, the provider must have a JWT signer. Add a signer of that type to the provider, or ask your administrator to add one, and then retry the request.</p>
+    SignerNotConfiguredException(crate::types::error::SignerNotConfiguredException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \
     variable wildcard pattern and check `.code()`:
@@ -52,16 +72,22 @@ impl ::std::fmt::Display for Error {
             Error::IdpCommunicationErrorException(inner) => inner.fmt(f),
             Error::IdpRejectedClaimException(inner) => inner.fmt(f),
             Error::InsufficientSessionLifetimeException(inner) => inner.fmt(f),
+            Error::InvalidAttestationDocumentException(inner) => inner.fmt(f),
             Error::InvalidAuthorizationMessageException(inner) => inner.fmt(f),
             Error::InvalidContextAssertionException(inner) => inner.fmt(f),
             Error::InvalidIdentityTokenException(inner) => inner.fmt(f),
             Error::InvalidSubjectCredentialsException(inner) => inner.fmt(f),
+            Error::InvalidWorkloadIdentityConfigurationException(inner) => inner.fmt(f),
             Error::JwtPayloadSizeExceededException(inner) => inner.fmt(f),
+            Error::MalformedCertificateSigningRequestException(inner) => inner.fmt(f),
             Error::MalformedPolicyDocumentException(inner) => inner.fmt(f),
             Error::OutboundWebIdentityFederationDisabledException(inner) => inner.fmt(f),
             Error::PackedPolicyTooLargeException(inner) => inner.fmt(f),
             Error::RegionDisabledException(inner) => inner.fmt(f),
+            Error::RegionalSignerUnavailableException(inner) => inner.fmt(f),
+            Error::ResourceNotFoundException(inner) => inner.fmt(f),
             Error::SessionDurationEscalationException(inner) => inner.fmt(f),
+            Error::SignerNotConfiguredException(inner) => inner.fmt(f),
             Error::Unhandled(_) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
                     write!(f, "unhandled error ({code})")
@@ -88,16 +114,22 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::IdpCommunicationErrorException(inner) => inner.meta(),
             Self::IdpRejectedClaimException(inner) => inner.meta(),
             Self::InsufficientSessionLifetimeException(inner) => inner.meta(),
+            Self::InvalidAttestationDocumentException(inner) => inner.meta(),
             Self::InvalidAuthorizationMessageException(inner) => inner.meta(),
             Self::InvalidContextAssertionException(inner) => inner.meta(),
             Self::InvalidIdentityTokenException(inner) => inner.meta(),
             Self::InvalidSubjectCredentialsException(inner) => inner.meta(),
+            Self::InvalidWorkloadIdentityConfigurationException(inner) => inner.meta(),
             Self::JwtPayloadSizeExceededException(inner) => inner.meta(),
+            Self::MalformedCertificateSigningRequestException(inner) => inner.meta(),
             Self::MalformedPolicyDocumentException(inner) => inner.meta(),
             Self::OutboundWebIdentityFederationDisabledException(inner) => inner.meta(),
             Self::PackedPolicyTooLargeException(inner) => inner.meta(),
             Self::RegionDisabledException(inner) => inner.meta(),
+            Self::RegionalSignerUnavailableException(inner) => inner.meta(),
+            Self::ResourceNotFoundException(inner) => inner.meta(),
             Self::SessionDurationEscalationException(inner) => inner.meta(),
+            Self::SignerNotConfiguredException(inner) => inner.meta(),
             Self::Unhandled(inner) => &inner.meta,
         }
     }
@@ -300,6 +332,34 @@ impl From<crate::operation::get_caller_identity::GetCallerIdentityError> for Err
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_certificate::GetCertificateError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_certificate::GetCertificateError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_certificate::GetCertificateError> for Error {
+    fn from(err: crate::operation::get_certificate::GetCertificateError) -> Self {
+        match err {
+            crate::operation::get_certificate::GetCertificateError::MalformedCertificateSigningRequestException(inner) => {
+                Error::MalformedCertificateSigningRequestException(inner)
+            }
+            crate::operation::get_certificate::GetCertificateError::RegionalSignerUnavailableException(inner) => {
+                Error::RegionalSignerUnavailableException(inner)
+            }
+            crate::operation::get_certificate::GetCertificateError::SignerNotConfiguredException(inner) => Error::SignerNotConfiguredException(inner),
+            crate::operation::get_certificate::GetCertificateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_delegated_access_token::GetDelegatedAccessTokenError, R>>
     for Error
 where
@@ -416,6 +476,28 @@ impl From<crate::operation::get_session_token::GetSessionTokenError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_trust_bundles::GetTrustBundlesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_trust_bundles::GetTrustBundlesError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_trust_bundles::GetTrustBundlesError> for Error {
+    fn from(err: crate::operation::get_trust_bundles::GetTrustBundlesError) -> Self {
+        match err {
+            crate::operation::get_trust_bundles::GetTrustBundlesError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_trust_bundles::GetTrustBundlesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_web_identity_token::GetWebIdentityTokenError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -439,10 +521,50 @@ impl From<crate::operation::get_web_identity_token::GetWebIdentityTokenError> fo
             crate::operation::get_web_identity_token::GetWebIdentityTokenError::OutboundWebIdentityFederationDisabledException(inner) => {
                 Error::OutboundWebIdentityFederationDisabledException(inner)
             }
+            crate::operation::get_web_identity_token::GetWebIdentityTokenError::RegionalSignerUnavailableException(inner) => {
+                Error::RegionalSignerUnavailableException(inner)
+            }
             crate::operation::get_web_identity_token::GetWebIdentityTokenError::SessionDurationEscalationException(inner) => {
                 Error::SessionDurationEscalationException(inner)
             }
+            crate::operation::get_web_identity_token::GetWebIdentityTokenError::SignerNotConfiguredException(inner) => {
+                Error::SignerNotConfiguredException(inner)
+            }
             crate::operation::get_web_identity_token::GetWebIdentityTokenError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::issue_workload_identity_context::IssueWorkloadIdentityContextError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::issue_workload_identity_context::IssueWorkloadIdentityContextError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::issue_workload_identity_context::IssueWorkloadIdentityContextError> for Error {
+    fn from(err: crate::operation::issue_workload_identity_context::IssueWorkloadIdentityContextError) -> Self {
+        match err {
+            crate::operation::issue_workload_identity_context::IssueWorkloadIdentityContextError::InvalidAttestationDocumentException(inner) => {
+                Error::InvalidAttestationDocumentException(inner)
+            }
+            crate::operation::issue_workload_identity_context::IssueWorkloadIdentityContextError::InvalidWorkloadIdentityConfigurationException(
+                inner,
+            ) => Error::InvalidWorkloadIdentityConfigurationException(inner),
+            crate::operation::issue_workload_identity_context::IssueWorkloadIdentityContextError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -454,16 +576,22 @@ impl ::std::error::Error for Error {
             Error::IdpCommunicationErrorException(inner) => inner.source(),
             Error::IdpRejectedClaimException(inner) => inner.source(),
             Error::InsufficientSessionLifetimeException(inner) => inner.source(),
+            Error::InvalidAttestationDocumentException(inner) => inner.source(),
             Error::InvalidAuthorizationMessageException(inner) => inner.source(),
             Error::InvalidContextAssertionException(inner) => inner.source(),
             Error::InvalidIdentityTokenException(inner) => inner.source(),
             Error::InvalidSubjectCredentialsException(inner) => inner.source(),
+            Error::InvalidWorkloadIdentityConfigurationException(inner) => inner.source(),
             Error::JwtPayloadSizeExceededException(inner) => inner.source(),
+            Error::MalformedCertificateSigningRequestException(inner) => inner.source(),
             Error::MalformedPolicyDocumentException(inner) => inner.source(),
             Error::OutboundWebIdentityFederationDisabledException(inner) => inner.source(),
             Error::PackedPolicyTooLargeException(inner) => inner.source(),
             Error::RegionDisabledException(inner) => inner.source(),
+            Error::RegionalSignerUnavailableException(inner) => inner.source(),
+            Error::ResourceNotFoundException(inner) => inner.source(),
             Error::SessionDurationEscalationException(inner) => inner.source(),
+            Error::SignerNotConfiguredException(inner) => inner.source(),
             Error::Unhandled(inner) => ::std::option::Option::Some(&*inner.source),
         }
     }
@@ -476,16 +604,22 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::IdpCommunicationErrorException(e) => e.request_id(),
             Self::IdpRejectedClaimException(e) => e.request_id(),
             Self::InsufficientSessionLifetimeException(e) => e.request_id(),
+            Self::InvalidAttestationDocumentException(e) => e.request_id(),
             Self::InvalidAuthorizationMessageException(e) => e.request_id(),
             Self::InvalidContextAssertionException(e) => e.request_id(),
             Self::InvalidIdentityTokenException(e) => e.request_id(),
             Self::InvalidSubjectCredentialsException(e) => e.request_id(),
+            Self::InvalidWorkloadIdentityConfigurationException(e) => e.request_id(),
             Self::JwtPayloadSizeExceededException(e) => e.request_id(),
+            Self::MalformedCertificateSigningRequestException(e) => e.request_id(),
             Self::MalformedPolicyDocumentException(e) => e.request_id(),
             Self::OutboundWebIdentityFederationDisabledException(e) => e.request_id(),
             Self::PackedPolicyTooLargeException(e) => e.request_id(),
             Self::RegionDisabledException(e) => e.request_id(),
+            Self::RegionalSignerUnavailableException(e) => e.request_id(),
+            Self::ResourceNotFoundException(e) => e.request_id(),
             Self::SessionDurationEscalationException(e) => e.request_id(),
+            Self::SignerNotConfiguredException(e) => e.request_id(),
             Self::Unhandled(e) => e.meta.request_id(),
         }
     }

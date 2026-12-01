@@ -18,6 +18,9 @@
 ///     Dimension::CostCategoryName => { /* ... */ },
 ///     Dimension::DatabaseEngine => { /* ... */ },
 ///     Dimension::DeploymentOption => { /* ... */ },
+///     Dimension::IamPrincipal => { /* ... */ },
+///     Dimension::IdentityCenterGroup => { /* ... */ },
+///     Dimension::IdentityCenterUser => { /* ... */ },
 ///     Dimension::InstanceType => { /* ... */ },
 ///     Dimension::InstanceTypeFamily => { /* ... */ },
 ///     Dimension::InvoicingEntity => { /* ... */ },
@@ -86,6 +89,12 @@ pub enum Dimension {
     #[allow(missing_docs)] // documentation missing in model
     DeploymentOption,
     #[allow(missing_docs)] // documentation missing in model
+    IamPrincipal,
+    #[allow(missing_docs)] // documentation missing in model
+    IdentityCenterGroup,
+    #[allow(missing_docs)] // documentation missing in model
+    IdentityCenterUser,
+    #[allow(missing_docs)] // documentation missing in model
     InstanceType,
     #[allow(missing_docs)] // documentation missing in model
     InstanceTypeFamily,
@@ -152,6 +161,9 @@ impl ::std::convert::From<&str> for Dimension {
             "COST_CATEGORY_NAME" => Dimension::CostCategoryName,
             "DATABASE_ENGINE" => Dimension::DatabaseEngine,
             "DEPLOYMENT_OPTION" => Dimension::DeploymentOption,
+            "IAM_PRINCIPAL" => Dimension::IamPrincipal,
+            "IDENTITY_CENTER_GROUP" => Dimension::IdentityCenterGroup,
+            "IDENTITY_CENTER_USER" => Dimension::IdentityCenterUser,
             "INSTANCE_TYPE" => Dimension::InstanceType,
             "INSTANCE_TYPE_FAMILY" => Dimension::InstanceTypeFamily,
             "INVOICING_ENTITY" => Dimension::InvoicingEntity,
@@ -200,6 +212,9 @@ impl Dimension {
             Dimension::CostCategoryName => "COST_CATEGORY_NAME",
             Dimension::DatabaseEngine => "DATABASE_ENGINE",
             Dimension::DeploymentOption => "DEPLOYMENT_OPTION",
+            Dimension::IamPrincipal => "IAM_PRINCIPAL",
+            Dimension::IdentityCenterGroup => "IDENTITY_CENTER_GROUP",
+            Dimension::IdentityCenterUser => "IDENTITY_CENTER_USER",
             Dimension::InstanceType => "INSTANCE_TYPE",
             Dimension::InstanceTypeFamily => "INSTANCE_TYPE_FAMILY",
             Dimension::InvoicingEntity => "INVOICING_ENTITY",
@@ -239,6 +254,9 @@ impl Dimension {
             "COST_CATEGORY_NAME",
             "DATABASE_ENGINE",
             "DEPLOYMENT_OPTION",
+            "IAM_PRINCIPAL",
+            "IDENTITY_CENTER_GROUP",
+            "IDENTITY_CENTER_USER",
             "INSTANCE_TYPE",
             "INSTANCE_TYPE_FAMILY",
             "INVOICING_ENTITY",
@@ -295,6 +313,9 @@ impl ::std::fmt::Display for Dimension {
             Dimension::CostCategoryName => write!(f, "COST_CATEGORY_NAME"),
             Dimension::DatabaseEngine => write!(f, "DATABASE_ENGINE"),
             Dimension::DeploymentOption => write!(f, "DEPLOYMENT_OPTION"),
+            Dimension::IamPrincipal => write!(f, "IAM_PRINCIPAL"),
+            Dimension::IdentityCenterGroup => write!(f, "IDENTITY_CENTER_GROUP"),
+            Dimension::IdentityCenterUser => write!(f, "IDENTITY_CENTER_USER"),
             Dimension::InstanceType => write!(f, "INSTANCE_TYPE"),
             Dimension::InstanceTypeFamily => write!(f, "INSTANCE_TYPE_FAMILY"),
             Dimension::InvoicingEntity => write!(f, "INVOICING_ENTITY"),

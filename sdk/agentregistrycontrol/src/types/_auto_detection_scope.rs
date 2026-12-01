@@ -12,6 +12,7 @@
 /// ```text
 /// # let autodetectionscope = unimplemented!();
 /// match autodetectionscope {
+///     AutoDetectionScope::Account => { /* ... */ },
 ///     AutoDetectionScope::Organization => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -42,6 +43,8 @@
 )]
 pub enum AutoDetectionScope {
     #[allow(missing_docs)] // documentation missing in model
+    Account,
+    #[allow(missing_docs)] // documentation missing in model
     Organization,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -50,6 +53,7 @@ pub enum AutoDetectionScope {
 impl ::std::convert::From<&str> for AutoDetectionScope {
     fn from(s: &str) -> Self {
         match s {
+            "ACCOUNT" => AutoDetectionScope::Account,
             "ORGANIZATION" => AutoDetectionScope::Organization,
             other => AutoDetectionScope::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -66,13 +70,14 @@ impl AutoDetectionScope {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            AutoDetectionScope::Account => "ACCOUNT",
             AutoDetectionScope::Organization => "ORGANIZATION",
             AutoDetectionScope::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ORGANIZATION"]
+        &["ACCOUNT", "ORGANIZATION"]
     }
 }
 impl ::std::convert::AsRef<str> for AutoDetectionScope {
@@ -95,6 +100,7 @@ impl AutoDetectionScope {
 impl ::std::fmt::Display for AutoDetectionScope {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            AutoDetectionScope::Account => write!(f, "ACCOUNT"),
             AutoDetectionScope::Organization => write!(f, "ORGANIZATION"),
             AutoDetectionScope::Unknown(value) => write!(f, "{value}"),
         }

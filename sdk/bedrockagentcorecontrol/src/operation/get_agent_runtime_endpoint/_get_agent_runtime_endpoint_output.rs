@@ -25,6 +25,8 @@ pub struct GetAgentRuntimeEndpointOutput {
     pub name: ::std::string::String,
     /// <p>The unique identifier of the AgentCore Runtime endpoint.</p>
     pub id: ::std::string::String,
+    /// <p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>
+    pub quarantine_status: ::std::option::Option<crate::types::AgentRuntimeQuarantineStatus>,
     _request_id: Option<String>,
 }
 impl GetAgentRuntimeEndpointOutput {
@@ -76,6 +78,10 @@ impl GetAgentRuntimeEndpointOutput {
         use std::ops::Deref;
         self.id.deref()
     }
+    /// <p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>
+    pub fn quarantine_status(&self) -> ::std::option::Option<&crate::types::AgentRuntimeQuarantineStatus> {
+        self.quarantine_status.as_ref()
+    }
 }
 impl ::std::fmt::Debug for GetAgentRuntimeEndpointOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -91,6 +97,7 @@ impl ::std::fmt::Debug for GetAgentRuntimeEndpointOutput {
         formatter.field("failure_reason", &self.failure_reason);
         formatter.field("name", &"*** Sensitive Data Redacted ***");
         formatter.field("id", &self.id);
+        formatter.field("quarantine_status", &self.quarantine_status);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -122,6 +129,7 @@ pub struct GetAgentRuntimeEndpointOutputBuilder {
     pub(crate) failure_reason: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) id: ::std::option::Option<::std::string::String>,
+    pub(crate) quarantine_status: ::std::option::Option<crate::types::AgentRuntimeQuarantineStatus>,
     _request_id: Option<String>,
 }
 impl GetAgentRuntimeEndpointOutputBuilder {
@@ -286,6 +294,20 @@ impl GetAgentRuntimeEndpointOutputBuilder {
     pub fn get_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.id
     }
+    /// <p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>
+    pub fn quarantine_status(mut self, input: crate::types::AgentRuntimeQuarantineStatus) -> Self {
+        self.quarantine_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>
+    pub fn set_quarantine_status(mut self, input: ::std::option::Option<crate::types::AgentRuntimeQuarantineStatus>) -> Self {
+        self.quarantine_status = input;
+        self
+    }
+    /// <p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>
+    pub fn get_quarantine_status(&self) -> &::std::option::Option<crate::types::AgentRuntimeQuarantineStatus> {
+        &self.quarantine_status
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -357,6 +379,7 @@ impl GetAgentRuntimeEndpointOutputBuilder {
                     "id was not specified but it is required when building GetAgentRuntimeEndpointOutput",
                 )
             })?,
+            quarantine_status: self.quarantine_status,
             _request_id: self._request_id,
         })
     }
@@ -375,6 +398,7 @@ impl ::std::fmt::Debug for GetAgentRuntimeEndpointOutputBuilder {
         formatter.field("failure_reason", &self.failure_reason);
         formatter.field("name", &"*** Sensitive Data Redacted ***");
         formatter.field("id", &self.id);
+        formatter.field("quarantine_status", &self.quarantine_status);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

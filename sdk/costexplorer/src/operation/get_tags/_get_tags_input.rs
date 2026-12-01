@@ -98,7 +98,7 @@ pub struct GetTagsInput {
     pub sort_by: ::std::option::Option<::std::vec::Vec<crate::types::SortDefinition>>,
     /// <p>The Amazon Resource Name (ARN) that uniquely identifies a specific billing view. The ARN is used to specify which particular billing view you want to interact with or retrieve information from when making API calls related to Amazon Web Services Billing and Cost Management features. The BillingViewArn can be retrieved by calling the ListBillingViews API.</p>
     pub billing_view_arn: ::std::option::Option<::std::string::String>,
-    /// <p>This field is only used when SortBy is provided in the request. The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter. You can use this field only when you specify SortBy in the request. If you specify a nonzero MaxResults without SortBy, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>
     pub max_results: ::std::option::Option<i32>,
     /// <p>The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size.</p>
@@ -214,7 +214,7 @@ impl GetTagsInput {
     pub fn billing_view_arn(&self) -> ::std::option::Option<&str> {
         self.billing_view_arn.as_deref()
     }
-    /// <p>This field is only used when SortBy is provided in the request. The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter. You can use this field only when you specify SortBy in the request. If you specify a nonzero MaxResults without SortBy, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>
     pub fn max_results(&self) -> ::std::option::Option<i32> {
         self.max_results
@@ -585,19 +585,19 @@ impl GetTagsInputBuilder {
     pub fn get_billing_view_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.billing_view_arn
     }
-    /// <p>This field is only used when SortBy is provided in the request. The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter. You can use this field only when you specify SortBy in the request. If you specify a nonzero MaxResults without SortBy, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.max_results = ::std::option::Option::Some(input);
         self
     }
-    /// <p>This field is only used when SortBy is provided in the request. The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter. You can use this field only when you specify SortBy in the request. If you specify a nonzero MaxResults without SortBy, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.max_results = input;
         self
     }
-    /// <p>This field is only used when SortBy is provided in the request. The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>The maximum number of objects that are returned for this request. If MaxResults isn't specified with SortBy, the request returns 1000 results as the default value for this parameter. You can use this field only when you specify SortBy in the request. If you specify a nonzero MaxResults without SortBy, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetTags</code>, MaxResults has an upper quota of 1000.</p>
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         &self.max_results

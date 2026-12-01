@@ -58,6 +58,15 @@ where
                                 )?,
                             );
                         }
+                        "skippedReasons" => {
+                            builder = builder.set_skipped_reasons(
+                                crate::protocol_serde::shape_issue_patch_delivery_skipped_reasons::de_issue_patch_delivery_skipped_reasons(
+                                    tokens,
+                                    _value,
+                                    depth + 1,
+                                )?,
+                            );
+                        }
                         _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
                     },
                     other => {

@@ -22,7 +22,7 @@ impl crate::operation::list_integrations::builders::ListIntegrationsInputBuilder
 }
 /// Fluent builder constructing a request to `ListIntegrations`.
 ///
-/// Lists the integrations in your account in descending integrationId order.
+/// Lists Continuum integrations owned by the forwarded customer account.
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListIntegrationsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -114,31 +114,31 @@ impl ListIntegrationsFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_integrations::paginator::ListIntegrationsPaginator {
         crate::operation::list_integrations::paginator::ListIntegrationsPaginator::new(self.handle, self.inner)
     }
-    /// The maximum number of results to return in a single call.
+    /// Maximum number of integrations to return per page.
     pub fn max_results(mut self, input: i32) -> Self {
         self.inner = self.inner.max_results(input);
         self
     }
-    /// The maximum number of results to return in a single call.
+    /// Maximum number of integrations to return per page.
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_max_results(input);
         self
     }
-    /// The maximum number of results to return in a single call.
+    /// Maximum number of integrations to return per page.
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         self.inner.get_max_results()
     }
-    /// A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
+    /// Pagination token returned by a previous call. Omit for the first request.
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.next_token(input.into());
         self
     }
-    /// A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
+    /// Pagination token returned by a previous call. Omit for the first request.
     pub fn set_next_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_next_token(input);
         self
     }
-    /// A pagination token returned by a previous call. Set to null for the first request; use the returned token for subsequent calls.
+    /// Pagination token returned by a previous call. Omit for the first request.
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_next_token()
     }

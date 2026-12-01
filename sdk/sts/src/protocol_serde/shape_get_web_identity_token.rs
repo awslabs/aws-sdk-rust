@@ -55,6 +55,26 @@ pub fn de_get_web_identity_token_http_error(
                 tmp
             })
         }
+        "RegionalSignerUnavailableException" => {
+            crate::operation::get_web_identity_token::GetWebIdentityTokenError::RegionalSignerUnavailableException({
+                #[allow(unused_mut)]
+                let mut tmp = {
+                    #[allow(unused_mut)]
+                    let mut output = crate::types::error::builders::RegionalSignerUnavailableExceptionBuilder::default();
+                    output = crate::protocol_serde::shape_regional_signer_unavailable_exception::de_regional_signer_unavailable_exception_xml_err(
+                        _response_body,
+                        output,
+                    )
+                    .map_err(crate::operation::get_web_identity_token::GetWebIdentityTokenError::unhandled)?;
+                    let output = output.meta(generic);
+                    output.build()
+                };
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                tmp
+            })
+        }
         "SessionDurationEscalationException" => {
             crate::operation::get_web_identity_token::GetWebIdentityTokenError::SessionDurationEscalationException({
                 #[allow(unused_mut)]
@@ -75,6 +95,22 @@ pub fn de_get_web_identity_token_http_error(
                 tmp
             })
         }
+        "SignerNotConfiguredException" => crate::operation::get_web_identity_token::GetWebIdentityTokenError::SignerNotConfiguredException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::SignerNotConfiguredExceptionBuilder::default();
+                output =
+                    crate::protocol_serde::shape_signer_not_configured_exception::de_signer_not_configured_exception_xml_err(_response_body, output)
+                        .map_err(crate::operation::get_web_identity_token::GetWebIdentityTokenError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
         _ => crate::operation::get_web_identity_token::GetWebIdentityTokenError::generic(generic),
     })
 }

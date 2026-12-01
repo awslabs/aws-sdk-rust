@@ -82,6 +82,11 @@ where
                                 depth + 1,
                             )?);
                         }
+                        "policyInformationProviderConfiguration" => {
+                            builder = builder.set_policy_information_provider_configuration(
+                                    crate::protocol_serde::shape_policy_information_provider_configurations::de_policy_information_provider_configurations(tokens, _value, depth + 1)?
+                                );
+                        }
                         _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
                     },
                     other => {

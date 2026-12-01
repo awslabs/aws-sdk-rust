@@ -123,6 +123,18 @@ pub(crate) mod shape_create_virtual_mfa_device;
 
 pub(crate) mod shape_create_virtual_mfa_device_input;
 
+pub(crate) mod shape_create_workload_identity_provider;
+
+pub(crate) mod shape_create_workload_identity_provider_input;
+
+pub(crate) mod shape_create_workload_identity_provider_outbound_signer;
+
+pub(crate) mod shape_create_workload_identity_provider_outbound_signer_input;
+
+pub(crate) mod shape_create_workload_identity_template;
+
+pub(crate) mod shape_create_workload_identity_template_input;
+
 pub(crate) mod shape_deactivate_mfa_device;
 
 pub(crate) mod shape_deactivate_mfa_device_input;
@@ -219,6 +231,26 @@ pub(crate) mod shape_delete_virtual_mfa_device;
 
 pub(crate) mod shape_delete_virtual_mfa_device_input;
 
+pub(crate) mod shape_delete_workload_identity_provider;
+
+pub(crate) mod shape_delete_workload_identity_provider_input;
+
+pub(crate) mod shape_delete_workload_identity_provider_outbound_signer;
+
+pub(crate) mod shape_delete_workload_identity_provider_outbound_signer_input;
+
+pub(crate) mod shape_delete_workload_identity_provider_resource_policy;
+
+pub(crate) mod shape_delete_workload_identity_provider_resource_policy_input;
+
+pub(crate) mod shape_delete_workload_identity_template;
+
+pub(crate) mod shape_delete_workload_identity_template_attestation_policy;
+
+pub(crate) mod shape_delete_workload_identity_template_attestation_policy_input;
+
+pub(crate) mod shape_delete_workload_identity_template_input;
+
 pub(crate) mod shape_detach_group_policy;
 
 pub(crate) mod shape_detach_group_policy_input;
@@ -230,6 +262,10 @@ pub(crate) mod shape_detach_role_policy_input;
 pub(crate) mod shape_detach_user_policy;
 
 pub(crate) mod shape_detach_user_policy_input;
+
+pub(crate) mod shape_disable_organization_level_resources;
+
+pub(crate) mod shape_disable_organization_level_resources_input;
 
 pub(crate) mod shape_disable_organizations_root_credentials_management;
 
@@ -243,9 +279,17 @@ pub(crate) mod shape_disable_outbound_web_identity_federation;
 
 pub(crate) mod shape_disable_outbound_web_identity_federation_input;
 
+pub(crate) mod shape_disable_workload_identity_provider_outbound_signer;
+
+pub(crate) mod shape_disable_workload_identity_provider_outbound_signer_input;
+
 pub(crate) mod shape_enable_mfa_device;
 
 pub(crate) mod shape_enable_mfa_device_input;
+
+pub(crate) mod shape_enable_organization_level_resources;
+
+pub(crate) mod shape_enable_organization_level_resources_input;
 
 pub(crate) mod shape_enable_organizations_root_credentials_management;
 
@@ -258,6 +302,10 @@ pub(crate) mod shape_enable_organizations_root_sessions_input;
 pub(crate) mod shape_enable_outbound_web_identity_federation;
 
 pub(crate) mod shape_enable_outbound_web_identity_federation_input;
+
+pub(crate) mod shape_enable_workload_identity_provider_outbound_signer;
+
+pub(crate) mod shape_enable_workload_identity_provider_outbound_signer_input;
 
 pub(crate) mod shape_generate_credential_report;
 
@@ -394,6 +442,26 @@ pub(crate) mod shape_get_user_input;
 pub(crate) mod shape_get_user_policy;
 
 pub(crate) mod shape_get_user_policy_input;
+
+pub(crate) mod shape_get_workload_identity_provider;
+
+pub(crate) mod shape_get_workload_identity_provider_deletion_status;
+
+pub(crate) mod shape_get_workload_identity_provider_deletion_status_input;
+
+pub(crate) mod shape_get_workload_identity_provider_input;
+
+pub(crate) mod shape_get_workload_identity_provider_resource_policy;
+
+pub(crate) mod shape_get_workload_identity_provider_resource_policy_input;
+
+pub(crate) mod shape_get_workload_identity_template;
+
+pub(crate) mod shape_get_workload_identity_template_attestation_policy;
+
+pub(crate) mod shape_get_workload_identity_template_attestation_policy_input;
+
+pub(crate) mod shape_get_workload_identity_template_input;
 
 pub(crate) mod shape_list_access_keys;
 
@@ -539,6 +607,26 @@ pub(crate) mod shape_list_virtual_mfa_devices;
 
 pub(crate) mod shape_list_virtual_mfa_devices_input;
 
+pub(crate) mod shape_list_workload_identity_provider_outbound_signers;
+
+pub(crate) mod shape_list_workload_identity_provider_outbound_signers_input;
+
+pub(crate) mod shape_list_workload_identity_provider_tags;
+
+pub(crate) mod shape_list_workload_identity_provider_tags_input;
+
+pub(crate) mod shape_list_workload_identity_providers;
+
+pub(crate) mod shape_list_workload_identity_providers_input;
+
+pub(crate) mod shape_list_workload_identity_template_tags;
+
+pub(crate) mod shape_list_workload_identity_template_tags_input;
+
+pub(crate) mod shape_list_workload_identity_templates;
+
+pub(crate) mod shape_list_workload_identity_templates_input;
+
 pub(crate) mod shape_put_account_properties;
 
 pub(crate) mod shape_put_account_properties_input;
@@ -562,6 +650,14 @@ pub(crate) mod shape_put_user_permissions_boundary_input;
 pub(crate) mod shape_put_user_policy;
 
 pub(crate) mod shape_put_user_policy_input;
+
+pub(crate) mod shape_put_workload_identity_provider_resource_policy;
+
+pub(crate) mod shape_put_workload_identity_provider_resource_policy_input;
+
+pub(crate) mod shape_put_workload_identity_template_attestation_policy;
+
+pub(crate) mod shape_put_workload_identity_template_attestation_policy_input;
 
 pub(crate) mod shape_reject_delegation_request;
 
@@ -639,6 +735,14 @@ pub(crate) mod shape_tag_user;
 
 pub(crate) mod shape_tag_user_input;
 
+pub(crate) mod shape_tag_workload_identity_provider;
+
+pub(crate) mod shape_tag_workload_identity_provider_input;
+
+pub(crate) mod shape_tag_workload_identity_template;
+
+pub(crate) mod shape_tag_workload_identity_template_input;
+
 pub(crate) mod shape_untag_instance_profile;
 
 pub(crate) mod shape_untag_instance_profile_input;
@@ -670,6 +774,14 @@ pub(crate) mod shape_untag_server_certificate_input;
 pub(crate) mod shape_untag_user;
 
 pub(crate) mod shape_untag_user_input;
+
+pub(crate) mod shape_untag_workload_identity_provider;
+
+pub(crate) mod shape_untag_workload_identity_provider_input;
+
+pub(crate) mod shape_untag_workload_identity_template;
+
+pub(crate) mod shape_untag_workload_identity_template_input;
 
 pub(crate) mod shape_update_access_key;
 
@@ -734,6 +846,10 @@ pub(crate) mod shape_update_ssh_public_key_input;
 pub(crate) mod shape_update_user;
 
 pub(crate) mod shape_update_user_input;
+
+pub(crate) mod shape_update_workload_identity_provider_outbound_signer;
+
+pub(crate) mod shape_update_workload_identity_provider_outbound_signer_input;
 
 pub(crate) mod shape_upload_server_certificate;
 
@@ -805,6 +921,8 @@ pub(crate) mod shape_open_id_idp_communication_error_exception;
 
 pub(crate) mod shape_ordered_organization_policy_type;
 
+pub(crate) mod shape_organization_level_resources_exist_exception;
+
 pub(crate) mod shape_organization_not_found_exception;
 
 pub(crate) mod shape_organization_not_in_all_features_mode_exception;
@@ -836,6 +954,10 @@ pub(crate) mod shape_tag;
 pub(crate) mod shape_unmodifiable_entity_exception;
 
 pub(crate) mod shape_unrecognized_public_key_encoding_exception;
+
+pub(crate) mod shape_workload_identity_outbound_signer_configuration;
+
+pub(crate) mod shape_workload_identity_template_definition_type;
 
 pub(crate) mod shape_access_details;
 
@@ -965,6 +1087,18 @@ pub(crate) mod shape_virtual_mfa_device;
 
 pub(crate) mod shape_virtual_mfa_device_list_type;
 
+pub(crate) mod shape_workload_identity_outbound_signer_summary_list_type;
+
+pub(crate) mod shape_workload_identity_outbound_signers;
+
+pub(crate) mod shape_workload_identity_private_ca;
+
+pub(crate) mod shape_workload_identity_provider_list_type;
+
+pub(crate) mod shape_workload_identity_replacement_value_entry;
+
+pub(crate) mod shape_workload_identity_template_summary_list_type;
+
 pub(crate) mod shape_access_detail;
 
 pub(crate) mod shape_access_key_metadata;
@@ -1027,6 +1161,16 @@ pub(crate) mod shape_tag_template_list_type;
 
 pub(crate) mod shape_user_detail;
 
+pub(crate) mod shape_workload_identity_jwt_outbound_signer_list_type;
+
+pub(crate) mod shape_workload_identity_outbound_signer_summary;
+
+pub(crate) mod shape_workload_identity_provider_list_entry;
+
+pub(crate) mod shape_workload_identity_template_summary;
+
+pub(crate) mod shape_workload_identity_x509_outbound_signer_list_type;
+
 pub(crate) mod shape_entity_info;
 
 pub(crate) mod shape_eval_decision_details_type;
@@ -1059,6 +1203,12 @@ pub(crate) mod shape_tag_template;
 
 pub(crate) mod shape_tracked_actions_last_accessed;
 
+pub(crate) mod shape_workload_identity_jwt_outbound_signer_detail;
+
+pub(crate) mod shape_workload_identity_outbound_signer_detail_configuration;
+
+pub(crate) mod shape_workload_identity_x509_outbound_signer_detail;
+
 pub(crate) mod shape_arn_list_type;
 
 pub(crate) mod shape_policy_detail;
@@ -1070,6 +1220,8 @@ pub(crate) mod shape_resource_specific_result;
 pub(crate) mod shape_statement;
 
 pub(crate) mod shape_tracked_action_last_accessed;
+
+pub(crate) mod shape_workload_identity_jwt_signer_configuration;
 
 pub(crate) mod shape_policy_parameter_values_list_type;
 

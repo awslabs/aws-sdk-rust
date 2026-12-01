@@ -14,6 +14,7 @@ impl super::Client {
     ///   - [`encryption_key_arn(Option<String>)`](crate::operation::delete_policy_engine::DeletePolicyEngineOutput::encryption_key_arn): <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
     ///   - [`description(Option<String>)`](crate::operation::delete_policy_engine::DeletePolicyEngineOutput::description): <p>The human-readable description of the deleted policy engine.</p>
     ///   - [`status_reasons(Vec::<String>)`](crate::operation::delete_policy_engine::DeletePolicyEngineOutput::status_reasons): <p>Additional information about the deletion status. This provides details about the deletion process or any issues that may have occurred.</p>
+    ///   - [`policy_information_provider_configuration(Option<HashMap::<String, PolicyInformationProviderConfiguration>>)`](crate::operation::delete_policy_engine::DeletePolicyEngineOutput::policy_information_provider_configuration): <p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>
     /// - On failure, responds with [`SdkError<DeletePolicyEngineError>`](crate::operation::delete_policy_engine::DeletePolicyEngineError)
     pub fn delete_policy_engine(&self) -> crate::operation::delete_policy_engine::builders::DeletePolicyEngineFluentBuilder {
         crate::operation::delete_policy_engine::builders::DeletePolicyEngineFluentBuilder::new(self.handle.clone())

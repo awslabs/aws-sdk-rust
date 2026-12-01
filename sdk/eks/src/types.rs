@@ -81,6 +81,8 @@ pub use crate::types::_warm_pool_config::WarmPoolConfig;
 
 pub use crate::types::_nodegroup::Nodegroup;
 
+pub use crate::types::_workload_identity_config_request::WorkloadIdentityConfigRequest;
+
 pub use crate::types::_pod_identity_association::PodIdentityAssociation;
 
 pub use crate::types::_certificate_authority::CertificateAuthority;
@@ -228,6 +230,8 @@ pub use crate::types::_nodegroup_status::NodegroupStatus;
 pub use crate::types::_nodegroup_resources::NodegroupResources;
 
 pub use crate::types::_nodegroup_health::NodegroupHealth;
+
+pub use crate::types::_workload_identity_config_response::WorkloadIdentityConfigResponse;
 
 pub use crate::types::_addon_pod_identity_configuration::AddonPodIdentityConfiguration;
 
@@ -822,6 +826,10 @@ mod _vpc_config_response;
 mod _warm_pool_config;
 
 mod _warm_pool_state;
+
+mod _workload_identity_config_request;
+
+mod _workload_identity_config_response;
 
 mod _zonal_shift_config_request;
 

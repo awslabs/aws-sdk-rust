@@ -83,11 +83,93 @@ pub(crate) fn create_virtual_mfa_device_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn create_workload_identity_provider_output_output_correct_errors(
+    mut builder: crate::operation::create_workload_identity_provider::builders::CreateWorkloadIdentityProviderOutputBuilder,
+) -> crate::operation::create_workload_identity_provider::builders::CreateWorkloadIdentityProviderOutputBuilder {
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.resource_scope.is_none() {
+        builder.resource_scope = "no value was set".parse::<crate::types::WorkloadIdentityProviderScopeType>().ok()
+    }
+    if builder.provider_name.is_none() {
+        builder.provider_name = Some(Default::default())
+    }
+    if builder.provider_id.is_none() {
+        builder.provider_id = Some(Default::default())
+    }
+    if builder.scheme.is_none() {
+        builder.scheme = "no value was set".parse::<crate::types::WorkloadIdentityProviderSchemeType>().ok()
+    }
+    if builder.create_date.is_none() {
+        builder.create_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn create_workload_identity_template_output_output_correct_errors(
+    mut builder: crate::operation::create_workload_identity_template::builders::CreateWorkloadIdentityTemplateOutputBuilder,
+) -> crate::operation::create_workload_identity_template::builders::CreateWorkloadIdentityTemplateOutputBuilder {
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.template_id.is_none() {
+        builder.template_id = Some(Default::default())
+    }
+    if builder.resource_scope.is_none() {
+        builder.resource_scope = "no value was set".parse::<crate::types::WorkloadIdentityResourceScopeType>().ok()
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.workload_identity_provider_arn.is_none() {
+        builder.workload_identity_provider_arn = Some(Default::default())
+    }
+    if builder.path_pattern.is_none() {
+        builder.path_pattern = Some(Default::default())
+    }
+    if builder.create_date.is_none() {
+        builder.create_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn delete_service_linked_role_output_output_correct_errors(
     mut builder: crate::operation::delete_service_linked_role::builders::DeleteServiceLinkedRoleOutputBuilder,
 ) -> crate::operation::delete_service_linked_role::builders::DeleteServiceLinkedRoleOutputBuilder {
     if builder.deletion_task_id.is_none() {
         builder.deletion_task_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn delete_workload_identity_provider_outbound_signer_output_output_correct_errors(
+    mut builder: crate::operation::delete_workload_identity_provider_outbound_signer::builders::DeleteWorkloadIdentityProviderOutboundSignerOutputBuilder,
+) -> crate::operation::delete_workload_identity_provider_outbound_signer::builders::DeleteWorkloadIdentityProviderOutboundSignerOutputBuilder {
+    if builder.workload_identity_provider_arn.is_none() {
+        builder.workload_identity_provider_arn = Some(Default::default())
+    }
+    if builder.outbound_signer.is_none() {
+        builder.outbound_signer = Some(crate::types::WorkloadIdentityOutboundSignerConfiguration::Unknown)
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set"
+            .parse::<crate::types::WorkloadIdentityOutboundSignerDeletionStatusType>()
+            .ok()
+    }
+    builder
+}
+
+pub(crate) fn delete_workload_identity_template_output_output_correct_errors(
+    mut builder: crate::operation::delete_workload_identity_template::builders::DeleteWorkloadIdentityTemplateOutputBuilder,
+) -> crate::operation::delete_workload_identity_template::builders::DeleteWorkloadIdentityTemplateOutputBuilder {
+    if builder.workload_identity_template_arn.is_none() {
+        builder.workload_identity_template_arn = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set"
+            .parse::<crate::types::WorkloadIdentityTemplateDeletionStatusType>()
+            .ok()
     }
     builder
 }
@@ -298,6 +380,93 @@ pub(crate) fn get_user_policy_output_output_correct_errors(
     }
     if builder.policy_document.is_none() {
         builder.policy_document = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_workload_identity_provider_output_output_correct_errors(
+    mut builder: crate::operation::get_workload_identity_provider::builders::GetWorkloadIdentityProviderOutputBuilder,
+) -> crate::operation::get_workload_identity_provider::builders::GetWorkloadIdentityProviderOutputBuilder {
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.resource_scope.is_none() {
+        builder.resource_scope = "no value was set".parse::<crate::types::WorkloadIdentityProviderScopeType>().ok()
+    }
+    if builder.provider_name.is_none() {
+        builder.provider_name = Some(Default::default())
+    }
+    if builder.provider_id.is_none() {
+        builder.provider_id = Some(Default::default())
+    }
+    if builder.scheme.is_none() {
+        builder.scheme = "no value was set".parse::<crate::types::WorkloadIdentityProviderSchemeType>().ok()
+    }
+    if builder.create_date.is_none() {
+        builder.create_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_workload_identity_provider_deletion_status_output_output_correct_errors(
+    mut builder: crate::operation::get_workload_identity_provider_deletion_status::builders::GetWorkloadIdentityProviderDeletionStatusOutputBuilder,
+) -> crate::operation::get_workload_identity_provider_deletion_status::builders::GetWorkloadIdentityProviderDeletionStatusOutputBuilder {
+    if builder.workload_identity_provider_arn.is_none() {
+        builder.workload_identity_provider_arn = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::DeletionTaskStatusType>().ok()
+    }
+    builder
+}
+
+pub(crate) fn get_workload_identity_provider_resource_policy_output_output_correct_errors(
+    mut builder: crate::operation::get_workload_identity_provider_resource_policy::builders::GetWorkloadIdentityProviderResourcePolicyOutputBuilder,
+) -> crate::operation::get_workload_identity_provider_resource_policy::builders::GetWorkloadIdentityProviderResourcePolicyOutputBuilder {
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.policy_document.is_none() {
+        builder.policy_document = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_workload_identity_template_output_output_correct_errors(
+    mut builder: crate::operation::get_workload_identity_template::builders::GetWorkloadIdentityTemplateOutputBuilder,
+) -> crate::operation::get_workload_identity_template::builders::GetWorkloadIdentityTemplateOutputBuilder {
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.template_id.is_none() {
+        builder.template_id = Some(Default::default())
+    }
+    if builder.resource_scope.is_none() {
+        builder.resource_scope = "no value was set".parse::<crate::types::WorkloadIdentityResourceScopeType>().ok()
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.workload_identity_provider_arn.is_none() {
+        builder.workload_identity_provider_arn = Some(Default::default())
+    }
+    if builder.path_pattern.is_none() {
+        builder.path_pattern = Some(Default::default())
+    }
+    if builder.create_date.is_none() {
+        builder.create_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_workload_identity_template_attestation_policy_output_output_correct_errors(
+    mut builder: crate::operation::get_workload_identity_template_attestation_policy::builders::GetWorkloadIdentityTemplateAttestationPolicyOutputBuilder,
+) -> crate::operation::get_workload_identity_template_attestation_policy::builders::GetWorkloadIdentityTemplateAttestationPolicyOutputBuilder {
+    if builder.workload_identity_template_arn.is_none() {
+        builder.workload_identity_template_arn = Some(Default::default())
+    }
+    if builder.attestation_policy.is_none() {
+        builder.attestation_policy = Some(Default::default())
     }
     builder
 }
@@ -514,6 +683,57 @@ pub(crate) fn list_virtual_mfa_devices_output_output_correct_errors(
 ) -> crate::operation::list_virtual_mfa_devices::builders::ListVirtualMfaDevicesOutputBuilder {
     if builder.virtual_mfa_devices.is_none() {
         builder.virtual_mfa_devices = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_workload_identity_provider_outbound_signers_output_output_correct_errors(
+    mut builder: crate::operation::list_workload_identity_provider_outbound_signers::builders::ListWorkloadIdentityProviderOutboundSignersOutputBuilder,
+) -> crate::operation::list_workload_identity_provider_outbound_signers::builders::ListWorkloadIdentityProviderOutboundSignersOutputBuilder {
+    if builder.outbound_signers.is_none() {
+        builder.outbound_signers = Some(Default::default())
+    }
+    if builder.is_truncated.is_none() {
+        builder.is_truncated = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_workload_identity_provider_tags_output_output_correct_errors(
+    mut builder: crate::operation::list_workload_identity_provider_tags::builders::ListWorkloadIdentityProviderTagsOutputBuilder,
+) -> crate::operation::list_workload_identity_provider_tags::builders::ListWorkloadIdentityProviderTagsOutputBuilder {
+    if builder.tags.is_none() {
+        builder.tags = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_workload_identity_providers_output_output_correct_errors(
+    mut builder: crate::operation::list_workload_identity_providers::builders::ListWorkloadIdentityProvidersOutputBuilder,
+) -> crate::operation::list_workload_identity_providers::builders::ListWorkloadIdentityProvidersOutputBuilder {
+    if builder.workload_identity_providers.is_none() {
+        builder.workload_identity_providers = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_workload_identity_template_tags_output_output_correct_errors(
+    mut builder: crate::operation::list_workload_identity_template_tags::builders::ListWorkloadIdentityTemplateTagsOutputBuilder,
+) -> crate::operation::list_workload_identity_template_tags::builders::ListWorkloadIdentityTemplateTagsOutputBuilder {
+    if builder.tags.is_none() {
+        builder.tags = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_workload_identity_templates_output_output_correct_errors(
+    mut builder: crate::operation::list_workload_identity_templates::builders::ListWorkloadIdentityTemplatesOutputBuilder,
+) -> crate::operation::list_workload_identity_templates::builders::ListWorkloadIdentityTemplatesOutputBuilder {
+    if builder.workload_identity_templates.is_none() {
+        builder.workload_identity_templates = Some(Default::default())
+    }
+    if builder.is_truncated.is_none() {
+        builder.is_truncated = Some(Default::default())
     }
     builder
 }
@@ -888,6 +1108,78 @@ pub(crate) fn tag_correct_errors(mut builder: crate::types::builders::TagBuilder
     builder
 }
 
+pub(crate) fn workload_identity_outbound_signer_summary_correct_errors(
+    mut builder: crate::types::builders::WorkloadIdentityOutboundSignerSummaryBuilder,
+) -> crate::types::builders::WorkloadIdentityOutboundSignerSummaryBuilder {
+    if builder.signer_type.is_none() {
+        builder.signer_type = "no value was set".parse::<crate::types::WorkloadIdentityOutboundSignerTypeType>().ok()
+    }
+    if builder.start_signing_time.is_none() {
+        builder.start_signing_time = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn workload_identity_private_ca_correct_errors(
+    mut builder: crate::types::builders::WorkloadIdentityPrivateCaBuilder,
+) -> crate::types::builders::WorkloadIdentityPrivateCaBuilder {
+    if builder.certificate_authority_id.is_none() {
+        builder.certificate_authority_id = Some(Default::default())
+    }
+    if builder.account_id.is_none() {
+        builder.account_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn workload_identity_provider_list_entry_correct_errors(
+    mut builder: crate::types::builders::WorkloadIdentityProviderListEntryBuilder,
+) -> crate::types::builders::WorkloadIdentityProviderListEntryBuilder {
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.provider_name.is_none() {
+        builder.provider_name = Some(Default::default())
+    }
+    if builder.provider_id.is_none() {
+        builder.provider_id = Some(Default::default())
+    }
+    if builder.resource_scope.is_none() {
+        builder.resource_scope = "no value was set".parse::<crate::types::WorkloadIdentityProviderScopeType>().ok()
+    }
+    if builder.scheme.is_none() {
+        builder.scheme = "no value was set".parse::<crate::types::WorkloadIdentityProviderSchemeType>().ok()
+    }
+    if builder.create_date.is_none() {
+        builder.create_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn workload_identity_template_summary_correct_errors(
+    mut builder: crate::types::builders::WorkloadIdentityTemplateSummaryBuilder,
+) -> crate::types::builders::WorkloadIdentityTemplateSummaryBuilder {
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.workload_identity_provider_arn.is_none() {
+        builder.workload_identity_provider_arn = Some(Default::default())
+    }
+    if builder.resource_scope.is_none() {
+        builder.resource_scope = "no value was set".parse::<crate::types::WorkloadIdentityResourceScopeType>().ok()
+    }
+    if builder.path_pattern.is_none() {
+        builder.path_pattern = Some(Default::default())
+    }
+    if builder.create_date.is_none() {
+        builder.create_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn context_provider_key_definition_correct_errors(
     mut builder: crate::types::builders::ContextProviderKeyDefinitionBuilder,
 ) -> crate::types::builders::ContextProviderKeyDefinitionBuilder {
@@ -965,6 +1257,15 @@ pub(crate) fn resource_specific_result_correct_errors(
     }
     if builder.eval_resource_decision.is_none() {
         builder.eval_resource_decision = "no value was set".parse::<crate::types::PolicyEvaluationDecisionType>().ok()
+    }
+    builder
+}
+
+pub(crate) fn workload_identity_jwt_signer_configuration_correct_errors(
+    mut builder: crate::types::builders::WorkloadIdentityJwtSignerConfigurationBuilder,
+) -> crate::types::builders::WorkloadIdentityJwtSignerConfigurationBuilder {
+    if builder.key_algorithm.is_none() {
+        builder.key_algorithm = Some(Default::default())
     }
     builder
 }

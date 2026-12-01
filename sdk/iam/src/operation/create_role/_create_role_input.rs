@@ -29,8 +29,7 @@ pub struct CreateRoleInput {
     /// <p>The maximum session duration (in seconds) that you want to set for the specified role. If you do not specify a value for this setting, the default value of one hour is applied. This setting can have a value from 1 hour to 12 hours.</p>
     /// <p>Anyone who assumes the role from the CLI or API can use the <code>DurationSeconds</code> API parameter or the <code>duration-seconds</code> CLI parameter to request a longer session. The <code>MaxSessionDuration</code> setting determines the maximum duration that can be requested using the <code>DurationSeconds</code> parameter. If users don't specify a value for the <code>DurationSeconds</code> parameter, their security credentials are valid for one hour by default. This applies when you use the <code>AssumeRole*</code> API operations or the <code>assume-role*</code> CLI operations but does not apply when you use those operations to create a console URL. For more information, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html">Using IAM roles</a> in the <i>IAM User Guide</i>.</p>
     pub max_session_duration: ::std::option::Option<i32>,
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.</p>
-    /// <p>This setting is independent of <code>MaxSessionDuration</code>.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of <code>MaxSessionDuration</code>. If this parameter is not set, the default session duration equals the role's <code>MaxSessionDuration</code>.</p>
     pub max_signin_session_duration: ::std::option::Option<i32>,
     /// <p>The ARN of the managed policy that is used to set the permissions boundary for the role.</p>
     /// <p>A permissions boundary policy defines the maximum permissions that identity-based policies can grant to an entity, but does not grant permissions. Permissions boundaries do not define the maximum permissions that a resource-based policy can grant to an entity. To learn more, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html">Permissions boundaries for IAM entities</a> in the <i>IAM User Guide</i>.</p>
@@ -78,8 +77,7 @@ impl CreateRoleInput {
     pub fn max_session_duration(&self) -> ::std::option::Option<i32> {
         self.max_session_duration
     }
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.</p>
-    /// <p>This setting is independent of <code>MaxSessionDuration</code>.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of <code>MaxSessionDuration</code>. If this parameter is not set, the default session duration equals the role's <code>MaxSessionDuration</code>.</p>
     pub fn max_signin_session_duration(&self) -> ::std::option::Option<i32> {
         self.max_signin_session_duration
     }
@@ -239,20 +237,17 @@ impl CreateRoleInputBuilder {
     pub fn get_max_session_duration(&self) -> &::std::option::Option<i32> {
         &self.max_session_duration
     }
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.</p>
-    /// <p>This setting is independent of <code>MaxSessionDuration</code>.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of <code>MaxSessionDuration</code>. If this parameter is not set, the default session duration equals the role's <code>MaxSessionDuration</code>.</p>
     pub fn max_signin_session_duration(mut self, input: i32) -> Self {
         self.max_signin_session_duration = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.</p>
-    /// <p>This setting is independent of <code>MaxSessionDuration</code>.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of <code>MaxSessionDuration</code>. If this parameter is not set, the default session duration equals the role's <code>MaxSessionDuration</code>.</p>
     pub fn set_max_signin_session_duration(mut self, input: ::std::option::Option<i32>) -> Self {
         self.max_signin_session_duration = input;
         self
     }
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. If you do not specify a value, the setting remains unset and the existing sign-in session behavior applies.</p>
-    /// <p>This setting is independent of <code>MaxSessionDuration</code>.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds), inclusive. This setting is independent of <code>MaxSessionDuration</code>. If this parameter is not set, the default session duration equals the role's <code>MaxSessionDuration</code>.</p>
     pub fn get_max_signin_session_duration(&self) -> &::std::option::Option<i32> {
         &self.max_signin_session_duration
     }

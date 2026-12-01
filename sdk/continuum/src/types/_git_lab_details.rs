@@ -4,37 +4,37 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GitLabDetails {
-    /// The HTTPS base URL of the GitLab instance.
+    /// <p>The HTTPS base URL of the GitLab instance.</p>
     pub instance_url: ::std::string::String,
-    /// Whether the integration targets a group or a single project.
+    /// <p>Whether the integration targets a group or a single project.</p>
     pub target_type: crate::types::GitLabTargetType,
-    /// The group or project path the integration targets.
+    /// <p>The group or project path the integration targets.</p>
     pub target_path: ::std::string::String,
-    /// How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.
+    /// <p>How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.</p>
     pub token_rotation: crate::types::GitLabTokenRotation,
-    /// The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.
+    /// <p>The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.</p>
     pub expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl GitLabDetails {
-    /// The HTTPS base URL of the GitLab instance.
+    /// <p>The HTTPS base URL of the GitLab instance.</p>
     pub fn instance_url(&self) -> &str {
         use std::ops::Deref;
         self.instance_url.deref()
     }
-    /// Whether the integration targets a group or a single project.
+    /// <p>Whether the integration targets a group or a single project.</p>
     pub fn target_type(&self) -> &crate::types::GitLabTargetType {
         &self.target_type
     }
-    /// The group or project path the integration targets.
+    /// <p>The group or project path the integration targets.</p>
     pub fn target_path(&self) -> &str {
         use std::ops::Deref;
         self.target_path.deref()
     }
-    /// How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.
+    /// <p>How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.</p>
     pub fn token_rotation(&self) -> &crate::types::GitLabTokenRotation {
         &self.token_rotation
     }
-    /// The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.
+    /// <p>The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.</p>
     pub fn expires_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.expires_at.as_ref()
     }
@@ -57,77 +57,77 @@ pub struct GitLabDetailsBuilder {
     pub(crate) expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl GitLabDetailsBuilder {
-    /// The HTTPS base URL of the GitLab instance.
+    /// <p>The HTTPS base URL of the GitLab instance.</p>
     /// This field is required.
     pub fn instance_url(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.instance_url = ::std::option::Option::Some(input.into());
         self
     }
-    /// The HTTPS base URL of the GitLab instance.
+    /// <p>The HTTPS base URL of the GitLab instance.</p>
     pub fn set_instance_url(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.instance_url = input;
         self
     }
-    /// The HTTPS base URL of the GitLab instance.
+    /// <p>The HTTPS base URL of the GitLab instance.</p>
     pub fn get_instance_url(&self) -> &::std::option::Option<::std::string::String> {
         &self.instance_url
     }
-    /// Whether the integration targets a group or a single project.
+    /// <p>Whether the integration targets a group or a single project.</p>
     /// This field is required.
     pub fn target_type(mut self, input: crate::types::GitLabTargetType) -> Self {
         self.target_type = ::std::option::Option::Some(input);
         self
     }
-    /// Whether the integration targets a group or a single project.
+    /// <p>Whether the integration targets a group or a single project.</p>
     pub fn set_target_type(mut self, input: ::std::option::Option<crate::types::GitLabTargetType>) -> Self {
         self.target_type = input;
         self
     }
-    /// Whether the integration targets a group or a single project.
+    /// <p>Whether the integration targets a group or a single project.</p>
     pub fn get_target_type(&self) -> &::std::option::Option<crate::types::GitLabTargetType> {
         &self.target_type
     }
-    /// The group or project path the integration targets.
+    /// <p>The group or project path the integration targets.</p>
     /// This field is required.
     pub fn target_path(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.target_path = ::std::option::Option::Some(input.into());
         self
     }
-    /// The group or project path the integration targets.
+    /// <p>The group or project path the integration targets.</p>
     pub fn set_target_path(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.target_path = input;
         self
     }
-    /// The group or project path the integration targets.
+    /// <p>The group or project path the integration targets.</p>
     pub fn get_target_path(&self) -> &::std::option::Option<::std::string::String> {
         &self.target_path
     }
-    /// How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.
+    /// <p>How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.</p>
     /// This field is required.
     pub fn token_rotation(mut self, input: crate::types::GitLabTokenRotation) -> Self {
         self.token_rotation = ::std::option::Option::Some(input);
         self
     }
-    /// How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.
+    /// <p>How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.</p>
     pub fn set_token_rotation(mut self, input: ::std::option::Option<crate::types::GitLabTokenRotation>) -> Self {
         self.token_rotation = input;
         self
     }
-    /// How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.
+    /// <p>How the integration's access token is rotated. AUTOMATIC only when the pasted token had the self-rotate scope and rotation was opted in at installation time.</p>
     pub fn get_token_rotation(&self) -> &::std::option::Option<crate::types::GitLabTokenRotation> {
         &self.token_rotation
     }
-    /// The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.
+    /// <p>The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.</p>
     pub fn expires_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.expires_at = ::std::option::Option::Some(input);
         self
     }
-    /// The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.
+    /// <p>The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.</p>
     pub fn set_expires_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.expires_at = input;
         self
     }
-    /// The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.
+    /// <p>The expiry of the stored access token, for non-rotating tokens only. A rotated token's original expiry is stale, so this is omitted when tokenRotation is AUTOMATIC.</p>
     pub fn get_expires_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.expires_at
     }

@@ -73,9 +73,15 @@ pub use crate::types::_query_results_s3_access_grants_configuration::QueryResult
 
 pub use crate::types::_capacity_allocation::CapacityAllocationBuilder;
 
+pub use crate::types::_named_query_compatibility_result::NamedQueryCompatibilityResultBuilder;
+
 pub use crate::types::_query_execution_status::QueryExecutionStatusBuilder;
 
 pub use crate::types::_query_execution_statistics::QueryExecutionStatisticsBuilder;
+
+pub use crate::types::_compatibility_result::CompatibilityResultBuilder;
+
+pub use crate::types::_compatibility_context::CompatibilityContextBuilder;
 
 pub use crate::types::_result_set_metadata::ResultSetMetadataBuilder;
 

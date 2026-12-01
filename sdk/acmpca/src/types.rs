@@ -9,7 +9,11 @@ pub use crate::types::_key_storage_security_standard::KeyStorageSecurityStandard
 
 pub use crate::types::_certificate_authority_usage_mode::CertificateAuthorityUsageMode;
 
+pub use crate::types::_service_affiliation::ServiceAffiliation;
+
 pub use crate::types::_audit_report_response_format::AuditReportResponseFormat;
+
+pub use crate::types::_replica::Replica;
 
 pub use crate::types::_certificate_authority::CertificateAuthority;
 
@@ -21,11 +25,17 @@ pub use crate::types::_signing_algorithm::SigningAlgorithm;
 
 pub use crate::types::_validity::Validity;
 
+pub use crate::types::_issue_certificate_return_value::IssueCertificateReturnValue;
+
 pub use crate::types::_resource_owner::ResourceOwner;
 
 pub use crate::types::_revocation_reason::RevocationReason;
 
 pub use crate::types::_certificate_authority_status::CertificateAuthorityStatus;
+
+pub use crate::types::_batch_create_certificate_authority_replica_request_entry::BatchCreateCertificateAuthorityReplicaRequestEntry;
+
+pub use crate::types::_failed_replica::FailedReplica;
 
 pub use crate::types::_key_algorithm::KeyAlgorithm;
 
@@ -39,15 +49,21 @@ pub use crate::types::_ocsp_configuration::OcspConfiguration;
 
 pub use crate::types::_tag::Tag;
 
+pub use crate::types::_failure_reason::FailureReason;
+
 pub use crate::types::_action_type::ActionType;
 
-pub use crate::types::_failure_reason::FailureReason;
+pub use crate::types::_multi_region_configuration::MultiRegionConfiguration;
 
 pub use crate::types::_extensions::Extensions;
 
 pub use crate::types::_validity_period_type::ValidityPeriodType;
 
+pub use crate::types::_association::Association;
+
 pub use crate::types::_permission::Permission;
+
+pub use crate::types::_replica_failure_reason::ReplicaFailureReason;
 
 pub use crate::types::_key_usage::KeyUsage;
 
@@ -56,6 +72,8 @@ pub use crate::types::_s3_object_acl::S3ObjectAcl;
 pub use crate::types::_crl_distribution_point_extension_configuration::CrlDistributionPointExtensionConfiguration;
 
 pub use crate::types::_crl_type::CrlType;
+
+pub use crate::types::_multi_region_type::MultiRegionType;
 
 pub use crate::types::_custom_attribute::CustomAttribute;
 
@@ -97,9 +115,13 @@ mod _api_passthrough;
 
 mod _asn1_subject;
 
+mod _association;
+
 mod _audit_report_response_format;
 
 mod _audit_report_status;
+
+mod _batch_create_certificate_authority_replica_request_entry;
 
 mod _certificate_authority;
 
@@ -131,15 +153,23 @@ mod _extended_key_usage_type;
 
 mod _extensions;
 
+mod _failed_replica;
+
 mod _failure_reason;
 
 mod _general_name;
+
+mod _issue_certificate_return_value;
 
 mod _key_algorithm;
 
 mod _key_storage_security_standard;
 
 mod _key_usage;
+
+mod _multi_region_configuration;
+
+mod _multi_region_type;
 
 mod _ocsp_configuration;
 
@@ -155,6 +185,10 @@ mod _policy_qualifier_info;
 
 mod _qualifier;
 
+mod _replica;
+
+mod _replica_failure_reason;
+
 mod _resource_owner;
 
 mod _revocation_configuration;
@@ -162,6 +196,8 @@ mod _revocation_configuration;
 mod _revocation_reason;
 
 mod _s3_object_acl;
+
+mod _service_affiliation;
 
 mod _signing_algorithm;
 

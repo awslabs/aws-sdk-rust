@@ -35,13 +35,13 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// The PKCE code challenge method (RFC 7636).
+/// PKCE code challenge method.
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum OAuthCodeChallengeMethod {
-    /// The challenge is BASE64URL(SHA256(code verifier)), without padding.
+    /// <p>The challenge is BASE64URL(SHA256(code verifier)), without padding.</p>
     S256,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

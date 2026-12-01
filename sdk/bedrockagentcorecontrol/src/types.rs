@@ -55,6 +55,8 @@ pub use crate::types::_amazon_pay_configuration_output::AmazonPayConfigurationOu
 
 pub use crate::types::_agent_runtime_endpoint_status::AgentRuntimeEndpointStatus;
 
+pub use crate::types::_agent_runtime_quarantine_status::AgentRuntimeQuarantineStatus;
+
 pub use crate::types::_agent_insight_store_status::AgentInsightStoreStatus;
 
 pub use crate::types::_agent_insight_store_enablement_status::AgentInsightStoreEnablementStatus;
@@ -525,6 +527,12 @@ pub use crate::types::_payment_manager_summary::PaymentManagerSummary;
 
 pub use crate::types::_policy_engine::PolicyEngine;
 
+pub use crate::types::_create_policy_information_provider_configuration::CreatePolicyInformationProviderConfiguration;
+
+pub use crate::types::_policy_information_provider_configuration::PolicyInformationProviderConfiguration;
+
+pub use crate::types::_updated_policy_information_provider_configuration::UpdatedPolicyInformationProviderConfiguration;
+
 pub use crate::types::_policy_engine_summary::PolicyEngineSummary;
 
 pub use crate::types::_policy_generation::PolicyGeneration;
@@ -747,6 +755,10 @@ pub use crate::types::_clustering_frequency::ClusteringFrequency;
 
 pub use crate::types::_result_destination::ResultDestination;
 
+pub use crate::types::_policy_information_provider_credential_provider::PolicyInformationProviderCredentialProvider;
+
+pub use crate::types::_update_policy_information_provider_configuration::UpdatePolicyInformationProviderConfiguration;
+
 pub use crate::types::_server_definition::ServerDefinition;
 
 pub use crate::types::_tools_definition::ToolsDefinition;
@@ -839,6 +851,8 @@ pub use crate::types::_gateway_api_key_credential_provider::GatewayApiKeyCredent
 
 pub use crate::types::_iam_credential_provider::IamCredentialProvider;
 
+pub use crate::types::_svid_credential_provider::SvidCredentialProvider;
+
 pub use crate::types::_harness_remote_mcp_config::HarnessRemoteMcpConfig;
 
 pub use crate::types::_harness_agent_core_browser_config::HarnessAgentCoreBrowserConfig;
@@ -878,6 +892,14 @@ pub use crate::types::_modify_strategy_configuration::ModifyStrategyConfiguratio
 pub use crate::types::_filter_operator::FilterOperator;
 
 pub use crate::types::_filter_value::FilterValue;
+
+pub use crate::types::_policy_information_provider_api_key_credential_provider::PolicyInformationProviderApiKeyCredentialProvider;
+
+pub use crate::types::_policy_information_provider_iam_credentials::PolicyInformationProviderIamCredentials;
+
+pub use crate::types::_policy_information_provider_capability::PolicyInformationProviderCapability;
+
+pub use crate::types::_updated_policy_information_provider_url::UpdatedPolicyInformationProviderUrl;
 
 pub use crate::types::_finding::Finding;
 
@@ -939,6 +961,8 @@ pub use crate::types::_o_auth_grant_type::OAuthGrantType;
 
 pub use crate::types::_api_key_credential_location::ApiKeyCredentialLocation;
 
+pub use crate::types::_svid_signing_algorithm::SvidSigningAlgorithm;
+
 pub use crate::types::_harness_remote_mcp_outbound_auth::HarnessRemoteMcpOutboundAuth;
 
 pub use crate::types::_harness_gateway_outbound_auth::HarnessGatewayOutboundAuth;
@@ -978,6 +1002,8 @@ pub use crate::types::_modify_consolidation_configuration::ModifyConsolidationCo
 pub use crate::types::_modify_reflection_configuration::ModifyReflectionConfiguration;
 
 pub use crate::types::_modify_self_managed_configuration::ModifySelfManagedConfiguration;
+
+pub use crate::types::_policy_information_provider_parameter_type::PolicyInformationProviderParameterType;
 
 pub use crate::types::_finding_type::FindingType;
 
@@ -1072,6 +1098,10 @@ pub use crate::types::_custom_consolidation_configuration_input::CustomConsolida
 pub use crate::types::_custom_reflection_configuration_input::CustomReflectionConfigurationInput;
 
 pub use crate::types::_modify_invocation_configuration_input::ModifyInvocationConfigurationInput;
+
+pub use crate::types::_policy_information_provider_parameter_type_name::PolicyInformationProviderParameterTypeName;
+
+pub use crate::types::_policy_information_provider_method::PolicyInformationProviderMethod;
 
 pub use crate::types::_registry_record_o_auth_credential_provider::RegistryRecordOAuthCredentialProvider;
 
@@ -1182,6 +1212,8 @@ mod _agent_runtime_artifact;
 mod _agent_runtime_endpoint;
 
 mod _agent_runtime_endpoint_status;
+
+mod _agent_runtime_quarantine_status;
 
 mod _agent_runtime_status;
 
@@ -1372,6 +1404,8 @@ mod _content_type;
 mod _cpu_configuration;
 
 mod _cpu_options;
+
+mod _create_policy_information_provider_configuration;
 
 mod _credential_provider;
 
@@ -1977,6 +2011,22 @@ mod _policy_generation_status;
 
 mod _policy_generation_summary;
 
+mod _policy_information_provider_api_key_credential_provider;
+
+mod _policy_information_provider_capability;
+
+mod _policy_information_provider_configuration;
+
+mod _policy_information_provider_credential_provider;
+
+mod _policy_information_provider_iam_credentials;
+
+mod _policy_information_provider_method;
+
+mod _policy_information_provider_parameter_type;
+
+mod _policy_information_provider_parameter_type_name;
+
 mod _policy_statement;
 
 mod _policy_status;
@@ -2183,6 +2233,10 @@ mod _summary_override_configuration_input;
 
 mod _summary_override_consolidation_configuration_input;
 
+mod _svid_credential_provider;
+
+mod _svid_signing_algorithm;
+
 mod _synchronization_configuration;
 
 mod _synchronization_type;
@@ -2227,6 +2281,8 @@ mod _trigger_condition_input;
 
 mod _unit;
 
+mod _update_policy_information_provider_configuration;
+
 mod _updated_a2a_descriptor;
 
 mod _updated_agent_skills_descriptor;
@@ -2252,6 +2308,10 @@ mod _updated_harness_memory_configuration;
 mod _updated_mcp_descriptor;
 
 mod _updated_mcp_descriptor_fields;
+
+mod _updated_policy_information_provider_configuration;
+
+mod _updated_policy_information_provider_url;
 
 mod _updated_server_definition;
 

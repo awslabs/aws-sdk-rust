@@ -7,6 +7,16 @@ pub struct UpdatePolicyEngineInput {
     pub policy_engine_id: ::std::option::Option<::std::string::String>,
     /// <p>The new description for the policy engine.</p>
     pub description: ::std::option::Option<crate::types::UpdatedDescription>,
+    /// <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p></li>
+    /// <li>
+    /// <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p></li>
+    /// </ul>
+    /// <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
+    pub policy_information_provider_configuration:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::UpdatedPolicyInformationProviderConfiguration>>,
 }
 impl UpdatePolicyEngineInput {
     /// <p>The unique identifier of the policy engine to be updated.</p>
@@ -16,6 +26,19 @@ impl UpdatePolicyEngineInput {
     /// <p>The new description for the policy engine.</p>
     pub fn description(&self) -> ::std::option::Option<&crate::types::UpdatedDescription> {
         self.description.as_ref()
+    }
+    /// <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p></li>
+    /// <li>
+    /// <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p></li>
+    /// </ul>
+    /// <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
+    pub fn policy_information_provider_configuration(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, crate::types::UpdatedPolicyInformationProviderConfiguration>> {
+        self.policy_information_provider_configuration.as_ref()
     }
 }
 impl UpdatePolicyEngineInput {
@@ -31,6 +54,8 @@ impl UpdatePolicyEngineInput {
 pub struct UpdatePolicyEngineInputBuilder {
     pub(crate) policy_engine_id: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<crate::types::UpdatedDescription>,
+    pub(crate) policy_information_provider_configuration:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::UpdatedPolicyInformationProviderConfiguration>>,
 }
 impl UpdatePolicyEngineInputBuilder {
     /// <p>The unique identifier of the policy engine to be updated.</p>
@@ -62,6 +87,56 @@ impl UpdatePolicyEngineInputBuilder {
     pub fn get_description(&self) -> &::std::option::Option<crate::types::UpdatedDescription> {
         &self.description
     }
+    /// Adds a key-value pair to `policy_information_provider_configuration`.
+    ///
+    /// To override the contents of this collection use [`set_policy_information_provider_configuration`](Self::set_policy_information_provider_configuration).
+    ///
+    /// <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p></li>
+    /// <li>
+    /// <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p></li>
+    /// </ul>
+    /// <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
+    pub fn policy_information_provider_configuration(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: crate::types::UpdatedPolicyInformationProviderConfiguration,
+    ) -> Self {
+        let mut hash_map = self.policy_information_provider_configuration.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.policy_information_provider_configuration = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p></li>
+    /// <li>
+    /// <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p></li>
+    /// </ul>
+    /// <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
+    pub fn set_policy_information_provider_configuration(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::UpdatedPolicyInformationProviderConfiguration>>,
+    ) -> Self {
+        self.policy_information_provider_configuration = input;
+        self
+    }
+    /// <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p></li>
+    /// <li>
+    /// <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p></li>
+    /// </ul>
+    /// <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
+    pub fn get_policy_information_provider_configuration(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::UpdatedPolicyInformationProviderConfiguration>> {
+        &self.policy_information_provider_configuration
+    }
     /// Consumes the builder and constructs a [`UpdatePolicyEngineInput`](crate::operation::update_policy_engine::UpdatePolicyEngineInput).
     pub fn build(
         self,
@@ -70,6 +145,7 @@ impl UpdatePolicyEngineInputBuilder {
         ::std::result::Result::Ok(crate::operation::update_policy_engine::UpdatePolicyEngineInput {
             policy_engine_id: self.policy_engine_id,
             description: self.description,
+            policy_information_provider_configuration: self.policy_information_provider_configuration,
         })
     }
 }

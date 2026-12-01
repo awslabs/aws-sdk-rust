@@ -3,11 +3,19 @@ pub use crate::types::_certificate_authority_configuration::CertificateAuthority
 
 pub use crate::types::_revocation_configuration::RevocationConfigurationBuilder;
 
+pub use crate::types::_service_affiliation::ServiceAffiliationBuilder;
+
+pub use crate::types::_replica::ReplicaBuilder;
+
 pub use crate::types::_certificate_authority::CertificateAuthorityBuilder;
 
 pub use crate::types::_api_passthrough::ApiPassthroughBuilder;
 
 pub use crate::types::_validity::ValidityBuilder;
+
+pub use crate::types::_batch_create_certificate_authority_replica_request_entry::BatchCreateCertificateAuthorityReplicaRequestEntryBuilder;
+
+pub use crate::types::_failed_replica::FailedReplicaBuilder;
 
 pub use crate::types::_asn1_subject::Asn1SubjectBuilder;
 
@@ -19,7 +27,11 @@ pub use crate::types::_ocsp_configuration::OcspConfigurationBuilder;
 
 pub use crate::types::_tag::TagBuilder;
 
+pub use crate::types::_multi_region_configuration::MultiRegionConfigurationBuilder;
+
 pub use crate::types::_extensions::ExtensionsBuilder;
+
+pub use crate::types::_association::AssociationBuilder;
 
 pub use crate::types::_permission::PermissionBuilder;
 

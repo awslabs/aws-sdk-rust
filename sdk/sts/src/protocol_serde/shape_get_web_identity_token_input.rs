@@ -50,6 +50,11 @@ pub fn ser_get_web_identity_token_input_input_input(
         }
         list_17.finish();
     }
+    #[allow(unused_mut)]
+    let mut scope_19 = writer.prefix("TokenType");
+    if let Some(var_20) = &input.token_type {
+        scope_19.string(var_20.as_str());
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

@@ -327,6 +327,8 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for IssueCertific
 #[non_exhaustive]
 #[derive(::std::fmt::Debug)]
 pub enum IssueCertificateError {
+    /// <p>The request was rejected because it conflicts with the current state of the specified resource.</p>
+    ConflictException(crate::types::error::ConflictException),
     /// <p>One or more of the specified arguments was not valid.</p>
     InvalidArgsException(crate::types::error::InvalidArgsException),
     /// <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
@@ -337,6 +339,10 @@ pub enum IssueCertificateError {
     LimitExceededException(crate::types::error::LimitExceededException),
     /// <p>The certificate signing request is invalid.</p>
     MalformedCsrException(crate::types::error::MalformedCsrException),
+    /// <p>The request has failed for an unspecified reason.</p>
+    RequestFailedException(crate::types::error::RequestFailedException),
+    /// <p>Your request is already in progress.</p>
+    RequestInProgressException(crate::types::error::RequestInProgressException),
     /// <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
@@ -372,14 +378,21 @@ impl IssueCertificateError {
     ///
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
+            Self::ConflictException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidArgsException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidArnException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidStateException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::LimitExceededException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::MalformedCsrException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::RequestFailedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::RequestInProgressException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ResourceNotFoundException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
         }
+    }
+    /// Returns `true` if the error kind is `IssueCertificateError::ConflictException`.
+    pub fn is_conflict_exception(&self) -> bool {
+        matches!(self, Self::ConflictException(_))
     }
     /// Returns `true` if the error kind is `IssueCertificateError::InvalidArgsException`.
     pub fn is_invalid_args_exception(&self) -> bool {
@@ -401,6 +414,14 @@ impl IssueCertificateError {
     pub fn is_malformed_csr_exception(&self) -> bool {
         matches!(self, Self::MalformedCsrException(_))
     }
+    /// Returns `true` if the error kind is `IssueCertificateError::RequestFailedException`.
+    pub fn is_request_failed_exception(&self) -> bool {
+        matches!(self, Self::RequestFailedException(_))
+    }
+    /// Returns `true` if the error kind is `IssueCertificateError::RequestInProgressException`.
+    pub fn is_request_in_progress_exception(&self) -> bool {
+        matches!(self, Self::RequestInProgressException(_))
+    }
     /// Returns `true` if the error kind is `IssueCertificateError::ResourceNotFoundException`.
     pub fn is_resource_not_found_exception(&self) -> bool {
         matches!(self, Self::ResourceNotFoundException(_))
@@ -409,11 +430,14 @@ impl IssueCertificateError {
 impl ::std::error::Error for IssueCertificateError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
+            Self::ConflictException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidArgsException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidArnException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidStateException(_inner) => ::std::option::Option::Some(_inner),
             Self::LimitExceededException(_inner) => ::std::option::Option::Some(_inner),
             Self::MalformedCsrException(_inner) => ::std::option::Option::Some(_inner),
+            Self::RequestFailedException(_inner) => ::std::option::Option::Some(_inner),
+            Self::RequestInProgressException(_inner) => ::std::option::Option::Some(_inner),
             Self::ResourceNotFoundException(_inner) => ::std::option::Option::Some(_inner),
             Self::Unhandled(_inner) => ::std::option::Option::Some(&*_inner.source),
         }
@@ -422,11 +446,14 @@ impl ::std::error::Error for IssueCertificateError {
 impl ::std::fmt::Display for IssueCertificateError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
+            Self::ConflictException(_inner) => _inner.fmt(f),
             Self::InvalidArgsException(_inner) => _inner.fmt(f),
             Self::InvalidArnException(_inner) => _inner.fmt(f),
             Self::InvalidStateException(_inner) => _inner.fmt(f),
             Self::LimitExceededException(_inner) => _inner.fmt(f),
             Self::MalformedCsrException(_inner) => _inner.fmt(f),
+            Self::RequestFailedException(_inner) => _inner.fmt(f),
+            Self::RequestInProgressException(_inner) => _inner.fmt(f),
             Self::ResourceNotFoundException(_inner) => _inner.fmt(f),
             Self::Unhandled(_inner) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
@@ -449,11 +476,14 @@ impl ::aws_smithy_types::retry::ProvideErrorKind for IssueCertificateError {
 impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for IssueCertificateError {
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
+            Self::ConflictException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidArgsException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidArnException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidStateException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::LimitExceededException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::MalformedCsrException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::RequestFailedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::RequestInProgressException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ResourceNotFoundException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::Unhandled(_inner) => &_inner.meta,
         }

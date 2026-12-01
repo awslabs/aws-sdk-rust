@@ -237,4 +237,18 @@ impl StartQueryExecutionFluentBuilder {
     pub fn get_engine_configuration(&self) -> &::std::option::Option<crate::types::EngineConfiguration> {
         self.inner.get_engine_configuration()
     }
+    /// <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+    pub fn engine_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.engine_version(input.into());
+        self
+    }
+    /// <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+    pub fn set_engine_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_engine_version(input);
+        self
+    }
+    /// <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+    pub fn get_engine_version(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_engine_version()
+    }
 }

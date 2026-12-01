@@ -229,6 +229,33 @@ pub(crate) fn de_update_registry_record(
                         depth + 1,
                     )?);
                 }
+                "quarantineReason" => {
+                    builder = builder.set_quarantine_reason(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                            .transpose()?,
+                    );
+                }
+                "quarantineStatus" => {
+                    builder = builder.set_quarantine_status(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| crate::types::QuarantineStatus::from(u.as_ref())))
+                            .transpose()?,
+                    );
+                }
+                "quarantinedAt" => {
+                    builder = builder.set_quarantined_at(::aws_smithy_json::deserialize::token::expect_timestamp_or_null(
+                        tokens.next(),
+                        ::aws_smithy_types::date_time::Format::DateTimeWithOffset,
+                    )?);
+                }
+                "quarantinedBy" => {
+                    builder = builder.set_quarantined_by(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                            .transpose()?,
+                    );
+                }
                 "recordArn" => {
                     builder = builder.set_record_arn(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?

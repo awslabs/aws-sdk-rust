@@ -6,7 +6,7 @@
 pub struct EnvironmentRepositorySource {
     /// Integration that provides the selected repository.
     pub integration_id: ::std::string::String,
-    /// Repository selected from that integration in owner/repository form.
+    /// Repository selected from that integration: owner/repository for GitHub, or the project's full (possibly nested) path for GitLab.
     pub repository: ::std::string::String,
     /// Branch used when a scan does not choose a more specific revision.
     pub default_branch: ::std::option::Option<::std::string::String>,
@@ -17,7 +17,7 @@ impl EnvironmentRepositorySource {
         use std::ops::Deref;
         self.integration_id.deref()
     }
-    /// Repository selected from that integration in owner/repository form.
+    /// Repository selected from that integration: owner/repository for GitHub, or the project's full (possibly nested) path for GitLab.
     pub fn repository(&self) -> &str {
         use std::ops::Deref;
         self.repository.deref()
@@ -58,18 +58,18 @@ impl EnvironmentRepositorySourceBuilder {
     pub fn get_integration_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.integration_id
     }
-    /// Repository selected from that integration in owner/repository form.
+    /// Repository selected from that integration: owner/repository for GitHub, or the project's full (possibly nested) path for GitLab.
     /// This field is required.
     pub fn repository(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.repository = ::std::option::Option::Some(input.into());
         self
     }
-    /// Repository selected from that integration in owner/repository form.
+    /// Repository selected from that integration: owner/repository for GitHub, or the project's full (possibly nested) path for GitLab.
     pub fn set_repository(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.repository = input;
         self
     }
-    /// Repository selected from that integration in owner/repository form.
+    /// Repository selected from that integration: owner/repository for GitHub, or the project's full (possibly nested) path for GitLab.
     pub fn get_repository(&self) -> &::std::option::Option<::std::string::String> {
         &self.repository
     }

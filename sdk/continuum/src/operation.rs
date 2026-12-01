@@ -19,6 +19,15 @@ pub mod create_environment;
 /// Types for the `CreateIntegration` operation.
 pub mod create_integration;
 
+/// Types for the `CreatePackageDecision` operation.
+pub mod create_package_decision;
+
+/// Types for the `CreateSupplyChainPolicy` operation.
+pub mod create_supply_chain_policy;
+
+/// Types for the `CreateSupplyChainPolicyException` operation.
+pub mod create_supply_chain_policy_exception;
+
 /// Types for the `DeleteCollector` operation.
 pub mod delete_collector;
 
@@ -27,6 +36,12 @@ pub mod delete_environment;
 
 /// Types for the `DeleteIntegration` operation.
 pub mod delete_integration;
+
+/// Types for the `DeleteSupplyChainPolicy` operation.
+pub mod delete_supply_chain_policy;
+
+/// Types for the `DeleteSupplyChainPolicyException` operation.
+pub mod delete_supply_chain_policy_exception;
 
 /// Types for the `DisassociateCollector` operation.
 pub mod disassociate_collector;
@@ -55,8 +70,23 @@ pub mod get_environment;
 /// Types for the `GetIntegration` operation.
 pub mod get_integration;
 
+/// Types for the `GetPackageDecision` operation.
+pub mod get_package_decision;
+
 /// Types for the `GetResourcePolicy` operation.
 pub mod get_resource_policy;
+
+/// Types for the `GetSupplyChainManagedPolicy` operation.
+pub mod get_supply_chain_managed_policy;
+
+/// Types for the `GetSupplyChainPolicy` operation.
+pub mod get_supply_chain_policy;
+
+/// Types for the `GetSupplyChainPolicyException` operation.
+pub mod get_supply_chain_policy_exception;
+
+/// Types for the `GetVulnerability` operation.
+pub mod get_vulnerability;
 
 /// Types for the `ListAssociatedCollectors` operation.
 pub mod list_associated_collectors;
@@ -79,17 +109,38 @@ pub mod list_code_scans;
 /// Types for the `ListCollectors` operation.
 pub mod list_collectors;
 
+/// Types for the `ListDecisionEvidence` operation.
+pub mod list_decision_evidence;
+
 /// Types for the `ListEnvironments` operation.
 pub mod list_environments;
 
 /// Types for the `ListIntegrations` operation.
 pub mod list_integrations;
 
+/// Types for the `ListPackageDecisions` operation.
+pub mod list_package_decisions;
+
+/// Types for the `ListSupplyChainPolicies` operation.
+pub mod list_supply_chain_policies;
+
+/// Types for the `ListSupplyChainPolicyExceptions` operation.
+pub mod list_supply_chain_policy_exceptions;
+
+/// Types for the `ListTagsForResource` operation.
+pub mod list_tags_for_resource;
+
 /// Types for the `PutResourcePolicy` operation.
 pub mod put_resource_policy;
 
 /// Types for the `StartIntegrationAuthorization` operation.
 pub mod start_integration_authorization;
+
+/// Types for the `TagResource` operation.
+pub mod tag_resource;
+
+/// Types for the `UntagResource` operation.
+pub mod untag_resource;
 
 /// Types for the `UpdateCollector` operation.
 pub mod update_collector;
@@ -99,3 +150,9 @@ pub mod update_environment;
 
 /// Types for the `UpdateIntegration` operation.
 pub mod update_integration;
+
+/// Types for the `UpdateSupplyChainPolicy` operation.
+pub mod update_supply_chain_policy;
+
+/// Types for the `UpdateSupplyChainPolicyException` operation.
+pub mod update_supply_chain_policy_exception;

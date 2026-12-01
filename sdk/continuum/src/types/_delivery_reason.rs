@@ -34,8 +34,11 @@
 ///     DeliveryReason::ExportReconciliationReadFailed => { /* ... */ },
 ///     DeliveryReason::ExportRoleAssumptionFailed => { /* ... */ },
 ///     DeliveryReason::GithubAccessDenied => { /* ... */ },
+///     DeliveryReason::GithubAccessLost => { /* ... */ },
 ///     DeliveryReason::GithubBaseNotFound => { /* ... */ },
 ///     DeliveryReason::GithubBranchConflict => { /* ... */ },
+///     DeliveryReason::GithubBranchCreationRefused => { /* ... */ },
+///     DeliveryReason::GithubInstallationNotFound => { /* ... */ },
 ///     DeliveryReason::GithubNotFound => { /* ... */ },
 ///     DeliveryReason::GithubRateLimited => { /* ... */ },
 ///     DeliveryReason::GithubRepositoryChanged => { /* ... */ },
@@ -43,6 +46,17 @@
 ///     DeliveryReason::GithubRequestFailed => { /* ... */ },
 ///     DeliveryReason::GithubRequestRejected => { /* ... */ },
 ///     DeliveryReason::GithubResponseInvalid => { /* ... */ },
+///     DeliveryReason::GitlabAccessDenied => { /* ... */ },
+///     DeliveryReason::GitlabBaseNotFound => { /* ... */ },
+///     DeliveryReason::GitlabBranchConflict => { /* ... */ },
+///     DeliveryReason::GitlabBranchProtected => { /* ... */ },
+///     DeliveryReason::GitlabNotFound => { /* ... */ },
+///     DeliveryReason::GitlabProjectChanged => { /* ... */ },
+///     DeliveryReason::GitlabProjectNotFound => { /* ... */ },
+///     DeliveryReason::GitlabRateLimited => { /* ... */ },
+///     DeliveryReason::GitlabRequestFailed => { /* ... */ },
+///     DeliveryReason::GitlabRequestRejected => { /* ... */ },
+///     DeliveryReason::GitlabResponseInvalid => { /* ... */ },
 ///     DeliveryReason::GreenAttemptNotSuccessful => { /* ... */ },
 ///     DeliveryReason::GreenCompletionNotObserved => { /* ... */ },
 ///     DeliveryReason::IncompleteSourceReference => { /* ... */ },
@@ -51,6 +65,7 @@
 ///     DeliveryReason::InvalidCompletedManifest => { /* ... */ },
 ///     DeliveryReason::InvalidExportReceipt => { /* ... */ },
 ///     DeliveryReason::InvalidGithubProvenance => { /* ... */ },
+///     DeliveryReason::InvalidGitlabProvenance => { /* ... */ },
 ///     DeliveryReason::InvalidS3Destination => { /* ... */ },
 ///     DeliveryReason::InvalidServiceReceipt => { /* ... */ },
 ///     DeliveryReason::InvalidSourceInventory => { /* ... */ },
@@ -92,6 +107,7 @@
 ///     DeliveryReason::UnknownSourceProvider => { /* ... */ },
 ///     DeliveryReason::UnsupportedEnvironmentSchema => { /* ... */ },
 ///     DeliveryReason::GithubDestinationNotEnabled => { /* ... */ },
+///     DeliveryReason::GitlabDestinationNotEnabled => { /* ... */ },
 ///     DeliveryReason::PatchCreationPolicyDisabled => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -115,9 +131,10 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Cause of a PATCH delivery's current state; used only by DeliveryState.reason.
-/// These are outcomes of one delivery lifecycle, not shared operation error enums.
-/// The two existing skip-code wire values are retained for compatibility.
+/// Cause of a PATCH delivery's current state. Stored on DeliveryState.reason and
+/// summarized on IssuePatchDelivery for failed and skipped deliveries. These are
+/// outcomes of one delivery lifecycle, not shared operation error enums. The two
+/// existing skip-code wire values are retained for compatibility.
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
@@ -167,10 +184,16 @@ pub enum DeliveryReason {
     ExportRoleAssumptionFailed,
     #[allow(missing_docs)] // documentation missing in model
     GithubAccessDenied,
+    /// Continuum's GitHub App installation no longer has access to the repository.
+    GithubAccessLost,
     /// The pinned Build commit or one of its trees is no longer readable.
     GithubBaseNotFound,
     /// The deterministic delivery branch or its pull request names different content.
     GithubBranchConflict,
+    /// GitHub refused to create the branch used to deliver the patch.
+    GithubBranchCreationRefused,
+    /// Miyu reported that the GitHub App installation no longer exists.
+    GithubInstallationNotFound,
     #[allow(missing_docs)] // documentation missing in model
     GithubNotFound,
     #[allow(missing_docs)] // documentation missing in model
@@ -185,6 +208,29 @@ pub enum DeliveryReason {
     GithubRequestRejected,
     #[allow(missing_docs)] // documentation missing in model
     GithubResponseInvalid,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabAccessDenied,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabBaseNotFound,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabBranchConflict,
+    /// A protected-branch rule of the project covers the delivery branch, whose
+    /// pipelines would get protected CI/CD variables and runners.
+    GitlabBranchProtected,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabNotFound,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabProjectChanged,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabProjectNotFound,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabRateLimited,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabRequestFailed,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabRequestRejected,
+    #[allow(missing_docs)] // documentation missing in model
+    GitlabResponseInvalid,
     /// The GREEN attempt that staged the patch ended without PatchDelivered, or a later attempt superseded it.
     GreenAttemptNotSuccessful,
     /// The staging GREEN attempt never completed within the delivery wait bound.
@@ -201,6 +247,8 @@ pub enum DeliveryReason {
     InvalidExportReceipt,
     #[allow(missing_docs)] // documentation missing in model
     InvalidGithubProvenance,
+    #[allow(missing_docs)] // documentation missing in model
+    InvalidGitlabProvenance,
     #[allow(missing_docs)] // documentation missing in model
     InvalidS3Destination,
     #[allow(missing_docs)] // documentation missing in model
@@ -239,7 +287,8 @@ pub enum DeliveryReason {
     PatchNotSelected,
     #[allow(missing_docs)] // documentation missing in model
     PatchStorageIdentityMissing,
-    /// Rename, mode change, binary content, workflow file or unsafe path.
+    /// Rename, mode change, binary content, workflow file, unsafe path, or a
+    /// symlink or submodule at a patched path.
     PatchUnsupported,
     #[allow(missing_docs)] // documentation missing in model
     PublicationOutcomeUnknownAfterRetryLimit,
@@ -284,6 +333,8 @@ pub enum DeliveryReason {
     #[allow(missing_docs)] // documentation missing in model
     GithubDestinationNotEnabled,
     #[allow(missing_docs)] // documentation missing in model
+    GitlabDestinationNotEnabled,
+    #[allow(missing_docs)] // documentation missing in model
     PatchCreationPolicyDisabled,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -314,8 +365,11 @@ impl ::std::convert::From<&str> for DeliveryReason {
             "EXPORT_RECONCILIATION_READ_FAILED" => DeliveryReason::ExportReconciliationReadFailed,
             "EXPORT_ROLE_ASSUMPTION_FAILED" => DeliveryReason::ExportRoleAssumptionFailed,
             "GITHUB_ACCESS_DENIED" => DeliveryReason::GithubAccessDenied,
+            "GITHUB_ACCESS_LOST" => DeliveryReason::GithubAccessLost,
             "GITHUB_BASE_NOT_FOUND" => DeliveryReason::GithubBaseNotFound,
             "GITHUB_BRANCH_CONFLICT" => DeliveryReason::GithubBranchConflict,
+            "GITHUB_BRANCH_CREATION_REFUSED" => DeliveryReason::GithubBranchCreationRefused,
+            "GITHUB_INSTALLATION_NOT_FOUND" => DeliveryReason::GithubInstallationNotFound,
             "GITHUB_NOT_FOUND" => DeliveryReason::GithubNotFound,
             "GITHUB_RATE_LIMITED" => DeliveryReason::GithubRateLimited,
             "GITHUB_REPOSITORY_CHANGED" => DeliveryReason::GithubRepositoryChanged,
@@ -323,6 +377,17 @@ impl ::std::convert::From<&str> for DeliveryReason {
             "GITHUB_REQUEST_FAILED" => DeliveryReason::GithubRequestFailed,
             "GITHUB_REQUEST_REJECTED" => DeliveryReason::GithubRequestRejected,
             "GITHUB_RESPONSE_INVALID" => DeliveryReason::GithubResponseInvalid,
+            "GITLAB_ACCESS_DENIED" => DeliveryReason::GitlabAccessDenied,
+            "GITLAB_BASE_NOT_FOUND" => DeliveryReason::GitlabBaseNotFound,
+            "GITLAB_BRANCH_CONFLICT" => DeliveryReason::GitlabBranchConflict,
+            "GITLAB_BRANCH_PROTECTED" => DeliveryReason::GitlabBranchProtected,
+            "GITLAB_NOT_FOUND" => DeliveryReason::GitlabNotFound,
+            "GITLAB_PROJECT_CHANGED" => DeliveryReason::GitlabProjectChanged,
+            "GITLAB_PROJECT_NOT_FOUND" => DeliveryReason::GitlabProjectNotFound,
+            "GITLAB_RATE_LIMITED" => DeliveryReason::GitlabRateLimited,
+            "GITLAB_REQUEST_FAILED" => DeliveryReason::GitlabRequestFailed,
+            "GITLAB_REQUEST_REJECTED" => DeliveryReason::GitlabRequestRejected,
+            "GITLAB_RESPONSE_INVALID" => DeliveryReason::GitlabResponseInvalid,
             "GREEN_ATTEMPT_NOT_SUCCESSFUL" => DeliveryReason::GreenAttemptNotSuccessful,
             "GREEN_COMPLETION_NOT_OBSERVED" => DeliveryReason::GreenCompletionNotObserved,
             "INCOMPLETE_SOURCE_REFERENCE" => DeliveryReason::IncompleteSourceReference,
@@ -331,6 +396,7 @@ impl ::std::convert::From<&str> for DeliveryReason {
             "INVALID_COMPLETED_MANIFEST" => DeliveryReason::InvalidCompletedManifest,
             "INVALID_EXPORT_RECEIPT" => DeliveryReason::InvalidExportReceipt,
             "INVALID_GITHUB_PROVENANCE" => DeliveryReason::InvalidGithubProvenance,
+            "INVALID_GITLAB_PROVENANCE" => DeliveryReason::InvalidGitlabProvenance,
             "INVALID_S3_DESTINATION" => DeliveryReason::InvalidS3Destination,
             "INVALID_SERVICE_RECEIPT" => DeliveryReason::InvalidServiceReceipt,
             "INVALID_SOURCE_INVENTORY" => DeliveryReason::InvalidSourceInventory,
@@ -372,6 +438,7 @@ impl ::std::convert::From<&str> for DeliveryReason {
             "UNKNOWN_SOURCE_PROVIDER" => DeliveryReason::UnknownSourceProvider,
             "UNSUPPORTED_ENVIRONMENT_SCHEMA" => DeliveryReason::UnsupportedEnvironmentSchema,
             "github_destination_not_enabled" => DeliveryReason::GithubDestinationNotEnabled,
+            "gitlab_destination_not_enabled" => DeliveryReason::GitlabDestinationNotEnabled,
             "patch_creation_policy_disabled" => DeliveryReason::PatchCreationPolicyDisabled,
             other => DeliveryReason::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -410,8 +477,11 @@ impl DeliveryReason {
             DeliveryReason::ExportReconciliationReadFailed => "EXPORT_RECONCILIATION_READ_FAILED",
             DeliveryReason::ExportRoleAssumptionFailed => "EXPORT_ROLE_ASSUMPTION_FAILED",
             DeliveryReason::GithubAccessDenied => "GITHUB_ACCESS_DENIED",
+            DeliveryReason::GithubAccessLost => "GITHUB_ACCESS_LOST",
             DeliveryReason::GithubBaseNotFound => "GITHUB_BASE_NOT_FOUND",
             DeliveryReason::GithubBranchConflict => "GITHUB_BRANCH_CONFLICT",
+            DeliveryReason::GithubBranchCreationRefused => "GITHUB_BRANCH_CREATION_REFUSED",
+            DeliveryReason::GithubInstallationNotFound => "GITHUB_INSTALLATION_NOT_FOUND",
             DeliveryReason::GithubNotFound => "GITHUB_NOT_FOUND",
             DeliveryReason::GithubRateLimited => "GITHUB_RATE_LIMITED",
             DeliveryReason::GithubRepositoryChanged => "GITHUB_REPOSITORY_CHANGED",
@@ -419,6 +489,17 @@ impl DeliveryReason {
             DeliveryReason::GithubRequestFailed => "GITHUB_REQUEST_FAILED",
             DeliveryReason::GithubRequestRejected => "GITHUB_REQUEST_REJECTED",
             DeliveryReason::GithubResponseInvalid => "GITHUB_RESPONSE_INVALID",
+            DeliveryReason::GitlabAccessDenied => "GITLAB_ACCESS_DENIED",
+            DeliveryReason::GitlabBaseNotFound => "GITLAB_BASE_NOT_FOUND",
+            DeliveryReason::GitlabBranchConflict => "GITLAB_BRANCH_CONFLICT",
+            DeliveryReason::GitlabBranchProtected => "GITLAB_BRANCH_PROTECTED",
+            DeliveryReason::GitlabNotFound => "GITLAB_NOT_FOUND",
+            DeliveryReason::GitlabProjectChanged => "GITLAB_PROJECT_CHANGED",
+            DeliveryReason::GitlabProjectNotFound => "GITLAB_PROJECT_NOT_FOUND",
+            DeliveryReason::GitlabRateLimited => "GITLAB_RATE_LIMITED",
+            DeliveryReason::GitlabRequestFailed => "GITLAB_REQUEST_FAILED",
+            DeliveryReason::GitlabRequestRejected => "GITLAB_REQUEST_REJECTED",
+            DeliveryReason::GitlabResponseInvalid => "GITLAB_RESPONSE_INVALID",
             DeliveryReason::GreenAttemptNotSuccessful => "GREEN_ATTEMPT_NOT_SUCCESSFUL",
             DeliveryReason::GreenCompletionNotObserved => "GREEN_COMPLETION_NOT_OBSERVED",
             DeliveryReason::IncompleteSourceReference => "INCOMPLETE_SOURCE_REFERENCE",
@@ -427,6 +508,7 @@ impl DeliveryReason {
             DeliveryReason::InvalidCompletedManifest => "INVALID_COMPLETED_MANIFEST",
             DeliveryReason::InvalidExportReceipt => "INVALID_EXPORT_RECEIPT",
             DeliveryReason::InvalidGithubProvenance => "INVALID_GITHUB_PROVENANCE",
+            DeliveryReason::InvalidGitlabProvenance => "INVALID_GITLAB_PROVENANCE",
             DeliveryReason::InvalidS3Destination => "INVALID_S3_DESTINATION",
             DeliveryReason::InvalidServiceReceipt => "INVALID_SERVICE_RECEIPT",
             DeliveryReason::InvalidSourceInventory => "INVALID_SOURCE_INVENTORY",
@@ -468,6 +550,7 @@ impl DeliveryReason {
             DeliveryReason::UnknownSourceProvider => "UNKNOWN_SOURCE_PROVIDER",
             DeliveryReason::UnsupportedEnvironmentSchema => "UNSUPPORTED_ENVIRONMENT_SCHEMA",
             DeliveryReason::GithubDestinationNotEnabled => "github_destination_not_enabled",
+            DeliveryReason::GitlabDestinationNotEnabled => "gitlab_destination_not_enabled",
             DeliveryReason::PatchCreationPolicyDisabled => "patch_creation_policy_disabled",
             DeliveryReason::Unknown(value) => value.as_str(),
         }
@@ -497,8 +580,11 @@ impl DeliveryReason {
             "EXPORT_RECONCILIATION_READ_FAILED",
             "EXPORT_ROLE_ASSUMPTION_FAILED",
             "GITHUB_ACCESS_DENIED",
+            "GITHUB_ACCESS_LOST",
             "GITHUB_BASE_NOT_FOUND",
             "GITHUB_BRANCH_CONFLICT",
+            "GITHUB_BRANCH_CREATION_REFUSED",
+            "GITHUB_INSTALLATION_NOT_FOUND",
             "GITHUB_NOT_FOUND",
             "GITHUB_RATE_LIMITED",
             "GITHUB_REPOSITORY_CHANGED",
@@ -506,6 +592,17 @@ impl DeliveryReason {
             "GITHUB_REQUEST_FAILED",
             "GITHUB_REQUEST_REJECTED",
             "GITHUB_RESPONSE_INVALID",
+            "GITLAB_ACCESS_DENIED",
+            "GITLAB_BASE_NOT_FOUND",
+            "GITLAB_BRANCH_CONFLICT",
+            "GITLAB_BRANCH_PROTECTED",
+            "GITLAB_NOT_FOUND",
+            "GITLAB_PROJECT_CHANGED",
+            "GITLAB_PROJECT_NOT_FOUND",
+            "GITLAB_RATE_LIMITED",
+            "GITLAB_REQUEST_FAILED",
+            "GITLAB_REQUEST_REJECTED",
+            "GITLAB_RESPONSE_INVALID",
             "GREEN_ATTEMPT_NOT_SUCCESSFUL",
             "GREEN_COMPLETION_NOT_OBSERVED",
             "INCOMPLETE_SOURCE_REFERENCE",
@@ -514,6 +611,7 @@ impl DeliveryReason {
             "INVALID_COMPLETED_MANIFEST",
             "INVALID_EXPORT_RECEIPT",
             "INVALID_GITHUB_PROVENANCE",
+            "INVALID_GITLAB_PROVENANCE",
             "INVALID_S3_DESTINATION",
             "INVALID_SERVICE_RECEIPT",
             "INVALID_SOURCE_INVENTORY",
@@ -555,6 +653,7 @@ impl DeliveryReason {
             "UNKNOWN_SOURCE_PROVIDER",
             "UNSUPPORTED_ENVIRONMENT_SCHEMA",
             "github_destination_not_enabled",
+            "gitlab_destination_not_enabled",
             "patch_creation_policy_disabled",
         ]
     }
@@ -601,8 +700,11 @@ impl ::std::fmt::Display for DeliveryReason {
             DeliveryReason::ExportReconciliationReadFailed => write!(f, "EXPORT_RECONCILIATION_READ_FAILED"),
             DeliveryReason::ExportRoleAssumptionFailed => write!(f, "EXPORT_ROLE_ASSUMPTION_FAILED"),
             DeliveryReason::GithubAccessDenied => write!(f, "GITHUB_ACCESS_DENIED"),
+            DeliveryReason::GithubAccessLost => write!(f, "GITHUB_ACCESS_LOST"),
             DeliveryReason::GithubBaseNotFound => write!(f, "GITHUB_BASE_NOT_FOUND"),
             DeliveryReason::GithubBranchConflict => write!(f, "GITHUB_BRANCH_CONFLICT"),
+            DeliveryReason::GithubBranchCreationRefused => write!(f, "GITHUB_BRANCH_CREATION_REFUSED"),
+            DeliveryReason::GithubInstallationNotFound => write!(f, "GITHUB_INSTALLATION_NOT_FOUND"),
             DeliveryReason::GithubNotFound => write!(f, "GITHUB_NOT_FOUND"),
             DeliveryReason::GithubRateLimited => write!(f, "GITHUB_RATE_LIMITED"),
             DeliveryReason::GithubRepositoryChanged => write!(f, "GITHUB_REPOSITORY_CHANGED"),
@@ -610,6 +712,17 @@ impl ::std::fmt::Display for DeliveryReason {
             DeliveryReason::GithubRequestFailed => write!(f, "GITHUB_REQUEST_FAILED"),
             DeliveryReason::GithubRequestRejected => write!(f, "GITHUB_REQUEST_REJECTED"),
             DeliveryReason::GithubResponseInvalid => write!(f, "GITHUB_RESPONSE_INVALID"),
+            DeliveryReason::GitlabAccessDenied => write!(f, "GITLAB_ACCESS_DENIED"),
+            DeliveryReason::GitlabBaseNotFound => write!(f, "GITLAB_BASE_NOT_FOUND"),
+            DeliveryReason::GitlabBranchConflict => write!(f, "GITLAB_BRANCH_CONFLICT"),
+            DeliveryReason::GitlabBranchProtected => write!(f, "GITLAB_BRANCH_PROTECTED"),
+            DeliveryReason::GitlabNotFound => write!(f, "GITLAB_NOT_FOUND"),
+            DeliveryReason::GitlabProjectChanged => write!(f, "GITLAB_PROJECT_CHANGED"),
+            DeliveryReason::GitlabProjectNotFound => write!(f, "GITLAB_PROJECT_NOT_FOUND"),
+            DeliveryReason::GitlabRateLimited => write!(f, "GITLAB_RATE_LIMITED"),
+            DeliveryReason::GitlabRequestFailed => write!(f, "GITLAB_REQUEST_FAILED"),
+            DeliveryReason::GitlabRequestRejected => write!(f, "GITLAB_REQUEST_REJECTED"),
+            DeliveryReason::GitlabResponseInvalid => write!(f, "GITLAB_RESPONSE_INVALID"),
             DeliveryReason::GreenAttemptNotSuccessful => write!(f, "GREEN_ATTEMPT_NOT_SUCCESSFUL"),
             DeliveryReason::GreenCompletionNotObserved => write!(f, "GREEN_COMPLETION_NOT_OBSERVED"),
             DeliveryReason::IncompleteSourceReference => write!(f, "INCOMPLETE_SOURCE_REFERENCE"),
@@ -618,6 +731,7 @@ impl ::std::fmt::Display for DeliveryReason {
             DeliveryReason::InvalidCompletedManifest => write!(f, "INVALID_COMPLETED_MANIFEST"),
             DeliveryReason::InvalidExportReceipt => write!(f, "INVALID_EXPORT_RECEIPT"),
             DeliveryReason::InvalidGithubProvenance => write!(f, "INVALID_GITHUB_PROVENANCE"),
+            DeliveryReason::InvalidGitlabProvenance => write!(f, "INVALID_GITLAB_PROVENANCE"),
             DeliveryReason::InvalidS3Destination => write!(f, "INVALID_S3_DESTINATION"),
             DeliveryReason::InvalidServiceReceipt => write!(f, "INVALID_SERVICE_RECEIPT"),
             DeliveryReason::InvalidSourceInventory => write!(f, "INVALID_SOURCE_INVENTORY"),
@@ -659,6 +773,7 @@ impl ::std::fmt::Display for DeliveryReason {
             DeliveryReason::UnknownSourceProvider => write!(f, "UNKNOWN_SOURCE_PROVIDER"),
             DeliveryReason::UnsupportedEnvironmentSchema => write!(f, "UNSUPPORTED_ENVIRONMENT_SCHEMA"),
             DeliveryReason::GithubDestinationNotEnabled => write!(f, "github_destination_not_enabled"),
+            DeliveryReason::GitlabDestinationNotEnabled => write!(f, "gitlab_destination_not_enabled"),
             DeliveryReason::PatchCreationPolicyDisabled => write!(f, "patch_creation_policy_disabled"),
             DeliveryReason::Unknown(value) => write!(f, "{value}"),
         }

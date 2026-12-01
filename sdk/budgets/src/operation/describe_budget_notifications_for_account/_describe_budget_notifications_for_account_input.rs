@@ -9,6 +9,8 @@ pub struct DescribeBudgetNotificationsForAccountInput {
     pub max_results: ::std::option::Option<i32>,
     /// <p>A generic string.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+    pub metrics: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>,
 }
 impl DescribeBudgetNotificationsForAccountInput {
     /// <p>The account ID of the user. It's a 12-digit number.</p>
@@ -22,6 +24,12 @@ impl DescribeBudgetNotificationsForAccountInput {
     /// <p>A generic string.</p>
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.metrics.is_none()`.
+    pub fn metrics(&self) -> &[crate::types::Metric] {
+        self.metrics.as_deref().unwrap_or_default()
     }
 }
 impl DescribeBudgetNotificationsForAccountInput {
@@ -38,6 +46,7 @@ pub struct DescribeBudgetNotificationsForAccountInputBuilder {
     pub(crate) account_id: ::std::option::Option<::std::string::String>,
     pub(crate) max_results: ::std::option::Option<i32>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
+    pub(crate) metrics: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>,
 }
 impl DescribeBudgetNotificationsForAccountInputBuilder {
     /// <p>The account ID of the user. It's a 12-digit number.</p>
@@ -83,6 +92,26 @@ impl DescribeBudgetNotificationsForAccountInputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
+    /// Appends an item to `metrics`.
+    ///
+    /// To override the contents of this collection use [`set_metrics`](Self::set_metrics).
+    ///
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+    pub fn metrics(mut self, input: crate::types::Metric) -> Self {
+        let mut v = self.metrics.unwrap_or_default();
+        v.push(input);
+        self.metrics = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+    pub fn set_metrics(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>) -> Self {
+        self.metrics = input;
+        self
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only the notifications for budgets that use one of the specified metrics.</p>
+    pub fn get_metrics(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Metric>> {
+        &self.metrics
+    }
     /// Consumes the builder and constructs a [`DescribeBudgetNotificationsForAccountInput`](crate::operation::describe_budget_notifications_for_account::DescribeBudgetNotificationsForAccountInput).
     pub fn build(
         self,
@@ -95,6 +124,7 @@ impl DescribeBudgetNotificationsForAccountInputBuilder {
                 account_id: self.account_id,
                 max_results: self.max_results,
                 next_token: self.next_token,
+                metrics: self.metrics,
             },
         )
     }

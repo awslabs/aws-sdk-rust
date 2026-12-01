@@ -66,6 +66,21 @@ pub fn de_create_policy_engine_http_error(
             }
             tmp
         }),
+        "ResourceNotFoundException" => crate::operation::create_policy_engine::CreatePolicyEngineError::ResourceNotFoundException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::ResourceNotFoundExceptionBuilder::default();
+                output = crate::protocol_serde::shape_resource_not_found_exception::de_resource_not_found_exception_json_err(_response_body, output)
+                    .map_err(crate::operation::create_policy_engine::CreatePolicyEngineError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
         "ServiceQuotaExceededException" => crate::operation::create_policy_engine::CreatePolicyEngineError::ServiceQuotaExceededException({
             #[allow(unused_mut)]
             let mut tmp = {
@@ -204,6 +219,15 @@ pub(crate) fn de_create_policy_engine(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
                             .map(|s| s.to_unescaped().map(|u| u.into_owned()))
                             .transpose()?,
+                    );
+                }
+                "policyInformationProviderConfiguration" => {
+                    builder = builder.set_policy_information_provider_configuration(
+                        crate::protocol_serde::shape_policy_information_provider_configurations::de_policy_information_provider_configurations(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?,
                     );
                 }
                 "status" => {

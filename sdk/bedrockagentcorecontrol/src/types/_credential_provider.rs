@@ -10,6 +10,8 @@ pub enum CredentialProvider {
     IamCredentialProvider(crate::types::IamCredentialProvider),
     /// <p>The OAuth credential provider. This provider uses OAuth authentication to access the target endpoint.</p>
     OauthCredentialProvider(crate::types::OAuthCredentialProvider),
+    /// <p>The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.</p>
+    SvidCredentialProvider(crate::types::SvidCredentialProvider),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -59,6 +61,19 @@ impl CredentialProvider {
     /// Returns true if this is a [`OauthCredentialProvider`](crate::types::CredentialProvider::OauthCredentialProvider).
     pub fn is_oauth_credential_provider(&self) -> bool {
         self.as_oauth_credential_provider().is_ok()
+    }
+    /// Tries to convert the enum instance into [`SvidCredentialProvider`](crate::types::CredentialProvider::SvidCredentialProvider), extracting the inner [`SvidCredentialProvider`](crate::types::SvidCredentialProvider).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_svid_credential_provider(&self) -> ::std::result::Result<&crate::types::SvidCredentialProvider, &Self> {
+        if let CredentialProvider::SvidCredentialProvider(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`SvidCredentialProvider`](crate::types::CredentialProvider::SvidCredentialProvider).
+    pub fn is_svid_credential_provider(&self) -> bool {
+        self.as_svid_credential_provider().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

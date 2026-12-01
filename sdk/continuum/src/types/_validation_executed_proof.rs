@@ -10,6 +10,10 @@ pub struct ValidationExecutedProof {
     pub output: ::std::option::Option<crate::types::ValidationProofOutput>,
     /// Effect the execution actually produced. `observedEffect` rather than `effect`: this one was witnessed, and the name has to stay distinguishable from `ValidationSourceAnalysis.inferredEffect`, which was not.
     pub observed_effect: ::std::option::Option<crate::types::ExploitEffect>,
+    /// Agent-declared real boundary, conditions and substitutions. Absent: not recorded.
+    pub setting: ::std::option::Option<crate::types::ValidationProofSetting>,
+    /// Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.
+    pub result_materials: ::std::option::Option<::std::vec::Vec<crate::types::ValidationProofResultMaterial>>,
 }
 impl ValidationExecutedProof {
     /// The code that was run. Not a request payload: it imports the repository's own modules and drives the vulnerable code path directly.
@@ -23,6 +27,16 @@ impl ValidationExecutedProof {
     /// Effect the execution actually produced. `observedEffect` rather than `effect`: this one was witnessed, and the name has to stay distinguishable from `ValidationSourceAnalysis.inferredEffect`, which was not.
     pub fn observed_effect(&self) -> ::std::option::Option<&crate::types::ExploitEffect> {
         self.observed_effect.as_ref()
+    }
+    /// Agent-declared real boundary, conditions and substitutions. Absent: not recorded.
+    pub fn setting(&self) -> ::std::option::Option<&crate::types::ValidationProofSetting> {
+        self.setting.as_ref()
+    }
+    /// Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.result_materials.is_none()`.
+    pub fn result_materials(&self) -> &[crate::types::ValidationProofResultMaterial] {
+        self.result_materials.as_deref().unwrap_or_default()
     }
 }
 impl ValidationExecutedProof {
@@ -39,6 +53,8 @@ pub struct ValidationExecutedProofBuilder {
     pub(crate) code: ::std::option::Option<crate::types::ValidationProofCode>,
     pub(crate) output: ::std::option::Option<crate::types::ValidationProofOutput>,
     pub(crate) observed_effect: ::std::option::Option<crate::types::ExploitEffect>,
+    pub(crate) setting: ::std::option::Option<crate::types::ValidationProofSetting>,
+    pub(crate) result_materials: ::std::option::Option<::std::vec::Vec<crate::types::ValidationProofResultMaterial>>,
 }
 impl ValidationExecutedProofBuilder {
     /// The code that was run. Not a request payload: it imports the repository's own modules and drives the vulnerable code path directly.
@@ -84,12 +100,48 @@ impl ValidationExecutedProofBuilder {
     pub fn get_observed_effect(&self) -> &::std::option::Option<crate::types::ExploitEffect> {
         &self.observed_effect
     }
+    /// Agent-declared real boundary, conditions and substitutions. Absent: not recorded.
+    pub fn setting(mut self, input: crate::types::ValidationProofSetting) -> Self {
+        self.setting = ::std::option::Option::Some(input);
+        self
+    }
+    /// Agent-declared real boundary, conditions and substitutions. Absent: not recorded.
+    pub fn set_setting(mut self, input: ::std::option::Option<crate::types::ValidationProofSetting>) -> Self {
+        self.setting = input;
+        self
+    }
+    /// Agent-declared real boundary, conditions and substitutions. Absent: not recorded.
+    pub fn get_setting(&self) -> &::std::option::Option<crate::types::ValidationProofSetting> {
+        &self.setting
+    }
+    /// Appends an item to `result_materials`.
+    ///
+    /// To override the contents of this collection use [`set_result_materials`](Self::set_result_materials).
+    ///
+    /// Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.
+    pub fn result_materials(mut self, input: crate::types::ValidationProofResultMaterial) -> Self {
+        let mut v = self.result_materials.unwrap_or_default();
+        v.push(input);
+        self.result_materials = ::std::option::Option::Some(v);
+        self
+    }
+    /// Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.
+    pub fn set_result_materials(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ValidationProofResultMaterial>>) -> Self {
+        self.result_materials = input;
+        self
+    }
+    /// Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.
+    pub fn get_result_materials(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ValidationProofResultMaterial>> {
+        &self.result_materials
+    }
     /// Consumes the builder and constructs a [`ValidationExecutedProof`](crate::types::ValidationExecutedProof).
     pub fn build(self) -> crate::types::ValidationExecutedProof {
         crate::types::ValidationExecutedProof {
             code: self.code,
             output: self.output,
             observed_effect: self.observed_effect,
+            setting: self.setting,
+            result_materials: self.result_materials,
         }
     }
 }

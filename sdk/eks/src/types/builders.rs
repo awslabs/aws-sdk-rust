@@ -69,6 +69,8 @@ pub use crate::types::_warm_pool_config::WarmPoolConfigBuilder;
 
 pub use crate::types::_nodegroup::NodegroupBuilder;
 
+pub use crate::types::_workload_identity_config_request::WorkloadIdentityConfigRequestBuilder;
+
 pub use crate::types::_pod_identity_association::PodIdentityAssociationBuilder;
 
 pub use crate::types::_certificate_authority::CertificateAuthorityBuilder;
@@ -170,6 +172,8 @@ pub use crate::types::_taint::TaintBuilder;
 pub use crate::types::_nodegroup_resources::NodegroupResourcesBuilder;
 
 pub use crate::types::_nodegroup_health::NodegroupHealthBuilder;
+
+pub use crate::types::_workload_identity_config_response::WorkloadIdentityConfigResponseBuilder;
 
 pub use crate::types::_addon_pod_identity_configuration::AddonPodIdentityConfigurationBuilder;
 

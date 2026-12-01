@@ -4,13 +4,25 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AutoDetectionConfiguration {
-    /// <p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>
+    /// <p>The registry detects resources from this source. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p></li>
+    /// <li>
+    /// <p><code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p></li>
+    /// </ul>
     pub scope: crate::types::AutoDetectionScope,
     /// <p>Specifies whether auto-detection is requested for the registry. Setting this to <code>true</code> is necessary but not sufficient for auto-detection to become active; the preconditions of the configured scope must also be met.</p>
     pub enabled: bool,
 }
 impl AutoDetectionConfiguration {
-    /// <p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>
+    /// <p>The registry detects resources from this source. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p></li>
+    /// <li>
+    /// <p><code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p></li>
+    /// </ul>
     pub fn scope(&self) -> &crate::types::AutoDetectionScope {
         &self.scope
     }
@@ -34,18 +46,36 @@ pub struct AutoDetectionConfigurationBuilder {
     pub(crate) enabled: ::std::option::Option<bool>,
 }
 impl AutoDetectionConfigurationBuilder {
-    /// <p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>
+    /// <p>The registry detects resources from this source. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p></li>
+    /// <li>
+    /// <p><code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p></li>
+    /// </ul>
     /// This field is required.
     pub fn scope(mut self, input: crate::types::AutoDetectionScope) -> Self {
         self.scope = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>
+    /// <p>The registry detects resources from this source. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p></li>
+    /// <li>
+    /// <p><code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p></li>
+    /// </ul>
     pub fn set_scope(mut self, input: ::std::option::Option<crate::types::AutoDetectionScope>) -> Self {
         self.scope = input;
         self
     }
-    /// <p>The source from which resources are detected. For example, <code>ORGANIZATION</code> sources resources from all member accounts of an Amazon Web Services organization.</p>
+    /// <p>The registry detects resources from this source. Valid values are:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>ORGANIZATION</code> – Sources resources from the management account and all member accounts of an Amazon Web Services organization.</p></li>
+    /// <li>
+    /// <p><code>ACCOUNT</code> – Sources resources from only the Amazon Web Services account that owns the registry, and doesn't require an organization.</p></li>
+    /// </ul>
     pub fn get_scope(&self) -> &::std::option::Option<crate::types::AutoDetectionScope> {
         &self.scope
     }

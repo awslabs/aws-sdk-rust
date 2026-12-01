@@ -4,11 +4,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GitHubDetails {
-    /// The name of the GitHub organization associated with the integration.
+    /// <p>The name of the GitHub organization associated with the integration.</p>
     pub organization_name: ::std::option::Option<::std::string::String>,
 }
 impl GitHubDetails {
-    /// The name of the GitHub organization associated with the integration.
+    /// <p>The name of the GitHub organization associated with the integration.</p>
     pub fn organization_name(&self) -> ::std::option::Option<&str> {
         self.organization_name.as_deref()
     }
@@ -27,17 +27,17 @@ pub struct GitHubDetailsBuilder {
     pub(crate) organization_name: ::std::option::Option<::std::string::String>,
 }
 impl GitHubDetailsBuilder {
-    /// The name of the GitHub organization associated with the integration.
+    /// <p>The name of the GitHub organization associated with the integration.</p>
     pub fn organization_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.organization_name = ::std::option::Option::Some(input.into());
         self
     }
-    /// The name of the GitHub organization associated with the integration.
+    /// <p>The name of the GitHub organization associated with the integration.</p>
     pub fn set_organization_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.organization_name = input;
         self
     }
-    /// The name of the GitHub organization associated with the integration.
+    /// <p>The name of the GitHub organization associated with the integration.</p>
     pub fn get_organization_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.organization_name
     }

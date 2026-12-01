@@ -360,4 +360,18 @@ impl CreateGatewayFluentBuilder {
     pub fn get_domain_override(&self) -> &::std::option::Option<crate::types::DomainOverride> {
         self.inner.get_domain_override()
     }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.workload_identity_template_arn(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_workload_identity_template_arn(input);
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_workload_identity_template_arn()
+    }
 }

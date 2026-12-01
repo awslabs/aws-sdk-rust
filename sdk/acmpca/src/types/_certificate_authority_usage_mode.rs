@@ -13,6 +13,7 @@
 /// # let certificateauthorityusagemode = unimplemented!();
 /// match certificateauthorityusagemode {
 ///     CertificateAuthorityUsageMode::GeneralPurpose => { /* ... */ },
+///     CertificateAuthorityUsageMode::ServiceAffiliated => { /* ... */ },
 ///     CertificateAuthorityUsageMode::ShortLivedCertificate => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -44,6 +45,8 @@
 pub enum CertificateAuthorityUsageMode {
     #[allow(missing_docs)] // documentation missing in model
     GeneralPurpose,
+    /// <p>Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it, on behalf of its resources.</p>
+    ServiceAffiliated,
     #[allow(missing_docs)] // documentation missing in model
     ShortLivedCertificate,
     /// `Unknown` contains new variants that have been added since this code was generated.
@@ -54,6 +57,7 @@ impl ::std::convert::From<&str> for CertificateAuthorityUsageMode {
     fn from(s: &str) -> Self {
         match s {
             "GENERAL_PURPOSE" => CertificateAuthorityUsageMode::GeneralPurpose,
+            "SERVICE_AFFILIATED" => CertificateAuthorityUsageMode::ServiceAffiliated,
             "SHORT_LIVED_CERTIFICATE" => CertificateAuthorityUsageMode::ShortLivedCertificate,
             other => CertificateAuthorityUsageMode::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -71,13 +75,14 @@ impl CertificateAuthorityUsageMode {
     pub fn as_str(&self) -> &str {
         match self {
             CertificateAuthorityUsageMode::GeneralPurpose => "GENERAL_PURPOSE",
+            CertificateAuthorityUsageMode::ServiceAffiliated => "SERVICE_AFFILIATED",
             CertificateAuthorityUsageMode::ShortLivedCertificate => "SHORT_LIVED_CERTIFICATE",
             CertificateAuthorityUsageMode::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["GENERAL_PURPOSE", "SHORT_LIVED_CERTIFICATE"]
+        &["GENERAL_PURPOSE", "SERVICE_AFFILIATED", "SHORT_LIVED_CERTIFICATE"]
     }
 }
 impl ::std::convert::AsRef<str> for CertificateAuthorityUsageMode {
@@ -101,6 +106,7 @@ impl ::std::fmt::Display for CertificateAuthorityUsageMode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             CertificateAuthorityUsageMode::GeneralPurpose => write!(f, "GENERAL_PURPOSE"),
+            CertificateAuthorityUsageMode::ServiceAffiliated => write!(f, "SERVICE_AFFILIATED"),
             CertificateAuthorityUsageMode::ShortLivedCertificate => write!(f, "SHORT_LIVED_CERTIFICATE"),
             CertificateAuthorityUsageMode::Unknown(value) => write!(f, "{value}"),
         }

@@ -7,8 +7,8 @@ pub struct GetScopedCredentialsInput {
     /// <p>A request must provide at least one of <code>Policy</code> or <code>DurationSeconds</code>. Both parameters are optional individually, but you must specify at least one of them.</p>
     /// <p>The resulting session's permissions are the intersection of the calling session's existing permissions and this scope down policy. You cannot use this scope down policy to grant more permissions than the calling session already has.</p>
     /// <p>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters.</p><note>
-    /// <p>An internal conversion compresses the inline scope down policy into a packed binary format that has a separate limit. If the packed policy exceeds this limit, the request fails with <code>PackedPolicyTooLarge</code>.</p>
-    /// <p>If the document is not valid IAM policy JSON, the request fails with <code>MalformedPolicyDocument</code>.</p>
+    /// <p>If the session token exceeds the maximum allowed size, <code>GetScopedCredentials</code> returns a <code>PackedPolicyTooLarge</code> error. Reduce the size of the scope down policy and try again.</p>
+    /// <p>If the document is not valid IAM policy JSON, <code>GetScopedCredentials</code> returns a <code>MalformedPolicyDocument</code> error. Correct the policy document and try again.</p>
     /// </note>
     pub policy: ::std::option::Option<::std::string::String>,
     /// <p>The duration, in seconds, of the resulting scoped down credentials. The value can range from 1 second to 129,600 seconds (36 hours).</p>
@@ -24,8 +24,8 @@ impl GetScopedCredentialsInput {
     /// <p>A request must provide at least one of <code>Policy</code> or <code>DurationSeconds</code>. Both parameters are optional individually, but you must specify at least one of them.</p>
     /// <p>The resulting session's permissions are the intersection of the calling session's existing permissions and this scope down policy. You cannot use this scope down policy to grant more permissions than the calling session already has.</p>
     /// <p>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters.</p><note>
-    /// <p>An internal conversion compresses the inline scope down policy into a packed binary format that has a separate limit. If the packed policy exceeds this limit, the request fails with <code>PackedPolicyTooLarge</code>.</p>
-    /// <p>If the document is not valid IAM policy JSON, the request fails with <code>MalformedPolicyDocument</code>.</p>
+    /// <p>If the session token exceeds the maximum allowed size, <code>GetScopedCredentials</code> returns a <code>PackedPolicyTooLarge</code> error. Reduce the size of the scope down policy and try again.</p>
+    /// <p>If the document is not valid IAM policy JSON, <code>GetScopedCredentials</code> returns a <code>MalformedPolicyDocument</code> error. Correct the policy document and try again.</p>
     /// </note>
     pub fn policy(&self) -> ::std::option::Option<&str> {
         self.policy.as_deref()
@@ -65,8 +65,8 @@ impl GetScopedCredentialsInputBuilder {
     /// <p>A request must provide at least one of <code>Policy</code> or <code>DurationSeconds</code>. Both parameters are optional individually, but you must specify at least one of them.</p>
     /// <p>The resulting session's permissions are the intersection of the calling session's existing permissions and this scope down policy. You cannot use this scope down policy to grant more permissions than the calling session already has.</p>
     /// <p>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters.</p><note>
-    /// <p>An internal conversion compresses the inline scope down policy into a packed binary format that has a separate limit. If the packed policy exceeds this limit, the request fails with <code>PackedPolicyTooLarge</code>.</p>
-    /// <p>If the document is not valid IAM policy JSON, the request fails with <code>MalformedPolicyDocument</code>.</p>
+    /// <p>If the session token exceeds the maximum allowed size, <code>GetScopedCredentials</code> returns a <code>PackedPolicyTooLarge</code> error. Reduce the size of the scope down policy and try again.</p>
+    /// <p>If the document is not valid IAM policy JSON, <code>GetScopedCredentials</code> returns a <code>MalformedPolicyDocument</code> error. Correct the policy document and try again.</p>
     /// </note>
     pub fn policy(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.policy = ::std::option::Option::Some(input.into());
@@ -76,8 +76,8 @@ impl GetScopedCredentialsInputBuilder {
     /// <p>A request must provide at least one of <code>Policy</code> or <code>DurationSeconds</code>. Both parameters are optional individually, but you must specify at least one of them.</p>
     /// <p>The resulting session's permissions are the intersection of the calling session's existing permissions and this scope down policy. You cannot use this scope down policy to grant more permissions than the calling session already has.</p>
     /// <p>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters.</p><note>
-    /// <p>An internal conversion compresses the inline scope down policy into a packed binary format that has a separate limit. If the packed policy exceeds this limit, the request fails with <code>PackedPolicyTooLarge</code>.</p>
-    /// <p>If the document is not valid IAM policy JSON, the request fails with <code>MalformedPolicyDocument</code>.</p>
+    /// <p>If the session token exceeds the maximum allowed size, <code>GetScopedCredentials</code> returns a <code>PackedPolicyTooLarge</code> error. Reduce the size of the scope down policy and try again.</p>
+    /// <p>If the document is not valid IAM policy JSON, <code>GetScopedCredentials</code> returns a <code>MalformedPolicyDocument</code> error. Correct the policy document and try again.</p>
     /// </note>
     pub fn set_policy(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.policy = input;
@@ -87,8 +87,8 @@ impl GetScopedCredentialsInputBuilder {
     /// <p>A request must provide at least one of <code>Policy</code> or <code>DurationSeconds</code>. Both parameters are optional individually, but you must specify at least one of them.</p>
     /// <p>The resulting session's permissions are the intersection of the calling session's existing permissions and this scope down policy. You cannot use this scope down policy to grant more permissions than the calling session already has.</p>
     /// <p>The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\u0020 through \u00FF). It can also include the tab (\u0009), linefeed (\u000A), and carriage return (\u000D) characters.</p><note>
-    /// <p>An internal conversion compresses the inline scope down policy into a packed binary format that has a separate limit. If the packed policy exceeds this limit, the request fails with <code>PackedPolicyTooLarge</code>.</p>
-    /// <p>If the document is not valid IAM policy JSON, the request fails with <code>MalformedPolicyDocument</code>.</p>
+    /// <p>If the session token exceeds the maximum allowed size, <code>GetScopedCredentials</code> returns a <code>PackedPolicyTooLarge</code> error. Reduce the size of the scope down policy and try again.</p>
+    /// <p>If the document is not valid IAM policy JSON, <code>GetScopedCredentials</code> returns a <code>MalformedPolicyDocument</code> error. Correct the policy document and try again.</p>
     /// </note>
     pub fn get_policy(&self) -> &::std::option::Option<::std::string::String> {
         &self.policy

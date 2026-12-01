@@ -41,6 +41,8 @@ pub struct CreateAgentRuntimeInput {
     pub allowed_ports: ::std::option::Option<::std::vec::Vec<crate::types::AllowedPort>>,
     /// <p>The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.</p>
     pub resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+    pub workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl CreateAgentRuntimeInput {
     /// <p>The name of the AgentCore Runtime.</p>
@@ -127,6 +129,10 @@ impl CreateAgentRuntimeInput {
     pub fn resource_configurations(&self) -> &[crate::types::ResourceConfiguration] {
         self.resource_configurations.as_deref().unwrap_or_default()
     }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+    pub fn workload_identity_template_arn(&self) -> ::std::option::Option<&str> {
+        self.workload_identity_template_arn.as_deref()
+    }
 }
 impl ::std::fmt::Debug for CreateAgentRuntimeInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -150,6 +156,7 @@ impl ::std::fmt::Debug for CreateAgentRuntimeInput {
         formatter.field("platform_version", &self.platform_version);
         formatter.field("allowed_ports", &self.allowed_ports);
         formatter.field("resource_configurations", &self.resource_configurations);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }
@@ -183,6 +190,7 @@ pub struct CreateAgentRuntimeInputBuilder {
     pub(crate) platform_version: ::std::option::Option<::std::string::String>,
     pub(crate) allowed_ports: ::std::option::Option<::std::vec::Vec<crate::types::AllowedPort>>,
     pub(crate) resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
+    pub(crate) workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl CreateAgentRuntimeInputBuilder {
     /// <p>The name of the AgentCore Runtime.</p>
@@ -497,6 +505,20 @@ impl CreateAgentRuntimeInputBuilder {
     pub fn get_resource_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>> {
         &self.resource_configurations
     }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.workload_identity_template_arn
+    }
     /// Consumes the builder and constructs a [`CreateAgentRuntimeInput`](crate::operation::create_agent_runtime::CreateAgentRuntimeInput).
     pub fn build(
         self,
@@ -522,6 +544,7 @@ impl CreateAgentRuntimeInputBuilder {
             platform_version: self.platform_version,
             allowed_ports: self.allowed_ports,
             resource_configurations: self.resource_configurations,
+            workload_identity_template_arn: self.workload_identity_template_arn,
         })
     }
 }
@@ -547,6 +570,7 @@ impl ::std::fmt::Debug for CreateAgentRuntimeInputBuilder {
         formatter.field("platform_version", &self.platform_version);
         formatter.field("allowed_ports", &self.allowed_ports);
         formatter.field("resource_configurations", &self.resource_configurations);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }

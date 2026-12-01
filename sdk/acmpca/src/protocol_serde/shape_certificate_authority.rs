@@ -70,6 +70,19 @@ pub(crate) fn de_certificate_authority(
                         decoder.string().map(|s| crate::types::CertificateAuthorityUsageMode::from(s.as_str()))?,
                     )))
                 })?,
+                "ServiceAffiliation" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                    Ok(
+                        builder.set_service_affiliation(Some(crate::protocol_serde::shape_service_affiliation::de_service_affiliation(
+                            decoder,
+                            depth + 1,
+                        )?)),
+                    )
+                })?,
+                "MultiRegionConfiguration" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                    Ok(builder.set_multi_region_configuration(Some(
+                        crate::protocol_serde::shape_multi_region_configuration::de_multi_region_configuration(decoder, depth + 1)?,
+                    )))
+                })?,
                 _ => {
                     decoder.skip()?;
                     builder

@@ -48,6 +48,10 @@ pub struct CreatePodIdentityAssociationInput {
     /// <p><b>Target role permissions:</b> If you specify both a <code>TargetRoleArn</code> and a policy, the policy restrictions apply only to the target role's permissions, not to the initial role used for assuming the target role.</p></li>
     /// </ul>
     pub policy: ::std::option::Option<::std::string::String>,
+    /// <p>The workload identity configuration for the association. Workload identity gives each workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no additional configuration. It can also be delivered as an X.509 certificate or a JWT. Workload identity applies only to Pods that are created after it's enabled.</p>
+    /// <p>To enable workload identity, set <code>enabled</code> to <code>true</code> and provide <code>templateArn</code> and <code>providerArn</code>. You can't enable workload identity on an association that also sets <code>targetRoleArn</code>.</p>
+    /// <p>You create the workload identity template, its policy, and the IAM Workload Identity Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust policy of the IAM role in <code>roleArn</code> must also allow the <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>. EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads that use this association fail.</p>
+    pub workload_identity_config: ::std::option::Option<crate::types::WorkloadIdentityConfigRequest>,
 }
 impl CreatePodIdentityAssociationInput {
     /// <p>The name of the cluster to create the EKS Pod Identity association in.</p>
@@ -113,6 +117,12 @@ impl CreatePodIdentityAssociationInput {
     pub fn policy(&self) -> ::std::option::Option<&str> {
         self.policy.as_deref()
     }
+    /// <p>The workload identity configuration for the association. Workload identity gives each workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no additional configuration. It can also be delivered as an X.509 certificate or a JWT. Workload identity applies only to Pods that are created after it's enabled.</p>
+    /// <p>To enable workload identity, set <code>enabled</code> to <code>true</code> and provide <code>templateArn</code> and <code>providerArn</code>. You can't enable workload identity on an association that also sets <code>targetRoleArn</code>.</p>
+    /// <p>You create the workload identity template, its policy, and the IAM Workload Identity Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust policy of the IAM role in <code>roleArn</code> must also allow the <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>. EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads that use this association fail.</p>
+    pub fn workload_identity_config(&self) -> ::std::option::Option<&crate::types::WorkloadIdentityConfigRequest> {
+        self.workload_identity_config.as_ref()
+    }
 }
 impl CreatePodIdentityAssociationInput {
     /// Creates a new builder-style object to manufacture [`CreatePodIdentityAssociationInput`](crate::operation::create_pod_identity_association::CreatePodIdentityAssociationInput).
@@ -134,6 +144,7 @@ pub struct CreatePodIdentityAssociationInputBuilder {
     pub(crate) disable_session_tags: ::std::option::Option<bool>,
     pub(crate) target_role_arn: ::std::option::Option<::std::string::String>,
     pub(crate) policy: ::std::option::Option<::std::string::String>,
+    pub(crate) workload_identity_config: ::std::option::Option<crate::types::WorkloadIdentityConfigRequest>,
 }
 impl CreatePodIdentityAssociationInputBuilder {
     /// <p>The name of the cluster to create the EKS Pod Identity association in.</p>
@@ -353,6 +364,26 @@ impl CreatePodIdentityAssociationInputBuilder {
     pub fn get_policy(&self) -> &::std::option::Option<::std::string::String> {
         &self.policy
     }
+    /// <p>The workload identity configuration for the association. Workload identity gives each workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no additional configuration. It can also be delivered as an X.509 certificate or a JWT. Workload identity applies only to Pods that are created after it's enabled.</p>
+    /// <p>To enable workload identity, set <code>enabled</code> to <code>true</code> and provide <code>templateArn</code> and <code>providerArn</code>. You can't enable workload identity on an association that also sets <code>targetRoleArn</code>.</p>
+    /// <p>You create the workload identity template, its policy, and the IAM Workload Identity Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust policy of the IAM role in <code>roleArn</code> must also allow the <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>. EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads that use this association fail.</p>
+    pub fn workload_identity_config(mut self, input: crate::types::WorkloadIdentityConfigRequest) -> Self {
+        self.workload_identity_config = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The workload identity configuration for the association. Workload identity gives each workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no additional configuration. It can also be delivered as an X.509 certificate or a JWT. Workload identity applies only to Pods that are created after it's enabled.</p>
+    /// <p>To enable workload identity, set <code>enabled</code> to <code>true</code> and provide <code>templateArn</code> and <code>providerArn</code>. You can't enable workload identity on an association that also sets <code>targetRoleArn</code>.</p>
+    /// <p>You create the workload identity template, its policy, and the IAM Workload Identity Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust policy of the IAM role in <code>roleArn</code> must also allow the <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>. EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads that use this association fail.</p>
+    pub fn set_workload_identity_config(mut self, input: ::std::option::Option<crate::types::WorkloadIdentityConfigRequest>) -> Self {
+        self.workload_identity_config = input;
+        self
+    }
+    /// <p>The workload identity configuration for the association. Workload identity gives each workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default, the SPIFFE ID is carried in the workload's Amazon Web Services credentials, with no additional configuration. It can also be delivered as an X.509 certificate or a JWT. Workload identity applies only to Pods that are created after it's enabled.</p>
+    /// <p>To enable workload identity, set <code>enabled</code> to <code>true</code> and provide <code>templateArn</code> and <code>providerArn</code>. You can't enable workload identity on an association that also sets <code>targetRoleArn</code>.</p>
+    /// <p>You create the workload identity template, its policy, and the IAM Workload Identity Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust policy of the IAM role in <code>roleArn</code> must also allow the <code>sts:SetContext</code> action in addition to <code>sts:AssumeRole</code>. EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads that use this association fail.</p>
+    pub fn get_workload_identity_config(&self) -> &::std::option::Option<crate::types::WorkloadIdentityConfigRequest> {
+        &self.workload_identity_config
+    }
     /// Consumes the builder and constructs a [`CreatePodIdentityAssociationInput`](crate::operation::create_pod_identity_association::CreatePodIdentityAssociationInput).
     pub fn build(
         self,
@@ -370,6 +401,7 @@ impl CreatePodIdentityAssociationInputBuilder {
             disable_session_tags: self.disable_session_tags,
             target_role_arn: self.target_role_arn,
             policy: self.policy,
+            workload_identity_config: self.workload_identity_config,
         })
     }
 }

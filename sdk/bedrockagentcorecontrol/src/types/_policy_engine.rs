@@ -22,6 +22,9 @@ pub struct PolicyEngine {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine lifecycle.</p>
     pub status_reasons: ::std::vec::Vec<::std::string::String>,
+    /// <p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>
+    pub policy_information_provider_configuration:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>>,
 }
 impl PolicyEngine {
     /// <p>The unique identifier for the policy engine. This system-generated identifier consists of the user name plus a 10-character generated suffix and serves as the primary key for policy engine operations.</p>
@@ -64,6 +67,12 @@ impl PolicyEngine {
         use std::ops::Deref;
         self.status_reasons.deref()
     }
+    /// <p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>
+    pub fn policy_information_provider_configuration(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>> {
+        self.policy_information_provider_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for PolicyEngine {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -77,6 +86,10 @@ impl ::std::fmt::Debug for PolicyEngine {
         formatter.field("encryption_key_arn", &self.encryption_key_arn);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
         formatter.field("status_reasons", &self.status_reasons);
+        formatter.field(
+            "policy_information_provider_configuration",
+            &self.policy_information_provider_configuration,
+        );
         formatter.finish()
     }
 }
@@ -100,6 +113,8 @@ pub struct PolicyEngineBuilder {
     pub(crate) encryption_key_arn: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) status_reasons: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    pub(crate) policy_information_provider_configuration:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>>,
 }
 impl PolicyEngineBuilder {
     /// <p>The unique identifier for the policy engine. This system-generated identifier consists of the user name plus a 10-character generated suffix and serves as the primary key for policy engine operations.</p>
@@ -240,6 +255,35 @@ impl PolicyEngineBuilder {
     pub fn get_status_reasons(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.status_reasons
     }
+    /// Adds a key-value pair to `policy_information_provider_configuration`.
+    ///
+    /// To override the contents of this collection use [`set_policy_information_provider_configuration`](Self::set_policy_information_provider_configuration).
+    ///
+    /// <p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>
+    pub fn policy_information_provider_configuration(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: crate::types::PolicyInformationProviderConfiguration,
+    ) -> Self {
+        let mut hash_map = self.policy_information_provider_configuration.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.policy_information_provider_configuration = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>
+    pub fn set_policy_information_provider_configuration(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>>,
+    ) -> Self {
+        self.policy_information_provider_configuration = input;
+        self
+    }
+    /// <p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>
+    pub fn get_policy_information_provider_configuration(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>> {
+        &self.policy_information_provider_configuration
+    }
     /// Consumes the builder and constructs a [`PolicyEngine`](crate::types::PolicyEngine).
     /// This method will fail if any of the following fields are not set:
     /// - [`policy_engine_id`](crate::types::builders::PolicyEngineBuilder::policy_engine_id)
@@ -295,6 +339,7 @@ impl PolicyEngineBuilder {
                     "status_reasons was not specified but it is required when building PolicyEngine",
                 )
             })?,
+            policy_information_provider_configuration: self.policy_information_provider_configuration,
         })
     }
 }
@@ -310,6 +355,10 @@ impl ::std::fmt::Debug for PolicyEngineBuilder {
         formatter.field("encryption_key_arn", &self.encryption_key_arn);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
         formatter.field("status_reasons", &self.status_reasons);
+        formatter.field(
+            "policy_information_provider_configuration",
+            &self.policy_information_provider_configuration,
+        );
         formatter.finish()
     }
 }

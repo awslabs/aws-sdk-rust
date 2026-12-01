@@ -56,6 +56,7 @@ impl super::Client {
     ///   - [`duplicate_of_issue_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::duplicate_of_issue_id): The existing issue this finding duplicates. Present only for the DUPLICATE_OF_* discard reasons.
     ///   - [`created_issue_id(Option<String>)`](crate::operation::get_code_finding::GetCodeFindingOutput::created_issue_id): The issue Continuum created from this finding.
     ///   - [`completed_at(Option<DateTime>)`](crate::operation::get_code_finding::GetCodeFindingOutput::completed_at): When processing finished, whether by creating an issue or discarding. Absent while the finding is still in flight.
+    ///   - [`not_pursued_reason(Option<NotPursuedReason>)`](crate::operation::get_code_finding::GetCodeFindingOutput::not_pursued_reason): May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.
     /// - On failure, responds with [`SdkError<GetCodeFindingError>`](crate::operation::get_code_finding::GetCodeFindingError)
     pub fn get_code_finding(&self) -> crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder {
         crate::operation::get_code_finding::builders::GetCodeFindingFluentBuilder::new(self.handle.clone())

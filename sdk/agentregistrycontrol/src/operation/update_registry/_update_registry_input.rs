@@ -18,6 +18,8 @@ pub struct UpdateRegistryInput {
     pub custom_metadata_schema_configuration: ::std::option::Option<crate::types::UpdatedCustomMetadataSchemaConfiguration>,
     /// <p>The updated auto-detection configuration for the registry, with PATCH semantics. Omit this field to leave the current configuration unchanged. Supply an empty wrapper to unset it. Supply <code>optionalValue</code> to replace it.</p>
     pub auto_detection_configuration: ::std::option::Option<crate::types::UpdatedAutoDetectionConfiguration>,
+    /// <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+    pub record_visibility_configuration: ::std::option::Option<crate::types::RecordVisibilityConfigurationUpdate>,
 }
 impl UpdateRegistryInput {
     /// <p>The identifier of the registry to update (ARN or ID)</p>
@@ -48,6 +50,10 @@ impl UpdateRegistryInput {
     pub fn auto_detection_configuration(&self) -> ::std::option::Option<&crate::types::UpdatedAutoDetectionConfiguration> {
         self.auto_detection_configuration.as_ref()
     }
+    /// <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+    pub fn record_visibility_configuration(&self) -> ::std::option::Option<&crate::types::RecordVisibilityConfigurationUpdate> {
+        self.record_visibility_configuration.as_ref()
+    }
 }
 impl UpdateRegistryInput {
     /// Creates a new builder-style object to manufacture [`UpdateRegistryInput`](crate::operation::update_registry::UpdateRegistryInput).
@@ -67,6 +73,7 @@ pub struct UpdateRegistryInputBuilder {
     pub(crate) approval_configuration: ::std::option::Option<crate::types::UpdatedApprovalConfiguration>,
     pub(crate) custom_metadata_schema_configuration: ::std::option::Option<crate::types::UpdatedCustomMetadataSchemaConfiguration>,
     pub(crate) auto_detection_configuration: ::std::option::Option<crate::types::UpdatedAutoDetectionConfiguration>,
+    pub(crate) record_visibility_configuration: ::std::option::Option<crate::types::RecordVisibilityConfigurationUpdate>,
 }
 impl UpdateRegistryInputBuilder {
     /// <p>The identifier of the registry to update (ARN or ID)</p>
@@ -171,6 +178,20 @@ impl UpdateRegistryInputBuilder {
     pub fn get_auto_detection_configuration(&self) -> &::std::option::Option<crate::types::UpdatedAutoDetectionConfiguration> {
         &self.auto_detection_configuration
     }
+    /// <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+    pub fn record_visibility_configuration(mut self, input: crate::types::RecordVisibilityConfigurationUpdate) -> Self {
+        self.record_visibility_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+    pub fn set_record_visibility_configuration(mut self, input: ::std::option::Option<crate::types::RecordVisibilityConfigurationUpdate>) -> Self {
+        self.record_visibility_configuration = input;
+        self
+    }
+    /// <p>The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a <code>pending</code> change. To use this field, you must also have the <code>agent-registry:PutRecordVisibilityConfiguration</code> permission on the registry.</p>
+    pub fn get_record_visibility_configuration(&self) -> &::std::option::Option<crate::types::RecordVisibilityConfigurationUpdate> {
+        &self.record_visibility_configuration
+    }
     /// Consumes the builder and constructs a [`UpdateRegistryInput`](crate::operation::update_registry::UpdateRegistryInput).
     pub fn build(
         self,
@@ -183,6 +204,7 @@ impl UpdateRegistryInputBuilder {
             approval_configuration: self.approval_configuration,
             custom_metadata_schema_configuration: self.custom_metadata_schema_configuration,
             auto_detection_configuration: self.auto_detection_configuration,
+            record_visibility_configuration: self.record_visibility_configuration,
         })
     }
 }

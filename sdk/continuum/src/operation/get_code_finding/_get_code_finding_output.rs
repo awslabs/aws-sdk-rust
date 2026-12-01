@@ -104,6 +104,8 @@ pub struct GetCodeFindingOutput {
     pub created_issue_id: ::std::option::Option<::std::string::String>,
     /// When processing finished, whether by creating an issue or discarding. Absent while the finding is still in flight.
     pub completed_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.
+    pub not_pursued_reason: ::std::option::Option<crate::types::NotPursuedReason>,
     _request_id: Option<String>,
 }
 impl GetCodeFindingOutput {
@@ -331,6 +333,10 @@ impl GetCodeFindingOutput {
     pub fn completed_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.completed_at.as_ref()
     }
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.
+    pub fn not_pursued_reason(&self) -> ::std::option::Option<&crate::types::NotPursuedReason> {
+        self.not_pursued_reason.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetCodeFindingOutput {
     fn request_id(&self) -> Option<&str> {
@@ -398,6 +404,7 @@ pub struct GetCodeFindingOutputBuilder {
     pub(crate) duplicate_of_issue_id: ::std::option::Option<::std::string::String>,
     pub(crate) created_issue_id: ::std::option::Option<::std::string::String>,
     pub(crate) completed_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) not_pursued_reason: ::std::option::Option<crate::types::NotPursuedReason>,
     _request_id: Option<String>,
 }
 impl GetCodeFindingOutputBuilder {
@@ -1167,6 +1174,20 @@ impl GetCodeFindingOutputBuilder {
     pub fn get_completed_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.completed_at
     }
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.
+    pub fn not_pursued_reason(mut self, input: crate::types::NotPursuedReason) -> Self {
+        self.not_pursued_reason = ::std::option::Option::Some(input);
+        self
+    }
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.
+    pub fn set_not_pursued_reason(mut self, input: ::std::option::Option<crate::types::NotPursuedReason>) -> Self {
+        self.not_pursued_reason = input;
+        self
+    }
+    /// May be present when status is NOT_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are returned when not pursued, so in practice FOCUS_MODE.
+    pub fn get_not_pursued_reason(&self) -> &::std::option::Option<crate::types::NotPursuedReason> {
+        &self.not_pursued_reason
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -1304,6 +1325,7 @@ impl GetCodeFindingOutputBuilder {
             duplicate_of_issue_id: self.duplicate_of_issue_id,
             created_issue_id: self.created_issue_id,
             completed_at: self.completed_at,
+            not_pursued_reason: self.not_pursued_reason,
             _request_id: self._request_id,
         })
     }

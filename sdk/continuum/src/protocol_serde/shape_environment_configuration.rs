@@ -44,6 +44,17 @@ where
                                     .transpose()?,
                             );
                         }
+                        "focusMode" => {
+                            builder = builder.set_focus_mode(
+                                ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                    .map(|s| s.to_unescaped().map(|u| crate::types::FocusMode::from(u.as_ref())))
+                                    .transpose()?,
+                            );
+                        }
+                        "issueBudget" => {
+                            builder =
+                                builder.set_issue_budget(crate::protocol_serde::shape_issue_budget::de_issue_budget(tokens, _value, depth + 1)?);
+                        }
                         _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
                     },
                     other => {
@@ -76,6 +87,15 @@ pub fn ser_environment_configuration(
     }
     if let Some(var_4) = &input.patch_creation_policy {
         object.key("patchCreationPolicy").string(var_4.as_str());
+    }
+    if let Some(var_5) = &input.focus_mode {
+        object.key("focusMode").string(var_5.as_str());
+    }
+    if let Some(var_6) = &input.issue_budget {
+        #[allow(unused_mut)]
+        let mut object_7 = object.key("issueBudget").start_object();
+        crate::protocol_serde::shape_issue_budget::ser_issue_budget(&mut object_7, var_6)?;
+        object_7.finish();
     }
     Ok(())
 }

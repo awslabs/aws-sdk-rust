@@ -71,6 +71,17 @@ static UPDATEPODIDENTITYASSOCIATIONINPUT_MEMBER_POLICY: ::aws_smithy_schema::Sch
     "policy",
     6,
 );
+static UPDATEPODIDENTITYASSOCIATIONINPUT_MEMBER_WORKLOAD_IDENTITY_CONFIG: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.eks.synthetic#UpdatePodIdentityAssociationInput$workloadIdentityConfig",
+            "com.amazonaws.eks.synthetic",
+            "UpdatePodIdentityAssociationInput",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "workloadIdentityConfig",
+        7,
+    );
 static UPDATEPODIDENTITYASSOCIATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.eks.synthetic#UpdatePodIdentityAssociationInput",
@@ -86,6 +97,7 @@ static UPDATEPODIDENTITYASSOCIATIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'st
         &UPDATEPODIDENTITYASSOCIATIONINPUT_MEMBER_DISABLE_SESSION_TAGS,
         &UPDATEPODIDENTITYASSOCIATIONINPUT_MEMBER_TARGET_ROLE_ARN,
         &UPDATEPODIDENTITYASSOCIATIONINPUT_MEMBER_POLICY,
+        &UPDATEPODIDENTITYASSOCIATIONINPUT_MEMBER_WORKLOAD_IDENTITY_CONFIG,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -129,6 +141,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.policy {
             ser.write_string(&UPDATEPODIDENTITYASSOCIATIONINPUT_MEMBER_POLICY, val)?;
+        }
+        if let Some(ref val) = self.workload_identity_config {
+            ser.write_struct(&UPDATEPODIDENTITYASSOCIATIONINPUT_MEMBER_WORKLOAD_IDENTITY_CONFIG, val)?;
         }
         Ok(())
     }
@@ -194,6 +209,13 @@ impl crate::operation::update_pod_identity_association::builders::UpdatePodIdent
                         deser.read_null()?;
                     } else {
                         self.policy = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.workload_identity_config = Some(crate::types::WorkloadIdentityConfigRequest::deserialize(deser)?);
                     }
                 }
                 _ => {}

@@ -17,17 +17,29 @@ pub use crate::types::error::_idp_communication_error_exception::IdpCommunicatio
 
 pub use crate::types::error::_invalid_authorization_message_exception::InvalidAuthorizationMessageException;
 
+pub use crate::types::error::_malformed_certificate_signing_request_exception::MalformedCertificateSigningRequestException;
+
+pub use crate::types::error::_regional_signer_unavailable_exception::RegionalSignerUnavailableException;
+
+pub use crate::types::error::_signer_not_configured_exception::SignerNotConfiguredException;
+
 pub use crate::types::error::_expired_trade_in_token_exception::ExpiredTradeInTokenException;
 
 pub use crate::types::error::_insufficient_session_lifetime_exception::InsufficientSessionLifetimeException;
 
 pub use crate::types::error::_invalid_subject_credentials_exception::InvalidSubjectCredentialsException;
 
+pub use crate::types::error::_resource_not_found_exception::ResourceNotFoundException;
+
 pub use crate::types::error::_jwt_payload_size_exceeded_exception::JwtPayloadSizeExceededException;
 
 pub use crate::types::error::_outbound_web_identity_federation_disabled_exception::OutboundWebIdentityFederationDisabledException;
 
 pub use crate::types::error::_session_duration_escalation_exception::SessionDurationEscalationException;
+
+pub use crate::types::error::_invalid_attestation_document_exception::InvalidAttestationDocumentException;
+
+pub use crate::types::error::_invalid_workload_identity_configuration_exception::InvalidWorkloadIdentityConfigurationException;
 
 mod _expired_token_exception;
 
@@ -39,6 +51,8 @@ mod _idp_rejected_claim_exception;
 
 mod _insufficient_session_lifetime_exception;
 
+mod _invalid_attestation_document_exception;
+
 mod _invalid_authorization_message_exception;
 
 mod _invalid_context_assertion_exception;
@@ -47,7 +61,11 @@ mod _invalid_identity_token_exception;
 
 mod _invalid_subject_credentials_exception;
 
+mod _invalid_workload_identity_configuration_exception;
+
 mod _jwt_payload_size_exceeded_exception;
+
+mod _malformed_certificate_signing_request_exception;
 
 mod _malformed_policy_document_exception;
 
@@ -57,7 +75,13 @@ mod _packed_policy_too_large_exception;
 
 mod _region_disabled_exception;
 
+mod _regional_signer_unavailable_exception;
+
+mod _resource_not_found_exception;
+
 mod _session_duration_escalation_exception;
+
+mod _signer_not_configured_exception;
 
 /// Builders
 pub mod builders;

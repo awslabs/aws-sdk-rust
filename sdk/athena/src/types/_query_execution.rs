@@ -32,6 +32,12 @@ pub struct QueryExecution {
     pub substatement_type: ::std::option::Option<::std::string::String>,
     /// <p>Specifies whether Amazon S3 access grants are enabled for query results.</p>
     pub query_results_s3_access_grants_configuration: ::std::option::Option<crate::types::QueryResultsS3AccessGrantsConfiguration>,
+    /// <p>The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation.</p>
+    pub engine_configuration: ::std::option::Option<crate::types::EngineConfiguration>,
+    /// <p>The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the <code>SUCCEEDED</code> state.</p>
+    pub compatibility_result: ::std::option::Option<crate::types::CompatibilityResult>,
+    /// <p>For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from.</p>
+    pub compatibility_context: ::std::option::Option<crate::types::CompatibilityContext>,
 }
 impl QueryExecution {
     /// <p>The unique identifier for each query execution.</p>
@@ -92,6 +98,18 @@ impl QueryExecution {
     pub fn query_results_s3_access_grants_configuration(&self) -> ::std::option::Option<&crate::types::QueryResultsS3AccessGrantsConfiguration> {
         self.query_results_s3_access_grants_configuration.as_ref()
     }
+    /// <p>The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation.</p>
+    pub fn engine_configuration(&self) -> ::std::option::Option<&crate::types::EngineConfiguration> {
+        self.engine_configuration.as_ref()
+    }
+    /// <p>The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the <code>SUCCEEDED</code> state.</p>
+    pub fn compatibility_result(&self) -> ::std::option::Option<&crate::types::CompatibilityResult> {
+        self.compatibility_result.as_ref()
+    }
+    /// <p>For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from.</p>
+    pub fn compatibility_context(&self) -> ::std::option::Option<&crate::types::CompatibilityContext> {
+        self.compatibility_context.as_ref()
+    }
 }
 impl QueryExecution {
     /// Creates a new builder-style object to manufacture [`QueryExecution`](crate::types::QueryExecution).
@@ -118,6 +136,9 @@ pub struct QueryExecutionBuilder {
     pub(crate) execution_parameters: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) substatement_type: ::std::option::Option<::std::string::String>,
     pub(crate) query_results_s3_access_grants_configuration: ::std::option::Option<crate::types::QueryResultsS3AccessGrantsConfiguration>,
+    pub(crate) engine_configuration: ::std::option::Option<crate::types::EngineConfiguration>,
+    pub(crate) compatibility_result: ::std::option::Option<crate::types::CompatibilityResult>,
+    pub(crate) compatibility_context: ::std::option::Option<crate::types::CompatibilityContext>,
 }
 impl QueryExecutionBuilder {
     /// <p>The unique identifier for each query execution.</p>
@@ -325,6 +346,48 @@ impl QueryExecutionBuilder {
     pub fn get_query_results_s3_access_grants_configuration(&self) -> &::std::option::Option<crate::types::QueryResultsS3AccessGrantsConfiguration> {
         &self.query_results_s3_access_grants_configuration
     }
+    /// <p>The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation.</p>
+    pub fn engine_configuration(mut self, input: crate::types::EngineConfiguration) -> Self {
+        self.engine_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation.</p>
+    pub fn set_engine_configuration(mut self, input: ::std::option::Option<crate::types::EngineConfiguration>) -> Self {
+        self.engine_configuration = input;
+        self
+    }
+    /// <p>The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation.</p>
+    pub fn get_engine_configuration(&self) -> &::std::option::Option<crate::types::EngineConfiguration> {
+        &self.engine_configuration
+    }
+    /// <p>The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the <code>SUCCEEDED</code> state.</p>
+    pub fn compatibility_result(mut self, input: crate::types::CompatibilityResult) -> Self {
+        self.compatibility_result = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the <code>SUCCEEDED</code> state.</p>
+    pub fn set_compatibility_result(mut self, input: ::std::option::Option<crate::types::CompatibilityResult>) -> Self {
+        self.compatibility_result = input;
+        self
+    }
+    /// <p>The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the <code>SUCCEEDED</code> state.</p>
+    pub fn get_compatibility_result(&self) -> &::std::option::Option<crate::types::CompatibilityResult> {
+        &self.compatibility_result
+    }
+    /// <p>For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from.</p>
+    pub fn compatibility_context(mut self, input: crate::types::CompatibilityContext) -> Self {
+        self.compatibility_context = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from.</p>
+    pub fn set_compatibility_context(mut self, input: ::std::option::Option<crate::types::CompatibilityContext>) -> Self {
+        self.compatibility_context = input;
+        self
+    }
+    /// <p>For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from.</p>
+    pub fn get_compatibility_context(&self) -> &::std::option::Option<crate::types::CompatibilityContext> {
+        &self.compatibility_context
+    }
     /// Consumes the builder and constructs a [`QueryExecution`](crate::types::QueryExecution).
     pub fn build(self) -> crate::types::QueryExecution {
         crate::types::QueryExecution {
@@ -342,6 +405,9 @@ impl QueryExecutionBuilder {
             execution_parameters: self.execution_parameters,
             substatement_type: self.substatement_type,
             query_results_s3_access_grants_configuration: self.query_results_s3_access_grants_configuration,
+            engine_configuration: self.engine_configuration,
+            compatibility_result: self.compatibility_result,
+            compatibility_context: self.compatibility_context,
         }
     }
 }

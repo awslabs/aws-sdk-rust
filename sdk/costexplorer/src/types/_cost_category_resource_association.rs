@@ -4,7 +4,25 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CostCategoryResourceAssociation {
-    /// <p>The unique identifier for an associated resource.</p>
+    /// <p>The unique identifier for an associated resource. For benefit level sharing, the ARN is <code>arn:aws:billing::<accountid>
+    /// :benefitlevelsharing/
+    /// <ri|sp>
+    /// /
+    /// <benefitid>
+    /// /
+    /// <prioritized|restricted></prioritized|restricted>
+    /// </benefitid>
+    /// </ri|sp>
+    /// </accountid></code> or <code>arn:aws:billing::<payeraccountid>
+    /// :benefitlevelsharing/credit/
+    /// <creditid></creditid>
+    /// </payeraccountid></code>. For a Reserved Instance, <code><accountid></accountid></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is <code>arn:aws:billing::<payeraccountid>
+    /// :benefitgroupsharing/
+    /// <risp|credit>
+    /// /
+    /// <payeraccountid></payeraccountid>
+    /// </risp|credit>
+    /// </payeraccountid></code>.</p>
     pub resource_arn: ::std::option::Option<::std::string::String>,
     /// <p>The unique name of the cost category.</p>
     pub cost_category_name: ::std::option::Option<::std::string::String>,
@@ -12,7 +30,25 @@ pub struct CostCategoryResourceAssociation {
     pub cost_category_arn: ::std::option::Option<::std::string::String>,
 }
 impl CostCategoryResourceAssociation {
-    /// <p>The unique identifier for an associated resource.</p>
+    /// <p>The unique identifier for an associated resource. For benefit level sharing, the ARN is <code>arn:aws:billing::<accountid>
+    /// :benefitlevelsharing/
+    /// <ri|sp>
+    /// /
+    /// <benefitid>
+    /// /
+    /// <prioritized|restricted></prioritized|restricted>
+    /// </benefitid>
+    /// </ri|sp>
+    /// </accountid></code> or <code>arn:aws:billing::<payeraccountid>
+    /// :benefitlevelsharing/credit/
+    /// <creditid></creditid>
+    /// </payeraccountid></code>. For a Reserved Instance, <code><accountid></accountid></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is <code>arn:aws:billing::<payeraccountid>
+    /// :benefitgroupsharing/
+    /// <risp|credit>
+    /// /
+    /// <payeraccountid></payeraccountid>
+    /// </risp|credit>
+    /// </payeraccountid></code>.</p>
     pub fn resource_arn(&self) -> ::std::option::Option<&str> {
         self.resource_arn.as_deref()
     }
@@ -41,17 +77,71 @@ pub struct CostCategoryResourceAssociationBuilder {
     pub(crate) cost_category_arn: ::std::option::Option<::std::string::String>,
 }
 impl CostCategoryResourceAssociationBuilder {
-    /// <p>The unique identifier for an associated resource.</p>
+    /// <p>The unique identifier for an associated resource. For benefit level sharing, the ARN is <code>arn:aws:billing::<accountid>
+    /// :benefitlevelsharing/
+    /// <ri|sp>
+    /// /
+    /// <benefitid>
+    /// /
+    /// <prioritized|restricted></prioritized|restricted>
+    /// </benefitid>
+    /// </ri|sp>
+    /// </accountid></code> or <code>arn:aws:billing::<payeraccountid>
+    /// :benefitlevelsharing/credit/
+    /// <creditid></creditid>
+    /// </payeraccountid></code>. For a Reserved Instance, <code><accountid></accountid></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is <code>arn:aws:billing::<payeraccountid>
+    /// :benefitgroupsharing/
+    /// <risp|credit>
+    /// /
+    /// <payeraccountid></payeraccountid>
+    /// </risp|credit>
+    /// </payeraccountid></code>.</p>
     pub fn resource_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.resource_arn = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier for an associated resource.</p>
+    /// <p>The unique identifier for an associated resource. For benefit level sharing, the ARN is <code>arn:aws:billing::<accountid>
+    /// :benefitlevelsharing/
+    /// <ri|sp>
+    /// /
+    /// <benefitid>
+    /// /
+    /// <prioritized|restricted></prioritized|restricted>
+    /// </benefitid>
+    /// </ri|sp>
+    /// </accountid></code> or <code>arn:aws:billing::<payeraccountid>
+    /// :benefitlevelsharing/credit/
+    /// <creditid></creditid>
+    /// </payeraccountid></code>. For a Reserved Instance, <code><accountid></accountid></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is <code>arn:aws:billing::<payeraccountid>
+    /// :benefitgroupsharing/
+    /// <risp|credit>
+    /// /
+    /// <payeraccountid></payeraccountid>
+    /// </risp|credit>
+    /// </payeraccountid></code>.</p>
     pub fn set_resource_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.resource_arn = input;
         self
     }
-    /// <p>The unique identifier for an associated resource.</p>
+    /// <p>The unique identifier for an associated resource. For benefit level sharing, the ARN is <code>arn:aws:billing::<accountid>
+    /// :benefitlevelsharing/
+    /// <ri|sp>
+    /// /
+    /// <benefitid>
+    /// /
+    /// <prioritized|restricted></prioritized|restricted>
+    /// </benefitid>
+    /// </ri|sp>
+    /// </accountid></code> or <code>arn:aws:billing::<payeraccountid>
+    /// :benefitlevelsharing/credit/
+    /// <creditid></creditid>
+    /// </payeraccountid></code>. For a Reserved Instance, <code><accountid></accountid></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the ARN is <code>arn:aws:billing::<payeraccountid>
+    /// :benefitgroupsharing/
+    /// <risp|credit>
+    /// /
+    /// <payeraccountid></payeraccountid>
+    /// </risp|credit>
+    /// </payeraccountid></code>.</p>
     pub fn get_resource_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.resource_arn
     }

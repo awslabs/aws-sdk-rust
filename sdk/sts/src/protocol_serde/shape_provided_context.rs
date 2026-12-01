@@ -16,3 +16,47 @@ pub fn ser_provided_context(
     }
     Ok(())
 }
+
+#[allow(clippy::needless_question_mark)]
+pub fn de_provided_context(
+    decoder: &mut ::aws_smithy_xml::decode::ScopedDecoder,
+    depth: u32,
+) -> ::std::result::Result<crate::types::ProvidedContext, ::aws_smithy_xml::decode::XmlDecodeError> {
+    if depth >= 128u32 {
+        return Err(::aws_smithy_xml::decode::XmlDecodeError::custom("maximum nesting depth exceeded"));
+    }
+    #[allow(unused_mut)]
+    let mut builder = crate::types::ProvidedContext::builder();
+    while let Some(mut tag) = decoder.next_tag() {
+        match tag.start_el() {
+            s if s.matches("ProviderArn") /* ProviderArn com.amazonaws.sts#ProvidedContext$ProviderArn */ =>  {
+                let var_5 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_provider_arn(var_5);
+            }
+            ,
+            s if s.matches("ContextAssertion") /* ContextAssertion com.amazonaws.sts#ProvidedContext$ContextAssertion */ =>  {
+                let var_6 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_context_assertion(var_6);
+            }
+            ,
+            _ => {}
+        }
+    }
+    Ok(builder.build())
+}

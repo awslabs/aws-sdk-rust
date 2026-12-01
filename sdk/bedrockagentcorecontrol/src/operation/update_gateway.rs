@@ -212,6 +212,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for UpdateGateway
                 captured.insert("kmsKeyArn", value);
             }
         }
+        if requested.should_capture("workloadIdentityTemplateArn") {
+            if let ::std::option::Option::Some(value) = input.workload_identity_template_arn.as_deref() {
+                captured.insert("workloadIdentityTemplateArn", value);
+            }
+        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

@@ -22,7 +22,20 @@ impl crate::operation::associate_publisher::builders::AssociatePublisherInputBui
 }
 /// Fluent builder constructing a request to `AssociatePublisher`.
 ///
-/// Associate a registry record with a publisher and assign the record a public identifier under the publisher's domain. The registry record must be APPROVED and the publisher must be ACTIVE. A registry record can have only one publisher association. The new association starts in PENDING_APPROVAL until a curator approves or rejects it. A ConflictException (HTTP 409) means the publisher is not ACTIVE yet, the registry record already has an association, or another registry record already holds the public identifier. To retry safely, repeat the request with the same clientToken; a retry returns the original association. If the publisher has reached its association quota, the request fails with ServiceQuotaExceededException (HTTP 402). Remove an unused association or request a quota increase.
+/// <p>Associates a registry record in Amazon Web Services Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be <code>APPROVED</code>, and the publisher must be <code>ACTIVE</code>. A registry record supports only one publisher association. The new association starts in <code>PENDING_APPROVAL</code>. A curator approves or rejects it by calling <code>UpdatePublisherAssociationApprovalStatus</code>.</p>
+/// <p>The request fails with <code>ConflictException</code> in these cases:</p>
+/// <ul>
+/// <li>
+/// <p>The publisher isn't <code>ACTIVE</code>. Call <code>GetPublisher</code> to check its status.</p></li>
+/// <li>
+/// <p>The registry record already has an association. To change it, call <code>DisassociatePublisher</code> first.</p></li>
+/// <li>
+/// <p>Another registry record already uses the same public identifier. Specify a different <code>subdomain</code> or different <code>categories</code>.</p></li>
+/// </ul>
+/// <p>To retry safely, repeat the request with the same <code>clientToken</code>. A retry returns the original association instead of failing.</p>
+/// <p>If the publisher has reached its association quota, the request fails with <code>ServiceQuotaExceededException</code>. You can remove an unused association or request a quota increase.</p>
+/// <p>If your account doesn't own the registry record, the request fails with <code>AccessDeniedException</code>. Call the operation from the account that owns the registry record.</p>
+/// <p>If a service that the request depends on is temporarily unavailable, the request fails with <code>DependencyException</code>. Retry the request.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct AssociatePublisherFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -108,45 +121,45 @@ impl AssociatePublisherFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The Record being associated.
+    /// <p>The Amazon Resource Name (ARN) of the registry record to associate with the publisher. The registry record must be <code>APPROVED</code>.</p>
     pub fn record_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.record_arn(input.into());
         self
     }
-    /// The Record being associated.
+    /// <p>The Amazon Resource Name (ARN) of the registry record to associate with the publisher. The registry record must be <code>APPROVED</code>.</p>
     pub fn set_record_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_record_arn(input);
         self
     }
-    /// The Record being associated.
+    /// <p>The Amazon Resource Name (ARN) of the registry record to associate with the publisher. The registry record must be <code>APPROVED</code>.</p>
     pub fn get_record_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_record_arn()
     }
-    /// The Publisher to associate the Record with.
+    /// <p>The Amazon Resource Name (ARN) of the publisher to associate the registry record with. The publisher must be <code>ACTIVE</code>.</p>
     pub fn publisher_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.publisher_arn(input.into());
         self
     }
-    /// The Publisher to associate the Record with.
+    /// <p>The Amazon Resource Name (ARN) of the publisher to associate the registry record with. The publisher must be <code>ACTIVE</code>.</p>
     pub fn set_publisher_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_publisher_arn(input);
         self
     }
-    /// The Publisher to associate the Record with.
+    /// <p>The Amazon Resource Name (ARN) of the publisher to associate the registry record with. The publisher must be <code>ACTIVE</code>.</p>
     pub fn get_publisher_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_publisher_arn()
     }
-    /// Optional single DNS label placed in front of the publisher domain (e.g. "agents" -&gt; agents.acme.com). Absent means the Record sits directly on the publisher domain.
+    /// <p>An optional Domain Name System (DNS) label to place in front of the publisher's domain in the public identifier. For example, <code>agents</code> with the domain <code>example.com</code> produces the authority <code>agents.example.com</code>. If you omit it, the public identifier uses the publisher's domain. The label can contain letters, digits, and hyphens, can't start or end with a hyphen, and can be up to 63 characters long.</p>
     pub fn subdomain(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.subdomain(input.into());
         self
     }
-    /// Optional single DNS label placed in front of the publisher domain (e.g. "agents" -&gt; agents.acme.com). Absent means the Record sits directly on the publisher domain.
+    /// <p>An optional Domain Name System (DNS) label to place in front of the publisher's domain in the public identifier. For example, <code>agents</code> with the domain <code>example.com</code> produces the authority <code>agents.example.com</code>. If you omit it, the public identifier uses the publisher's domain. The label can contain letters, digits, and hyphens, can't start or end with a hyphen, and can be up to 63 characters long.</p>
     pub fn set_subdomain(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_subdomain(input);
         self
     }
-    /// Optional single DNS label placed in front of the publisher domain (e.g. "agents" -&gt; agents.acme.com). Absent means the Record sits directly on the publisher domain.
+    /// <p>An optional Domain Name System (DNS) label to place in front of the publisher's domain in the public identifier. For example, <code>agents</code> with the domain <code>example.com</code> produces the authority <code>agents.example.com</code>. If you omit it, the public identifier uses the publisher's domain. The label can contain letters, digits, and hyphens, can't start or end with a hyphen, and can be up to 63 characters long.</p>
     pub fn get_subdomain(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_subdomain()
     }
@@ -155,31 +168,31 @@ impl AssociatePublisherFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_categories`](Self::set_categories).
     ///
-    /// Optional categorization/hierarchy applied to the public identifier.
+    /// <p>An optional ordered list of categories to include in the public identifier, after the domain. You can specify up to 8 categories. Each category can be up to 64 characters long and can contain lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</p>
     pub fn categories(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.categories(input.into());
         self
     }
-    /// Optional categorization/hierarchy applied to the public identifier.
+    /// <p>An optional ordered list of categories to include in the public identifier, after the domain. You can specify up to 8 categories. Each category can be up to 64 characters long and can contain lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</p>
     pub fn set_categories(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.inner = self.inner.set_categories(input);
         self
     }
-    /// Optional categorization/hierarchy applied to the public identifier.
+    /// <p>An optional ordered list of categories to include in the public identifier, after the domain. You can specify up to 8 categories. Each category can be up to 64 characters long and can contain lowercase letters, digits, periods (.), underscores (_), and hyphens (-).</p>
     pub fn get_categories(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         self.inner.get_categories()
     }
-    /// Optional client-provided idempotency token. Retries carrying the same token return the originally-created association instead of creating a duplicate.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the original association instead of creating a new one.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Optional client-provided idempotency token. Retries carrying the same token return the originally-created association instead of creating a duplicate.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the original association instead of creating a new one.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Optional client-provided idempotency token. Retries carrying the same token return the originally-created association instead of creating a duplicate.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the original association instead of creating a new one.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }

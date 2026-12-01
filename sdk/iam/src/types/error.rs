@@ -35,7 +35,9 @@ pub use crate::types::error::_service_not_supported_exception::ServiceNotSupport
 
 pub use crate::types::error::_delete_conflict_exception::DeleteConflictException;
 
-pub use crate::types::error::_account_not_management_or_delegated_administrator_exception::AccountNotManagementOrDelegatedAdministratorException;
+pub use crate::types::error::_caller_is_not_management_account_exception::CallerIsNotManagementAccountException;
+
+pub use crate::types::error::_organization_level_resources_exist_exception::OrganizationLevelResourcesExistException;
 
 pub use crate::types::error::_organization_not_found_exception::OrganizationNotFoundException;
 
@@ -43,11 +45,11 @@ pub use crate::types::error::_organization_not_in_all_features_mode_exception::O
 
 pub use crate::types::error::_service_access_not_enabled_exception::ServiceAccessNotEnabledException;
 
+pub use crate::types::error::_account_not_management_or_delegated_administrator_exception::AccountNotManagementOrDelegatedAdministratorException;
+
 pub use crate::types::error::_feature_disabled_exception::FeatureDisabledException;
 
 pub use crate::types::error::_invalid_authentication_code_exception::InvalidAuthenticationCodeException;
-
-pub use crate::types::error::_caller_is_not_management_account_exception::CallerIsNotManagementAccountException;
 
 pub use crate::types::error::_feature_enabled_exception::FeatureEnabledException;
 
@@ -124,6 +126,8 @@ mod _name_conflict_exception;
 mod _no_such_entity_exception;
 
 mod _open_id_idp_communication_error_exception;
+
+mod _organization_level_resources_exist_exception;
 
 mod _organization_not_found_exception;
 

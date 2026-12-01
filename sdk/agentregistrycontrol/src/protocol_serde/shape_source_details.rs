@@ -16,6 +16,27 @@ pub fn ser_source_details(
             crate::protocol_serde::shape_agent_core_gateway_source_details::ser_agent_core_gateway_source_details(&mut object_2, inner)?;
             object_2.finish();
         }
+        crate::types::SourceDetails::QuickAgent(inner) => {
+            #[allow(unused_mut)]
+            let mut object_3 = object_3.key("quickAgent").start_object();
+            crate::protocol_serde::shape_quick_agent_source_details::ser_quick_agent_source_details(&mut object_3, inner)?;
+            object_3.finish();
+        }
+        crate::types::SourceDetails::DevopsAgentAgentSpace(inner) => {
+            #[allow(unused_mut)]
+            let mut object_4 = object_3.key("devopsAgentAgentSpace").start_object();
+            crate::protocol_serde::shape_dev_ops_agent_agent_space_source_details::ser_dev_ops_agent_agent_space_source_details(
+                &mut object_4,
+                inner,
+            )?;
+            object_4.finish();
+        }
+        crate::types::SourceDetails::EksDeployment(inner) => {
+            #[allow(unused_mut)]
+            let mut object_5 = object_3.key("eksDeployment").start_object();
+            crate::protocol_serde::shape_eks_deployment_source_details::ser_eks_deployment_source_details(&mut object_5, inner)?;
+            object_5.finish();
+        }
         crate::types::SourceDetails::Unknown => {
             return Err(::aws_smithy_types::error::operation::SerializationError::unknown_variant("SourceDetails"))
         }
@@ -79,6 +100,28 @@ where
                             .ok_or_else(|| {
                                 ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'agentcoreGateway' cannot be null")
                             })?,
+                        )),
+                        "quickAgent" => Some(crate::types::SourceDetails::QuickAgent(
+                            crate::protocol_serde::shape_quick_agent_source_details::de_quick_agent_source_details(tokens, _value, depth + 1)?
+                                .ok_or_else(|| {
+                                    ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'quickAgent' cannot be null")
+                                })?,
+                        )),
+                        "devopsAgentAgentSpace" => Some(crate::types::SourceDetails::DevopsAgentAgentSpace(
+                            crate::protocol_serde::shape_dev_ops_agent_agent_space_source_details::de_dev_ops_agent_agent_space_source_details(
+                                tokens,
+                                _value,
+                                depth + 1,
+                            )?
+                            .ok_or_else(|| {
+                                ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'devopsAgentAgentSpace' cannot be null")
+                            })?,
+                        )),
+                        "eksDeployment" => Some(crate::types::SourceDetails::EksDeployment(
+                            crate::protocol_serde::shape_eks_deployment_source_details::de_eks_deployment_source_details(tokens, _value, depth + 1)?
+                                .ok_or_else(|| {
+                                    ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'eksDeployment' cannot be null")
+                                })?,
                         )),
                         _ => {
                             ::aws_smithy_json::deserialize::token::skip_value(tokens)?;

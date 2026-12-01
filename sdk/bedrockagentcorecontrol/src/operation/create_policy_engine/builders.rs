@@ -183,4 +183,131 @@ impl CreatePolicyEngineFluentBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.inner.get_tags()
     }
+    ///
+    /// Adds a key-value pair to `policyInformationProviderConfiguration`.
+    ///
+    /// To override the contents of this collection use [`set_policy_information_provider_configuration`](Self::set_policy_information_provider_configuration).
+    ///
+    /// <p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p>
+    /// <dl>
+    /// <dt>
+    /// CheckPoint
+    /// </dt>
+    /// <dd>
+    /// <p>Check Point AI Guardrails</p>
+    /// </dd>
+    /// <dt>
+    /// Netskope
+    /// </dt>
+    /// <dd>
+    /// <p>Netskope AI Guardrails</p>
+    /// </dd>
+    /// <dt>
+    /// PromptSecurity
+    /// </dt>
+    /// <dd>
+    /// <p>Prompt Security</p>
+    /// </dd>
+    /// <dt>
+    /// Rubrik
+    /// </dt>
+    /// <dd>
+    /// <p>Rubrik Agent Cloud</p>
+    /// </dd>
+    /// <dt>
+    /// Zscaler
+    /// </dt>
+    /// <dd>
+    /// <p>Zscaler AI Guard</p>
+    /// </dd>
+    /// </dl>
+    /// <p>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>
+    pub fn policy_information_provider_configuration(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: crate::types::CreatePolicyInformationProviderConfiguration,
+    ) -> Self {
+        self.inner = self.inner.policy_information_provider_configuration(k.into(), v);
+        self
+    }
+    /// <p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p>
+    /// <dl>
+    /// <dt>
+    /// CheckPoint
+    /// </dt>
+    /// <dd>
+    /// <p>Check Point AI Guardrails</p>
+    /// </dd>
+    /// <dt>
+    /// Netskope
+    /// </dt>
+    /// <dd>
+    /// <p>Netskope AI Guardrails</p>
+    /// </dd>
+    /// <dt>
+    /// PromptSecurity
+    /// </dt>
+    /// <dd>
+    /// <p>Prompt Security</p>
+    /// </dd>
+    /// <dt>
+    /// Rubrik
+    /// </dt>
+    /// <dd>
+    /// <p>Rubrik Agent Cloud</p>
+    /// </dd>
+    /// <dt>
+    /// Zscaler
+    /// </dt>
+    /// <dd>
+    /// <p>Zscaler AI Guard</p>
+    /// </dd>
+    /// </dl>
+    /// <p>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>
+    pub fn set_policy_information_provider_configuration(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::CreatePolicyInformationProviderConfiguration>>,
+    ) -> Self {
+        self.inner = self.inner.set_policy_information_provider_configuration(input);
+        self
+    }
+    /// <p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p>
+    /// <dl>
+    /// <dt>
+    /// CheckPoint
+    /// </dt>
+    /// <dd>
+    /// <p>Check Point AI Guardrails</p>
+    /// </dd>
+    /// <dt>
+    /// Netskope
+    /// </dt>
+    /// <dd>
+    /// <p>Netskope AI Guardrails</p>
+    /// </dd>
+    /// <dt>
+    /// PromptSecurity
+    /// </dt>
+    /// <dd>
+    /// <p>Prompt Security</p>
+    /// </dd>
+    /// <dt>
+    /// Rubrik
+    /// </dt>
+    /// <dd>
+    /// <p>Rubrik Agent Cloud</p>
+    /// </dd>
+    /// <dt>
+    /// Zscaler
+    /// </dt>
+    /// <dd>
+    /// <p>Zscaler AI Guard</p>
+    /// </dd>
+    /// </dl>
+    /// <p>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>
+    pub fn get_policy_information_provider_configuration(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::CreatePolicyInformationProviderConfiguration>> {
+        self.inner.get_policy_information_provider_configuration()
+    }
 }

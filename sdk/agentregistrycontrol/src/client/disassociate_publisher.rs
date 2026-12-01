@@ -3,7 +3,7 @@ impl super::Client {
     /// Constructs a fluent builder for the [`DisassociatePublisher`](crate::operation::disassociate_publisher::builders::DisassociatePublisherFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`record_arn(impl Into<String>)`](crate::operation::disassociate_publisher::builders::DisassociatePublisherFluentBuilder::record_arn) / [`set_record_arn(Option<String>)`](crate::operation::disassociate_publisher::builders::DisassociatePublisherFluentBuilder::set_record_arn):<br>required: **true**<br><p>Registry Record Amazon Resource Name</p><br>
+    ///   - [`record_arn(impl Into<String>)`](crate::operation::disassociate_publisher::builders::DisassociatePublisherFluentBuilder::record_arn) / [`set_record_arn(Option<String>)`](crate::operation::disassociate_publisher::builders::DisassociatePublisherFluentBuilder::set_record_arn):<br>required: **true**<br><p>The Amazon Resource Name (ARN) of the registry record to disassociate from its publisher.</p><br>
     /// - On success, responds with [`DisassociatePublisherOutput`](crate::operation::disassociate_publisher::DisassociatePublisherOutput)
     /// - On failure, responds with [`SdkError<DisassociatePublisherError>`](crate::operation::disassociate_publisher::DisassociatePublisherError)
     pub fn disassociate_publisher(&self) -> crate::operation::disassociate_publisher::builders::DisassociatePublisherFluentBuilder {

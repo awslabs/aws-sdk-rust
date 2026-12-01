@@ -6,6 +6,8 @@
 pub enum DestinationTarget {
     /// The GitHub repository the patch is delivered to, including the pull request once it is opened.
     Github(crate::types::GitHubTarget),
+    /// The GitLab project the patch is delivered to, including the merge request once it is opened.
+    Gitlab(crate::types::GitLabTarget),
     /// The S3 object the patch is delivered to.
     S3(crate::types::S3Target),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
@@ -31,6 +33,19 @@ impl DestinationTarget {
     /// Returns true if this is a [`Github`](crate::types::DestinationTarget::Github).
     pub fn is_github(&self) -> bool {
         self.as_github().is_ok()
+    }
+    /// Tries to convert the enum instance into [`Gitlab`](crate::types::DestinationTarget::Gitlab), extracting the inner [`GitLabTarget`](crate::types::GitLabTarget).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_gitlab(&self) -> ::std::result::Result<&crate::types::GitLabTarget, &Self> {
+        if let DestinationTarget::Gitlab(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`Gitlab`](crate::types::DestinationTarget::Gitlab).
+    pub fn is_gitlab(&self) -> bool {
+        self.as_gitlab().is_ok()
     }
     /// Tries to convert the enum instance into [`S3`](crate::types::DestinationTarget::S3), extracting the inner [`S3Target`](crate::types::S3Target).
     /// Returns `Err(&Self)` if it can't be converted.

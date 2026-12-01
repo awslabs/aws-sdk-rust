@@ -329,6 +329,8 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreatePermiss
 pub enum CreatePermissionError {
     /// <p>The requested Amazon Resource Name (ARN) does not refer to an existing resource.</p>
     InvalidArnException(crate::types::error::InvalidArnException),
+    /// <p>The request action cannot be performed or is prohibited.</p>
+    InvalidRequestException(crate::types::error::InvalidRequestException),
     /// <p>The state of the private CA does not allow this action to occur.</p>
     InvalidStateException(crate::types::error::InvalidStateException),
     /// <p>An Amazon Web Services Private CA quota has been exceeded. See the exception message returned to determine the quota that was exceeded.</p>
@@ -373,6 +375,7 @@ impl CreatePermissionError {
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::InvalidArnException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::InvalidRequestException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidStateException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::LimitExceededException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::PermissionAlreadyExistsException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
@@ -384,6 +387,10 @@ impl CreatePermissionError {
     /// Returns `true` if the error kind is `CreatePermissionError::InvalidArnException`.
     pub fn is_invalid_arn_exception(&self) -> bool {
         matches!(self, Self::InvalidArnException(_))
+    }
+    /// Returns `true` if the error kind is `CreatePermissionError::InvalidRequestException`.
+    pub fn is_invalid_request_exception(&self) -> bool {
+        matches!(self, Self::InvalidRequestException(_))
     }
     /// Returns `true` if the error kind is `CreatePermissionError::InvalidStateException`.
     pub fn is_invalid_state_exception(&self) -> bool {
@@ -410,6 +417,7 @@ impl ::std::error::Error for CreatePermissionError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
             Self::InvalidArnException(_inner) => ::std::option::Option::Some(_inner),
+            Self::InvalidRequestException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidStateException(_inner) => ::std::option::Option::Some(_inner),
             Self::LimitExceededException(_inner) => ::std::option::Option::Some(_inner),
             Self::PermissionAlreadyExistsException(_inner) => ::std::option::Option::Some(_inner),
@@ -423,6 +431,7 @@ impl ::std::fmt::Display for CreatePermissionError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
             Self::InvalidArnException(_inner) => _inner.fmt(f),
+            Self::InvalidRequestException(_inner) => _inner.fmt(f),
             Self::InvalidStateException(_inner) => _inner.fmt(f),
             Self::LimitExceededException(_inner) => _inner.fmt(f),
             Self::PermissionAlreadyExistsException(_inner) => _inner.fmt(f),
@@ -450,6 +459,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for CreatePermiss
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::InvalidArnException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::InvalidRequestException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidStateException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::LimitExceededException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::PermissionAlreadyExistsException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

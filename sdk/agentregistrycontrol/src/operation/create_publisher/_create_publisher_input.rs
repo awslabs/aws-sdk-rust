@@ -3,23 +3,23 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CreatePublisherInput {
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+    /// <p>The domain that the publisher represents.</p>
     pub value: ::std::option::Option<crate::types::Identifier>,
-    /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.
+    /// <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
-    /// Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
 }
 impl CreatePublisherInput {
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+    /// <p>The domain that the publisher represents.</p>
     pub fn value(&self) -> ::std::option::Option<&crate::types::Identifier> {
         self.value.as_ref()
     }
-    /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.
+    /// <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
     }
-    /// Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
     }
@@ -40,18 +40,18 @@ pub struct CreatePublisherInputBuilder {
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
 }
 impl CreatePublisherInputBuilder {
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+    /// <p>The domain that the publisher represents.</p>
     /// This field is required.
     pub fn value(mut self, input: crate::types::Identifier) -> Self {
         self.value = ::std::option::Option::Some(input);
         self
     }
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+    /// <p>The domain that the publisher represents.</p>
     pub fn set_value(mut self, input: ::std::option::Option<crate::types::Identifier>) -> Self {
         self.value = input;
         self
     }
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+    /// <p>The domain that the publisher represents.</p>
     pub fn get_value(&self) -> &::std::option::Option<crate::types::Identifier> {
         &self.value
     }
@@ -59,33 +59,33 @@ impl CreatePublisherInputBuilder {
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
     ///
-    /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.
+    /// <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
     pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut hash_map = self.tags.unwrap_or_default();
         hash_map.insert(k.into(), v.into());
         self.tags = ::std::option::Option::Some(hash_map);
         self
     }
-    /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.
+    /// <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
     pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
         self.tags = input;
         self
     }
-    /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.
+    /// <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
     pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.tags
     }
-    /// Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.client_token = input;
         self
     }
-    /// Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }

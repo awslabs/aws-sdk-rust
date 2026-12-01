@@ -323,6 +323,8 @@ pub enum PutPolicyError {
     InvalidArnException(crate::types::error::InvalidArnException),
     /// <p>The resource policy is invalid or is missing a required statement. For general information about IAM policy and statement structure, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json">Overview of JSON Policies</a>.</p>
     InvalidPolicyException(crate::types::error::InvalidPolicyException),
+    /// <p>The request action cannot be performed or is prohibited.</p>
+    InvalidRequestException(crate::types::error::InvalidRequestException),
     /// <p>The state of the private CA does not allow this action to occur.</p>
     InvalidStateException(crate::types::error::InvalidStateException),
     /// <p>The current action was prevented because it would lock the caller out from performing subsequent actions. Verify that the specified parameters would not result in the caller being denied access to the resource.</p>
@@ -367,6 +369,7 @@ impl PutPolicyError {
             Self::ConcurrentModificationException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidArnException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidPolicyException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::InvalidRequestException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidStateException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::LockoutPreventedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::RequestFailedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
@@ -385,6 +388,10 @@ impl PutPolicyError {
     /// Returns `true` if the error kind is `PutPolicyError::InvalidPolicyException`.
     pub fn is_invalid_policy_exception(&self) -> bool {
         matches!(self, Self::InvalidPolicyException(_))
+    }
+    /// Returns `true` if the error kind is `PutPolicyError::InvalidRequestException`.
+    pub fn is_invalid_request_exception(&self) -> bool {
+        matches!(self, Self::InvalidRequestException(_))
     }
     /// Returns `true` if the error kind is `PutPolicyError::InvalidStateException`.
     pub fn is_invalid_state_exception(&self) -> bool {
@@ -409,6 +416,7 @@ impl ::std::error::Error for PutPolicyError {
             Self::ConcurrentModificationException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidArnException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidPolicyException(_inner) => ::std::option::Option::Some(_inner),
+            Self::InvalidRequestException(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidStateException(_inner) => ::std::option::Option::Some(_inner),
             Self::LockoutPreventedException(_inner) => ::std::option::Option::Some(_inner),
             Self::RequestFailedException(_inner) => ::std::option::Option::Some(_inner),
@@ -423,6 +431,7 @@ impl ::std::fmt::Display for PutPolicyError {
             Self::ConcurrentModificationException(_inner) => _inner.fmt(f),
             Self::InvalidArnException(_inner) => _inner.fmt(f),
             Self::InvalidPolicyException(_inner) => _inner.fmt(f),
+            Self::InvalidRequestException(_inner) => _inner.fmt(f),
             Self::InvalidStateException(_inner) => _inner.fmt(f),
             Self::LockoutPreventedException(_inner) => _inner.fmt(f),
             Self::RequestFailedException(_inner) => _inner.fmt(f),
@@ -451,6 +460,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for PutPolicyErro
             Self::ConcurrentModificationException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidArnException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidPolicyException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::InvalidRequestException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidStateException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::LockoutPreventedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::RequestFailedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

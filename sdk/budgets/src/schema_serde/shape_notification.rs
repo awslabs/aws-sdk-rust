@@ -45,6 +45,12 @@ static NOTIFICATION_MEMBER_NOTIFICATION_STATE: ::aws_smithy_schema::Schema<'stat
     "NotificationState",
     4,
 );
+static NOTIFICATION_MEMBER_IN_ALARM_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Notification$InAlarmCount", "com.amazonaws.budgets", "Notification"),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "InAlarmCount",
+    5,
+);
 static NOTIFICATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Notification", "com.amazonaws.budgets", "Notification"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -54,6 +60,7 @@ static NOTIFICATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &NOTIFICATION_MEMBER_THRESHOLD,
         &NOTIFICATION_MEMBER_THRESHOLD_TYPE,
         &NOTIFICATION_MEMBER_NOTIFICATION_STATE,
+        &NOTIFICATION_MEMBER_IN_ALARM_COUNT,
     ],
 );
 impl crate::types::Notification {
@@ -87,6 +94,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Notificati
         }
         if let Some(ref val) = self.notification_state {
             ser.write_string(&NOTIFICATION_MEMBER_NOTIFICATION_STATE, val.as_str())?;
+        }
+        if let Some(ref val) = self.in_alarm_count {
+            ser.write_integer(&NOTIFICATION_MEMBER_IN_ALARM_COUNT, *val)?;
         }
         Ok(())
     }
@@ -126,6 +136,13 @@ impl crate::types::builders::NotificationBuilder {
                         deser.read_null()?;
                     } else {
                         self.notification_state = Some(crate::types::NotificationState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.in_alarm_count = Some(deser.read_integer(member)?);
                     }
                 }
                 _ => {}

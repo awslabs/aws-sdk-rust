@@ -4,11 +4,11 @@ impl super::Client {
     /// This operation supports pagination; See [`into_paginator()`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::into_paginator).
     ///
     /// - The fluent builder is configurable:
-    ///   - [`max_results(i32)`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::max_results) / [`set_max_results(Option<i32>)`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::set_max_results):<br>required: **false**<br><p>Maximum number of items to be listed</p><br>
-    ///   - [`next_token(impl Into<String>)`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::next_token) / [`set_next_token(Option<String>)`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::set_next_token):<br>required: **false**<br><p>Opaque continuation token of previous paginated response</p><br>
+    ///   - [`max_results(i32)`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::max_results) / [`set_max_results(Option<i32>)`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::set_max_results):<br>required: **false**<br><p>The maximum number of results to return in a single call.</p><br>
+    ///   - [`next_token(impl Into<String>)`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::next_token) / [`set_next_token(Option<String>)`](crate::operation::list_publishers::builders::ListPublishersFluentBuilder::set_next_token):<br>required: **false**<br><p>The token for the next page of results. Use the value returned in the previous response.</p><br>
     /// - On success, responds with [`ListPublishersOutput`](crate::operation::list_publishers::ListPublishersOutput) with field(s):
-    ///   - [`items(Vec::<PublisherSummary>)`](crate::operation::list_publishers::ListPublishersOutput::items): Summaries of the publishers on this page of results.
-    ///   - [`next_token(Option<String>)`](crate::operation::list_publishers::ListPublishersOutput::next_token): <p>Opaque continuation token of previous paginated response</p>
+    ///   - [`items(Vec::<PublisherSummary>)`](crate::operation::list_publishers::ListPublishersOutput::items): <p>Summaries of the publishers on this page of results.</p>
+    ///   - [`next_token(Option<String>)`](crate::operation::list_publishers::ListPublishersOutput::next_token): <p>The token to use to get the next page of results. Absent when there are no more results.</p>
     /// - On failure, responds with [`SdkError<ListPublishersError>`](crate::operation::list_publishers::ListPublishersError)
     pub fn list_publishers(&self) -> crate::operation::list_publishers::builders::ListPublishersFluentBuilder {
         crate::operation::list_publishers::builders::ListPublishersFluentBuilder::new(self.handle.clone())

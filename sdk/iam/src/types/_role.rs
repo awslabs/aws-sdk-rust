@@ -20,8 +20,7 @@ pub struct Role {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>The maximum session duration (in seconds) for the specified role. Anyone who uses the CLI, or API to assume the role can specify the duration using the optional <code>DurationSeconds</code> API parameter or <code>duration-seconds</code> CLI parameter.</p>
     pub max_session_duration: ::std::option::Option<i32>,
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This value is independent of <code>MaxSessionDuration</code>.</p>
-    /// <p>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting is independent of <code>MaxSessionDuration</code>. If this setting is not set, the existing session duration behavior applies.</p>
     pub max_signin_session_duration: ::std::option::Option<i32>,
     /// <p>The ARN of the policy used to set the permissions boundary for the role.</p>
     /// <p>For more information about permissions boundaries, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html">Permissions boundaries for IAM identities </a> in the <i>IAM User Guide</i>.</p>
@@ -70,8 +69,7 @@ impl Role {
     pub fn max_session_duration(&self) -> ::std::option::Option<i32> {
         self.max_session_duration
     }
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This value is independent of <code>MaxSessionDuration</code>.</p>
-    /// <p>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting is independent of <code>MaxSessionDuration</code>. If this setting is not set, the existing session duration behavior applies.</p>
     pub fn max_signin_session_duration(&self) -> ::std::option::Option<i32> {
         self.max_signin_session_duration
     }
@@ -238,20 +236,17 @@ impl RoleBuilder {
     pub fn get_max_session_duration(&self) -> &::std::option::Option<i32> {
         &self.max_session_duration
     }
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This value is independent of <code>MaxSessionDuration</code>.</p>
-    /// <p>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting is independent of <code>MaxSessionDuration</code>. If this setting is not set, the existing session duration behavior applies.</p>
     pub fn max_signin_session_duration(mut self, input: i32) -> Self {
         self.max_signin_session_duration = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This value is independent of <code>MaxSessionDuration</code>.</p>
-    /// <p>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting is independent of <code>MaxSessionDuration</code>. If this setting is not set, the existing session duration behavior applies.</p>
     pub fn set_max_signin_session_duration(mut self, input: ::std::option::Option<i32>) -> Self {
         self.max_signin_session_duration = input;
         self
     }
-    /// <p>The maximum duration (in seconds) of an Amazon Web Services Sign-In session for users who sign in with this role. This value is independent of <code>MaxSessionDuration</code>.</p>
-    /// <p>This member is omitted when the setting is unset. In that case, no default value is returned and the existing sign-in session behavior applies.</p>
+    /// <p>The maximum Amazon Web Services Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (<code>signin:CreateOAuth2Token</code>), such as the AWS CLI (<code>aws login</code>), Amazon Web Services SDKs, and MCP clients. This setting does not affect Amazon Web Services Management Console browser sessions or traditional STS sessions. This setting is independent of <code>MaxSessionDuration</code>. If this setting is not set, the existing session duration behavior applies.</p>
     pub fn get_max_signin_session_duration(&self) -> &::std::option::Option<i32> {
         &self.max_signin_session_duration
     }

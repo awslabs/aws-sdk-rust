@@ -42,6 +42,22 @@ where
                                     .transpose()?,
                             );
                         }
+                        "setting" => {
+                            builder = builder.set_setting(crate::protocol_serde::shape_validation_proof_setting::de_validation_proof_setting(
+                                tokens,
+                                _value,
+                                depth + 1,
+                            )?);
+                        }
+                        "resultMaterials" => {
+                            builder = builder.set_result_materials(
+                                crate::protocol_serde::shape_validation_proof_result_materials::de_validation_proof_result_materials(
+                                    tokens,
+                                    _value,
+                                    depth + 1,
+                                )?,
+                            );
+                        }
                         _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
                     },
                     other => {

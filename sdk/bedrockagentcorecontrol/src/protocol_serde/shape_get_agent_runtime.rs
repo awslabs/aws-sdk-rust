@@ -260,6 +260,13 @@ pub(crate) fn de_get_agent_runtime(
                         depth + 1,
                     )?);
                 }
+                "quarantineStatus" => {
+                    builder = builder.set_quarantine_status(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| crate::types::AgentRuntimeQuarantineStatus::from(u.as_ref())))
+                            .transpose()?,
+                    );
+                }
                 "requestHeaderConfiguration" => {
                     builder = builder.set_request_header_configuration(
                         crate::protocol_serde::shape_request_header_configuration::de_request_header_configuration(tokens, _value, depth + 1)?,
@@ -289,6 +296,13 @@ pub(crate) fn de_get_agent_runtime(
                 "workloadIdentityDetails" => {
                     builder = builder.set_workload_identity_details(
                         crate::protocol_serde::shape_workload_identity_details::de_workload_identity_details(tokens, _value, depth + 1)?,
+                    );
+                }
+                "workloadIdentityTemplateArn" => {
+                    builder = builder.set_workload_identity_template_arn(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                            .transpose()?,
                     );
                 }
                 _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,

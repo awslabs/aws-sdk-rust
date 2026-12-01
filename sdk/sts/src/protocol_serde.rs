@@ -51,6 +51,10 @@ pub(crate) mod shape_get_caller_identity;
 
 pub(crate) mod shape_get_caller_identity_input;
 
+pub(crate) mod shape_get_certificate;
+
+pub(crate) mod shape_get_certificate_input;
+
 pub(crate) mod shape_get_delegated_access_token;
 
 pub(crate) mod shape_get_delegated_access_token_input;
@@ -67,9 +71,17 @@ pub(crate) mod shape_get_session_token;
 
 pub(crate) mod shape_get_session_token_input;
 
+pub(crate) mod shape_get_trust_bundles;
+
+pub(crate) mod shape_get_trust_bundles_input;
+
 pub(crate) mod shape_get_web_identity_token;
 
 pub(crate) mod shape_get_web_identity_token_input;
+
+pub(crate) mod shape_issue_workload_identity_context;
+
+pub(crate) mod shape_issue_workload_identity_context_input;
 
 pub(crate) mod shape_expired_token_exception;
 
@@ -81,6 +93,8 @@ pub(crate) mod shape_idp_rejected_claim_exception;
 
 pub(crate) mod shape_insufficient_session_lifetime_exception;
 
+pub(crate) mod shape_invalid_attestation_document_exception;
+
 pub(crate) mod shape_invalid_authorization_message_exception;
 
 pub(crate) mod shape_invalid_context_assertion_exception;
@@ -89,7 +103,11 @@ pub(crate) mod shape_invalid_identity_token_exception;
 
 pub(crate) mod shape_invalid_subject_credentials_exception;
 
+pub(crate) mod shape_invalid_workload_identity_configuration_exception;
+
 pub(crate) mod shape_jwt_payload_size_exceeded_exception;
+
+pub(crate) mod shape_malformed_certificate_signing_request_exception;
 
 pub(crate) mod shape_malformed_policy_document_exception;
 
@@ -103,7 +121,13 @@ pub(crate) mod shape_provided_context;
 
 pub(crate) mod shape_region_disabled_exception;
 
+pub(crate) mod shape_regional_signer_unavailable_exception;
+
+pub(crate) mod shape_resource_not_found_exception;
+
 pub(crate) mod shape_session_duration_escalation_exception;
+
+pub(crate) mod shape_signer_not_configured_exception;
 
 pub(crate) mod shape_tag;
 
@@ -115,10 +139,14 @@ pub(crate) mod shape_federated_user;
 
 pub(crate) mod shape_scoped_session;
 
+pub(crate) mod shape_trust_bundle_list_type;
+
 pub(crate) mod shape_trusted_identity_propagation_context;
 
 pub(crate) mod shape_origin_identity;
 
 pub(crate) mod shape_transaction_context;
+
+pub(crate) mod shape_trust_bundle_entry;
 
 pub(crate) mod shape_transaction_context_identity_provider_map_type;

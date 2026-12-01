@@ -6,7 +6,7 @@
 pub struct UpdateCodeConfiguration {
     /// Source changes. s3Sources replaces the environment's S3 source, and repositorySources replaces its repository selections.
     pub source_configuration: ::std::option::Option<crate::types::EnvironmentSourceConfiguration>,
-    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. Omitted members preserve their stored values.
+    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. focusMode replaces the focus mode and applies only to findings created after the change; findings created before it are unaffected. Omitted members preserve their stored values.
     pub environment_configuration: ::std::option::Option<crate::types::EnvironmentConfiguration>,
 }
 impl UpdateCodeConfiguration {
@@ -14,7 +14,7 @@ impl UpdateCodeConfiguration {
     pub fn source_configuration(&self) -> ::std::option::Option<&crate::types::EnvironmentSourceConfiguration> {
         self.source_configuration.as_ref()
     }
-    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. Omitted members preserve their stored values.
+    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. focusMode replaces the focus mode and applies only to findings created after the change; findings created before it are unaffected. Omitted members preserve their stored values.
     pub fn environment_configuration(&self) -> ::std::option::Option<&crate::types::EnvironmentConfiguration> {
         self.environment_configuration.as_ref()
     }
@@ -48,17 +48,17 @@ impl UpdateCodeConfigurationBuilder {
     pub fn get_source_configuration(&self) -> &::std::option::Option<crate::types::EnvironmentSourceConfiguration> {
         &self.source_configuration
     }
-    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. Omitted members preserve their stored values.
+    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. focusMode replaces the focus mode and applies only to findings created after the change; findings created before it are unaffected. Omitted members preserve their stored values.
     pub fn environment_configuration(mut self, input: crate::types::EnvironmentConfiguration) -> Self {
         self.environment_configuration = ::std::option::Option::Some(input);
         self
     }
-    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. Omitted members preserve their stored values.
+    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. focusMode replaces the focus mode and applies only to findings created after the change; findings created before it are unaffected. Omitted members preserve their stored values.
     pub fn set_environment_configuration(mut self, input: ::std::option::Option<crate::types::EnvironmentConfiguration>) -> Self {
         self.environment_configuration = input;
         self
     }
-    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. Omitted members preserve their stored values.
+    /// Operating-policy changes. network replaces the environment's network policy; a network without allowedDomains allows no domains. Builds accepted before the change keep the domains they were accepted with. patchCreationPolicy replaces the patch creation policy. scanFrequency updates scan cadence. focusMode replaces the focus mode and applies only to findings created after the change; findings created before it are unaffected. Omitted members preserve their stored values.
     pub fn get_environment_configuration(&self) -> &::std::option::Option<crate::types::EnvironmentConfiguration> {
         &self.environment_configuration
     }

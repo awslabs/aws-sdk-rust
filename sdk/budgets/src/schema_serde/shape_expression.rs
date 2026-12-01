@@ -37,17 +37,27 @@ static EXPRESSION_MEMBER_DIMENSIONS: ::aws_smithy_schema::Schema<'static> = ::aw
     "Dimensions",
     3,
 );
+static EXPRESSION_MEMBER_IDENTITY_CENTER_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.budgets#Expression$IdentityCenterAttributes",
+        "com.amazonaws.budgets",
+        "Expression",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "IdentityCenterAttributes",
+    4,
+);
 static EXPRESSION_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Expression$Tags", "com.amazonaws.budgets", "Expression"),
     ::aws_smithy_schema::ShapeType::Structure,
     "Tags",
-    4,
+    5,
 );
 static EXPRESSION_MEMBER_COST_CATEGORIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Expression$CostCategories", "com.amazonaws.budgets", "Expression"),
     ::aws_smithy_schema::ShapeType::Structure,
     "CostCategories",
-    5,
+    6,
 );
 static EXPRESSION_MEMBER_PRODUCT_ATTRIBUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static EXPRESSION_MEMBER_PRODUCT_ATTRIBUTES: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "ProductAttributes",
-    6,
+    7,
 );
 static EXPRESSION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Expression", "com.amazonaws.budgets", "Expression"),
@@ -67,6 +77,7 @@ static EXPRESSION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
         &EXPRESSION_MEMBER_AND,
         &EXPRESSION_MEMBER_NOT,
         &EXPRESSION_MEMBER_DIMENSIONS,
+        &EXPRESSION_MEMBER_IDENTITY_CENTER_ATTRIBUTES,
         &EXPRESSION_MEMBER_TAGS,
         &EXPRESSION_MEMBER_COST_CATEGORIES,
         &EXPRESSION_MEMBER_PRODUCT_ATTRIBUTES,
@@ -107,6 +118,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Expression
         }
         if let Some(ref val) = self.dimensions {
             ser.write_struct(&EXPRESSION_MEMBER_DIMENSIONS, val)?;
+        }
+        if let Some(ref val) = self.identity_center_attributes {
+            ser.write_struct(&EXPRESSION_MEMBER_IDENTITY_CENTER_ATTRIBUTES, val)?;
         }
         if let Some(ref val) = self.tags {
             ser.write_struct(&EXPRESSION_MEMBER_TAGS, val)?;
@@ -180,17 +194,24 @@ impl crate::types::builders::ExpressionBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.tags = Some(crate::types::TagValues::deserialize(deser)?);
+                        self.identity_center_attributes = Some(crate::types::IdentityCenterAttributeValues::deserialize(deser)?);
                     }
                 }
                 Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.cost_categories = Some(crate::types::CostCategoryValues::deserialize(deser)?);
+                        self.tags = Some(crate::types::TagValues::deserialize(deser)?);
                     }
                 }
                 Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.cost_categories = Some(crate::types::CostCategoryValues::deserialize(deser)?);
+                    }
+                }
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

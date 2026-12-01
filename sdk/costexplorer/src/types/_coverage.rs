@@ -8,7 +8,7 @@ pub struct Coverage {
     pub coverage_hours: ::std::option::Option<crate::types::CoverageHours>,
     /// <p>The amount of instance usage that the reservation covered, in normalized units.</p>
     pub coverage_normalized_units: ::std::option::Option<crate::types::CoverageNormalizedUnits>,
-    /// <p>The amount of cost that the reservation covered.</p>
+    /// <p>The cost of the On-Demand Instance usage that reservations didn't cover, at public On-Demand rates.</p>
     pub coverage_cost: ::std::option::Option<crate::types::CoverageCost>,
 }
 impl Coverage {
@@ -20,7 +20,7 @@ impl Coverage {
     pub fn coverage_normalized_units(&self) -> ::std::option::Option<&crate::types::CoverageNormalizedUnits> {
         self.coverage_normalized_units.as_ref()
     }
-    /// <p>The amount of cost that the reservation covered.</p>
+    /// <p>The cost of the On-Demand Instance usage that reservations didn't cover, at public On-Demand rates.</p>
     pub fn coverage_cost(&self) -> ::std::option::Option<&crate::types::CoverageCost> {
         self.coverage_cost.as_ref()
     }
@@ -69,17 +69,17 @@ impl CoverageBuilder {
     pub fn get_coverage_normalized_units(&self) -> &::std::option::Option<crate::types::CoverageNormalizedUnits> {
         &self.coverage_normalized_units
     }
-    /// <p>The amount of cost that the reservation covered.</p>
+    /// <p>The cost of the On-Demand Instance usage that reservations didn't cover, at public On-Demand rates.</p>
     pub fn coverage_cost(mut self, input: crate::types::CoverageCost) -> Self {
         self.coverage_cost = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The amount of cost that the reservation covered.</p>
+    /// <p>The cost of the On-Demand Instance usage that reservations didn't cover, at public On-Demand rates.</p>
     pub fn set_coverage_cost(mut self, input: ::std::option::Option<crate::types::CoverageCost>) -> Self {
         self.coverage_cost = input;
         self
     }
-    /// <p>The amount of cost that the reservation covered.</p>
+    /// <p>The cost of the On-Demand Instance usage that reservations didn't cover, at public On-Demand rates.</p>
     pub fn get_coverage_cost(&self) -> &::std::option::Option<crate::types::CoverageCost> {
         &self.coverage_cost
     }

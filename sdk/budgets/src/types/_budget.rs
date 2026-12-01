@@ -12,6 +12,11 @@ pub struct Budget {
     /// <p>The total amount of cost, usage, RI utilization, RI coverage, Savings Plans utilization, or Savings Plans coverage that you want to track with your budget.</p>
     /// <p><code>BudgetLimit</code> is required for cost or usage budgets, but optional for RI or Savings Plans utilization or coverage budgets. RI and Savings Plans utilization or coverage budgets default to <code>100</code>. This is the only valid value for RI or Savings Plans utilization or coverage budgets. You can't use <code>BudgetLimit</code> with <code>PlannedBudgetLimits</code> for <code>CreateBudget</code> and <code>UpdateBudget</code> actions.</p>
     pub budget_limit: ::std::option::Option<crate::types::Spend>,
+    /// <p>The dimension that the budget limit applies to. When you set a dimension, the <code>BudgetLimit</code> applies to each value of that dimension separately instead of to the budget as a whole. For example, with the <code>IDENTITY_CENTER_USER</code> key, each IAM Identity Center user gets their own limit of <code>BudgetLimit</code>.</p>
+    /// <p>If you don't set <code>BudgetLimitDimensions</code>, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's <code>SpendAttributions</code>.</p>
+    pub budget_limit_dimensions: ::std::option::Option<::std::vec::Vec<crate::types::BudgetLimitDimension>>,
+    /// <p>The kind of principal whose spend counts toward the budget. You can specify exactly one value.</p>
+    pub spend_attributions: ::std::option::Option<::std::vec::Vec<crate::types::SpendAttribution>>,
     /// <p>A map containing multiple <code>BudgetLimit</code>, including current or future limits.</p>
     /// <p><code>PlannedBudgetLimits</code> is available for cost or usage budget and supports both monthly and quarterly <code>TimeUnit</code>.</p>
     /// <p>For monthly budgets, provide 12 months of <code>PlannedBudgetLimits</code> values. This must start from the current month and include the next 11 months. The <code>key</code> is the start of the month, <code>UTC</code> in epoch seconds.</p>
@@ -70,6 +75,8 @@ pub struct Budget {
     pub billing_view_arn: ::std::option::Option<::std::string::String>,
     /// <p>The current operational state of a Billing View derived resource.</p>
     pub health_status: ::std::option::Option<crate::types::HealthStatus>,
+    /// <p>A read-only summary of the budget's spend for the current period. <code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field for budgets that use the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. You can't set it in <code>CreateBudget</code> or <code>UpdateBudget</code>.</p>
+    pub spend_summary: ::std::option::Option<crate::types::SpendSummary>,
 }
 impl Budget {
     /// <p>The name of a budget. The name must be unique within an account. The <code>:</code> and <code>\</code> characters, and the "/action/" substring, aren't allowed in <code>BudgetName</code>.</p>
@@ -82,6 +89,19 @@ impl Budget {
     /// <p><code>BudgetLimit</code> is required for cost or usage budgets, but optional for RI or Savings Plans utilization or coverage budgets. RI and Savings Plans utilization or coverage budgets default to <code>100</code>. This is the only valid value for RI or Savings Plans utilization or coverage budgets. You can't use <code>BudgetLimit</code> with <code>PlannedBudgetLimits</code> for <code>CreateBudget</code> and <code>UpdateBudget</code> actions.</p>
     pub fn budget_limit(&self) -> ::std::option::Option<&crate::types::Spend> {
         self.budget_limit.as_ref()
+    }
+    /// <p>The dimension that the budget limit applies to. When you set a dimension, the <code>BudgetLimit</code> applies to each value of that dimension separately instead of to the budget as a whole. For example, with the <code>IDENTITY_CENTER_USER</code> key, each IAM Identity Center user gets their own limit of <code>BudgetLimit</code>.</p>
+    /// <p>If you don't set <code>BudgetLimitDimensions</code>, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's <code>SpendAttributions</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.budget_limit_dimensions.is_none()`.
+    pub fn budget_limit_dimensions(&self) -> &[crate::types::BudgetLimitDimension] {
+        self.budget_limit_dimensions.as_deref().unwrap_or_default()
+    }
+    /// <p>The kind of principal whose spend counts toward the budget. You can specify exactly one value.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.spend_attributions.is_none()`.
+    pub fn spend_attributions(&self) -> &[crate::types::SpendAttribution] {
+        self.spend_attributions.as_deref().unwrap_or_default()
     }
     /// <p>A map containing multiple <code>BudgetLimit</code>, including current or future limits.</p>
     /// <p><code>PlannedBudgetLimits</code> is available for cost or usage budget and supports both monthly and quarterly <code>TimeUnit</code>.</p>
@@ -169,6 +189,10 @@ impl Budget {
     pub fn health_status(&self) -> ::std::option::Option<&crate::types::HealthStatus> {
         self.health_status.as_ref()
     }
+    /// <p>A read-only summary of the budget's spend for the current period. <code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field for budgets that use the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. You can't set it in <code>CreateBudget</code> or <code>UpdateBudget</code>.</p>
+    pub fn spend_summary(&self) -> ::std::option::Option<&crate::types::SpendSummary> {
+        self.spend_summary.as_ref()
+    }
 }
 impl Budget {
     /// Creates a new builder-style object to manufacture [`Budget`](crate::types::Budget).
@@ -183,6 +207,8 @@ impl Budget {
 pub struct BudgetBuilder {
     pub(crate) budget_name: ::std::option::Option<::std::string::String>,
     pub(crate) budget_limit: ::std::option::Option<crate::types::Spend>,
+    pub(crate) budget_limit_dimensions: ::std::option::Option<::std::vec::Vec<crate::types::BudgetLimitDimension>>,
+    pub(crate) spend_attributions: ::std::option::Option<::std::vec::Vec<crate::types::SpendAttribution>>,
     pub(crate) planned_budget_limits: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::Spend>>,
     pub(crate) cost_filters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
     pub(crate) cost_types: ::std::option::Option<crate::types::CostTypes>,
@@ -196,6 +222,7 @@ pub struct BudgetBuilder {
     pub(crate) metrics: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>,
     pub(crate) billing_view_arn: ::std::option::Option<::std::string::String>,
     pub(crate) health_status: ::std::option::Option<crate::types::HealthStatus>,
+    pub(crate) spend_summary: ::std::option::Option<crate::types::SpendSummary>,
 }
 impl BudgetBuilder {
     /// <p>The name of a budget. The name must be unique within an account. The <code>:</code> and <code>\</code> characters, and the "/action/" substring, aren't allowed in <code>BudgetName</code>.</p>
@@ -232,6 +259,49 @@ impl BudgetBuilder {
     /// <p><code>BudgetLimit</code> is required for cost or usage budgets, but optional for RI or Savings Plans utilization or coverage budgets. RI and Savings Plans utilization or coverage budgets default to <code>100</code>. This is the only valid value for RI or Savings Plans utilization or coverage budgets. You can't use <code>BudgetLimit</code> with <code>PlannedBudgetLimits</code> for <code>CreateBudget</code> and <code>UpdateBudget</code> actions.</p>
     pub fn get_budget_limit(&self) -> &::std::option::Option<crate::types::Spend> {
         &self.budget_limit
+    }
+    /// Appends an item to `budget_limit_dimensions`.
+    ///
+    /// To override the contents of this collection use [`set_budget_limit_dimensions`](Self::set_budget_limit_dimensions).
+    ///
+    /// <p>The dimension that the budget limit applies to. When you set a dimension, the <code>BudgetLimit</code> applies to each value of that dimension separately instead of to the budget as a whole. For example, with the <code>IDENTITY_CENTER_USER</code> key, each IAM Identity Center user gets their own limit of <code>BudgetLimit</code>.</p>
+    /// <p>If you don't set <code>BudgetLimitDimensions</code>, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's <code>SpendAttributions</code>.</p>
+    pub fn budget_limit_dimensions(mut self, input: crate::types::BudgetLimitDimension) -> Self {
+        let mut v = self.budget_limit_dimensions.unwrap_or_default();
+        v.push(input);
+        self.budget_limit_dimensions = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The dimension that the budget limit applies to. When you set a dimension, the <code>BudgetLimit</code> applies to each value of that dimension separately instead of to the budget as a whole. For example, with the <code>IDENTITY_CENTER_USER</code> key, each IAM Identity Center user gets their own limit of <code>BudgetLimit</code>.</p>
+    /// <p>If you don't set <code>BudgetLimitDimensions</code>, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's <code>SpendAttributions</code>.</p>
+    pub fn set_budget_limit_dimensions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::BudgetLimitDimension>>) -> Self {
+        self.budget_limit_dimensions = input;
+        self
+    }
+    /// <p>The dimension that the budget limit applies to. When you set a dimension, the <code>BudgetLimit</code> applies to each value of that dimension separately instead of to the budget as a whole. For example, with the <code>IDENTITY_CENTER_USER</code> key, each IAM Identity Center user gets their own limit of <code>BudgetLimit</code>.</p>
+    /// <p>If you don't set <code>BudgetLimitDimensions</code>, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's <code>SpendAttributions</code>.</p>
+    pub fn get_budget_limit_dimensions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::BudgetLimitDimension>> {
+        &self.budget_limit_dimensions
+    }
+    /// Appends an item to `spend_attributions`.
+    ///
+    /// To override the contents of this collection use [`set_spend_attributions`](Self::set_spend_attributions).
+    ///
+    /// <p>The kind of principal whose spend counts toward the budget. You can specify exactly one value.</p>
+    pub fn spend_attributions(mut self, input: crate::types::SpendAttribution) -> Self {
+        let mut v = self.spend_attributions.unwrap_or_default();
+        v.push(input);
+        self.spend_attributions = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The kind of principal whose spend counts toward the budget. You can specify exactly one value.</p>
+    pub fn set_spend_attributions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::SpendAttribution>>) -> Self {
+        self.spend_attributions = input;
+        self
+    }
+    /// <p>The kind of principal whose spend counts toward the budget. You can specify exactly one value.</p>
+    pub fn get_spend_attributions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SpendAttribution>> {
+        &self.spend_attributions
     }
     /// Adds a key-value pair to `planned_budget_limits`.
     ///
@@ -539,6 +609,20 @@ impl BudgetBuilder {
     pub fn get_health_status(&self) -> &::std::option::Option<crate::types::HealthStatus> {
         &self.health_status
     }
+    /// <p>A read-only summary of the budget's spend for the current period. <code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field for budgets that use the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. You can't set it in <code>CreateBudget</code> or <code>UpdateBudget</code>.</p>
+    pub fn spend_summary(mut self, input: crate::types::SpendSummary) -> Self {
+        self.spend_summary = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>A read-only summary of the budget's spend for the current period. <code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field for budgets that use the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. You can't set it in <code>CreateBudget</code> or <code>UpdateBudget</code>.</p>
+    pub fn set_spend_summary(mut self, input: ::std::option::Option<crate::types::SpendSummary>) -> Self {
+        self.spend_summary = input;
+        self
+    }
+    /// <p>A read-only summary of the budget's spend for the current period. <code>DescribeBudget</code> and <code>DescribeBudgets</code> return this field for budgets that use the <code>PublicOnDemandCost</code> or <code>EstimatedContractedCost</code> metric. You can't set it in <code>CreateBudget</code> or <code>UpdateBudget</code>.</p>
+    pub fn get_spend_summary(&self) -> &::std::option::Option<crate::types::SpendSummary> {
+        &self.spend_summary
+    }
     /// Consumes the builder and constructs a [`Budget`](crate::types::Budget).
     /// This method will fail if any of the following fields are not set:
     /// - [`budget_name`](crate::types::builders::BudgetBuilder::budget_name)
@@ -553,6 +637,8 @@ impl BudgetBuilder {
                 )
             })?,
             budget_limit: self.budget_limit,
+            budget_limit_dimensions: self.budget_limit_dimensions,
+            spend_attributions: self.spend_attributions,
             planned_budget_limits: self.planned_budget_limits,
             cost_filters: self.cost_filters,
             cost_types: self.cost_types,
@@ -576,6 +662,7 @@ impl BudgetBuilder {
             metrics: self.metrics,
             billing_view_arn: self.billing_view_arn,
             health_status: self.health_status,
+            spend_summary: self.spend_summary,
         })
     }
 }

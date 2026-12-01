@@ -35,7 +35,8 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// A provider whose OAuth authorization can be started with StartIntegrationAuthorization.
+/// Provider accepted by StartIntegrationAuthorization. The authorization code the provider
+/// returns is redeemed by CreateIntegration's matching arm.
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,

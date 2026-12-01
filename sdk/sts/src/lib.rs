@@ -39,7 +39,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-sts = "1.129.0"
+//! aws-sdk-sts = "1.130.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -157,9 +157,9 @@ mod serialization_settings;
 
 mod endpoint_lib;
 
-mod rest_xml_wrapped_errors;
-
 mod serde_util;
+
+mod rest_xml_wrapped_errors;
 
 #[doc(inline)]
 pub use client::Client;

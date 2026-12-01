@@ -273,4 +273,18 @@ impl IssueCertificateFluentBuilder {
     pub fn get_idempotency_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_idempotency_token()
     }
+    /// <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+    pub fn return_values(mut self, input: crate::types::IssueCertificateReturnValue) -> Self {
+        self.inner = self.inner.return_values(input);
+        self
+    }
+    /// <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+    pub fn set_return_values(mut self, input: ::std::option::Option<crate::types::IssueCertificateReturnValue>) -> Self {
+        self.inner = self.inner.set_return_values(input);
+        self
+    }
+    /// <p>Specifies what the response contains. With <code>ARN</code>, the default, the response contains only the ARN of the issued certificate. With <code>CERTIFICATE</code>, the response also contains the issued certificate and its certificate chain. To use <code>CERTIFICATE</code>, you must have the <code>acm-pca:GetCertificate</code> permission on the private CA.</p>
+    pub fn get_return_values(&self) -> &::std::option::Option<crate::types::IssueCertificateReturnValue> {
+        self.inner.get_return_values()
+    }
 }

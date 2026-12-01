@@ -49,11 +49,17 @@ pub mod list_registry_records;
 /// Types for the `ListTagsForResource` operation.
 pub mod list_tags_for_resource;
 
+/// Types for the `QuarantineRegisteredWorkload` operation.
+pub mod quarantine_registered_workload;
+
 /// Types for the `SubmitRegistryRecordForApproval` operation.
 pub mod submit_registry_record_for_approval;
 
 /// Types for the `TagResource` operation.
 pub mod tag_resource;
+
+/// Types for the `UnquarantineRegisteredWorkload` operation.
+pub mod unquarantine_registered_workload;
 
 /// Types for the `UntagResource` operation.
 pub mod untag_resource;

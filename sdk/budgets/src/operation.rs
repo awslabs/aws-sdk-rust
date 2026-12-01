@@ -46,6 +46,12 @@ pub mod describe_budget_notifications_for_account;
 /// Types for the `DescribeBudgetPerformanceHistory` operation.
 pub mod describe_budget_performance_history;
 
+/// Types for the `DescribeBudgetSpend` operation.
+pub mod describe_budget_spend;
+
+/// Types for the `DescribeBudgetSpendForPrincipal` operation.
+pub mod describe_budget_spend_for_principal;
+
 /// Types for the `DescribeBudgets` operation.
 pub mod describe_budgets;
 

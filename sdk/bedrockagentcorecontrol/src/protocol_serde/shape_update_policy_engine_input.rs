@@ -9,5 +9,18 @@ pub fn ser_update_policy_engine_input_input(
         crate::protocol_serde::shape_updated_description::ser_updated_description(&mut object_2, var_1)?;
         object_2.finish();
     }
+    if let Some(var_3) = &input.policy_information_provider_configuration {
+        #[allow(unused_mut)]
+        let mut object_4 = object.key("policyInformationProviderConfiguration").start_object();
+        for (key_5, value_6) in var_3 {
+            {
+                #[allow(unused_mut)]
+                let mut object_7 = object_4.key(key_5.as_str()).start_object();
+                crate::protocol_serde::shape_updated_policy_information_provider_configuration::ser_updated_policy_information_provider_configuration(&mut object_7, value_6)?;
+                object_7.finish();
+            }
+        }
+        object_4.finish();
+    }
     Ok(())
 }

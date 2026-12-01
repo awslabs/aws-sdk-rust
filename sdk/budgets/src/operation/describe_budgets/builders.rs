@@ -172,4 +172,23 @@ impl DescribeBudgetsFluentBuilder {
     pub fn get_show_filter_expression(&self) -> &::std::option::Option<bool> {
         self.inner.get_show_filter_expression()
     }
+    ///
+    /// Appends an item to `Metrics`.
+    ///
+    /// To override the contents of this collection use [`set_metrics`](Self::set_metrics).
+    ///
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+    pub fn metrics(mut self, input: crate::types::Metric) -> Self {
+        self.inner = self.inner.metrics(input);
+        self
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+    pub fn set_metrics(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>) -> Self {
+        self.inner = self.inner.set_metrics(input);
+        self
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+    pub fn get_metrics(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Metric>> {
+        self.inner.get_metrics()
+    }
 }

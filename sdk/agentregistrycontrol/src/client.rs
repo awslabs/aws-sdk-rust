@@ -229,9 +229,13 @@ mod list_registry_records;
 
 mod list_tags_for_resource;
 
+mod quarantine_registered_workload;
+
 mod submit_registry_record_for_approval;
 
 mod tag_resource;
+
+mod unquarantine_registered_workload;
 
 mod untag_resource;
 

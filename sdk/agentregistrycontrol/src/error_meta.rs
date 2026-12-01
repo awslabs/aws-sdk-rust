@@ -7,7 +7,7 @@ pub enum Error {
     AccessDeniedException(crate::types::error::AccessDeniedException),
     /// <p>The request conflicts with the current state of the resource.</p>
     ConflictException(crate::types::error::ConflictException),
-    /// This exception is thrown on a database (or other dependency) error. Modeled as a server error so SDKs retry it (5xx) and it feeds server-error alarming. Marked @retryable because it represents a transient downstream failure that is safe to retry (matches the forwarder's own retry-on-DependencyException behavior).
+    /// <p>A service that the request depends on returned an error or was unavailable. Retry the request.</p>
     DependencyException(crate::types::error::DependencyException),
     /// <p>The request failed due to an unexpected internal error; the caller may retry.</p>
     InternalServerException(crate::types::error::InternalServerException),
@@ -537,6 +537,52 @@ impl From<crate::operation::list_tags_for_resource::ListTagsForResourceError> fo
     }
 }
 impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError> for Error {
+    fn from(err: crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError) -> Self {
+        match err {
+            crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::quarantine_registered_workload::QuarantineRegisteredWorkloadError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::submit_registry_record_for_approval::SubmitRegistryRecordForApprovalError,
@@ -610,6 +656,56 @@ impl From<crate::operation::tag_resource::TagResourceError> for Error {
             crate::operation::tag_resource::TagResourceError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::tag_resource::TagResourceError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::tag_resource::TagResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError> for Error {
+    fn from(err: crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError) -> Self {
+        match err {
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkloadError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

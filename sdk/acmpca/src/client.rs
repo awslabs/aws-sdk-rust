@@ -59,14 +59,14 @@ pub(crate) struct Handle {
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`CreateCertificateAuthority`](crate::operation::create_certificate_authority) operation has
-/// a [`Client::create_certificate_authority`], function which returns a builder for that operation.
+/// For example, the [`BatchCreateCertificateAuthorityReplica`](crate::operation::batch_create_certificate_authority_replica) operation has
+/// a [`Client::batch_create_certificate_authority_replica`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.create_certificate_authority()
-///     .certificate_authority_type("example")
+/// let result = client.batch_create_certificate_authority_replica()
+///     .certificate_authority_arn("example")
 ///     .send()
 ///     .await;
 /// ```
@@ -179,9 +179,15 @@ impl Client {
     }
 }
 
+mod batch_create_certificate_authority_replica;
+
 mod create_certificate_authority;
 
+mod create_certificate_authority_association;
+
 mod create_certificate_authority_audit_report;
+
+mod create_certificate_authority_replica;
 
 mod create_permission;
 
@@ -196,7 +202,7 @@ mod create_permission;
 /// # let client: aws_sdk_acmpca::Client = unimplemented!();
 /// use ::http_1x::header::{HeaderName, HeaderValue};
 ///
-/// let result = client.create_certificate_authority()
+/// let result = client.batch_create_certificate_authority_replica()
 ///     .customize()
 ///     .mutate_request(|req| {
 ///         // Add `x-example-header` with value
@@ -213,6 +219,8 @@ mod create_permission;
 pub mod customize;
 
 mod delete_certificate_authority;
+
+mod delete_certificate_authority_association;
 
 mod delete_permission;
 
@@ -235,6 +243,10 @@ mod import_certificate_authority_certificate;
 mod issue_certificate;
 
 mod list_certificate_authorities;
+
+mod list_certificate_authority_associations;
+
+mod list_certificate_authority_replicas;
 
 mod list_permissions;
 

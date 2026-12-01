@@ -202,6 +202,13 @@ pub(crate) fn de_get_agent_runtime_endpoint(
                             .transpose()?,
                     );
                 }
+                "quarantineStatus" => {
+                    builder = builder.set_quarantine_status(
+                        ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                            .map(|s| s.to_unescaped().map(|u| crate::types::AgentRuntimeQuarantineStatus::from(u.as_ref())))
+                            .transpose()?,
+                    );
+                }
                 "status" => {
                     builder = builder.set_status(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?

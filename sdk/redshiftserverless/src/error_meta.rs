@@ -273,6 +273,41 @@ impl From<crate::operation::create_reservation::CreateReservationError> for Erro
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_role_association::CreateRoleAssociationError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_role_association::CreateRoleAssociationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_role_association::CreateRoleAssociationError> for Error {
+    fn from(err: crate::operation::create_role_association::CreateRoleAssociationError) -> Self {
+        match err {
+            crate::operation::create_role_association::CreateRoleAssociationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_role_association::CreateRoleAssociationError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_role_association::CreateRoleAssociationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_role_association::CreateRoleAssociationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_role_association::CreateRoleAssociationError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_role_association::CreateRoleAssociationError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_role_association::CreateRoleAssociationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_scheduled_action::CreateScheduledActionError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -572,6 +607,40 @@ impl From<crate::operation::delete_resource_policy::DeleteResourcePolicyError> f
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_role_association::DeleteRoleAssociationError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_role_association::DeleteRoleAssociationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_role_association::DeleteRoleAssociationError> for Error {
+    fn from(err: crate::operation::delete_role_association::DeleteRoleAssociationError) -> Self {
+        match err {
+            crate::operation::delete_role_association::DeleteRoleAssociationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_role_association::DeleteRoleAssociationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_role_association::DeleteRoleAssociationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_role_association::DeleteRoleAssociationError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_role_association::DeleteRoleAssociationError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_role_association::DeleteRoleAssociationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_scheduled_action::DeleteScheduledActionError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -814,6 +883,43 @@ impl From<crate::operation::get_endpoint_access::GetEndpointAccessError> for Err
             }
             crate::operation::get_endpoint_access::GetEndpointAccessError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::get_endpoint_access::GetEndpointAccessError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_express_configuration::GetExpressConfigurationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_express_configuration::GetExpressConfigurationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_express_configuration::GetExpressConfigurationError> for Error {
+    fn from(err: crate::operation::get_express_configuration::GetExpressConfigurationError) -> Self {
+        match err {
+            crate::operation::get_express_configuration::GetExpressConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_express_configuration::GetExpressConfigurationError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::get_express_configuration::GetExpressConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_express_configuration::GetExpressConfigurationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_express_configuration::GetExpressConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_express_configuration::GetExpressConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1346,6 +1452,36 @@ impl From<crate::operation::list_reservations::ListReservationsError> for Error 
             crate::operation::list_reservations::ListReservationsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::list_reservations::ListReservationsError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::list_reservations::ListReservationsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_role_associations::ListRoleAssociationsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_role_associations::ListRoleAssociationsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_role_associations::ListRoleAssociationsError> for Error {
+    fn from(err: crate::operation::list_role_associations::ListRoleAssociationsError) -> Self {
+        match err {
+            crate::operation::list_role_associations::ListRoleAssociationsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_role_associations::ListRoleAssociationsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_role_associations::ListRoleAssociationsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_role_associations::ListRoleAssociationsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_role_associations::ListRoleAssociationsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_role_associations::ListRoleAssociationsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1885,6 +2021,45 @@ impl From<crate::operation::update_endpoint_access::UpdateEndpointAccessError> f
             }
             crate::operation::update_endpoint_access::UpdateEndpointAccessError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::update_endpoint_access::UpdateEndpointAccessError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_express_configuration::UpdateExpressConfigurationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_express_configuration::UpdateExpressConfigurationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_express_configuration::UpdateExpressConfigurationError> for Error {
+    fn from(err: crate::operation::update_express_configuration::UpdateExpressConfigurationError) -> Self {
+        match err {
+            crate::operation::update_express_configuration::UpdateExpressConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::update_express_configuration::UpdateExpressConfigurationError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::update_express_configuration::UpdateExpressConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_express_configuration::UpdateExpressConfigurationError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_express_configuration::UpdateExpressConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::update_express_configuration::UpdateExpressConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

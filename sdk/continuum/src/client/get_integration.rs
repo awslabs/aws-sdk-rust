@@ -3,15 +3,17 @@ impl super::Client {
     /// Constructs a fluent builder for the [`GetIntegration`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`integration_id(impl Into<String>)`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder::integration_id) / [`set_integration_id(Option<String>)`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder::set_integration_id):<br>required: **true**<br>The unique identifier of the integration to retrieve.<br>
+    ///   - [`integration_id(impl Into<String>)`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder::integration_id) / [`set_integration_id(Option<String>)`](crate::operation::get_integration::builders::GetIntegrationFluentBuilder::set_integration_id):<br>required: **true**<br><p>The unique identifier of the integration to retrieve.</p><br>
     /// - On success, responds with [`GetIntegrationOutput`](crate::operation::get_integration::GetIntegrationOutput) with field(s):
-    ///   - [`integration_id(String)`](crate::operation::get_integration::GetIntegrationOutput::integration_id): The unique identifier of the integration.
-    ///   - [`integration_arn(String)`](crate::operation::get_integration::GetIntegrationOutput::integration_arn): The ARN of the integration.
-    ///   - [`name(String)`](crate::operation::get_integration::GetIntegrationOutput::name): The name of the integration.
-    ///   - [`integration_type(IntegrationType)`](crate::operation::get_integration::GetIntegrationOutput::integration_type): The immutable provider type for the integration.
-    ///   - [`provider_details(Option<ProviderDetails>)`](crate::operation::get_integration::GetIntegrationOutput::provider_details): Provider-specific details for the integration.
-    ///   - [`created_at(DateTime)`](crate::operation::get_integration::GetIntegrationOutput::created_at): The timestamp when the integration was created.
-    ///   - [`updated_at(DateTime)`](crate::operation::get_integration::GetIntegrationOutput::updated_at): The timestamp when the integration was last updated.
+    ///   - [`integration_id(String)`](crate::operation::get_integration::GetIntegrationOutput::integration_id): <p>The unique identifier of the integration.</p>
+    ///   - [`integration_arn(String)`](crate::operation::get_integration::GetIntegrationOutput::integration_arn): <p>The ARN of the integration.</p>
+    ///   - [`name(String)`](crate::operation::get_integration::GetIntegrationOutput::name): <p>The name of the integration.</p>
+    ///   - [`integration_type(IntegrationType)`](crate::operation::get_integration::GetIntegrationOutput::integration_type): <p>The immutable provider type for the integration.</p>
+    ///   - [`provider_details(Option<ProviderDetails>)`](crate::operation::get_integration::GetIntegrationOutput::provider_details): <p>Provider-specific details for the integration.</p>
+    ///   - [`created_at(DateTime)`](crate::operation::get_integration::GetIntegrationOutput::created_at): <p>The timestamp when the integration was created.</p>
+    ///   - [`updated_at(DateTime)`](crate::operation::get_integration::GetIntegrationOutput::updated_at): <p>The timestamp when the integration was last updated.</p>
+    ///   - [`kms_key_id(Option<String>)`](crate::operation::get_integration::GetIntegrationOutput::kms_key_id): Customer managed KMS key ID, if the integration was created with one.
+    ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::get_integration::GetIntegrationOutput::tags): The tags on the integration.
     /// - On failure, responds with [`SdkError<GetIntegrationError>`](crate::operation::get_integration::GetIntegrationError)
     pub fn get_integration(&self) -> crate::operation::get_integration::builders::GetIntegrationFluentBuilder {
         crate::operation::get_integration::builders::GetIntegrationFluentBuilder::new(self.handle.clone())

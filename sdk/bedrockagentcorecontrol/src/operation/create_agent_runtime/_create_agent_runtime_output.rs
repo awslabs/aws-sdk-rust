@@ -7,6 +7,8 @@ pub struct CreateAgentRuntimeOutput {
     pub agent_runtime_arn: ::std::string::String,
     /// <p>The workload identity details for the AgentCore Runtime.</p>
     pub workload_identity_details: ::std::option::Option<crate::types::WorkloadIdentityDetails>,
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>
+    pub workload_identity_template_arn: ::std::option::Option<::std::string::String>,
     /// <p>The unique identifier of the AgentCore Runtime.</p>
     pub agent_runtime_id: ::std::string::String,
     /// <p>The version of the AgentCore Runtime.</p>
@@ -26,6 +28,10 @@ impl CreateAgentRuntimeOutput {
     /// <p>The workload identity details for the AgentCore Runtime.</p>
     pub fn workload_identity_details(&self) -> ::std::option::Option<&crate::types::WorkloadIdentityDetails> {
         self.workload_identity_details.as_ref()
+    }
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>
+    pub fn workload_identity_template_arn(&self) -> ::std::option::Option<&str> {
+        self.workload_identity_template_arn.as_deref()
     }
     /// <p>The unique identifier of the AgentCore Runtime.</p>
     pub fn agent_runtime_id(&self) -> &str {
@@ -64,6 +70,7 @@ impl CreateAgentRuntimeOutput {
 pub struct CreateAgentRuntimeOutputBuilder {
     pub(crate) agent_runtime_arn: ::std::option::Option<::std::string::String>,
     pub(crate) workload_identity_details: ::std::option::Option<crate::types::WorkloadIdentityDetails>,
+    pub(crate) workload_identity_template_arn: ::std::option::Option<::std::string::String>,
     pub(crate) agent_runtime_id: ::std::option::Option<::std::string::String>,
     pub(crate) agent_runtime_version: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -99,6 +106,20 @@ impl CreateAgentRuntimeOutputBuilder {
     /// <p>The workload identity details for the AgentCore Runtime.</p>
     pub fn get_workload_identity_details(&self) -> &::std::option::Option<crate::types::WorkloadIdentityDetails> {
         &self.workload_identity_details
+    }
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.workload_identity_template_arn
     }
     /// <p>The unique identifier of the AgentCore Runtime.</p>
     /// This field is required.
@@ -188,6 +209,7 @@ impl CreateAgentRuntimeOutputBuilder {
                 )
             })?,
             workload_identity_details: self.workload_identity_details,
+            workload_identity_template_arn: self.workload_identity_template_arn,
             agent_runtime_id: self.agent_runtime_id.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "agent_runtime_id",

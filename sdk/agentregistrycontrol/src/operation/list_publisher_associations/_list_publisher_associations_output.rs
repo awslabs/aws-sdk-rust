@@ -3,19 +3,19 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListPublisherAssociationsOutput {
-    /// The publisher associations on this page of results.
+    /// <p>The publisher associations on this page of results.</p>
     pub items: ::std::vec::Vec<crate::types::PublisherAssociation>,
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token to use to get the next page of results. Absent when there are no more results.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
 impl ListPublisherAssociationsOutput {
-    /// The publisher associations on this page of results.
+    /// <p>The publisher associations on this page of results.</p>
     pub fn items(&self) -> &[crate::types::PublisherAssociation] {
         use std::ops::Deref;
         self.items.deref()
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token to use to get the next page of results. Absent when there are no more results.</p>
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
     }
@@ -45,33 +45,33 @@ impl ListPublisherAssociationsOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_items`](Self::set_items).
     ///
-    /// The publisher associations on this page of results.
+    /// <p>The publisher associations on this page of results.</p>
     pub fn items(mut self, input: crate::types::PublisherAssociation) -> Self {
         let mut v = self.items.unwrap_or_default();
         v.push(input);
         self.items = ::std::option::Option::Some(v);
         self
     }
-    /// The publisher associations on this page of results.
+    /// <p>The publisher associations on this page of results.</p>
     pub fn set_items(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::PublisherAssociation>>) -> Self {
         self.items = input;
         self
     }
-    /// The publisher associations on this page of results.
+    /// <p>The publisher associations on this page of results.</p>
     pub fn get_items(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::PublisherAssociation>> {
         &self.items
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token to use to get the next page of results. Absent when there are no more results.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.next_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token to use to get the next page of results. Absent when there are no more results.</p>
     pub fn set_next_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.next_token = input;
         self
     }
-    /// <p>Opaque continuation token of previous paginated response</p>
+    /// <p>The token to use to get the next page of results. Absent when there are no more results.</p>
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }

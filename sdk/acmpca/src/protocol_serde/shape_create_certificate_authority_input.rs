@@ -33,6 +33,10 @@ pub fn ser_create_certificate_authority_input_input(
     if let Some(var_8) = &input.usage_mode {
         encoder.str("UsageMode").str(var_8.as_str());
     }
+    if let Some(var_9) = &input.service_affiliation {
+        encoder.str("ServiceAffiliation");
+        crate::protocol_serde::shape_service_affiliation::ser_service_affiliation(encoder, var_9)?;
+    }
     encoder.end();
     Ok(())
 }

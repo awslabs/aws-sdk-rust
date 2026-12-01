@@ -4,25 +4,25 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct GitHubAuthorizationConfiguration {
-    /// The OAuth authorization code returned by GitHub after the user authorizes the application.
+    /// OAuth authorization code returned by GitHub after the user authorizes the application.
     pub authorization_code: ::std::string::String,
-    /// The `state` returned by GitHub in the OAuth callback. It must be the state that StartIntegrationAuthorization returned to the same AWS account, and the authorization request must have sent that call's codeChallenge. The state can be redeemed once. A stage that enforces authorization sessions rejects a missing, expired, already used, or other-account state with ValidationException; restart the authorization with StartIntegrationAuthorization.
+    /// Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once.
     pub state: ::std::string::String,
-    /// The redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned after creation.
+    /// Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned.
     pub redirect_url: ::std::option::Option<::std::string::String>,
 }
 impl GitHubAuthorizationConfiguration {
-    /// The OAuth authorization code returned by GitHub after the user authorizes the application.
+    /// OAuth authorization code returned by GitHub after the user authorizes the application.
     pub fn authorization_code(&self) -> &str {
         use std::ops::Deref;
         self.authorization_code.deref()
     }
-    /// The `state` returned by GitHub in the OAuth callback. It must be the state that StartIntegrationAuthorization returned to the same AWS account, and the authorization request must have sent that call's codeChallenge. The state can be redeemed once. A stage that enforces authorization sessions rejects a missing, expired, already used, or other-account state with ValidationException; restart the authorization with StartIntegrationAuthorization.
+    /// Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once.
     pub fn state(&self) -> &str {
         use std::ops::Deref;
         self.state.deref()
     }
-    /// The redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned after creation.
+    /// Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned.
     pub fn redirect_url(&self) -> ::std::option::Option<&str> {
         self.redirect_url.as_deref()
     }
@@ -32,7 +32,7 @@ impl ::std::fmt::Debug for GitHubAuthorizationConfiguration {
         let mut formatter = f.debug_struct("GitHubAuthorizationConfiguration");
         formatter.field("authorization_code", &"*** Sensitive Data Redacted ***");
         formatter.field("state", &"*** Sensitive Data Redacted ***");
-        formatter.field("redirect_url", &self.redirect_url);
+        formatter.field("redirect_url", &"*** Sensitive Data Redacted ***");
         formatter.finish()
     }
 }
@@ -52,47 +52,47 @@ pub struct GitHubAuthorizationConfigurationBuilder {
     pub(crate) redirect_url: ::std::option::Option<::std::string::String>,
 }
 impl GitHubAuthorizationConfigurationBuilder {
-    /// The OAuth authorization code returned by GitHub after the user authorizes the application.
+    /// OAuth authorization code returned by GitHub after the user authorizes the application.
     /// This field is required.
     pub fn authorization_code(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.authorization_code = ::std::option::Option::Some(input.into());
         self
     }
-    /// The OAuth authorization code returned by GitHub after the user authorizes the application.
+    /// OAuth authorization code returned by GitHub after the user authorizes the application.
     pub fn set_authorization_code(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.authorization_code = input;
         self
     }
-    /// The OAuth authorization code returned by GitHub after the user authorizes the application.
+    /// OAuth authorization code returned by GitHub after the user authorizes the application.
     pub fn get_authorization_code(&self) -> &::std::option::Option<::std::string::String> {
         &self.authorization_code
     }
-    /// The `state` returned by GitHub in the OAuth callback. It must be the state that StartIntegrationAuthorization returned to the same AWS account, and the authorization request must have sent that call's codeChallenge. The state can be redeemed once. A stage that enforces authorization sessions rejects a missing, expired, already used, or other-account state with ValidationException; restart the authorization with StartIntegrationAuthorization.
+    /// Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once.
     /// This field is required.
     pub fn state(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.state = ::std::option::Option::Some(input.into());
         self
     }
-    /// The `state` returned by GitHub in the OAuth callback. It must be the state that StartIntegrationAuthorization returned to the same AWS account, and the authorization request must have sent that call's codeChallenge. The state can be redeemed once. A stage that enforces authorization sessions rejects a missing, expired, already used, or other-account state with ValidationException; restart the authorization with StartIntegrationAuthorization.
+    /// Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once.
     pub fn set_state(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.state = input;
         self
     }
-    /// The `state` returned by GitHub in the OAuth callback. It must be the state that StartIntegrationAuthorization returned to the same AWS account, and the authorization request must have sent that call's codeChallenge. The state can be redeemed once. A stage that enforces authorization sessions rejects a missing, expired, already used, or other-account state with ValidationException; restart the authorization with StartIntegrationAuthorization.
+    /// Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once.
     pub fn get_state(&self) -> &::std::option::Option<::std::string::String> {
         &self.state
     }
-    /// The redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned after creation.
+    /// Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned.
     pub fn redirect_url(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.redirect_url = ::std::option::Option::Some(input.into());
         self
     }
-    /// The redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned after creation.
+    /// Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned.
     pub fn set_redirect_url(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.redirect_url = input;
         self
     }
-    /// The redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned after creation.
+    /// Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned.
     pub fn get_redirect_url(&self) -> &::std::option::Option<::std::string::String> {
         &self.redirect_url
     }
@@ -123,7 +123,7 @@ impl ::std::fmt::Debug for GitHubAuthorizationConfigurationBuilder {
         let mut formatter = f.debug_struct("GitHubAuthorizationConfigurationBuilder");
         formatter.field("authorization_code", &"*** Sensitive Data Redacted ***");
         formatter.field("state", &"*** Sensitive Data Redacted ***");
-        formatter.field("redirect_url", &self.redirect_url);
+        formatter.field("redirect_url", &"*** Sensitive Data Redacted ***");
         formatter.finish()
     }
 }

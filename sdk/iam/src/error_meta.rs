@@ -53,6 +53,8 @@ pub enum Error {
     NoSuchEntityException(crate::types::error::NoSuchEntityException),
     /// <p>The request failed because IAM cannot connect to the OpenID Connect identity provider URL.</p>
     OpenIdIdpCommunicationErrorException(crate::types::error::OpenIdIdpCommunicationErrorException),
+    /// <p>The request was rejected because your organization still has organization-level resources. Delete them before you disable organization-level resources for your organization.</p>
+    OrganizationLevelResourcesExistException(crate::types::error::OrganizationLevelResourcesExistException),
     /// <p>The request was rejected because no organization is associated with your account.</p>
     OrganizationNotFoundException(crate::types::error::OrganizationNotFoundException),
     /// <p>The request was rejected because your organization does not have All features enabled. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_getting-started_concepts.html#feature-set">Available feature sets</a> in the <i>Organizations User Guide</i>.</p>
@@ -116,6 +118,7 @@ impl ::std::fmt::Display for Error {
             Error::NameConflictException(inner) => inner.fmt(f),
             Error::NoSuchEntityException(inner) => inner.fmt(f),
             Error::OpenIdIdpCommunicationErrorException(inner) => inner.fmt(f),
+            Error::OrganizationLevelResourcesExistException(inner) => inner.fmt(f),
             Error::OrganizationNotFoundException(inner) => inner.fmt(f),
             Error::OrganizationNotInAllFeaturesModeException(inner) => inner.fmt(f),
             Error::PasswordPolicyViolationException(inner) => inner.fmt(f),
@@ -175,6 +178,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::NameConflictException(inner) => inner.meta(),
             Self::NoSuchEntityException(inner) => inner.meta(),
             Self::OpenIdIdpCommunicationErrorException(inner) => inner.meta(),
+            Self::OrganizationLevelResourcesExistException(inner) => inner.meta(),
             Self::OrganizationNotFoundException(inner) => inner.meta(),
             Self::OrganizationNotInAllFeaturesModeException(inner) => inner.meta(),
             Self::PasswordPolicyViolationException(inner) => inner.meta(),
@@ -1016,6 +1020,143 @@ impl From<crate::operation::create_virtual_mfa_device::CreateVirtualMFADeviceErr
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError> for Error {
+    fn from(err: crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError) -> Self {
+        match err {
+            crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError::EntityAlreadyExistsException(inner) => {
+                Error::EntityAlreadyExistsException(inner)
+            }
+            crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::create_workload_identity_provider::CreateWorkloadIdentityProviderError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError> for Error {
+    fn from(err: crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError) -> Self {
+        match err {
+            crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError::EntityAlreadyExistsException(inner) => Error::EntityAlreadyExistsException(inner),
+            crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::create_workload_identity_provider_outbound_signer::CreateWorkloadIdentityProviderOutboundSignerError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError> for Error {
+    fn from(err: crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError) -> Self {
+        match err {
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError::EntityAlreadyExistsException(inner) => {
+                Error::EntityAlreadyExistsException(inner)
+            }
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError::MalformedPolicyDocumentException(inner) => {
+                Error::MalformedPolicyDocumentException(inner)
+            }
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::create_workload_identity_template::CreateWorkloadIdentityTemplateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::deactivate_mfa_device::DeactivateMFADeviceError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1749,6 +1890,207 @@ impl From<crate::operation::delete_virtual_mfa_device::DeleteVirtualMFADeviceErr
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError> for Error {
+    fn from(err: crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError) -> Self {
+        match err {
+            crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError::DeleteConflictException(inner) => {
+                Error::DeleteConflictException(inner)
+            }
+            crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProviderError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError> for Error {
+    fn from(err: crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError) -> Self {
+        match err {
+            crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError> for Error {
+    fn from(err: crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError) -> Self {
+        match err {
+            crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError> for Error {
+    fn from(err: crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError) -> Self {
+        match err {
+            crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::delete_workload_identity_template::DeleteWorkloadIdentityTemplateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError> for Error {
+    fn from(
+        err: crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError,
+    ) -> Self {
+        match err {
+            crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::detach_group_policy::DetachGroupPolicyError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1824,6 +2166,44 @@ impl From<crate::operation::detach_user_policy::DetachUserPolicyError> for Error
             crate::operation::detach_user_policy::DetachUserPolicyError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
             crate::operation::detach_user_policy::DetachUserPolicyError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
             crate::operation::detach_user_policy::DetachUserPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError> for Error {
+    fn from(err: crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError) -> Self {
+        match err {
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError::CallerIsNotManagementAccountException(inner) => Error::CallerIsNotManagementAccountException(inner),
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError::OrganizationLevelResourcesExistException(inner) => Error::OrganizationLevelResourcesExistException(inner),
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError::OrganizationNotFoundException(inner) => Error::OrganizationNotFoundException(inner),
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError::OrganizationNotInAllFeaturesModeException(inner) => Error::OrganizationNotInAllFeaturesModeException(inner),
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError::ServiceAccessNotEnabledException(inner) => Error::ServiceAccessNotEnabledException(inner),
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::disable_organization_level_resources::DisableOrganizationLevelResourcesError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1936,6 +2316,42 @@ impl From<crate::operation::disable_outbound_web_identity_federation::DisableOut
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError> for Error {
+    fn from(err: crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError) -> Self {
+        match err {
+            crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSignerError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::enable_mfa_device::EnableMFADeviceError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1969,6 +2385,43 @@ impl From<crate::operation::enable_mfa_device::EnableMFADeviceError> for Error {
             crate::operation::enable_mfa_device::EnableMFADeviceError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
             crate::operation::enable_mfa_device::EnableMFADeviceError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
             crate::operation::enable_mfa_device::EnableMFADeviceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError> for Error {
+    fn from(err: crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError) -> Self {
+        match err {
+            crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError::CallerIsNotManagementAccountException(inner) => Error::CallerIsNotManagementAccountException(inner),
+            crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError::OrganizationNotFoundException(inner) => Error::OrganizationNotFoundException(inner),
+            crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError::OrganizationNotInAllFeaturesModeException(inner) => Error::OrganizationNotInAllFeaturesModeException(inner),
+            crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError::ServiceAccessNotEnabledException(inner) => Error::ServiceAccessNotEnabledException(inner),
+            crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::enable_organization_level_resources::EnableOrganizationLevelResourcesError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2080,6 +2533,42 @@ impl From<crate::operation::enable_outbound_web_identity_federation::EnableOutbo
             crate::operation::enable_outbound_web_identity_federation::EnableOutboundWebIdentityFederationError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError> for Error {
+    fn from(err: crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError) -> Self {
+        match err {
+            crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSignerError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3065,6 +3554,185 @@ impl From<crate::operation::get_user_policy::GetUserPolicyError> for Error {
         }
     }
 }
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_workload_identity_provider::GetWorkloadIdentityProviderError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_workload_identity_provider::GetWorkloadIdentityProviderError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_workload_identity_provider::GetWorkloadIdentityProviderError> for Error {
+    fn from(err: crate::operation::get_workload_identity_provider::GetWorkloadIdentityProviderError) -> Self {
+        match err {
+            crate::operation::get_workload_identity_provider::GetWorkloadIdentityProviderError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::get_workload_identity_provider::GetWorkloadIdentityProviderError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::get_workload_identity_provider::GetWorkloadIdentityProviderError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::get_workload_identity_provider::GetWorkloadIdentityProviderError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusError> for Error {
+    fn from(err: crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusError) -> Self {
+        match err {
+            crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_workload_identity_provider_resource_policy::GetWorkloadIdentityProviderResourcePolicyError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_workload_identity_provider_resource_policy::GetWorkloadIdentityProviderResourcePolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_workload_identity_provider_resource_policy::GetWorkloadIdentityProviderResourcePolicyError> for Error {
+    fn from(err: crate::operation::get_workload_identity_provider_resource_policy::GetWorkloadIdentityProviderResourcePolicyError) -> Self {
+        match err {
+            crate::operation::get_workload_identity_provider_resource_policy::GetWorkloadIdentityProviderResourcePolicyError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::get_workload_identity_provider_resource_policy::GetWorkloadIdentityProviderResourcePolicyError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::get_workload_identity_provider_resource_policy::GetWorkloadIdentityProviderResourcePolicyError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::get_workload_identity_provider_resource_policy::GetWorkloadIdentityProviderResourcePolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplateError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplateError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplateError> for Error {
+    fn from(err: crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplateError) -> Self {
+        match err {
+            crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplateError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplateError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplateError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyError> for Error {
+    fn from(err: crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyError) -> Self {
+        match err {
+            crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_access_keys::ListAccessKeysError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -4045,6 +4713,200 @@ impl From<crate::operation::list_virtual_mfa_devices::ListVirtualMFADevicesError
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersError> for Error {
+    fn from(err: crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersError) -> Self {
+        match err {
+            crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersError> for Error {
+    fn from(err: crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersError) -> Self {
+        match err {
+            crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsError> for Error {
+    fn from(err: crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsError) -> Self {
+        match err {
+            crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesError> for Error {
+    fn from(err: crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesError) -> Self {
+        match err {
+            crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsError> for Error {
+    fn from(err: crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsError) -> Self {
+        match err {
+            crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_account_properties::PutAccountPropertiesError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -4227,6 +5089,82 @@ impl From<crate::operation::put_user_policy::PutUserPolicyError> for Error {
             crate::operation::put_user_policy::PutUserPolicyError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
             crate::operation::put_user_policy::PutUserPolicyError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
             crate::operation::put_user_policy::PutUserPolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError> for Error {
+    fn from(err: crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError) -> Self {
+        match err {
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError::LimitExceededException(inner) => Error::LimitExceededException(inner),
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError::MalformedPolicyDocumentException(inner) => Error::MalformedPolicyDocumentException(inner),
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError> for Error {
+    fn from(err: crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError) -> Self {
+        match err {
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError::LimitExceededException(inner) => Error::LimitExceededException(inner),
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError::MalformedPolicyDocumentException(inner) => Error::MalformedPolicyDocumentException(inner),
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicyError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -4830,6 +5768,92 @@ impl From<crate::operation::tag_user::TagUserError> for Error {
         }
     }
 }
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError> for Error {
+    fn from(err: crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError) -> Self {
+        match err {
+            crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProviderError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError> for Error {
+    fn from(err: crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError) -> Self {
+        match err {
+            crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::tag_workload_identity_template::TagWorkloadIdentityTemplateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::untag_instance_profile::UntagInstanceProfileError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -5054,6 +6078,88 @@ impl From<crate::operation::untag_user::UntagUserError> for Error {
             crate::operation::untag_user::UntagUserError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
             crate::operation::untag_user::UntagUserError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
             crate::operation::untag_user::UntagUserError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError> for Error {
+    fn from(err: crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError) -> Self {
+        match err {
+            crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProviderError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError> for Error {
+    fn from(err: crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError) -> Self {
+        match err {
+            crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError::NoSuchEntityException(inner) => {
+                Error::NoSuchEntityException(inner)
+            }
+            crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError::ServiceFailureException(inner) => {
+                Error::ServiceFailureException(inner)
+            }
+            crate::operation::untag_workload_identity_template::UntagWorkloadIdentityTemplateError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -5573,6 +6679,43 @@ impl From<crate::operation::update_user::UpdateUserError> for Error {
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError> for Error {
+    fn from(err: crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError) -> Self {
+        match err {
+            crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError::ConcurrentModificationException(inner) => Error::ConcurrentModificationException(inner),
+            crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError::InvalidInputException(inner) => Error::InvalidInputException(inner),
+            crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError::LimitExceededException(inner) => Error::LimitExceededException(inner),
+            crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError::NoSuchEntityException(inner) => Error::NoSuchEntityException(inner),
+            crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError::ServiceFailureException(inner) => Error::ServiceFailureException(inner),
+            crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSignerError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::upload_server_certificate::UploadServerCertificateError, R>>
     for Error
 where
@@ -5738,6 +6881,7 @@ impl ::std::error::Error for Error {
             Error::NameConflictException(inner) => inner.source(),
             Error::NoSuchEntityException(inner) => inner.source(),
             Error::OpenIdIdpCommunicationErrorException(inner) => inner.source(),
+            Error::OrganizationLevelResourcesExistException(inner) => inner.source(),
             Error::OrganizationNotFoundException(inner) => inner.source(),
             Error::OrganizationNotInAllFeaturesModeException(inner) => inner.source(),
             Error::PasswordPolicyViolationException(inner) => inner.source(),
@@ -5783,6 +6927,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::NameConflictException(e) => e.request_id(),
             Self::NoSuchEntityException(e) => e.request_id(),
             Self::OpenIdIdpCommunicationErrorException(e) => e.request_id(),
+            Self::OrganizationLevelResourcesExistException(e) => e.request_id(),
             Self::OrganizationNotFoundException(e) => e.request_id(),
             Self::OrganizationNotInAllFeaturesModeException(e) => e.request_id(),
             Self::PasswordPolicyViolationException(e) => e.request_id(),

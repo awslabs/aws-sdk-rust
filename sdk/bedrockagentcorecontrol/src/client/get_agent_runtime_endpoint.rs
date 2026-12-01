@@ -17,6 +17,7 @@ impl super::Client {
     ///   - [`failure_reason(Option<String>)`](crate::operation::get_agent_runtime_endpoint::GetAgentRuntimeEndpointOutput::failure_reason): <p>The reason for failure if the AgentCore Runtime endpoint is in a failed state.</p>
     ///   - [`name(String)`](crate::operation::get_agent_runtime_endpoint::GetAgentRuntimeEndpointOutput::name): <p>The name of the AgentCore Runtime endpoint.</p>
     ///   - [`id(String)`](crate::operation::get_agent_runtime_endpoint::GetAgentRuntimeEndpointOutput::id): <p>The unique identifier of the AgentCore Runtime endpoint.</p>
+    ///   - [`quarantine_status(Option<AgentRuntimeQuarantineStatus>)`](crate::operation::get_agent_runtime_endpoint::GetAgentRuntimeEndpointOutput::quarantine_status): <p>The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.</p>
     /// - On failure, responds with [`SdkError<GetAgentRuntimeEndpointError>`](crate::operation::get_agent_runtime_endpoint::GetAgentRuntimeEndpointError)
     pub fn get_agent_runtime_endpoint(&self) -> crate::operation::get_agent_runtime_endpoint::builders::GetAgentRuntimeEndpointFluentBuilder {
         crate::operation::get_agent_runtime_endpoint::builders::GetAgentRuntimeEndpointFluentBuilder::new(self.handle.clone())

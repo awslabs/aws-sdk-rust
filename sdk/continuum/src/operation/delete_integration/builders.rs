@@ -22,7 +22,7 @@ impl crate::operation::delete_integration::builders::DeleteIntegrationInputBuild
 }
 /// Fluent builder constructing a request to `DeleteIntegration`.
 ///
-/// Deletes an integration and releases its name and account quota. Its retained CreateIntegration token receipt can still replay the original result without recreating the integration. Shared provider registrations are retained: deleting one integration does not remove provider access used by another integration. A fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code and a new clientToken.
+/// Deletes a Continuum integration owned by the forwarded customer account.
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DeleteIntegrationFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -108,17 +108,17 @@ impl DeleteIntegrationFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The unique identifier of the integration to delete.
+    /// <p>The unique identifier of the integration to delete.</p>
     pub fn integration_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.integration_id(input.into());
         self
     }
-    /// The unique identifier of the integration to delete.
+    /// <p>The unique identifier of the integration to delete.</p>
     pub fn set_integration_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_integration_id(input);
         self
     }
-    /// The unique identifier of the integration to delete.
+    /// <p>The unique identifier of the integration to delete.</p>
     pub fn get_integration_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_integration_id()
     }

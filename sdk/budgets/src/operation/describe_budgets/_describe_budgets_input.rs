@@ -12,6 +12,8 @@ pub struct DescribeBudgetsInput {
     pub next_token: ::std::option::Option<::std::string::String>,
     /// <p>Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked.</p>
     pub show_filter_expression: ::std::option::Option<bool>,
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+    pub metrics: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>,
 }
 impl DescribeBudgetsInput {
     /// <p>The <code>accountId</code> that is associated with the budgets that you want to describe.</p>
@@ -30,6 +32,12 @@ impl DescribeBudgetsInput {
     pub fn show_filter_expression(&self) -> ::std::option::Option<bool> {
         self.show_filter_expression
     }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.metrics.is_none()`.
+    pub fn metrics(&self) -> &[crate::types::Metric] {
+        self.metrics.as_deref().unwrap_or_default()
+    }
 }
 impl DescribeBudgetsInput {
     /// Creates a new builder-style object to manufacture [`DescribeBudgetsInput`](crate::operation::describe_budgets::DescribeBudgetsInput).
@@ -46,6 +54,7 @@ pub struct DescribeBudgetsInputBuilder {
     pub(crate) max_results: ::std::option::Option<i32>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
     pub(crate) show_filter_expression: ::std::option::Option<bool>,
+    pub(crate) metrics: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>,
 }
 impl DescribeBudgetsInputBuilder {
     /// <p>The <code>accountId</code> that is associated with the budgets that you want to describe.</p>
@@ -105,6 +114,26 @@ impl DescribeBudgetsInputBuilder {
     pub fn get_show_filter_expression(&self) -> &::std::option::Option<bool> {
         &self.show_filter_expression
     }
+    /// Appends an item to `metrics`.
+    ///
+    /// To override the contents of this collection use [`set_metrics`](Self::set_metrics).
+    ///
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+    pub fn metrics(mut self, input: crate::types::Metric) -> Self {
+        let mut v = self.metrics.unwrap_or_default();
+        v.push(input);
+        self.metrics = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+    pub fn set_metrics(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Metric>>) -> Self {
+        self.metrics = input;
+        self
+    }
+    /// <p>The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.</p>
+    pub fn get_metrics(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Metric>> {
+        &self.metrics
+    }
     /// Consumes the builder and constructs a [`DescribeBudgetsInput`](crate::operation::describe_budgets::DescribeBudgetsInput).
     pub fn build(
         self,
@@ -114,6 +143,7 @@ impl DescribeBudgetsInputBuilder {
             max_results: self.max_results,
             next_token: self.next_token,
             show_filter_expression: self.show_filter_expression,
+            metrics: self.metrics,
         })
     }
 }

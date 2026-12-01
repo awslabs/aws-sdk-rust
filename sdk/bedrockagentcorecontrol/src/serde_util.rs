@@ -4482,6 +4482,24 @@ pub(crate) fn policy_generation_summary_correct_errors(
     builder
 }
 
+pub(crate) fn policy_information_provider_configuration_correct_errors(
+    mut builder: crate::types::builders::PolicyInformationProviderConfigurationBuilder,
+) -> crate::types::builders::PolicyInformationProviderConfigurationBuilder {
+    if builder.credential_provider.is_none() {
+        builder.credential_provider = Some(crate::types::PolicyInformationProviderCredentialProvider::Unknown)
+    }
+    if builder.url.is_none() {
+        builder.url = Some(Default::default())
+    }
+    if builder.settings.is_none() {
+        builder.settings = Some(Default::default())
+    }
+    if builder.provider_capabilities.is_none() {
+        builder.provider_capabilities = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn policy_statement_correct_errors(
     mut builder: crate::types::builders::PolicyStatementBuilder,
 ) -> crate::types::builders::PolicyStatementBuilder {
@@ -5411,6 +5429,32 @@ pub(crate) fn open_responses_evaluator_model_config_correct_errors(
     builder
 }
 
+pub(crate) fn policy_information_provider_api_key_credential_provider_correct_errors(
+    mut builder: crate::types::builders::PolicyInformationProviderApiKeyCredentialProviderBuilder,
+) -> crate::types::builders::PolicyInformationProviderApiKeyCredentialProviderBuilder {
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn policy_information_provider_capability_correct_errors(
+    mut builder: crate::types::builders::PolicyInformationProviderCapabilityBuilder,
+) -> crate::types::builders::PolicyInformationProviderCapabilityBuilder {
+    if builder.argument_types.is_none() {
+        builder.argument_types = Some(Default::default())
+    }
+    if builder.output_type.is_none() {
+        builder.output_type = {
+            let builder = crate::types::builders::PolicyInformationProviderParameterTypeBuilder::default();
+            crate::serde_util::policy_information_provider_parameter_type_correct_errors(builder)
+                .build()
+                .ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn private_endpoint_override_correct_errors(
     mut builder: crate::types::builders::PrivateEndpointOverrideBuilder,
 ) -> crate::types::builders::PrivateEndpointOverrideBuilder {
@@ -5696,6 +5740,17 @@ pub(crate) fn numerical_scale_definition_correct_errors(
     builder
 }
 
+pub(crate) fn policy_information_provider_parameter_type_correct_errors(
+    mut builder: crate::types::builders::PolicyInformationProviderParameterTypeBuilder,
+) -> crate::types::builders::PolicyInformationProviderParameterTypeBuilder {
+    if builder.parameter_type.is_none() {
+        builder.parameter_type = "no value was set"
+            .parse::<crate::types::PolicyInformationProviderParameterTypeName>()
+            .ok()
+    }
+    builder
+}
+
 pub(crate) fn self_managed_configuration_correct_errors(
     mut builder: crate::types::builders::SelfManagedConfigurationBuilder,
 ) -> crate::types::builders::SelfManagedConfigurationBuilder {
@@ -5801,6 +5856,31 @@ pub(crate) fn metadata_schema_entry_correct_errors(
 ) -> crate::types::builders::MetadataSchemaEntryBuilder {
     if builder.key.is_none() {
         builder.key = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn policy_information_provider_method_correct_errors(
+    mut builder: crate::types::builders::PolicyInformationProviderMethodBuilder,
+) -> crate::types::builders::PolicyInformationProviderMethodBuilder {
+    if builder.input_type.is_none() {
+        builder.input_type = {
+            let builder = crate::types::builders::PolicyInformationProviderParameterTypeBuilder::default();
+            crate::serde_util::policy_information_provider_parameter_type_correct_errors(builder)
+                .build()
+                .ok()
+        }
+    }
+    if builder.argument_types.is_none() {
+        builder.argument_types = Some(Default::default())
+    }
+    if builder.output_type.is_none() {
+        builder.output_type = {
+            let builder = crate::types::builders::PolicyInformationProviderParameterTypeBuilder::default();
+            crate::serde_util::policy_information_provider_parameter_type_correct_errors(builder)
+                .build()
+                .ok()
+        }
     }
     builder
 }

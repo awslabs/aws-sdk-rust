@@ -21,6 +21,9 @@ pub struct DeletePolicyEngineOutput {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>Additional information about the deletion status. This provides details about the deletion process or any issues that may have occurred.</p>
     pub status_reasons: ::std::vec::Vec<::std::string::String>,
+    /// <p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>
+    pub policy_information_provider_configuration:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>>,
     _request_id: Option<String>,
 }
 impl DeletePolicyEngineOutput {
@@ -64,6 +67,12 @@ impl DeletePolicyEngineOutput {
         use std::ops::Deref;
         self.status_reasons.deref()
     }
+    /// <p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>
+    pub fn policy_information_provider_configuration(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>> {
+        self.policy_information_provider_configuration.as_ref()
+    }
 }
 impl ::std::fmt::Debug for DeletePolicyEngineOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -77,6 +86,10 @@ impl ::std::fmt::Debug for DeletePolicyEngineOutput {
         formatter.field("encryption_key_arn", &self.encryption_key_arn);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
         formatter.field("status_reasons", &self.status_reasons);
+        formatter.field(
+            "policy_information_provider_configuration",
+            &self.policy_information_provider_configuration,
+        );
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -106,6 +119,8 @@ pub struct DeletePolicyEngineOutputBuilder {
     pub(crate) encryption_key_arn: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) status_reasons: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    pub(crate) policy_information_provider_configuration:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>>,
     _request_id: Option<String>,
 }
 impl DeletePolicyEngineOutputBuilder {
@@ -247,6 +262,35 @@ impl DeletePolicyEngineOutputBuilder {
     pub fn get_status_reasons(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.status_reasons
     }
+    /// Adds a key-value pair to `policy_information_provider_configuration`.
+    ///
+    /// To override the contents of this collection use [`set_policy_information_provider_configuration`](Self::set_policy_information_provider_configuration).
+    ///
+    /// <p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>
+    pub fn policy_information_provider_configuration(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: crate::types::PolicyInformationProviderConfiguration,
+    ) -> Self {
+        let mut hash_map = self.policy_information_provider_configuration.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.policy_information_provider_configuration = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>
+    pub fn set_policy_information_provider_configuration(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>>,
+    ) -> Self {
+        self.policy_information_provider_configuration = input;
+        self
+    }
+    /// <p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>
+    pub fn get_policy_information_provider_configuration(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderConfiguration>> {
+        &self.policy_information_provider_configuration
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -314,6 +358,7 @@ impl DeletePolicyEngineOutputBuilder {
                     "status_reasons was not specified but it is required when building DeletePolicyEngineOutput",
                 )
             })?,
+            policy_information_provider_configuration: self.policy_information_provider_configuration,
             _request_id: self._request_id,
         })
     }
@@ -330,6 +375,10 @@ impl ::std::fmt::Debug for DeletePolicyEngineOutputBuilder {
         formatter.field("encryption_key_arn", &self.encryption_key_arn);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
         formatter.field("status_reasons", &self.status_reasons);
+        formatter.field(
+            "policy_information_provider_configuration",
+            &self.policy_information_provider_configuration,
+        );
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

@@ -14,6 +14,8 @@ pub struct IssuePatchDelivery {
     pub failed_count: i32,
     /// Distinct reasons of the failed deliveries, in ascending order. Present only when failedCount is greater than zero.
     pub failure_reasons: ::std::option::Option<::std::vec::Vec<crate::types::DeliveryReason>>,
+    /// Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason.
+    pub skipped_reasons: ::std::option::Option<::std::vec::Vec<crate::types::DeliveryReason>>,
 }
 impl IssuePatchDelivery {
     /// The overall result, in priority order: FAILED when any patch's destination delivery failed or exhausted its retries; otherwise PENDING while any is still in progress; otherwise SUCCEEDED when at least one was delivered; otherwise SKIPPED.
@@ -38,6 +40,12 @@ impl IssuePatchDelivery {
     pub fn failure_reasons(&self) -> &[crate::types::DeliveryReason] {
         self.failure_reasons.as_deref().unwrap_or_default()
     }
+    /// Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.skipped_reasons.is_none()`.
+    pub fn skipped_reasons(&self) -> &[crate::types::DeliveryReason] {
+        self.skipped_reasons.as_deref().unwrap_or_default()
+    }
 }
 impl IssuePatchDelivery {
     /// Creates a new builder-style object to manufacture [`IssuePatchDelivery`](crate::types::IssuePatchDelivery).
@@ -55,6 +63,7 @@ pub struct IssuePatchDeliveryBuilder {
     pub(crate) succeeded_count: ::std::option::Option<i32>,
     pub(crate) failed_count: ::std::option::Option<i32>,
     pub(crate) failure_reasons: ::std::option::Option<::std::vec::Vec<crate::types::DeliveryReason>>,
+    pub(crate) skipped_reasons: ::std::option::Option<::std::vec::Vec<crate::types::DeliveryReason>>,
 }
 impl IssuePatchDeliveryBuilder {
     /// The overall result, in priority order: FAILED when any patch's destination delivery failed or exhausted its retries; otherwise PENDING while any is still in progress; otherwise SUCCEEDED when at least one was delivered; otherwise SKIPPED.
@@ -137,6 +146,26 @@ impl IssuePatchDeliveryBuilder {
     pub fn get_failure_reasons(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DeliveryReason>> {
         &self.failure_reasons
     }
+    /// Appends an item to `skipped_reasons`.
+    ///
+    /// To override the contents of this collection use [`set_skipped_reasons`](Self::set_skipped_reasons).
+    ///
+    /// Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason.
+    pub fn skipped_reasons(mut self, input: crate::types::DeliveryReason) -> Self {
+        let mut v = self.skipped_reasons.unwrap_or_default();
+        v.push(input);
+        self.skipped_reasons = ::std::option::Option::Some(v);
+        self
+    }
+    /// Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason.
+    pub fn set_skipped_reasons(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::DeliveryReason>>) -> Self {
+        self.skipped_reasons = input;
+        self
+    }
+    /// Distinct modeled reasons of the skipped deliveries, in ascending order. Absent when no skipped delivery has a reason.
+    pub fn get_skipped_reasons(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DeliveryReason>> {
+        &self.skipped_reasons
+    }
     /// Consumes the builder and constructs a [`IssuePatchDelivery`](crate::types::IssuePatchDelivery).
     /// This method will fail if any of the following fields are not set:
     /// - [`status`](crate::types::builders::IssuePatchDeliveryBuilder::status)
@@ -170,6 +199,7 @@ impl IssuePatchDeliveryBuilder {
                 )
             })?,
             failure_reasons: self.failure_reasons,
+            skipped_reasons: self.skipped_reasons,
         })
     }
 }

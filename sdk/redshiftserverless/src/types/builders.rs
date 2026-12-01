@@ -5,6 +5,10 @@ pub use crate::types::_serverless_track::ServerlessTrackBuilder;
 
 pub use crate::types::_endpoint_access::EndpointAccessBuilder;
 
+pub use crate::types::_express_configuration::ExpressConfigurationBuilder;
+
+pub use crate::types::_logging_configuration::LoggingConfigurationBuilder;
+
 pub use crate::types::_identity_configuration::IdentityConfigurationBuilder;
 
 pub use crate::types::_namespace::NamespaceBuilder;
@@ -29,11 +33,23 @@ pub use crate::types::_performance_target::PerformanceTargetBuilder;
 
 pub use crate::types::_workgroup::WorkgroupBuilder;
 
+pub use crate::types::_iam_principal_input::IamPrincipalInputBuilder;
+
+pub use crate::types::_iam_principal_output::IamPrincipalOutputBuilder;
+
 pub use crate::types::_association::AssociationBuilder;
+
+pub use crate::types::_role_association_entry::RoleAssociationEntryBuilder;
 
 pub use crate::types::_tag::TagBuilder;
 
 pub use crate::types::_vpc_endpoint::VpcEndpointBuilder;
+
+pub use crate::types::_endpoint::EndpointBuilder;
+
+pub use crate::types::_logging_configuration_status::LoggingConfigurationStatusBuilder;
+
+pub use crate::types::_config_parameter::ConfigParameterBuilder;
 
 pub use crate::types::_managed_workgroup_list_item::ManagedWorkgroupListItemBuilder;
 
@@ -47,12 +63,10 @@ pub use crate::types::_create_snapshot_schedule_action_parameters::CreateSnapsho
 
 pub use crate::types::_scheduled_action_association::ScheduledActionAssociationBuilder;
 
-pub use crate::types::_config_parameter::ConfigParameterBuilder;
-
-pub use crate::types::_endpoint::EndpointBuilder;
-
 pub use crate::types::_update_target::UpdateTargetBuilder;
 
 pub use crate::types::_vpc_security_group_membership::VpcSecurityGroupMembershipBuilder;
+
+pub use crate::types::_express_s3_table_publish_status::ExpressS3TablePublishStatusBuilder;
 
 pub use crate::types::_network_interface::NetworkInterfaceBuilder;

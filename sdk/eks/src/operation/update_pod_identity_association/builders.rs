@@ -22,7 +22,7 @@ impl crate::operation::update_pod_identity_association::builders::UpdatePodIdent
 }
 /// Fluent builder constructing a request to `UpdatePodIdentityAssociation`.
 ///
-/// <p>Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or <code>disableSessionTags</code>. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings.</p>
+/// <p>Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, <code>disableSessionTags</code>, or <code>workloadIdentityConfig</code>. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings.</p>
 /// <p>Similar to Amazon Web Services IAM behavior, EKS Pod Identity associations are eventually consistent, and may take several seconds to be effective after the initial API call returns successfully. You must design your applications to account for these potential delays. We recommend that you don’t include association create/updates in the critical, high-availability code paths of your application. Instead, make changes in a separate initialization or setup routine that you run less frequently.</p>
 /// <p>You can set a <i>target IAM role</i> in the same or a different account for advanced scenarios. With a target role, EKS Pod Identity automatically performs two role assumptions in sequence: first assuming the role in the association that is in this account, then using those credentials to assume the target IAM role. This process provides your Pod with temporary credentials that have the permissions defined in the target role, allowing secure access to resources in another Amazon Web Services account.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
@@ -237,5 +237,49 @@ impl UpdatePodIdentityAssociationFluentBuilder {
     /// </ul>
     pub fn get_policy(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_policy()
+    }
+    /// <p>The workload identity configuration to change on the association. Omit a member to keep its current value. To change the template or provider, provide both ARNs, even if only one changes. Changing the ARNs doesn't change <code>enabled</code>.</p>
+    /// <ul>
+    /// <li>
+    /// <p><b>Enable:</b> Set <code>enabled</code> to <code>true</code>. Provide <code>templateArn</code> and <code>providerArn</code> unless the association already has them. The trust policy of the IAM role must allow <code>sts:SetContext</code>. Workload identity applies only to Pods that are created after it's enabled. Recreate existing Pods to have them receive the identity.</p></li>
+    /// <li>
+    /// <p><b>Disable:</b> Set <code>enabled</code> to <code>false</code>. The association keeps its ARNs, so you can enable workload identity again without providing them.</p></li>
+    /// <li>
+    /// <p><b>Clear the ARNs:</b> Set <code>templateArn</code> and <code>providerArn</code> to an empty string. You can do this only while workload identity is disabled, or in the same request that disables it.</p></li>
+    /// </ul>
+    /// <p>You can't use <code>targetRoleArn</code> while workload identity is enabled. To switch to workload identity, set <code>enabled</code> to <code>true</code> and clear <code>targetRoleArn</code> in the same request. To switch back, set <code>enabled</code> to <code>false</code> and set <code>targetRoleArn</code> in the same request.</p>
+    /// <p>Changes to workload identity can take several hours to take effect. Workloads that are already running might continue to receive new workload identities until their current session expires, and identities that were already issued remain valid until they expire.</p>
+    pub fn workload_identity_config(mut self, input: crate::types::WorkloadIdentityConfigRequest) -> Self {
+        self.inner = self.inner.workload_identity_config(input);
+        self
+    }
+    /// <p>The workload identity configuration to change on the association. Omit a member to keep its current value. To change the template or provider, provide both ARNs, even if only one changes. Changing the ARNs doesn't change <code>enabled</code>.</p>
+    /// <ul>
+    /// <li>
+    /// <p><b>Enable:</b> Set <code>enabled</code> to <code>true</code>. Provide <code>templateArn</code> and <code>providerArn</code> unless the association already has them. The trust policy of the IAM role must allow <code>sts:SetContext</code>. Workload identity applies only to Pods that are created after it's enabled. Recreate existing Pods to have them receive the identity.</p></li>
+    /// <li>
+    /// <p><b>Disable:</b> Set <code>enabled</code> to <code>false</code>. The association keeps its ARNs, so you can enable workload identity again without providing them.</p></li>
+    /// <li>
+    /// <p><b>Clear the ARNs:</b> Set <code>templateArn</code> and <code>providerArn</code> to an empty string. You can do this only while workload identity is disabled, or in the same request that disables it.</p></li>
+    /// </ul>
+    /// <p>You can't use <code>targetRoleArn</code> while workload identity is enabled. To switch to workload identity, set <code>enabled</code> to <code>true</code> and clear <code>targetRoleArn</code> in the same request. To switch back, set <code>enabled</code> to <code>false</code> and set <code>targetRoleArn</code> in the same request.</p>
+    /// <p>Changes to workload identity can take several hours to take effect. Workloads that are already running might continue to receive new workload identities until their current session expires, and identities that were already issued remain valid until they expire.</p>
+    pub fn set_workload_identity_config(mut self, input: ::std::option::Option<crate::types::WorkloadIdentityConfigRequest>) -> Self {
+        self.inner = self.inner.set_workload_identity_config(input);
+        self
+    }
+    /// <p>The workload identity configuration to change on the association. Omit a member to keep its current value. To change the template or provider, provide both ARNs, even if only one changes. Changing the ARNs doesn't change <code>enabled</code>.</p>
+    /// <ul>
+    /// <li>
+    /// <p><b>Enable:</b> Set <code>enabled</code> to <code>true</code>. Provide <code>templateArn</code> and <code>providerArn</code> unless the association already has them. The trust policy of the IAM role must allow <code>sts:SetContext</code>. Workload identity applies only to Pods that are created after it's enabled. Recreate existing Pods to have them receive the identity.</p></li>
+    /// <li>
+    /// <p><b>Disable:</b> Set <code>enabled</code> to <code>false</code>. The association keeps its ARNs, so you can enable workload identity again without providing them.</p></li>
+    /// <li>
+    /// <p><b>Clear the ARNs:</b> Set <code>templateArn</code> and <code>providerArn</code> to an empty string. You can do this only while workload identity is disabled, or in the same request that disables it.</p></li>
+    /// </ul>
+    /// <p>You can't use <code>targetRoleArn</code> while workload identity is enabled. To switch to workload identity, set <code>enabled</code> to <code>true</code> and clear <code>targetRoleArn</code> in the same request. To switch back, set <code>enabled</code> to <code>false</code> and set <code>targetRoleArn</code> in the same request.</p>
+    /// <p>Changes to workload identity can take several hours to take effect. Workloads that are already running might continue to receive new workload identities until their current session expires, and identities that were already issued remain valid until they expire.</p>
+    pub fn get_workload_identity_config(&self) -> &::std::option::Option<crate::types::WorkloadIdentityConfigRequest> {
+        self.inner.get_workload_identity_config()
     }
 }

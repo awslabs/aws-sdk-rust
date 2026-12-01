@@ -23,6 +23,8 @@ pub struct StartQueryExecutionInput {
     /// <p>To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing <code>EngineConfiguration</code> should have the following values: The name of the <code>Classifications</code> should be <code>athena-query-engine-properties</code>, with the only allowed properties as <code>max-dpu-count</code> and <code>min-dpu-count</code>.</p>
     /// <p><b>Note:</b> When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.</p>
     pub engine_configuration: ::std::option::Option<crate::types::EngineConfiguration>,
+    /// <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+    pub engine_version: ::std::option::Option<::std::string::String>,
 }
 impl StartQueryExecutionInput {
     /// <p>The SQL query statements to be executed.</p>
@@ -63,6 +65,10 @@ impl StartQueryExecutionInput {
     pub fn engine_configuration(&self) -> ::std::option::Option<&crate::types::EngineConfiguration> {
         self.engine_configuration.as_ref()
     }
+    /// <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+    pub fn engine_version(&self) -> ::std::option::Option<&str> {
+        self.engine_version.as_deref()
+    }
 }
 impl StartQueryExecutionInput {
     /// Creates a new builder-style object to manufacture [`StartQueryExecutionInput`](crate::operation::start_query_execution::StartQueryExecutionInput).
@@ -83,6 +89,7 @@ pub struct StartQueryExecutionInputBuilder {
     pub(crate) execution_parameters: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) result_reuse_configuration: ::std::option::Option<crate::types::ResultReuseConfiguration>,
     pub(crate) engine_configuration: ::std::option::Option<crate::types::EngineConfiguration>,
+    pub(crate) engine_version: ::std::option::Option<::std::string::String>,
 }
 impl StartQueryExecutionInputBuilder {
     /// <p>The SQL query statements to be executed.</p>
@@ -216,6 +223,20 @@ impl StartQueryExecutionInputBuilder {
     pub fn get_engine_configuration(&self) -> &::std::option::Option<crate::types::EngineConfiguration> {
         &self.engine_configuration
     }
+    /// <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+    pub fn engine_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.engine_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+    pub fn set_engine_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.engine_version = input;
+        self
+    }
+    /// <p>The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of <code>ListEngineVersions</code>. <code>AUTO</code> is not supported. If not specified, the query runs on the engine version of the workgroup.</p>
+    pub fn get_engine_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.engine_version
+    }
     /// Consumes the builder and constructs a [`StartQueryExecutionInput`](crate::operation::start_query_execution::StartQueryExecutionInput).
     pub fn build(
         self,
@@ -230,6 +251,7 @@ impl StartQueryExecutionInputBuilder {
             execution_parameters: self.execution_parameters,
             result_reuse_configuration: self.result_reuse_configuration,
             engine_configuration: self.engine_configuration,
+            engine_version: self.engine_version,
         })
     }
 }

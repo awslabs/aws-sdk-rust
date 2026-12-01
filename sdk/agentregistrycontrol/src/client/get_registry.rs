@@ -16,6 +16,7 @@ impl super::Client {
     ///   - [`status(RegistryStatus)`](crate::operation::get_registry::GetRegistryOutput::status): <p>Current status of the registry</p>
     ///   - [`status_reason(Option<String>)`](crate::operation::get_registry::GetRegistryOutput::status_reason): <p>The reason for the current status. Typically populated when the status indicates a failure state.</p>
     ///   - [`auto_detection(Option<AutoDetection>)`](crate::operation::get_registry::GetRegistryOutput::auto_detection): <p>The registry's auto-detection properties, including the requested configuration and the current detection status. Present only when auto-detection was configured for the registry.</p>
+    ///   - [`record_visibility_configuration_state(Option<RecordVisibilityConfigurationState>)`](crate::operation::get_registry::GetRegistryOutput::record_visibility_configuration_state): <p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>
     ///   - [`created_at(DateTime)`](crate::operation::get_registry::GetRegistryOutput::created_at): <p>The timestamp when the registry was created</p>
     ///   - [`updated_at(DateTime)`](crate::operation::get_registry::GetRegistryOutput::updated_at): <p>The timestamp when the registry was last updated</p>
     /// - On failure, responds with [`SdkError<GetRegistryError>`](crate::operation::get_registry::GetRegistryError)

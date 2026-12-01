@@ -197,7 +197,6 @@ impl CreateRegistryRecordInputBuilder {
         &self.record_type
     }
     /// <p>The typed descriptor content for the registry record</p>
-    /// This field is required.
     pub fn descriptors(mut self, input: crate::types::Descriptors) -> Self {
         self.descriptors = ::std::option::Option::Some(input);
         self

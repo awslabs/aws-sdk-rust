@@ -1438,7 +1438,7 @@ pub(crate) struct ServiceRuntimePlugin {
 impl ServiceRuntimePlugin {
     pub fn new(_service_config: crate::config::Config) -> Self {
         let config = {
-            let mut cfg = ::aws_smithy_types::config_bag::Layer::new("ContinuumControlPlane");
+            let mut cfg = ::aws_smithy_types::config_bag::Layer::new("Continuum");
             cfg.store_put(crate::idempotency_token::default_provider());
             cfg.store_put(::aws_smithy_runtime::client::orchestrator::AuthSchemeAndEndpointOrchestrationV2);
             if _service_config

@@ -29,6 +29,16 @@ static DEFINITION_MEMBER_SSM_ACTION_DEFINITION: ::aws_smithy_schema::Schema<'sta
     "SsmActionDefinition",
     2,
 );
+static DEFINITION_MEMBER_BLOCK_SERVICE_ACTION_DEFINITION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.budgets#Definition$BlockServiceActionDefinition",
+        "com.amazonaws.budgets",
+        "Definition",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "BlockServiceActionDefinition",
+    3,
+);
 static DEFINITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.budgets#Definition", "com.amazonaws.budgets", "Definition"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -36,6 +46,7 @@ static DEFINITION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_sc
         &DEFINITION_MEMBER_IAM_ACTION_DEFINITION,
         &DEFINITION_MEMBER_SCP_ACTION_DEFINITION,
         &DEFINITION_MEMBER_SSM_ACTION_DEFINITION,
+        &DEFINITION_MEMBER_BLOCK_SERVICE_ACTION_DEFINITION,
     ],
 );
 impl crate::types::Definition {
@@ -60,6 +71,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Definition
         }
         if let Some(ref val) = self.ssm_action_definition {
             ser.write_struct(&DEFINITION_MEMBER_SSM_ACTION_DEFINITION, val)?;
+        }
+        if let Some(ref val) = self.block_service_action_definition {
+            ser.write_struct(&DEFINITION_MEMBER_BLOCK_SERVICE_ACTION_DEFINITION, val)?;
         }
         Ok(())
     }
@@ -97,6 +111,13 @@ impl crate::types::builders::DefinitionBuilder {
                         deser.read_null()?;
                     } else {
                         self.ssm_action_definition = Some(crate::types::SsmActionDefinition::deserialize(deser)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.block_service_action_definition = Some(crate::types::BlockServiceActionDefinition::deserialize(deser)?);
                     }
                 }
                 _ => {}

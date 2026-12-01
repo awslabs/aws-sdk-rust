@@ -12,7 +12,11 @@
 /// ```text
 /// # let actiontype = unimplemented!();
 /// match actiontype {
+///     ActionType::CreateCertificateAuthorityAssociation => { /* ... */ },
+///     ActionType::DeleteCertificateAuthorityAssociation => { /* ... */ },
+///     ActionType::DescribeCertificateAuthority => { /* ... */ },
 ///     ActionType::GetCertificate => { /* ... */ },
+///     ActionType::GetCertificateAuthorityCertificate => { /* ... */ },
 ///     ActionType::IssueCertificate => { /* ... */ },
 ///     ActionType::ListPermissions => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -44,7 +48,15 @@
 )]
 pub enum ActionType {
     #[allow(missing_docs)] // documentation missing in model
+    CreateCertificateAuthorityAssociation,
+    #[allow(missing_docs)] // documentation missing in model
+    DeleteCertificateAuthorityAssociation,
+    #[allow(missing_docs)] // documentation missing in model
+    DescribeCertificateAuthority,
+    #[allow(missing_docs)] // documentation missing in model
     GetCertificate,
+    #[allow(missing_docs)] // documentation missing in model
+    GetCertificateAuthorityCertificate,
     #[allow(missing_docs)] // documentation missing in model
     IssueCertificate,
     #[allow(missing_docs)] // documentation missing in model
@@ -56,7 +68,11 @@ pub enum ActionType {
 impl ::std::convert::From<&str> for ActionType {
     fn from(s: &str) -> Self {
         match s {
+            "CreateCertificateAuthorityAssociation" => ActionType::CreateCertificateAuthorityAssociation,
+            "DeleteCertificateAuthorityAssociation" => ActionType::DeleteCertificateAuthorityAssociation,
+            "DescribeCertificateAuthority" => ActionType::DescribeCertificateAuthority,
             "GetCertificate" => ActionType::GetCertificate,
+            "GetCertificateAuthorityCertificate" => ActionType::GetCertificateAuthorityCertificate,
             "IssueCertificate" => ActionType::IssueCertificate,
             "ListPermissions" => ActionType::ListPermissions,
             other => ActionType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -74,7 +90,11 @@ impl ActionType {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            ActionType::CreateCertificateAuthorityAssociation => "CreateCertificateAuthorityAssociation",
+            ActionType::DeleteCertificateAuthorityAssociation => "DeleteCertificateAuthorityAssociation",
+            ActionType::DescribeCertificateAuthority => "DescribeCertificateAuthority",
             ActionType::GetCertificate => "GetCertificate",
+            ActionType::GetCertificateAuthorityCertificate => "GetCertificateAuthorityCertificate",
             ActionType::IssueCertificate => "IssueCertificate",
             ActionType::ListPermissions => "ListPermissions",
             ActionType::Unknown(value) => value.as_str(),
@@ -82,7 +102,15 @@ impl ActionType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["GetCertificate", "IssueCertificate", "ListPermissions"]
+        &[
+            "CreateCertificateAuthorityAssociation",
+            "DeleteCertificateAuthorityAssociation",
+            "DescribeCertificateAuthority",
+            "GetCertificate",
+            "GetCertificateAuthorityCertificate",
+            "IssueCertificate",
+            "ListPermissions",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for ActionType {
@@ -105,7 +133,11 @@ impl ActionType {
 impl ::std::fmt::Display for ActionType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            ActionType::CreateCertificateAuthorityAssociation => write!(f, "CreateCertificateAuthorityAssociation"),
+            ActionType::DeleteCertificateAuthorityAssociation => write!(f, "DeleteCertificateAuthorityAssociation"),
+            ActionType::DescribeCertificateAuthority => write!(f, "DescribeCertificateAuthority"),
             ActionType::GetCertificate => write!(f, "GetCertificate"),
+            ActionType::GetCertificateAuthorityCertificate => write!(f, "GetCertificateAuthorityCertificate"),
             ActionType::IssueCertificate => write!(f, "IssueCertificate"),
             ActionType::ListPermissions => write!(f, "ListPermissions"),
             ActionType::Unknown(value) => write!(f, "{value}"),

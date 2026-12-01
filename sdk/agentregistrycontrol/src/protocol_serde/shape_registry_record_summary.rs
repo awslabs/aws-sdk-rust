@@ -112,6 +112,15 @@ where
                                 crate::protocol_serde::shape_provenance_summary_list::de_provenance_summary_list(tokens, _value, depth + 1)?,
                             );
                         }
+                        "publisherAssociation" => {
+                            builder = builder.set_publisher_association(
+                                crate::protocol_serde::shape_registry_record_publisher_association::de_registry_record_publisher_association(
+                                    tokens,
+                                    _value,
+                                    depth + 1,
+                                )?,
+                            );
+                        }
                         "customMetadataSchemaComplianceStatus" => {
                             builder = builder.set_custom_metadata_schema_compliance_status(
                                 ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
@@ -119,6 +128,13 @@ where
                                         s.to_unescaped()
                                             .map(|u| crate::types::CustomMetadataSchemaComplianceStatus::from(u.as_ref()))
                                     })
+                                    .transpose()?,
+                            );
+                        }
+                        "quarantineStatus" => {
+                            builder = builder.set_quarantine_status(
+                                ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                    .map(|s| s.to_unescaped().map(|u| crate::types::QuarantineStatus::from(u.as_ref())))
                                     .transpose()?,
                             );
                         }

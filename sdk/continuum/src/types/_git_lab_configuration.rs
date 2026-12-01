@@ -4,17 +4,17 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct GitLabConfiguration {
-    /// The HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
+    /// HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
     pub instance_url: ::std::string::String,
     /// Whether the integration targets a group or a single project.
     pub target_type: crate::types::GitLabTargetType,
-    /// The group or project path the integration targets.
+    /// Group or project path the integration targets.
     pub target_path: ::std::string::String,
-    /// The GitLab access token (personal, group or project). Write-only; not stored or returned after creation. If the token carries the self-rotate scope, rotation is opted in and Continuum manages the token thereafter.
+    /// GitLab access token. Write-only; not stored or returned after creation.
     pub access_token: ::std::string::String,
 }
 impl GitLabConfiguration {
-    /// The HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
+    /// HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
     pub fn instance_url(&self) -> &str {
         use std::ops::Deref;
         self.instance_url.deref()
@@ -23,12 +23,12 @@ impl GitLabConfiguration {
     pub fn target_type(&self) -> &crate::types::GitLabTargetType {
         &self.target_type
     }
-    /// The group or project path the integration targets.
+    /// Group or project path the integration targets.
     pub fn target_path(&self) -> &str {
         use std::ops::Deref;
         self.target_path.deref()
     }
-    /// The GitLab access token (personal, group or project). Write-only; not stored or returned after creation. If the token carries the self-rotate scope, rotation is opted in and Continuum manages the token thereafter.
+    /// GitLab access token. Write-only; not stored or returned after creation.
     pub fn access_token(&self) -> &str {
         use std::ops::Deref;
         self.access_token.deref()
@@ -61,18 +61,18 @@ pub struct GitLabConfigurationBuilder {
     pub(crate) access_token: ::std::option::Option<::std::string::String>,
 }
 impl GitLabConfigurationBuilder {
-    /// The HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
+    /// HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
     /// This field is required.
     pub fn instance_url(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.instance_url = ::std::option::Option::Some(input.into());
         self
     }
-    /// The HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
+    /// HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
     pub fn set_instance_url(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.instance_url = input;
         self
     }
-    /// The HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
+    /// HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
     pub fn get_instance_url(&self) -> &::std::option::Option<::std::string::String> {
         &self.instance_url
     }
@@ -91,33 +91,33 @@ impl GitLabConfigurationBuilder {
     pub fn get_target_type(&self) -> &::std::option::Option<crate::types::GitLabTargetType> {
         &self.target_type
     }
-    /// The group or project path the integration targets.
+    /// Group or project path the integration targets.
     /// This field is required.
     pub fn target_path(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.target_path = ::std::option::Option::Some(input.into());
         self
     }
-    /// The group or project path the integration targets.
+    /// Group or project path the integration targets.
     pub fn set_target_path(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.target_path = input;
         self
     }
-    /// The group or project path the integration targets.
+    /// Group or project path the integration targets.
     pub fn get_target_path(&self) -> &::std::option::Option<::std::string::String> {
         &self.target_path
     }
-    /// The GitLab access token (personal, group or project). Write-only; not stored or returned after creation. If the token carries the self-rotate scope, rotation is opted in and Continuum manages the token thereafter.
+    /// GitLab access token. Write-only; not stored or returned after creation.
     /// This field is required.
     pub fn access_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.access_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// The GitLab access token (personal, group or project). Write-only; not stored or returned after creation. If the token carries the self-rotate scope, rotation is opted in and Continuum manages the token thereafter.
+    /// GitLab access token. Write-only; not stored or returned after creation.
     pub fn set_access_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.access_token = input;
         self
     }
-    /// The GitLab access token (personal, group or project). Write-only; not stored or returned after creation. If the token carries the self-rotate scope, rotation is opted in and Continuum manages the token thereafter.
+    /// GitLab access token. Write-only; not stored or returned after creation.
     pub fn get_access_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.access_token
     }

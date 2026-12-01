@@ -5,9 +5,9 @@
 pub struct GetSavingsPlansUtilizationDetailsOutput {
     /// <p>Retrieves a single daily or monthly Savings Plans utilization rate and details for your account.</p>
     pub savings_plans_utilization_details: ::std::vec::Vec<crate::types::SavingsPlansUtilizationDetail>,
-    /// <p>The total Savings Plans utilization, regardless of time period.</p>
+    /// <p>The total Savings Plans utilization for the Savings Plans in this page of results. <code>Total</code> covers only the current page, not the whole query. If the response includes a <code>NextToken</code>, add <code>TotalCommitment</code> and <code>UsedCommitment</code> across all pages, and then compute the utilization percentage from those sums.</p>
     pub total: ::std::option::Option<crate::types::SavingsPlansUtilizationAggregates>,
-    /// <p>The time period of the request.</p>
+    /// <p>The time period that the response covers. <code>End</code> can be earlier than the <code>End</code> date in the request if utilization data isn't complete for the whole period.</p>
     pub time_period: ::std::option::Option<crate::types::DateInterval>,
     /// <p>The token to retrieve the next set of results. Amazon Web Services provides the token when the response from a previous call has more results than the maximum page size.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
@@ -19,11 +19,11 @@ impl GetSavingsPlansUtilizationDetailsOutput {
         use std::ops::Deref;
         self.savings_plans_utilization_details.deref()
     }
-    /// <p>The total Savings Plans utilization, regardless of time period.</p>
+    /// <p>The total Savings Plans utilization for the Savings Plans in this page of results. <code>Total</code> covers only the current page, not the whole query. If the response includes a <code>NextToken</code>, add <code>TotalCommitment</code> and <code>UsedCommitment</code> across all pages, and then compute the utilization percentage from those sums.</p>
     pub fn total(&self) -> ::std::option::Option<&crate::types::SavingsPlansUtilizationAggregates> {
         self.total.as_ref()
     }
-    /// <p>The time period of the request.</p>
+    /// <p>The time period that the response covers. <code>End</code> can be earlier than the <code>End</code> date in the request if utilization data isn't complete for the whole period.</p>
     pub fn time_period(&self) -> ::std::option::Option<&crate::types::DateInterval> {
         self.time_period.as_ref()
     }
@@ -78,32 +78,32 @@ impl GetSavingsPlansUtilizationDetailsOutputBuilder {
     pub fn get_savings_plans_utilization_details(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SavingsPlansUtilizationDetail>> {
         &self.savings_plans_utilization_details
     }
-    /// <p>The total Savings Plans utilization, regardless of time period.</p>
+    /// <p>The total Savings Plans utilization for the Savings Plans in this page of results. <code>Total</code> covers only the current page, not the whole query. If the response includes a <code>NextToken</code>, add <code>TotalCommitment</code> and <code>UsedCommitment</code> across all pages, and then compute the utilization percentage from those sums.</p>
     pub fn total(mut self, input: crate::types::SavingsPlansUtilizationAggregates) -> Self {
         self.total = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The total Savings Plans utilization, regardless of time period.</p>
+    /// <p>The total Savings Plans utilization for the Savings Plans in this page of results. <code>Total</code> covers only the current page, not the whole query. If the response includes a <code>NextToken</code>, add <code>TotalCommitment</code> and <code>UsedCommitment</code> across all pages, and then compute the utilization percentage from those sums.</p>
     pub fn set_total(mut self, input: ::std::option::Option<crate::types::SavingsPlansUtilizationAggregates>) -> Self {
         self.total = input;
         self
     }
-    /// <p>The total Savings Plans utilization, regardless of time period.</p>
+    /// <p>The total Savings Plans utilization for the Savings Plans in this page of results. <code>Total</code> covers only the current page, not the whole query. If the response includes a <code>NextToken</code>, add <code>TotalCommitment</code> and <code>UsedCommitment</code> across all pages, and then compute the utilization percentage from those sums.</p>
     pub fn get_total(&self) -> &::std::option::Option<crate::types::SavingsPlansUtilizationAggregates> {
         &self.total
     }
-    /// <p>The time period of the request.</p>
+    /// <p>The time period that the response covers. <code>End</code> can be earlier than the <code>End</code> date in the request if utilization data isn't complete for the whole period.</p>
     /// This field is required.
     pub fn time_period(mut self, input: crate::types::DateInterval) -> Self {
         self.time_period = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The time period of the request.</p>
+    /// <p>The time period that the response covers. <code>End</code> can be earlier than the <code>End</code> date in the request if utilization data isn't complete for the whole period.</p>
     pub fn set_time_period(mut self, input: ::std::option::Option<crate::types::DateInterval>) -> Self {
         self.time_period = input;
         self
     }
-    /// <p>The time period of the request.</p>
+    /// <p>The time period that the response covers. <code>End</code> can be earlier than the <code>End</code> date in the request if utilization data isn't complete for the whole period.</p>
     pub fn get_time_period(&self) -> &::std::option::Option<crate::types::DateInterval> {
         &self.time_period
     }

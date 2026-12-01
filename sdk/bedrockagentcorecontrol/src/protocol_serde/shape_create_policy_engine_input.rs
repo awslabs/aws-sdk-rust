@@ -15,15 +15,31 @@ pub fn ser_create_policy_engine_input_input(
     if let Some(var_4) = &input.name {
         object.key("name").string(var_4.as_str());
     }
-    if let Some(var_5) = &input.tags {
+    if let Some(var_5) = &input.policy_information_provider_configuration {
         #[allow(unused_mut)]
-        let mut object_6 = object.key("tags").start_object();
+        let mut object_6 = object.key("policyInformationProviderConfiguration").start_object();
         for (key_7, value_8) in var_5 {
             {
-                object_6.key(key_7.as_str()).string(value_8.as_str());
+                #[allow(unused_mut)]
+                let mut object_9 = object_6.key(key_7.as_str()).start_object();
+                crate::protocol_serde::shape_create_policy_information_provider_configuration::ser_create_policy_information_provider_configuration(
+                    &mut object_9,
+                    value_8,
+                )?;
+                object_9.finish();
             }
         }
         object_6.finish();
+    }
+    if let Some(var_10) = &input.tags {
+        #[allow(unused_mut)]
+        let mut object_11 = object.key("tags").start_object();
+        for (key_12, value_13) in var_10 {
+            {
+                object_11.key(key_12.as_str()).string(value_13.as_str());
+            }
+        }
+        object_11.finish();
     }
     Ok(())
 }

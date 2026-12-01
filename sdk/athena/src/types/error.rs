@@ -9,6 +9,8 @@ pub use crate::types::error::_resource_not_found_exception::ResourceNotFoundExce
 
 pub use crate::types::error::_metadata_exception::MetadataException;
 
+pub use crate::types::error::_range_not_satisfiable_exception::RangeNotSatisfiableException;
+
 pub use crate::types::error::_session_already_exists_exception::SessionAlreadyExistsException;
 
 mod _internal_server_exception;
@@ -16,6 +18,8 @@ mod _internal_server_exception;
 mod _invalid_request_exception;
 
 mod _metadata_exception;
+
+mod _range_not_satisfiable_exception;
 
 mod _resource_not_found_exception;
 

@@ -13,7 +13,11 @@ pub(crate) mod shape_auto_adjust_data;
 
 pub(crate) mod shape_billing_view_health_status_exception;
 
+pub(crate) mod shape_block_service_action_definition;
+
 pub(crate) mod shape_budget;
+
+pub(crate) mod shape_budget_limit_dimension;
 
 pub(crate) mod shape_budget_notifications_for_account;
 
@@ -91,6 +95,14 @@ pub(crate) mod shape_describe_budget_performance_history_input_input;
 
 pub(crate) mod shape_describe_budget_performance_history_output_output;
 
+pub(crate) mod shape_describe_budget_spend_for_principal_input_input;
+
+pub(crate) mod shape_describe_budget_spend_for_principal_output_output;
+
+pub(crate) mod shape_describe_budget_spend_input_input;
+
+pub(crate) mod shape_describe_budget_spend_output_output;
+
 pub(crate) mod shape_describe_budgets_input_input;
 
 pub(crate) mod shape_describe_budgets_output_output;
@@ -115,11 +127,15 @@ pub(crate) mod shape_expression;
 
 pub(crate) mod shape_expression_dimension_values;
 
+pub(crate) mod shape_group_definition;
+
 pub(crate) mod shape_health_status;
 
 pub(crate) mod shape_historical_options;
 
 pub(crate) mod shape_iam_action_definition;
+
+pub(crate) mod shape_identity_center_attribute_values;
 
 pub(crate) mod shape_internal_error_exception;
 
@@ -137,6 +153,8 @@ pub(crate) mod shape_notification;
 
 pub(crate) mod shape_notification_with_subscribers;
 
+pub(crate) mod shape_per_budget_spend_item;
+
 pub(crate) mod shape_product_attribute_values;
 
 pub(crate) mod shape_resource_locked_exception;
@@ -148,6 +166,12 @@ pub(crate) mod shape_scp_action_definition;
 pub(crate) mod shape_service_quota_exceeded_exception;
 
 pub(crate) mod shape_spend;
+
+pub(crate) mod shape_spend_group;
+
+pub(crate) mod shape_spend_principal;
+
+pub(crate) mod shape_spend_summary;
 
 pub(crate) mod shape_ssm_action_definition;
 

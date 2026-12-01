@@ -4,14 +4,20 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ValidationProofMaterial {
-    /// The file's non-blank text, exactly as retained.
+    /// Pre-gate file text, including whitespace-only files, or the actual command for command-only.
     pub content: ::std::string::String,
+    /// Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.
+    pub path: ::std::option::Option<::std::string::String>,
 }
 impl ValidationProofMaterial {
-    /// The file's non-blank text, exactly as retained.
+    /// Pre-gate file text, including whitespace-only files, or the actual command for command-only.
     pub fn content(&self) -> &str {
         use std::ops::Deref;
         self.content.deref()
+    }
+    /// Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.
+    pub fn path(&self) -> ::std::option::Option<&str> {
+        self.path.as_deref()
     }
 }
 impl ValidationProofMaterial {
@@ -26,22 +32,37 @@ impl ValidationProofMaterial {
 #[non_exhaustive]
 pub struct ValidationProofMaterialBuilder {
     pub(crate) content: ::std::option::Option<::std::string::String>,
+    pub(crate) path: ::std::option::Option<::std::string::String>,
 }
 impl ValidationProofMaterialBuilder {
-    /// The file's non-blank text, exactly as retained.
+    /// Pre-gate file text, including whitespace-only files, or the actual command for command-only.
     /// This field is required.
     pub fn content(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.content = ::std::option::Option::Some(input.into());
         self
     }
-    /// The file's non-blank text, exactly as retained.
+    /// Pre-gate file text, including whitespace-only files, or the actual command for command-only.
     pub fn set_content(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.content = input;
         self
     }
-    /// The file's non-blank text, exactly as retained.
+    /// Pre-gate file text, including whitespace-only files, or the actual command for command-only.
     pub fn get_content(&self) -> &::std::option::Option<::std::string::String> {
         &self.content
+    }
+    /// Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.
+    pub fn path(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.path = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.
+    pub fn set_path(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.path = input;
+        self
+    }
+    /// Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.
+    pub fn get_path(&self) -> &::std::option::Option<::std::string::String> {
+        &self.path
     }
     /// Consumes the builder and constructs a [`ValidationProofMaterial`](crate::types::ValidationProofMaterial).
     /// This method will fail if any of the following fields are not set:
@@ -54,6 +75,7 @@ impl ValidationProofMaterialBuilder {
                     "content was not specified but it is required when building ValidationProofMaterial",
                 )
             })?,
+            path: self.path,
         })
     }
 }

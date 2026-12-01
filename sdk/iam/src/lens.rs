@@ -319,6 +319,56 @@ pub(crate) fn reflens_list_virtual_mfa_devices_output_output_marker(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_workload_identity_provider_outbound_signers_output_output_marker(
+    input: &crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_workload_identity_provider_tags_output_output_marker(
+    input: &crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_workload_identity_providers_output_output_marker(
+    input: &crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_workload_identity_template_tags_output_output_marker(
+    input: &crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_workload_identity_templates_output_output_marker(
+    input: &crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_simulate_custom_policy_output_output_marker(
     input: &crate::operation::simulate_custom_policy::SimulateCustomPolicyOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -546,6 +596,41 @@ pub(crate) fn lens_list_virtual_mfa_devices_output_output_virtual_mfa_devices(
     input: crate::operation::list_virtual_mfa_devices::ListVirtualMfaDevicesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::VirtualMfaDevice>> {
     let input = input.virtual_mfa_devices;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_workload_identity_provider_outbound_signers_output_output_outbound_signers(
+    input: crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSignersOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::WorkloadIdentityOutboundSignerSummary>> {
+    let input = input.outbound_signers;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_workload_identity_provider_tags_output_output_tags(
+    input: crate::operation::list_workload_identity_provider_tags::ListWorkloadIdentityProviderTagsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
+    let input = input.tags;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_workload_identity_providers_output_output_workload_identity_providers(
+    input: crate::operation::list_workload_identity_providers::ListWorkloadIdentityProvidersOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::WorkloadIdentityProviderListEntry>> {
+    let input = input.workload_identity_providers;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_workload_identity_template_tags_output_output_tags(
+    input: crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTagsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
+    let input = input.tags;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_workload_identity_templates_output_output_workload_identity_templates(
+    input: crate::operation::list_workload_identity_templates::ListWorkloadIdentityTemplatesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::WorkloadIdentityTemplateSummary>> {
+    let input = input.workload_identity_templates;
     ::std::option::Option::Some(input)
 }
 

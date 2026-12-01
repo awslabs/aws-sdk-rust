@@ -60,6 +60,25 @@ pub fn de_create_certificate_authority_audit_report_http_error(
                 tmp
             })
         }
+        "InvalidRequestException" => {
+            crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReportError::InvalidRequestException({
+                #[allow(unused_mut)]
+                let mut tmp = {
+                    #[allow(unused_mut)]
+                    let mut output = crate::types::error::builders::InvalidRequestExceptionBuilder::default();
+                    output = crate::protocol_serde::shape_invalid_request_exception::de_invalid_request_exception_cbor_err(_response_body, output)
+                        .map_err(
+                            crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReportError::unhandled,
+                        )?;
+                    let output = output.meta(generic);
+                    output.build()
+                };
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                tmp
+            })
+        }
         "InvalidStateException" => {
             crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReportError::InvalidStateException({
                 #[allow(unused_mut)]

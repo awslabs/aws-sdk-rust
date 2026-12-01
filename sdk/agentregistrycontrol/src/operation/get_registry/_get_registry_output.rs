@@ -26,6 +26,8 @@ pub struct GetRegistryOutput {
     pub status_reason: ::std::option::Option<::std::string::String>,
     /// <p>The registry's auto-detection properties, including the requested configuration and the current detection status. Present only when auto-detection was configured for the registry.</p>
     pub auto_detection: ::std::option::Option<crate::types::AutoDetection>,
+    /// <p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>
+    pub record_visibility_configuration_state: ::std::option::Option<crate::types::RecordVisibilityConfigurationState>,
     /// <p>The timestamp when the registry was created</p>
     pub created_at: ::aws_smithy_types::DateTime,
     /// <p>The timestamp when the registry was last updated</p>
@@ -80,6 +82,10 @@ impl GetRegistryOutput {
     pub fn auto_detection(&self) -> ::std::option::Option<&crate::types::AutoDetection> {
         self.auto_detection.as_ref()
     }
+    /// <p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>
+    pub fn record_visibility_configuration_state(&self) -> ::std::option::Option<&crate::types::RecordVisibilityConfigurationState> {
+        self.record_visibility_configuration_state.as_ref()
+    }
     /// <p>The timestamp when the registry was created</p>
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
@@ -103,6 +109,7 @@ impl ::std::fmt::Debug for GetRegistryOutput {
         formatter.field("status", &self.status);
         formatter.field("status_reason", &self.status_reason);
         formatter.field("auto_detection", &self.auto_detection);
+        formatter.field("record_visibility_configuration_state", &self.record_visibility_configuration_state);
         formatter.field("created_at", &self.created_at);
         formatter.field("updated_at", &self.updated_at);
         formatter.field("_request_id", &self._request_id);
@@ -136,6 +143,7 @@ pub struct GetRegistryOutputBuilder {
     pub(crate) status: ::std::option::Option<crate::types::RegistryStatus>,
     pub(crate) status_reason: ::std::option::Option<::std::string::String>,
     pub(crate) auto_detection: ::std::option::Option<crate::types::AutoDetection>,
+    pub(crate) record_visibility_configuration_state: ::std::option::Option<crate::types::RecordVisibilityConfigurationState>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     _request_id: Option<String>,
@@ -299,6 +307,23 @@ impl GetRegistryOutputBuilder {
     pub fn get_auto_detection(&self) -> &::std::option::Option<crate::types::AutoDetection> {
         &self.auto_detection
     }
+    /// <p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>
+    pub fn record_visibility_configuration_state(mut self, input: crate::types::RecordVisibilityConfigurationState) -> Self {
+        self.record_visibility_configuration_state = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>
+    pub fn set_record_visibility_configuration_state(
+        mut self,
+        input: ::std::option::Option<crate::types::RecordVisibilityConfigurationState>,
+    ) -> Self {
+        self.record_visibility_configuration_state = input;
+        self
+    }
+    /// <p>The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.</p>
+    pub fn get_record_visibility_configuration_state(&self) -> &::std::option::Option<crate::types::RecordVisibilityConfigurationState> {
+        &self.record_visibility_configuration_state
+    }
     /// <p>The timestamp when the registry was created</p>
     /// This field is required.
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
@@ -379,6 +404,7 @@ impl GetRegistryOutputBuilder {
             })?,
             status_reason: self.status_reason,
             auto_detection: self.auto_detection,
+            record_visibility_configuration_state: self.record_visibility_configuration_state,
             created_at: self.created_at.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "created_at",
@@ -409,6 +435,7 @@ impl ::std::fmt::Debug for GetRegistryOutputBuilder {
         formatter.field("status", &self.status);
         formatter.field("status_reason", &self.status_reason);
         formatter.field("auto_detection", &self.auto_detection);
+        formatter.field("record_visibility_configuration_state", &self.record_visibility_configuration_state);
         formatter.field("created_at", &self.created_at);
         formatter.field("updated_at", &self.updated_at);
         formatter.field("_request_id", &self._request_id);

@@ -49,6 +49,26 @@ pub(crate) fn reflens_describe_budget_performance_history_output_output_next_tok
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_describe_budget_spend_output_output_next_token(
+    input: &crate::operation::describe_budget_spend::DescribeBudgetSpendOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_budget_spend_for_principal_output_output_next_token(
+    input: &crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_describe_budgets_output_output_next_token(
     input: &crate::operation::describe_budgets::DescribeBudgetsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -104,6 +124,20 @@ pub(crate) fn lens_describe_budget_notifications_for_account_output_output_budge
     input: crate::operation::describe_budget_notifications_for_account::DescribeBudgetNotificationsForAccountOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::BudgetNotificationsForAccount>> {
     let input = input.budget_notifications_for_account?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_budget_spend_output_output_spend_by_group(
+    input: crate::operation::describe_budget_spend::DescribeBudgetSpendOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::SpendGroup>> {
+    let input = input.spend_by_group?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_budget_spend_for_principal_output_output_spend_by_budget(
+    input: crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipalOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::PerBudgetSpendItem>> {
+    let input = input.spend_by_budget;
     ::std::option::Option::Some(input)
 }
 

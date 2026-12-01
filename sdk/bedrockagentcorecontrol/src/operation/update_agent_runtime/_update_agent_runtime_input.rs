@@ -41,6 +41,8 @@ pub struct UpdateAgentRuntimeInput {
     pub client_token: ::std::option::Option<::std::string::String>,
     /// <p>The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.</p>
     pub cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+    pub workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl UpdateAgentRuntimeInput {
     /// <p>The unique identifier of the AgentCore Runtime to update.</p>
@@ -127,6 +129,10 @@ impl UpdateAgentRuntimeInput {
     pub fn cpu_configurations(&self) -> &[crate::types::CpuConfiguration] {
         self.cpu_configurations.as_deref().unwrap_or_default()
     }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+    pub fn workload_identity_template_arn(&self) -> ::std::option::Option<&str> {
+        self.workload_identity_template_arn.as_deref()
+    }
 }
 impl ::std::fmt::Debug for UpdateAgentRuntimeInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -150,6 +156,7 @@ impl ::std::fmt::Debug for UpdateAgentRuntimeInput {
         formatter.field("resource_configurations", &self.resource_configurations);
         formatter.field("client_token", &self.client_token);
         formatter.field("cpu_configurations", &self.cpu_configurations);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }
@@ -183,6 +190,7 @@ pub struct UpdateAgentRuntimeInputBuilder {
     pub(crate) resource_configurations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceConfiguration>>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
     pub(crate) cpu_configurations: ::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>>,
+    pub(crate) workload_identity_template_arn: ::std::option::Option<::std::string::String>,
 }
 impl UpdateAgentRuntimeInputBuilder {
     /// <p>The unique identifier of the AgentCore Runtime to update.</p>
@@ -491,6 +499,20 @@ impl UpdateAgentRuntimeInputBuilder {
     pub fn get_cpu_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CpuConfiguration>> {
         &self.cpu_configurations
     }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+    pub fn workload_identity_template_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+    pub fn set_workload_identity_template_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.workload_identity_template_arn = input;
+        self
+    }
+    /// <p>The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the <code>iam:PassWorkloadIdentityTemplate</code> permission to pass it.</p>
+    pub fn get_workload_identity_template_arn(&self) -> &::std::option::Option<::std::string::String> {
+        &self.workload_identity_template_arn
+    }
     /// Consumes the builder and constructs a [`UpdateAgentRuntimeInput`](crate::operation::update_agent_runtime::UpdateAgentRuntimeInput).
     pub fn build(
         self,
@@ -516,6 +538,7 @@ impl UpdateAgentRuntimeInputBuilder {
             resource_configurations: self.resource_configurations,
             client_token: self.client_token,
             cpu_configurations: self.cpu_configurations,
+            workload_identity_template_arn: self.workload_identity_template_arn,
         })
     }
 }
@@ -541,6 +564,7 @@ impl ::std::fmt::Debug for UpdateAgentRuntimeInputBuilder {
         formatter.field("resource_configurations", &self.resource_configurations);
         formatter.field("client_token", &self.client_token);
         formatter.field("cpu_configurations", &self.cpu_configurations);
+        formatter.field("workload_identity_template_arn", &self.workload_identity_template_arn);
         formatter.finish()
     }
 }

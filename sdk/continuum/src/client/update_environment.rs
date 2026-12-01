@@ -14,7 +14,7 @@ impl super::Client {
     ///   - [`status_message(Option<String>)`](crate::operation::update_environment::UpdateEnvironmentOutput::status_message): Human-readable details about the current status.
     ///   - [`status_updated_at(DateTime)`](crate::operation::update_environment::UpdateEnvironmentOutput::status_updated_at): The timestamp when the status last transitioned. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
     ///   - [`created_at(DateTime)`](crate::operation::update_environment::UpdateEnvironmentOutput::created_at): The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
-    ///   - [`configuration(Option<EnvironmentConfigurationDetails>)`](crate::operation::update_environment::UpdateEnvironmentOutput::configuration): Type-specific state, including Collector details and the latest scan. Read source and operating-policy settings through GetEnvironment.
+    ///   - [`configuration(Option<EnvironmentConfigurationDetails>)`](crate::operation::update_environment::UpdateEnvironmentOutput::configuration): Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
     /// - On failure, responds with [`SdkError<UpdateEnvironmentError>`](crate::operation::update_environment::UpdateEnvironmentError)
     pub fn update_environment(&self) -> crate::operation::update_environment::builders::UpdateEnvironmentFluentBuilder {
         crate::operation::update_environment::builders::UpdateEnvironmentFluentBuilder::new(self.handle.clone())

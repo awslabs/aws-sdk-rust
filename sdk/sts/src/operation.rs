@@ -22,6 +22,9 @@ pub mod get_access_key_info;
 /// Types for the `GetCallerIdentity` operation.
 pub mod get_caller_identity;
 
+/// Types for the `GetCertificate` operation.
+pub mod get_certificate;
+
 /// Types for the `GetDelegatedAccessToken` operation.
 pub mod get_delegated_access_token;
 
@@ -34,5 +37,11 @@ pub mod get_scoped_credentials;
 /// Types for the `GetSessionToken` operation.
 pub mod get_session_token;
 
+/// Types for the `GetTrustBundles` operation.
+pub mod get_trust_bundles;
+
 /// Types for the `GetWebIdentityToken` operation.
 pub mod get_web_identity_token;
+
+/// Types for the `IssueWorkloadIdentityContext` operation.
+pub mod issue_workload_identity_context;

@@ -10,6 +10,8 @@ pub struct PatchDelivery {
     pub target: ::std::option::Option<crate::types::DestinationTarget>,
     /// When the delivery status last changed.
     pub updated_at: ::aws_smithy_types::DateTime,
+    /// The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request.
+    pub change_request: ::std::option::Option<crate::types::DeliveredChangeRequest>,
 }
 impl PatchDelivery {
     /// How far delivery to the destination has progressed.
@@ -23,6 +25,10 @@ impl PatchDelivery {
     /// When the delivery status last changed.
     pub fn updated_at(&self) -> &::aws_smithy_types::DateTime {
         &self.updated_at
+    }
+    /// The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request.
+    pub fn change_request(&self) -> ::std::option::Option<&crate::types::DeliveredChangeRequest> {
+        self.change_request.as_ref()
     }
 }
 impl PatchDelivery {
@@ -39,6 +45,7 @@ pub struct PatchDeliveryBuilder {
     pub(crate) status: ::std::option::Option<crate::types::DeliveryStatus>,
     pub(crate) target: ::std::option::Option<crate::types::DestinationTarget>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) change_request: ::std::option::Option<crate::types::DeliveredChangeRequest>,
 }
 impl PatchDeliveryBuilder {
     /// How far delivery to the destination has progressed.
@@ -85,6 +92,20 @@ impl PatchDeliveryBuilder {
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
     }
+    /// The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request.
+    pub fn change_request(mut self, input: crate::types::DeliveredChangeRequest) -> Self {
+        self.change_request = ::std::option::Option::Some(input);
+        self
+    }
+    /// The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request.
+    pub fn set_change_request(mut self, input: ::std::option::Option<crate::types::DeliveredChangeRequest>) -> Self {
+        self.change_request = input;
+        self
+    }
+    /// The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request.
+    pub fn get_change_request(&self) -> &::std::option::Option<crate::types::DeliveredChangeRequest> {
+        &self.change_request
+    }
     /// Consumes the builder and constructs a [`PatchDelivery`](crate::types::PatchDelivery).
     /// This method will fail if any of the following fields are not set:
     /// - [`status`](crate::types::builders::PatchDeliveryBuilder::status)
@@ -104,6 +125,7 @@ impl PatchDeliveryBuilder {
                     "updated_at was not specified but it is required when building PatchDelivery",
                 )
             })?,
+            change_request: self.change_request,
         })
     }
 }

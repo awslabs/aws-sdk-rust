@@ -66,6 +66,21 @@ pub fn de_put_policy_http_error(
             }
             tmp
         }),
+        "InvalidRequestException" => crate::operation::put_policy::PutPolicyError::InvalidRequestException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::InvalidRequestExceptionBuilder::default();
+                output = crate::protocol_serde::shape_invalid_request_exception::de_invalid_request_exception_cbor_err(_response_body, output)
+                    .map_err(crate::operation::put_policy::PutPolicyError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
         "InvalidStateException" => crate::operation::put_policy::PutPolicyError::InvalidStateException({
             #[allow(unused_mut)]
             let mut tmp = {

@@ -8,6 +8,10 @@ pub struct ValidationSourceAnalysis {
     pub summary: ::std::string::String,
     /// Effect the agent concluded WOULD occur. Deliberately not `effect`: nothing was executed, so this is reasoned from the source and must not be read as an observation. See `ValidationExecutedProof.observedEffect`.
     pub inferred_effect: ::std::option::Option<crate::types::ExploitEffect>,
+    /// Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+    pub diagram: ::std::option::Option<::std::string::String>,
+    /// Exact source lines cited by diagram nodes. Absent: none retained.
+    pub references: ::std::option::Option<::std::vec::Vec<crate::types::ValidationSourceReference>>,
 }
 impl ValidationSourceAnalysis {
     /// The non-blank analysis as Markdown: the annotated entry-to-sink walk, its citations, and why the checked guards are absent or bypassed.
@@ -18,6 +22,16 @@ impl ValidationSourceAnalysis {
     /// Effect the agent concluded WOULD occur. Deliberately not `effect`: nothing was executed, so this is reasoned from the source and must not be read as an observation. See `ValidationExecutedProof.observedEffect`.
     pub fn inferred_effect(&self) -> ::std::option::Option<&crate::types::ExploitEffect> {
         self.inferred_effect.as_ref()
+    }
+    /// Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+    pub fn diagram(&self) -> ::std::option::Option<&str> {
+        self.diagram.as_deref()
+    }
+    /// Exact source lines cited by diagram nodes. Absent: none retained.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.references.is_none()`.
+    pub fn references(&self) -> &[crate::types::ValidationSourceReference] {
+        self.references.as_deref().unwrap_or_default()
     }
 }
 impl ValidationSourceAnalysis {
@@ -33,6 +47,8 @@ impl ValidationSourceAnalysis {
 pub struct ValidationSourceAnalysisBuilder {
     pub(crate) summary: ::std::option::Option<::std::string::String>,
     pub(crate) inferred_effect: ::std::option::Option<crate::types::ExploitEffect>,
+    pub(crate) diagram: ::std::option::Option<::std::string::String>,
+    pub(crate) references: ::std::option::Option<::std::vec::Vec<crate::types::ValidationSourceReference>>,
 }
 impl ValidationSourceAnalysisBuilder {
     /// The non-blank analysis as Markdown: the annotated entry-to-sink walk, its citations, and why the checked guards are absent or bypassed.
@@ -64,6 +80,40 @@ impl ValidationSourceAnalysisBuilder {
     pub fn get_inferred_effect(&self) -> &::std::option::Option<crate::types::ExploitEffect> {
         &self.inferred_effect
     }
+    /// Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+    pub fn diagram(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.diagram = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+    pub fn set_diagram(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.diagram = input;
+        self
+    }
+    /// Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+    pub fn get_diagram(&self) -> &::std::option::Option<::std::string::String> {
+        &self.diagram
+    }
+    /// Appends an item to `references`.
+    ///
+    /// To override the contents of this collection use [`set_references`](Self::set_references).
+    ///
+    /// Exact source lines cited by diagram nodes. Absent: none retained.
+    pub fn references(mut self, input: crate::types::ValidationSourceReference) -> Self {
+        let mut v = self.references.unwrap_or_default();
+        v.push(input);
+        self.references = ::std::option::Option::Some(v);
+        self
+    }
+    /// Exact source lines cited by diagram nodes. Absent: none retained.
+    pub fn set_references(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ValidationSourceReference>>) -> Self {
+        self.references = input;
+        self
+    }
+    /// Exact source lines cited by diagram nodes. Absent: none retained.
+    pub fn get_references(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ValidationSourceReference>> {
+        &self.references
+    }
     /// Consumes the builder and constructs a [`ValidationSourceAnalysis`](crate::types::ValidationSourceAnalysis).
     /// This method will fail if any of the following fields are not set:
     /// - [`summary`](crate::types::builders::ValidationSourceAnalysisBuilder::summary)
@@ -76,6 +126,8 @@ impl ValidationSourceAnalysisBuilder {
                 )
             })?,
             inferred_effect: self.inferred_effect,
+            diagram: self.diagram,
+            references: self.references,
         })
     }
 }

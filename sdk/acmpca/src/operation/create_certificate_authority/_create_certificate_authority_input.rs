@@ -31,9 +31,12 @@ pub struct CreateCertificateAuthorityInput {
     pub key_storage_security_standard: ::std::option::Option<crate::types::KeyStorageSecurityStandard>,
     /// <p>Key-value pairs that will be attached to the new private CA. You can associate up to 50 tags with a private CA. For information using tags with IAM to manage permissions, see <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html">Controlling Access Using IAM Tags</a>.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub usage_mode: ::std::option::Option<crate::types::CertificateAuthorityUsageMode>,
+    /// <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+    pub service_affiliation: ::std::option::Option<crate::types::ServiceAffiliation>,
 }
 impl CreateCertificateAuthorityInput {
     /// <p>Name and bit size of the private key algorithm, the name of the signing algorithm, and X.500 certificate subject information.</p>
@@ -78,10 +81,15 @@ impl CreateCertificateAuthorityInput {
     pub fn tags(&self) -> &[crate::types::Tag] {
         self.tags.as_deref().unwrap_or_default()
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn usage_mode(&self) -> ::std::option::Option<&crate::types::CertificateAuthorityUsageMode> {
         self.usage_mode.as_ref()
+    }
+    /// <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+    pub fn service_affiliation(&self) -> ::std::option::Option<&crate::types::ServiceAffiliation> {
+        self.service_affiliation.as_ref()
     }
 }
 impl CreateCertificateAuthorityInput {
@@ -102,6 +110,7 @@ pub struct CreateCertificateAuthorityInputBuilder {
     pub(crate) key_storage_security_standard: ::std::option::Option<crate::types::KeyStorageSecurityStandard>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     pub(crate) usage_mode: ::std::option::Option<crate::types::CertificateAuthorityUsageMode>,
+    pub(crate) service_affiliation: ::std::option::Option<crate::types::ServiceAffiliation>,
 }
 impl CreateCertificateAuthorityInputBuilder {
     /// <p>Name and bit size of the private key algorithm, the name of the signing algorithm, and X.500 certificate subject information.</p>
@@ -244,22 +253,39 @@ impl CreateCertificateAuthorityInputBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         &self.tags
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn usage_mode(mut self, input: crate::types::CertificateAuthorityUsageMode) -> Self {
         self.usage_mode = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn set_usage_mode(mut self, input: ::std::option::Option<crate::types::CertificateAuthorityUsageMode>) -> Self {
         self.usage_mode = input;
         self
     }
-    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.</p>
+    /// <p>Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For <code>SERVICE_AFFILIATED</code>, you must also specify <code>ServiceAffiliation</code>.</p>
+    /// <p>You can't change the usage mode after you create the CA.</p>
     /// <p>The default value is GENERAL_PURPOSE.</p>
     pub fn get_usage_mode(&self) -> &::std::option::Option<crate::types::CertificateAuthorityUsageMode> {
         &self.usage_mode
+    }
+    /// <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+    pub fn service_affiliation(mut self, input: crate::types::ServiceAffiliation) -> Self {
+        self.service_affiliation = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+    pub fn set_service_affiliation(mut self, input: ::std::option::Option<crate::types::ServiceAffiliation>) -> Self {
+        self.service_affiliation = input;
+        self
+    }
+    /// <p>Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set <code>UsageMode</code> to <code>SERVICE_AFFILIATED</code>. You can't change the service affiliation after you create the CA.</p>
+    pub fn get_service_affiliation(&self) -> &::std::option::Option<crate::types::ServiceAffiliation> {
+        &self.service_affiliation
     }
     /// Consumes the builder and constructs a [`CreateCertificateAuthorityInput`](crate::operation::create_certificate_authority::CreateCertificateAuthorityInput).
     pub fn build(
@@ -276,6 +302,7 @@ impl CreateCertificateAuthorityInputBuilder {
             key_storage_security_standard: self.key_storage_security_standard,
             tags: self.tags,
             usage_mode: self.usage_mode,
+            service_affiliation: self.service_affiliation,
         })
     }
 }

@@ -11,10 +11,12 @@ pub use crate::types::_federated_user::FederatedUserBuilder;
 
 pub use crate::types::_scoped_session::ScopedSessionBuilder;
 
-pub use crate::types::_tag::TagBuilder;
-
 pub use crate::types::_provided_context::ProvidedContextBuilder;
+
+pub use crate::types::_tag::TagBuilder;
 
 pub use crate::types::_origin_identity::OriginIdentityBuilder;
 
 pub use crate::types::_transaction_context::TransactionContextBuilder;
+
+pub use crate::types::_trust_bundle_entry::TrustBundleEntryBuilder;

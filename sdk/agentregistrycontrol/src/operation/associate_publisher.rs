@@ -115,6 +115,7 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for Associa
                 .expect("required fields set"),
         ));
 
+        cfg.store_put(::aws_smithy_runtime_api::client::orchestrator::SensitiveOutput);
         cfg.store_put(::aws_smithy_runtime_api::client::orchestrator::Metadata::new(
             "AssociatePublisher",
             "Agent Registry Control",
@@ -340,7 +341,7 @@ pub enum AssociatePublisherError {
     AccessDeniedException(crate::types::error::AccessDeniedException),
     /// <p>The request conflicts with the current state of the resource.</p>
     ConflictException(crate::types::error::ConflictException),
-    /// This exception is thrown on a database (or other dependency) error. Modeled as a server error so SDKs retry it (5xx) and it feeds server-error alarming. Marked @retryable because it represents a transient downstream failure that is safe to retry (matches the forwarder's own retry-on-DependencyException behavior).
+    /// <p>A service that the request depends on returned an error or was unavailable. Retry the request.</p>
     DependencyException(crate::types::error::DependencyException),
     /// <p>The request failed due to an unexpected internal error; the caller may retry.</p>
     InternalServerException(crate::types::error::InternalServerException),

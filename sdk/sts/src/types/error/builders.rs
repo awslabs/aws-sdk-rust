@@ -17,14 +17,26 @@ pub use crate::types::error::_idp_communication_error_exception::IdpCommunicatio
 
 pub use crate::types::error::_invalid_authorization_message_exception::InvalidAuthorizationMessageExceptionBuilder;
 
+pub use crate::types::error::_malformed_certificate_signing_request_exception::MalformedCertificateSigningRequestExceptionBuilder;
+
+pub use crate::types::error::_regional_signer_unavailable_exception::RegionalSignerUnavailableExceptionBuilder;
+
+pub use crate::types::error::_signer_not_configured_exception::SignerNotConfiguredExceptionBuilder;
+
 pub use crate::types::error::_expired_trade_in_token_exception::ExpiredTradeInTokenExceptionBuilder;
 
 pub use crate::types::error::_insufficient_session_lifetime_exception::InsufficientSessionLifetimeExceptionBuilder;
 
 pub use crate::types::error::_invalid_subject_credentials_exception::InvalidSubjectCredentialsExceptionBuilder;
 
+pub use crate::types::error::_resource_not_found_exception::ResourceNotFoundExceptionBuilder;
+
 pub use crate::types::error::_jwt_payload_size_exceeded_exception::JwtPayloadSizeExceededExceptionBuilder;
 
 pub use crate::types::error::_outbound_web_identity_federation_disabled_exception::OutboundWebIdentityFederationDisabledExceptionBuilder;
 
 pub use crate::types::error::_session_duration_escalation_exception::SessionDurationEscalationExceptionBuilder;
+
+pub use crate::types::error::_invalid_attestation_document_exception::InvalidAttestationDocumentExceptionBuilder;
+
+pub use crate::types::error::_invalid_workload_identity_configuration_exception::InvalidWorkloadIdentityConfigurationExceptionBuilder;

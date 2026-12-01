@@ -12,6 +12,8 @@ pub struct Expression {
     pub not: ::std::option::Option<::std::boxed::Box<crate::types::Expression>>,
     /// <p>The specific Dimension to use for Expression.</p>
     pub dimensions: ::std::option::Option<crate::types::ExpressionDimensionValues>,
+    /// <p>The filter that limits results based on the attributes of IAM Identity Center users.</p>
+    pub identity_center_attributes: ::std::option::Option<crate::types::IdentityCenterAttributeValues>,
     /// <p>The specific Tag to use for Expression.</p>
     pub tags: ::std::option::Option<crate::types::TagValues>,
     /// <p>The filter that's based on CostCategoryValues.</p>
@@ -39,6 +41,10 @@ impl Expression {
     /// <p>The specific Dimension to use for Expression.</p>
     pub fn dimensions(&self) -> ::std::option::Option<&crate::types::ExpressionDimensionValues> {
         self.dimensions.as_ref()
+    }
+    /// <p>The filter that limits results based on the attributes of IAM Identity Center users.</p>
+    pub fn identity_center_attributes(&self) -> ::std::option::Option<&crate::types::IdentityCenterAttributeValues> {
+        self.identity_center_attributes.as_ref()
     }
     /// <p>The specific Tag to use for Expression.</p>
     pub fn tags(&self) -> ::std::option::Option<&crate::types::TagValues> {
@@ -68,6 +74,7 @@ pub struct ExpressionBuilder {
     pub(crate) and: ::std::option::Option<::std::vec::Vec<crate::types::Expression>>,
     pub(crate) not: ::std::option::Option<::std::boxed::Box<crate::types::Expression>>,
     pub(crate) dimensions: ::std::option::Option<crate::types::ExpressionDimensionValues>,
+    pub(crate) identity_center_attributes: ::std::option::Option<crate::types::IdentityCenterAttributeValues>,
     pub(crate) tags: ::std::option::Option<crate::types::TagValues>,
     pub(crate) cost_categories: ::std::option::Option<crate::types::CostCategoryValues>,
     pub(crate) product_attributes: ::std::option::Option<crate::types::ProductAttributeValues>,
@@ -141,6 +148,20 @@ impl ExpressionBuilder {
     pub fn get_dimensions(&self) -> &::std::option::Option<crate::types::ExpressionDimensionValues> {
         &self.dimensions
     }
+    /// <p>The filter that limits results based on the attributes of IAM Identity Center users.</p>
+    pub fn identity_center_attributes(mut self, input: crate::types::IdentityCenterAttributeValues) -> Self {
+        self.identity_center_attributes = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The filter that limits results based on the attributes of IAM Identity Center users.</p>
+    pub fn set_identity_center_attributes(mut self, input: ::std::option::Option<crate::types::IdentityCenterAttributeValues>) -> Self {
+        self.identity_center_attributes = input;
+        self
+    }
+    /// <p>The filter that limits results based on the attributes of IAM Identity Center users.</p>
+    pub fn get_identity_center_attributes(&self) -> &::std::option::Option<crate::types::IdentityCenterAttributeValues> {
+        &self.identity_center_attributes
+    }
     /// <p>The specific Tag to use for Expression.</p>
     pub fn tags(mut self, input: crate::types::TagValues) -> Self {
         self.tags = ::std::option::Option::Some(input);
@@ -190,6 +211,7 @@ impl ExpressionBuilder {
             and: self.and,
             not: self.not,
             dimensions: self.dimensions,
+            identity_center_attributes: self.identity_center_attributes,
             tags: self.tags,
             cost_categories: self.cost_categories,
             product_attributes: self.product_attributes,

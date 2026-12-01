@@ -18,6 +18,20 @@ pub fn de_issue_certificate_http_error(
 
     let _error_message = generic.message().map(|msg| msg.to_owned());
     Err(match error_code {
+        "ConflictException" => crate::operation::issue_certificate::IssueCertificateError::ConflictException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::ConflictExceptionBuilder::default();
+                output = crate::protocol_serde::shape_conflict_exception::de_conflict_exception_cbor_err(_response_body, output)
+                    .map_err(crate::operation::issue_certificate::IssueCertificateError::unhandled)?;
+                let output = output.meta(generic);
+                crate::serde_util::conflict_exception_correct_errors(output)
+                    .build()
+                    .map_err(crate::operation::issue_certificate::IssueCertificateError::unhandled)?
+            };
+            tmp
+        }),
         "InvalidArgsException" => crate::operation::issue_certificate::IssueCertificateError::InvalidArgsException({
             #[allow(unused_mut)]
             let mut tmp = {
@@ -93,6 +107,37 @@ pub fn de_issue_certificate_http_error(
             }
             tmp
         }),
+        "RequestFailedException" => crate::operation::issue_certificate::IssueCertificateError::RequestFailedException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::RequestFailedExceptionBuilder::default();
+                output = crate::protocol_serde::shape_request_failed_exception::de_request_failed_exception_cbor_err(_response_body, output)
+                    .map_err(crate::operation::issue_certificate::IssueCertificateError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
+        "RequestInProgressException" => crate::operation::issue_certificate::IssueCertificateError::RequestInProgressException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::RequestInProgressExceptionBuilder::default();
+                output =
+                    crate::protocol_serde::shape_request_in_progress_exception::de_request_in_progress_exception_cbor_err(_response_body, output)
+                        .map_err(crate::operation::issue_certificate::IssueCertificateError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
         "ResourceNotFoundException" => crate::operation::issue_certificate::IssueCertificateError::ResourceNotFoundException({
             #[allow(unused_mut)]
             let mut tmp = {
@@ -157,6 +202,12 @@ pub(crate) fn de_issue_certificate(
         builder = match decoder.str()?.as_ref() {
             "CertificateArn" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                 Ok(builder.set_certificate_arn(Some(decoder.string()?)))
+            })?,
+            "Certificate" => {
+                ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_certificate(Some(decoder.string()?))))?
+            }
+            "CertificateChain" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_certificate_chain(Some(decoder.string()?)))
             })?,
             _ => {
                 decoder.skip()?;

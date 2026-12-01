@@ -28,6 +28,7 @@ impl super::Client {
     ///   - [`web_acl_arn(Option<String>)`](crate::operation::get_gateway::GetGatewayOutput::web_acl_arn): <p>The Amazon Resource Name (ARN) of the Amazon Web Services WAF web ACL associated with the gateway.</p>
     ///   - [`waf_configuration(Option<WafConfiguration>)`](crate::operation::get_gateway::GetGatewayOutput::waf_configuration): <p>The Amazon Web Services WAF configuration for the gateway.</p>
     ///   - [`domain_override(Option<DomainOverride>)`](crate::operation::get_gateway::GetGatewayOutput::domain_override): <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.</p>
+    ///   - [`workload_identity_template_arn(Option<String>)`](crate::operation::get_gateway::GetGatewayOutput::workload_identity_template_arn): <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
     /// - On failure, responds with [`SdkError<GetGatewayError>`](crate::operation::get_gateway::GetGatewayError)
     pub fn get_gateway(&self) -> crate::operation::get_gateway::builders::GetGatewayFluentBuilder {
         crate::operation::get_gateway::builders::GetGatewayFluentBuilder::new(self.handle.clone())

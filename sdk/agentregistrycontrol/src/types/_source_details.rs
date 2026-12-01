@@ -8,6 +8,12 @@ pub enum SourceDetails {
     AgentcoreGateway(crate::types::AgentCoreGatewaySourceDetails),
     /// <p>The source details for a registry record that was auto-detected from an Amazon Bedrock AgentCore Runtime resource. Populated when the source type is <code>AWS::BedrockAgentCore::Runtime</code>.</p>
     AgentcoreRuntime(crate::types::AgentCoreRuntimeSourceDetails),
+    /// <p>The source details for a registry record that was auto-detected from an Amazon Web Services DevOps Agent agent space. Populated when the source type is <code>AWS::DevOpsAgent::AgentSpace</code>.</p>
+    DevopsAgentAgentSpace(crate::types::DevOpsAgentAgentSpaceSourceDetails),
+    /// <p>The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment. Populated when the source type is <code>AWS::EKS::Deployment</code>.</p>
+    EksDeployment(crate::types::EksDeploymentSourceDetails),
+    /// <p>The source details for a registry record that was auto-detected from an Amazon Quick agent. Populated when the source type is <code>AWS::QuickSight::Agent</code>.</p>
+    QuickAgent(crate::types::QuickAgentSourceDetails),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -44,6 +50,45 @@ impl SourceDetails {
     /// Returns true if this is a [`AgentcoreRuntime`](crate::types::SourceDetails::AgentcoreRuntime).
     pub fn is_agentcore_runtime(&self) -> bool {
         self.as_agentcore_runtime().is_ok()
+    }
+    /// Tries to convert the enum instance into [`DevopsAgentAgentSpace`](crate::types::SourceDetails::DevopsAgentAgentSpace), extracting the inner [`DevOpsAgentAgentSpaceSourceDetails`](crate::types::DevOpsAgentAgentSpaceSourceDetails).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_devops_agent_agent_space(&self) -> ::std::result::Result<&crate::types::DevOpsAgentAgentSpaceSourceDetails, &Self> {
+        if let SourceDetails::DevopsAgentAgentSpace(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`DevopsAgentAgentSpace`](crate::types::SourceDetails::DevopsAgentAgentSpace).
+    pub fn is_devops_agent_agent_space(&self) -> bool {
+        self.as_devops_agent_agent_space().is_ok()
+    }
+    /// Tries to convert the enum instance into [`EksDeployment`](crate::types::SourceDetails::EksDeployment), extracting the inner [`EksDeploymentSourceDetails`](crate::types::EksDeploymentSourceDetails).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_eks_deployment(&self) -> ::std::result::Result<&crate::types::EksDeploymentSourceDetails, &Self> {
+        if let SourceDetails::EksDeployment(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`EksDeployment`](crate::types::SourceDetails::EksDeployment).
+    pub fn is_eks_deployment(&self) -> bool {
+        self.as_eks_deployment().is_ok()
+    }
+    /// Tries to convert the enum instance into [`QuickAgent`](crate::types::SourceDetails::QuickAgent), extracting the inner [`QuickAgentSourceDetails`](crate::types::QuickAgentSourceDetails).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_quick_agent(&self) -> ::std::result::Result<&crate::types::QuickAgentSourceDetails, &Self> {
+        if let SourceDetails::QuickAgent(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`QuickAgent`](crate::types::SourceDetails::QuickAgent).
+    pub fn is_quick_agent(&self) -> bool {
+        self.as_quick_agent().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

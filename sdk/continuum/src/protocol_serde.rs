@@ -35,11 +35,21 @@ pub(crate) mod shape_create_environment;
 
 pub(crate) mod shape_create_integration;
 
+pub(crate) mod shape_create_package_decision;
+
+pub(crate) mod shape_create_supply_chain_policy;
+
+pub(crate) mod shape_create_supply_chain_policy_exception;
+
 pub(crate) mod shape_delete_collector;
 
 pub(crate) mod shape_delete_environment;
 
 pub(crate) mod shape_delete_integration;
+
+pub(crate) mod shape_delete_supply_chain_policy;
+
+pub(crate) mod shape_delete_supply_chain_policy_exception;
 
 pub(crate) mod shape_disassociate_collector;
 
@@ -59,7 +69,17 @@ pub(crate) mod shape_get_environment;
 
 pub(crate) mod shape_get_integration;
 
+pub(crate) mod shape_get_package_decision;
+
 pub(crate) mod shape_get_resource_policy;
+
+pub(crate) mod shape_get_supply_chain_managed_policy;
+
+pub(crate) mod shape_get_supply_chain_policy;
+
+pub(crate) mod shape_get_supply_chain_policy_exception;
+
+pub(crate) mod shape_get_vulnerability;
 
 pub(crate) mod shape_list_associated_collectors;
 
@@ -75,19 +95,37 @@ pub(crate) mod shape_list_code_scans;
 
 pub(crate) mod shape_list_collectors;
 
+pub(crate) mod shape_list_decision_evidence;
+
 pub(crate) mod shape_list_environments;
 
 pub(crate) mod shape_list_integrations;
 
+pub(crate) mod shape_list_package_decisions;
+
+pub(crate) mod shape_list_supply_chain_policies;
+
+pub(crate) mod shape_list_supply_chain_policy_exceptions;
+
+pub(crate) mod shape_list_tags_for_resource;
+
 pub(crate) mod shape_put_resource_policy;
 
 pub(crate) mod shape_start_integration_authorization;
+
+pub(crate) mod shape_tag_resource;
+
+pub(crate) mod shape_untag_resource;
 
 pub(crate) mod shape_update_collector;
 
 pub(crate) mod shape_update_environment;
 
 pub(crate) mod shape_update_integration;
+
+pub(crate) mod shape_update_supply_chain_policy;
+
+pub(crate) mod shape_update_supply_chain_policy_exception;
 
 pub(crate) fn or_empty_doc(data: &[u8]) -> &[u8] {
     if data.is_empty() {
@@ -113,6 +151,12 @@ pub(crate) mod shape_create_environment_input;
 
 pub(crate) mod shape_create_integration_input;
 
+pub(crate) mod shape_create_package_decision_input;
+
+pub(crate) mod shape_create_supply_chain_policy_exception_input;
+
+pub(crate) mod shape_create_supply_chain_policy_input;
+
 pub(crate) mod shape_disassociate_collector_input;
 
 pub(crate) mod shape_internal_server_exception;
@@ -125,6 +169,8 @@ pub(crate) mod shape_service_quota_exceeded_exception;
 
 pub(crate) mod shape_start_integration_authorization_input;
 
+pub(crate) mod shape_tag_resource_input;
+
 pub(crate) mod shape_throttling_exception;
 
 pub(crate) mod shape_update_collector_input;
@@ -133,7 +179,13 @@ pub(crate) mod shape_update_environment_input;
 
 pub(crate) mod shape_update_integration_input;
 
+pub(crate) mod shape_update_supply_chain_policy_exception_input;
+
+pub(crate) mod shape_update_supply_chain_policy_input;
+
 pub(crate) mod shape_validation_exception;
+
+pub(crate) mod shape_advisory_url_list;
 
 pub(crate) mod shape_affected_package_list;
 
@@ -160,6 +212,10 @@ pub(crate) mod shape_collector_summaries;
 pub(crate) mod shape_create_environment_configuration;
 
 pub(crate) mod shape_cwe_id_list;
+
+pub(crate) mod shape_cwe_list;
+
+pub(crate) mod shape_decision_evidence_page;
 
 pub(crate) mod shape_environment_configuration_details;
 
@@ -189,9 +245,21 @@ pub(crate) mod shape_kubernetes_cluster_role_configuration;
 
 pub(crate) mod shape_kubernetes_cluster_role_update;
 
+pub(crate) mod shape_package_decision_summary_list;
+
+pub(crate) mod shape_policy_exception_summary_list;
+
+pub(crate) mod shape_policy_list;
+
 pub(crate) mod shape_provider_configuration;
 
 pub(crate) mod shape_provider_details;
+
+pub(crate) mod shape_supply_chain_policy;
+
+pub(crate) mod shape_supply_chain_policy_exception;
+
+pub(crate) mod shape_tag_map;
 
 pub(crate) mod shape_update_environment_configuration;
 
@@ -208,6 +276,8 @@ pub(crate) mod shape_code_configuration_details;
 pub(crate) mod shape_collector_summary;
 
 pub(crate) mod shape_create_code_configuration;
+
+pub(crate) mod shape_decision_evidence;
 
 pub(crate) mod shape_environment_list_entry;
 
@@ -235,15 +305,31 @@ pub(crate) mod shape_issue_artifact_item;
 
 pub(crate) mod shape_issue_patch_delivery_failure_reasons;
 
+pub(crate) mod shape_issue_patch_delivery_skipped_reasons;
+
 pub(crate) mod shape_issue_summary;
 
+pub(crate) mod shape_package_decision_summary;
+
+pub(crate) mod shape_package_identity;
+
 pub(crate) mod shape_patch_body;
+
+pub(crate) mod shape_policy_exception_summary;
+
+pub(crate) mod shape_policy_list_entry;
 
 pub(crate) mod shape_prevalidation_signals_body;
 
 pub(crate) mod shape_remediation_proposal_body;
 
 pub(crate) mod shape_remove_kubernetes_cluster_role;
+
+pub(crate) mod shape_rule;
+
+pub(crate) mod shape_rule_id_list;
+
+pub(crate) mod shape_rule_list;
 
 pub(crate) mod shape_s3_configuration;
 
@@ -261,6 +347,8 @@ pub(crate) mod shape_attack_flow_ids;
 
 pub(crate) mod shape_collector_details;
 
+pub(crate) mod shape_deny_when;
+
 pub(crate) mod shape_environment_configuration;
 
 pub(crate) mod shape_environment_source_configuration;
@@ -275,9 +363,19 @@ pub(crate) mod shape_flow_verdicts;
 
 pub(crate) mod shape_git_hub_authorization_configuration;
 
+pub(crate) mod shape_managed_policy_summary;
+
+pub(crate) mod shape_mandatory_baseline_evidence;
+
 pub(crate) mod shape_patch_delivery;
 
 pub(crate) mod shape_per_finding_results;
+
+pub(crate) mod shape_policy_exception_evidence;
+
+pub(crate) mod shape_policy_rule_match_evidence;
+
+pub(crate) mod shape_policy_summary;
 
 pub(crate) mod shape_prevalidation_signals;
 
@@ -288,6 +386,10 @@ pub(crate) mod shape_validation_exploit_artifact;
 pub(crate) mod shape_validation_source_analysis;
 
 pub(crate) mod shape_artifact_headers;
+
+pub(crate) mod shape_condition;
+
+pub(crate) mod shape_delivered_change_request;
 
 pub(crate) mod shape_destination_target;
 
@@ -305,6 +407,8 @@ pub(crate) mod shape_finding_location;
 
 pub(crate) mod shape_flow_verdict;
 
+pub(crate) mod shape_issue_budget;
+
 pub(crate) mod shape_per_finding_result;
 
 pub(crate) mod shape_prevalidation_signal;
@@ -313,11 +417,25 @@ pub(crate) mod shape_validation_proof_code;
 
 pub(crate) mod shape_validation_proof_output;
 
+pub(crate) mod shape_validation_proof_result_materials;
+
+pub(crate) mod shape_validation_proof_setting;
+
+pub(crate) mod shape_validation_source_references;
+
+pub(crate) mod shape_vulnerability_id_list;
+
 pub(crate) mod shape_artifact_citations;
+
+pub(crate) mod shape_condition_list;
+
+pub(crate) mod shape_condition_value;
 
 pub(crate) mod shape_domain_names;
 
 pub(crate) mod shape_git_hub_target;
+
+pub(crate) mod shape_git_lab_target;
 
 pub(crate) mod shape_reasoning_steps;
 
@@ -335,6 +453,12 @@ pub(crate) mod shape_signal_preconditions;
 
 pub(crate) mod shape_validation_proof_materials;
 
+pub(crate) mod shape_validation_proof_result_material;
+
+pub(crate) mod shape_validation_proof_setting_items;
+
+pub(crate) mod shape_validation_source_reference;
+
 pub(crate) mod shape_reasoning_step;
 
 pub(crate) mod shape_signal_access_precondition;
@@ -348,3 +472,5 @@ pub(crate) mod shape_signal_precondition;
 pub(crate) mod shape_signal_target_value_dimension;
 
 pub(crate) mod shape_validation_proof_material;
+
+pub(crate) mod shape_condition_string_set;

@@ -172,6 +172,15 @@ pub(crate) fn de_get_policy_engine(
                             .transpose()?,
                     );
                 }
+                "policyInformationProviderConfiguration" => {
+                    builder = builder.set_policy_information_provider_configuration(
+                        crate::protocol_serde::shape_policy_information_provider_configurations::de_policy_information_provider_configurations(
+                            tokens,
+                            _value,
+                            depth + 1,
+                        )?,
+                    );
+                }
                 "status" => {
                     builder = builder.set_status(
                         ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?

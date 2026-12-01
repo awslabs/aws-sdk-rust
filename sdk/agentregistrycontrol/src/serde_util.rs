@@ -191,6 +191,30 @@ pub(crate) fn list_registry_records_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn quarantine_registered_workload_output_output_correct_errors(
+    mut builder: crate::operation::quarantine_registered_workload::builders::QuarantineRegisteredWorkloadOutputBuilder,
+) -> crate::operation::quarantine_registered_workload::builders::QuarantineRegisteredWorkloadOutputBuilder {
+    if builder.registry_arn.is_none() {
+        builder.registry_arn = Some(Default::default())
+    }
+    if builder.record_arn.is_none() {
+        builder.record_arn = Some(Default::default())
+    }
+    if builder.record_id.is_none() {
+        builder.record_id = Some(Default::default())
+    }
+    if builder.quarantine_status.is_none() {
+        builder.quarantine_status = "no value was set".parse::<crate::types::QuarantineStatus>().ok()
+    }
+    if builder.reason.is_none() {
+        builder.reason = Some(Default::default())
+    }
+    if builder.quarantine_requested_at.is_none() {
+        builder.quarantine_requested_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn submit_registry_record_for_approval_output_output_correct_errors(
     mut builder: crate::operation::submit_registry_record_for_approval::builders::SubmitRegistryRecordForApprovalOutputBuilder,
 ) -> crate::operation::submit_registry_record_for_approval::builders::SubmitRegistryRecordForApprovalOutputBuilder {
@@ -208,6 +232,24 @@ pub(crate) fn submit_registry_record_for_approval_output_output_correct_errors(
     }
     if builder.updated_at.is_none() {
         builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn unquarantine_registered_workload_output_output_correct_errors(
+    mut builder: crate::operation::unquarantine_registered_workload::builders::UnquarantineRegisteredWorkloadOutputBuilder,
+) -> crate::operation::unquarantine_registered_workload::builders::UnquarantineRegisteredWorkloadOutputBuilder {
+    if builder.registry_arn.is_none() {
+        builder.registry_arn = Some(Default::default())
+    }
+    if builder.record_arn.is_none() {
+        builder.record_arn = Some(Default::default())
+    }
+    if builder.record_id.is_none() {
+        builder.record_id = Some(Default::default())
+    }
+    if builder.quarantine_status.is_none() {
+        builder.quarantine_status = "no value was set".parse::<crate::types::QuarantineStatus>().ok()
     }
     builder
 }
@@ -347,6 +389,21 @@ pub(crate) fn encryption_configuration_correct_errors(
     builder
 }
 
+pub(crate) fn registry_record_publisher_association_correct_errors(
+    mut builder: crate::types::builders::RegistryRecordPublisherAssociationBuilder,
+) -> crate::types::builders::RegistryRecordPublisherAssociationBuilder {
+    if builder.public_identifier.is_none() {
+        builder.public_identifier = Some(Default::default())
+    }
+    if builder.publisher_arn.is_none() {
+        builder.publisher_arn = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::AssociationStatus>().ok()
+    }
+    builder
+}
+
 pub(crate) fn auto_detection_configuration_correct_errors(
     mut builder: crate::types::builders::AutoDetectionConfigurationBuilder,
 ) -> crate::types::builders::AutoDetectionConfigurationBuilder {
@@ -355,6 +412,18 @@ pub(crate) fn auto_detection_configuration_correct_errors(
     }
     if builder.enabled.is_none() {
         builder.enabled = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn current_record_visibility_configuration_correct_errors(
+    mut builder: crate::types::builders::CurrentRecordVisibilityConfigurationBuilder,
+) -> crate::types::builders::CurrentRecordVisibilityConfigurationBuilder {
+    if builder.document.is_none() {
+        builder.document = Some(Default::default())
+    }
+    if builder.revision.is_none() {
+        builder.revision = Some(Default::default())
     }
     builder
 }
@@ -379,6 +448,15 @@ pub(crate) fn o_auth2_authorization_data_correct_errors(
 ) -> crate::types::builders::OAuth2AuthorizationDataBuilder {
     if builder.authorization_url.is_none() {
         builder.authorization_url = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn pending_record_visibility_configuration_correct_errors(
+    mut builder: crate::types::builders::PendingRecordVisibilityConfigurationBuilder,
+) -> crate::types::builders::PendingRecordVisibilityConfigurationBuilder {
+    if builder.change.is_none() {
+        builder.change = "no value was set".parse::<crate::types::RecordVisibilityConfigurationChange>().ok()
     }
     builder
 }
@@ -536,6 +614,24 @@ pub(crate) fn descriptor_source_from_url_correct_errors(
 ) -> crate::types::builders::DescriptorSourceFromUrlBuilder {
     if builder.url.is_none() {
         builder.url = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn eks_deployment_source_details_correct_errors(
+    mut builder: crate::types::builders::EksDeploymentSourceDetailsBuilder,
+) -> crate::types::builders::EksDeploymentSourceDetailsBuilder {
+    if builder.cluster_arn.is_none() {
+        builder.cluster_arn = Some(Default::default())
+    }
+    if builder.namespace.is_none() {
+        builder.namespace = Some(Default::default())
+    }
+    if builder.deployment_name.is_none() {
+        builder.deployment_name = Some(Default::default())
+    }
+    if builder.workload_type.is_none() {
+        builder.workload_type = Some(Default::default())
     }
     builder
 }

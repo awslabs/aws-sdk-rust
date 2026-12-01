@@ -22,7 +22,8 @@ impl crate::operation::create_publisher::builders::CreatePublisherInputBuilder {
 }
 /// Fluent builder constructing a request to `CreatePublisher`.
 ///
-/// Create a publisher for a domain you control. The publisher starts in ACTION_REQUIRED, and the response includes a domainChallenge. To verify the domain, create a DNS TXT record with the challenge's recordName and recordValue. When the registry finds the record, the publisher becomes ACTIVE and you can associate registry records with it. Your account can have one publisher per domain. Creating a second publisher for the same domain fails with ConflictException unless the request repeats the original clientToken, which returns the existing publisher. The request also fails with ConflictException when another account has already verified the domain. If your account has reached its Publisher quota, the request fails with ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request a quota increase.
+/// <p>Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in <code>ACTION_REQUIRED</code> and becomes <code>ACTIVE</code> after you complete the <code>domainChallenge</code> in the response.</p>
+/// <p>Your account can have one publisher for each domain. Creating a second publisher for the same domain fails with <code>ConflictException</code>, unless the request repeats the original <code>clientToken</code>, which returns the existing publisher. The request also fails with <code>ConflictException</code> if another account has already verified the domain. If your account has reached its publisher quota, the request fails with <code>ServiceQuotaExceededException</code>. You can delete an unused publisher or request a quota increase.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreatePublisherFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -108,17 +109,17 @@ impl CreatePublisherFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+    /// <p>The domain that the publisher represents.</p>
     pub fn value(mut self, input: crate::types::Identifier) -> Self {
         self.inner = self.inner.value(input);
         self
     }
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+    /// <p>The domain that the publisher represents.</p>
     pub fn set_value(mut self, input: ::std::option::Option<crate::types::Identifier>) -> Self {
         self.inner = self.inner.set_value(input);
         self
     }
-    /// The identifier value. Discriminated union — exactly one member is set. GA supports `domain` only; other identifier types are added as new members (backward-compatible) in a later task.
+    /// <p>The domain that the publisher represents.</p>
     pub fn get_value(&self) -> &::std::option::Option<crate::types::Identifier> {
         self.inner.get_value()
     }
@@ -127,31 +128,31 @@ impl CreatePublisherFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
     ///
-    /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.
+    /// <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
     pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.tags(k.into(), v.into());
         self
     }
-    /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.
+    /// <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
     pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
         self.inner = self.inner.set_tags(input);
         self
     }
-    /// The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.
+    /// <p>The tags to attach to the publisher. Each tag is a key-value pair. You can attach up to 50 tags.</p>
     pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.inner.get_tags()
     }
-    /// Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());
         self
     }
-    /// Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
     pub fn set_client_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_client_token(input);
         self
     }
-    /// Optional client-provided idempotency token. Retries of the same Create request carrying the same token return the originally-created resource instead of creating a duplicate. Forwarded to BelfryGlobalCP. Optional and backward-compatible.
+    /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.</p>
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }

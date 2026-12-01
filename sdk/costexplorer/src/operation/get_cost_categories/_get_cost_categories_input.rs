@@ -99,8 +99,8 @@ pub struct GetCostCategoriesInput {
     pub sort_by: ::std::option::Option<::std::vec::Vec<crate::types::SortDefinition>>,
     /// <p>The Amazon Resource Name (ARN) that uniquely identifies a specific billing view. The ARN is used to specify which particular billing view you want to interact with or retrieve information from when making API calls related to Amazon Web Services Billing and Cost Management features. The BillingViewArn can be retrieved by calling the ListBillingViews API.</p>
     pub billing_view_arn: ::std::option::Option<::std::string::String>,
-    /// <p>This field is only used when the <code>SortBy</code> value is provided in the request.</p>
     /// <p>The maximum number of objects that are returned for this request. If <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>You can use this field only when you specify the <code>SortBy</code> value in the request. If you specify a nonzero <code>MaxResults</code> without <code>SortBy</code>, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetCostCategories</code>, MaxResults has an upper quota of 1000.</p>
     pub max_results: ::std::option::Option<i32>,
     /// <p>If the number of objects that are still available for retrieval exceeds the quota, Amazon Web Services returns a NextPageToken value in the response. To retrieve the next batch of objects, provide the NextPageToken from the previous call in your next request.</p>
@@ -217,8 +217,8 @@ impl GetCostCategoriesInput {
     pub fn billing_view_arn(&self) -> ::std::option::Option<&str> {
         self.billing_view_arn.as_deref()
     }
-    /// <p>This field is only used when the <code>SortBy</code> value is provided in the request.</p>
     /// <p>The maximum number of objects that are returned for this request. If <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>You can use this field only when you specify the <code>SortBy</code> value in the request. If you specify a nonzero <code>MaxResults</code> without <code>SortBy</code>, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetCostCategories</code>, MaxResults has an upper quota of 1000.</p>
     pub fn max_results(&self) -> ::std::option::Option<i32> {
         self.max_results
@@ -592,22 +592,22 @@ impl GetCostCategoriesInputBuilder {
     pub fn get_billing_view_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.billing_view_arn
     }
-    /// <p>This field is only used when the <code>SortBy</code> value is provided in the request.</p>
     /// <p>The maximum number of objects that are returned for this request. If <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>You can use this field only when you specify the <code>SortBy</code> value in the request. If you specify a nonzero <code>MaxResults</code> without <code>SortBy</code>, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetCostCategories</code>, MaxResults has an upper quota of 1000.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.max_results = ::std::option::Option::Some(input);
         self
     }
-    /// <p>This field is only used when the <code>SortBy</code> value is provided in the request.</p>
     /// <p>The maximum number of objects that are returned for this request. If <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>You can use this field only when you specify the <code>SortBy</code> value in the request. If you specify a nonzero <code>MaxResults</code> without <code>SortBy</code>, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetCostCategories</code>, MaxResults has an upper quota of 1000.</p>
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.max_results = input;
         self
     }
-    /// <p>This field is only used when the <code>SortBy</code> value is provided in the request.</p>
     /// <p>The maximum number of objects that are returned for this request. If <code>MaxResults</code> isn't specified with the <code>SortBy</code> value, the request returns 1000 results as the default value for this parameter.</p>
+    /// <p>You can use this field only when you specify the <code>SortBy</code> value in the request. If you specify a nonzero <code>MaxResults</code> without <code>SortBy</code>, the request fails with a <code>ValidationException</code>.</p>
     /// <p>For <code>GetCostCategories</code>, MaxResults has an upper quota of 1000.</p>
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         &self.max_results

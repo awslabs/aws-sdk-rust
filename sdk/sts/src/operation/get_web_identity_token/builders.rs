@@ -23,7 +23,11 @@ impl crate::operation::get_web_identity_token::builders::GetWebIdentityTokenInpu
 /// Fluent builder constructing a request to `GetWebIdentityToken`.
 ///
 /// <p>Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set <code>SubjectMode</code> to <code>OriginIdentity</code>, the human user or workload on whose behalf the calling session acts. The returned JWT can be used to authenticate with external services that support OIDC discovery. The token is signed by Amazon Web Services STS and can be publicly verified using the verification keys published at the issuer's JWKS endpoint.</p>
-/// <p>The <code>sub</code> (subject) claim contains the identity that <code>SubjectMode</code> selects. Whichever subject mode you use, the <code>principal_id</code> claim under the <code>https://sts.amazonaws.com/</code> namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a role session, this is the ARN of the role.</p><note>
+/// <p>For a token of type <code>AWSIdentity</code> (the default), the <code>sub</code> (subject) claim contains the identity that <code>SubjectMode</code> selects. Whichever subject mode you use, the <code>principal_id</code> claim under the <code>https://sts.amazonaws.com/</code> namespace contains the ARN of the principal that requested the token, when that principal has an ARN. For a role session, this is the ARN of the role.</p>
+/// <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, Amazon Web Services STS instead returns a JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the <code>sub</code> claim to the SPIFFE ID of the workload and the <code>iss</code> claim from the workload identity provider, and signs the token with the JWT signer of the provider.</p>
+/// <p>A JWT-SVID contains only the <code>sub</code>, <code>aud</code>, <code>iss</code>, <code>iat</code>, <code>exp</code>, and <code>jti</code> claims. You must specify exactly one audience for a JWT-SVID, and you can't specify <code>Tags</code>.</p>
+/// <p>The <code>iss</code> claim of a JWT-SVID identifies a public issuer endpoint that publishes OpenID Connect (OIDC) discovery metadata and a JSON Web Key Set (JWKS) for the provider. Services that verify the token (relying parties) can verify a JWT-SVID through standard OIDC discovery from the <code>iss</code> value, in the same way as a token of type <code>AWSIdentity</code>. They can also verify it with the trust bundle that <code>GetTrustBundles</code> returns.</p>
+/// <p><code>TokenType</code> is mutually exclusive with <code>SubjectMode</code> and <code>Scope</code>. If you specify <code>TokenType</code>, with either value, you can't also specify <code>SubjectMode</code> or <code>Scope</code>.</p><note>
 /// <p>The <code>GetWebIdentityToken</code> API is not available on the STS Global endpoint.</p>
 /// </note>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
@@ -117,50 +121,57 @@ impl GetWebIdentityTokenFluentBuilder {
     /// To override the contents of this collection use [`set_audience`](Self::set_audience).
     ///
     /// <p>The intended recipient of the web identity token. This value populates the <code>aud</code> claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.</p>
+    /// <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, you must specify exactly one audience.</p>
     pub fn audience(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.audience(input.into());
         self
     }
     /// <p>The intended recipient of the web identity token. This value populates the <code>aud</code> claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.</p>
+    /// <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, you must specify exactly one audience.</p>
     pub fn set_audience(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.inner = self.inner.set_audience(input);
         self
     }
     /// <p>The intended recipient of the web identity token. This value populates the <code>aud</code> claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use.</p>
+    /// <p>If you set <code>TokenType</code> to <code>JWT_SVID</code>, you must specify exactly one audience.</p>
     pub fn get_audience(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         self.inner.get_audience()
     }
     /// <p>The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.</p>
+    /// <p>The token can't remain valid after the calling session expires. If the requested duration ends after the calling session expires, Amazon Web Services STS rejects the request with <code>SessionDurationEscalationException</code>. This applies to both token types. A certificate from <code>GetCertificate</code>, in contrast, can remain valid after the session that requested it expires.</p>
     pub fn duration_seconds(mut self, input: i32) -> Self {
         self.inner = self.inner.duration_seconds(input);
         self
     }
     /// <p>The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.</p>
+    /// <p>The token can't remain valid after the calling session expires. If the requested duration ends after the calling session expires, Amazon Web Services STS rejects the request with <code>SessionDurationEscalationException</code>. This applies to both token types. A certificate from <code>GetCertificate</code>, in contrast, can remain valid after the session that requested it expires.</p>
     pub fn set_duration_seconds(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_duration_seconds(input);
         self
     }
     /// <p>The duration, in seconds, for which the JSON Web Token (JWT) will remain valid. The value can range from 60 seconds (1 minute) to 3600 seconds (1 hour). If not specified, the default duration is 300 seconds (5 minutes). The token is designed to be short-lived and should be used for proof of identity, then exchanged for credentials or short-lived tokens in the external service.</p>
+    /// <p>The token can't remain valid after the calling session expires. If the requested duration ends after the calling session expires, Amazon Web Services STS rejects the request with <code>SessionDurationEscalationException</code>. This applies to both token types. A certificate from <code>GetCertificate</code>, in contrast, can remain valid after the session that requested it expires.</p>
     pub fn get_duration_seconds(&self) -> &::std::option::Option<i32> {
         self.inner.get_duration_seconds()
     }
-    /// <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384).</p>
+    /// <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). You can use either algorithm with both token types, <code>AWSIdentity</code> and <code>JWT_SVID</code>.</p>
     pub fn signing_algorithm(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.signing_algorithm(input.into());
         self
     }
-    /// <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384).</p>
+    /// <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). You can use either algorithm with both token types, <code>AWSIdentity</code> and <code>JWT_SVID</code>.</p>
     pub fn set_signing_algorithm(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_signing_algorithm(input);
         self
     }
-    /// <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384).</p>
+    /// <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values are RS256 (RSA with SHA-256) and ES384 (ECDSA using P-384 curve with SHA-384). You can use either algorithm with both token types, <code>AWSIdentity</code> and <code>JWT_SVID</code>.</p>
     pub fn get_signing_algorithm(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_signing_algorithm()
     }
     /// <p>One or more OAuth 2.0 scope values to include in the JSON Web Token (JWT). Amazon Web Services STS copies the value exactly as you send it into the top-level <code>scope</code> claim of the token. If you don't specify <code>Scope</code>, the token doesn't include a <code>scope</code> claim.</p>
     /// <p>Separate multiple values with a single space, as defined in <a href="https://www.rfc-editor.org/rfc/rfc6749#section-3.3">RFC 6749, section 3.3</a> on the IETF website. Don't begin or end <code>Scope</code> with a space. Each scope value can contain printable ASCII characters except spaces, double quotation marks (<code>"</code>), commas (<code>,</code>), and backslashes (<code>\</code>).</p>
     /// <p>You can't repeat a scope value. Scope values are case sensitive. This means that <code>read</code> and <code>READ</code> are separate values.</p>
+    /// <p><code>Scope</code> and <code>TokenType</code> are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of <code>TokenType</code> you specify.</p>
     /// <p>You can specify <code>Scope</code> only when <code>SubjectMode</code> is <code>OriginIdentity</code> and you request exactly one audience. To specify <code>Scope</code>, the calling principal must have permission for the <code>sts:SetWebIdentityTokenScope</code> action in addition to <code>sts:GetWebIdentityToken</code>. You can use the multivalued <code>sts:IdentityTokenScope</code> condition key in a policy to control which scope values a principal can request.</p>
     pub fn scope(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.scope(input.into());
@@ -169,6 +180,7 @@ impl GetWebIdentityTokenFluentBuilder {
     /// <p>One or more OAuth 2.0 scope values to include in the JSON Web Token (JWT). Amazon Web Services STS copies the value exactly as you send it into the top-level <code>scope</code> claim of the token. If you don't specify <code>Scope</code>, the token doesn't include a <code>scope</code> claim.</p>
     /// <p>Separate multiple values with a single space, as defined in <a href="https://www.rfc-editor.org/rfc/rfc6749#section-3.3">RFC 6749, section 3.3</a> on the IETF website. Don't begin or end <code>Scope</code> with a space. Each scope value can contain printable ASCII characters except spaces, double quotation marks (<code>"</code>), commas (<code>,</code>), and backslashes (<code>\</code>).</p>
     /// <p>You can't repeat a scope value. Scope values are case sensitive. This means that <code>read</code> and <code>READ</code> are separate values.</p>
+    /// <p><code>Scope</code> and <code>TokenType</code> are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of <code>TokenType</code> you specify.</p>
     /// <p>You can specify <code>Scope</code> only when <code>SubjectMode</code> is <code>OriginIdentity</code> and you request exactly one audience. To specify <code>Scope</code>, the calling principal must have permission for the <code>sts:SetWebIdentityTokenScope</code> action in addition to <code>sts:GetWebIdentityToken</code>. You can use the multivalued <code>sts:IdentityTokenScope</code> condition key in a policy to control which scope values a principal can request.</p>
     pub fn set_scope(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_scope(input);
@@ -177,11 +189,13 @@ impl GetWebIdentityTokenFluentBuilder {
     /// <p>One or more OAuth 2.0 scope values to include in the JSON Web Token (JWT). Amazon Web Services STS copies the value exactly as you send it into the top-level <code>scope</code> claim of the token. If you don't specify <code>Scope</code>, the token doesn't include a <code>scope</code> claim.</p>
     /// <p>Separate multiple values with a single space, as defined in <a href="https://www.rfc-editor.org/rfc/rfc6749#section-3.3">RFC 6749, section 3.3</a> on the IETF website. Don't begin or end <code>Scope</code> with a space. Each scope value can contain printable ASCII characters except spaces, double quotation marks (<code>"</code>), commas (<code>,</code>), and backslashes (<code>\</code>).</p>
     /// <p>You can't repeat a scope value. Scope values are case sensitive. This means that <code>read</code> and <code>READ</code> are separate values.</p>
+    /// <p><code>Scope</code> and <code>TokenType</code> are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of <code>TokenType</code> you specify.</p>
     /// <p>You can specify <code>Scope</code> only when <code>SubjectMode</code> is <code>OriginIdentity</code> and you request exactly one audience. To specify <code>Scope</code>, the calling principal must have permission for the <code>sts:SetWebIdentityTokenScope</code> action in addition to <code>sts:GetWebIdentityToken</code>. You can use the multivalued <code>sts:IdentityTokenScope</code> condition key in a policy to control which scope values a principal can request.</p>
     pub fn get_scope(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_scope()
     }
     /// <p>Specifies which identity STS puts in the <code>sub</code> (subject) claim of the JSON Web Token (JWT). Valid values are <code>AWSIdentity</code> and <code>OriginIdentity</code>. If you don't specify a value, Amazon Web Services STS uses <code>AWSIdentity</code>.</p>
+    /// <p><code>SubjectMode</code> and <code>TokenType</code> are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of <code>TokenType</code> you specify.</p>
     /// <ul>
     /// <li>
     /// <p><code>AWSIdentity</code> – The <code>sub</code> claim contains the ARN of the calling Amazon Web Services principal.</p></li>
@@ -196,6 +210,7 @@ impl GetWebIdentityTokenFluentBuilder {
         self
     }
     /// <p>Specifies which identity STS puts in the <code>sub</code> (subject) claim of the JSON Web Token (JWT). Valid values are <code>AWSIdentity</code> and <code>OriginIdentity</code>. If you don't specify a value, Amazon Web Services STS uses <code>AWSIdentity</code>.</p>
+    /// <p><code>SubjectMode</code> and <code>TokenType</code> are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of <code>TokenType</code> you specify.</p>
     /// <ul>
     /// <li>
     /// <p><code>AWSIdentity</code> – The <code>sub</code> claim contains the ARN of the calling Amazon Web Services principal.</p></li>
@@ -210,6 +225,7 @@ impl GetWebIdentityTokenFluentBuilder {
         self
     }
     /// <p>Specifies which identity STS puts in the <code>sub</code> (subject) claim of the JSON Web Token (JWT). Valid values are <code>AWSIdentity</code> and <code>OriginIdentity</code>. If you don't specify a value, Amazon Web Services STS uses <code>AWSIdentity</code>.</p>
+    /// <p><code>SubjectMode</code> and <code>TokenType</code> are mutually exclusive. If you specify both, Amazon Web Services STS rejects the request with a validation error, whichever value of <code>TokenType</code> you specify.</p>
     /// <ul>
     /// <li>
     /// <p><code>AWSIdentity</code> – The <code>sub</code> claim contains the ARN of the calling Amazon Web Services principal.</p></li>
@@ -228,17 +244,85 @@ impl GetWebIdentityTokenFluentBuilder {
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
     ///
     /// <p>An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom claims to the JWT and can be used by the downstream service for authorization decisions.</p>
+    /// <p>You can't specify <code>Tags</code> if you set <code>TokenType</code> to <code>JWT_SVID</code>.</p>
     pub fn tags(mut self, input: crate::types::Tag) -> Self {
         self.inner = self.inner.tags(input);
         self
     }
     /// <p>An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom claims to the JWT and can be used by the downstream service for authorization decisions.</p>
+    /// <p>You can't specify <code>Tags</code> if you set <code>TokenType</code> to <code>JWT_SVID</code>.</p>
     pub fn set_tags(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>) -> Self {
         self.inner = self.inner.set_tags(input);
         self
     }
     /// <p>An optional list of tags to include in the JSON Web Token (JWT). These tags are added as custom claims to the JWT and can be used by the downstream service for authorization decisions.</p>
+    /// <p>You can't specify <code>Tags</code> if you set <code>TokenType</code> to <code>JWT_SVID</code>.</p>
     pub fn get_tags(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         self.inner.get_tags()
+    }
+    /// <p>The type of token to return. Valid values are <code>AWSIdentity</code> and <code>JWT_SVID</code>. If you don't specify a value, Amazon Web Services STS uses <code>AWSIdentity</code>. Each value returns the following type of token:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSIdentity
+    /// </dt>
+    /// <dd>
+    /// <p>A JSON Web Token (JWT) that represents the calling Amazon Web Services identity. You can verify it with the keys at the issuer's JSON Web Key Set (JWKS) endpoint.</p>
+    /// </dd>
+    /// <dt>
+    /// JWT_SVID
+    /// </dt>
+    /// <dd>
+    /// <p>A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the <code>sub</code> claim to the SPIFFE ID of the workload and the <code>iss</code> claim from the workload identity provider. You can't set either value in the request. You can verify a JWT-SVID through OIDC discovery from its <code>iss</code> claim, or with the trust bundle that <code>GetTrustBundles</code> returns.</p>
+    /// <p>With <code>JWT_SVID</code>, you must specify exactly one audience, and you can't specify <code>Tags</code>.</p>
+    /// </dd>
+    /// </dl>
+    /// <p><code>TokenType</code> is mutually exclusive with <code>SubjectMode</code> and <code>Scope</code>. If you specify <code>TokenType</code>, with either value, and also specify <code>SubjectMode</code> or <code>Scope</code>, Amazon Web Services STS rejects the request with a validation error.</p>
+    /// <p>You can use the <code>sts:TokenType</code> condition key in a policy to control which token types a principal can request.</p>
+    pub fn token_type(mut self, input: crate::types::WebIdentityTokenTypeType) -> Self {
+        self.inner = self.inner.token_type(input);
+        self
+    }
+    /// <p>The type of token to return. Valid values are <code>AWSIdentity</code> and <code>JWT_SVID</code>. If you don't specify a value, Amazon Web Services STS uses <code>AWSIdentity</code>. Each value returns the following type of token:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSIdentity
+    /// </dt>
+    /// <dd>
+    /// <p>A JSON Web Token (JWT) that represents the calling Amazon Web Services identity. You can verify it with the keys at the issuer's JSON Web Key Set (JWKS) endpoint.</p>
+    /// </dd>
+    /// <dt>
+    /// JWT_SVID
+    /// </dt>
+    /// <dd>
+    /// <p>A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the <code>sub</code> claim to the SPIFFE ID of the workload and the <code>iss</code> claim from the workload identity provider. You can't set either value in the request. You can verify a JWT-SVID through OIDC discovery from its <code>iss</code> claim, or with the trust bundle that <code>GetTrustBundles</code> returns.</p>
+    /// <p>With <code>JWT_SVID</code>, you must specify exactly one audience, and you can't specify <code>Tags</code>.</p>
+    /// </dd>
+    /// </dl>
+    /// <p><code>TokenType</code> is mutually exclusive with <code>SubjectMode</code> and <code>Scope</code>. If you specify <code>TokenType</code>, with either value, and also specify <code>SubjectMode</code> or <code>Scope</code>, Amazon Web Services STS rejects the request with a validation error.</p>
+    /// <p>You can use the <code>sts:TokenType</code> condition key in a policy to control which token types a principal can request.</p>
+    pub fn set_token_type(mut self, input: ::std::option::Option<crate::types::WebIdentityTokenTypeType>) -> Self {
+        self.inner = self.inner.set_token_type(input);
+        self
+    }
+    /// <p>The type of token to return. Valid values are <code>AWSIdentity</code> and <code>JWT_SVID</code>. If you don't specify a value, Amazon Web Services STS uses <code>AWSIdentity</code>. Each value returns the following type of token:</p>
+    /// <dl>
+    /// <dt>
+    /// AWSIdentity
+    /// </dt>
+    /// <dd>
+    /// <p>A JSON Web Token (JWT) that represents the calling Amazon Web Services identity. You can verify it with the keys at the issuer's JSON Web Key Set (JWKS) endpoint.</p>
+    /// </dd>
+    /// <dt>
+    /// JWT_SVID
+    /// </dt>
+    /// <dd>
+    /// <p>A JWT SPIFFE Verifiable Identity Document (JWT-SVID) for the workload identity of the calling session. You can request a JWT-SVID only with temporary credentials for a role session that has a workload identity, and the workload identity provider must use the SPIFFE naming scheme. Amazon Web Services STS sets the <code>sub</code> claim to the SPIFFE ID of the workload and the <code>iss</code> claim from the workload identity provider. You can't set either value in the request. You can verify a JWT-SVID through OIDC discovery from its <code>iss</code> claim, or with the trust bundle that <code>GetTrustBundles</code> returns.</p>
+    /// <p>With <code>JWT_SVID</code>, you must specify exactly one audience, and you can't specify <code>Tags</code>.</p>
+    /// </dd>
+    /// </dl>
+    /// <p><code>TokenType</code> is mutually exclusive with <code>SubjectMode</code> and <code>Scope</code>. If you specify <code>TokenType</code>, with either value, and also specify <code>SubjectMode</code> or <code>Scope</code>, Amazon Web Services STS rejects the request with a validation error.</p>
+    /// <p>You can use the <code>sts:TokenType</code> condition key in a policy to control which token types a principal can request.</p>
+    pub fn get_token_type(&self) -> &::std::option::Option<crate::types::WebIdentityTokenTypeType> {
+        self.inner.get_token_type()
     }
 }

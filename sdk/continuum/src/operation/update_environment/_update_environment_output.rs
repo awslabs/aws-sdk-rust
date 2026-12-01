@@ -18,7 +18,7 @@ pub struct UpdateEnvironmentOutput {
     pub status_updated_at: ::aws_smithy_types::DateTime,
     /// The timestamp when the environment was created. Uses the existing GetEnvironment/ListEnvironments ISO-8601 wire format for this field.
     pub created_at: ::aws_smithy_types::DateTime,
-    /// Type-specific state, including Collector details and the latest scan. Read source and operating-policy settings through GetEnvironment.
+    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
     pub configuration: ::std::option::Option<crate::types::EnvironmentConfigurationDetails>,
     _request_id: Option<String>,
 }
@@ -54,7 +54,7 @@ impl UpdateEnvironmentOutput {
     pub fn created_at(&self) -> &::aws_smithy_types::DateTime {
         &self.created_at
     }
-    /// Type-specific state, including Collector details and the latest scan. Read source and operating-policy settings through GetEnvironment.
+    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
     pub fn configuration(&self) -> ::std::option::Option<&crate::types::EnvironmentConfigurationDetails> {
         self.configuration.as_ref()
     }
@@ -190,18 +190,18 @@ impl UpdateEnvironmentOutputBuilder {
     pub fn get_created_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.created_at
     }
-    /// Type-specific state, including Collector details and the latest scan. Read source and operating-policy settings through GetEnvironment.
+    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
     /// This field is required.
     pub fn configuration(mut self, input: crate::types::EnvironmentConfigurationDetails) -> Self {
         self.configuration = ::std::option::Option::Some(input);
         self
     }
-    /// Type-specific state, including Collector details and the latest scan. Read source and operating-policy settings through GetEnvironment.
+    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
     pub fn set_configuration(mut self, input: ::std::option::Option<crate::types::EnvironmentConfigurationDetails>) -> Self {
         self.configuration = input;
         self
     }
-    /// Type-specific state, including Collector details and the latest scan. Read source and operating-policy settings through GetEnvironment.
+    /// Type-specific state, including Collector details, the latest scan, and the pentest configuration. Read source and operating-policy settings through GetEnvironment.
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::EnvironmentConfigurationDetails> {
         &self.configuration
     }

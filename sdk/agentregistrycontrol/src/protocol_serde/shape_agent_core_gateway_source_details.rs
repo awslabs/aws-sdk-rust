@@ -21,6 +21,9 @@ pub fn ser_agent_core_gateway_source_details(
         crate::protocol_serde::shape_workload_identity_details::ser_workload_identity_details(&mut object_6, var_5)?;
         object_6.finish();
     }
+    if let Some(var_7) = &input.workload_identity_template_arn {
+        object.key("workloadIdentityTemplateArn").string(var_7.as_str());
+    }
     Ok(())
 }
 
@@ -68,6 +71,13 @@ where
                         "workloadIdentityDetails" => {
                             builder = builder.set_workload_identity_details(
                                 crate::protocol_serde::shape_workload_identity_details::de_workload_identity_details(tokens, _value, depth + 1)?,
+                            );
+                        }
+                        "workloadIdentityTemplateArn" => {
+                            builder = builder.set_workload_identity_template_arn(
+                                ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                    .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                    .transpose()?,
                             );
                         }
                         _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,

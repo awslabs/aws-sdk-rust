@@ -21,7 +21,7 @@ pub struct CostCategoryReference {
     pub values: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The default value for the cost category.</p>
     pub default_value: ::std::option::Option<::std::string::String>,
-    /// <p>The resource types supported by a specific cost category.</p>
+    /// <p>The resource types supported by a specific cost category. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.</p>
     pub supported_resource_types: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl CostCategoryReference {
@@ -61,7 +61,7 @@ impl CostCategoryReference {
     pub fn default_value(&self) -> ::std::option::Option<&str> {
         self.default_value.as_deref()
     }
-    /// <p>The resource types supported by a specific cost category.</p>
+    /// <p>The resource types supported by a specific cost category. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.supported_resource_types.is_none()`.
     pub fn supported_resource_types(&self) -> &[::std::string::String] {
@@ -218,19 +218,19 @@ impl CostCategoryReferenceBuilder {
     ///
     /// To override the contents of this collection use [`set_supported_resource_types`](Self::set_supported_resource_types).
     ///
-    /// <p>The resource types supported by a specific cost category.</p>
+    /// <p>The resource types supported by a specific cost category. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.</p>
     pub fn supported_resource_types(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut v = self.supported_resource_types.unwrap_or_default();
         v.push(input.into());
         self.supported_resource_types = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The resource types supported by a specific cost category.</p>
+    /// <p>The resource types supported by a specific cost category. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.</p>
     pub fn set_supported_resource_types(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.supported_resource_types = input;
         self
     }
-    /// <p>The resource types supported by a specific cost category.</p>
+    /// <p>The resource types supported by a specific cost category. The valid values are <code>billing:rispgroupsharing</code>, <code>billing:billingview</code>, <code>billing:creditsharing</code>, <code>billing:benefitlevelsharing</code>, and <code>billing:benefitgroupsharing</code>.</p>
     pub fn get_supported_resource_types(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.supported_resource_types
     }

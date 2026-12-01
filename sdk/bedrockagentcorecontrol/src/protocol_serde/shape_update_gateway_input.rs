@@ -72,5 +72,8 @@ pub fn ser_update_gateway_input_input(
         crate::protocol_serde::shape_waf_configuration::ser_waf_configuration(&mut object_23, var_22)?;
         object_23.finish();
     }
+    if let Some(var_24) = &input.workload_identity_template_arn {
+        object.key("workloadIdentityTemplateArn").string(var_24.as_str());
+    }
     Ok(())
 }

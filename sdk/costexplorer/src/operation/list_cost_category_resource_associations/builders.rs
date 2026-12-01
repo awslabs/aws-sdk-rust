@@ -22,7 +22,25 @@ impl crate::operation::list_cost_category_resource_associations::builders::ListC
 }
 /// Fluent builder constructing a request to `ListCostCategoryResourceAssociations`.
 ///
-/// <p>Returns resource associations of all cost categories defined in the account. You have the option to use <code>CostCategoryArn</code> to get the association for a specific cost category. <code>ListCostCategoryResourceAssociations</code> supports pagination. The request can have a <code>MaxResults</code> range up to 100.</p>
+/// <p>Returns resource associations of all cost categories defined in the account. You have the option to use <code>CostCategoryArn</code> to get the association for a specific cost category. For benefit level sharing, the resource ARN is <code>arn:aws:billing::<accountid>
+/// :benefitlevelsharing/
+/// <ri|sp>
+/// /
+/// <benefitid>
+/// /
+/// <prioritized|restricted></prioritized|restricted>
+/// </benefitid>
+/// </ri|sp>
+/// </accountid></code> or <code>arn:aws:billing::<payeraccountid>
+/// :benefitlevelsharing/credit/
+/// <creditid></creditid>
+/// </payeraccountid></code>. For a Reserved Instance, <code><accountid></accountid></code> is the management account. For a Savings Plan, it's the account that owns the Savings Plan. For benefit group sharing, the resource ARN is <code>arn:aws:billing::<payeraccountid>
+/// :benefitgroupsharing/
+/// <risp|credit>
+/// /
+/// <payeraccountid></payeraccountid>
+/// </risp|credit>
+/// </payeraccountid></code>. <code>ListCostCategoryResourceAssociations</code> supports pagination. The request can have a <code>MaxResults</code> range up to 100.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListCostCategoryResourceAssociationsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

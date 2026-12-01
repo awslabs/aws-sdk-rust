@@ -303,6 +303,12 @@ pub use crate::types::_payment_manager_summary::PaymentManagerSummaryBuilder;
 
 pub use crate::types::_policy_engine::PolicyEngineBuilder;
 
+pub use crate::types::_create_policy_information_provider_configuration::CreatePolicyInformationProviderConfigurationBuilder;
+
+pub use crate::types::_policy_information_provider_configuration::PolicyInformationProviderConfigurationBuilder;
+
+pub use crate::types::_updated_policy_information_provider_configuration::UpdatedPolicyInformationProviderConfigurationBuilder;
+
 pub use crate::types::_policy_engine_summary::PolicyEngineSummaryBuilder;
 
 pub use crate::types::_policy_generation::PolicyGenerationBuilder;
@@ -461,6 +467,8 @@ pub use crate::types::_delete_memory_strategy_input::DeleteMemoryStrategyInputBu
 
 pub use crate::types::_filter::FilterBuilder;
 
+pub use crate::types::_update_policy_information_provider_configuration::UpdatePolicyInformationProviderConfigurationBuilder;
+
 pub use crate::types::_server_definition::ServerDefinitionBuilder;
 
 pub use crate::types::_tools_definition::ToolsDefinitionBuilder;
@@ -531,6 +539,8 @@ pub use crate::types::_gateway_api_key_credential_provider::GatewayApiKeyCredent
 
 pub use crate::types::_iam_credential_provider::IamCredentialProviderBuilder;
 
+pub use crate::types::_svid_credential_provider::SvidCredentialProviderBuilder;
+
 pub use crate::types::_harness_remote_mcp_config::HarnessRemoteMcpConfigBuilder;
 
 pub use crate::types::_harness_agent_core_browser_config::HarnessAgentCoreBrowserConfigBuilder;
@@ -554,6 +564,14 @@ pub use crate::types::_kinesis_resource::KinesisResourceBuilder;
 pub use crate::types::_strategy_configuration::StrategyConfigurationBuilder;
 
 pub use crate::types::_modify_strategy_configuration::ModifyStrategyConfigurationBuilder;
+
+pub use crate::types::_policy_information_provider_api_key_credential_provider::PolicyInformationProviderApiKeyCredentialProviderBuilder;
+
+pub use crate::types::_policy_information_provider_iam_credentials::PolicyInformationProviderIamCredentialsBuilder;
+
+pub use crate::types::_policy_information_provider_capability::PolicyInformationProviderCapabilityBuilder;
+
+pub use crate::types::_updated_policy_information_provider_url::UpdatedPolicyInformationProviderUrlBuilder;
 
 pub use crate::types::_finding::FindingBuilder;
 
@@ -617,6 +635,8 @@ pub use crate::types::_self_managed_configuration::SelfManagedConfigurationBuild
 
 pub use crate::types::_modify_self_managed_configuration::ModifySelfManagedConfigurationBuilder;
 
+pub use crate::types::_policy_information_provider_parameter_type::PolicyInformationProviderParameterTypeBuilder;
+
 pub use crate::types::_updated_server_definition::UpdatedServerDefinitionBuilder;
 
 pub use crate::types::_updated_tools_definition::UpdatedToolsDefinitionBuilder;
@@ -676,6 +696,8 @@ pub use crate::types::_episodic_reflection_configuration::EpisodicReflectionConf
 pub use crate::types::_invocation_configuration::InvocationConfigurationBuilder;
 
 pub use crate::types::_modify_invocation_configuration_input::ModifyInvocationConfigurationInputBuilder;
+
+pub use crate::types::_policy_information_provider_method::PolicyInformationProviderMethodBuilder;
 
 pub use crate::types::_registry_record_o_auth_credential_provider::RegistryRecordOAuthCredentialProviderBuilder;
 

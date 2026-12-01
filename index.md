@@ -22,6 +22,7 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Application Cost Profiler | [aws-sdk-applicationcostprofiler](https://crates.io/crates/aws-sdk-applicationcostprofiler) ([docs](https://docs.rs/aws-sdk-applicationcostprofiler)) |
 | AWS Application Discovery Service | [aws-sdk-applicationdiscovery](https://crates.io/crates/aws-sdk-applicationdiscovery) ([docs](https://docs.rs/aws-sdk-applicationdiscovery)) |
 | AWS Artifact | [aws-sdk-artifact](https://crates.io/crates/aws-sdk-artifact) ([docs](https://docs.rs/aws-sdk-artifact)) |
+| AWS Assurance | [aws-sdk-assurance](https://crates.io/crates/aws-sdk-assurance) ([docs](https://docs.rs/aws-sdk-assurance)) |
 | AWS Audit Manager | [aws-sdk-auditmanager](https://crates.io/crates/aws-sdk-auditmanager) ([docs](https://docs.rs/aws-sdk-auditmanager)) |
 | AWS Auto Scaling Plans | [aws-sdk-autoscalingplans](https://crates.io/crates/aws-sdk-autoscalingplans) ([docs](https://docs.rs/aws-sdk-autoscalingplans)) |
 | AWS B2B Data Interchange | [aws-sdk-b2bi](https://crates.io/crates/aws-sdk-b2bi) ([docs](https://docs.rs/aws-sdk-b2bi)) |
@@ -59,6 +60,7 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | AWS Comprehend Medical | [aws-sdk-comprehendmedical](https://crates.io/crates/aws-sdk-comprehendmedical) ([docs](https://docs.rs/aws-sdk-comprehendmedical)) |
 | AWS Compute Optimizer | [aws-sdk-computeoptimizer](https://crates.io/crates/aws-sdk-computeoptimizer) ([docs](https://docs.rs/aws-sdk-computeoptimizer)) |
 | AWS Config | [aws-sdk-config](https://crates.io/crates/aws-sdk-config) ([docs](https://docs.rs/aws-sdk-config)) |
+| AWS Context | [aws-sdk-context](https://crates.io/crates/aws-sdk-context) ([docs](https://docs.rs/aws-sdk-context)) |
 | AWS Continuum | [aws-sdk-continuum](https://crates.io/crates/aws-sdk-continuum) ([docs](https://docs.rs/aws-sdk-continuum)) |
 | AWS Control Catalog | [aws-sdk-controlcatalog](https://crates.io/crates/aws-sdk-controlcatalog) ([docs](https://docs.rs/aws-sdk-controlcatalog)) |
 | AWS Control Tower | [aws-sdk-controltower](https://crates.io/crates/aws-sdk-controltower) ([docs](https://docs.rs/aws-sdk-controltower)) |
