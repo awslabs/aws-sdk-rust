@@ -10,10 +10,20 @@ pub struct NetworkRoute {
     pub destinations: ::std::option::Option<::std::vec::Vec<crate::types::NetworkRouteDestination>>,
     /// <p>The ID of the prefix list.</p>
     pub prefix_list_id: ::std::option::Option<::std::string::String>,
-    /// <p>The route state. The possible values are <code>active</code> and <code>blackhole</code>.</p>
+    /// <p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p>
+    /// <p><code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
     pub state: ::std::option::Option<crate::types::RouteState>,
     /// <p>The route type. The possible values are <code>PROPAGATED</code>, <code>STATIC</code>, and <code>SYSTEM</code>. A <code>SYSTEM</code> route is installed by the core network for the NAT CIDR block of an attachment's NAT rule.</p>
     pub r#type: ::std::option::Option<crate::types::RouteType>,
+    /// <p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    pub is_overlapping_route: bool,
+    /// <p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>ADDED</code> - The policy version adds the route.</p>
+    /// <p><code>REMOVED</code> - The policy version removes the route.</p>
+    /// <p><code>UPDATED</code> - The policy version changes the route.</p>
+    /// <p><code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+    pub dry_run_change_state: ::std::option::Option<crate::types::DryRunChangeState>,
 }
 impl NetworkRoute {
     /// <p>A unique identifier for the route, such as a CIDR block.</p>
@@ -30,13 +40,27 @@ impl NetworkRoute {
     pub fn prefix_list_id(&self) -> ::std::option::Option<&str> {
         self.prefix_list_id.as_deref()
     }
-    /// <p>The route state. The possible values are <code>active</code> and <code>blackhole</code>.</p>
+    /// <p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p>
+    /// <p><code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
     pub fn state(&self) -> ::std::option::Option<&crate::types::RouteState> {
         self.state.as_ref()
     }
     /// <p>The route type. The possible values are <code>PROPAGATED</code>, <code>STATIC</code>, and <code>SYSTEM</code>. A <code>SYSTEM</code> route is installed by the core network for the NAT CIDR block of an attachment's NAT rule.</p>
     pub fn r#type(&self) -> ::std::option::Option<&crate::types::RouteType> {
         self.r#type.as_ref()
+    }
+    /// <p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    pub fn is_overlapping_route(&self) -> bool {
+        self.is_overlapping_route
+    }
+    /// <p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>ADDED</code> - The policy version adds the route.</p>
+    /// <p><code>REMOVED</code> - The policy version removes the route.</p>
+    /// <p><code>UPDATED</code> - The policy version changes the route.</p>
+    /// <p><code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+    pub fn dry_run_change_state(&self) -> ::std::option::Option<&crate::types::DryRunChangeState> {
+        self.dry_run_change_state.as_ref()
     }
 }
 impl NetworkRoute {
@@ -55,6 +79,8 @@ pub struct NetworkRouteBuilder {
     pub(crate) prefix_list_id: ::std::option::Option<::std::string::String>,
     pub(crate) state: ::std::option::Option<crate::types::RouteState>,
     pub(crate) r#type: ::std::option::Option<crate::types::RouteType>,
+    pub(crate) is_overlapping_route: ::std::option::Option<bool>,
+    pub(crate) dry_run_change_state: ::std::option::Option<crate::types::DryRunChangeState>,
 }
 impl NetworkRouteBuilder {
     /// <p>A unique identifier for the route, such as a CIDR block.</p>
@@ -105,17 +131,20 @@ impl NetworkRouteBuilder {
     pub fn get_prefix_list_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.prefix_list_id
     }
-    /// <p>The route state. The possible values are <code>active</code> and <code>blackhole</code>.</p>
+    /// <p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p>
+    /// <p><code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
     pub fn state(mut self, input: crate::types::RouteState) -> Self {
         self.state = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The route state. The possible values are <code>active</code> and <code>blackhole</code>.</p>
+    /// <p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p>
+    /// <p><code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
     pub fn set_state(mut self, input: ::std::option::Option<crate::types::RouteState>) -> Self {
         self.state = input;
         self
     }
-    /// <p>The route state. The possible values are <code>active</code> and <code>blackhole</code>.</p>
+    /// <p>The route state. The possible values are <code>ACTIVE</code>, <code>BLACKHOLE</code>, and <code>PENDING_DEPLOYMENT</code>.</p>
+    /// <p><code>PENDING_DEPLOYMENT</code> - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
     pub fn get_state(&self) -> &::std::option::Option<crate::types::RouteState> {
         &self.state
     }
@@ -133,6 +162,49 @@ impl NetworkRouteBuilder {
     pub fn get_type(&self) -> &::std::option::Option<crate::types::RouteType> {
         &self.r#type
     }
+    /// <p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    pub fn is_overlapping_route(mut self, input: bool) -> Self {
+        self.is_overlapping_route = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    pub fn set_is_overlapping_route(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.is_overlapping_route = input;
+        self
+    }
+    /// <p>Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    pub fn get_is_overlapping_route(&self) -> &::std::option::Option<bool> {
+        &self.is_overlapping_route
+    }
+    /// <p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>ADDED</code> - The policy version adds the route.</p>
+    /// <p><code>REMOVED</code> - The policy version removes the route.</p>
+    /// <p><code>UPDATED</code> - The policy version changes the route.</p>
+    /// <p><code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+    pub fn dry_run_change_state(mut self, input: crate::types::DryRunChangeState) -> Self {
+        self.dry_run_change_state = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>ADDED</code> - The policy version adds the route.</p>
+    /// <p><code>REMOVED</code> - The policy version removes the route.</p>
+    /// <p><code>UPDATED</code> - The policy version changes the route.</p>
+    /// <p><code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+    pub fn set_dry_run_change_state(mut self, input: ::std::option::Option<crate::types::DryRunChangeState>) -> Self {
+        self.dry_run_change_state = input;
+        self
+    }
+    /// <p>How the route changes when the policy version is applied, compared to the current routes of the core network. Only <code>ListCoreNetworkDryRunRoutes</code> returns this value.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>ADDED</code> - The policy version adds the route.</p>
+    /// <p><code>REMOVED</code> - The policy version removes the route.</p>
+    /// <p><code>UPDATED</code> - The policy version changes the route.</p>
+    /// <p><code>NO_CHANGES</code> - The policy version doesn't change the route.</p>
+    pub fn get_dry_run_change_state(&self) -> &::std::option::Option<crate::types::DryRunChangeState> {
+        &self.dry_run_change_state
+    }
     /// Consumes the builder and constructs a [`NetworkRoute`](crate::types::NetworkRoute).
     pub fn build(self) -> crate::types::NetworkRoute {
         crate::types::NetworkRoute {
@@ -141,6 +213,8 @@ impl NetworkRouteBuilder {
             prefix_list_id: self.prefix_list_id,
             state: self.state,
             r#type: self.r#type,
+            is_overlapping_route: self.is_overlapping_route.unwrap_or_default(),
+            dry_run_change_state: self.dry_run_change_state,
         }
     }
 }

@@ -864,9 +864,9 @@ model_hash = 'bd515cc7ed6b6dda6636385d8ccfee2cbbd8d7a7b7aa381b678df115bfaa3015'
 
 [crates.aws-sdk-devopsagent]
 category = 'AwsSdk'
-version = '1.38.0'
-source_hash = '2947d14c81ac0c89a4ffa09758079e463f6b6d801e5ebb0e66e583a4d042341e'
-model_hash = '42e64d31a652abf050aca9c60bc5aff97143bd9bd672fe7769eb233ef27a120a'
+version = '1.39.0'
+source_hash = 'e50405562faffada06ec2453fa1422429b952f55b050771957c63148de1c9439'
+model_hash = '00d6ce273077c67420e83d4627c6615b0557036327d82353e072b43cc98449ef'
 
 [crates.aws-sdk-devopsguru]
 category = 'AwsSdk'
@@ -1800,9 +1800,9 @@ model_hash = '2b02eaa0ccec0a1c205b5be4bb8db29325ec50e89844edf3f2bc571e5cb1074d'
 
 [crates.aws-sdk-networkmanager]
 category = 'AwsSdk'
-version = '1.130.0'
-source_hash = '451cb466c1cd2cb89f5236308505b7bf0576e712d37f55103d56f5772ef18a0b'
-model_hash = 'e5538ad0865b1332c21f767b55c9ecc5f1e53fa1893970e7279249540eda27eb'
+version = '1.131.0'
+source_hash = '3b1c48ac5e993837bae03ae0d44943495b7a6519c714995e2ab7522c1b2193fe'
+model_hash = '9bfe62a4fedadf21ad58de29b11ca15d0f02c9e9d0166ea4f40f8f328024388a'
 
 [crates.aws-sdk-networkmonitor]
 category = 'AwsSdk'
@@ -2082,9 +2082,9 @@ model_hash = 'f2a183f35affa092118e2e043a3e8c98e0c5fb6f22f04a5eb96e83e598bfa26f'
 
 [crates.aws-sdk-rds]
 category = 'AwsSdk'
-version = '1.166.0'
-source_hash = '91991d3e24c0bed0e5434761fc35d8a594929b793dfb99da5664899a961be7fb'
-model_hash = '55385e63c217559603bd04bfc0dd3c7078a019c51cbf580caf49d1c0d9ed6586'
+version = '1.167.0'
+source_hash = 'd5454d0739817d134c025bea5568171d271216fcdd71de4bff26e1df999848be'
+model_hash = 'f991f5b30f90bc696d4f1ce590ddaec2f3891130a56ef51de1986ca961f38d77'
 
 [crates.aws-sdk-rdsdata]
 category = 'AwsSdk'
@@ -2927,21 +2927,7 @@ source_hash = '12e2e41f62441460cd4a4f3dc79f91c447f5cff271b9b7b7bb88fc10a553557d'
 category = 'AwsRuntime'
 version = '0.0.0'
 source_hash = 'ef970bc25f80a9f2bfab70d843a2347081aafabbe8592dada2badb22ee0ea6a8'
-
-[release]
-tag = 'release-2026-12-01.2'
-
 [release.crates]
-aws-sdk-acmpca = '1.132.0'
-aws-sdk-agentregistrycontrol = '1.25.0'
-aws-sdk-assurance = '1.0.0'
-aws-sdk-athena = '1.134.0'
-aws-sdk-bedrockagentcorecontrol = '1.108.0'
-aws-sdk-budgets = '1.135.0'
-aws-sdk-context = '1.0.0'
-aws-sdk-continuum = '1.7.0'
-aws-sdk-costexplorer = '1.144.0'
-aws-sdk-eks = '1.165.0'
-aws-sdk-iam = '1.141.0'
-aws-sdk-redshiftserverless = '1.135.0'
-aws-sdk-sts = '1.130.0'
+aws-sdk-devopsagent = '1.39.0'
+aws-sdk-networkmanager = '1.131.0'
+aws-sdk-rds = '1.167.0'

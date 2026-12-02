@@ -40,6 +40,16 @@ static VALIDATIONEXCEPTION_MEMBER_FIELDS: ::aws_smithy_schema::Schema<'static> =
     2,
 )
 .with_list_member(&VALIDATIONEXCEPTION_MEMBER_FIELDS_MEMBER);
+static VALIDATIONEXCEPTION_MEMBER_REASON_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.networkmanager#ValidationException$ReasonCode",
+        "com.amazonaws.networkmanager",
+        "ValidationException",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ReasonCode",
+    3,
+);
 static VALIDATIONEXCEPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.networkmanager#ValidationException",
@@ -51,6 +61,7 @@ static VALIDATIONEXCEPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &VALIDATIONEXCEPTION_MEMBER_MESSAGE,
         &VALIDATIONEXCEPTION_MEMBER_REASON,
         &VALIDATIONEXCEPTION_MEMBER_FIELDS,
+        &VALIDATIONEXCEPTION_MEMBER_REASON_CODE,
     ],
 );
 impl crate::types::error::ValidationException {
@@ -84,6 +95,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::error::Val
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.reason_code {
+            ser.write_string(&VALIDATIONEXCEPTION_MEMBER_REASON_CODE, val.as_str())?;
         }
         Ok(())
     }
@@ -124,6 +138,13 @@ impl crate::types::error::builders::ValidationExceptionBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.reason_code = Some(crate::types::ErrorReasonCode::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

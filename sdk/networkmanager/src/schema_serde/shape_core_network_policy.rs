@@ -91,6 +91,36 @@ static CORENETWORKPOLICY_MEMBER_POLICY_DOCUMENT: ::aws_smithy_schema::Schema<'st
     7,
 )
 .with_media_type("application/json");
+static CORENETWORKPOLICY_MEMBER_DRY_RUN_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.networkmanager#CoreNetworkPolicy$DryRunState",
+        "com.amazonaws.networkmanager",
+        "CoreNetworkPolicy",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "DryRunState",
+    8,
+);
+static CORENETWORKPOLICY_MEMBER_DRY_RUN_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.networkmanager#CoreNetworkPolicy$DryRunUpdatedAt",
+        "com.amazonaws.networkmanager",
+        "CoreNetworkPolicy",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "DryRunUpdatedAt",
+    9,
+);
+static CORENETWORKPOLICY_MEMBER_DRY_RUN_FAILURE_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.networkmanager#CoreNetworkPolicy$DryRunFailureReason",
+        "com.amazonaws.networkmanager",
+        "CoreNetworkPolicy",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "DryRunFailureReason",
+    10,
+);
 static CORENETWORKPOLICY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.networkmanager#CoreNetworkPolicy",
@@ -107,6 +137,9 @@ static CORENETWORKPOLICY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_sm
         &CORENETWORKPOLICY_MEMBER_CHANGE_SET_STATE,
         &CORENETWORKPOLICY_MEMBER_POLICY_ERRORS,
         &CORENETWORKPOLICY_MEMBER_POLICY_DOCUMENT,
+        &CORENETWORKPOLICY_MEMBER_DRY_RUN_STATE,
+        &CORENETWORKPOLICY_MEMBER_DRY_RUN_UPDATED_AT,
+        &CORENETWORKPOLICY_MEMBER_DRY_RUN_FAILURE_REASON,
     ],
 );
 impl crate::types::CoreNetworkPolicy {
@@ -154,6 +187,15 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CoreNetwor
         }
         if let Some(ref val) = self.policy_document {
             ser.write_string(&CORENETWORKPOLICY_MEMBER_POLICY_DOCUMENT, val)?;
+        }
+        if let Some(ref val) = self.dry_run_state {
+            ser.write_string(&CORENETWORKPOLICY_MEMBER_DRY_RUN_STATE, val.as_str())?;
+        }
+        if let Some(ref val) = self.dry_run_updated_at {
+            ser.write_timestamp(&CORENETWORKPOLICY_MEMBER_DRY_RUN_UPDATED_AT, val)?;
+        }
+        if let Some(ref val) = self.dry_run_failure_reason {
+            ser.write_string(&CORENETWORKPOLICY_MEMBER_DRY_RUN_FAILURE_REASON, val)?;
         }
         Ok(())
     }
@@ -233,6 +275,27 @@ impl crate::types::builders::CoreNetworkPolicyBuilder {
                         deser.read_null()?;
                     } else {
                         self.policy_document = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.dry_run_state = Some(crate::types::DryRunState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.dry_run_updated_at = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.dry_run_failure_reason = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

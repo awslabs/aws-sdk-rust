@@ -287,6 +287,14 @@ pub fn ser_modify_db_cluster_input_input_input(
     if let Some(var_105) = &input.db_subnet_group_name {
         scope_104.string(var_105);
     }
+    #[allow(unused_mut)]
+    let mut scope_106 = writer.prefix("DBClusterGroupUpgradeWave");
+    if let Some(var_107) = &input.db_cluster_group_upgrade_wave {
+        scope_106.number(
+            #[allow(clippy::useless_conversion)]
+            ::aws_smithy_types::Number::NegInt((*var_107).into()),
+        );
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

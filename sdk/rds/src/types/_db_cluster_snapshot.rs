@@ -27,6 +27,10 @@ pub struct DbClusterSnapshot {
     /// <p><code>copying</code></p></li>
     /// <li>
     /// <p><code>creating</code></p></li>
+    /// <li>
+    /// <p><code>deleted</code></p></li>
+    /// <li>
+    /// <p><code>failed</code></p></li>
     /// </ul>
     pub status: ::std::option::Option<::std::string::String>,
     /// <p>The port that the DB cluster was listening on at the time of the snapshot.</p>
@@ -84,6 +88,8 @@ pub struct DbClusterSnapshot {
     pub db_cluster_resource_id: ::std::option::Option<::std::string::String>,
     /// <p>Reserved for future use.</p>
     pub db_system_id: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies whether the DB cluster snapshot contains data groups that you created.</p>
+    pub custom_data_group_present: ::std::option::Option<bool>,
 }
 impl DbClusterSnapshot {
     /// <p>The list of Availability Zones (AZs) where instances in the DB cluster snapshot can be restored.</p>
@@ -124,6 +130,10 @@ impl DbClusterSnapshot {
     /// <p><code>copying</code></p></li>
     /// <li>
     /// <p><code>creating</code></p></li>
+    /// <li>
+    /// <p><code>deleted</code></p></li>
+    /// <li>
+    /// <p><code>failed</code></p></li>
     /// </ul>
     pub fn status(&self) -> ::std::option::Option<&str> {
         self.status.as_deref()
@@ -227,6 +237,10 @@ impl DbClusterSnapshot {
     pub fn db_system_id(&self) -> ::std::option::Option<&str> {
         self.db_system_id.as_deref()
     }
+    /// <p>Specifies whether the DB cluster snapshot contains data groups that you created.</p>
+    pub fn custom_data_group_present(&self) -> ::std::option::Option<bool> {
+        self.custom_data_group_present
+    }
 }
 impl DbClusterSnapshot {
     /// Creates a new builder-style object to manufacture [`DbClusterSnapshot`](crate::types::DbClusterSnapshot).
@@ -268,6 +282,7 @@ pub struct DbClusterSnapshotBuilder {
     pub(crate) storage_throughput: ::std::option::Option<i32>,
     pub(crate) db_cluster_resource_id: ::std::option::Option<::std::string::String>,
     pub(crate) db_system_id: ::std::option::Option<::std::string::String>,
+    pub(crate) custom_data_group_present: ::std::option::Option<bool>,
 }
 impl DbClusterSnapshotBuilder {
     /// Appends an item to `availability_zones`.
@@ -382,6 +397,10 @@ impl DbClusterSnapshotBuilder {
     /// <p><code>copying</code></p></li>
     /// <li>
     /// <p><code>creating</code></p></li>
+    /// <li>
+    /// <p><code>deleted</code></p></li>
+    /// <li>
+    /// <p><code>failed</code></p></li>
     /// </ul>
     pub fn status(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.status = ::std::option::Option::Some(input.into());
@@ -395,6 +414,10 @@ impl DbClusterSnapshotBuilder {
     /// <p><code>copying</code></p></li>
     /// <li>
     /// <p><code>creating</code></p></li>
+    /// <li>
+    /// <p><code>deleted</code></p></li>
+    /// <li>
+    /// <p><code>failed</code></p></li>
     /// </ul>
     pub fn set_status(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.status = input;
@@ -408,6 +431,10 @@ impl DbClusterSnapshotBuilder {
     /// <p><code>copying</code></p></li>
     /// <li>
     /// <p><code>creating</code></p></li>
+    /// <li>
+    /// <p><code>deleted</code></p></li>
+    /// <li>
+    /// <p><code>failed</code></p></li>
     /// </ul>
     pub fn get_status(&self) -> &::std::option::Option<::std::string::String> {
         &self.status
@@ -751,6 +778,20 @@ impl DbClusterSnapshotBuilder {
     pub fn get_db_system_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.db_system_id
     }
+    /// <p>Specifies whether the DB cluster snapshot contains data groups that you created.</p>
+    pub fn custom_data_group_present(mut self, input: bool) -> Self {
+        self.custom_data_group_present = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the DB cluster snapshot contains data groups that you created.</p>
+    pub fn set_custom_data_group_present(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.custom_data_group_present = input;
+        self
+    }
+    /// <p>Specifies whether the DB cluster snapshot contains data groups that you created.</p>
+    pub fn get_custom_data_group_present(&self) -> &::std::option::Option<bool> {
+        &self.custom_data_group_present
+    }
     /// Consumes the builder and constructs a [`DbClusterSnapshot`](crate::types::DbClusterSnapshot).
     pub fn build(self) -> crate::types::DbClusterSnapshot {
         crate::types::DbClusterSnapshot {
@@ -783,6 +824,7 @@ impl DbClusterSnapshotBuilder {
             storage_throughput: self.storage_throughput,
             db_cluster_resource_id: self.db_cluster_resource_id,
             db_system_id: self.db_system_id,
+            custom_data_group_present: self.custom_data_group_present,
         }
     }
 }

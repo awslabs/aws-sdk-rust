@@ -563,14 +563,44 @@ pub fn de_delete_custom_db_engine_version(
                 builder = builder.set_supports_integrations(var_36);
             }
             ,
-            s if s.matches("ServerlessV2FeaturesSupport") /* ServerlessV2FeaturesSupport com.amazonaws.rds.synthetic#DeleteCustomDBEngineVersionOutput$ServerlessV2FeaturesSupport */ =>  {
+            s if s.matches("SupportsDataGroups") /* SupportsDataGroups com.amazonaws.rds.synthetic#DeleteCustomDBEngineVersionOutput$SupportsDataGroups */ =>  {
                 let var_37 =
+                    Some(
+                         {
+                            <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (boolean: `com.amazonaws.rds#BooleanOptional`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_supports_data_groups(var_37);
+            }
+            ,
+            s if s.matches("ServerlessV2FeaturesSupport") /* ServerlessV2FeaturesSupport com.amazonaws.rds.synthetic#DeleteCustomDBEngineVersionOutput$ServerlessV2FeaturesSupport */ =>  {
+                let var_38 =
                     Some(
                         crate::protocol_serde::shape_serverless_v2_features_support::de_serverless_v2_features_support(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_serverless_v2_features_support(var_37);
+                builder = builder.set_serverless_v2_features_support(var_38);
+            }
+            ,
+            s if s.matches("SupportsDBClusterGroup") /* SupportsDBClusterGroup com.amazonaws.rds.synthetic#DeleteCustomDBEngineVersionOutput$SupportsDBClusterGroup */ =>  {
+                let var_39 =
+                    Some(
+                         {
+                            <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (boolean: `com.amazonaws.rds#BooleanOptional`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_supports_db_cluster_group(var_39);
             }
             ,
             _ => {}

@@ -10,6 +10,8 @@ pub struct ValidationException {
     pub reason: ::std::option::Option<crate::types::ValidationExceptionReason>,
     /// <p>The fields that caused the error, if applicable.</p>
     pub fields: ::std::option::Option<::std::vec::Vec<crate::types::ValidationExceptionField>>,
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub reason_code: ::std::option::Option<crate::types::ErrorReasonCode>,
     pub(crate) meta: ::aws_smithy_types::error::ErrorMetadata,
 }
 impl ValidationException {
@@ -22,6 +24,10 @@ impl ValidationException {
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.fields.is_none()`.
     pub fn fields(&self) -> &[crate::types::ValidationExceptionField] {
         self.fields.as_deref().unwrap_or_default()
+    }
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub fn reason_code(&self) -> ::std::option::Option<&crate::types::ErrorReasonCode> {
+        self.reason_code.as_ref()
     }
 }
 impl ValidationException {
@@ -65,6 +71,7 @@ pub struct ValidationExceptionBuilder {
     pub(crate) message: ::std::option::Option<::std::string::String>,
     pub(crate) reason: ::std::option::Option<crate::types::ValidationExceptionReason>,
     pub(crate) fields: ::std::option::Option<::std::vec::Vec<crate::types::ValidationExceptionField>>,
+    pub(crate) reason_code: ::std::option::Option<crate::types::ErrorReasonCode>,
     meta: std::option::Option<::aws_smithy_types::error::ErrorMetadata>,
 }
 impl ValidationExceptionBuilder {
@@ -117,6 +124,20 @@ impl ValidationExceptionBuilder {
     pub fn get_fields(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ValidationExceptionField>> {
         &self.fields
     }
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub fn reason_code(mut self, input: crate::types::ErrorReasonCode) -> Self {
+        self.reason_code = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub fn set_reason_code(mut self, input: ::std::option::Option<crate::types::ErrorReasonCode>) -> Self {
+        self.reason_code = input;
+        self
+    }
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub fn get_reason_code(&self) -> &::std::option::Option<crate::types::ErrorReasonCode> {
+        &self.reason_code
+    }
     /// Sets error metadata
     pub fn meta(mut self, meta: ::aws_smithy_types::error::ErrorMetadata) -> Self {
         self.meta = Some(meta);
@@ -141,6 +162,7 @@ impl ValidationExceptionBuilder {
             })?,
             reason: self.reason,
             fields: self.fields,
+            reason_code: self.reason_code,
             meta: self.meta.unwrap_or_default(),
         })
     }

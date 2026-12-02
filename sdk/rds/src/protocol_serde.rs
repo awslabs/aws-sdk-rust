@@ -23,6 +23,10 @@ pub fn parse_http_error_metadata(
     crate::rest_xml_wrapped_errors::parse_error_metadata(response_body)
 }
 
+pub(crate) mod shape_add_db_cluster_to_db_cluster_group;
+
+pub(crate) mod shape_add_db_cluster_to_db_cluster_group_input;
+
 pub(crate) mod shape_add_role_to_db_cluster;
 
 pub(crate) mod shape_add_role_to_db_cluster_input;
@@ -83,9 +87,17 @@ pub(crate) mod shape_create_blue_green_deployment;
 
 pub(crate) mod shape_create_blue_green_deployment_input;
 
+pub(crate) mod shape_create_branch;
+
+pub(crate) mod shape_create_branch_input;
+
 pub(crate) mod shape_create_custom_db_engine_version;
 
 pub(crate) mod shape_create_custom_db_engine_version_input;
+
+pub(crate) mod shape_create_data_group;
+
+pub(crate) mod shape_create_data_group_input;
 
 pub(crate) mod shape_create_db_capacity_reservation;
 
@@ -96,6 +108,14 @@ pub(crate) mod shape_create_db_cluster;
 pub(crate) mod shape_create_db_cluster_endpoint;
 
 pub(crate) mod shape_create_db_cluster_endpoint_input;
+
+pub(crate) mod shape_create_db_cluster_group;
+
+pub(crate) mod shape_create_db_cluster_group_input;
+
+pub(crate) mod shape_create_db_cluster_group_snapshot;
+
+pub(crate) mod shape_create_db_cluster_group_snapshot_input;
 
 pub(crate) mod shape_create_db_cluster_input;
 
@@ -167,9 +187,17 @@ pub(crate) mod shape_delete_blue_green_deployment;
 
 pub(crate) mod shape_delete_blue_green_deployment_input;
 
+pub(crate) mod shape_delete_branch;
+
+pub(crate) mod shape_delete_branch_input;
+
 pub(crate) mod shape_delete_custom_db_engine_version;
 
 pub(crate) mod shape_delete_custom_db_engine_version_input;
+
+pub(crate) mod shape_delete_data_group;
+
+pub(crate) mod shape_delete_data_group_input;
 
 pub(crate) mod shape_delete_db_cluster;
 
@@ -180,6 +208,18 @@ pub(crate) mod shape_delete_db_cluster_automated_backup_input;
 pub(crate) mod shape_delete_db_cluster_endpoint;
 
 pub(crate) mod shape_delete_db_cluster_endpoint_input;
+
+pub(crate) mod shape_delete_db_cluster_group;
+
+pub(crate) mod shape_delete_db_cluster_group_automated_backup;
+
+pub(crate) mod shape_delete_db_cluster_group_automated_backup_input;
+
+pub(crate) mod shape_delete_db_cluster_group_input;
+
+pub(crate) mod shape_delete_db_cluster_group_snapshot;
+
+pub(crate) mod shape_delete_db_cluster_group_snapshot_input;
 
 pub(crate) mod shape_delete_db_cluster_input;
 
@@ -259,9 +299,21 @@ pub(crate) mod shape_describe_blue_green_deployments;
 
 pub(crate) mod shape_describe_blue_green_deployments_input;
 
+pub(crate) mod shape_describe_branches;
+
+pub(crate) mod shape_describe_branches_input;
+
 pub(crate) mod shape_describe_certificates;
 
 pub(crate) mod shape_describe_certificates_input;
+
+pub(crate) mod shape_describe_data_group_restore_windows;
+
+pub(crate) mod shape_describe_data_group_restore_windows_input;
+
+pub(crate) mod shape_describe_data_groups;
+
+pub(crate) mod shape_describe_data_groups_input;
 
 pub(crate) mod shape_describe_db_capacity_reservations;
 
@@ -279,6 +331,22 @@ pub(crate) mod shape_describe_db_cluster_endpoints;
 
 pub(crate) mod shape_describe_db_cluster_endpoints_input;
 
+pub(crate) mod shape_describe_db_cluster_group_automated_backup_members;
+
+pub(crate) mod shape_describe_db_cluster_group_automated_backup_members_input;
+
+pub(crate) mod shape_describe_db_cluster_group_automated_backups;
+
+pub(crate) mod shape_describe_db_cluster_group_automated_backups_input;
+
+pub(crate) mod shape_describe_db_cluster_group_snapshots;
+
+pub(crate) mod shape_describe_db_cluster_group_snapshots_input;
+
+pub(crate) mod shape_describe_db_cluster_groups;
+
+pub(crate) mod shape_describe_db_cluster_groups_input;
+
 pub(crate) mod shape_describe_db_cluster_parameter_groups;
 
 pub(crate) mod shape_describe_db_cluster_parameter_groups_input;
@@ -290,6 +358,10 @@ pub(crate) mod shape_describe_db_cluster_parameters_input;
 pub(crate) mod shape_describe_db_cluster_snapshot_attributes;
 
 pub(crate) mod shape_describe_db_cluster_snapshot_attributes_input;
+
+pub(crate) mod shape_describe_db_cluster_snapshot_data_groups;
+
+pub(crate) mod shape_describe_db_cluster_snapshot_data_groups_input;
 
 pub(crate) mod shape_describe_db_cluster_snapshots;
 
@@ -483,6 +555,10 @@ pub(crate) mod shape_modify_custom_db_engine_version;
 
 pub(crate) mod shape_modify_custom_db_engine_version_input;
 
+pub(crate) mod shape_modify_data_group;
+
+pub(crate) mod shape_modify_data_group_input;
+
 pub(crate) mod shape_modify_db_capacity_reservation;
 
 pub(crate) mod shape_modify_db_capacity_reservation_input;
@@ -492,6 +568,10 @@ pub(crate) mod shape_modify_db_cluster;
 pub(crate) mod shape_modify_db_cluster_endpoint;
 
 pub(crate) mod shape_modify_db_cluster_endpoint_input;
+
+pub(crate) mod shape_modify_db_cluster_group;
+
+pub(crate) mod shape_modify_db_cluster_group_input;
 
 pub(crate) mod shape_modify_db_cluster_input;
 
@@ -563,6 +643,10 @@ pub(crate) mod shape_modify_tenant_database;
 
 pub(crate) mod shape_modify_tenant_database_input;
 
+pub(crate) mod shape_move_data_group;
+
+pub(crate) mod shape_move_data_group_input;
+
 pub(crate) mod shape_promote_read_replica;
 
 pub(crate) mod shape_promote_read_replica_db_cluster;
@@ -590,6 +674,10 @@ pub(crate) mod shape_reboot_db_shard_group_input;
 pub(crate) mod shape_register_db_proxy_targets;
 
 pub(crate) mod shape_register_db_proxy_targets_input;
+
+pub(crate) mod shape_remove_db_cluster_from_db_cluster_group;
+
+pub(crate) mod shape_remove_db_cluster_from_db_cluster_group_input;
 
 pub(crate) mod shape_remove_from_global_cluster;
 
@@ -627,6 +715,14 @@ pub(crate) mod shape_restore_db_cluster_from_snapshot;
 
 pub(crate) mod shape_restore_db_cluster_from_snapshot_input;
 
+pub(crate) mod shape_restore_db_cluster_group_from_snapshot;
+
+pub(crate) mod shape_restore_db_cluster_group_from_snapshot_input;
+
+pub(crate) mod shape_restore_db_cluster_group_to_point_in_time;
+
+pub(crate) mod shape_restore_db_cluster_group_to_point_in_time_input;
+
 pub(crate) mod shape_restore_db_cluster_to_point_in_time;
 
 pub(crate) mod shape_restore_db_cluster_to_point_in_time_input;
@@ -642,6 +738,10 @@ pub(crate) mod shape_restore_db_instance_from_s3_input;
 pub(crate) mod shape_restore_db_instance_to_point_in_time;
 
 pub(crate) mod shape_restore_db_instance_to_point_in_time_input;
+
+pub(crate) mod shape_resync_integration;
+
+pub(crate) mod shape_resync_integration_input;
 
 pub(crate) mod shape_revoke_db_security_group_ingress;
 
@@ -709,6 +809,14 @@ pub(crate) mod shape_blue_green_deployment_already_exists_fault;
 
 pub(crate) mod shape_blue_green_deployment_not_found_fault;
 
+pub(crate) mod shape_branch_already_exists_fault;
+
+pub(crate) mod shape_branch_not_found_fault;
+
+pub(crate) mod shape_branch_quota_exceeded_fault;
+
+pub(crate) mod shape_branch_scaling_configuration;
+
 pub(crate) mod shape_certificate_not_found_fault;
 
 pub(crate) mod shape_cloudwatch_logs_export_configuration;
@@ -724,6 +832,22 @@ pub(crate) mod shape_custom_db_engine_version_already_exists_fault;
 pub(crate) mod shape_custom_db_engine_version_not_found_fault;
 
 pub(crate) mod shape_custom_db_engine_version_quota_exceeded_fault;
+
+pub(crate) mod shape_data_group_endpoint_already_exists_fault;
+
+pub(crate) mod shape_data_group_endpoint_name_required_fault;
+
+pub(crate) mod shape_data_group_endpoint_quota_exceeded_fault;
+
+pub(crate) mod shape_data_group_name_in_use_fault;
+
+pub(crate) mod shape_data_group_not_found_fault;
+
+pub(crate) mod shape_data_group_quota_exceeded_fault;
+
+pub(crate) mod shape_data_group_restore_configuration;
+
+pub(crate) mod shape_data_group_restore_window_not_found_fault;
 
 pub(crate) mod shape_db_capacity_reservation_already_exists_fault;
 
@@ -747,6 +871,22 @@ pub(crate) mod shape_db_cluster_endpoint_not_found_fault;
 
 pub(crate) mod shape_db_cluster_endpoint_quota_exceeded_fault;
 
+pub(crate) mod shape_db_cluster_group_already_exists_fault;
+
+pub(crate) mod shape_db_cluster_group_automated_backup_not_found_fault;
+
+pub(crate) mod shape_db_cluster_group_member_quota_exceeded_fault;
+
+pub(crate) mod shape_db_cluster_group_not_found_fault;
+
+pub(crate) mod shape_db_cluster_group_quota_exceeded_fault;
+
+pub(crate) mod shape_db_cluster_group_snapshot_already_exists_fault;
+
+pub(crate) mod shape_db_cluster_group_snapshot_not_found_fault;
+
+pub(crate) mod shape_db_cluster_group_snapshot_quota_exceeded_fault;
+
 pub(crate) mod shape_db_cluster_not_found_fault;
 
 pub(crate) mod shape_db_cluster_parameter_group_not_found_fault;
@@ -760,6 +900,8 @@ pub(crate) mod shape_db_cluster_role_not_found_fault;
 pub(crate) mod shape_db_cluster_role_quota_exceeded_fault;
 
 pub(crate) mod shape_db_cluster_snapshot_already_exists_fault;
+
+pub(crate) mod shape_db_cluster_snapshot_data_group_not_found_fault;
 
 pub(crate) mod shape_db_cluster_snapshot_not_found_fault;
 
@@ -863,6 +1005,8 @@ pub(crate) mod shape_instance_quota_exceeded_fault;
 
 pub(crate) mod shape_insufficient_available_ips_in_subnet_fault;
 
+pub(crate) mod shape_insufficient_capacity_fault;
+
 pub(crate) mod shape_insufficient_db_cluster_capacity_fault;
 
 pub(crate) mod shape_insufficient_db_instance_capacity_fault;
@@ -879,7 +1023,13 @@ pub(crate) mod shape_integration_quota_exceeded_fault;
 
 pub(crate) mod shape_invalid_blue_green_deployment_state_fault;
 
+pub(crate) mod shape_invalid_branch_source_fault;
+
+pub(crate) mod shape_invalid_branch_state_fault;
+
 pub(crate) mod shape_invalid_custom_db_engine_version_state_fault;
+
+pub(crate) mod shape_invalid_data_group_state_fault;
 
 pub(crate) mod shape_invalid_db_capacity_reservation_state_fault;
 
@@ -888,6 +1038,12 @@ pub(crate) mod shape_invalid_db_cluster_automated_backup_state_fault;
 pub(crate) mod shape_invalid_db_cluster_capacity_fault;
 
 pub(crate) mod shape_invalid_db_cluster_endpoint_state_fault;
+
+pub(crate) mod shape_invalid_db_cluster_group_automated_backup_state_fault;
+
+pub(crate) mod shape_invalid_db_cluster_group_snapshot_state_fault;
+
+pub(crate) mod shape_invalid_db_cluster_group_state_fault;
 
 pub(crate) mod shape_invalid_db_cluster_snapshot_state_fault;
 
@@ -943,6 +1099,10 @@ pub(crate) mod shape_kms_key_not_accessible_fault;
 
 pub(crate) mod shape_max_db_shard_group_limit_reached;
 
+pub(crate) mod shape_member_cluster_override;
+
+pub(crate) mod shape_member_cluster_provisioning_configuration;
+
 pub(crate) mod shape_modify_additional_storage_volume;
 
 pub(crate) mod shape_network_type_not_supported;
@@ -976,6 +1136,8 @@ pub(crate) mod shape_reserved_db_instance_quota_exceeded_fault;
 pub(crate) mod shape_reserved_db_instances_offering_not_found_fault;
 
 pub(crate) mod shape_resource_not_found_fault;
+
+pub(crate) mod shape_routing_endpoint_configuration;
 
 pub(crate) mod shape_scaling_configuration;
 
@@ -1035,6 +1197,10 @@ pub(crate) mod shape_blue_green_deployment;
 
 pub(crate) mod shape_blue_green_deployment_list;
 
+pub(crate) mod shape_branch;
+
+pub(crate) mod shape_branch_list;
+
 pub(crate) mod shape_ca_certificate_identifiers_list;
 
 pub(crate) mod shape_certificate;
@@ -1044,6 +1210,12 @@ pub(crate) mod shape_certificate_list;
 pub(crate) mod shape_character_set;
 
 pub(crate) mod shape_custom_db_engine_version_ami;
+
+pub(crate) mod shape_data_group;
+
+pub(crate) mod shape_data_group_list;
+
+pub(crate) mod shape_data_group_restore_window_list;
 
 pub(crate) mod shape_db_capacity_reservation;
 
@@ -1059,6 +1231,20 @@ pub(crate) mod shape_db_cluster_backtrack_list;
 
 pub(crate) mod shape_db_cluster_endpoint_list;
 
+pub(crate) mod shape_db_cluster_group;
+
+pub(crate) mod shape_db_cluster_group_automated_backup;
+
+pub(crate) mod shape_db_cluster_group_automated_backup_list;
+
+pub(crate) mod shape_db_cluster_group_automated_backup_member_list;
+
+pub(crate) mod shape_db_cluster_group_list;
+
+pub(crate) mod shape_db_cluster_group_snapshot;
+
+pub(crate) mod shape_db_cluster_group_snapshot_list;
+
 pub(crate) mod shape_db_cluster_list;
 
 pub(crate) mod shape_db_cluster_parameter_group;
@@ -1068,6 +1254,8 @@ pub(crate) mod shape_db_cluster_parameter_group_list;
 pub(crate) mod shape_db_cluster_snapshot;
 
 pub(crate) mod shape_db_cluster_snapshot_attributes_result;
+
+pub(crate) mod shape_db_cluster_snapshot_data_groups_list;
 
 pub(crate) mod shape_db_cluster_snapshot_list;
 
@@ -1147,6 +1335,8 @@ pub(crate) mod shape_integration_error_list;
 
 pub(crate) mod shape_integration_list;
 
+pub(crate) mod shape_integration_statistics;
+
 pub(crate) mod shape_log_type_list;
 
 pub(crate) mod shape_option_group;
@@ -1217,11 +1407,21 @@ pub(crate) mod shape_cluster_pending_modified_values;
 
 pub(crate) mod shape_connection_pool_configuration_info;
 
+pub(crate) mod shape_data_group_restore_window;
+
 pub(crate) mod shape_db_capacity_reservation_commitment_info;
 
 pub(crate) mod shape_db_cluster_backtrack;
 
 pub(crate) mod shape_db_cluster_endpoint;
+
+pub(crate) mod shape_db_cluster_group_automated_backup_member;
+
+pub(crate) mod shape_db_cluster_group_member_list;
+
+pub(crate) mod shape_db_cluster_group_member_snapshot_list;
+
+pub(crate) mod shape_db_cluster_group_pending_modified_values;
 
 pub(crate) mod shape_db_cluster_member_list;
 
@@ -1230,6 +1430,8 @@ pub(crate) mod shape_db_cluster_option_group_memberships;
 pub(crate) mod shape_db_cluster_roles;
 
 pub(crate) mod shape_db_cluster_snapshot_attribute_list;
+
+pub(crate) mod shape_db_cluster_snapshot_data_group;
 
 pub(crate) mod shape_db_cluster_status_info_list;
 
@@ -1319,6 +1521,8 @@ pub(crate) mod shape_reserved_db_instances_offering;
 
 pub(crate) mod shape_restore_window;
 
+pub(crate) mod shape_routing_endpoint_configuration_info;
+
 pub(crate) mod shape_scaling_configuration_info;
 
 pub(crate) mod shape_serverless_v2_platform_version_info;
@@ -1361,6 +1565,10 @@ pub(crate) mod shape_available_processor_feature;
 
 pub(crate) mod shape_blue_green_deployment_task;
 
+pub(crate) mod shape_db_cluster_group_member;
+
+pub(crate) mod shape_db_cluster_group_member_snapshot;
+
 pub(crate) mod shape_db_cluster_member;
 
 pub(crate) mod shape_db_cluster_option_group_status;
@@ -1393,6 +1601,8 @@ pub(crate) mod shape_global_cluster_member;
 
 pub(crate) mod shape_ip_range;
 
+pub(crate) mod shape_membership_interval;
+
 pub(crate) mod shape_option;
 
 pub(crate) mod shape_option_group_membership;
@@ -1415,7 +1625,11 @@ pub(crate) mod shape_recommended_action;
 
 pub(crate) mod shape_recurring_charge;
 
+pub(crate) mod shape_routing_endpoint_configuration_parameter_map;
+
 pub(crate) mod shape_subnet;
+
+pub(crate) mod shape_subnet_identifier_list;
 
 pub(crate) mod shape_supported_engine_lifecycle_list;
 
@@ -1428,6 +1642,8 @@ pub(crate) mod shape_user_auth_config_info;
 pub(crate) mod shape_valid_storage_options;
 
 pub(crate) mod shape_valid_volume_options_list;
+
+pub(crate) mod shape_vpc_security_group_id_list;
 
 pub(crate) mod shape_vpc_security_group_membership;
 

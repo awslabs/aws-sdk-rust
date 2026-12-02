@@ -187,6 +187,8 @@ pub use crate::types::_remote_agent_service_details::RemoteAgentServiceDetails;
 
 pub use crate::types::_remote_agent_sigv4_service_details::RemoteAgentSigV4ServiceDetails;
 
+pub use crate::types::_agent_space_service_details::AgentSpaceServiceDetails;
+
 pub use crate::types::_o_auth_additional_step_details::OAuthAdditionalStepDetails;
 
 pub use crate::types::_additional_service_details::AdditionalServiceDetails;
@@ -244,6 +246,8 @@ pub use crate::types::_remote_agent_configuration::RemoteAgentConfiguration;
 pub use crate::types::_remote_agent_sigv4_configuration::RemoteAgentSigV4Configuration;
 
 pub use crate::types::_ms_teams_configuration::MsTeamsConfiguration;
+
+pub use crate::types::_agent_space_configuration::AgentSpaceConfiguration;
 
 pub use crate::types::_release_management_configuration::ReleaseManagementConfiguration;
 
@@ -305,6 +309,8 @@ pub use crate::types::_registered_remote_agent_details::RegisteredRemoteAgentDet
 
 pub use crate::types::_registered_remote_agent_sigv4_details::RegisteredRemoteAgentSigV4Details;
 
+pub use crate::types::_registered_agent_space_service_details::RegisteredAgentSpaceServiceDetails;
+
 pub use crate::types::_cron_schedule::CronSchedule;
 
 pub use crate::types::_time_range_schedule::TimeRangeSchedule;
@@ -330,6 +336,8 @@ pub use crate::types::_slack_bidirectional_configuration::SlackBidirectionalConf
 pub use crate::types::_ms_teams_transmission_target::MsTeamsTransmissionTarget;
 
 pub use crate::types::_ms_teams_bidirectional_configuration::MsTeamsBidirectionalConfiguration;
+
+pub use crate::types::_agent_space_relationship_type::AgentSpaceRelationshipType;
 
 pub use crate::types::_network_access_configuration::NetworkAccessConfiguration;
 
@@ -405,7 +413,13 @@ mod _additional_service_registration_step;
 
 mod _agent_space;
 
+mod _agent_space_configuration;
+
 mod _agent_space_preference_key;
+
+mod _agent_space_relationship_type;
+
+mod _agent_space_service_details;
 
 mod _approval_action;
 
@@ -634,6 +648,8 @@ mod _recurrence;
 mod _reference_input;
 
 mod _reference_output;
+
+mod _registered_agent_space_service_details;
 
 mod _registered_azure_dev_ops_service_details;
 

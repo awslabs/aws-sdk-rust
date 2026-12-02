@@ -23,6 +23,10 @@ pub(crate) mod shape_associate_link_input_input;
 
 pub(crate) mod shape_associate_link_output_output;
 
+pub(crate) mod shape_associate_network_scope_principal_input_input;
+
+pub(crate) mod shape_associate_network_scope_principal_output_output;
+
 pub(crate) mod shape_associate_transit_gateway_connect_peer_input_input;
 
 pub(crate) mod shape_associate_transit_gateway_connect_peer_output_output;
@@ -143,6 +147,10 @@ pub(crate) mod shape_create_link_input_input;
 
 pub(crate) mod shape_create_link_output_output;
 
+pub(crate) mod shape_create_network_scope_input_input;
+
+pub(crate) mod shape_create_network_scope_output_output;
+
 pub(crate) mod shape_create_site_input_input;
 
 pub(crate) mod shape_create_site_output_output;
@@ -217,6 +225,10 @@ pub(crate) mod shape_delete_link_input_input;
 
 pub(crate) mod shape_delete_link_output_output;
 
+pub(crate) mod shape_delete_network_scope_input_input;
+
+pub(crate) mod shape_delete_network_scope_output_output;
+
 pub(crate) mod shape_delete_peering_input_input;
 
 pub(crate) mod shape_delete_peering_output_output;
@@ -264,6 +276,10 @@ pub(crate) mod shape_disassociate_customer_gateway_output_output;
 pub(crate) mod shape_disassociate_link_input_input;
 
 pub(crate) mod shape_disassociate_link_output_output;
+
+pub(crate) mod shape_disassociate_network_scope_principal_input_input;
+
+pub(crate) mod shape_disassociate_network_scope_principal_output_output;
 
 pub(crate) mod shape_disassociate_transit_gateway_connect_peer_input_input;
 
@@ -356,6 +372,10 @@ pub(crate) mod shape_get_network_resources_output_output;
 pub(crate) mod shape_get_network_routes_input_input;
 
 pub(crate) mod shape_get_network_routes_output_output;
+
+pub(crate) mod shape_get_network_scope_input_input;
+
+pub(crate) mod shape_get_network_scope_output_output;
 
 pub(crate) mod shape_get_network_telemetry_input_input;
 
@@ -453,6 +473,10 @@ pub(crate) mod shape_list_contexts_input_input;
 
 pub(crate) mod shape_list_contexts_output_output;
 
+pub(crate) mod shape_list_core_network_dry_run_routes_input_input;
+
+pub(crate) mod shape_list_core_network_dry_run_routes_output_output;
+
 pub(crate) mod shape_list_core_network_policy_versions_input_input;
 
 pub(crate) mod shape_list_core_network_policy_versions_output_output;
@@ -468,6 +492,14 @@ pub(crate) mod shape_list_core_network_routing_information_output_output;
 pub(crate) mod shape_list_core_networks_input_input;
 
 pub(crate) mod shape_list_core_networks_output_output;
+
+pub(crate) mod shape_list_network_scope_principals_input_input;
+
+pub(crate) mod shape_list_network_scope_principals_output_output;
+
+pub(crate) mod shape_list_network_scopes_input_input;
+
+pub(crate) mod shape_list_network_scopes_output_output;
 
 pub(crate) mod shape_list_organization_service_access_status_input_input;
 
@@ -512,6 +544,16 @@ pub(crate) mod shape_network_resource_summary;
 pub(crate) mod shape_network_route;
 
 pub(crate) mod shape_network_route_destination;
+
+pub(crate) mod shape_network_scope;
+
+pub(crate) mod shape_network_scope_principal;
+
+pub(crate) mod shape_network_scope_principal_state_reason;
+
+pub(crate) mod shape_network_scope_state_reason;
+
+pub(crate) mod shape_network_scope_summary;
 
 pub(crate) mod shape_network_telemetry;
 
@@ -611,6 +653,10 @@ pub(crate) mod shape_sse_route_sse_destination;
 
 pub(crate) mod shape_sse_route_transit_gateway_destination;
 
+pub(crate) mod shape_start_core_network_policy_dry_run_input_input;
+
+pub(crate) mod shape_start_core_network_policy_dry_run_output_output;
+
 pub(crate) mod shape_start_organization_service_access_update_input_input;
 
 pub(crate) mod shape_start_organization_service_access_update_output_output;
@@ -676,6 +722,10 @@ pub(crate) mod shape_update_link_output_output;
 pub(crate) mod shape_update_network_resource_metadata_input_input;
 
 pub(crate) mod shape_update_network_resource_metadata_output_output;
+
+pub(crate) mod shape_update_network_scope_input_input;
+
+pub(crate) mod shape_update_network_scope_output_output;
 
 pub(crate) mod shape_update_site_input_input;
 

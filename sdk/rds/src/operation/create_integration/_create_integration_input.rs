@@ -21,6 +21,8 @@ pub struct CreateIntegrationInput {
     pub data_filter: ::std::option::Option<::std::string::String>,
     /// <p>A description of the integration.</p>
     pub description: ::std::option::Option<::std::string::String>,
+    /// <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub data_rules: ::std::option::Option<::std::string::String>,
 }
 impl CreateIntegrationInput {
     /// <p>The Amazon Resource Name (ARN) of the database to use as the source for replication.</p>
@@ -59,6 +61,10 @@ impl CreateIntegrationInput {
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
+    /// <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn data_rules(&self) -> ::std::option::Option<&str> {
+        self.data_rules.as_deref()
+    }
 }
 impl CreateIntegrationInput {
     /// Creates a new builder-style object to manufacture [`CreateIntegrationInput`](crate::operation::create_integration::CreateIntegrationInput).
@@ -79,6 +85,7 @@ pub struct CreateIntegrationInputBuilder {
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
     pub(crate) data_filter: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) data_rules: ::std::option::Option<::std::string::String>,
 }
 impl CreateIntegrationInputBuilder {
     /// <p>The Amazon Resource Name (ARN) of the database to use as the source for replication.</p>
@@ -223,6 +230,20 @@ impl CreateIntegrationInputBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
+    /// <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn data_rules(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.data_rules = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn set_data_rules(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.data_rules = input;
+        self
+    }
+    /// <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn get_data_rules(&self) -> &::std::option::Option<::std::string::String> {
+        &self.data_rules
+    }
     /// Consumes the builder and constructs a [`CreateIntegrationInput`](crate::operation::create_integration::CreateIntegrationInput).
     pub fn build(
         self,
@@ -236,6 +257,7 @@ impl CreateIntegrationInputBuilder {
             tags: self.tags,
             data_filter: self.data_filter,
             description: self.description,
+            data_rules: self.data_rules,
         })
     }
 }

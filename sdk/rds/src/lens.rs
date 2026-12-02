@@ -9,8 +9,38 @@ pub(crate) fn reflens_describe_blue_green_deployments_output_output_marker(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_describe_branches_output_output_marker(
+    input: &crate::operation::describe_branches::DescribeBranchesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_describe_certificates_output_output_marker(
     input: &crate::operation::describe_certificates::DescribeCertificatesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_data_group_restore_windows_output_output_marker(
+    input: &crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_data_groups_output_output_marker(
+    input: &crate::operation::describe_data_groups::DescribeDataGroupsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.marker {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -59,6 +89,46 @@ pub(crate) fn reflens_describe_db_cluster_endpoints_output_output_marker(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_describe_db_cluster_group_automated_backup_members_output_output_marker(
+    input: &crate::operation::describe_db_cluster_group_automated_backup_members::DescribeDbClusterGroupAutomatedBackupMembersOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_db_cluster_group_automated_backups_output_output_marker(
+    input: &crate::operation::describe_db_cluster_group_automated_backups::DescribeDbClusterGroupAutomatedBackupsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_db_cluster_group_snapshots_output_output_marker(
+    input: &crate::operation::describe_db_cluster_group_snapshots::DescribeDbClusterGroupSnapshotsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_db_cluster_groups_output_output_marker(
+    input: &crate::operation::describe_db_cluster_groups::DescribeDbClusterGroupsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_describe_db_cluster_parameter_groups_output_output_marker(
     input: &crate::operation::describe_db_cluster_parameter_groups::DescribeDbClusterParameterGroupsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -71,6 +141,16 @@ pub(crate) fn reflens_describe_db_cluster_parameter_groups_output_output_marker(
 
 pub(crate) fn reflens_describe_db_cluster_parameters_output_output_marker(
     input: &crate::operation::describe_db_cluster_parameters::DescribeDbClusterParametersOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.marker {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_describe_db_cluster_snapshot_data_groups_output_output_marker(
+    input: &crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDbClusterSnapshotDataGroupsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.marker {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -444,10 +524,31 @@ pub(crate) fn lens_describe_blue_green_deployments_output_output_blue_green_depl
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_describe_branches_output_output_branches(
+    input: crate::operation::describe_branches::DescribeBranchesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::Branch>> {
+    let input = input.branches?;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_describe_certificates_output_output_certificates(
     input: crate::operation::describe_certificates::DescribeCertificatesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::Certificate>> {
     let input = input.certificates?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_data_group_restore_windows_output_output_data_group_restore_windows(
+    input: crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DataGroupRestoreWindow>> {
+    let input = input.data_group_restore_windows?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_data_groups_output_output_data_groups(
+    input: crate::operation::describe_data_groups::DescribeDataGroupsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DataGroup>> {
+    let input = input.data_groups?;
     ::std::option::Option::Some(input)
 }
 
@@ -479,6 +580,34 @@ pub(crate) fn lens_describe_db_cluster_endpoints_output_output_db_cluster_endpoi
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_describe_db_cluster_group_automated_backup_members_output_output_db_cluster_group_automated_backup_members(
+    input: crate::operation::describe_db_cluster_group_automated_backup_members::DescribeDbClusterGroupAutomatedBackupMembersOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DbClusterGroupAutomatedBackupMember>> {
+    let input = input.db_cluster_group_automated_backup_members?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_db_cluster_group_automated_backups_output_output_db_cluster_group_automated_backups(
+    input: crate::operation::describe_db_cluster_group_automated_backups::DescribeDbClusterGroupAutomatedBackupsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DbClusterGroupAutomatedBackup>> {
+    let input = input.db_cluster_group_automated_backups?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_db_cluster_group_snapshots_output_output_db_cluster_group_snapshots(
+    input: crate::operation::describe_db_cluster_group_snapshots::DescribeDbClusterGroupSnapshotsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DbClusterGroupSnapshot>> {
+    let input = input.db_cluster_group_snapshots?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_db_cluster_groups_output_output_db_cluster_groups(
+    input: crate::operation::describe_db_cluster_groups::DescribeDbClusterGroupsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DbClusterGroup>> {
+    let input = input.db_cluster_groups?;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_describe_db_cluster_parameter_groups_output_output_db_cluster_parameter_groups(
     input: crate::operation::describe_db_cluster_parameter_groups::DescribeDbClusterParameterGroupsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::DbClusterParameterGroup>> {
@@ -490,6 +619,13 @@ pub(crate) fn lens_describe_db_cluster_parameters_output_output_parameters(
     input: crate::operation::describe_db_cluster_parameters::DescribeDbClusterParametersOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::Parameter>> {
     let input = input.parameters?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_describe_db_cluster_snapshot_data_groups_output_output_db_cluster_snapshot_data_groups(
+    input: crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDbClusterSnapshotDataGroupsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DbClusterSnapshotDataGroup>> {
+    let input = input.db_cluster_snapshot_data_groups?;
     ::std::option::Option::Some(input)
 }
 

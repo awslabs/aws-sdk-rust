@@ -4,6 +4,8 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum ServiceConfiguration {
+    /// <p>The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service.</p>
+    Agentspace(crate::types::AgentSpaceConfiguration),
     /// <p>AWS monitor account configuration.</p>
     Aws(crate::types::AwsConfiguration),
     /// <p>Azure subscription integration configuration.</p>
@@ -59,6 +61,19 @@ pub enum ServiceConfiguration {
     Unknown,
 }
 impl ServiceConfiguration {
+    /// Tries to convert the enum instance into [`Agentspace`](crate::types::ServiceConfiguration::Agentspace), extracting the inner [`AgentSpaceConfiguration`](crate::types::AgentSpaceConfiguration).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_agentspace(&self) -> ::std::result::Result<&crate::types::AgentSpaceConfiguration, &Self> {
+        if let ServiceConfiguration::Agentspace(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`Agentspace`](crate::types::ServiceConfiguration::Agentspace).
+    pub fn is_agentspace(&self) -> bool {
+        self.as_agentspace().is_ok()
+    }
     /// Tries to convert the enum instance into [`Aws`](crate::types::ServiceConfiguration::Aws), extracting the inner [`AwsConfiguration`](crate::types::AwsConfiguration).
     /// Returns `Err(&Self)` if it can't be converted.
     pub fn as_aws(&self) -> ::std::result::Result<&crate::types::AwsConfiguration, &Self> {

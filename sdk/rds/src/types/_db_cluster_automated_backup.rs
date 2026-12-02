@@ -79,6 +79,8 @@ pub struct DbClusterAutomatedBackup {
     /// <p>A list of tags.</p>
     /// <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.html">Tagging Amazon RDS resources</a> in the <i>Amazon RDS User Guide</i> or <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_Tagging.html">Tagging Amazon Aurora and Amazon RDS resources</a> in the <i>Amazon Aurora User Guide</i>.</p>
     pub tag_list: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    /// <p>Specifies whether the automated backup contains data groups that you created.</p>
+    pub custom_data_group_present: ::std::option::Option<bool>,
 }
 impl DbClusterAutomatedBackup {
     /// <p>The name of the database engine for this automated backup.</p>
@@ -216,6 +218,10 @@ impl DbClusterAutomatedBackup {
     pub fn tag_list(&self) -> &[crate::types::Tag] {
         self.tag_list.as_deref().unwrap_or_default()
     }
+    /// <p>Specifies whether the automated backup contains data groups that you created.</p>
+    pub fn custom_data_group_present(&self) -> ::std::option::Option<bool> {
+        self.custom_data_group_present
+    }
 }
 impl DbClusterAutomatedBackup {
     /// Creates a new builder-style object to manufacture [`DbClusterAutomatedBackup`](crate::types::DbClusterAutomatedBackup).
@@ -256,6 +262,7 @@ pub struct DbClusterAutomatedBackupBuilder {
     pub(crate) storage_throughput: ::std::option::Option<i32>,
     pub(crate) aws_backup_recovery_point_arn: ::std::option::Option<::std::string::String>,
     pub(crate) tag_list: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    pub(crate) custom_data_group_present: ::std::option::Option<bool>,
 }
 impl DbClusterAutomatedBackupBuilder {
     /// <p>The name of the database engine for this automated backup.</p>
@@ -719,6 +726,20 @@ impl DbClusterAutomatedBackupBuilder {
     pub fn get_tag_list(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         &self.tag_list
     }
+    /// <p>Specifies whether the automated backup contains data groups that you created.</p>
+    pub fn custom_data_group_present(mut self, input: bool) -> Self {
+        self.custom_data_group_present = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the automated backup contains data groups that you created.</p>
+    pub fn set_custom_data_group_present(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.custom_data_group_present = input;
+        self
+    }
+    /// <p>Specifies whether the automated backup contains data groups that you created.</p>
+    pub fn get_custom_data_group_present(&self) -> &::std::option::Option<bool> {
+        &self.custom_data_group_present
+    }
     /// Consumes the builder and constructs a [`DbClusterAutomatedBackup`](crate::types::DbClusterAutomatedBackup).
     pub fn build(self) -> crate::types::DbClusterAutomatedBackup {
         crate::types::DbClusterAutomatedBackup {
@@ -750,6 +771,7 @@ impl DbClusterAutomatedBackupBuilder {
             storage_throughput: self.storage_throughput,
             aws_backup_recovery_point_arn: self.aws_backup_recovery_point_arn,
             tag_list: self.tag_list,
+            custom_data_group_present: self.custom_data_group_present,
         }
     }
 }

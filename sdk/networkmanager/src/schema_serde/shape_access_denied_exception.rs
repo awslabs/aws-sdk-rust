@@ -9,6 +9,16 @@ static ACCESSDENIEDEXCEPTION_MEMBER_MESSAGE: ::aws_smithy_schema::Schema<'static
     "Message",
     0,
 );
+static ACCESSDENIEDEXCEPTION_MEMBER_REASON_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.networkmanager#AccessDeniedException$ReasonCode",
+        "com.amazonaws.networkmanager",
+        "AccessDeniedException",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ReasonCode",
+    1,
+);
 static ACCESSDENIEDEXCEPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.networkmanager#AccessDeniedException",
@@ -16,7 +26,7 @@ static ACCESSDENIEDEXCEPTION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aw
         "AccessDeniedException",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&ACCESSDENIEDEXCEPTION_MEMBER_MESSAGE],
+    &[&ACCESSDENIEDEXCEPTION_MEMBER_MESSAGE, &ACCESSDENIEDEXCEPTION_MEMBER_REASON_CODE],
 );
 impl crate::types::error::AccessDeniedException {
     /// The schema for this shape.
@@ -35,6 +45,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::error::Acc
         {
             let val = &self.message;
             ser.write_string(&ACCESSDENIEDEXCEPTION_MEMBER_MESSAGE, val)?;
+        }
+        if let Some(ref val) = self.reason_code {
+            ser.write_string(&ACCESSDENIEDEXCEPTION_MEMBER_REASON_CODE, val.as_str())?;
         }
         Ok(())
     }
@@ -55,6 +68,13 @@ impl crate::types::error::builders::AccessDeniedExceptionBuilder {
             match member.member_index() {
                 Some(0) => {
                     self.message = Some(deser.read_string(member)?);
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.reason_code = Some(crate::types::ErrorReasonCode::from(deser.read_string(member)?.as_str()));
+                    }
                 }
                 _ => {}
             }

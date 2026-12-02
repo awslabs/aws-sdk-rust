@@ -283,6 +283,9 @@ pub struct RestoreDbClusterFromSnapshotInput {
     /// <p>A list of Amazon Web Services Identity and Access Management (IAM) roles to associate with the DB cluster when it's restored from a snapshot. Each role grants the DB cluster permission to access other Amazon Web Services on your behalf. For each role, specify a role ARN and, optionally, the feature name (such as <code>s3Import</code>, <code>s3Export</code>, or <code>Lambda</code>).</p>
     /// <p>Valid for Cluster Type: Aurora DB clusters only</p>
     pub associated_roles: ::std::option::Option<::std::vec::Vec<crate::types::DbClusterAssociatedRole>>,
+    /// <p>A list of the data groups to restore, with optional encryption settings for each one.</p>
+    /// <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
+    pub data_group_restore_configurations: ::std::option::Option<::std::vec::Vec<crate::types::DataGroupRestoreConfiguration>>,
 }
 impl RestoreDbClusterFromSnapshotInput {
     /// <p>Provides the list of Availability Zones (AZs) where instances in the restored DB cluster can be created.</p>
@@ -658,6 +661,13 @@ impl RestoreDbClusterFromSnapshotInput {
     pub fn associated_roles(&self) -> &[crate::types::DbClusterAssociatedRole] {
         self.associated_roles.as_deref().unwrap_or_default()
     }
+    /// <p>A list of the data groups to restore, with optional encryption settings for each one.</p>
+    /// <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.data_group_restore_configurations.is_none()`.
+    pub fn data_group_restore_configurations(&self) -> &[crate::types::DataGroupRestoreConfiguration] {
+        self.data_group_restore_configurations.as_deref().unwrap_or_default()
+    }
 }
 impl RestoreDbClusterFromSnapshotInput {
     /// Creates a new builder-style object to manufacture [`RestoreDbClusterFromSnapshotInput`](crate::operation::restore_db_cluster_from_snapshot::RestoreDbClusterFromSnapshotInput).
@@ -711,6 +721,7 @@ pub struct RestoreDbClusterFromSnapshotInputBuilder {
     pub(crate) enable_vpc_networking: ::std::option::Option<bool>,
     pub(crate) enable_internet_access_gateway: ::std::option::Option<bool>,
     pub(crate) associated_roles: ::std::option::Option<::std::vec::Vec<crate::types::DbClusterAssociatedRole>>,
+    pub(crate) data_group_restore_configurations: ::std::option::Option<::std::vec::Vec<crate::types::DataGroupRestoreConfiguration>>,
 }
 impl RestoreDbClusterFromSnapshotInputBuilder {
     /// Appends an item to `availability_zones`.
@@ -1917,6 +1928,32 @@ impl RestoreDbClusterFromSnapshotInputBuilder {
     pub fn get_associated_roles(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DbClusterAssociatedRole>> {
         &self.associated_roles
     }
+    /// Appends an item to `data_group_restore_configurations`.
+    ///
+    /// To override the contents of this collection use [`set_data_group_restore_configurations`](Self::set_data_group_restore_configurations).
+    ///
+    /// <p>A list of the data groups to restore, with optional encryption settings for each one.</p>
+    /// <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
+    pub fn data_group_restore_configurations(mut self, input: crate::types::DataGroupRestoreConfiguration) -> Self {
+        let mut v = self.data_group_restore_configurations.unwrap_or_default();
+        v.push(input);
+        self.data_group_restore_configurations = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>A list of the data groups to restore, with optional encryption settings for each one.</p>
+    /// <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
+    pub fn set_data_group_restore_configurations(
+        mut self,
+        input: ::std::option::Option<::std::vec::Vec<crate::types::DataGroupRestoreConfiguration>>,
+    ) -> Self {
+        self.data_group_restore_configurations = input;
+        self
+    }
+    /// <p>A list of the data groups to restore, with optional encryption settings for each one.</p>
+    /// <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
+    pub fn get_data_group_restore_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DataGroupRestoreConfiguration>> {
+        &self.data_group_restore_configurations
+    }
     /// Consumes the builder and constructs a [`RestoreDbClusterFromSnapshotInput`](crate::operation::restore_db_cluster_from_snapshot::RestoreDbClusterFromSnapshotInput).
     pub fn build(
         self,
@@ -1966,6 +2003,7 @@ impl RestoreDbClusterFromSnapshotInputBuilder {
             enable_vpc_networking: self.enable_vpc_networking,
             enable_internet_access_gateway: self.enable_internet_access_gateway,
             associated_roles: self.associated_roles,
+            data_group_restore_configurations: self.data_group_restore_configurations,
         })
     }
 }

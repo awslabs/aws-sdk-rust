@@ -246,6 +246,59 @@ impl From<crate::operation::associate_link::AssociateLinkError> for Error {
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError> for Error {
+    fn from(err: crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError) -> Self {
+        match err {
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::associate_network_scope_principal::AssociateNetworkScopePrincipalError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::associate_transit_gateway_connect_peer::AssociateTransitGatewayConnectPeerError,
             R,
         >,
@@ -635,6 +688,35 @@ impl From<crate::operation::create_link::CreateLinkError> for Error {
             crate::operation::create_link::CreateLinkError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::create_link::CreateLinkError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::create_link::CreateLinkError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_network_scope::CreateNetworkScopeError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_network_scope::CreateNetworkScopeError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_network_scope::CreateNetworkScopeError> for Error {
+    fn from(err: crate::operation::create_network_scope::CreateNetworkScopeError) -> Self {
+        match err {
+            crate::operation::create_network_scope::CreateNetworkScopeError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_network_scope::CreateNetworkScopeError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_network_scope::CreateNetworkScopeError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_network_scope::CreateNetworkScopeError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_network_scope::CreateNetworkScopeError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_network_scope::CreateNetworkScopeError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_network_scope::CreateNetworkScopeError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1258,6 +1340,35 @@ impl From<crate::operation::delete_link::DeleteLinkError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_network_scope::DeleteNetworkScopeError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_network_scope::DeleteNetworkScopeError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_network_scope::DeleteNetworkScopeError> for Error {
+    fn from(err: crate::operation::delete_network_scope::DeleteNetworkScopeError) -> Self {
+        match err {
+            crate::operation::delete_network_scope::DeleteNetworkScopeError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_network_scope::DeleteNetworkScopeError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_network_scope::DeleteNetworkScopeError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::delete_network_scope::DeleteNetworkScopeError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_network_scope::DeleteNetworkScopeError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_network_scope::DeleteNetworkScopeError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_network_scope::DeleteNetworkScopeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_peering::DeletePeeringError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1627,6 +1738,58 @@ impl From<crate::operation::disassociate_link::DisassociateLinkError> for Error 
             crate::operation::disassociate_link::DisassociateLinkError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::disassociate_link::DisassociateLinkError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::disassociate_link::DisassociateLinkError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError> for Error {
+    fn from(err: crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError) -> Self {
+        match err {
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::disassociate_network_scope_principal::DisassociateNetworkScopePrincipalError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
         }
     }
 }
@@ -2401,6 +2564,32 @@ impl From<crate::operation::get_network_routes::GetNetworkRoutesError> for Error
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_network_scope::GetNetworkScopeError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_network_scope::GetNetworkScopeError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_network_scope::GetNetworkScopeError> for Error {
+    fn from(err: crate::operation::get_network_scope::GetNetworkScopeError) -> Self {
+        match err {
+            crate::operation::get_network_scope::GetNetworkScopeError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_network_scope::GetNetworkScopeError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_network_scope::GetNetworkScopeError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_network_scope::GetNetworkScopeError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_network_scope::GetNetworkScopeError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_network_scope::GetNetworkScopeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_network_telemetry::GetNetworkTelemetryError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -3154,6 +3343,49 @@ impl From<crate::operation::list_context_stores::ListContextStoresError> for Err
     }
 }
 impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError> for Error {
+    fn from(err: crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError) -> Self {
+        match err {
+            crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::list_core_network_policy_versions::ListCoreNetworkPolicyVersionsError,
@@ -3320,6 +3552,70 @@ impl From<crate::operation::list_core_networks::ListCoreNetworksError> for Error
             crate::operation::list_core_networks::ListCoreNetworksError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::list_core_networks::ListCoreNetworksError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::list_core_networks::ListCoreNetworksError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError> for Error {
+    fn from(err: crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError) -> Self {
+        match err {
+            crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_network_scopes::ListNetworkScopesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_network_scopes::ListNetworkScopesError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_network_scopes::ListNetworkScopesError> for Error {
+    fn from(err: crate::operation::list_network_scopes::ListNetworkScopesError) -> Self {
+        match err {
+            crate::operation::list_network_scopes::ListNetworkScopesError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_network_scopes::ListNetworkScopesError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_network_scopes::ListNetworkScopesError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_network_scopes::ListNetworkScopesError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_network_scopes::ListNetworkScopesError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3786,6 +4082,53 @@ impl From<crate::operation::restore_core_network_policy_version::RestoreCoreNetw
 }
 impl<R>
     From<
+        ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError, R>,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError> for Error {
+    fn from(err: crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError) -> Self {
+        match err {
+            crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRunError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
         ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::start_organization_service_access_update::StartOrganizationServiceAccessUpdateError,
             R,
@@ -4240,6 +4583,35 @@ impl From<crate::operation::update_network_resource_metadata::UpdateNetworkResou
                 Error::ValidationException(inner)
             }
             crate::operation::update_network_resource_metadata::UpdateNetworkResourceMetadataError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_network_scope::UpdateNetworkScopeError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_network_scope::UpdateNetworkScopeError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_network_scope::UpdateNetworkScopeError> for Error {
+    fn from(err: crate::operation::update_network_scope::UpdateNetworkScopeError) -> Self {
+        match err {
+            crate::operation::update_network_scope::UpdateNetworkScopeError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_network_scope::UpdateNetworkScopeError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_network_scope::UpdateNetworkScopeError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_network_scope::UpdateNetworkScopeError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_network_scope::UpdateNetworkScopeError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_network_scope::UpdateNetworkScopeError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_network_scope::UpdateNetworkScopeError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

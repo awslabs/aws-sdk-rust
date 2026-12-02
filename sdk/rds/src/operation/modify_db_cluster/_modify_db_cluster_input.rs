@@ -403,6 +403,10 @@ pub struct ModifyDbClusterInput {
     /// <p>Constraints: The DB subnet group must contain a subnet in each Availability Zone that the DB instances in the DB cluster are located in.</p>
     /// <p>Example: <code>mydbsubnetgroup</code></p>
     pub db_subnet_group_name: ::std::option::Option<::std::string::String>,
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p>
+    /// <p>Constraints: Must be a value from 1 to 10.</p>
+    pub db_cluster_group_upgrade_wave: ::std::option::Option<i32>,
 }
 impl ModifyDbClusterInput {
     /// <p>The DB cluster identifier for the cluster being modified. This parameter isn't case-sensitive.</p>
@@ -908,6 +912,12 @@ impl ModifyDbClusterInput {
     pub fn db_subnet_group_name(&self) -> ::std::option::Option<&str> {
         self.db_subnet_group_name.as_deref()
     }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p>
+    /// <p>Constraints: Must be a value from 1 to 10.</p>
+    pub fn db_cluster_group_upgrade_wave(&self) -> ::std::option::Option<i32> {
+        self.db_cluster_group_upgrade_wave
+    }
 }
 impl ::std::fmt::Debug for ModifyDbClusterInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -963,6 +973,7 @@ impl ::std::fmt::Debug for ModifyDbClusterInput {
         formatter.field("enable_internet_access_gateway", &self.enable_internet_access_gateway);
         formatter.field("enable_vpc_networking", &self.enable_vpc_networking);
         formatter.field("db_subnet_group_name", &self.db_subnet_group_name);
+        formatter.field("db_cluster_group_upgrade_wave", &self.db_cluster_group_upgrade_wave);
         formatter.finish()
     }
 }
@@ -1028,6 +1039,7 @@ pub struct ModifyDbClusterInputBuilder {
     pub(crate) enable_internet_access_gateway: ::std::option::Option<bool>,
     pub(crate) enable_vpc_networking: ::std::option::Option<bool>,
     pub(crate) db_subnet_group_name: ::std::option::Option<::std::string::String>,
+    pub(crate) db_cluster_group_upgrade_wave: ::std::option::Option<i32>,
 }
 impl ModifyDbClusterInputBuilder {
     /// <p>The DB cluster identifier for the cluster being modified. This parameter isn't case-sensitive.</p>
@@ -2642,6 +2654,26 @@ impl ModifyDbClusterInputBuilder {
     pub fn get_db_subnet_group_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.db_subnet_group_name
     }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p>
+    /// <p>Constraints: Must be a value from 1 to 10.</p>
+    pub fn db_cluster_group_upgrade_wave(mut self, input: i32) -> Self {
+        self.db_cluster_group_upgrade_wave = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p>
+    /// <p>Constraints: Must be a value from 1 to 10.</p>
+    pub fn set_db_cluster_group_upgrade_wave(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.db_cluster_group_upgrade_wave = input;
+        self
+    }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p>
+    /// <p>Constraints: Must be a value from 1 to 10.</p>
+    pub fn get_db_cluster_group_upgrade_wave(&self) -> &::std::option::Option<i32> {
+        &self.db_cluster_group_upgrade_wave
+    }
     /// Consumes the builder and constructs a [`ModifyDbClusterInput`](crate::operation::modify_db_cluster::ModifyDbClusterInput).
     pub fn build(
         self,
@@ -2698,6 +2730,7 @@ impl ModifyDbClusterInputBuilder {
             enable_internet_access_gateway: self.enable_internet_access_gateway,
             enable_vpc_networking: self.enable_vpc_networking,
             db_subnet_group_name: self.db_subnet_group_name,
+            db_cluster_group_upgrade_wave: self.db_cluster_group_upgrade_wave,
         })
     }
 }
@@ -2755,6 +2788,7 @@ impl ::std::fmt::Debug for ModifyDbClusterInputBuilder {
         formatter.field("enable_internet_access_gateway", &self.enable_internet_access_gateway);
         formatter.field("enable_vpc_networking", &self.enable_vpc_networking);
         formatter.field("db_subnet_group_name", &self.db_subnet_group_name);
+        formatter.field("db_cluster_group_upgrade_wave", &self.db_cluster_group_upgrade_wave);
         formatter.finish()
     }
 }

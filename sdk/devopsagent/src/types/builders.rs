@@ -121,6 +121,8 @@ pub use crate::types::_remote_agent_service_details::RemoteAgentServiceDetailsBu
 
 pub use crate::types::_remote_agent_sigv4_service_details::RemoteAgentSigV4ServiceDetailsBuilder;
 
+pub use crate::types::_agent_space_service_details::AgentSpaceServiceDetailsBuilder;
+
 pub use crate::types::_o_auth_additional_step_details::OAuthAdditionalStepDetailsBuilder;
 
 pub use crate::types::_user_reference::UserReferenceBuilder;
@@ -169,6 +171,8 @@ pub use crate::types::_remote_agent_sigv4_configuration::RemoteAgentSigV4Configu
 
 pub use crate::types::_ms_teams_configuration::MsTeamsConfigurationBuilder;
 
+pub use crate::types::_agent_space_configuration::AgentSpaceConfigurationBuilder;
+
 pub use crate::types::_release_management_configuration::ReleaseManagementConfigurationBuilder;
 
 pub use crate::types::_capability_configuration::CapabilityConfigurationBuilder;
@@ -202,6 +206,8 @@ pub use crate::types::_registered_mcp_server_sigv4_details::RegisteredMcpServerS
 pub use crate::types::_registered_remote_agent_details::RegisteredRemoteAgentDetailsBuilder;
 
 pub use crate::types::_registered_remote_agent_sigv4_details::RegisteredRemoteAgentSigV4DetailsBuilder;
+
+pub use crate::types::_registered_agent_space_service_details::RegisteredAgentSpaceServiceDetailsBuilder;
 
 pub use crate::types::_cron_schedule::CronScheduleBuilder;
 

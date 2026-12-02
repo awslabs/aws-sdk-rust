@@ -1190,6 +1190,18 @@ pub(crate) fn webhook_correct_errors(mut builder: crate::types::builders::Webhoo
     builder
 }
 
+pub(crate) fn agent_space_configuration_correct_errors(
+    mut builder: crate::types::builders::AgentSpaceConfigurationBuilder,
+) -> crate::types::builders::AgentSpaceConfigurationBuilder {
+    if builder.target_agent_space_arn.is_none() {
+        builder.target_agent_space_arn = Some(Default::default())
+    }
+    if builder.relationship_type.is_none() {
+        builder.relationship_type = "no value was set".parse::<crate::types::AgentSpaceRelationshipType>().ok()
+    }
+    builder
+}
+
 pub(crate) fn aws_configuration_correct_errors(
     mut builder: crate::types::builders::AwsConfigurationBuilder,
 ) -> crate::types::builders::AwsConfigurationBuilder {
@@ -1333,6 +1345,15 @@ pub(crate) fn pager_duty_configuration_correct_errors(
     }
     if builder.customer_email.is_none() {
         builder.customer_email = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn registered_agent_space_service_details_correct_errors(
+    mut builder: crate::types::builders::RegisteredAgentSpaceServiceDetailsBuilder,
+) -> crate::types::builders::RegisteredAgentSpaceServiceDetailsBuilder {
+    if builder.assumable_role_arn.is_none() {
+        builder.assumable_role_arn = Some(Default::default())
     }
     builder
 }

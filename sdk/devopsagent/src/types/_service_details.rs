@@ -4,6 +4,8 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum ServiceDetails {
+    /// <p>The service-specific configuration details to use when registering a service of type AgentSpace.</p>
+    Agentspace(crate::types::AgentSpaceServiceDetails),
     /// <p>Azure integration with AWS Outbound Identity Federation specific service details.</p>
     Azureidentity(crate::types::RegisteredAzureIdentityDetails),
     /// <p>Dynatrace-specific service details.</p>
@@ -43,6 +45,19 @@ pub enum ServiceDetails {
     Unknown,
 }
 impl ServiceDetails {
+    /// Tries to convert the enum instance into [`Agentspace`](crate::types::ServiceDetails::Agentspace), extracting the inner [`AgentSpaceServiceDetails`](crate::types::AgentSpaceServiceDetails).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_agentspace(&self) -> ::std::result::Result<&crate::types::AgentSpaceServiceDetails, &Self> {
+        if let ServiceDetails::Agentspace(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`Agentspace`](crate::types::ServiceDetails::Agentspace).
+    pub fn is_agentspace(&self) -> bool {
+        self.as_agentspace().is_ok()
+    }
     /// Tries to convert the enum instance into [`Azureidentity`](crate::types::ServiceDetails::Azureidentity), extracting the inner [`RegisteredAzureIdentityDetails`](crate::types::RegisteredAzureIdentityDetails).
     /// Returns `Err(&Self)` if it can't be converted.
     pub fn as_azureidentity(&self) -> ::std::result::Result<&crate::types::RegisteredAzureIdentityDetails, &Self> {

@@ -249,6 +249,16 @@ pub struct DbCluster {
     /// <p>Indicates whether the DB cluster has internet-based connectivity enabled through an internet access gateway.</p>
     /// <p>Valid for Cluster Type: Aurora PostgreSQL DB clusters only</p>
     pub internet_access_gateway_enabled: ::std::option::Option<bool>,
+    /// <p>The identifier of the DB cluster group that the DB cluster belongs to.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub db_cluster_group_identifier: ::std::option::Option<::std::string::String>,
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub db_cluster_group_upgrade_wave: ::std::option::Option<i32>,
+    /// <p>Specifies whether the DB cluster contains data groups that you created.</p>
+    pub custom_data_group_present: ::std::option::Option<bool>,
+    /// <p>The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.</p>
+    pub data_group_domain_identifier: ::std::option::Option<::std::string::String>,
 }
 impl DbCluster {
     /// <p><code>AllocatedStorage</code> specifies the allocated storage size in gibibytes (GiB). For Aurora, <code>AllocatedStorage</code> can vary because Aurora DB cluster storage size adjusts as needed.</p>
@@ -690,6 +700,24 @@ impl DbCluster {
     pub fn internet_access_gateway_enabled(&self) -> ::std::option::Option<bool> {
         self.internet_access_gateway_enabled
     }
+    /// <p>The identifier of the DB cluster group that the DB cluster belongs to.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub fn db_cluster_group_identifier(&self) -> ::std::option::Option<&str> {
+        self.db_cluster_group_identifier.as_deref()
+    }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub fn db_cluster_group_upgrade_wave(&self) -> ::std::option::Option<i32> {
+        self.db_cluster_group_upgrade_wave
+    }
+    /// <p>Specifies whether the DB cluster contains data groups that you created.</p>
+    pub fn custom_data_group_present(&self) -> ::std::option::Option<bool> {
+        self.custom_data_group_present
+    }
+    /// <p>The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.</p>
+    pub fn data_group_domain_identifier(&self) -> ::std::option::Option<&str> {
+        self.data_group_domain_identifier.as_deref()
+    }
 }
 impl DbCluster {
     /// Creates a new builder-style object to manufacture [`DbCluster`](crate::types::DbCluster).
@@ -790,6 +818,10 @@ pub struct DbClusterBuilder {
     pub(crate) engine_lifecycle_support: ::std::option::Option<::std::string::String>,
     pub(crate) vpc_networking_enabled: ::std::option::Option<bool>,
     pub(crate) internet_access_gateway_enabled: ::std::option::Option<bool>,
+    pub(crate) db_cluster_group_identifier: ::std::option::Option<::std::string::String>,
+    pub(crate) db_cluster_group_upgrade_wave: ::std::option::Option<i32>,
+    pub(crate) custom_data_group_present: ::std::option::Option<bool>,
+    pub(crate) data_group_domain_identifier: ::std::option::Option<::std::string::String>,
 }
 impl DbClusterBuilder {
     /// <p><code>AllocatedStorage</code> specifies the allocated storage size in gibibytes (GiB). For Aurora, <code>AllocatedStorage</code> can vary because Aurora DB cluster storage size adjusts as needed.</p>
@@ -2291,6 +2323,68 @@ impl DbClusterBuilder {
     pub fn get_internet_access_gateway_enabled(&self) -> &::std::option::Option<bool> {
         &self.internet_access_gateway_enabled
     }
+    /// <p>The identifier of the DB cluster group that the DB cluster belongs to.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub fn db_cluster_group_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.db_cluster_group_identifier = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the DB cluster group that the DB cluster belongs to.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub fn set_db_cluster_group_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.db_cluster_group_identifier = input;
+        self
+    }
+    /// <p>The identifier of the DB cluster group that the DB cluster belongs to.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub fn get_db_cluster_group_identifier(&self) -> &::std::option::Option<::std::string::String> {
+        &self.db_cluster_group_identifier
+    }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub fn db_cluster_group_upgrade_wave(mut self, input: i32) -> Self {
+        self.db_cluster_group_upgrade_wave = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub fn set_db_cluster_group_upgrade_wave(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.db_cluster_group_upgrade_wave = input;
+        self
+    }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>This value is returned only for a DB cluster that belongs to a DB cluster group.</p>
+    pub fn get_db_cluster_group_upgrade_wave(&self) -> &::std::option::Option<i32> {
+        &self.db_cluster_group_upgrade_wave
+    }
+    /// <p>Specifies whether the DB cluster contains data groups that you created.</p>
+    pub fn custom_data_group_present(mut self, input: bool) -> Self {
+        self.custom_data_group_present = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the DB cluster contains data groups that you created.</p>
+    pub fn set_custom_data_group_present(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.custom_data_group_present = input;
+        self
+    }
+    /// <p>Specifies whether the DB cluster contains data groups that you created.</p>
+    pub fn get_custom_data_group_present(&self) -> &::std::option::Option<bool> {
+        &self.custom_data_group_present
+    }
+    /// <p>The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.</p>
+    pub fn data_group_domain_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.data_group_domain_identifier = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.</p>
+    pub fn set_data_group_domain_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.data_group_domain_identifier = input;
+        self
+    }
+    /// <p>The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.</p>
+    pub fn get_data_group_domain_identifier(&self) -> &::std::option::Option<::std::string::String> {
+        &self.data_group_domain_identifier
+    }
     /// Consumes the builder and constructs a [`DbCluster`](crate::types::DbCluster).
     pub fn build(self) -> crate::types::DbCluster {
         crate::types::DbCluster {
@@ -2382,6 +2476,10 @@ impl DbClusterBuilder {
             engine_lifecycle_support: self.engine_lifecycle_support,
             vpc_networking_enabled: self.vpc_networking_enabled,
             internet_access_gateway_enabled: self.internet_access_gateway_enabled,
+            db_cluster_group_identifier: self.db_cluster_group_identifier,
+            db_cluster_group_upgrade_wave: self.db_cluster_group_upgrade_wave,
+            custom_data_group_present: self.custom_data_group_present,
+            data_group_domain_identifier: self.data_group_domain_identifier,
         }
     }
 }

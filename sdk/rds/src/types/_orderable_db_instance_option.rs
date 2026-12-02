@@ -87,6 +87,8 @@ pub struct OrderableDbInstanceOption {
     pub supports_http_endpoint: ::std::option::Option<bool>,
     /// <p>The available options for additional storage volumes for the DB instance class.</p>
     pub available_additional_storage_volumes_options: ::std::option::Option<::std::vec::Vec<crate::types::AvailableAdditionalStorageVolumesOption>>,
+    /// <p>Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group.</p>
+    pub supports_db_cluster_group: ::std::option::Option<bool>,
 }
 impl OrderableDbInstanceOption {
     /// <p>The engine type of a DB instance.</p>
@@ -261,6 +263,10 @@ impl OrderableDbInstanceOption {
     pub fn available_additional_storage_volumes_options(&self) -> &[crate::types::AvailableAdditionalStorageVolumesOption] {
         self.available_additional_storage_volumes_options.as_deref().unwrap_or_default()
     }
+    /// <p>Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group.</p>
+    pub fn supports_db_cluster_group(&self) -> ::std::option::Option<bool> {
+        self.supports_db_cluster_group
+    }
 }
 impl OrderableDbInstanceOption {
     /// Creates a new builder-style object to manufacture [`OrderableDbInstanceOption`](crate::types::OrderableDbInstanceOption).
@@ -313,6 +319,7 @@ pub struct OrderableDbInstanceOptionBuilder {
     pub(crate) supports_http_endpoint: ::std::option::Option<bool>,
     pub(crate) available_additional_storage_volumes_options:
         ::std::option::Option<::std::vec::Vec<crate::types::AvailableAdditionalStorageVolumesOption>>,
+    pub(crate) supports_db_cluster_group: ::std::option::Option<bool>,
 }
 impl OrderableDbInstanceOptionBuilder {
     /// <p>The engine type of a DB instance.</p>
@@ -917,6 +924,20 @@ impl OrderableDbInstanceOptionBuilder {
     ) -> &::std::option::Option<::std::vec::Vec<crate::types::AvailableAdditionalStorageVolumesOption>> {
         &self.available_additional_storage_volumes_options
     }
+    /// <p>Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group.</p>
+    pub fn supports_db_cluster_group(mut self, input: bool) -> Self {
+        self.supports_db_cluster_group = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group.</p>
+    pub fn set_supports_db_cluster_group(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.supports_db_cluster_group = input;
+        self
+    }
+    /// <p>Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group.</p>
+    pub fn get_supports_db_cluster_group(&self) -> &::std::option::Option<bool> {
+        &self.supports_db_cluster_group
+    }
     /// Consumes the builder and constructs a [`OrderableDbInstanceOption`](crate::types::OrderableDbInstanceOption).
     pub fn build(self) -> crate::types::OrderableDbInstanceOption {
         crate::types::OrderableDbInstanceOption {
@@ -959,6 +980,7 @@ impl OrderableDbInstanceOptionBuilder {
             supports_additional_storage_volumes: self.supports_additional_storage_volumes,
             supports_http_endpoint: self.supports_http_endpoint,
             available_additional_storage_volumes_options: self.available_additional_storage_volumes_options,
+            supports_db_cluster_group: self.supports_db_cluster_group,
         }
     }
 }

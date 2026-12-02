@@ -1161,6 +1161,62 @@ pub fn de_db_cluster(
                 builder = builder.set_internet_access_gateway_enabled(var_88);
             }
             ,
+            s if s.matches("DBClusterGroupIdentifier") /* DBClusterGroupIdentifier com.amazonaws.rds#DBCluster$DBClusterGroupIdentifier */ =>  {
+                let var_89 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_db_cluster_group_identifier(var_89);
+            }
+            ,
+            s if s.matches("DBClusterGroupUpgradeWave") /* DBClusterGroupUpgradeWave com.amazonaws.rds#DBCluster$DBClusterGroupUpgradeWave */ =>  {
+                let var_90 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.rds#IntegerOptional`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_db_cluster_group_upgrade_wave(var_90);
+            }
+            ,
+            s if s.matches("CustomDataGroupPresent") /* CustomDataGroupPresent com.amazonaws.rds#DBCluster$CustomDataGroupPresent */ =>  {
+                let var_91 =
+                    Some(
+                         {
+                            <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (boolean: `com.amazonaws.rds#BooleanOptional`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_custom_data_group_present(var_91);
+            }
+            ,
+            s if s.matches("DataGroupDomainIdentifier") /* DataGroupDomainIdentifier com.amazonaws.rds#DBCluster$DataGroupDomainIdentifier */ =>  {
+                let var_92 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_data_group_domain_identifier(var_92);
+            }
+            ,
             _ => {}
         }
     }

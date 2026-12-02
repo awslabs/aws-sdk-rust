@@ -130,11 +130,17 @@ pub fn ser_service_configuration(
             crate::protocol_serde::shape_ms_teams_configuration::ser_ms_teams_configuration(&mut object_21, inner)?;
             object_21.finish();
         }
+        crate::types::ServiceConfiguration::Agentspace(inner) => {
+            #[allow(unused_mut)]
+            let mut object_22 = object_7.key("agentspace").start_object();
+            crate::protocol_serde::shape_agent_space_configuration::ser_agent_space_configuration(&mut object_22, inner)?;
+            object_22.finish();
+        }
         crate::types::ServiceConfiguration::ReleaseManagement(inner) => {
             #[allow(unused_mut)]
-            let mut object_22 = object_7.key("releaseManagement").start_object();
-            crate::protocol_serde::shape_release_management_configuration::ser_release_management_configuration(&mut object_22, inner)?;
-            object_22.finish();
+            let mut object_23 = object_7.key("releaseManagement").start_object();
+            crate::protocol_serde::shape_release_management_configuration::ser_release_management_configuration(&mut object_23, inner)?;
+            object_23.finish();
         }
         crate::types::ServiceConfiguration::Unknown => {
             return Err(::aws_smithy_types::error::operation::SerializationError::unknown_variant(
@@ -321,6 +327,12 @@ where
                             crate::protocol_serde::shape_ms_teams_configuration::de_ms_teams_configuration(tokens, _value, depth + 1)?.ok_or_else(
                                 || ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'msteams' cannot be null"),
                             )?,
+                        )),
+                        "agentspace" => Some(crate::types::ServiceConfiguration::Agentspace(
+                            crate::protocol_serde::shape_agent_space_configuration::de_agent_space_configuration(tokens, _value, depth + 1)?
+                                .ok_or_else(|| {
+                                    ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'agentspace' cannot be null")
+                                })?,
                         )),
                         "releaseManagement" => Some(crate::types::ServiceConfiguration::ReleaseManagement(
                             crate::protocol_serde::shape_release_management_configuration::de_release_management_configuration(

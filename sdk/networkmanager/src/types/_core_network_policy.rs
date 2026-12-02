@@ -20,6 +20,17 @@ pub struct CoreNetworkPolicy {
     pub policy_errors: ::std::option::Option<::std::vec::Vec<crate::types::CoreNetworkPolicyError>>,
     /// <p>Describes a core network policy.</p>
     pub policy_document: ::std::option::Option<::std::string::String>,
+    /// <p>The state of the dry run for the policy version.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>PENDING</code> - The dry run is in progress.</p>
+    /// <p><code>AVAILABLE</code> - The dry run results are ready.</p>
+    /// <p><code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p>
+    /// <p><code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>
+    pub dry_run_state: ::std::option::Option<crate::types::DryRunState>,
+    /// <p>The timestamp when the dry run state of the policy version was last updated.</p>
+    pub dry_run_updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    /// <p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>
+    pub dry_run_failure_reason: ::std::option::Option<::std::string::String>,
 }
 impl CoreNetworkPolicy {
     /// <p>The ID of a core network.</p>
@@ -56,6 +67,23 @@ impl CoreNetworkPolicy {
     pub fn policy_document(&self) -> ::std::option::Option<&str> {
         self.policy_document.as_deref()
     }
+    /// <p>The state of the dry run for the policy version.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>PENDING</code> - The dry run is in progress.</p>
+    /// <p><code>AVAILABLE</code> - The dry run results are ready.</p>
+    /// <p><code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p>
+    /// <p><code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>
+    pub fn dry_run_state(&self) -> ::std::option::Option<&crate::types::DryRunState> {
+        self.dry_run_state.as_ref()
+    }
+    /// <p>The timestamp when the dry run state of the policy version was last updated.</p>
+    pub fn dry_run_updated_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.dry_run_updated_at.as_ref()
+    }
+    /// <p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>
+    pub fn dry_run_failure_reason(&self) -> ::std::option::Option<&str> {
+        self.dry_run_failure_reason.as_deref()
+    }
 }
 impl CoreNetworkPolicy {
     /// Creates a new builder-style object to manufacture [`CoreNetworkPolicy`](crate::types::CoreNetworkPolicy).
@@ -76,6 +104,9 @@ pub struct CoreNetworkPolicyBuilder {
     pub(crate) change_set_state: ::std::option::Option<crate::types::ChangeSetState>,
     pub(crate) policy_errors: ::std::option::Option<::std::vec::Vec<crate::types::CoreNetworkPolicyError>>,
     pub(crate) policy_document: ::std::option::Option<::std::string::String>,
+    pub(crate) dry_run_state: ::std::option::Option<crate::types::DryRunState>,
+    pub(crate) dry_run_updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) dry_run_failure_reason: ::std::option::Option<::std::string::String>,
 }
 impl CoreNetworkPolicyBuilder {
     /// <p>The ID of a core network.</p>
@@ -196,6 +227,63 @@ impl CoreNetworkPolicyBuilder {
     pub fn get_policy_document(&self) -> &::std::option::Option<::std::string::String> {
         &self.policy_document
     }
+    /// <p>The state of the dry run for the policy version.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>PENDING</code> - The dry run is in progress.</p>
+    /// <p><code>AVAILABLE</code> - The dry run results are ready.</p>
+    /// <p><code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p>
+    /// <p><code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>
+    pub fn dry_run_state(mut self, input: crate::types::DryRunState) -> Self {
+        self.dry_run_state = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The state of the dry run for the policy version.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>PENDING</code> - The dry run is in progress.</p>
+    /// <p><code>AVAILABLE</code> - The dry run results are ready.</p>
+    /// <p><code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p>
+    /// <p><code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>
+    pub fn set_dry_run_state(mut self, input: ::std::option::Option<crate::types::DryRunState>) -> Self {
+        self.dry_run_state = input;
+        self
+    }
+    /// <p>The state of the dry run for the policy version.</p>
+    /// <p>Possible values:</p>
+    /// <p><code>PENDING</code> - The dry run is in progress.</p>
+    /// <p><code>AVAILABLE</code> - The dry run results are ready.</p>
+    /// <p><code>STALE</code> - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.</p>
+    /// <p><code>FAILED</code> - The dry run failed. For the reason, see <code>DryRunFailureReason</code>.</p>
+    pub fn get_dry_run_state(&self) -> &::std::option::Option<crate::types::DryRunState> {
+        &self.dry_run_state
+    }
+    /// <p>The timestamp when the dry run state of the policy version was last updated.</p>
+    pub fn dry_run_updated_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.dry_run_updated_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp when the dry run state of the policy version was last updated.</p>
+    pub fn set_dry_run_updated_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.dry_run_updated_at = input;
+        self
+    }
+    /// <p>The timestamp when the dry run state of the policy version was last updated.</p>
+    pub fn get_dry_run_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.dry_run_updated_at
+    }
+    /// <p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>
+    pub fn dry_run_failure_reason(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.dry_run_failure_reason = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>
+    pub fn set_dry_run_failure_reason(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.dry_run_failure_reason = input;
+        self
+    }
+    /// <p>The reason that the dry run failed. The service returns this value only when <code>DryRunState</code> is <code>FAILED</code>.</p>
+    pub fn get_dry_run_failure_reason(&self) -> &::std::option::Option<::std::string::String> {
+        &self.dry_run_failure_reason
+    }
     /// Consumes the builder and constructs a [`CoreNetworkPolicy`](crate::types::CoreNetworkPolicy).
     pub fn build(self) -> crate::types::CoreNetworkPolicy {
         crate::types::CoreNetworkPolicy {
@@ -207,6 +295,9 @@ impl CoreNetworkPolicyBuilder {
             change_set_state: self.change_set_state,
             policy_errors: self.policy_errors,
             policy_document: self.policy_document,
+            dry_run_state: self.dry_run_state,
+            dry_run_updated_at: self.dry_run_updated_at,
+            dry_run_failure_reason: self.dry_run_failure_reason,
         }
     }
 }

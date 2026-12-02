@@ -1304,4 +1304,29 @@ impl RestoreDBClusterToPointInTimeFluentBuilder {
     pub fn get_associated_roles(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DbClusterAssociatedRole>> {
         self.inner.get_associated_roles()
     }
+    ///
+    /// Appends an item to `DataGroupRestoreConfigurations`.
+    ///
+    /// To override the contents of this collection use [`set_data_group_restore_configurations`](Self::set_data_group_restore_configurations).
+    ///
+    /// <p>A list of the data groups to restore, with optional encryption settings for each one.</p>
+    /// <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
+    pub fn data_group_restore_configurations(mut self, input: crate::types::DataGroupRestoreConfiguration) -> Self {
+        self.inner = self.inner.data_group_restore_configurations(input);
+        self
+    }
+    /// <p>A list of the data groups to restore, with optional encryption settings for each one.</p>
+    /// <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
+    pub fn set_data_group_restore_configurations(
+        mut self,
+        input: ::std::option::Option<::std::vec::Vec<crate::types::DataGroupRestoreConfiguration>>,
+    ) -> Self {
+        self.inner = self.inner.set_data_group_restore_configurations(input);
+        self
+    }
+    /// <p>A list of the data groups to restore, with optional encryption settings for each one.</p>
+    /// <p>If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.</p>
+    pub fn get_data_group_restore_configurations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::DataGroupRestoreConfiguration>> {
+        self.inner.get_data_group_restore_configurations()
+    }
 }

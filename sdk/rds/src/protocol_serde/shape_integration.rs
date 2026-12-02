@@ -110,7 +110,7 @@ pub fn de_integration(
                 builder = builder.set_tags(var_8);
             }
             ,
-            s if s.matches("DataFilter") /* DataFilter com.amazonaws.rds#Integration$DataFilter */ =>  {
+            s if s.matches("ErrorMessage") /* ErrorMessage com.amazonaws.rds#Integration$ErrorMessage */ =>  {
                 let var_9 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -120,24 +120,11 @@ pub fn de_integration(
                         ?
                     )
                 ;
-                builder = builder.set_data_filter(var_9);
+                builder = builder.set_error_message(var_9);
             }
             ,
-            s if s.matches("Description") /* Description com.amazonaws.rds#Integration$Description */ =>  {
+            s if s.matches("IntegrationCreateTime") /* IntegrationCreateTime com.amazonaws.rds#Integration$IntegrationCreateTime */ =>  {
                 let var_10 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_description(var_10);
-            }
-            ,
-            s if s.matches("CreateTime") /* CreateTime com.amazonaws.rds#Integration$CreateTime */ =>  {
-                let var_11 =
                     Some(
                         ::aws_smithy_types::DateTime::from_str(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -147,17 +134,80 @@ pub fn de_integration(
                         ?
                     )
                 ;
-                builder = builder.set_create_time(var_11);
+                builder = builder.set_integration_create_time(var_10);
+            }
+            ,
+            s if s.matches("DataFilter") /* DataFilter com.amazonaws.rds#Integration$DataFilter */ =>  {
+                let var_11 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_data_filter(var_11);
+            }
+            ,
+            s if s.matches("Description") /* Description com.amazonaws.rds#Integration$Description */ =>  {
+                let var_12 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_description(var_12);
+            }
+            ,
+            s if s.matches("DataRules") /* DataRules com.amazonaws.rds#Integration$DataRules */ =>  {
+                let var_13 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_data_rules(var_13);
+            }
+            ,
+            s if s.matches("CreateTime") /* CreateTime com.amazonaws.rds#Integration$CreateTime */ =>  {
+                let var_14 =
+                    Some(
+                        ::aws_smithy_types::DateTime::from_str(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            , ::aws_smithy_types::date_time::Format::DateTimeWithOffset
+                        )
+                        .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (timestamp: `com.amazonaws.rds#TStamp`)"))
+                        ?
+                    )
+                ;
+                builder = builder.set_create_time(var_14);
             }
             ,
             s if s.matches("Errors") /* Errors com.amazonaws.rds#Integration$Errors */ =>  {
-                let var_12 =
+                let var_15 =
                     Some(
                         crate::protocol_serde::shape_integration_error_list::de_integration_error_list(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_errors(var_12);
+                builder = builder.set_errors(var_15);
+            }
+            ,
+            s if s.matches("Statistics") /* Statistics com.amazonaws.rds#Integration$Statistics */ =>  {
+                let var_16 =
+                    Some(
+                        crate::protocol_serde::shape_integration_statistics::de_integration_statistics(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_statistics(var_16);
             }
             ,
             _ => {}

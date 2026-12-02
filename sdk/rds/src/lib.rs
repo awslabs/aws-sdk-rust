@@ -49,7 +49,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-rds = "1.166.0"
+//! aws-sdk-rds = "1.167.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -168,14 +168,14 @@ pub use config::Config;
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`AddRoleToDBCluster`](crate::operation::add_role_to_db_cluster) operation has
-/// a [`Client::add_role_to_db_cluster`], function which returns a builder for that operation.
+/// For example, the [`AddDBClusterToDBClusterGroup`](crate::operation::add_db_cluster_to_db_cluster_group) operation has
+/// a [`Client::add_db_cluster_to_db_cluster_group`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.add_role_to_db_cluster()
-///     .db_cluster_identifier("example")
+/// let result = client.add_db_cluster_to_db_cluster_group()
+///     .db_cluster_group_identifier("example")
 ///     .send()
 ///     .await;
 /// ```

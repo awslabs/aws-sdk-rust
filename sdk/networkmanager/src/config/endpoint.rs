@@ -29,12 +29,64 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for EndpointOverr
 #[cfg(test)]
 mod test {
 
-    /// For custom endpoint with region not set and fips disabled
+    /// For region aws-global with FIPS disabled and DualStack disabled
     #[test]
     fn test_1() {
         let params = crate::config::endpoint::Params::builder()
-            .endpoint("https://example.com".to_string())
+            .region("aws-global".to_string())
             .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-west-2.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-west-2.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// For region aws-us-gov-global with FIPS disabled and DualStack disabled
+    #[test]
+    fn test_2() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("aws-us-gov-global".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// For custom endpoint with region set and fips disabled and dualstack disabled
+    #[test]
+    fn test_3() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .endpoint("https://example.com".to_string())
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
@@ -46,28 +98,48 @@ mod test {
         );
     }
 
-    /// For custom endpoint with fips enabled
+    /// For custom endpoint with region not set and fips disabled and dualstack disabled
     #[test]
-    fn test_2() {
+    fn test_4() {
         let params = crate::config::endpoint::Params::builder()
+            .use_fips(false)
+            .use_dual_stack(false)
             .endpoint("https://example.com".to_string())
-            .use_fips(true)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let error = endpoint
-            .expect_err("expected error: Invalid Configuration: FIPS and custom endpoint are not supported [For custom endpoint with fips enabled]");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://example.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder().url("https://example.com").build()
+        );
+    }
+
+    /// For custom endpoint with fips enabled and dualstack disabled
+    #[test]
+    fn test_5() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .endpoint("https://example.com".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: Invalid Configuration: FIPS and custom endpoint are not supported [For custom endpoint with fips enabled and dualstack disabled]");
         assert_eq!(format!("{}", error), "Invalid Configuration: FIPS and custom endpoint are not supported")
     }
 
     /// For custom endpoint with fips disabled and dualstack enabled
     #[test]
-    fn test_3() {
+    fn test_6() {
         let params = crate::config::endpoint::Params::builder()
-            .endpoint("https://example.com".to_string())
+            .region("us-east-1".to_string())
             .use_fips(false)
             .use_dual_stack(true)
+            .endpoint("https://example.com".to_string())
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
@@ -79,78 +151,21 @@ mod test {
         )
     }
 
-    /// For region us-east-1 with FIPS enabled and DualStack enabled
-    #[test]
-    fn test_4() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-east-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(true)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-west-2.api.aws");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.us-west-2.api.aws")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-west-2".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-east-1 with FIPS enabled and DualStack disabled
-    #[test]
-    fn test_5() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-east-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-west-2.amazonaws.com");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.us-west-2.amazonaws.com")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-west-2".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-east-1 with FIPS disabled and DualStack enabled
-    #[test]
-    fn test_6() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-east-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(true)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-west-2.api.aws");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.us-west-2.api.aws")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-west-2".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-east-1 with FIPS disabled and DualStack disabled
+    /// Missing region
     #[test]
     fn test_7() {
+        let params = crate::config::endpoint::Params::builder()
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: Invalid Configuration: Missing Region [Missing region]");
+        assert_eq!(format!("{}", error), "Invalid Configuration: Missing Region")
+    }
+
+    /// NetworkManager case: AWS partition, region=us-east-1, dualstack = false, fips = false.
+    #[test]
+    fn test_8() {
         let params = crate::config::endpoint::Params::builder()
             .region("us-east-1".to_string())
             .use_fips(false)
@@ -165,86 +180,394 @@ mod test {
             ::aws_smithy_types::endpoint::Endpoint::builder()
                 .url("https://networkmanager.us-west-2.amazonaws.com")
                 .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-west-2".to_string())
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
                 )
                 .build()
         );
     }
 
-    /// For region cn-northwest-1 with FIPS enabled and DualStack enabled
-    #[test]
-    fn test_8() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("cn-northwest-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(true)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.cn-northwest-1.api.amazonwebservices.com.cn");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.cn-northwest-1.api.amazonwebservices.com.cn")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "cn-northwest-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region cn-northwest-1 with FIPS enabled and DualStack disabled
+    /// NetworkManager case: AWS partition, region=us-east-1, dualstack = true, fips = false.
     #[test]
     fn test_9() {
         let params = crate::config::endpoint::Params::builder()
-            .region("cn-northwest-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.cn-northwest-1.amazonaws.com.cn");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.cn-northwest-1.amazonaws.com.cn")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "cn-northwest-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region cn-northwest-1 with FIPS disabled and DualStack enabled
-    #[test]
-    fn test_10() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("cn-northwest-1".to_string())
+            .region("us-east-1".to_string())
             .use_fips(false)
             .use_dual_stack(true)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.cn-northwest-1.api.amazonwebservices.com.cn");
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-west-2.api.aws");
         assert_eq!(
             endpoint,
             ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.cn-northwest-1.api.amazonwebservices.com.cn")
+                .url("https://networkmanager.us-west-2.api.aws")
                 .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "cn-northwest-1".to_string())
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
                 )
                 .build()
         );
     }
 
-    /// For region cn-northwest-1 with FIPS disabled and DualStack disabled
+    /// NetworkManager case: AWS partition, region=us-east-1, dualstack = false, fips = true.
+    #[test]
+    fn test_10() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-west-2.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.us-west-2.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: AWS partition, region=us-east-1, dualstack = true, fips = true.
     #[test]
     fn test_11() {
         let params = crate::config::endpoint::Params::builder()
-            .region("cn-northwest-1".to_string())
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-west-2.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.us-west-2.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: AWS partition, region=us-west-2, dualstack = false, fips = false.
+    #[test]
+    fn test_12() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-west-2".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-west-2.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-west-2.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: AWS partition, region=us-west-2, dualstack = true, fips = false.
+    #[test]
+    fn test_13() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-west-2".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-west-2.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-west-2.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: AWS partition, region=us-west-2, dualstack = false, fips = true.
+    #[test]
+    fn test_14() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-west-2".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-west-2.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.us-west-2.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: AWS partition, region=us-west-2, dualstack = true, fips = true.
+    #[test]
+    fn test_15() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-west-2".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-west-2.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.us-west-2.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: GovCloud partition, region=us-gov-east-1, dualstack = false, fips = false.
+    #[test]
+    fn test_16() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: GovCloud partition, region=us-gov-east-1, dualstack = true, fips = false.
+    #[test]
+    fn test_17() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: GovCloud partition, region=us-gov-east-1, dualstack = false, fips = true.
+    #[test]
+    fn test_18() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: GovCloud partition, region=us-gov-east-1, dualstack = true, fips = true.
+    #[test]
+    fn test_19() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: GovCloud partition, region=us-gov-west-1, dualstack = false, fips = false.
+    #[test]
+    fn test_20() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: GovCloud partition, region=us-gov-west-1, dualstack = true, fips = false.
+    #[test]
+    fn test_21() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: GovCloud partition, region=us-gov-west-1, dualstack = false, fips = true.
+    #[test]
+    fn test_22() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: GovCloud partition, region=us-gov-west-1, dualstack = true, fips = true.
+    #[test]
+    fn test_23() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-gov-west-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-gov-west-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: China partition, region=cn-north-1, dualstack = false, fips = false.
+    #[test]
+    fn test_24() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
             .use_fips(false)
             .use_dual_stack(false)
             .build_without_validators()
@@ -263,312 +586,374 @@ mod test {
         );
     }
 
-    /// For region eusc-de-east-1 with FIPS enabled and DualStack disabled
-    #[test]
-    fn test_12() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("eusc-de-east-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.eusc-de-east-1.amazonaws.eu");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.eusc-de-east-1.amazonaws.eu")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "eusc-de-east-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region eusc-de-east-1 with FIPS disabled and DualStack disabled
-    #[test]
-    fn test_13() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("eusc-de-east-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.eusc-de-east-1.amazonaws.eu");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.eusc-de-east-1.amazonaws.eu")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "eusc-de-east-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-iso-east-1 with FIPS enabled and DualStack disabled
-    #[test]
-    fn test_14() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-iso-east-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-iso-east-1.c2s.ic.gov");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.us-iso-east-1.c2s.ic.gov")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-iso-east-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-iso-east-1 with FIPS disabled and DualStack disabled
-    #[test]
-    fn test_15() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-iso-east-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-iso-east-1.c2s.ic.gov");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.us-iso-east-1.c2s.ic.gov")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-iso-east-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-isob-east-1 with FIPS enabled and DualStack disabled
-    #[test]
-    fn test_16() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-isob-east-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-isob-east-1.sc2s.sgov.gov");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.us-isob-east-1.sc2s.sgov.gov")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-isob-east-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-isob-east-1 with FIPS disabled and DualStack disabled
-    #[test]
-    fn test_17() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-isob-east-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-isob-east-1.sc2s.sgov.gov");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.us-isob-east-1.sc2s.sgov.gov")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-isob-east-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region eu-isoe-west-1 with FIPS enabled and DualStack disabled
-    #[test]
-    fn test_18() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("eu-isoe-west-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.eu-isoe-west-1.cloud.adc-e.uk");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.eu-isoe-west-1.cloud.adc-e.uk")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "eu-isoe-west-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region eu-isoe-west-1 with FIPS disabled and DualStack disabled
-    #[test]
-    fn test_19() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("eu-isoe-west-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.eu-isoe-west-1.cloud.adc-e.uk");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.eu-isoe-west-1.cloud.adc-e.uk")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "eu-isoe-west-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-isof-south-1 with FIPS enabled and DualStack disabled
-    #[test]
-    fn test_20() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-isof-south-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-isof-south-1.csp.hci.ic.gov");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager-fips.us-isof-south-1.csp.hci.ic.gov")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-isof-south-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-isof-south-1 with FIPS disabled and DualStack disabled
-    #[test]
-    fn test_21() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-isof-south-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-isof-south-1.csp.hci.ic.gov");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.us-isof-south-1.csp.hci.ic.gov")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-isof-south-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-gov-west-1 with FIPS enabled and DualStack enabled
-    #[test]
-    fn test_22() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-gov-west-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(true)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.api.aws");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.us-gov-west-1.api.aws")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-gov-west-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-gov-west-1 with FIPS enabled and DualStack disabled
-    #[test]
-    fn test_23() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-gov-west-1".to_string())
-            .use_fips(true)
-            .use_dual_stack(false)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.amazonaws.com");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.us-gov-west-1.amazonaws.com")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-gov-west-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-gov-west-1 with FIPS disabled and DualStack enabled
-    #[test]
-    fn test_24() {
-        let params = crate::config::endpoint::Params::builder()
-            .region("us-gov-west-1".to_string())
-            .use_fips(false)
-            .use_dual_stack(true)
-            .build_without_validators()
-            .expect("invalid params");
-        let resolver = crate::config::endpoint::DefaultResolver::new();
-        let endpoint = resolver.resolve_endpoint(&params);
-        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-gov-west-1.api.aws");
-        assert_eq!(
-            endpoint,
-            ::aws_smithy_types::endpoint::Endpoint::builder()
-                .url("https://networkmanager.us-gov-west-1.api.aws")
-                .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-gov-west-1".to_string())
-                )
-                .build()
-        );
-    }
-
-    /// For region us-gov-west-1 with FIPS disabled and DualStack disabled
+    /// NetworkManager case: China partition, region=cn-north-1, dualstack = true, fips = false.
     #[test]
     fn test_25() {
         let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.cn-northwest-1.api.amazonwebservices.com.cn");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.cn-northwest-1.api.amazonwebservices.com.cn")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "cn-northwest-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: China partition, region=cn-north-1, dualstack = false, fips = true.
+    #[test]
+    fn test_26() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.cn-northwest-1.amazonaws.com.cn");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.cn-northwest-1.amazonaws.com.cn")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "cn-northwest-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkManager case: China partition, region=cn-north-1, dualstack = true, fips = true.
+    #[test]
+    fn test_27() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.cn-northwest-1.api.amazonwebservices.com.cn");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.cn-northwest-1.api.amazonwebservices.com.cn")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "cn-northwest-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkScope operation in us-east-1 (plain)
+    #[test]
+    fn test_28() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .network_agent_regional(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-east-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-east-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkScope operation in us-east-1 (dualstack)
+    #[test]
+    fn test_29() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .network_agent_regional(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-east-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkScope operation in us-east-1 (fips)
+    #[test]
+    fn test_30() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .network_agent_regional(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-east-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.us-east-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkScope operation in us-east-1 (fips+dualstack)
+    #[test]
+    fn test_31() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .network_agent_regional(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.us-east-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// tag operation on a network-scope ARN in us-east-1 (plain)
+    #[test]
+    fn test_32() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .operation_type("TAGGING".to_string())
+            .resource_arn("arn:aws:networkmanager:us-east-1:123456789012:network-scope/network-scope-0123456789abcdef0".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-east-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-east-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// tag operation on a network-scope ARN in us-east-1 (dualstack)
+    #[test]
+    fn test_33() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(true)
+            .operation_type("TAGGING".to_string())
+            .resource_arn("arn:aws:networkmanager:us-east-1:123456789012:network-scope/network-scope-0123456789abcdef0".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-east-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// tag operation on a network-scope ARN in us-east-1 (fips)
+    #[test]
+    fn test_34() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(false)
+            .operation_type("TAGGING".to_string())
+            .resource_arn("arn:aws:networkmanager:us-east-1:123456789012:network-scope/network-scope-0123456789abcdef0".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-east-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.us-east-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// tag operation on a network-scope ARN in us-east-1 (fips+dualstack)
+    #[test]
+    fn test_35() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(true)
+            .use_dual_stack(true)
+            .operation_type("TAGGING".to_string())
+            .resource_arn("arn:aws:networkmanager:us-east-1:123456789012:network-scope/network-scope-0123456789abcdef0".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager-fips.us-east-1.api.aws");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager-fips.us-east-1.api.aws")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-east-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkScope operation in a Region with no front end yet still resolves regionally
+    #[test]
+    fn test_36() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("ca-central-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .network_agent_regional(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.ca-central-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.ca-central-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "ca-central-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// tag operation on a network-scope ARN in a Region with no front end yet still resolves regionally
+    #[test]
+    fn test_37() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("ca-central-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .operation_type("TAGGING".to_string())
+            .resource_arn("arn:aws:networkmanager:ca-central-1:123456789012:network-scope/network-scope-0123456789abcdef0".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.ca-central-1.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.ca-central-1.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "ca-central-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkScope operation in the China partition uses its own suffix
+    #[test]
+    fn test_38() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("cn-north-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .network_agent_regional(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.cn-north-1.amazonaws.com.cn");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.cn-north-1.amazonaws.com.cn")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "cn-north-1".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkScope operation in GovCloud resolves regionally
+    #[test]
+    fn test_39() {
+        let params = crate::config::endpoint::Params::builder()
             .region("us-gov-west-1".to_string())
             .use_fips(false)
             .use_dual_stack(false)
+            .network_agent_regional(true)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
@@ -579,22 +964,130 @@ mod test {
             ::aws_smithy_types::endpoint::Endpoint::builder()
                 .url("https://networkmanager.us-gov-west-1.amazonaws.com")
                 .auth_scheme(
-                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 1).put("signingRegion", "us-gov-west-1".to_string())
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-gov-west-1".to_string())
                 )
                 .build()
         );
     }
 
-    /// Missing region
+    /// An unflagged operation keeps the partition endpoint
     #[test]
-    fn test_26() {
+    fn test_40() {
         let params = crate::config::endpoint::Params::builder()
+            .region("us-east-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
             .build_without_validators()
             .expect("invalid params");
         let resolver = crate::config::endpoint::DefaultResolver::new();
         let endpoint = resolver.resolve_endpoint(&params);
-        let error = endpoint.expect_err("expected error: Invalid Configuration: Missing Region [Missing region]");
-        assert_eq!(format!("{}", error), "Invalid Configuration: Missing Region")
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-west-2.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-west-2.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// A tag operation on a global-network ARN is not ours
+    #[test]
+    fn test_41() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("eu-west-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .operation_type("TAGGING".to_string())
+            .resource_arn("arn:aws:networkmanager::123456789012:global-network/global-network-0123456789abcdef0".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-west-2.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-west-2.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// A tag operation on a core-network ARN is not ours
+    #[test]
+    fn test_42() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("eu-west-1".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .operation_type("TAGGING".to_string())
+            .resource_arn("arn:aws:networkmanager::123456789012:core-network/core-network-0123456789abcdef0".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let endpoint = endpoint.expect("Expected valid endpoint: https://networkmanager.us-west-2.amazonaws.com");
+        assert_eq!(
+            endpoint,
+            ::aws_smithy_types::endpoint::Endpoint::builder()
+                .url("https://networkmanager.us-west-2.amazonaws.com")
+                .auth_scheme(
+                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4", 2)
+                        .put("signingName", "networkmanager".to_string())
+                        .put("signingRegion", "us-west-2".to_string())
+                )
+                .build()
+        );
+    }
+
+    /// NetworkScope operation with a Region that is not a valid host label
+    #[test]
+    fn test_43() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("not a valid DNS name".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .network_agent_regional(true)
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: Invalid Configuration: Region not a valid DNS name is not a valid host label [NetworkScope operation with a Region that is not a valid host label]");
+        assert_eq!(
+            format!("{}", error),
+            "Invalid Configuration: Region not a valid DNS name is not a valid host label"
+        )
+    }
+
+    /// Tag operation on a network-scope ARN with a Region that is not a valid host label
+    #[test]
+    fn test_44() {
+        let params = crate::config::endpoint::Params::builder()
+            .region("not a valid DNS name".to_string())
+            .use_fips(false)
+            .use_dual_stack(false)
+            .operation_type("TAGGING".to_string())
+            .resource_arn("arn:aws:networkmanager:us-east-1:123456789012:network-scope/network-scope-0123456789abcdef0".to_string())
+            .build_without_validators()
+            .expect("invalid params");
+        let resolver = crate::config::endpoint::DefaultResolver::new();
+        let endpoint = resolver.resolve_endpoint(&params);
+        let error = endpoint.expect_err("expected error: Invalid Configuration: Region not a valid DNS name is not a valid host label [Tag operation on a network-scope ARN with a Region that is not a valid host label]");
+        assert_eq!(
+            format!("{}", error),
+            "Invalid Configuration: Region not a valid DNS name is not a valid host label"
+        )
     }
 }
 
@@ -676,10 +1169,13 @@ impl DefaultResolver {
         let mut context = ConditionContext::default();
 
         // Param bindings
+        let region = &params.region;
         let use_dual_stack = &params.use_dual_stack;
         let use_fips = &params.use_fips;
         let endpoint = &params.endpoint;
-        let region = &params.region;
+        let network_agent_regional = &params.network_agent_regional;
+        let operation_type = &params.operation_type;
+        let resource_arn = &params.resource_arn;
 
         let mut current_ref: i32 = 2;
         loop {
@@ -699,61 +1195,116 @@ impl DefaultResolver {
                             let endpoint = params.endpoint.as_deref().unwrap_or_default();
                             ::std::result::Result::Ok(::aws_smithy_types::endpoint::Endpoint::builder().url(endpoint.to_owned()).build())
                         }
-                        4 => ::std::result::Result::Ok(
-                            ::aws_smithy_types::endpoint::Endpoint::builder()
-                                .url("https://networkmanager.us-west-2.amazonaws.com".to_string())
-                                .auth_scheme(
-                                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 1)
-                                        .put("signingRegion", "us-west-2"),
-                                )
-                                .build(),
-                        ),
-                        5 => ::std::result::Result::Ok(
-                            ::aws_smithy_types::endpoint::Endpoint::builder()
-                                .url("https://networkmanager.us-west-2.api.aws".to_string())
-                                .auth_scheme(
-                                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 1)
-                                        .put("signingRegion", "us-west-2"),
-                                )
-                                .build(),
-                        ),
-                        6 => ::std::result::Result::Ok(
-                            ::aws_smithy_types::endpoint::Endpoint::builder()
-                                .url("https://networkmanager-fips.us-west-2.amazonaws.com".to_string())
-                                .auth_scheme(
-                                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 1)
-                                        .put("signingRegion", "us-west-2"),
-                                )
-                                .build(),
-                        ),
-                        7 => ::std::result::Result::Ok(
-                            ::aws_smithy_types::endpoint::Endpoint::builder()
-                                .url("https://networkmanager-fips.us-west-2.api.aws".to_string())
-                                .auth_scheme(
-                                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 1)
-                                        .put("signingRegion", "us-west-2"),
-                                )
-                                .build(),
-                        ),
-                        8 => ::std::result::Result::Ok(
-                            ::aws_smithy_types::endpoint::Endpoint::builder()
-                                .url("https://networkmanager.us-gov-west-1.amazonaws.com".to_string())
-                                .auth_scheme(
-                                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 1)
-                                        .put("signingRegion", "us-gov-west-1"),
-                                )
-                                .build(),
-                        ),
-                        9 => ::std::result::Result::Ok(
-                            ::aws_smithy_types::endpoint::Endpoint::builder()
-                                .url("https://networkmanager.us-gov-west-1.api.aws".to_string())
-                                .auth_scheme(
-                                    ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 1)
-                                        .put("signingRegion", "us-gov-west-1"),
-                                )
-                                .build(),
-                        ),
+                        4 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager-fips.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", region.as_ref()),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        5 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                            "DualStack is enabled but this partition does not support DualStack".to_string(),
+                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
+                        6 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                            "FIPS is enabled but this partition does not support FIPS".to_string(),
+                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
+                        7 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager-fips.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", region.as_ref()),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        8 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", region.as_ref()),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        9 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&region.as_ref());
+                                        out.push_str(".");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", region.as_ref()),
+                                    )
+                                    .build(),
+                            )
+                        }
                         10 => {
+                            let region = params.region.as_deref().unwrap_or_default();
+                            ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message({
+                                let mut out = String::new();
+                                out.push_str("Invalid Configuration: Region ");
+                                #[allow(clippy::needless_borrow)]
+                                out.push_str(&region.as_ref());
+                                out.push_str(" is not a valid host label");
+                                out
+                            })) as ::aws_smithy_runtime_api::box_error::BoxError)
+                        }
+                        11 => {
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
@@ -774,9 +1325,6 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        11 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "FIPS and DualStack are enabled, but this partition does not support one or both".to_string(),
-                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
                         12 => {
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
@@ -798,10 +1346,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        13 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "FIPS is enabled but this partition does not support FIPS".to_string(),
-                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
-                        14 => {
+                        13 => {
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
@@ -822,10 +1367,7 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        15 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
-                            "DualStack is enabled but this partition does not support DualStack".to_string(),
-                        )) as ::aws_smithy_runtime_api::box_error::BoxError),
-                        16 => {
+                        14 => {
                             let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
                             ::std::result::Result::Ok(
                                 ::aws_smithy_types::endpoint::Endpoint::builder()
@@ -846,7 +1388,121 @@ impl DefaultResolver {
                                     .build(),
                             )
                         }
-                        17 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
+                        15 => {
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager.us-gov-west-1.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", "us-gov-west-1"),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        16 => {
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager.us-gov-west-1.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", "us-gov-west-1"),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        17 => {
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager-fips.us-west-2.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", "us-west-2"),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        18 => {
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager.us-west-2.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dual_stack_dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", "us-west-2"),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        19 => {
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager-fips.us-west-2.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", "us-west-2"),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        20 => {
+                            let partition_result = context.partition_result.as_ref().expect("Guaranteed to have a value by earlier checks.");
+                            ::std::result::Result::Ok(
+                                ::aws_smithy_types::endpoint::Endpoint::builder()
+                                    .url({
+                                        let mut out = String::new();
+                                        out.push_str("https://networkmanager.us-west-2.");
+                                        #[allow(clippy::needless_borrow)]
+                                        out.push_str(&partition_result.dns_suffix());
+                                        out
+                                    })
+                                    .auth_scheme(
+                                        ::aws_smithy_types::endpoint::EndpointAuthScheme::with_capacity("sigv4".to_string(), 2)
+                                            .put("signingName", "networkmanager")
+                                            .put("signingRegion", "us-west-2"),
+                                    )
+                                    .build(),
+                            )
+                        }
+                        21 => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
                             "Invalid Configuration: Missing Region".to_string(),
                         )) as ::aws_smithy_runtime_api::box_error::BoxError),
                         _ => ::std::result::Result::Err(Box::new(::aws_smithy_http::endpoint::ResolveEndpointError::message(
@@ -876,27 +1532,72 @@ impl DefaultResolver {
                                 partition_result.is_some()
                             }
                         })(&mut _diagnostic_collector),
-                        3 => (use_fips) == (&true),
-                        4 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
-                            let partition_result = &context.partition_result;
+                        3 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_resolver = &self.partition_resolver;
-                            (if let Some(inner) = partition_result {
-                                inner.name()
-                            } else {
-                                return false;
-                            }) == ("aws")
+                            (crate::endpoint_lib::coalesce::coalesce!(network_agent_regional.clone(), false)) == (true)
                         })(&mut _diagnostic_collector),
-                        5 => (use_dual_stack) == (&true),
+                        4 => operation_type.is_some(),
+                        5 => resource_arn.is_some(),
                         6 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
-                            let partition_result = &context.partition_result;
                             let partition_resolver = &self.partition_resolver;
-                            (if let Some(inner) = partition_result {
-                                inner.name()
-                            } else {
-                                return false;
-                            }) == ("aws-us-gov")
+                            (operation_type) == &mut Some(("TAGGING".to_string().into()))
                         })(&mut _diagnostic_collector),
                         7 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let arn = &mut context.arn;
+                            let partition_resolver = &self.partition_resolver;
+                            {
+                                *arn = crate::endpoint_lib::arn::parse_arn(
+                                    if let Some(param) = resource_arn { param } else { return false },
+                                    _diagnostic_collector,
+                                )
+                                .map(|inner| inner.into());
+                                arn.is_some()
+                            }
+                        })(&mut _diagnostic_collector),
+                        8 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let arn = &context.arn;
+                            let resource_type = &mut context.resource_type;
+                            let partition_resolver = &self.partition_resolver;
+                            {
+                                *resource_type = if let Some(inner) = arn {
+                                    inner.resource_id().first().cloned()
+                                } else {
+                                    return false;
+                                }
+                                .map(|inner| inner.into());
+                                resource_type.is_some()
+                            }
+                        })(&mut _diagnostic_collector),
+                        9 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let resource_type = &context.resource_type;
+                            let partition_resolver = &self.partition_resolver;
+                            (resource_type) == &mut Some(("network-scope".to_string().into()))
+                        })(&mut _diagnostic_collector),
+                        10 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let arn = &context.arn;
+                            let partition_resolver = &self.partition_resolver;
+                            (if let Some(inner) = arn { inner.service() } else { return false }) == ("networkmanager")
+                        })(&mut _diagnostic_collector),
+                        11 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let partition_resolver = &self.partition_resolver;
+                            crate::endpoint_lib::host::is_valid_host_label(
+                                if let Some(param) = region { param } else { return false },
+                                false,
+                                _diagnostic_collector,
+                            )
+                        })(&mut _diagnostic_collector),
+                        12 => (use_fips) == (&true),
+                        13 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let partition_result = &context.partition_result;
+                            let partition_resolver = &self.partition_resolver;
+                            (if let Some(inner) = partition_result {
+                                inner.supports_fips()
+                            } else {
+                                return false;
+                            }) == (true)
+                        })(&mut _diagnostic_collector),
+                        14 => (use_dual_stack) == (&true),
+                        15 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_result = &context.partition_result;
                             let partition_resolver = &self.partition_resolver;
                             (if let Some(inner) = partition_result {
@@ -905,14 +1606,23 @@ impl DefaultResolver {
                                 return false;
                             }) == (true)
                         })(&mut _diagnostic_collector),
-                        8 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                        16 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
                             let partition_result = &context.partition_result;
                             let partition_resolver = &self.partition_resolver;
                             (if let Some(inner) = partition_result {
-                                inner.supports_fips()
+                                inner.name()
                             } else {
                                 return false;
-                            }) == (true)
+                            }) == ("aws-us-gov")
+                        })(&mut _diagnostic_collector),
+                        17 => (|_diagnostic_collector: &mut crate::endpoint_lib::diagnostic::DiagnosticCollector| -> bool {
+                            let partition_result = &context.partition_result;
+                            let partition_resolver = &self.partition_resolver;
+                            (if let Some(inner) = partition_result {
+                                inner.name()
+                            } else {
+                                return false;
+                            }) == ("aws")
                         })(&mut _diagnostic_collector),
                         _ => unreachable!("Invalid condition index"),
                     };
@@ -940,7 +1650,7 @@ impl crate::config::endpoint::ResolveEndpoint for DefaultResolver {
         ::aws_smithy_runtime_api::client::endpoint::EndpointFuture::ready(result)
     }
 }
-const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 19] = [
+const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 35] = [
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: -1,
         high_ref: 1,
@@ -948,91 +1658,171 @@ const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 19] = [
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 0,
-        high_ref: 18,
+        high_ref: 34,
         low_ref: 3,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 1,
         high_ref: 4,
-        low_ref: 100000017,
+        low_ref: 100000021,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 2,
         high_ref: 5,
-        low_ref: 100000017,
+        low_ref: 100000021,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 3,
-        high_ref: 10,
+        high_ref: 27,
         low_ref: 6,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 4,
-        high_ref: 9,
-        low_ref: 7,
+        high_ref: 7,
+        low_ref: 13,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 5,
         high_ref: 8,
-        low_ref: 100000016,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 7,
-        high_ref: 100000014,
-        low_ref: 100000015,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
-        high_ref: 100000005,
-        low_ref: 100000004,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 4,
-        high_ref: 17,
-        low_ref: 11,
-    },
-    crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
-        high_ref: 14,
-        low_ref: 12,
+        low_ref: 13,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 6,
-        high_ref: 100000008,
+        high_ref: 9,
+        low_ref: 13,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 7,
+        high_ref: 10,
         low_ref: 13,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
         condition_index: 8,
-        high_ref: 100000012,
-        low_ref: 100000013,
+        high_ref: 11,
+        low_ref: 13,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 6,
-        high_ref: 100000009,
+        condition_index: 9,
+        high_ref: 12,
+        low_ref: 13,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 10,
+        high_ref: 27,
+        low_ref: 13,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 12,
+        high_ref: 20,
+        low_ref: 14,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 14,
+        high_ref: 17,
         low_ref: 15,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 7,
-        high_ref: 16,
-        low_ref: 100000011,
+        condition_index: 16,
+        high_ref: 100000016,
+        low_ref: 16,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 8,
-        high_ref: 100000010,
-        low_ref: 100000011,
+        condition_index: 17,
+        high_ref: 100000020,
+        low_ref: 100000014,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
-        high_ref: 100000007,
-        low_ref: 100000006,
+        condition_index: 15,
+        high_ref: 18,
+        low_ref: 100000005,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 3,
-        high_ref: 100000001,
+        condition_index: 16,
+        high_ref: 100000015,
         low_ref: 19,
     },
     crate::endpoint_lib::bdd_interpreter::BddNode {
-        condition_index: 5,
+        condition_index: 17,
+        high_ref: 100000018,
+        low_ref: 100000013,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 13,
+        high_ref: 21,
+        low_ref: 100000006,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 14,
+        high_ref: 24,
+        low_ref: 22,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 16,
+        high_ref: 100000016,
+        low_ref: 23,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 17,
+        high_ref: 100000019,
+        low_ref: 100000012,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 15,
+        high_ref: 25,
+        low_ref: 100000005,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 16,
+        high_ref: 100000015,
+        low_ref: 26,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 17,
+        high_ref: 100000017,
+        low_ref: 100000011,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 11,
+        high_ref: 28,
+        low_ref: 100000010,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 12,
+        high_ref: 31,
+        low_ref: 29,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 14,
+        high_ref: 30,
+        low_ref: 100000009,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 15,
+        high_ref: 100000008,
+        low_ref: 100000005,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 13,
+        high_ref: 32,
+        low_ref: 100000006,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 14,
+        high_ref: 33,
+        low_ref: 100000007,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 15,
+        high_ref: 100000004,
+        low_ref: 100000005,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 12,
+        high_ref: 100000001,
+        low_ref: 35,
+    },
+    crate::endpoint_lib::bdd_interpreter::BddNode {
+        condition_index: 14,
         high_ref: 100000002,
         low_ref: 100000003,
     },
@@ -1043,6 +1833,8 @@ const NODES: [crate::endpoint_lib::bdd_interpreter::BddNode; 19] = [
 #[allow(unused_lifetimes)]
 pub(crate) struct ConditionContext<'a> {
     pub(crate) partition_result: Option<crate::endpoint_lib::partition::Partition<'a>>,
+    pub(crate) arn: Option<crate::endpoint_lib::arn::Arn<'a>>,
+    pub(crate) resource_type: ::std::option::Option<::std::string::String>,
     // Sometimes none of the members reference the lifetime, this makes it still valid
     phantom: std::marker::PhantomData<&'a ()>,
 }
@@ -1051,19 +1843,29 @@ pub(crate) struct ConditionContext<'a> {
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 /// Configuration parameters for resolving the correct endpoint
 pub struct Params {
+    /// The AWS region used to dispatch the request.
+    pub(crate) region: ::std::option::Option<::std::string::String>,
     /// When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.
     pub(crate) use_dual_stack: bool,
     /// When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.
     pub(crate) use_fips: bool,
     /// Override the endpoint used to send this request
     pub(crate) endpoint: ::std::option::Option<::std::string::String>,
-    /// The AWS region used to dispatch the request.
-    pub(crate) region: ::std::option::Option<::std::string::String>,
+    /// Internal parameter marking an operation that a regional Network Agent (NetworkScope) front end serves. Unset for every other NetworkManager operation, which remains served from the partition endpoint.
+    pub(crate) network_agent_regional: ::std::option::Option<bool>,
+    /// Internal parameter to distinguish Tagging APIs. For non tagging APIs, this is unset. For tagging API's, this value is TAGGING
+    pub(crate) operation_type: ::std::option::Option<::std::string::String>,
+    /// The ARN of the resource a tag operation addresses. Bound from the request member; unset on every other operation.
+    pub(crate) resource_arn: ::std::option::Option<::std::string::String>,
 }
 impl Params {
     /// Create a builder for [`Params`]
     pub fn builder() -> crate::config::endpoint::ParamsBuilder {
         crate::config::endpoint::ParamsBuilder::default()
+    }
+    /// The AWS region used to dispatch the request.
+    pub fn region(&self) -> ::std::option::Option<&str> {
+        self.region.as_deref()
     }
     /// When true, use the dual-stack endpoint. If the configured endpoint does not support dual-stack, dispatching the request MAY return an error.
     pub fn use_dual_stack(&self) -> ::std::option::Option<bool> {
@@ -1077,19 +1879,30 @@ impl Params {
     pub fn endpoint(&self) -> ::std::option::Option<&str> {
         self.endpoint.as_deref()
     }
-    /// The AWS region used to dispatch the request.
-    pub fn region(&self) -> ::std::option::Option<&str> {
-        self.region.as_deref()
+    /// Internal parameter marking an operation that a regional Network Agent (NetworkScope) front end serves. Unset for every other NetworkManager operation, which remains served from the partition endpoint.
+    pub fn network_agent_regional(&self) -> ::std::option::Option<bool> {
+        self.network_agent_regional
+    }
+    /// Internal parameter to distinguish Tagging APIs. For non tagging APIs, this is unset. For tagging API's, this value is TAGGING
+    pub fn operation_type(&self) -> ::std::option::Option<&str> {
+        self.operation_type.as_deref()
+    }
+    /// The ARN of the resource a tag operation addresses. Bound from the request member; unset on every other operation.
+    pub fn resource_arn(&self) -> ::std::option::Option<&str> {
+        self.resource_arn.as_deref()
     }
 }
 
 /// Builder for [`Params`]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
 pub struct ParamsBuilder {
+    region: ::std::option::Option<::std::string::String>,
     use_dual_stack: ::std::option::Option<bool>,
     use_fips: ::std::option::Option<bool>,
     endpoint: ::std::option::Option<::std::string::String>,
-    region: ::std::option::Option<::std::string::String>,
+    network_agent_regional: ::std::option::Option<bool>,
+    operation_type: ::std::option::Option<::std::string::String>,
+    resource_arn: ::std::option::Option<::std::string::String>,
 }
 impl ParamsBuilder {
     /// Consume this builder, creating [`Params`].
@@ -1115,6 +1928,7 @@ impl ParamsBuilder {
         Ok(
             #[allow(clippy::unnecessary_lazy_evaluations)]
             crate::config::endpoint::Params {
+                region: self.region,
                 use_dual_stack: self
                     .use_dual_stack
                     .or_else(|| Some(false))
@@ -1124,9 +1938,26 @@ impl ParamsBuilder {
                     .or_else(|| Some(false))
                     .ok_or_else(|| crate::config::endpoint::InvalidParams::missing("use_fips"))?,
                 endpoint: self.endpoint,
-                region: self.region,
+                network_agent_regional: self.network_agent_regional,
+                operation_type: self.operation_type,
+                resource_arn: self.resource_arn,
             },
         )
+    }
+    /// Sets the value for region
+    ///
+    /// The AWS region used to dispatch the request.
+    pub fn region(mut self, value: impl Into<::std::string::String>) -> Self {
+        self.region = Some(value.into());
+        self
+    }
+
+    /// Sets the value for region
+    ///
+    /// The AWS region used to dispatch the request.
+    pub fn set_region(mut self, param: Option<::std::string::String>) -> Self {
+        self.region = param;
+        self
     }
     /// Sets the value for use_dual_stack
     ///
@@ -1177,19 +2008,49 @@ impl ParamsBuilder {
         self.endpoint = param;
         self
     }
-    /// Sets the value for region
+    /// Sets the value for network_agent_regional
     ///
-    /// The AWS region used to dispatch the request.
-    pub fn region(mut self, value: impl Into<::std::string::String>) -> Self {
-        self.region = Some(value.into());
+    /// Internal parameter marking an operation that a regional Network Agent (NetworkScope) front end serves. Unset for every other NetworkManager operation, which remains served from the partition endpoint.
+    pub fn network_agent_regional(mut self, value: impl Into<bool>) -> Self {
+        self.network_agent_regional = Some(value.into());
         self
     }
 
-    /// Sets the value for region
+    /// Sets the value for network_agent_regional
     ///
-    /// The AWS region used to dispatch the request.
-    pub fn set_region(mut self, param: Option<::std::string::String>) -> Self {
-        self.region = param;
+    /// Internal parameter marking an operation that a regional Network Agent (NetworkScope) front end serves. Unset for every other NetworkManager operation, which remains served from the partition endpoint.
+    pub fn set_network_agent_regional(mut self, param: Option<bool>) -> Self {
+        self.network_agent_regional = param;
+        self
+    }
+    /// Sets the value for operation_type
+    ///
+    /// Internal parameter to distinguish Tagging APIs. For non tagging APIs, this is unset. For tagging API's, this value is TAGGING
+    pub fn operation_type(mut self, value: impl Into<::std::string::String>) -> Self {
+        self.operation_type = Some(value.into());
+        self
+    }
+
+    /// Sets the value for operation_type
+    ///
+    /// Internal parameter to distinguish Tagging APIs. For non tagging APIs, this is unset. For tagging API's, this value is TAGGING
+    pub fn set_operation_type(mut self, param: Option<::std::string::String>) -> Self {
+        self.operation_type = param;
+        self
+    }
+    /// Sets the value for resource_arn
+    ///
+    /// The ARN of the resource a tag operation addresses. Bound from the request member; unset on every other operation.
+    pub fn resource_arn(mut self, value: impl Into<::std::string::String>) -> Self {
+        self.resource_arn = Some(value.into());
+        self
+    }
+
+    /// Sets the value for resource_arn
+    ///
+    /// The ARN of the resource a tag operation addresses. Bound from the request member; unset on every other operation.
+    pub fn set_resource_arn(mut self, param: Option<::std::string::String>) -> Self {
+        self.resource_arn = param;
         self
     }
 }

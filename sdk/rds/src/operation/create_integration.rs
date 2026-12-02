@@ -212,6 +212,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for CreateIntegra
                 captured.insert("Description", value);
             }
         }
+        if requested.should_capture("DataRules") {
+            if let ::std::option::Option::Some(value) = input.data_rules.as_deref() {
+                captured.insert("DataRules", value);
+            }
+        }
 
         cfg.interceptor_state().store_put(captured);
         ::std::result::Result::Ok(())

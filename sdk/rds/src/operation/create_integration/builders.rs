@@ -245,4 +245,18 @@ impl CreateIntegrationFluentBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_description()
     }
+    /// <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn data_rules(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.data_rules(input.into());
+        self
+    }
+    /// <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn set_data_rules(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_data_rules(input);
+        self
+    }
+    /// <p>Data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn get_data_rules(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_data_rules()
+    }
 }

@@ -30,6 +30,8 @@ pub struct UpgradeTarget {
     pub supports_local_write_forwarding: ::std::option::Option<bool>,
     /// <p>Indicates whether the DB engine version supports zero-ETL integrations with Amazon Redshift.</p>
     pub supports_integrations: ::std::option::Option<bool>,
+    /// <p>Specifies whether the target engine version supports data groups.</p>
+    pub supports_data_groups: ::std::option::Option<bool>,
 }
 impl UpgradeTarget {
     /// <p>The name of the upgrade target database engine.</p>
@@ -84,6 +86,10 @@ impl UpgradeTarget {
     pub fn supports_integrations(&self) -> ::std::option::Option<bool> {
         self.supports_integrations
     }
+    /// <p>Specifies whether the target engine version supports data groups.</p>
+    pub fn supports_data_groups(&self) -> ::std::option::Option<bool> {
+        self.supports_data_groups
+    }
 }
 impl UpgradeTarget {
     /// Creates a new builder-style object to manufacture [`UpgradeTarget`](crate::types::UpgradeTarget).
@@ -108,6 +114,7 @@ pub struct UpgradeTargetBuilder {
     pub(crate) supports_limitless_database: ::std::option::Option<bool>,
     pub(crate) supports_local_write_forwarding: ::std::option::Option<bool>,
     pub(crate) supports_integrations: ::std::option::Option<bool>,
+    pub(crate) supports_data_groups: ::std::option::Option<bool>,
 }
 impl UpgradeTargetBuilder {
     /// <p>The name of the upgrade target database engine.</p>
@@ -290,6 +297,20 @@ impl UpgradeTargetBuilder {
     pub fn get_supports_integrations(&self) -> &::std::option::Option<bool> {
         &self.supports_integrations
     }
+    /// <p>Specifies whether the target engine version supports data groups.</p>
+    pub fn supports_data_groups(mut self, input: bool) -> Self {
+        self.supports_data_groups = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies whether the target engine version supports data groups.</p>
+    pub fn set_supports_data_groups(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.supports_data_groups = input;
+        self
+    }
+    /// <p>Specifies whether the target engine version supports data groups.</p>
+    pub fn get_supports_data_groups(&self) -> &::std::option::Option<bool> {
+        &self.supports_data_groups
+    }
     /// Consumes the builder and constructs a [`UpgradeTarget`](crate::types::UpgradeTarget).
     pub fn build(self) -> crate::types::UpgradeTarget {
         crate::types::UpgradeTarget {
@@ -305,6 +326,7 @@ impl UpgradeTargetBuilder {
             supports_limitless_database: self.supports_limitless_database,
             supports_local_write_forwarding: self.supports_local_write_forwarding,
             supports_integrations: self.supports_integrations,
+            supports_data_groups: self.supports_data_groups,
         }
     }
 }

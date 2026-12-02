@@ -15,7 +15,25 @@ pub struct DbSnapshot {
     pub engine: ::std::option::Option<::std::string::String>,
     /// <p>Specifies the allocated storage size in gibibytes (GiB).</p>
     pub allocated_storage: ::std::option::Option<i32>,
-    /// <p>Specifies the status of this DB snapshot.</p>
+    /// <p>The status of this DB snapshot. Valid statuses are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>available</code> - The DB snapshot is complete. You can restore from it, copy it, or share it.</p></li>
+    /// <li>
+    /// <p><code>creating</code> - Amazon RDS is creating the DB snapshot or copying data into it.</p></li>
+    /// <li>
+    /// <p><code>pending</code> - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the engine version of the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>sharing</code> - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.</p></li>
+    /// <li>
+    /// <p><code>deleted</code> - Amazon RDS is deleting the DB snapshot. The <code>DeleteDBSnapshot</code> operation returns this status.</p></li>
+    /// <li>
+    /// <p><code>failed</code> - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>unavailable</code> - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state.</p></li>
+    /// </ul>
     pub status: ::std::option::Option<::std::string::String>,
     /// <p>Specifies the port that the database engine was listening on at the time of the snapshot.</p>
     pub port: ::std::option::Option<i32>,
@@ -124,7 +142,25 @@ impl DbSnapshot {
     pub fn allocated_storage(&self) -> ::std::option::Option<i32> {
         self.allocated_storage
     }
-    /// <p>Specifies the status of this DB snapshot.</p>
+    /// <p>The status of this DB snapshot. Valid statuses are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>available</code> - The DB snapshot is complete. You can restore from it, copy it, or share it.</p></li>
+    /// <li>
+    /// <p><code>creating</code> - Amazon RDS is creating the DB snapshot or copying data into it.</p></li>
+    /// <li>
+    /// <p><code>pending</code> - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the engine version of the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>sharing</code> - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.</p></li>
+    /// <li>
+    /// <p><code>deleted</code> - Amazon RDS is deleting the DB snapshot. The <code>DeleteDBSnapshot</code> operation returns this status.</p></li>
+    /// <li>
+    /// <p><code>failed</code> - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>unavailable</code> - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state.</p></li>
+    /// </ul>
     pub fn status(&self) -> ::std::option::Option<&str> {
         self.status.as_deref()
     }
@@ -417,17 +453,71 @@ impl DbSnapshotBuilder {
     pub fn get_allocated_storage(&self) -> &::std::option::Option<i32> {
         &self.allocated_storage
     }
-    /// <p>Specifies the status of this DB snapshot.</p>
+    /// <p>The status of this DB snapshot. Valid statuses are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>available</code> - The DB snapshot is complete. You can restore from it, copy it, or share it.</p></li>
+    /// <li>
+    /// <p><code>creating</code> - Amazon RDS is creating the DB snapshot or copying data into it.</p></li>
+    /// <li>
+    /// <p><code>pending</code> - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the engine version of the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>sharing</code> - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.</p></li>
+    /// <li>
+    /// <p><code>deleted</code> - Amazon RDS is deleting the DB snapshot. The <code>DeleteDBSnapshot</code> operation returns this status.</p></li>
+    /// <li>
+    /// <p><code>failed</code> - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>unavailable</code> - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state.</p></li>
+    /// </ul>
     pub fn status(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.status = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Specifies the status of this DB snapshot.</p>
+    /// <p>The status of this DB snapshot. Valid statuses are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>available</code> - The DB snapshot is complete. You can restore from it, copy it, or share it.</p></li>
+    /// <li>
+    /// <p><code>creating</code> - Amazon RDS is creating the DB snapshot or copying data into it.</p></li>
+    /// <li>
+    /// <p><code>pending</code> - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the engine version of the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>sharing</code> - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.</p></li>
+    /// <li>
+    /// <p><code>deleted</code> - Amazon RDS is deleting the DB snapshot. The <code>DeleteDBSnapshot</code> operation returns this status.</p></li>
+    /// <li>
+    /// <p><code>failed</code> - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>unavailable</code> - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state.</p></li>
+    /// </ul>
     pub fn set_status(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.status = input;
         self
     }
-    /// <p>Specifies the status of this DB snapshot.</p>
+    /// <p>The status of this DB snapshot. Valid statuses are the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>available</code> - The DB snapshot is complete. You can restore from it, copy it, or share it.</p></li>
+    /// <li>
+    /// <p><code>creating</code> - Amazon RDS is creating the DB snapshot or copying data into it.</p></li>
+    /// <li>
+    /// <p><code>pending</code> - A cross-Region copy of the DB snapshot is scheduled but hasn't started yet.</p></li>
+    /// <li>
+    /// <p><code>upgrading</code> - Amazon RDS is upgrading the engine version of the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>sharing</code> - Amazon RDS is modifying the accounts that the RDS Custom DB snapshot is shared with.</p></li>
+    /// <li>
+    /// <p><code>deleted</code> - Amazon RDS is deleting the DB snapshot. The <code>DeleteDBSnapshot</code> operation returns this status.</p></li>
+    /// <li>
+    /// <p><code>failed</code> - The DB snapshot couldn't be created, copied, or upgraded. You can delete the DB snapshot.</p></li>
+    /// <li>
+    /// <p><code>unavailable</code> - The DB snapshot can't be used, for example because the snapshot is corrupted. You can't recover the DB snapshot from this state.</p></li>
+    /// </ul>
     pub fn get_status(&self) -> &::std::option::Option<::std::string::String> {
         &self.status
     }

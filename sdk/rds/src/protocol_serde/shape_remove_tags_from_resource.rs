@@ -45,6 +45,36 @@ pub fn de_remove_tags_from_resource_http_error(
                 tmp
             })
         }
+        "BranchNotFound" => crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::BranchNotFoundFault({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::BranchNotFoundFaultBuilder::default();
+                output = crate::protocol_serde::shape_branch_not_found_fault::de_branch_not_found_fault_xml_err(_response_body, output)
+                    .map_err(crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
+        "DataGroupNotFoundFault" => crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DataGroupNotFoundFault({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::DataGroupNotFoundFaultBuilder::default();
+                output = crate::protocol_serde::shape_data_group_not_found_fault::de_data_group_not_found_fault_xml_err(_response_body, output)
+                    .map_err(crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
         "DBCapacityReservationNotFound" => {
             crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbCapacityReservationNotFoundFault({
                 #[allow(unused_mut)]
@@ -53,6 +83,61 @@ pub fn de_remove_tags_from_resource_http_error(
                     let mut output = crate::types::error::builders::DbCapacityReservationNotFoundFaultBuilder::default();
                     output =
                         crate::protocol_serde::shape_db_capacity_reservation_not_found_fault::de_db_capacity_reservation_not_found_fault_xml_err(
+                            _response_body,
+                            output,
+                        )
+                        .map_err(crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::unhandled)?;
+                    let output = output.meta(generic);
+                    output.build()
+                };
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                tmp
+            })
+        }
+        "DBClusterGroupAutomatedBackupNotFound" => {
+            crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbClusterGroupAutomatedBackupNotFoundFault({
+                #[allow(unused_mut)]
+                let mut tmp = {
+                    #[allow(unused_mut)]
+                    let mut output = crate::types::error::builders::DbClusterGroupAutomatedBackupNotFoundFaultBuilder::default();
+                    output = crate::protocol_serde::shape_db_cluster_group_automated_backup_not_found_fault::de_db_cluster_group_automated_backup_not_found_fault_xml_err(_response_body, output).map_err(crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::unhandled)?;
+                    let output = output.meta(generic);
+                    output.build()
+                };
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                tmp
+            })
+        }
+        "DBClusterGroupNotFound" => crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbClusterGroupNotFoundFault({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::DbClusterGroupNotFoundFaultBuilder::default();
+                output = crate::protocol_serde::shape_db_cluster_group_not_found_fault::de_db_cluster_group_not_found_fault_xml_err(
+                    _response_body,
+                    output,
+                )
+                .map_err(crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
+        "DBClusterGroupSnapshotNotFound" => {
+            crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbClusterGroupSnapshotNotFoundFault({
+                #[allow(unused_mut)]
+                let mut tmp = {
+                    #[allow(unused_mut)]
+                    let mut output = crate::types::error::builders::DbClusterGroupSnapshotNotFoundFaultBuilder::default();
+                    output =
+                        crate::protocol_serde::shape_db_cluster_group_snapshot_not_found_fault::de_db_cluster_group_snapshot_not_found_fault_xml_err(
                             _response_body,
                             output,
                         )

@@ -59,6 +59,11 @@ pub fn ser_create_integration_input_input_input(
     if let Some(var_23) = &input.description {
         scope_22.string(var_23);
     }
+    #[allow(unused_mut)]
+    let mut scope_24 = writer.prefix("DataRules");
+    if let Some(var_25) = &input.data_rules {
+        scope_24.string(var_25);
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

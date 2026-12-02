@@ -9,6 +9,8 @@ pub use crate::types::_customer_gateway_association::CustomerGatewayAssociationB
 
 pub use crate::types::_link_association::LinkAssociationBuilder;
 
+pub use crate::types::_network_scope_principal_state_reason::NetworkScopePrincipalStateReasonBuilder;
+
 pub use crate::types::_transit_gateway_connect_peer_association::TransitGatewayConnectPeerAssociationBuilder;
 
 pub use crate::types::_connect_attachment_options::ConnectAttachmentOptionsBuilder;
@@ -38,6 +40,8 @@ pub use crate::types::_global_network::GlobalNetworkBuilder;
 pub use crate::types::_bandwidth::BandwidthBuilder;
 
 pub use crate::types::_link::LinkBuilder;
+
+pub use crate::types::_network_scope::NetworkScopeBuilder;
 
 pub use crate::types::_site::SiteBuilder;
 
@@ -89,6 +93,8 @@ pub use crate::types::_connect_peer_configuration::ConnectPeerConfigurationBuild
 
 pub use crate::types::_core_network_policy_error::CoreNetworkPolicyErrorBuilder;
 
+pub use crate::types::_network_scope_state_reason::NetworkScopeStateReasonBuilder;
+
 pub use crate::types::_sse_connect_transit_gateway_attachment_state_reason::SseConnectTransitGatewayAttachmentStateReasonBuilder;
 
 pub use crate::types::_transit_gateway_registration_state_reason::TransitGatewayRegistrationStateReasonBuilder;
@@ -130,6 +136,10 @@ pub use crate::types::_prefix_list_association::PrefixListAssociationBuilder;
 pub use crate::types::_core_network_routing_information::CoreNetworkRoutingInformationBuilder;
 
 pub use crate::types::_core_network_summary::CoreNetworkSummaryBuilder;
+
+pub use crate::types::_network_scope_principal::NetworkScopePrincipalBuilder;
+
+pub use crate::types::_network_scope_summary::NetworkScopeSummaryBuilder;
 
 pub use crate::types::_nat_rule::NatRuleBuilder;
 

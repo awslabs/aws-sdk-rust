@@ -14,7 +14,10 @@
 /// match sourcetype {
 ///     SourceType::BlueGreenDeployment => { /* ... */ },
 ///     SourceType::CustomEngineVersion => { /* ... */ },
+///     SourceType::DataGroup => { /* ... */ },
 ///     SourceType::DbCluster => { /* ... */ },
+///     SourceType::DbClusterGroup => { /* ... */ },
+///     SourceType::DbClusterGroupSnapshot => { /* ... */ },
 ///     SourceType::DbClusterSnapshot => { /* ... */ },
 ///     SourceType::DbInstance => { /* ... */ },
 ///     SourceType::DbParameterGroup => { /* ... */ },
@@ -22,6 +25,7 @@
 ///     SourceType::DbSecurityGroup => { /* ... */ },
 ///     SourceType::DbShardGroup => { /* ... */ },
 ///     SourceType::DbSnapshot => { /* ... */ },
+///     SourceType::IntegrationS3tables => { /* ... */ },
 ///     SourceType::ZeroEtl => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -56,7 +60,13 @@ pub enum SourceType {
     #[allow(missing_docs)] // documentation missing in model
     CustomEngineVersion,
     #[allow(missing_docs)] // documentation missing in model
+    DataGroup,
+    #[allow(missing_docs)] // documentation missing in model
     DbCluster,
+    #[allow(missing_docs)] // documentation missing in model
+    DbClusterGroup,
+    #[allow(missing_docs)] // documentation missing in model
+    DbClusterGroupSnapshot,
     #[allow(missing_docs)] // documentation missing in model
     DbClusterSnapshot,
     #[allow(missing_docs)] // documentation missing in model
@@ -72,6 +82,8 @@ pub enum SourceType {
     #[allow(missing_docs)] // documentation missing in model
     DbSnapshot,
     #[allow(missing_docs)] // documentation missing in model
+    IntegrationS3tables,
+    #[allow(missing_docs)] // documentation missing in model
     ZeroEtl,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -82,7 +94,10 @@ impl ::std::convert::From<&str> for SourceType {
         match s {
             "blue-green-deployment" => SourceType::BlueGreenDeployment,
             "custom-engine-version" => SourceType::CustomEngineVersion,
+            "data-group" => SourceType::DataGroup,
             "db-cluster" => SourceType::DbCluster,
+            "db-cluster-group" => SourceType::DbClusterGroup,
+            "db-cluster-group-snapshot" => SourceType::DbClusterGroupSnapshot,
             "db-cluster-snapshot" => SourceType::DbClusterSnapshot,
             "db-instance" => SourceType::DbInstance,
             "db-parameter-group" => SourceType::DbParameterGroup,
@@ -90,6 +105,7 @@ impl ::std::convert::From<&str> for SourceType {
             "db-security-group" => SourceType::DbSecurityGroup,
             "db-shard-group" => SourceType::DbShardGroup,
             "db-snapshot" => SourceType::DbSnapshot,
+            "integration-s3tables" => SourceType::IntegrationS3tables,
             "zero-etl" => SourceType::ZeroEtl,
             other => SourceType::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -108,7 +124,10 @@ impl SourceType {
         match self {
             SourceType::BlueGreenDeployment => "blue-green-deployment",
             SourceType::CustomEngineVersion => "custom-engine-version",
+            SourceType::DataGroup => "data-group",
             SourceType::DbCluster => "db-cluster",
+            SourceType::DbClusterGroup => "db-cluster-group",
+            SourceType::DbClusterGroupSnapshot => "db-cluster-group-snapshot",
             SourceType::DbClusterSnapshot => "db-cluster-snapshot",
             SourceType::DbInstance => "db-instance",
             SourceType::DbParameterGroup => "db-parameter-group",
@@ -116,6 +135,7 @@ impl SourceType {
             SourceType::DbSecurityGroup => "db-security-group",
             SourceType::DbShardGroup => "db-shard-group",
             SourceType::DbSnapshot => "db-snapshot",
+            SourceType::IntegrationS3tables => "integration-s3tables",
             SourceType::ZeroEtl => "zero-etl",
             SourceType::Unknown(value) => value.as_str(),
         }
@@ -125,7 +145,10 @@ impl SourceType {
         &[
             "blue-green-deployment",
             "custom-engine-version",
+            "data-group",
             "db-cluster",
+            "db-cluster-group",
+            "db-cluster-group-snapshot",
             "db-cluster-snapshot",
             "db-instance",
             "db-parameter-group",
@@ -133,6 +156,7 @@ impl SourceType {
             "db-security-group",
             "db-shard-group",
             "db-snapshot",
+            "integration-s3tables",
             "zero-etl",
         ]
     }
@@ -159,7 +183,10 @@ impl ::std::fmt::Display for SourceType {
         match self {
             SourceType::BlueGreenDeployment => write!(f, "blue-green-deployment"),
             SourceType::CustomEngineVersion => write!(f, "custom-engine-version"),
+            SourceType::DataGroup => write!(f, "data-group"),
             SourceType::DbCluster => write!(f, "db-cluster"),
+            SourceType::DbClusterGroup => write!(f, "db-cluster-group"),
+            SourceType::DbClusterGroupSnapshot => write!(f, "db-cluster-group-snapshot"),
             SourceType::DbClusterSnapshot => write!(f, "db-cluster-snapshot"),
             SourceType::DbInstance => write!(f, "db-instance"),
             SourceType::DbParameterGroup => write!(f, "db-parameter-group"),
@@ -167,6 +194,7 @@ impl ::std::fmt::Display for SourceType {
             SourceType::DbSecurityGroup => write!(f, "db-security-group"),
             SourceType::DbShardGroup => write!(f, "db-shard-group"),
             SourceType::DbSnapshot => write!(f, "db-snapshot"),
+            SourceType::IntegrationS3tables => write!(f, "integration-s3tables"),
             SourceType::ZeroEtl => write!(f, "zero-etl"),
             SourceType::Unknown(value) => write!(f, "{value}"),
         }

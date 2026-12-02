@@ -80,6 +80,24 @@ pub(crate) fn service_quota_exceeded_exception_correct_errors(
     builder
 }
 
+pub(crate) fn associate_network_scope_principal_output_output_correct_errors(
+    mut builder: crate::operation::associate_network_scope_principal::builders::AssociateNetworkScopePrincipalOutputBuilder,
+) -> crate::operation::associate_network_scope_principal::builders::AssociateNetworkScopePrincipalOutputBuilder {
+    if builder.network_scope_id.is_none() {
+        builder.network_scope_id = Some(Default::default())
+    }
+    if builder.principal.is_none() {
+        builder.principal = Some(Default::default())
+    }
+    if builder.principal_regions.is_none() {
+        builder.principal_regions = Some(Default::default())
+    }
+    if builder.state.is_none() {
+        builder.state = "no value was set".parse::<crate::types::NetworkScopePrincipalState>().ok()
+    }
+    builder
+}
+
 pub(crate) fn core_network_policy_exception_correct_errors(
     mut builder: crate::types::error::builders::CoreNetworkPolicyExceptionBuilder,
 ) -> crate::types::error::builders::CoreNetworkPolicyExceptionBuilder {
@@ -89,11 +107,62 @@ pub(crate) fn core_network_policy_exception_correct_errors(
     builder
 }
 
+pub(crate) fn create_network_scope_output_output_correct_errors(
+    mut builder: crate::operation::create_network_scope::builders::CreateNetworkScopeOutputBuilder,
+) -> crate::operation::create_network_scope::builders::CreateNetworkScopeOutputBuilder {
+    if builder.network_scope.is_none() {
+        builder.network_scope = {
+            let builder = crate::types::builders::NetworkScopeBuilder::default();
+            crate::serde_util::network_scope_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn dry_run_operation_correct_errors(
     mut builder: crate::types::error::builders::DryRunOperationBuilder,
 ) -> crate::types::error::builders::DryRunOperationBuilder {
     if builder.message.is_none() {
         builder.message = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn delete_network_scope_output_output_correct_errors(
+    mut builder: crate::operation::delete_network_scope::builders::DeleteNetworkScopeOutputBuilder,
+) -> crate::operation::delete_network_scope::builders::DeleteNetworkScopeOutputBuilder {
+    if builder.network_scope.is_none() {
+        builder.network_scope = {
+            let builder = crate::types::builders::NetworkScopeBuilder::default();
+            crate::serde_util::network_scope_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn disassociate_network_scope_principal_output_output_correct_errors(
+    mut builder: crate::operation::disassociate_network_scope_principal::builders::DisassociateNetworkScopePrincipalOutputBuilder,
+) -> crate::operation::disassociate_network_scope_principal::builders::DisassociateNetworkScopePrincipalOutputBuilder {
+    if builder.network_scope_id.is_none() {
+        builder.network_scope_id = Some(Default::default())
+    }
+    if builder.principal.is_none() {
+        builder.principal = Some(Default::default())
+    }
+    if builder.state.is_none() {
+        builder.state = "no value was set".parse::<crate::types::NetworkScopePrincipalState>().ok()
+    }
+    builder
+}
+
+pub(crate) fn get_network_scope_output_output_correct_errors(
+    mut builder: crate::operation::get_network_scope::builders::GetNetworkScopeOutputBuilder,
+) -> crate::operation::get_network_scope::builders::GetNetworkScopeOutputBuilder {
+    if builder.network_scope.is_none() {
+        builder.network_scope = {
+            let builder = crate::types::builders::NetworkScopeBuilder::default();
+            crate::serde_util::network_scope_correct_errors(builder).build().ok()
+        }
     }
     builder
 }
@@ -112,6 +181,24 @@ pub(crate) fn list_attachment_nat_configurations_output_output_correct_errors(
 ) -> crate::operation::list_attachment_nat_configurations::builders::ListAttachmentNatConfigurationsOutputBuilder {
     if builder.attachment_nat_configurations.is_none() {
         builder.attachment_nat_configurations = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_network_scope_principals_output_output_correct_errors(
+    mut builder: crate::operation::list_network_scope_principals::builders::ListNetworkScopePrincipalsOutputBuilder,
+) -> crate::operation::list_network_scope_principals::builders::ListNetworkScopePrincipalsOutputBuilder {
+    if builder.network_scope_principals.is_none() {
+        builder.network_scope_principals = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_network_scopes_output_output_correct_errors(
+    mut builder: crate::operation::list_network_scopes::builders::ListNetworkScopesOutputBuilder,
+) -> crate::operation::list_network_scopes::builders::ListNetworkScopesOutputBuilder {
+    if builder.network_scopes.is_none() {
+        builder.network_scopes = Some(Default::default())
     }
     builder
 }
@@ -139,6 +226,43 @@ pub(crate) fn list_sse_regions_output_output_correct_errors(
 ) -> crate::operation::list_sse_regions::builders::ListSseRegionsOutputBuilder {
     if builder.regions.is_none() {
         builder.regions = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn update_network_scope_output_output_correct_errors(
+    mut builder: crate::operation::update_network_scope::builders::UpdateNetworkScopeOutputBuilder,
+) -> crate::operation::update_network_scope::builders::UpdateNetworkScopeOutputBuilder {
+    if builder.network_scope.is_none() {
+        builder.network_scope = {
+            let builder = crate::types::builders::NetworkScopeBuilder::default();
+            crate::serde_util::network_scope_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn network_scope_correct_errors(mut builder: crate::types::builders::NetworkScopeBuilder) -> crate::types::builders::NetworkScopeBuilder {
+    if builder.network_scope_id.is_none() {
+        builder.network_scope_id = Some(Default::default())
+    }
+    if builder.network_scope_arn.is_none() {
+        builder.network_scope_arn = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.access_mode.is_none() {
+        builder.access_mode = "no value was set".parse::<crate::types::NetworkScopeAccessMode>().ok()
+    }
+    if builder.network_scope_regions.is_none() {
+        builder.network_scope_regions = Some(Default::default())
+    }
+    if builder.state.is_none() {
+        builder.state = "no value was set".parse::<crate::types::NetworkScopeState>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }

@@ -382,6 +382,21 @@ pub fn de_db_cluster_automated_backup(
                 builder = builder.set_tag_list(var_28);
             }
             ,
+            s if s.matches("CustomDataGroupPresent") /* CustomDataGroupPresent com.amazonaws.rds#DBClusterAutomatedBackup$CustomDataGroupPresent */ =>  {
+                let var_29 =
+                    Some(
+                         {
+                            <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (boolean: `com.amazonaws.rds#BooleanOptional`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_custom_data_group_present(var_29);
+            }
+            ,
             _ => {}
         }
     }

@@ -325,6 +325,8 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for ApplyPendingM
 #[non_exhaustive]
 #[derive(::std::fmt::Debug)]
 pub enum ApplyPendingMaintenanceActionError {
+    /// <p>The DB cluster group isn't in a valid state.</p>
+    InvalidDbClusterGroupStateFault(crate::types::error::InvalidDbClusterGroupStateFault),
     /// <p>The requested operation can't be performed while the cluster is in this state.</p>
     InvalidDbClusterStateFault(crate::types::error::InvalidDbClusterStateFault),
     /// <p>The DB instance isn't in a valid state.</p>
@@ -364,11 +366,16 @@ impl ApplyPendingMaintenanceActionError {
     ///
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
+            Self::InvalidDbClusterGroupStateFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidDbClusterStateFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InvalidDbInstanceStateFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ResourceNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::Unhandled(e) => &e.meta,
         }
+    }
+    /// Returns `true` if the error kind is `ApplyPendingMaintenanceActionError::InvalidDbClusterGroupStateFault`.
+    pub fn is_invalid_db_cluster_group_state_fault(&self) -> bool {
+        matches!(self, Self::InvalidDbClusterGroupStateFault(_))
     }
     /// Returns `true` if the error kind is `ApplyPendingMaintenanceActionError::InvalidDbClusterStateFault`.
     pub fn is_invalid_db_cluster_state_fault(&self) -> bool {
@@ -386,6 +393,7 @@ impl ApplyPendingMaintenanceActionError {
 impl ::std::error::Error for ApplyPendingMaintenanceActionError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
+            Self::InvalidDbClusterGroupStateFault(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidDbClusterStateFault(_inner) => ::std::option::Option::Some(_inner),
             Self::InvalidDbInstanceStateFault(_inner) => ::std::option::Option::Some(_inner),
             Self::ResourceNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
@@ -396,6 +404,7 @@ impl ::std::error::Error for ApplyPendingMaintenanceActionError {
 impl ::std::fmt::Display for ApplyPendingMaintenanceActionError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
+            Self::InvalidDbClusterGroupStateFault(_inner) => _inner.fmt(f),
             Self::InvalidDbClusterStateFault(_inner) => _inner.fmt(f),
             Self::InvalidDbInstanceStateFault(_inner) => _inner.fmt(f),
             Self::ResourceNotFoundFault(_inner) => _inner.fmt(f),
@@ -420,6 +429,7 @@ impl ::aws_smithy_types::retry::ProvideErrorKind for ApplyPendingMaintenanceActi
 impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for ApplyPendingMaintenanceActionError {
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
+            Self::InvalidDbClusterGroupStateFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidDbClusterStateFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InvalidDbInstanceStateFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ResourceNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

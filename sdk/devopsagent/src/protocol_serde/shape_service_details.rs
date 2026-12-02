@@ -88,6 +88,12 @@ pub fn ser_service_details(
             crate::protocol_serde::shape_remote_agent_sigv4_service_details::ser_remote_agent_sigv4_service_details(&mut object_14, inner)?;
             object_14.finish();
         }
+        crate::types::ServiceDetails::Agentspace(inner) => {
+            #[allow(unused_mut)]
+            let mut object_15 = object_6.key("agentspace").start_object();
+            crate::protocol_serde::shape_agent_space_service_details::ser_agent_space_service_details(&mut object_15, inner)?;
+            object_15.finish();
+        }
         crate::types::ServiceDetails::Unknown => {
             return Err(::aws_smithy_types::error::operation::SerializationError::unknown_variant(
                 "ServiceDetails",

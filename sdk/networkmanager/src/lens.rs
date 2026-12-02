@@ -259,6 +259,16 @@ pub(crate) fn reflens_list_contexts_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_core_network_dry_run_routes_output_output_next_token(
+    input: &crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_core_network_policy_versions_output_output_next_token(
     input: &crate::operation::list_core_network_policy_versions::ListCoreNetworkPolicyVersionsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -291,6 +301,26 @@ pub(crate) fn reflens_list_core_network_routing_information_output_output_next_t
 
 pub(crate) fn reflens_list_core_networks_output_output_next_token(
     input: &crate::operation::list_core_networks::ListCoreNetworksOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_network_scope_principals_output_output_next_token(
+    input: &crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_network_scopes_output_output_next_token(
+    input: &crate::operation::list_network_scopes::ListNetworkScopesOutput,
 ) -> ::std::option::Option<&::std::string::String> {
     let input = match &input.next_token {
         ::std::option::Option::None => return ::std::option::Option::None,
@@ -521,6 +551,13 @@ pub(crate) fn lens_list_contexts_output_output_contexts(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn lens_list_core_network_dry_run_routes_output_output_network_routes(
+    input: crate::operation::list_core_network_dry_run_routes::ListCoreNetworkDryRunRoutesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::NetworkRoute>> {
+    let input = input.network_routes?;
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn lens_list_core_network_policy_versions_output_output_core_network_policy_versions(
     input: crate::operation::list_core_network_policy_versions::ListCoreNetworkPolicyVersionsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::CoreNetworkPolicyVersion>> {
@@ -546,6 +583,20 @@ pub(crate) fn lens_list_core_networks_output_output_core_networks(
     input: crate::operation::list_core_networks::ListCoreNetworksOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::CoreNetworkSummary>> {
     let input = input.core_networks?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_network_scope_principals_output_output_network_scope_principals(
+    input: crate::operation::list_network_scope_principals::ListNetworkScopePrincipalsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::NetworkScopePrincipal>> {
+    let input = input.network_scope_principals;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_network_scopes_output_output_network_scopes(
+    input: crate::operation::list_network_scopes::ListNetworkScopesOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::NetworkScopeSummary>> {
+    let input = input.network_scopes;
     ::std::option::Option::Some(input)
 }
 

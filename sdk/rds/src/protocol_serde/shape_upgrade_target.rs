@@ -180,6 +180,21 @@ pub fn de_upgrade_target(
                 builder = builder.set_supports_integrations(var_12);
             }
             ,
+            s if s.matches("SupportsDataGroups") /* SupportsDataGroups com.amazonaws.rds#UpgradeTarget$SupportsDataGroups */ =>  {
+                let var_13 =
+                    Some(
+                         {
+                            <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (boolean: `com.amazonaws.rds#BooleanOptional`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_supports_data_groups(var_13);
+            }
+            ,
             _ => {}
         }
     }

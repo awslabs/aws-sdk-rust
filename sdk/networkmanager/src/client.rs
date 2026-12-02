@@ -187,6 +187,8 @@ mod associate_customer_gateway;
 
 mod associate_link;
 
+mod associate_network_scope_principal;
+
 mod associate_transit_gateway_connect_peer;
 
 mod create_connect_attachment;
@@ -208,6 +210,8 @@ mod create_direct_connect_gateway_attachment;
 mod create_global_network;
 
 mod create_link;
+
+mod create_network_scope;
 
 mod create_site;
 
@@ -272,6 +276,8 @@ mod delete_global_network;
 
 mod delete_link;
 
+mod delete_network_scope;
+
 mod delete_peering;
 
 mod delete_resource_policy;
@@ -293,6 +299,8 @@ mod disassociate_context_store;
 mod disassociate_customer_gateway;
 
 mod disassociate_link;
+
+mod disassociate_network_scope_principal;
 
 mod disassociate_transit_gateway_connect_peer;
 
@@ -338,6 +346,8 @@ mod get_network_resources;
 
 mod get_network_routes;
 
+mod get_network_scope;
+
 mod get_network_telemetry;
 
 mod get_resource_policy;
@@ -382,6 +392,8 @@ mod list_context_stores;
 
 mod list_contexts;
 
+mod list_core_network_dry_run_routes;
+
 mod list_core_network_policy_versions;
 
 mod list_core_network_prefix_list_associations;
@@ -389,6 +401,10 @@ mod list_core_network_prefix_list_associations;
 mod list_core_network_routing_information;
 
 mod list_core_networks;
+
+mod list_network_scope_principals;
+
+mod list_network_scopes;
 
 mod list_organization_service_access_status;
 
@@ -416,6 +432,8 @@ mod remove_attachment_routing_policy_label;
 
 mod restore_core_network_policy_version;
 
+mod start_core_network_policy_dry_run;
+
 mod start_organization_service_access_update;
 
 mod start_route_analysis;
@@ -441,6 +459,8 @@ mod update_global_network;
 mod update_link;
 
 mod update_network_resource_metadata;
+
+mod update_network_scope;
 
 mod update_site;
 

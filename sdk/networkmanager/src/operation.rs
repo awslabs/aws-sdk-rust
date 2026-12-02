@@ -16,6 +16,9 @@ pub mod associate_customer_gateway;
 /// Types for the `AssociateLink` operation.
 pub mod associate_link;
 
+/// Types for the `AssociateNetworkScopePrincipal` operation.
+pub mod associate_network_scope_principal;
+
 /// Types for the `AssociateTransitGatewayConnectPeer` operation.
 pub mod associate_transit_gateway_connect_peer;
 
@@ -48,6 +51,9 @@ pub mod create_global_network;
 
 /// Types for the `CreateLink` operation.
 pub mod create_link;
+
+/// Types for the `CreateNetworkScope` operation.
+pub mod create_network_scope;
 
 /// Types for the `CreateSite` operation.
 pub mod create_site;
@@ -103,6 +109,9 @@ pub mod delete_global_network;
 /// Types for the `DeleteLink` operation.
 pub mod delete_link;
 
+/// Types for the `DeleteNetworkScope` operation.
+pub mod delete_network_scope;
+
 /// Types for the `DeletePeering` operation.
 pub mod delete_peering;
 
@@ -135,6 +144,9 @@ pub mod disassociate_customer_gateway;
 
 /// Types for the `DisassociateLink` operation.
 pub mod disassociate_link;
+
+/// Types for the `DisassociateNetworkScopePrincipal` operation.
+pub mod disassociate_network_scope_principal;
 
 /// Types for the `DisassociateTransitGatewayConnectPeer` operation.
 pub mod disassociate_transit_gateway_connect_peer;
@@ -202,6 +214,9 @@ pub mod get_network_resources;
 /// Types for the `GetNetworkRoutes` operation.
 pub mod get_network_routes;
 
+/// Types for the `GetNetworkScope` operation.
+pub mod get_network_scope;
+
 /// Types for the `GetNetworkTelemetry` operation.
 pub mod get_network_telemetry;
 
@@ -268,6 +283,9 @@ pub mod list_context_stores;
 /// Types for the `ListContexts` operation.
 pub mod list_contexts;
 
+/// Types for the `ListCoreNetworkDryRunRoutes` operation.
+pub mod list_core_network_dry_run_routes;
+
 /// Types for the `ListCoreNetworkPolicyVersions` operation.
 pub mod list_core_network_policy_versions;
 
@@ -279,6 +297,12 @@ pub mod list_core_network_routing_information;
 
 /// Types for the `ListCoreNetworks` operation.
 pub mod list_core_networks;
+
+/// Types for the `ListNetworkScopePrincipals` operation.
+pub mod list_network_scope_principals;
+
+/// Types for the `ListNetworkScopes` operation.
+pub mod list_network_scopes;
 
 /// Types for the `ListOrganizationServiceAccessStatus` operation.
 pub mod list_organization_service_access_status;
@@ -319,6 +343,9 @@ pub mod remove_attachment_routing_policy_label;
 /// Types for the `RestoreCoreNetworkPolicyVersion` operation.
 pub mod restore_core_network_policy_version;
 
+/// Types for the `StartCoreNetworkPolicyDryRun` operation.
+pub mod start_core_network_policy_dry_run;
+
 /// Types for the `StartOrganizationServiceAccessUpdate` operation.
 pub mod start_organization_service_access_update;
 
@@ -357,6 +384,9 @@ pub mod update_link;
 
 /// Types for the `UpdateNetworkResourceMetadata` operation.
 pub mod update_network_resource_metadata;
+
+/// Types for the `UpdateNetworkScope` operation.
+pub mod update_network_scope;
 
 /// Types for the `UpdateSite` operation.
 pub mod update_site;

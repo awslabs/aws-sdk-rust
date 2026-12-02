@@ -6,7 +6,15 @@
 pub struct AccessDeniedException {
     #[allow(missing_docs)] // documentation missing in model
     pub message: ::std::string::String,
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub reason_code: ::std::option::Option<crate::types::ErrorReasonCode>,
     pub(crate) meta: ::aws_smithy_types::error::ErrorMetadata,
+}
+impl AccessDeniedException {
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub fn reason_code(&self) -> ::std::option::Option<&crate::types::ErrorReasonCode> {
+        self.reason_code.as_ref()
+    }
 }
 impl AccessDeniedException {
     /// Returns the error message.
@@ -47,6 +55,7 @@ impl AccessDeniedException {
 #[non_exhaustive]
 pub struct AccessDeniedExceptionBuilder {
     pub(crate) message: ::std::option::Option<::std::string::String>,
+    pub(crate) reason_code: ::std::option::Option<crate::types::ErrorReasonCode>,
     meta: std::option::Option<::aws_smithy_types::error::ErrorMetadata>,
 }
 impl AccessDeniedExceptionBuilder {
@@ -64,6 +73,20 @@ impl AccessDeniedExceptionBuilder {
     #[allow(missing_docs)] // documentation missing in model
     pub fn get_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.message
+    }
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub fn reason_code(mut self, input: crate::types::ErrorReasonCode) -> Self {
+        self.reason_code = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub fn set_reason_code(mut self, input: ::std::option::Option<crate::types::ErrorReasonCode>) -> Self {
+        self.reason_code = input;
+        self
+    }
+    /// <p>A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on <code>Message</code>. These are the same codes that a network scope and a network scope principal carry in <code>StateReason</code>, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.</p>
+    pub fn get_reason_code(&self) -> &::std::option::Option<crate::types::ErrorReasonCode> {
+        &self.reason_code
     }
     /// Sets error metadata
     pub fn meta(mut self, meta: ::aws_smithy_types::error::ErrorMetadata) -> Self {
@@ -87,6 +110,7 @@ impl AccessDeniedExceptionBuilder {
                     "message was not specified but it is required when building AccessDeniedException",
                 )
             })?,
+            reason_code: self.reason_code,
             meta: self.meta.unwrap_or_default(),
         })
     }

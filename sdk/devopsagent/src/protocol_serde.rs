@@ -343,7 +343,11 @@ pub(crate) mod shape_webhooks_list;
 
 pub(crate) mod shape_additional_service_details;
 
+pub(crate) mod shape_agent_space_configuration;
+
 pub(crate) mod shape_agent_space_preferences;
+
+pub(crate) mod shape_agent_space_service_details;
 
 pub(crate) mod shape_approval_action;
 
@@ -504,6 +508,8 @@ pub(crate) mod shape_org_source_deployment_state;
 pub(crate) mod shape_pager_duty_authorization_config;
 
 pub(crate) mod shape_pattern_filter;
+
+pub(crate) mod shape_registered_agent_space_service_details;
 
 pub(crate) mod shape_registered_azure_dev_ops_service_details;
 

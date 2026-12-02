@@ -258,6 +258,17 @@ pub fn ser_restore_db_cluster_to_point_in_time_input_input_input(
         }
         list_96.finish();
     }
+    #[allow(unused_mut)]
+    let mut scope_98 = writer.prefix("DataGroupRestoreConfigurations");
+    if let Some(var_99) = &input.data_group_restore_configurations {
+        let mut list_101 = scope_98.start_list(false, Some("DataGroupRestoreConfiguration"));
+        for item_100 in var_99 {
+            #[allow(unused_mut)]
+            let mut entry_102 = list_101.entry();
+            crate::protocol_serde::shape_data_group_restore_configuration::ser_data_group_restore_configuration(entry_102, item_100)?;
+        }
+        list_101.finish();
+    }
     writer.finish();
     Ok(::aws_smithy_types::body::SdkBody::from(out))
 }

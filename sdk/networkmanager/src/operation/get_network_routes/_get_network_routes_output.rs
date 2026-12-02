@@ -11,7 +11,7 @@ pub struct GetNetworkRoutesOutput {
     pub core_network_network_function_group: ::std::option::Option<crate::types::CoreNetworkNetworkFunctionGroupIdentifier>,
     /// <p>The route table type.</p>
     pub route_table_type: ::std::option::Option<crate::types::RouteTableType>,
-    /// <p>The route table creation time.</p>
+    /// <p>The time when Network Manager last collected the routes in the route table.</p>
     pub route_table_timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The network routes.</p>
     pub network_routes: ::std::option::Option<::std::vec::Vec<crate::types::NetworkRoute>>,
@@ -36,7 +36,7 @@ impl GetNetworkRoutesOutput {
     pub fn route_table_type(&self) -> ::std::option::Option<&crate::types::RouteTableType> {
         self.route_table_type.as_ref()
     }
-    /// <p>The route table creation time.</p>
+    /// <p>The time when Network Manager last collected the routes in the route table.</p>
     pub fn route_table_timestamp(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.route_table_timestamp.as_ref()
     }
@@ -136,17 +136,17 @@ impl GetNetworkRoutesOutputBuilder {
     pub fn get_route_table_type(&self) -> &::std::option::Option<crate::types::RouteTableType> {
         &self.route_table_type
     }
-    /// <p>The route table creation time.</p>
+    /// <p>The time when Network Manager last collected the routes in the route table.</p>
     pub fn route_table_timestamp(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.route_table_timestamp = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The route table creation time.</p>
+    /// <p>The time when Network Manager last collected the routes in the route table.</p>
     pub fn set_route_table_timestamp(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.route_table_timestamp = input;
         self
     }
-    /// <p>The route table creation time.</p>
+    /// <p>The time when Network Manager last collected the routes in the route table.</p>
     pub fn get_route_table_timestamp(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.route_table_timestamp
     }

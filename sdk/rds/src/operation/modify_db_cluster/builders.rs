@@ -1721,4 +1721,24 @@ impl ModifyDBClusterFluentBuilder {
     pub fn get_db_subnet_group_name(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_db_subnet_group_name()
     }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p>
+    /// <p>Constraints: Must be a value from 1 to 10.</p>
+    pub fn db_cluster_group_upgrade_wave(mut self, input: i32) -> Self {
+        self.inner = self.inner.db_cluster_group_upgrade_wave(input);
+        self
+    }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p>
+    /// <p>Constraints: Must be a value from 1 to 10.</p>
+    pub fn set_db_cluster_group_upgrade_wave(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.inner = self.inner.set_db_cluster_group_upgrade_wave(input);
+        self
+    }
+    /// <p>The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.</p>
+    /// <p>You can set this only for a DB cluster that belongs to a DB cluster group.</p>
+    /// <p>Constraints: Must be a value from 1 to 10.</p>
+    pub fn get_db_cluster_group_upgrade_wave(&self) -> &::std::option::Option<i32> {
+        self.inner.get_db_cluster_group_upgrade_wave()
+    }
 }

@@ -4,6 +4,8 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum AdditionalServiceDetails {
+    /// <p>The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace.</p>
+    Agentspace(crate::types::RegisteredAgentSpaceServiceDetails),
     /// <p>Azure DevOps specific service details.</p>
     Azuredevops(crate::types::RegisteredAzureDevOpsServiceDetails),
     /// <p>Azure identity details for services using Azure authentication.</p>
@@ -45,6 +47,19 @@ pub enum AdditionalServiceDetails {
     Unknown,
 }
 impl AdditionalServiceDetails {
+    /// Tries to convert the enum instance into [`Agentspace`](crate::types::AdditionalServiceDetails::Agentspace), extracting the inner [`RegisteredAgentSpaceServiceDetails`](crate::types::RegisteredAgentSpaceServiceDetails).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_agentspace(&self) -> ::std::result::Result<&crate::types::RegisteredAgentSpaceServiceDetails, &Self> {
+        if let AdditionalServiceDetails::Agentspace(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`Agentspace`](crate::types::AdditionalServiceDetails::Agentspace).
+    pub fn is_agentspace(&self) -> bool {
+        self.as_agentspace().is_ok()
+    }
     /// Tries to convert the enum instance into [`Azuredevops`](crate::types::AdditionalServiceDetails::Azuredevops), extracting the inner [`RegisteredAzureDevOpsServiceDetails`](crate::types::RegisteredAzureDevOpsServiceDetails).
     /// Returns `Err(&Self)` if it can't be converted.
     pub fn as_azuredevops(&self) -> ::std::result::Result<&crate::types::RegisteredAzureDevOpsServiceDetails, &Self> {

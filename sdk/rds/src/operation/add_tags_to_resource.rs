@@ -312,8 +312,18 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for AddTagsToReso
 pub enum AddTagsToResourceError {
     /// <p><code>BlueGreenDeploymentIdentifier</code> doesn't refer to an existing blue/green deployment.</p>
     BlueGreenDeploymentNotFoundFault(crate::types::error::BlueGreenDeploymentNotFoundFault),
+    /// <p>The specified branch doesn't exist.</p>
+    BranchNotFoundFault(crate::types::error::BranchNotFoundFault),
+    /// <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+    DataGroupNotFoundFault(crate::types::error::DataGroupNotFoundFault),
     /// <p><code>DBCapacityReservationIdentifier</code> doesn't refer to an existing DB capacity reservation.</p>
     DbCapacityReservationNotFoundFault(crate::types::error::DbCapacityReservationNotFoundFault),
+    /// <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+    DbClusterGroupAutomatedBackupNotFoundFault(crate::types::error::DbClusterGroupAutomatedBackupNotFoundFault),
+    /// <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+    DbClusterGroupNotFoundFault(crate::types::error::DbClusterGroupNotFoundFault),
+    /// <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+    DbClusterGroupSnapshotNotFoundFault(crate::types::error::DbClusterGroupSnapshotNotFoundFault),
     /// <p><code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
     DbClusterNotFoundFault(crate::types::error::DbClusterNotFoundFault),
     /// <p><code>DBInstanceIdentifier</code> doesn't refer to an existing DB instance.</p>
@@ -374,7 +384,12 @@ impl AddTagsToResourceError {
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::BlueGreenDeploymentNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::BranchNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::DataGroupNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::DbCapacityReservationNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::DbClusterGroupAutomatedBackupNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::DbClusterGroupNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::DbClusterGroupSnapshotNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::DbClusterNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::DbInstanceNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::DbProxyEndpointNotFoundFault(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
@@ -395,9 +410,29 @@ impl AddTagsToResourceError {
     pub fn is_blue_green_deployment_not_found_fault(&self) -> bool {
         matches!(self, Self::BlueGreenDeploymentNotFoundFault(_))
     }
+    /// Returns `true` if the error kind is `AddTagsToResourceError::BranchNotFoundFault`.
+    pub fn is_branch_not_found_fault(&self) -> bool {
+        matches!(self, Self::BranchNotFoundFault(_))
+    }
+    /// Returns `true` if the error kind is `AddTagsToResourceError::DataGroupNotFoundFault`.
+    pub fn is_data_group_not_found_fault(&self) -> bool {
+        matches!(self, Self::DataGroupNotFoundFault(_))
+    }
     /// Returns `true` if the error kind is `AddTagsToResourceError::DbCapacityReservationNotFoundFault`.
     pub fn is_db_capacity_reservation_not_found_fault(&self) -> bool {
         matches!(self, Self::DbCapacityReservationNotFoundFault(_))
+    }
+    /// Returns `true` if the error kind is `AddTagsToResourceError::DbClusterGroupAutomatedBackupNotFoundFault`.
+    pub fn is_db_cluster_group_automated_backup_not_found_fault(&self) -> bool {
+        matches!(self, Self::DbClusterGroupAutomatedBackupNotFoundFault(_))
+    }
+    /// Returns `true` if the error kind is `AddTagsToResourceError::DbClusterGroupNotFoundFault`.
+    pub fn is_db_cluster_group_not_found_fault(&self) -> bool {
+        matches!(self, Self::DbClusterGroupNotFoundFault(_))
+    }
+    /// Returns `true` if the error kind is `AddTagsToResourceError::DbClusterGroupSnapshotNotFoundFault`.
+    pub fn is_db_cluster_group_snapshot_not_found_fault(&self) -> bool {
+        matches!(self, Self::DbClusterGroupSnapshotNotFoundFault(_))
     }
     /// Returns `true` if the error kind is `AddTagsToResourceError::DbClusterNotFoundFault`.
     pub fn is_db_cluster_not_found_fault(&self) -> bool {
@@ -456,7 +491,12 @@ impl ::std::error::Error for AddTagsToResourceError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
             Self::BlueGreenDeploymentNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
+            Self::BranchNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
+            Self::DataGroupNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
             Self::DbCapacityReservationNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
+            Self::DbClusterGroupAutomatedBackupNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
+            Self::DbClusterGroupNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
+            Self::DbClusterGroupSnapshotNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
             Self::DbClusterNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
             Self::DbInstanceNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
             Self::DbProxyEndpointNotFoundFault(_inner) => ::std::option::Option::Some(_inner),
@@ -478,7 +518,12 @@ impl ::std::fmt::Display for AddTagsToResourceError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
             Self::BlueGreenDeploymentNotFoundFault(_inner) => _inner.fmt(f),
+            Self::BranchNotFoundFault(_inner) => _inner.fmt(f),
+            Self::DataGroupNotFoundFault(_inner) => _inner.fmt(f),
             Self::DbCapacityReservationNotFoundFault(_inner) => _inner.fmt(f),
+            Self::DbClusterGroupAutomatedBackupNotFoundFault(_inner) => _inner.fmt(f),
+            Self::DbClusterGroupNotFoundFault(_inner) => _inner.fmt(f),
+            Self::DbClusterGroupSnapshotNotFoundFault(_inner) => _inner.fmt(f),
             Self::DbClusterNotFoundFault(_inner) => _inner.fmt(f),
             Self::DbInstanceNotFoundFault(_inner) => _inner.fmt(f),
             Self::DbProxyEndpointNotFoundFault(_inner) => _inner.fmt(f),
@@ -514,7 +559,12 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for AddTagsToReso
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::BlueGreenDeploymentNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::BranchNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::DataGroupNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::DbCapacityReservationNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::DbClusterGroupAutomatedBackupNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::DbClusterGroupNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::DbClusterGroupSnapshotNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::DbClusterNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::DbInstanceNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::DbProxyEndpointNotFoundFault(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

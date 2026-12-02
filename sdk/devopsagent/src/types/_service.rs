@@ -12,6 +12,7 @@
 /// ```text
 /// # let service = unimplemented!();
 /// match service {
+///     Service::Agentspace => { /* ... */ },
 ///     Service::Azure => { /* ... */ },
 ///     Service::AzureDevops => { /* ... */ },
 ///     Service::AzureIdentity => { /* ... */ },
@@ -60,6 +61,8 @@
 )]
 pub enum Service {
     #[allow(missing_docs)] // documentation missing in model
+    Agentspace,
+    #[allow(missing_docs)] // documentation missing in model
     Azure,
     #[allow(missing_docs)] // documentation missing in model
     AzureDevops,
@@ -104,6 +107,7 @@ pub enum Service {
 impl ::std::convert::From<&str> for Service {
     fn from(s: &str) -> Self {
         match s {
+            "agentspace" => Service::Agentspace,
             "azure" => Service::Azure,
             "azuredevops" => Service::AzureDevops,
             "azureidentity" => Service::AzureIdentity,
@@ -138,6 +142,7 @@ impl Service {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            Service::Agentspace => "agentspace",
             Service::Azure => "azure",
             Service::AzureDevops => "azuredevops",
             Service::AzureIdentity => "azureidentity",
@@ -163,6 +168,7 @@ impl Service {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "agentspace",
             "azure",
             "azuredevops",
             "azureidentity",
@@ -205,6 +211,7 @@ impl Service {
 impl ::std::fmt::Display for Service {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            Service::Agentspace => write!(f, "agentspace"),
             Service::Azure => write!(f, "azure"),
             Service::AzureDevops => write!(f, "azuredevops"),
             Service::AzureIdentity => write!(f, "azureidentity"),

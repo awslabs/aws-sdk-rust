@@ -160,6 +160,16 @@ where
                                 ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'remoteagentsigv4' cannot be null")
                             })?,
                         )),
+                        "agentspace" => Some(crate::types::AdditionalServiceDetails::Agentspace(
+                            crate::protocol_serde::shape_registered_agent_space_service_details::de_registered_agent_space_service_details(
+                                tokens,
+                                _value,
+                                depth + 1,
+                            )?
+                            .ok_or_else(|| {
+                                ::aws_smithy_json::deserialize::error::DeserializeError::custom("value for 'agentspace' cannot be null")
+                            })?,
+                        )),
                         _ => {
                             ::aws_smithy_json::deserialize::token::skip_value(tokens)?;
                             Some(crate::types::AdditionalServiceDetails::Unknown)

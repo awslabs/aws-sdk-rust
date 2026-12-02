@@ -17,6 +17,12 @@ pub enum Error {
     BlueGreenDeploymentAlreadyExistsFault(crate::types::error::BlueGreenDeploymentAlreadyExistsFault),
     /// <p><code>BlueGreenDeploymentIdentifier</code> doesn't refer to an existing blue/green deployment.</p>
     BlueGreenDeploymentNotFoundFault(crate::types::error::BlueGreenDeploymentNotFoundFault),
+    /// <p>The DB cluster already has a branch with the specified name.</p>
+    BranchAlreadyExistsFault(crate::types::error::BranchAlreadyExistsFault),
+    /// <p>The specified branch doesn't exist.</p>
+    BranchNotFoundFault(crate::types::error::BranchNotFoundFault),
+    /// <p>You can't create the branch because the quota for branches of the DB cluster, or for branches of the account, has been reached.</p>
+    BranchQuotaExceededFault(crate::types::error::BranchQuotaExceededFault),
     /// <p><code>CertificateIdentifier</code> doesn't refer to an existing certificate.</p>
     CertificateNotFoundFault(crate::types::error::CertificateNotFoundFault),
     /// <p>An error occurred while trying to create the CEV.</p>
@@ -49,6 +55,22 @@ pub enum Error {
     DbClusterEndpointNotFoundFault(crate::types::error::DbClusterEndpointNotFoundFault),
     /// <p>The cluster already has the maximum number of custom endpoints.</p>
     DbClusterEndpointQuotaExceededFault(crate::types::error::DbClusterEndpointQuotaExceededFault),
+    /// <p>The specified DB cluster group identifier is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different identifier.</p>
+    DbClusterGroupAlreadyExistsFault(crate::types::error::DbClusterGroupAlreadyExistsFault),
+    /// <p>The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.</p>
+    DbClusterGroupAutomatedBackupNotFoundFault(crate::types::error::DbClusterGroupAutomatedBackupNotFoundFault),
+    /// <p>The DB cluster group already has the maximum number of member DB clusters.</p>
+    DbClusterGroupMemberQuotaExceededFault(crate::types::error::DbClusterGroupMemberQuotaExceededFault),
+    /// <p>The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.</p>
+    DbClusterGroupNotFoundFault(crate::types::error::DbClusterGroupNotFoundFault),
+    /// <p>The request would result in you exceeding the allowed number of DB cluster groups. Delete DB cluster groups that you no longer need, or request a quota increase.</p>
+    DbClusterGroupQuotaExceededFault(crate::types::error::DbClusterGroupQuotaExceededFault),
+    /// <p>A DB cluster group snapshot with the specified identifier already exists.</p>
+    DbClusterGroupSnapshotAlreadyExistsFault(crate::types::error::DbClusterGroupSnapshotAlreadyExistsFault),
+    /// <p>The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.</p>
+    DbClusterGroupSnapshotNotFoundFault(crate::types::error::DbClusterGroupSnapshotNotFoundFault),
+    /// <p>The request would result in you exceeding the allowed number of DB cluster group snapshots. Delete DB cluster group snapshots that you no longer need, or request a quota increase.</p>
+    DbClusterGroupSnapshotQuotaExceededFault(crate::types::error::DbClusterGroupSnapshotQuotaExceededFault),
     /// <p><code>DBClusterIdentifier</code> doesn't refer to an existing DB cluster.</p>
     DbClusterNotFoundFault(crate::types::error::DbClusterNotFoundFault),
     /// <p><code>DBClusterParameterGroupName</code> doesn't refer to an existing DB cluster parameter group.</p>
@@ -63,6 +85,8 @@ pub enum Error {
     DbClusterRoleQuotaExceededFault(crate::types::error::DbClusterRoleQuotaExceededFault),
     /// <p>The user already has a DB cluster snapshot with the given identifier.</p>
     DbClusterSnapshotAlreadyExistsFault(crate::types::error::DbClusterSnapshotAlreadyExistsFault),
+    /// <p>Amazon RDS couldn't find the specified data group in the DB cluster snapshot.</p>
+    DbClusterSnapshotDataGroupNotFoundFault(crate::types::error::DbClusterSnapshotDataGroupNotFoundFault),
     /// <p><code>DBClusterSnapshotIdentifier</code> doesn't refer to an existing DB cluster snapshot.</p>
     DbClusterSnapshotNotFoundFault(crate::types::error::DbClusterSnapshotNotFoundFault),
     /// <p>The user already has a DB instance with the given identifier.</p>
@@ -139,6 +163,20 @@ pub enum Error {
     DbSubnetQuotaExceededFault(crate::types::error::DbSubnetQuotaExceededFault),
     /// <p>The DB upgrade failed because a resource the DB depends on can't be modified.</p>
     DbUpgradeDependencyFailureFault(crate::types::error::DbUpgradeDependencyFailureFault),
+    /// <p>The specified data group endpoint name is already in use in your Amazon Web Services account in the current Amazon Web Services Region. Specify a different name.</p>
+    DataGroupEndpointAlreadyExistsFault(crate::types::error::DataGroupEndpointAlreadyExistsFault),
+    /// <p>You must specify <code>DataGroupEndpointName</code> when you enable the data group endpoint.</p>
+    DataGroupEndpointNameRequiredFault(crate::types::error::DataGroupEndpointNameRequiredFault),
+    /// <p>The request would result in you exceeding the allowed number of data group endpoints.</p>
+    DataGroupEndpointQuotaExceededFault(crate::types::error::DataGroupEndpointQuotaExceededFault),
+    /// <p>The specified data group name is already in use on the DB cluster. For a move, the name is in use on the target DB cluster.</p>
+    DataGroupNameInUseFault(crate::types::error::DataGroupNameInUseFault),
+    /// <p>Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.</p>
+    DataGroupNotFoundFault(crate::types::error::DataGroupNotFoundFault),
+    /// <p>The DB cluster already has the maximum number of data groups. For a move, the target DB cluster already has the maximum number of data groups.</p>
+    DataGroupQuotaExceededFault(crate::types::error::DataGroupQuotaExceededFault),
+    /// <p>Amazon RDS didn't find a restore window for the specified data group or automated backup. If you specified <code>RestoreToTime</code>, no restore window contains that time.</p>
+    DataGroupRestoreWindowNotFoundFault(crate::types::error::DataGroupRestoreWindowNotFoundFault),
     /// <p><code>Domain</code> doesn't refer to an existing Active Directory domain.</p>
     DomainNotFoundFault(crate::types::error::DomainNotFoundFault),
     /// <p>The AMI configuration prerequisite has not been met.</p>
@@ -163,6 +201,8 @@ pub enum Error {
     InstanceQuotaExceededFault(crate::types::error::InstanceQuotaExceededFault),
     /// <p>The requested operation can't be performed because there aren't enough available IP addresses in the proxy's subnets. Add more CIDR blocks to the VPC or remove IP address that aren't required from the subnets.</p>
     InsufficientAvailableIPsInSubnetFault(crate::types::error::InsufficientAvailableIPsInSubnetFault),
+    /// <p>There isn't enough capacity to create the branch. Try again later.</p>
+    InsufficientCapacityFault(crate::types::error::InsufficientCapacityFault),
     /// <p>The DB cluster doesn't have enough capacity for the current operation.</p>
     InsufficientDbClusterCapacityFault(crate::types::error::InsufficientDbClusterCapacityFault),
     /// <p>The specified DB instance class isn't available in the specified Availability Zone.</p>
@@ -179,6 +219,10 @@ pub enum Error {
     IntegrationQuotaExceededFault(crate::types::error::IntegrationQuotaExceededFault),
     /// <p>The blue/green deployment can't be switched over or deleted because there is an invalid configuration in the green environment.</p>
     InvalidBlueGreenDeploymentStateFault(crate::types::error::InvalidBlueGreenDeploymentStateFault),
+    /// <p>You can't create a branch from the specified source because its configuration doesn't support branches.</p>
+    InvalidBranchSourceFault(crate::types::error::InvalidBranchSourceFault),
+    /// <p>The branch isn't in a valid state for the operation.</p>
+    InvalidBranchStateFault(crate::types::error::InvalidBranchStateFault),
     /// <p>You can't delete the CEV.</p>
     InvalidCustomDbEngineVersionStateFault(crate::types::error::InvalidCustomDbEngineVersionStateFault),
     /// <p>The DB capacity reservation isn't in a valid state.</p>
@@ -189,6 +233,12 @@ pub enum Error {
     InvalidDbClusterCapacityFault(crate::types::error::InvalidDbClusterCapacityFault),
     /// <p>The requested operation can't be performed on the endpoint while the endpoint is in this state.</p>
     InvalidDbClusterEndpointStateFault(crate::types::error::InvalidDbClusterEndpointStateFault),
+    /// <p>The automated backup of the DB cluster group isn't in a valid state.</p>
+    InvalidDbClusterGroupAutomatedBackupStateFault(crate::types::error::InvalidDbClusterGroupAutomatedBackupStateFault),
+    /// <p>The DB cluster group snapshot isn't in a valid state.</p>
+    InvalidDbClusterGroupSnapshotStateFault(crate::types::error::InvalidDbClusterGroupSnapshotStateFault),
+    /// <p>The DB cluster group isn't in a valid state.</p>
+    InvalidDbClusterGroupStateFault(crate::types::error::InvalidDbClusterGroupStateFault),
     /// <p>The supplied value isn't a valid DB cluster snapshot state.</p>
     InvalidDbClusterSnapshotStateFault(crate::types::error::InvalidDbClusterSnapshotStateFault),
     /// <p>The requested operation can't be performed while the cluster is in this state.</p>
@@ -215,6 +265,8 @@ pub enum Error {
     InvalidDbSubnetGroupStateFault(crate::types::error::InvalidDbSubnetGroupStateFault),
     /// <p>The DB subnet isn't in the <i>available</i> state.</p>
     InvalidDbSubnetStateFault(crate::types::error::InvalidDbSubnetStateFault),
+    /// <p>The data group isn't in a valid state for the requested operation. Wait until the data group is in a valid state and try again.</p>
+    InvalidDataGroupStateFault(crate::types::error::InvalidDataGroupStateFault),
     /// <p>This error can occur if someone else is modifying a subscription. You should retry the action.</p>
     InvalidEventSubscriptionStateFault(crate::types::error::InvalidEventSubscriptionStateFault),
     /// <p>The export is invalid for exporting to an Amazon S3 bucket.</p>
@@ -323,6 +375,9 @@ impl ::std::fmt::Display for Error {
             Error::BackupPolicyNotFoundFault(inner) => inner.fmt(f),
             Error::BlueGreenDeploymentAlreadyExistsFault(inner) => inner.fmt(f),
             Error::BlueGreenDeploymentNotFoundFault(inner) => inner.fmt(f),
+            Error::BranchAlreadyExistsFault(inner) => inner.fmt(f),
+            Error::BranchNotFoundFault(inner) => inner.fmt(f),
+            Error::BranchQuotaExceededFault(inner) => inner.fmt(f),
             Error::CertificateNotFoundFault(inner) => inner.fmt(f),
             Error::CreateCustomDbEngineVersionFault(inner) => inner.fmt(f),
             Error::CustomAvailabilityZoneNotFoundFault(inner) => inner.fmt(f),
@@ -339,6 +394,14 @@ impl ::std::fmt::Display for Error {
             Error::DbClusterEndpointAlreadyExistsFault(inner) => inner.fmt(f),
             Error::DbClusterEndpointNotFoundFault(inner) => inner.fmt(f),
             Error::DbClusterEndpointQuotaExceededFault(inner) => inner.fmt(f),
+            Error::DbClusterGroupAlreadyExistsFault(inner) => inner.fmt(f),
+            Error::DbClusterGroupAutomatedBackupNotFoundFault(inner) => inner.fmt(f),
+            Error::DbClusterGroupMemberQuotaExceededFault(inner) => inner.fmt(f),
+            Error::DbClusterGroupNotFoundFault(inner) => inner.fmt(f),
+            Error::DbClusterGroupQuotaExceededFault(inner) => inner.fmt(f),
+            Error::DbClusterGroupSnapshotAlreadyExistsFault(inner) => inner.fmt(f),
+            Error::DbClusterGroupSnapshotNotFoundFault(inner) => inner.fmt(f),
+            Error::DbClusterGroupSnapshotQuotaExceededFault(inner) => inner.fmt(f),
             Error::DbClusterNotFoundFault(inner) => inner.fmt(f),
             Error::DbClusterParameterGroupNotFoundFault(inner) => inner.fmt(f),
             Error::DbClusterQuotaExceededFault(inner) => inner.fmt(f),
@@ -346,6 +409,7 @@ impl ::std::fmt::Display for Error {
             Error::DbClusterRoleNotFoundFault(inner) => inner.fmt(f),
             Error::DbClusterRoleQuotaExceededFault(inner) => inner.fmt(f),
             Error::DbClusterSnapshotAlreadyExistsFault(inner) => inner.fmt(f),
+            Error::DbClusterSnapshotDataGroupNotFoundFault(inner) => inner.fmt(f),
             Error::DbClusterSnapshotNotFoundFault(inner) => inner.fmt(f),
             Error::DbInstanceAlreadyExistsFault(inner) => inner.fmt(f),
             Error::DbInstanceAutomatedBackupNotFoundFault(inner) => inner.fmt(f),
@@ -384,6 +448,13 @@ impl ::std::fmt::Display for Error {
             Error::DbSubnetGroupQuotaExceededFault(inner) => inner.fmt(f),
             Error::DbSubnetQuotaExceededFault(inner) => inner.fmt(f),
             Error::DbUpgradeDependencyFailureFault(inner) => inner.fmt(f),
+            Error::DataGroupEndpointAlreadyExistsFault(inner) => inner.fmt(f),
+            Error::DataGroupEndpointNameRequiredFault(inner) => inner.fmt(f),
+            Error::DataGroupEndpointQuotaExceededFault(inner) => inner.fmt(f),
+            Error::DataGroupNameInUseFault(inner) => inner.fmt(f),
+            Error::DataGroupNotFoundFault(inner) => inner.fmt(f),
+            Error::DataGroupQuotaExceededFault(inner) => inner.fmt(f),
+            Error::DataGroupRestoreWindowNotFoundFault(inner) => inner.fmt(f),
             Error::DomainNotFoundFault(inner) => inner.fmt(f),
             Error::Ec2ImagePropertiesNotSupportedFault(inner) => inner.fmt(f),
             Error::EventSubscriptionQuotaExceededFault(inner) => inner.fmt(f),
@@ -396,6 +467,7 @@ impl ::std::fmt::Display for Error {
             Error::IamRoleNotFoundFault(inner) => inner.fmt(f),
             Error::InstanceQuotaExceededFault(inner) => inner.fmt(f),
             Error::InsufficientAvailableIPsInSubnetFault(inner) => inner.fmt(f),
+            Error::InsufficientCapacityFault(inner) => inner.fmt(f),
             Error::InsufficientDbClusterCapacityFault(inner) => inner.fmt(f),
             Error::InsufficientDbInstanceCapacityFault(inner) => inner.fmt(f),
             Error::InsufficientStorageClusterCapacityFault(inner) => inner.fmt(f),
@@ -404,11 +476,16 @@ impl ::std::fmt::Display for Error {
             Error::IntegrationNotFoundFault(inner) => inner.fmt(f),
             Error::IntegrationQuotaExceededFault(inner) => inner.fmt(f),
             Error::InvalidBlueGreenDeploymentStateFault(inner) => inner.fmt(f),
+            Error::InvalidBranchSourceFault(inner) => inner.fmt(f),
+            Error::InvalidBranchStateFault(inner) => inner.fmt(f),
             Error::InvalidCustomDbEngineVersionStateFault(inner) => inner.fmt(f),
             Error::InvalidDbCapacityReservationStateFault(inner) => inner.fmt(f),
             Error::InvalidDbClusterAutomatedBackupStateFault(inner) => inner.fmt(f),
             Error::InvalidDbClusterCapacityFault(inner) => inner.fmt(f),
             Error::InvalidDbClusterEndpointStateFault(inner) => inner.fmt(f),
+            Error::InvalidDbClusterGroupAutomatedBackupStateFault(inner) => inner.fmt(f),
+            Error::InvalidDbClusterGroupSnapshotStateFault(inner) => inner.fmt(f),
+            Error::InvalidDbClusterGroupStateFault(inner) => inner.fmt(f),
             Error::InvalidDbClusterSnapshotStateFault(inner) => inner.fmt(f),
             Error::InvalidDbClusterStateFault(inner) => inner.fmt(f),
             Error::InvalidDbInstanceAutomatedBackupStateFault(inner) => inner.fmt(f),
@@ -422,6 +499,7 @@ impl ::std::fmt::Display for Error {
             Error::InvalidDbSubnetGroupFault(inner) => inner.fmt(f),
             Error::InvalidDbSubnetGroupStateFault(inner) => inner.fmt(f),
             Error::InvalidDbSubnetStateFault(inner) => inner.fmt(f),
+            Error::InvalidDataGroupStateFault(inner) => inner.fmt(f),
             Error::InvalidEventSubscriptionStateFault(inner) => inner.fmt(f),
             Error::InvalidExportOnlyFault(inner) => inner.fmt(f),
             Error::InvalidExportSourceStateFault(inner) => inner.fmt(f),
@@ -494,6 +572,9 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::BackupPolicyNotFoundFault(inner) => inner.meta(),
             Self::BlueGreenDeploymentAlreadyExistsFault(inner) => inner.meta(),
             Self::BlueGreenDeploymentNotFoundFault(inner) => inner.meta(),
+            Self::BranchAlreadyExistsFault(inner) => inner.meta(),
+            Self::BranchNotFoundFault(inner) => inner.meta(),
+            Self::BranchQuotaExceededFault(inner) => inner.meta(),
             Self::CertificateNotFoundFault(inner) => inner.meta(),
             Self::CreateCustomDbEngineVersionFault(inner) => inner.meta(),
             Self::CustomAvailabilityZoneNotFoundFault(inner) => inner.meta(),
@@ -510,6 +591,14 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::DbClusterEndpointAlreadyExistsFault(inner) => inner.meta(),
             Self::DbClusterEndpointNotFoundFault(inner) => inner.meta(),
             Self::DbClusterEndpointQuotaExceededFault(inner) => inner.meta(),
+            Self::DbClusterGroupAlreadyExistsFault(inner) => inner.meta(),
+            Self::DbClusterGroupAutomatedBackupNotFoundFault(inner) => inner.meta(),
+            Self::DbClusterGroupMemberQuotaExceededFault(inner) => inner.meta(),
+            Self::DbClusterGroupNotFoundFault(inner) => inner.meta(),
+            Self::DbClusterGroupQuotaExceededFault(inner) => inner.meta(),
+            Self::DbClusterGroupSnapshotAlreadyExistsFault(inner) => inner.meta(),
+            Self::DbClusterGroupSnapshotNotFoundFault(inner) => inner.meta(),
+            Self::DbClusterGroupSnapshotQuotaExceededFault(inner) => inner.meta(),
             Self::DbClusterNotFoundFault(inner) => inner.meta(),
             Self::DbClusterParameterGroupNotFoundFault(inner) => inner.meta(),
             Self::DbClusterQuotaExceededFault(inner) => inner.meta(),
@@ -517,6 +606,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::DbClusterRoleNotFoundFault(inner) => inner.meta(),
             Self::DbClusterRoleQuotaExceededFault(inner) => inner.meta(),
             Self::DbClusterSnapshotAlreadyExistsFault(inner) => inner.meta(),
+            Self::DbClusterSnapshotDataGroupNotFoundFault(inner) => inner.meta(),
             Self::DbClusterSnapshotNotFoundFault(inner) => inner.meta(),
             Self::DbInstanceAlreadyExistsFault(inner) => inner.meta(),
             Self::DbInstanceAutomatedBackupNotFoundFault(inner) => inner.meta(),
@@ -555,6 +645,13 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::DbSubnetGroupQuotaExceededFault(inner) => inner.meta(),
             Self::DbSubnetQuotaExceededFault(inner) => inner.meta(),
             Self::DbUpgradeDependencyFailureFault(inner) => inner.meta(),
+            Self::DataGroupEndpointAlreadyExistsFault(inner) => inner.meta(),
+            Self::DataGroupEndpointNameRequiredFault(inner) => inner.meta(),
+            Self::DataGroupEndpointQuotaExceededFault(inner) => inner.meta(),
+            Self::DataGroupNameInUseFault(inner) => inner.meta(),
+            Self::DataGroupNotFoundFault(inner) => inner.meta(),
+            Self::DataGroupQuotaExceededFault(inner) => inner.meta(),
+            Self::DataGroupRestoreWindowNotFoundFault(inner) => inner.meta(),
             Self::DomainNotFoundFault(inner) => inner.meta(),
             Self::Ec2ImagePropertiesNotSupportedFault(inner) => inner.meta(),
             Self::EventSubscriptionQuotaExceededFault(inner) => inner.meta(),
@@ -567,6 +664,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::IamRoleNotFoundFault(inner) => inner.meta(),
             Self::InstanceQuotaExceededFault(inner) => inner.meta(),
             Self::InsufficientAvailableIPsInSubnetFault(inner) => inner.meta(),
+            Self::InsufficientCapacityFault(inner) => inner.meta(),
             Self::InsufficientDbClusterCapacityFault(inner) => inner.meta(),
             Self::InsufficientDbInstanceCapacityFault(inner) => inner.meta(),
             Self::InsufficientStorageClusterCapacityFault(inner) => inner.meta(),
@@ -575,11 +673,16 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::IntegrationNotFoundFault(inner) => inner.meta(),
             Self::IntegrationQuotaExceededFault(inner) => inner.meta(),
             Self::InvalidBlueGreenDeploymentStateFault(inner) => inner.meta(),
+            Self::InvalidBranchSourceFault(inner) => inner.meta(),
+            Self::InvalidBranchStateFault(inner) => inner.meta(),
             Self::InvalidCustomDbEngineVersionStateFault(inner) => inner.meta(),
             Self::InvalidDbCapacityReservationStateFault(inner) => inner.meta(),
             Self::InvalidDbClusterAutomatedBackupStateFault(inner) => inner.meta(),
             Self::InvalidDbClusterCapacityFault(inner) => inner.meta(),
             Self::InvalidDbClusterEndpointStateFault(inner) => inner.meta(),
+            Self::InvalidDbClusterGroupAutomatedBackupStateFault(inner) => inner.meta(),
+            Self::InvalidDbClusterGroupSnapshotStateFault(inner) => inner.meta(),
+            Self::InvalidDbClusterGroupStateFault(inner) => inner.meta(),
             Self::InvalidDbClusterSnapshotStateFault(inner) => inner.meta(),
             Self::InvalidDbClusterStateFault(inner) => inner.meta(),
             Self::InvalidDbInstanceAutomatedBackupStateFault(inner) => inner.meta(),
@@ -593,6 +696,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::InvalidDbSubnetGroupFault(inner) => inner.meta(),
             Self::InvalidDbSubnetGroupStateFault(inner) => inner.meta(),
             Self::InvalidDbSubnetStateFault(inner) => inner.meta(),
+            Self::InvalidDataGroupStateFault(inner) => inner.meta(),
             Self::InvalidEventSubscriptionStateFault(inner) => inner.meta(),
             Self::InvalidExportOnlyFault(inner) => inner.meta(),
             Self::InvalidExportSourceStateFault(inner) => inner.meta(),
@@ -639,6 +743,53 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::UnsupportedDbEngineVersionFault(inner) => inner.meta(),
             Self::VpcEncryptionControlViolationException(inner) => inner.meta(),
             Self::Unhandled(inner) => &inner.meta,
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError> for Error {
+    fn from(err: crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError) -> Self {
+        match err {
+            crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError::DbClusterGroupMemberQuotaExceededFault(
+                inner,
+            ) => Error::DbClusterGroupMemberQuotaExceededFault(inner),
+            crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError::DbClusterNotFoundFault(inner) => {
+                Error::DbClusterNotFoundFault(inner)
+            }
+            crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError::InvalidDbClusterGroupStateFault(inner) => {
+                Error::InvalidDbClusterGroupStateFault(inner)
+            }
+            crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError::InvalidDbClusterStateFault(inner) => {
+                Error::InvalidDbClusterStateFault(inner)
+            }
+            crate::operation::add_db_cluster_to_db_cluster_group::AddDBClusterToDBClusterGroupError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -766,8 +917,19 @@ impl From<crate::operation::add_tags_to_resource::AddTagsToResourceError> for Er
             crate::operation::add_tags_to_resource::AddTagsToResourceError::BlueGreenDeploymentNotFoundFault(inner) => {
                 Error::BlueGreenDeploymentNotFoundFault(inner)
             }
+            crate::operation::add_tags_to_resource::AddTagsToResourceError::BranchNotFoundFault(inner) => Error::BranchNotFoundFault(inner),
+            crate::operation::add_tags_to_resource::AddTagsToResourceError::DataGroupNotFoundFault(inner) => Error::DataGroupNotFoundFault(inner),
             crate::operation::add_tags_to_resource::AddTagsToResourceError::DbCapacityReservationNotFoundFault(inner) => {
                 Error::DbCapacityReservationNotFoundFault(inner)
+            }
+            crate::operation::add_tags_to_resource::AddTagsToResourceError::DbClusterGroupAutomatedBackupNotFoundFault(inner) => {
+                Error::DbClusterGroupAutomatedBackupNotFoundFault(inner)
+            }
+            crate::operation::add_tags_to_resource::AddTagsToResourceError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::add_tags_to_resource::AddTagsToResourceError::DbClusterGroupSnapshotNotFoundFault(inner) => {
+                Error::DbClusterGroupSnapshotNotFoundFault(inner)
             }
             crate::operation::add_tags_to_resource::AddTagsToResourceError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
             crate::operation::add_tags_to_resource::AddTagsToResourceError::DbInstanceNotFoundFault(inner) => Error::DbInstanceNotFoundFault(inner),
@@ -827,6 +989,9 @@ where
 impl From<crate::operation::apply_pending_maintenance_action::ApplyPendingMaintenanceActionError> for Error {
     fn from(err: crate::operation::apply_pending_maintenance_action::ApplyPendingMaintenanceActionError) -> Self {
         match err {
+            crate::operation::apply_pending_maintenance_action::ApplyPendingMaintenanceActionError::InvalidDbClusterGroupStateFault(inner) => {
+                Error::InvalidDbClusterGroupStateFault(inner)
+            }
             crate::operation::apply_pending_maintenance_action::ApplyPendingMaintenanceActionError::InvalidDbClusterStateFault(inner) => {
                 Error::InvalidDbClusterStateFault(inner)
             }
@@ -1197,6 +1362,36 @@ impl From<crate::operation::create_blue_green_deployment::CreateBlueGreenDeploym
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_branch::CreateBranchError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_branch::CreateBranchError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_branch::CreateBranchError> for Error {
+    fn from(err: crate::operation::create_branch::CreateBranchError) -> Self {
+        match err {
+            crate::operation::create_branch::CreateBranchError::BranchAlreadyExistsFault(inner) => Error::BranchAlreadyExistsFault(inner),
+            crate::operation::create_branch::CreateBranchError::BranchNotFoundFault(inner) => Error::BranchNotFoundFault(inner),
+            crate::operation::create_branch::CreateBranchError::BranchQuotaExceededFault(inner) => Error::BranchQuotaExceededFault(inner),
+            crate::operation::create_branch::CreateBranchError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
+            crate::operation::create_branch::CreateBranchError::InsufficientCapacityFault(inner) => Error::InsufficientCapacityFault(inner),
+            crate::operation::create_branch::CreateBranchError::InvalidBranchSourceFault(inner) => Error::InvalidBranchSourceFault(inner),
+            crate::operation::create_branch::CreateBranchError::InvalidBranchStateFault(inner) => Error::InvalidBranchStateFault(inner),
+            crate::operation::create_branch::CreateBranchError::InvalidDbClusterStateFault(inner) => Error::InvalidDbClusterStateFault(inner),
+            crate::operation::create_branch::CreateBranchError::InvalidVpcNetworkStateFault(inner) => Error::InvalidVpcNetworkStateFault(inner),
+            crate::operation::create_branch::CreateBranchError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_custom_db_engine_version::CreateCustomDBEngineVersionError, R>>
     for Error
@@ -1243,6 +1438,43 @@ impl From<crate::operation::create_custom_db_engine_version::CreateCustomDBEngin
                 Error::KmsKeyNotAccessibleFault(inner)
             }
             crate::operation::create_custom_db_engine_version::CreateCustomDBEngineVersionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_data_group::CreateDataGroupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_data_group::CreateDataGroupError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_data_group::CreateDataGroupError> for Error {
+    fn from(err: crate::operation::create_data_group::CreateDataGroupError) -> Self {
+        match err {
+            crate::operation::create_data_group::CreateDataGroupError::DataGroupEndpointAlreadyExistsFault(inner) => {
+                Error::DataGroupEndpointAlreadyExistsFault(inner)
+            }
+            crate::operation::create_data_group::CreateDataGroupError::DataGroupEndpointNameRequiredFault(inner) => {
+                Error::DataGroupEndpointNameRequiredFault(inner)
+            }
+            crate::operation::create_data_group::CreateDataGroupError::DataGroupEndpointQuotaExceededFault(inner) => {
+                Error::DataGroupEndpointQuotaExceededFault(inner)
+            }
+            crate::operation::create_data_group::CreateDataGroupError::DataGroupNameInUseFault(inner) => Error::DataGroupNameInUseFault(inner),
+            crate::operation::create_data_group::CreateDataGroupError::DataGroupQuotaExceededFault(inner) => {
+                Error::DataGroupQuotaExceededFault(inner)
+            }
+            crate::operation::create_data_group::CreateDataGroupError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
+            crate::operation::create_data_group::CreateDataGroupError::InvalidDbClusterStateFault(inner) => Error::InvalidDbClusterStateFault(inner),
+            crate::operation::create_data_group::CreateDataGroupError::KmsKeyNotAccessibleFault(inner) => Error::KmsKeyNotAccessibleFault(inner),
+            crate::operation::create_data_group::CreateDataGroupError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1397,6 +1629,79 @@ impl From<crate::operation::create_db_cluster_endpoint::CreateDBClusterEndpointE
                 Error::InvalidDbInstanceStateFault(inner)
             }
             crate::operation::create_db_cluster_endpoint::CreateDBClusterEndpointError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_db_cluster_group::CreateDBClusterGroupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_db_cluster_group::CreateDBClusterGroupError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_db_cluster_group::CreateDBClusterGroupError> for Error {
+    fn from(err: crate::operation::create_db_cluster_group::CreateDBClusterGroupError) -> Self {
+        match err {
+            crate::operation::create_db_cluster_group::CreateDBClusterGroupError::DbClusterGroupAlreadyExistsFault(inner) => {
+                Error::DbClusterGroupAlreadyExistsFault(inner)
+            }
+            crate::operation::create_db_cluster_group::CreateDBClusterGroupError::DbClusterGroupQuotaExceededFault(inner) => {
+                Error::DbClusterGroupQuotaExceededFault(inner)
+            }
+            crate::operation::create_db_cluster_group::CreateDBClusterGroupError::InsufficientAvailableIPsInSubnetFault(inner) => {
+                Error::InsufficientAvailableIPsInSubnetFault(inner)
+            }
+            crate::operation::create_db_cluster_group::CreateDBClusterGroupError::InvalidSubnet(inner) => Error::InvalidSubnet(inner),
+            crate::operation::create_db_cluster_group::CreateDBClusterGroupError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError> for Error {
+    fn from(err: crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError) -> Self {
+        match err {
+            crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError::DbClusterGroupSnapshotAlreadyExistsFault(
+                inner,
+            ) => Error::DbClusterGroupSnapshotAlreadyExistsFault(inner),
+            crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError::DbClusterGroupSnapshotQuotaExceededFault(
+                inner,
+            ) => Error::DbClusterGroupSnapshotQuotaExceededFault(inner),
+            crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError::InvalidDbClusterGroupStateFault(inner) => {
+                Error::InvalidDbClusterGroupStateFault(inner)
+            }
+            crate::operation::create_db_cluster_group_snapshot::CreateDBClusterGroupSnapshotError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2091,6 +2396,30 @@ impl From<crate::operation::delete_blue_green_deployment::DeleteBlueGreenDeploym
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_branch::DeleteBranchError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_branch::DeleteBranchError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_branch::DeleteBranchError> for Error {
+    fn from(err: crate::operation::delete_branch::DeleteBranchError) -> Self {
+        match err {
+            crate::operation::delete_branch::DeleteBranchError::BranchNotFoundFault(inner) => Error::BranchNotFoundFault(inner),
+            crate::operation::delete_branch::DeleteBranchError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
+            crate::operation::delete_branch::DeleteBranchError::InvalidBranchStateFault(inner) => Error::InvalidBranchStateFault(inner),
+            crate::operation::delete_branch::DeleteBranchError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_custom_db_engine_version::DeleteCustomDBEngineVersionError, R>>
     for Error
@@ -2122,6 +2451,30 @@ impl From<crate::operation::delete_custom_db_engine_version::DeleteCustomDBEngin
                 Error::InvalidCustomDbEngineVersionStateFault(inner)
             }
             crate::operation::delete_custom_db_engine_version::DeleteCustomDBEngineVersionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_data_group::DeleteDataGroupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_data_group::DeleteDataGroupError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_data_group::DeleteDataGroupError> for Error {
+    fn from(err: crate::operation::delete_data_group::DeleteDataGroupError) -> Self {
+        match err {
+            crate::operation::delete_data_group::DeleteDataGroupError::DataGroupNotFoundFault(inner) => Error::DataGroupNotFoundFault(inner),
+            crate::operation::delete_data_group::DeleteDataGroupError::InvalidDataGroupStateFault(inner) => Error::InvalidDataGroupStateFault(inner),
+            crate::operation::delete_data_group::DeleteDataGroupError::InvalidDbClusterStateFault(inner) => Error::InvalidDbClusterStateFault(inner),
+            crate::operation::delete_data_group::DeleteDataGroupError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2230,6 +2583,103 @@ impl From<crate::operation::delete_db_cluster_endpoint::DeleteDBClusterEndpointE
                 Error::InvalidDbClusterStateFault(inner)
             }
             crate::operation::delete_db_cluster_endpoint::DeleteDBClusterEndpointError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_db_cluster_group::DeleteDBClusterGroupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_db_cluster_group::DeleteDBClusterGroupError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_db_cluster_group::DeleteDBClusterGroupError> for Error {
+    fn from(err: crate::operation::delete_db_cluster_group::DeleteDBClusterGroupError) -> Self {
+        match err {
+            crate::operation::delete_db_cluster_group::DeleteDBClusterGroupError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::delete_db_cluster_group::DeleteDBClusterGroupError::InvalidDbClusterGroupStateFault(inner) => {
+                Error::InvalidDbClusterGroupStateFault(inner)
+            }
+            crate::operation::delete_db_cluster_group::DeleteDBClusterGroupError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_db_cluster_group_automated_backup::DeleteDBClusterGroupAutomatedBackupError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_db_cluster_group_automated_backup::DeleteDBClusterGroupAutomatedBackupError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_db_cluster_group_automated_backup::DeleteDBClusterGroupAutomatedBackupError> for Error {
+    fn from(err: crate::operation::delete_db_cluster_group_automated_backup::DeleteDBClusterGroupAutomatedBackupError) -> Self {
+        match err {
+            crate::operation::delete_db_cluster_group_automated_backup::DeleteDBClusterGroupAutomatedBackupError::DbClusterGroupAutomatedBackupNotFoundFault(inner) => Error::DbClusterGroupAutomatedBackupNotFoundFault(inner),
+            crate::operation::delete_db_cluster_group_automated_backup::DeleteDBClusterGroupAutomatedBackupError::InvalidDbClusterGroupAutomatedBackupStateFault(inner) => Error::InvalidDbClusterGroupAutomatedBackupStateFault(inner),
+            crate::operation::delete_db_cluster_group_automated_backup::DeleteDBClusterGroupAutomatedBackupError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_db_cluster_group_snapshot::DeleteDBClusterGroupSnapshotError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_db_cluster_group_snapshot::DeleteDBClusterGroupSnapshotError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_db_cluster_group_snapshot::DeleteDBClusterGroupSnapshotError> for Error {
+    fn from(err: crate::operation::delete_db_cluster_group_snapshot::DeleteDBClusterGroupSnapshotError) -> Self {
+        match err {
+            crate::operation::delete_db_cluster_group_snapshot::DeleteDBClusterGroupSnapshotError::DbClusterGroupSnapshotNotFoundFault(inner) => {
+                Error::DbClusterGroupSnapshotNotFoundFault(inner)
+            }
+            crate::operation::delete_db_cluster_group_snapshot::DeleteDBClusterGroupSnapshotError::InvalidDbClusterGroupSnapshotStateFault(inner) => {
+                Error::InvalidDbClusterGroupSnapshotStateFault(inner)
+            }
+            crate::operation::delete_db_cluster_group_snapshot::DeleteDBClusterGroupSnapshotError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2803,6 +3253,29 @@ impl From<crate::operation::describe_blue_green_deployments::DescribeBlueGreenDe
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_branches::DescribeBranchesError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_branches::DescribeBranchesError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_branches::DescribeBranchesError> for Error {
+    fn from(err: crate::operation::describe_branches::DescribeBranchesError) -> Self {
+        match err {
+            crate::operation::describe_branches::DescribeBranchesError::BranchNotFoundFault(inner) => Error::BranchNotFoundFault(inner),
+            crate::operation::describe_branches::DescribeBranchesError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
+            crate::operation::describe_branches::DescribeBranchesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_certificates::DescribeCertificatesError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -2824,6 +3297,67 @@ impl From<crate::operation::describe_certificates::DescribeCertificatesError> fo
                 Error::CertificateNotFoundFault(inner)
             }
             crate::operation::describe_certificates::DescribeCertificatesError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsError> for Error {
+    fn from(err: crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsError) -> Self {
+        match err {
+            crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsError::DataGroupRestoreWindowNotFoundFault(
+                inner,
+            ) => Error::DataGroupRestoreWindowNotFoundFault(inner),
+            crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsError::DbClusterAutomatedBackupNotFoundFault(
+                inner,
+            ) => Error::DbClusterAutomatedBackupNotFoundFault(inner),
+            crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindowsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_data_groups::DescribeDataGroupsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_data_groups::DescribeDataGroupsError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_data_groups::DescribeDataGroupsError> for Error {
+    fn from(err: crate::operation::describe_data_groups::DescribeDataGroupsError) -> Self {
+        match err {
+            crate::operation::describe_data_groups::DescribeDataGroupsError::DataGroupNotFoundFault(inner) => Error::DataGroupNotFoundFault(inner),
+            crate::operation::describe_data_groups::DescribeDataGroupsError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
+            crate::operation::describe_data_groups::DescribeDataGroupsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -2959,6 +3493,134 @@ impl From<crate::operation::describe_db_cluster_endpoints::DescribeDBClusterEndp
 impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_db_cluster_group_automated_backup_members::DescribeDBClusterGroupAutomatedBackupMembersError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_db_cluster_group_automated_backup_members::DescribeDBClusterGroupAutomatedBackupMembersError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_db_cluster_group_automated_backup_members::DescribeDBClusterGroupAutomatedBackupMembersError> for Error {
+    fn from(err: crate::operation::describe_db_cluster_group_automated_backup_members::DescribeDBClusterGroupAutomatedBackupMembersError) -> Self {
+        match err {
+            crate::operation::describe_db_cluster_group_automated_backup_members::DescribeDBClusterGroupAutomatedBackupMembersError::DbClusterGroupAutomatedBackupNotFoundFault(inner) => Error::DbClusterGroupAutomatedBackupNotFoundFault(inner),
+            crate::operation::describe_db_cluster_group_automated_backup_members::DescribeDBClusterGroupAutomatedBackupMembersError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_db_cluster_group_automated_backups::DescribeDBClusterGroupAutomatedBackupsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_db_cluster_group_automated_backups::DescribeDBClusterGroupAutomatedBackupsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_db_cluster_group_automated_backups::DescribeDBClusterGroupAutomatedBackupsError> for Error {
+    fn from(err: crate::operation::describe_db_cluster_group_automated_backups::DescribeDBClusterGroupAutomatedBackupsError) -> Self {
+        match err {
+            crate::operation::describe_db_cluster_group_automated_backups::DescribeDBClusterGroupAutomatedBackupsError::DbClusterGroupAutomatedBackupNotFoundFault(inner) => Error::DbClusterGroupAutomatedBackupNotFoundFault(inner),
+            crate::operation::describe_db_cluster_group_automated_backups::DescribeDBClusterGroupAutomatedBackupsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_db_cluster_groups::DescribeDBClusterGroupsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::describe_db_cluster_groups::DescribeDBClusterGroupsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_db_cluster_groups::DescribeDBClusterGroupsError> for Error {
+    fn from(err: crate::operation::describe_db_cluster_groups::DescribeDBClusterGroupsError) -> Self {
+        match err {
+            crate::operation::describe_db_cluster_groups::DescribeDBClusterGroupsError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::describe_db_cluster_groups::DescribeDBClusterGroupsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_db_cluster_group_snapshots::DescribeDBClusterGroupSnapshotsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_db_cluster_group_snapshots::DescribeDBClusterGroupSnapshotsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_db_cluster_group_snapshots::DescribeDBClusterGroupSnapshotsError> for Error {
+    fn from(err: crate::operation::describe_db_cluster_group_snapshots::DescribeDBClusterGroupSnapshotsError) -> Self {
+        match err {
+            crate::operation::describe_db_cluster_group_snapshots::DescribeDBClusterGroupSnapshotsError::DbClusterGroupSnapshotNotFoundFault(
+                inner,
+            ) => Error::DbClusterGroupSnapshotNotFoundFault(inner),
+            crate::operation::describe_db_cluster_group_snapshots::DescribeDBClusterGroupSnapshotsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::describe_db_cluster_parameter_groups::DescribeDBClusterParameterGroupsError,
             R,
         >,
@@ -3080,6 +3742,40 @@ impl From<crate::operation::describe_db_cluster_snapshot_attributes::DescribeDBC
             crate::operation::describe_db_cluster_snapshot_attributes::DescribeDBClusterSnapshotAttributesError::Unhandled(inner) => {
                 Error::Unhandled(inner)
             }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDBClusterSnapshotDataGroupsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDBClusterSnapshotDataGroupsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDBClusterSnapshotDataGroupsError> for Error {
+    fn from(err: crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDBClusterSnapshotDataGroupsError) -> Self {
+        match err {
+            crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDBClusterSnapshotDataGroupsError::DbClusterSnapshotDataGroupNotFoundFault(inner) => Error::DbClusterSnapshotDataGroupNotFoundFault(inner),
+            crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDBClusterSnapshotDataGroupsError::DbClusterSnapshotNotFoundFault(inner) => Error::DbClusterSnapshotNotFoundFault(inner),
+            crate::operation::describe_db_cluster_snapshot_data_groups::DescribeDBClusterSnapshotDataGroupsError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -4306,8 +5002,19 @@ impl From<crate::operation::list_tags_for_resource::ListTagsForResourceError> fo
             crate::operation::list_tags_for_resource::ListTagsForResourceError::BlueGreenDeploymentNotFoundFault(inner) => {
                 Error::BlueGreenDeploymentNotFoundFault(inner)
             }
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::BranchNotFoundFault(inner) => Error::BranchNotFoundFault(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::DataGroupNotFoundFault(inner) => Error::DataGroupNotFoundFault(inner),
             crate::operation::list_tags_for_resource::ListTagsForResourceError::DbCapacityReservationNotFoundFault(inner) => {
                 Error::DbCapacityReservationNotFoundFault(inner)
+            }
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::DbClusterGroupAutomatedBackupNotFoundFault(inner) => {
+                Error::DbClusterGroupAutomatedBackupNotFoundFault(inner)
+            }
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::DbClusterGroupSnapshotNotFoundFault(inner) => {
+                Error::DbClusterGroupSnapshotNotFoundFault(inner)
             }
             crate::operation::list_tags_for_resource::ListTagsForResourceError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
             crate::operation::list_tags_for_resource::ListTagsForResourceError::DbInstanceNotFoundFault(inner) => {
@@ -4464,6 +5171,40 @@ impl From<crate::operation::modify_custom_db_engine_version::ModifyCustomDBEngin
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::modify_data_group::ModifyDataGroupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::modify_data_group::ModifyDataGroupError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::modify_data_group::ModifyDataGroupError> for Error {
+    fn from(err: crate::operation::modify_data_group::ModifyDataGroupError) -> Self {
+        match err {
+            crate::operation::modify_data_group::ModifyDataGroupError::DataGroupEndpointAlreadyExistsFault(inner) => {
+                Error::DataGroupEndpointAlreadyExistsFault(inner)
+            }
+            crate::operation::modify_data_group::ModifyDataGroupError::DataGroupEndpointNameRequiredFault(inner) => {
+                Error::DataGroupEndpointNameRequiredFault(inner)
+            }
+            crate::operation::modify_data_group::ModifyDataGroupError::DataGroupEndpointQuotaExceededFault(inner) => {
+                Error::DataGroupEndpointQuotaExceededFault(inner)
+            }
+            crate::operation::modify_data_group::ModifyDataGroupError::DataGroupNotFoundFault(inner) => Error::DataGroupNotFoundFault(inner),
+            crate::operation::modify_data_group::ModifyDataGroupError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
+            crate::operation::modify_data_group::ModifyDataGroupError::InvalidDataGroupStateFault(inner) => Error::InvalidDataGroupStateFault(inner),
+            crate::operation::modify_data_group::ModifyDataGroupError::InvalidDbClusterStateFault(inner) => Error::InvalidDbClusterStateFault(inner),
+            crate::operation::modify_data_group::ModifyDataGroupError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R>
     From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::modify_db_capacity_reservation::ModifyDBCapacityReservationError, R>>
     for Error
@@ -4606,6 +5347,42 @@ impl From<crate::operation::modify_db_cluster_endpoint::ModifyDBClusterEndpointE
                 Error::InvalidDbInstanceStateFault(inner)
             }
             crate::operation::modify_db_cluster_endpoint::ModifyDBClusterEndpointError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError> for Error {
+    fn from(err: crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError) -> Self {
+        match err {
+            crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError::DbClusterGroupAlreadyExistsFault(inner) => {
+                Error::DbClusterGroupAlreadyExistsFault(inner)
+            }
+            crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError::InsufficientAvailableIPsInSubnetFault(inner) => {
+                Error::InsufficientAvailableIPsInSubnetFault(inner)
+            }
+            crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError::InvalidDbClusterGroupStateFault(inner) => {
+                Error::InvalidDbClusterGroupStateFault(inner)
+            }
+            crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError::InvalidSubnet(inner) => Error::InvalidSubnet(inner),
+            crate::operation::modify_db_cluster_group::ModifyDBClusterGroupError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -5203,6 +5980,37 @@ impl From<crate::operation::modify_tenant_database::ModifyTenantDatabaseError> f
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::move_data_group::MoveDataGroupError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::move_data_group::MoveDataGroupError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::move_data_group::MoveDataGroupError> for Error {
+    fn from(err: crate::operation::move_data_group::MoveDataGroupError) -> Self {
+        match err {
+            crate::operation::move_data_group::MoveDataGroupError::DataGroupEndpointQuotaExceededFault(inner) => {
+                Error::DataGroupEndpointQuotaExceededFault(inner)
+            }
+            crate::operation::move_data_group::MoveDataGroupError::DataGroupNameInUseFault(inner) => Error::DataGroupNameInUseFault(inner),
+            crate::operation::move_data_group::MoveDataGroupError::DataGroupNotFoundFault(inner) => Error::DataGroupNotFoundFault(inner),
+            crate::operation::move_data_group::MoveDataGroupError::DataGroupQuotaExceededFault(inner) => Error::DataGroupQuotaExceededFault(inner),
+            crate::operation::move_data_group::MoveDataGroupError::DbClusterNotFoundFault(inner) => Error::DbClusterNotFoundFault(inner),
+            crate::operation::move_data_group::MoveDataGroupError::InvalidDataGroupStateFault(inner) => Error::InvalidDataGroupStateFault(inner),
+            crate::operation::move_data_group::MoveDataGroupError::InvalidDbClusterStateFault(inner) => Error::InvalidDbClusterStateFault(inner),
+            crate::operation::move_data_group::MoveDataGroupError::KmsKeyNotAccessibleFault(inner) => Error::KmsKeyNotAccessibleFault(inner),
+            crate::operation::move_data_group::MoveDataGroupError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::promote_read_replica::PromoteReadReplicaError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -5427,6 +6235,52 @@ impl From<crate::operation::register_db_proxy_targets::RegisterDBProxyTargetsErr
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError> for Error {
+    fn from(err: crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError) -> Self {
+        match err {
+            crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError::DbClusterNotFoundFault(inner) => {
+                Error::DbClusterNotFoundFault(inner)
+            }
+            crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError::InvalidDbClusterGroupStateFault(
+                inner,
+            ) => Error::InvalidDbClusterGroupStateFault(inner),
+            crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError::InvalidDbClusterStateFault(inner) => {
+                Error::InvalidDbClusterStateFault(inner)
+            }
+            crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroupError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::remove_from_global_cluster::RemoveFromGlobalClusterError, R>>
     for Error
 where
@@ -5592,8 +6446,21 @@ impl From<crate::operation::remove_tags_from_resource::RemoveTagsFromResourceErr
             crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::BlueGreenDeploymentNotFoundFault(inner) => {
                 Error::BlueGreenDeploymentNotFoundFault(inner)
             }
+            crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::BranchNotFoundFault(inner) => Error::BranchNotFoundFault(inner),
+            crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DataGroupNotFoundFault(inner) => {
+                Error::DataGroupNotFoundFault(inner)
+            }
             crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbCapacityReservationNotFoundFault(inner) => {
                 Error::DbCapacityReservationNotFoundFault(inner)
+            }
+            crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbClusterGroupAutomatedBackupNotFoundFault(inner) => {
+                Error::DbClusterGroupAutomatedBackupNotFoundFault(inner)
+            }
+            crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbClusterGroupNotFoundFault(inner) => {
+                Error::DbClusterGroupNotFoundFault(inner)
+            }
+            crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbClusterGroupSnapshotNotFoundFault(inner) => {
+                Error::DbClusterGroupSnapshotNotFoundFault(inner)
             }
             crate::operation::remove_tags_from_resource::RemoveTagsFromResourceError::DbClusterNotFoundFault(inner) => {
                 Error::DbClusterNotFoundFault(inner)
@@ -5871,6 +6738,93 @@ impl From<crate::operation::restore_db_cluster_from_snapshot::RestoreDBClusterFr
                 Error::VpcEncryptionControlViolationException(inner)
             }
             crate::operation::restore_db_cluster_from_snapshot::RestoreDBClusterFromSnapshotError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError> for Error {
+    fn from(err: crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError) -> Self {
+        match err {
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::DbClusterAlreadyExistsFault(inner) => Error::DbClusterAlreadyExistsFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::DbClusterGroupAlreadyExistsFault(inner) => Error::DbClusterGroupAlreadyExistsFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::DbClusterGroupQuotaExceededFault(inner) => Error::DbClusterGroupQuotaExceededFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::DbClusterGroupSnapshotNotFoundFault(inner) => Error::DbClusterGroupSnapshotNotFoundFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::DbClusterQuotaExceededFault(inner) => Error::DbClusterQuotaExceededFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::DbSubnetGroupNotFoundFault(inner) => Error::DbSubnetGroupNotFoundFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::InsufficientAvailableIPsInSubnetFault(inner) => Error::InsufficientAvailableIPsInSubnetFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::InvalidDbClusterGroupSnapshotStateFault(inner) => Error::InvalidDbClusterGroupSnapshotStateFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::InvalidSubnet(inner) => Error::InvalidSubnet(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::InvalidVpcNetworkStateFault(inner) => Error::InvalidVpcNetworkStateFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::KmsKeyNotAccessibleFault(inner) => Error::KmsKeyNotAccessibleFault(inner),
+            crate::operation::restore_db_cluster_group_from_snapshot::RestoreDBClusterGroupFromSnapshotError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError> for Error {
+    fn from(err: crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError) -> Self {
+        match err {
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::DbClusterAlreadyExistsFault(inner) => Error::DbClusterAlreadyExistsFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::DbClusterGroupAlreadyExistsFault(inner) => Error::DbClusterGroupAlreadyExistsFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::DbClusterGroupAutomatedBackupNotFoundFault(inner) => Error::DbClusterGroupAutomatedBackupNotFoundFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::DbClusterGroupNotFoundFault(inner) => Error::DbClusterGroupNotFoundFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::DbClusterGroupQuotaExceededFault(inner) => Error::DbClusterGroupQuotaExceededFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::DbClusterQuotaExceededFault(inner) => Error::DbClusterQuotaExceededFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::DbSubnetGroupNotFoundFault(inner) => Error::DbSubnetGroupNotFoundFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::InsufficientAvailableIPsInSubnetFault(inner) => Error::InsufficientAvailableIPsInSubnetFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::InvalidDbClusterGroupStateFault(inner) => Error::InvalidDbClusterGroupStateFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::InvalidSubnet(inner) => Error::InvalidSubnet(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::InvalidVpcNetworkStateFault(inner) => Error::InvalidVpcNetworkStateFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::KmsKeyNotAccessibleFault(inner) => Error::KmsKeyNotAccessibleFault(inner),
+            crate::operation::restore_db_cluster_group_to_point_in_time::RestoreDBClusterGroupToPointInTimeError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -6292,6 +7246,34 @@ impl From<crate::operation::restore_db_instance_to_point_in_time::RestoreDBInsta
                 inner,
             ) => Error::VpcEncryptionControlViolationException(inner),
             crate::operation::restore_db_instance_to_point_in_time::RestoreDBInstanceToPointInTimeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::resync_integration::ResyncIntegrationError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::resync_integration::ResyncIntegrationError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::resync_integration::ResyncIntegrationError> for Error {
+    fn from(err: crate::operation::resync_integration::ResyncIntegrationError) -> Self {
+        match err {
+            crate::operation::resync_integration::ResyncIntegrationError::IntegrationConflictOperationFault(inner) => {
+                Error::IntegrationConflictOperationFault(inner)
+            }
+            crate::operation::resync_integration::ResyncIntegrationError::IntegrationNotFoundFault(inner) => Error::IntegrationNotFoundFault(inner),
+            crate::operation::resync_integration::ResyncIntegrationError::InvalidIntegrationStateFault(inner) => {
+                Error::InvalidIntegrationStateFault(inner)
+            }
+            crate::operation::resync_integration::ResyncIntegrationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -6767,6 +7749,9 @@ impl ::std::error::Error for Error {
             Error::BackupPolicyNotFoundFault(inner) => inner.source(),
             Error::BlueGreenDeploymentAlreadyExistsFault(inner) => inner.source(),
             Error::BlueGreenDeploymentNotFoundFault(inner) => inner.source(),
+            Error::BranchAlreadyExistsFault(inner) => inner.source(),
+            Error::BranchNotFoundFault(inner) => inner.source(),
+            Error::BranchQuotaExceededFault(inner) => inner.source(),
             Error::CertificateNotFoundFault(inner) => inner.source(),
             Error::CreateCustomDbEngineVersionFault(inner) => inner.source(),
             Error::CustomAvailabilityZoneNotFoundFault(inner) => inner.source(),
@@ -6783,6 +7768,14 @@ impl ::std::error::Error for Error {
             Error::DbClusterEndpointAlreadyExistsFault(inner) => inner.source(),
             Error::DbClusterEndpointNotFoundFault(inner) => inner.source(),
             Error::DbClusterEndpointQuotaExceededFault(inner) => inner.source(),
+            Error::DbClusterGroupAlreadyExistsFault(inner) => inner.source(),
+            Error::DbClusterGroupAutomatedBackupNotFoundFault(inner) => inner.source(),
+            Error::DbClusterGroupMemberQuotaExceededFault(inner) => inner.source(),
+            Error::DbClusterGroupNotFoundFault(inner) => inner.source(),
+            Error::DbClusterGroupQuotaExceededFault(inner) => inner.source(),
+            Error::DbClusterGroupSnapshotAlreadyExistsFault(inner) => inner.source(),
+            Error::DbClusterGroupSnapshotNotFoundFault(inner) => inner.source(),
+            Error::DbClusterGroupSnapshotQuotaExceededFault(inner) => inner.source(),
             Error::DbClusterNotFoundFault(inner) => inner.source(),
             Error::DbClusterParameterGroupNotFoundFault(inner) => inner.source(),
             Error::DbClusterQuotaExceededFault(inner) => inner.source(),
@@ -6790,6 +7783,7 @@ impl ::std::error::Error for Error {
             Error::DbClusterRoleNotFoundFault(inner) => inner.source(),
             Error::DbClusterRoleQuotaExceededFault(inner) => inner.source(),
             Error::DbClusterSnapshotAlreadyExistsFault(inner) => inner.source(),
+            Error::DbClusterSnapshotDataGroupNotFoundFault(inner) => inner.source(),
             Error::DbClusterSnapshotNotFoundFault(inner) => inner.source(),
             Error::DbInstanceAlreadyExistsFault(inner) => inner.source(),
             Error::DbInstanceAutomatedBackupNotFoundFault(inner) => inner.source(),
@@ -6828,6 +7822,13 @@ impl ::std::error::Error for Error {
             Error::DbSubnetGroupQuotaExceededFault(inner) => inner.source(),
             Error::DbSubnetQuotaExceededFault(inner) => inner.source(),
             Error::DbUpgradeDependencyFailureFault(inner) => inner.source(),
+            Error::DataGroupEndpointAlreadyExistsFault(inner) => inner.source(),
+            Error::DataGroupEndpointNameRequiredFault(inner) => inner.source(),
+            Error::DataGroupEndpointQuotaExceededFault(inner) => inner.source(),
+            Error::DataGroupNameInUseFault(inner) => inner.source(),
+            Error::DataGroupNotFoundFault(inner) => inner.source(),
+            Error::DataGroupQuotaExceededFault(inner) => inner.source(),
+            Error::DataGroupRestoreWindowNotFoundFault(inner) => inner.source(),
             Error::DomainNotFoundFault(inner) => inner.source(),
             Error::Ec2ImagePropertiesNotSupportedFault(inner) => inner.source(),
             Error::EventSubscriptionQuotaExceededFault(inner) => inner.source(),
@@ -6840,6 +7841,7 @@ impl ::std::error::Error for Error {
             Error::IamRoleNotFoundFault(inner) => inner.source(),
             Error::InstanceQuotaExceededFault(inner) => inner.source(),
             Error::InsufficientAvailableIPsInSubnetFault(inner) => inner.source(),
+            Error::InsufficientCapacityFault(inner) => inner.source(),
             Error::InsufficientDbClusterCapacityFault(inner) => inner.source(),
             Error::InsufficientDbInstanceCapacityFault(inner) => inner.source(),
             Error::InsufficientStorageClusterCapacityFault(inner) => inner.source(),
@@ -6848,11 +7850,16 @@ impl ::std::error::Error for Error {
             Error::IntegrationNotFoundFault(inner) => inner.source(),
             Error::IntegrationQuotaExceededFault(inner) => inner.source(),
             Error::InvalidBlueGreenDeploymentStateFault(inner) => inner.source(),
+            Error::InvalidBranchSourceFault(inner) => inner.source(),
+            Error::InvalidBranchStateFault(inner) => inner.source(),
             Error::InvalidCustomDbEngineVersionStateFault(inner) => inner.source(),
             Error::InvalidDbCapacityReservationStateFault(inner) => inner.source(),
             Error::InvalidDbClusterAutomatedBackupStateFault(inner) => inner.source(),
             Error::InvalidDbClusterCapacityFault(inner) => inner.source(),
             Error::InvalidDbClusterEndpointStateFault(inner) => inner.source(),
+            Error::InvalidDbClusterGroupAutomatedBackupStateFault(inner) => inner.source(),
+            Error::InvalidDbClusterGroupSnapshotStateFault(inner) => inner.source(),
+            Error::InvalidDbClusterGroupStateFault(inner) => inner.source(),
             Error::InvalidDbClusterSnapshotStateFault(inner) => inner.source(),
             Error::InvalidDbClusterStateFault(inner) => inner.source(),
             Error::InvalidDbInstanceAutomatedBackupStateFault(inner) => inner.source(),
@@ -6866,6 +7873,7 @@ impl ::std::error::Error for Error {
             Error::InvalidDbSubnetGroupFault(inner) => inner.source(),
             Error::InvalidDbSubnetGroupStateFault(inner) => inner.source(),
             Error::InvalidDbSubnetStateFault(inner) => inner.source(),
+            Error::InvalidDataGroupStateFault(inner) => inner.source(),
             Error::InvalidEventSubscriptionStateFault(inner) => inner.source(),
             Error::InvalidExportOnlyFault(inner) => inner.source(),
             Error::InvalidExportSourceStateFault(inner) => inner.source(),
@@ -6924,6 +7932,9 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::BackupPolicyNotFoundFault(e) => e.request_id(),
             Self::BlueGreenDeploymentAlreadyExistsFault(e) => e.request_id(),
             Self::BlueGreenDeploymentNotFoundFault(e) => e.request_id(),
+            Self::BranchAlreadyExistsFault(e) => e.request_id(),
+            Self::BranchNotFoundFault(e) => e.request_id(),
+            Self::BranchQuotaExceededFault(e) => e.request_id(),
             Self::CertificateNotFoundFault(e) => e.request_id(),
             Self::CreateCustomDbEngineVersionFault(e) => e.request_id(),
             Self::CustomAvailabilityZoneNotFoundFault(e) => e.request_id(),
@@ -6940,6 +7951,14 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::DbClusterEndpointAlreadyExistsFault(e) => e.request_id(),
             Self::DbClusterEndpointNotFoundFault(e) => e.request_id(),
             Self::DbClusterEndpointQuotaExceededFault(e) => e.request_id(),
+            Self::DbClusterGroupAlreadyExistsFault(e) => e.request_id(),
+            Self::DbClusterGroupAutomatedBackupNotFoundFault(e) => e.request_id(),
+            Self::DbClusterGroupMemberQuotaExceededFault(e) => e.request_id(),
+            Self::DbClusterGroupNotFoundFault(e) => e.request_id(),
+            Self::DbClusterGroupQuotaExceededFault(e) => e.request_id(),
+            Self::DbClusterGroupSnapshotAlreadyExistsFault(e) => e.request_id(),
+            Self::DbClusterGroupSnapshotNotFoundFault(e) => e.request_id(),
+            Self::DbClusterGroupSnapshotQuotaExceededFault(e) => e.request_id(),
             Self::DbClusterNotFoundFault(e) => e.request_id(),
             Self::DbClusterParameterGroupNotFoundFault(e) => e.request_id(),
             Self::DbClusterQuotaExceededFault(e) => e.request_id(),
@@ -6947,6 +7966,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::DbClusterRoleNotFoundFault(e) => e.request_id(),
             Self::DbClusterRoleQuotaExceededFault(e) => e.request_id(),
             Self::DbClusterSnapshotAlreadyExistsFault(e) => e.request_id(),
+            Self::DbClusterSnapshotDataGroupNotFoundFault(e) => e.request_id(),
             Self::DbClusterSnapshotNotFoundFault(e) => e.request_id(),
             Self::DbInstanceAlreadyExistsFault(e) => e.request_id(),
             Self::DbInstanceAutomatedBackupNotFoundFault(e) => e.request_id(),
@@ -6985,6 +8005,13 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::DbSubnetGroupQuotaExceededFault(e) => e.request_id(),
             Self::DbSubnetQuotaExceededFault(e) => e.request_id(),
             Self::DbUpgradeDependencyFailureFault(e) => e.request_id(),
+            Self::DataGroupEndpointAlreadyExistsFault(e) => e.request_id(),
+            Self::DataGroupEndpointNameRequiredFault(e) => e.request_id(),
+            Self::DataGroupEndpointQuotaExceededFault(e) => e.request_id(),
+            Self::DataGroupNameInUseFault(e) => e.request_id(),
+            Self::DataGroupNotFoundFault(e) => e.request_id(),
+            Self::DataGroupQuotaExceededFault(e) => e.request_id(),
+            Self::DataGroupRestoreWindowNotFoundFault(e) => e.request_id(),
             Self::DomainNotFoundFault(e) => e.request_id(),
             Self::Ec2ImagePropertiesNotSupportedFault(e) => e.request_id(),
             Self::EventSubscriptionQuotaExceededFault(e) => e.request_id(),
@@ -6997,6 +8024,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::IamRoleNotFoundFault(e) => e.request_id(),
             Self::InstanceQuotaExceededFault(e) => e.request_id(),
             Self::InsufficientAvailableIPsInSubnetFault(e) => e.request_id(),
+            Self::InsufficientCapacityFault(e) => e.request_id(),
             Self::InsufficientDbClusterCapacityFault(e) => e.request_id(),
             Self::InsufficientDbInstanceCapacityFault(e) => e.request_id(),
             Self::InsufficientStorageClusterCapacityFault(e) => e.request_id(),
@@ -7005,11 +8033,16 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::IntegrationNotFoundFault(e) => e.request_id(),
             Self::IntegrationQuotaExceededFault(e) => e.request_id(),
             Self::InvalidBlueGreenDeploymentStateFault(e) => e.request_id(),
+            Self::InvalidBranchSourceFault(e) => e.request_id(),
+            Self::InvalidBranchStateFault(e) => e.request_id(),
             Self::InvalidCustomDbEngineVersionStateFault(e) => e.request_id(),
             Self::InvalidDbCapacityReservationStateFault(e) => e.request_id(),
             Self::InvalidDbClusterAutomatedBackupStateFault(e) => e.request_id(),
             Self::InvalidDbClusterCapacityFault(e) => e.request_id(),
             Self::InvalidDbClusterEndpointStateFault(e) => e.request_id(),
+            Self::InvalidDbClusterGroupAutomatedBackupStateFault(e) => e.request_id(),
+            Self::InvalidDbClusterGroupSnapshotStateFault(e) => e.request_id(),
+            Self::InvalidDbClusterGroupStateFault(e) => e.request_id(),
             Self::InvalidDbClusterSnapshotStateFault(e) => e.request_id(),
             Self::InvalidDbClusterStateFault(e) => e.request_id(),
             Self::InvalidDbInstanceAutomatedBackupStateFault(e) => e.request_id(),
@@ -7023,6 +8056,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::InvalidDbSubnetGroupFault(e) => e.request_id(),
             Self::InvalidDbSubnetGroupStateFault(e) => e.request_id(),
             Self::InvalidDbSubnetStateFault(e) => e.request_id(),
+            Self::InvalidDataGroupStateFault(e) => e.request_id(),
             Self::InvalidEventSubscriptionStateFault(e) => e.request_id(),
             Self::InvalidExportOnlyFault(e) => e.request_id(),
             Self::InvalidExportSourceStateFault(e) => e.request_id(),

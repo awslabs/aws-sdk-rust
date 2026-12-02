@@ -19,11 +19,17 @@ pub use crate::types::_option_group::OptionGroupBuilder;
 
 pub use crate::types::_blue_green_deployment::BlueGreenDeploymentBuilder;
 
+pub use crate::types::_branch_scaling_configuration::BranchScalingConfigurationBuilder;
+
+pub use crate::types::_branch::BranchBuilder;
+
 pub use crate::types::_character_set::CharacterSetBuilder;
 
 pub use crate::types::_custom_db_engine_version_ami::CustomDbEngineVersionAmiBuilder;
 
 pub use crate::types::_serverless_v2_features_support::ServerlessV2FeaturesSupportBuilder;
+
+pub use crate::types::_data_group::DataGroupBuilder;
 
 pub use crate::types::_scaling_configuration::ScalingConfigurationBuilder;
 
@@ -32,6 +38,12 @@ pub use crate::types::_rds_custom_cluster_configuration::RdsCustomClusterConfigu
 pub use crate::types::_serverless_v2_scaling_configuration::ServerlessV2ScalingConfigurationBuilder;
 
 pub use crate::types::_db_cluster::DbClusterBuilder;
+
+pub use crate::types::_routing_endpoint_configuration::RoutingEndpointConfigurationBuilder;
+
+pub use crate::types::_db_cluster_group::DbClusterGroupBuilder;
+
+pub use crate::types::_db_cluster_group_snapshot::DbClusterGroupSnapshotBuilder;
 
 pub use crate::types::_db_instance::DbInstanceBuilder;
 
@@ -43,9 +55,13 @@ pub use crate::types::_db_subnet_group::DbSubnetGroupBuilder;
 
 pub use crate::types::_global_cluster::GlobalClusterBuilder;
 
+pub use crate::types::_integration_statistics::IntegrationStatisticsBuilder;
+
 pub use crate::types::_tenant_database::TenantDatabaseBuilder;
 
 pub use crate::types::_db_cluster_automated_backup::DbClusterAutomatedBackupBuilder;
+
+pub use crate::types::_db_cluster_group_automated_backup::DbClusterGroupAutomatedBackupBuilder;
 
 pub use crate::types::_db_instance_automated_backup::DbInstanceAutomatedBackupBuilder;
 
@@ -68,6 +84,8 @@ pub use crate::types::_db_proxy_target_group::DbProxyTargetGroupBuilder;
 pub use crate::types::_db_recommendation::DbRecommendationBuilder;
 
 pub use crate::types::_reserved_db_instance::ReservedDbInstanceBuilder;
+
+pub use crate::types::_member_cluster_provisioning_configuration::MemberClusterProvisioningConfigurationBuilder;
 
 pub use crate::types::_tag::TagBuilder;
 
@@ -95,6 +113,10 @@ pub use crate::types::_limitless_database::LimitlessDatabaseBuilder;
 
 pub use crate::types::_certificate_details::CertificateDetailsBuilder;
 
+pub use crate::types::_db_cluster_group_pending_modified_values::DbClusterGroupPendingModifiedValuesBuilder;
+
+pub use crate::types::_routing_endpoint_configuration_info::RoutingEndpointConfigurationInfoBuilder;
+
 pub use crate::types::_processor_feature::ProcessorFeatureBuilder;
 
 pub use crate::types::_additional_storage_volume::AdditionalStorageVolumeBuilder;
@@ -119,11 +141,17 @@ pub use crate::types::_account_quota::AccountQuotaBuilder;
 
 pub use crate::types::_filter::FilterBuilder;
 
+pub use crate::types::_data_group_restore_window::DataGroupRestoreWindowBuilder;
+
 pub use crate::types::_db_cluster_backtrack::DbClusterBacktrackBuilder;
 
 pub use crate::types::_db_cluster_endpoint::DbClusterEndpointBuilder;
 
+pub use crate::types::_db_cluster_group_automated_backup_member::DbClusterGroupAutomatedBackupMemberBuilder;
+
 pub use crate::types::_parameter::ParameterBuilder;
+
+pub use crate::types::_db_cluster_snapshot_data_group::DbClusterSnapshotDataGroupBuilder;
 
 pub use crate::types::_db_engine_version::DbEngineVersionBuilder;
 
@@ -167,6 +195,10 @@ pub use crate::types::_issue_details::IssueDetailsBuilder;
 
 pub use crate::types::_option_configuration::OptionConfigurationBuilder;
 
+pub use crate::types::_data_group_restore_configuration::DataGroupRestoreConfigurationBuilder;
+
+pub use crate::types::_member_cluster_override::MemberClusterOverrideBuilder;
+
 pub use crate::types::_pending_maintenance_action::PendingMaintenanceActionBuilder;
 
 pub use crate::types::_ec2_security_group::Ec2SecurityGroupBuilder;
@@ -181,19 +213,23 @@ pub use crate::types::_switchover_detail::SwitchoverDetailBuilder;
 
 pub use crate::types::_blue_green_deployment_task::BlueGreenDeploymentTaskBuilder;
 
+pub use crate::types::_vpc_security_group_membership::VpcSecurityGroupMembershipBuilder;
+
 pub use crate::types::_db_cluster_option_group_status::DbClusterOptionGroupStatusBuilder;
 
 pub use crate::types::_db_cluster_status_info::DbClusterStatusInfoBuilder;
 
 pub use crate::types::_db_cluster_member::DbClusterMemberBuilder;
 
-pub use crate::types::_vpc_security_group_membership::VpcSecurityGroupMembershipBuilder;
-
 pub use crate::types::_db_cluster_role::DbClusterRoleBuilder;
 
 pub use crate::types::_pending_cloudwatch_logs_exports::PendingCloudwatchLogsExportsBuilder;
 
 pub use crate::types::_domain_membership::DomainMembershipBuilder;
+
+pub use crate::types::_db_cluster_group_member::DbClusterGroupMemberBuilder;
+
+pub use crate::types::_db_cluster_group_member_snapshot::DbClusterGroupMemberSnapshotBuilder;
 
 pub use crate::types::_db_security_group_membership::DbSecurityGroupMembershipBuilder;
 
@@ -214,6 +250,8 @@ pub use crate::types::_user_auth_config_info::UserAuthConfigInfoBuilder;
 pub use crate::types::_subnet::SubnetBuilder;
 
 pub use crate::types::_global_cluster_member::GlobalClusterMemberBuilder;
+
+pub use crate::types::_membership_interval::MembershipIntervalBuilder;
 
 pub use crate::types::_db_cluster_snapshot_attribute::DbClusterSnapshotAttributeBuilder;
 

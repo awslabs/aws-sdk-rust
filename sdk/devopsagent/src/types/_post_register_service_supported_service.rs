@@ -12,6 +12,7 @@
 /// ```text
 /// # let postregisterservicesupportedservice = unimplemented!();
 /// match postregisterservicesupportedservice {
+///     PostRegisterServiceSupportedService::Agentspace => { /* ... */ },
 ///     PostRegisterServiceSupportedService::AzureIdentity => { /* ... */ },
 ///     PostRegisterServiceSupportedService::Dynatrace => { /* ... */ },
 ///     PostRegisterServiceSupportedService::Eventchannel => { /* ... */ },
@@ -54,6 +55,8 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum PostRegisterServiceSupportedService {
+    #[allow(missing_docs)] // documentation missing in model
+    Agentspace,
     /// <p>Azure Service with AWS Outbound Identity Federation.</p>
     AzureIdentity,
     #[allow(missing_docs)] // documentation missing in model
@@ -89,6 +92,7 @@ pub enum PostRegisterServiceSupportedService {
 impl ::std::convert::From<&str> for PostRegisterServiceSupportedService {
     fn from(s: &str) -> Self {
         match s {
+            "agentspace" => PostRegisterServiceSupportedService::Agentspace,
             "azureidentity" => PostRegisterServiceSupportedService::AzureIdentity,
             "dynatrace" => PostRegisterServiceSupportedService::Dynatrace,
             "eventChannel" => PostRegisterServiceSupportedService::Eventchannel,
@@ -118,6 +122,7 @@ impl PostRegisterServiceSupportedService {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            PostRegisterServiceSupportedService::Agentspace => "agentspace",
             PostRegisterServiceSupportedService::AzureIdentity => "azureidentity",
             PostRegisterServiceSupportedService::Dynatrace => "dynatrace",
             PostRegisterServiceSupportedService::Eventchannel => "eventChannel",
@@ -138,6 +143,7 @@ impl PostRegisterServiceSupportedService {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "agentspace",
             "azureidentity",
             "dynatrace",
             "eventChannel",
@@ -175,6 +181,7 @@ impl PostRegisterServiceSupportedService {
 impl ::std::fmt::Display for PostRegisterServiceSupportedService {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            PostRegisterServiceSupportedService::Agentspace => write!(f, "agentspace"),
             PostRegisterServiceSupportedService::AzureIdentity => write!(f, "azureidentity"),
             PostRegisterServiceSupportedService::Dynatrace => write!(f, "dynatrace"),
             PostRegisterServiceSupportedService::Eventchannel => write!(f, "eventChannel"),

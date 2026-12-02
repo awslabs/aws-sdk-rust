@@ -60,6 +60,26 @@ static NETWORKROUTE_MEMBER_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_sm
     "Type",
     4,
 );
+static NETWORKROUTE_MEMBER_IS_OVERLAPPING_ROUTE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.networkmanager#NetworkRoute$IsOverlappingRoute",
+        "com.amazonaws.networkmanager",
+        "NetworkRoute",
+    ),
+    ::aws_smithy_schema::ShapeType::Boolean,
+    "IsOverlappingRoute",
+    5,
+);
+static NETWORKROUTE_MEMBER_DRY_RUN_CHANGE_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.networkmanager#NetworkRoute$DryRunChangeState",
+        "com.amazonaws.networkmanager",
+        "NetworkRoute",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "DryRunChangeState",
+    6,
+);
 static NETWORKROUTE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.networkmanager#NetworkRoute",
@@ -73,6 +93,8 @@ static NETWORKROUTE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &NETWORKROUTE_MEMBER_PREFIX_LIST_ID,
         &NETWORKROUTE_MEMBER_STATE,
         &NETWORKROUTE_MEMBER_TYPE,
+        &NETWORKROUTE_MEMBER_IS_OVERLAPPING_ROUTE,
+        &NETWORKROUTE_MEMBER_DRY_RUN_CHANGE_STATE,
     ],
 );
 impl crate::types::NetworkRoute {
@@ -111,6 +133,13 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::NetworkRou
         }
         if let Some(ref val) = self.r#type {
             ser.write_string(&NETWORKROUTE_MEMBER_TYPE, val.as_str())?;
+        }
+        {
+            let val = &self.is_overlapping_route;
+            ser.write_boolean(&NETWORKROUTE_MEMBER_IS_OVERLAPPING_ROUTE, *val)?;
+        }
+        if let Some(ref val) = self.dry_run_change_state {
+            ser.write_string(&NETWORKROUTE_MEMBER_DRY_RUN_CHANGE_STATE, val.as_str())?;
         }
         Ok(())
     }
@@ -169,6 +198,16 @@ impl crate::types::builders::NetworkRouteBuilder {
                         deser.read_null()?;
                     } else {
                         self.r#type = Some(crate::types::RouteType::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(5) => {
+                    self.is_overlapping_route = Some(deser.read_boolean(member)?);
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.dry_run_change_state = Some(crate::types::DryRunChangeState::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

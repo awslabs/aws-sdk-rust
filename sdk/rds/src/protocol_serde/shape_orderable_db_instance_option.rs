@@ -554,6 +554,21 @@ pub fn de_orderable_db_instance_option(
                 builder = builder.set_available_additional_storage_volumes_options(var_39);
             }
             ,
+            s if s.matches("SupportsDBClusterGroup") /* SupportsDBClusterGroup com.amazonaws.rds#OrderableDBInstanceOption$SupportsDBClusterGroup */ =>  {
+                let var_40 =
+                    Some(
+                         {
+                            <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (boolean: `com.amazonaws.rds#BooleanOptional`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_supports_db_cluster_group(var_40);
+            }
+            ,
             _ => {}
         }
     }

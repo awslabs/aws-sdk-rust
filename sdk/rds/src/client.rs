@@ -59,14 +59,14 @@ pub(crate) struct Handle {
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`AddRoleToDBCluster`](crate::operation::add_role_to_db_cluster) operation has
-/// a [`Client::add_role_to_db_cluster`], function which returns a builder for that operation.
+/// For example, the [`AddDBClusterToDBClusterGroup`](crate::operation::add_db_cluster_to_db_cluster_group) operation has
+/// a [`Client::add_db_cluster_to_db_cluster_group`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.add_role_to_db_cluster()
-///     .db_cluster_identifier("example")
+/// let result = client.add_db_cluster_to_db_cluster_group()
+///     .db_cluster_group_identifier("example")
 ///     .send()
 ///     .await;
 /// ```
@@ -210,6 +210,8 @@ impl Client {
     }
 }
 
+mod add_db_cluster_to_db_cluster_group;
+
 mod add_role_to_db_cluster;
 
 mod add_role_to_db_instance;
@@ -240,13 +242,21 @@ mod copy_option_group;
 
 mod create_blue_green_deployment;
 
+mod create_branch;
+
 mod create_custom_db_engine_version;
+
+mod create_data_group;
 
 mod create_db_capacity_reservation;
 
 mod create_db_cluster;
 
 mod create_db_cluster_endpoint;
+
+mod create_db_cluster_group;
+
+mod create_db_cluster_group_snapshot;
 
 mod create_db_cluster_parameter_group;
 
@@ -291,7 +301,7 @@ mod create_tenant_database;
 /// # let client: aws_sdk_rds::Client = unimplemented!();
 /// use ::http_1x::header::{HeaderName, HeaderValue};
 ///
-/// let result = client.add_role_to_db_cluster()
+/// let result = client.add_db_cluster_to_db_cluster_group()
 ///     .customize()
 ///     .mutate_request(|req| {
 ///         // Add `x-example-header` with value
@@ -309,13 +319,23 @@ pub mod customize;
 
 mod delete_blue_green_deployment;
 
+mod delete_branch;
+
 mod delete_custom_db_engine_version;
+
+mod delete_data_group;
 
 mod delete_db_cluster;
 
 mod delete_db_cluster_automated_backup;
 
 mod delete_db_cluster_endpoint;
+
+mod delete_db_cluster_group;
+
+mod delete_db_cluster_group_automated_backup;
+
+mod delete_db_cluster_group_snapshot;
 
 mod delete_db_cluster_parameter_group;
 
@@ -355,7 +375,13 @@ mod describe_account_attributes;
 
 mod describe_blue_green_deployments;
 
+mod describe_branches;
+
 mod describe_certificates;
+
+mod describe_data_group_restore_windows;
+
+mod describe_data_groups;
 
 mod describe_db_capacity_reservations;
 
@@ -365,11 +391,21 @@ mod describe_db_cluster_backtracks;
 
 mod describe_db_cluster_endpoints;
 
+mod describe_db_cluster_group_automated_backup_members;
+
+mod describe_db_cluster_group_automated_backups;
+
+mod describe_db_cluster_group_snapshots;
+
+mod describe_db_cluster_groups;
+
 mod describe_db_cluster_parameter_groups;
 
 mod describe_db_cluster_parameters;
 
 mod describe_db_cluster_snapshot_attributes;
+
+mod describe_db_cluster_snapshot_data_groups;
 
 mod describe_db_cluster_snapshots;
 
@@ -467,11 +503,15 @@ mod modify_current_db_cluster_capacity;
 
 mod modify_custom_db_engine_version;
 
+mod modify_data_group;
+
 mod modify_db_capacity_reservation;
 
 mod modify_db_cluster;
 
 mod modify_db_cluster_endpoint;
+
+mod modify_db_cluster_group;
 
 mod modify_db_cluster_parameter_group;
 
@@ -507,6 +547,8 @@ mod modify_option_group;
 
 mod modify_tenant_database;
 
+mod move_data_group;
+
 mod promote_read_replica;
 
 mod promote_read_replica_db_cluster;
@@ -520,6 +562,8 @@ mod reboot_db_instance;
 mod reboot_db_shard_group;
 
 mod register_db_proxy_targets;
+
+mod remove_db_cluster_from_db_cluster_group;
 
 mod remove_from_global_cluster;
 
@@ -539,6 +583,10 @@ mod restore_db_cluster_from_s3;
 
 mod restore_db_cluster_from_snapshot;
 
+mod restore_db_cluster_group_from_snapshot;
+
+mod restore_db_cluster_group_to_point_in_time;
+
 mod restore_db_cluster_to_point_in_time;
 
 mod restore_db_instance_from_db_snapshot;
@@ -546,6 +594,8 @@ mod restore_db_instance_from_db_snapshot;
 mod restore_db_instance_from_s3;
 
 mod restore_db_instance_to_point_in_time;
+
+mod resync_integration;
 
 mod revoke_db_security_group_ingress;
 

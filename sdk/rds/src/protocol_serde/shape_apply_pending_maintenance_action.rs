@@ -21,6 +21,26 @@ pub fn de_apply_pending_maintenance_action_http_error(
 
     let _error_message = generic.message().map(|msg| msg.to_owned());
     Err(match error_code {
+        "InvalidDBClusterGroupState" => {
+            crate::operation::apply_pending_maintenance_action::ApplyPendingMaintenanceActionError::InvalidDbClusterGroupStateFault({
+                #[allow(unused_mut)]
+                let mut tmp = {
+                    #[allow(unused_mut)]
+                    let mut output = crate::types::error::builders::InvalidDbClusterGroupStateFaultBuilder::default();
+                    output = crate::protocol_serde::shape_invalid_db_cluster_group_state_fault::de_invalid_db_cluster_group_state_fault_xml_err(
+                        _response_body,
+                        output,
+                    )
+                    .map_err(crate::operation::apply_pending_maintenance_action::ApplyPendingMaintenanceActionError::unhandled)?;
+                    let output = output.meta(generic);
+                    output.build()
+                };
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                tmp
+            })
+        }
         "InvalidDBClusterStateFault" => {
             crate::operation::apply_pending_maintenance_action::ApplyPendingMaintenanceActionError::InvalidDbClusterStateFault({
                 #[allow(unused_mut)]

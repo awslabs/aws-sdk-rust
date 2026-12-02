@@ -11,6 +11,8 @@ pub struct ModifyIntegrationInput {
     pub data_filter: ::std::option::Option<::std::string::String>,
     /// <p>A new description for the integration.</p>
     pub description: ::std::option::Option<::std::string::String>,
+    /// <p>New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub data_rules: ::std::option::Option<::std::string::String>,
 }
 impl ModifyIntegrationInput {
     /// <p>The unique identifier of the integration to modify.</p>
@@ -29,6 +31,10 @@ impl ModifyIntegrationInput {
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
+    /// <p>New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn data_rules(&self) -> ::std::option::Option<&str> {
+        self.data_rules.as_deref()
+    }
 }
 impl ModifyIntegrationInput {
     /// Creates a new builder-style object to manufacture [`ModifyIntegrationInput`](crate::operation::modify_integration::ModifyIntegrationInput).
@@ -45,6 +51,7 @@ pub struct ModifyIntegrationInputBuilder {
     pub(crate) integration_name: ::std::option::Option<::std::string::String>,
     pub(crate) data_filter: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) data_rules: ::std::option::Option<::std::string::String>,
 }
 impl ModifyIntegrationInputBuilder {
     /// <p>The unique identifier of the integration to modify.</p>
@@ -104,6 +111,20 @@ impl ModifyIntegrationInputBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
+    /// <p>New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn data_rules(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.data_rules = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn set_data_rules(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.data_rules = input;
+        self
+    }
+    /// <p>New data rules for the integration, provided as a JSON string. Data rules define how data is processed for the integration.</p>
+    pub fn get_data_rules(&self) -> &::std::option::Option<::std::string::String> {
+        &self.data_rules
+    }
     /// Consumes the builder and constructs a [`ModifyIntegrationInput`](crate::operation::modify_integration::ModifyIntegrationInput).
     pub fn build(
         self,
@@ -113,6 +134,7 @@ impl ModifyIntegrationInputBuilder {
             integration_name: self.integration_name,
             data_filter: self.data_filter,
             description: self.description,
+            data_rules: self.data_rules,
         })
     }
 }

@@ -21,11 +21,17 @@ pub use crate::types::_option_group::OptionGroup;
 
 pub use crate::types::_blue_green_deployment::BlueGreenDeployment;
 
+pub use crate::types::_branch_scaling_configuration::BranchScalingConfiguration;
+
+pub use crate::types::_branch::Branch;
+
 pub use crate::types::_character_set::CharacterSet;
 
 pub use crate::types::_custom_db_engine_version_ami::CustomDbEngineVersionAmi;
 
 pub use crate::types::_serverless_v2_features_support::ServerlessV2FeaturesSupport;
+
+pub use crate::types::_data_group::DataGroup;
 
 pub use crate::types::_scaling_configuration::ScalingConfiguration;
 
@@ -40,6 +46,12 @@ pub use crate::types::_cluster_scalability_type::ClusterScalabilityType;
 pub use crate::types::_master_user_authentication_type::MasterUserAuthenticationType;
 
 pub use crate::types::_db_cluster::DbCluster;
+
+pub use crate::types::_routing_endpoint_configuration::RoutingEndpointConfiguration;
+
+pub use crate::types::_db_cluster_group::DbClusterGroup;
+
+pub use crate::types::_db_cluster_group_snapshot::DbClusterGroupSnapshot;
 
 pub use crate::types::_db_instance::DbInstance;
 
@@ -65,11 +77,17 @@ pub use crate::types::_global_cluster::GlobalCluster;
 
 pub use crate::types::_integration_status::IntegrationStatus;
 
+pub use crate::types::_integration_statistics::IntegrationStatistics;
+
 pub use crate::types::_tenant_database::TenantDatabase;
 
 pub use crate::types::_db_cluster_automated_backup::DbClusterAutomatedBackup;
 
+pub use crate::types::_db_cluster_group_automated_backup::DbClusterGroupAutomatedBackup;
+
 pub use crate::types::_db_instance_automated_backup::DbInstanceAutomatedBackup;
+
+pub use crate::types::_db_cluster_group_snapshot_type::DbClusterGroupSnapshotType;
 
 pub use crate::types::_db_cluster_snapshot_attributes_result::DbClusterSnapshotAttributesResult;
 
@@ -105,7 +123,11 @@ pub use crate::types::_db_proxy_target_group::DbProxyTargetGroup;
 
 pub use crate::types::_db_recommendation::DbRecommendation;
 
+pub use crate::types::_move_data_group_operation::MoveDataGroupOperation;
+
 pub use crate::types::_reserved_db_instance::ReservedDbInstance;
+
+pub use crate::types::_member_cluster_provisioning_configuration::MemberClusterProvisioningConfiguration;
 
 pub use crate::types::_tag::Tag;
 
@@ -119,9 +141,13 @@ pub use crate::types::_tag_specification::TagSpecification;
 
 pub use crate::types::_target_resource_configuration::TargetResourceConfiguration;
 
+pub use crate::types::_branch_status::BranchStatus;
+
 pub use crate::types::_upgrade_target::UpgradeTarget;
 
 pub use crate::types::_timezone::Timezone;
+
+pub use crate::types::_data_group_status::DataGroupStatus;
 
 pub use crate::types::_db_cluster_associated_role::DbClusterAssociatedRole;
 
@@ -142,6 +168,16 @@ pub use crate::types::_local_write_forwarding_status::LocalWriteForwardingStatus
 pub use crate::types::_limitless_database::LimitlessDatabase;
 
 pub use crate::types::_certificate_details::CertificateDetails;
+
+pub use crate::types::_db_cluster_group_status::DbClusterGroupStatus;
+
+pub use crate::types::_db_cluster_group_pending_modified_values::DbClusterGroupPendingModifiedValues;
+
+pub use crate::types::_routing_endpoint_configuration_info::RoutingEndpointConfigurationInfo;
+
+pub use crate::types::_db_cluster_group_engine::DbClusterGroupEngine;
+
+pub use crate::types::_db_cluster_group_snapshot_status::DbClusterGroupSnapshotStatus;
 
 pub use crate::types::_processor_feature::ProcessorFeature;
 
@@ -167,15 +203,23 @@ pub use crate::types::_tenant_database_pending_modified_values::TenantDatabasePe
 
 pub use crate::types::_restore_window::RestoreWindow;
 
+pub use crate::types::_db_cluster_group_automated_backup_status::DbClusterGroupAutomatedBackupStatus;
+
 pub use crate::types::_account_quota::AccountQuota;
 
 pub use crate::types::_filter::Filter;
+
+pub use crate::types::_data_group_restore_window::DataGroupRestoreWindow;
 
 pub use crate::types::_db_cluster_backtrack::DbClusterBacktrack;
 
 pub use crate::types::_db_cluster_endpoint::DbClusterEndpoint;
 
+pub use crate::types::_db_cluster_group_automated_backup_member::DbClusterGroupAutomatedBackupMember;
+
 pub use crate::types::_parameter::Parameter;
+
+pub use crate::types::_db_cluster_snapshot_data_group::DbClusterSnapshotDataGroup;
 
 pub use crate::types::_db_engine_version::DbEngineVersion;
 
@@ -219,6 +263,10 @@ pub use crate::types::_issue_details::IssueDetails;
 
 pub use crate::types::_option_configuration::OptionConfiguration;
 
+pub use crate::types::_data_group_restore_configuration::DataGroupRestoreConfiguration;
+
+pub use crate::types::_member_cluster_override::MemberClusterOverride;
+
 pub use crate::types::_pending_maintenance_action::PendingMaintenanceAction;
 
 pub use crate::types::_ec2_security_group::Ec2SecurityGroup;
@@ -233,13 +281,13 @@ pub use crate::types::_switchover_detail::SwitchoverDetail;
 
 pub use crate::types::_blue_green_deployment_task::BlueGreenDeploymentTask;
 
+pub use crate::types::_vpc_security_group_membership::VpcSecurityGroupMembership;
+
 pub use crate::types::_db_cluster_option_group_status::DbClusterOptionGroupStatus;
 
 pub use crate::types::_db_cluster_status_info::DbClusterStatusInfo;
 
 pub use crate::types::_db_cluster_member::DbClusterMember;
-
-pub use crate::types::_vpc_security_group_membership::VpcSecurityGroupMembership;
 
 pub use crate::types::_db_cluster_role::DbClusterRole;
 
@@ -248,6 +296,12 @@ pub use crate::types::_pending_cloudwatch_logs_exports::PendingCloudwatchLogsExp
 pub use crate::types::_domain_membership::DomainMembership;
 
 pub use crate::types::_limitless_database_status::LimitlessDatabaseStatus;
+
+pub use crate::types::_routing_endpoint_status::RoutingEndpointStatus;
+
+pub use crate::types::_db_cluster_group_member::DbClusterGroupMember;
+
+pub use crate::types::_db_cluster_group_member_snapshot::DbClusterGroupMemberSnapshot;
 
 pub use crate::types::_db_security_group_membership::DbSecurityGroupMembership;
 
@@ -276,6 +330,8 @@ pub use crate::types::_subnet::Subnet;
 pub use crate::types::_global_cluster_member::GlobalClusterMember;
 
 pub use crate::types::_failover_status::FailoverStatus;
+
+pub use crate::types::_membership_interval::MembershipInterval;
 
 pub use crate::types::_apply_method::ApplyMethod;
 
@@ -381,6 +437,12 @@ mod _blue_green_deployment;
 
 mod _blue_green_deployment_task;
 
+mod _branch;
+
+mod _branch_scaling_configuration;
+
+mod _branch_status;
+
 mod _certificate;
 
 mod _certificate_details;
@@ -405,6 +467,14 @@ mod _custom_db_engine_version_ami;
 
 mod _custom_engine_version_status;
 
+mod _data_group;
+
+mod _data_group_restore_configuration;
+
+mod _data_group_restore_window;
+
+mod _data_group_status;
+
 mod _database_insights_mode;
 
 mod _db_capacity_reservation;
@@ -423,6 +493,30 @@ mod _db_cluster_backtrack;
 
 mod _db_cluster_endpoint;
 
+mod _db_cluster_group;
+
+mod _db_cluster_group_automated_backup;
+
+mod _db_cluster_group_automated_backup_member;
+
+mod _db_cluster_group_automated_backup_status;
+
+mod _db_cluster_group_engine;
+
+mod _db_cluster_group_member;
+
+mod _db_cluster_group_member_snapshot;
+
+mod _db_cluster_group_pending_modified_values;
+
+mod _db_cluster_group_snapshot;
+
+mod _db_cluster_group_snapshot_status;
+
+mod _db_cluster_group_snapshot_type;
+
+mod _db_cluster_group_status;
+
 mod _db_cluster_member;
 
 mod _db_cluster_option_group_status;
@@ -436,6 +530,8 @@ mod _db_cluster_snapshot;
 mod _db_cluster_snapshot_attribute;
 
 mod _db_cluster_snapshot_attributes_result;
+
+mod _db_cluster_snapshot_data_group;
 
 mod _db_cluster_status_info;
 
@@ -539,6 +635,8 @@ mod _integration;
 
 mod _integration_error;
 
+mod _integration_statistics;
+
 mod _integration_status;
 
 mod _ip_range;
@@ -557,6 +655,12 @@ mod _master_user_authentication_type;
 
 mod _master_user_secret;
 
+mod _member_cluster_override;
+
+mod _member_cluster_provisioning_configuration;
+
+mod _membership_interval;
+
 mod _metric;
 
 mod _metric_query;
@@ -566,6 +670,8 @@ mod _metric_reference;
 mod _minimum_engine_version_per_allowed_value;
 
 mod _modify_additional_storage_volume;
+
+mod _move_data_group_operation;
 
 mod _option;
 
@@ -628,6 +734,12 @@ mod _reserved_db_instances_offering;
 mod _resource_pending_maintenance_actions;
 
 mod _restore_window;
+
+mod _routing_endpoint_configuration;
+
+mod _routing_endpoint_configuration_info;
+
+mod _routing_endpoint_status;
 
 mod _scalar_reference_details;
 
