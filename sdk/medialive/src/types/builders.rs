@@ -643,6 +643,8 @@ pub use crate::types::_dolby_vision81_settings::DolbyVision81SettingsBuilder;
 
 pub use crate::types::_hlg2020_settings::Hlg2020SettingsBuilder;
 
+pub use crate::types::_dolby_vision84_settings::DolbyVision84SettingsBuilder;
+
 pub use crate::types::_audio_silence_failover_settings::AudioSilenceFailoverSettingsBuilder;
 
 pub use crate::types::_input_loss_failover_settings::InputLossFailoverSettingsBuilder;
@@ -684,6 +686,8 @@ pub use crate::types::_media_package_additional_destinations::MediaPackageAdditi
 pub use crate::types::_media_package_v2_ab_watermarker_irdeto_settings::MediaPackageV2AbWatermarkerIrdetoSettingsBuilder;
 
 pub use crate::types::_ab_watermarking_custom_profile::AbWatermarkingCustomProfileBuilder;
+
+pub use crate::types::_ab_watermarking_vmask_profile::AbWatermarkingVmaskProfileBuilder;
 
 pub use crate::types::_archive_container_settings::ArchiveContainerSettingsBuilder;
 

@@ -18,6 +18,7 @@
 ///     AbWatermarkingProfile::Hq => { /* ... */ },
 ///     AbWatermarkingProfile::Mezzanine => { /* ... */ },
 ///     AbWatermarkingProfile::Robust => { /* ... */ },
+///     AbWatermarkingProfile::Vmask => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -58,6 +59,8 @@ pub enum AbWatermarkingProfile {
     Mezzanine,
     #[allow(missing_docs)] // documentation missing in model
     Robust,
+    #[allow(missing_docs)] // documentation missing in model
+    Vmask,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -71,6 +74,7 @@ impl ::std::convert::From<&str> for AbWatermarkingProfile {
             "HQ" => AbWatermarkingProfile::Hq,
             "MEZZANINE" => AbWatermarkingProfile::Mezzanine,
             "ROBUST" => AbWatermarkingProfile::Robust,
+            "VMASK" => AbWatermarkingProfile::Vmask,
             other => AbWatermarkingProfile::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -92,12 +96,13 @@ impl AbWatermarkingProfile {
             AbWatermarkingProfile::Hq => "HQ",
             AbWatermarkingProfile::Mezzanine => "MEZZANINE",
             AbWatermarkingProfile::Robust => "ROBUST",
+            AbWatermarkingProfile::Vmask => "VMASK",
             AbWatermarkingProfile::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["CAMCORDING", "CUSTOM", "DEFAULT", "HQ", "MEZZANINE", "ROBUST"]
+        &["CAMCORDING", "CUSTOM", "DEFAULT", "HQ", "MEZZANINE", "ROBUST", "VMASK"]
     }
 }
 impl ::std::convert::AsRef<str> for AbWatermarkingProfile {
@@ -126,6 +131,7 @@ impl ::std::fmt::Display for AbWatermarkingProfile {
             AbWatermarkingProfile::Hq => write!(f, "HQ"),
             AbWatermarkingProfile::Mezzanine => write!(f, "MEZZANINE"),
             AbWatermarkingProfile::Robust => write!(f, "ROBUST"),
+            AbWatermarkingProfile::Vmask => write!(f, "VMASK"),
             AbWatermarkingProfile::Unknown(value) => write!(f, "{value}"),
         }
     }

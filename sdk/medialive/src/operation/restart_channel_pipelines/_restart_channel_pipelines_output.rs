@@ -52,7 +52,7 @@ pub struct RestartChannelPipelinesOutput {
     pub channel_security_groups: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// Include this setting to include Elemental Inference features in this channel.
     pub inference_settings: ::std::option::Option<crate::types::DescribeInferenceSettings>,
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
     pub jpeg_xs_input_specification: ::std::option::Option<crate::types::JpegXsInputSpecification>,
     _request_id: Option<String>,
 }
@@ -163,7 +163,7 @@ impl RestartChannelPipelinesOutput {
     pub fn inference_settings(&self) -> ::std::option::Option<&crate::types::DescribeInferenceSettings> {
         self.inference_settings.as_ref()
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
     pub fn jpeg_xs_input_specification(&self) -> ::std::option::Option<&crate::types::JpegXsInputSpecification> {
         self.jpeg_xs_input_specification.as_ref()
     }
@@ -584,17 +584,17 @@ impl RestartChannelPipelinesOutputBuilder {
     pub fn get_inference_settings(&self) -> &::std::option::Option<crate::types::DescribeInferenceSettings> {
         &self.inference_settings
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
     pub fn jpeg_xs_input_specification(mut self, input: crate::types::JpegXsInputSpecification) -> Self {
         self.jpeg_xs_input_specification = ::std::option::Option::Some(input);
         self
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
     pub fn set_jpeg_xs_input_specification(mut self, input: ::std::option::Option<crate::types::JpegXsInputSpecification>) -> Self {
         self.jpeg_xs_input_specification = input;
         self
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
     pub fn get_jpeg_xs_input_specification(&self) -> &::std::option::Option<crate::types::JpegXsInputSpecification> {
         &self.jpeg_xs_input_specification
     }

@@ -41,6 +41,8 @@ pub(crate) mod shape_create_domain;
 
 pub(crate) mod shape_create_domain_layout;
 
+pub(crate) mod shape_create_domain_replica_definition;
+
 pub(crate) mod shape_create_event_stream;
 
 pub(crate) mod shape_create_event_trigger;
@@ -115,6 +117,8 @@ pub(crate) mod shape_get_domain_layout;
 
 pub(crate) mod shape_get_domain_object_type;
 
+pub(crate) mod shape_get_domain_replica_definition;
+
 pub(crate) mod shape_get_event_stream;
 
 pub(crate) mod shape_get_event_trigger;
@@ -174,6 +178,8 @@ pub(crate) mod shape_list_calculated_attributes_for_profile;
 pub(crate) mod shape_list_domain_layouts;
 
 pub(crate) mod shape_list_domain_object_types;
+
+pub(crate) mod shape_list_domain_replica_definitions;
 
 pub(crate) mod shape_list_domains;
 
@@ -257,6 +263,8 @@ pub(crate) mod shape_update_domain;
 
 pub(crate) mod shape_update_domain_layout;
 
+pub(crate) mod shape_update_domain_replica_definition;
+
 pub(crate) mod shape_update_event_trigger;
 
 pub(crate) mod shape_update_profile;
@@ -287,11 +295,15 @@ pub(crate) mod shape_batch_get_profile_input;
 
 pub(crate) mod shape_batch_put_profile_object_input;
 
+pub(crate) mod shape_conflict_exception;
+
 pub(crate) mod shape_create_calculated_attribute_definition_input;
 
 pub(crate) mod shape_create_domain_input;
 
 pub(crate) mod shape_create_domain_layout_input;
+
+pub(crate) mod shape_create_domain_replica_definition_input;
 
 pub(crate) mod shape_create_event_stream_input;
 
@@ -375,6 +387,8 @@ pub(crate) mod shape_update_domain_input;
 
 pub(crate) mod shape_update_domain_layout_input;
 
+pub(crate) mod shape_update_domain_replica_definition_input;
+
 pub(crate) mod shape_update_event_trigger_input;
 
 pub(crate) mod shape_update_profile_input;
@@ -430,6 +444,10 @@ pub(crate) mod shape_domain_object_type_field;
 pub(crate) mod shape_domain_object_type_fields;
 
 pub(crate) mod shape_domain_object_types_list;
+
+pub(crate) mod shape_domain_replica_definition;
+
+pub(crate) mod shape_domain_replica_definition_list;
 
 pub(crate) mod shape_domain_stats;
 

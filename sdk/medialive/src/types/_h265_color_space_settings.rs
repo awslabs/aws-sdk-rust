@@ -16,6 +16,8 @@ pub struct H265ColorSpaceSettings {
     pub rec709_settings: ::std::option::Option<crate::types::Rec709Settings>,
     /// Hlg2020 Settings
     pub hlg2020_settings: ::std::option::Option<crate::types::Hlg2020Settings>,
+    /// Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+    pub dolby_vision84_settings: ::std::option::Option<crate::types::DolbyVision84Settings>,
 }
 impl H265ColorSpaceSettings {
     /// Passthrough applies no color space conversion to the output
@@ -42,6 +44,10 @@ impl H265ColorSpaceSettings {
     pub fn hlg2020_settings(&self) -> ::std::option::Option<&crate::types::Hlg2020Settings> {
         self.hlg2020_settings.as_ref()
     }
+    /// Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+    pub fn dolby_vision84_settings(&self) -> ::std::option::Option<&crate::types::DolbyVision84Settings> {
+        self.dolby_vision84_settings.as_ref()
+    }
 }
 impl H265ColorSpaceSettings {
     /// Creates a new builder-style object to manufacture [`H265ColorSpaceSettings`](crate::types::H265ColorSpaceSettings).
@@ -60,6 +66,7 @@ pub struct H265ColorSpaceSettingsBuilder {
     pub(crate) rec601_settings: ::std::option::Option<crate::types::Rec601Settings>,
     pub(crate) rec709_settings: ::std::option::Option<crate::types::Rec709Settings>,
     pub(crate) hlg2020_settings: ::std::option::Option<crate::types::Hlg2020Settings>,
+    pub(crate) dolby_vision84_settings: ::std::option::Option<crate::types::DolbyVision84Settings>,
 }
 impl H265ColorSpaceSettingsBuilder {
     /// Passthrough applies no color space conversion to the output
@@ -146,6 +153,20 @@ impl H265ColorSpaceSettingsBuilder {
     pub fn get_hlg2020_settings(&self) -> &::std::option::Option<crate::types::Hlg2020Settings> {
         &self.hlg2020_settings
     }
+    /// Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+    pub fn dolby_vision84_settings(mut self, input: crate::types::DolbyVision84Settings) -> Self {
+        self.dolby_vision84_settings = ::std::option::Option::Some(input);
+        self
+    }
+    /// Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+    pub fn set_dolby_vision84_settings(mut self, input: ::std::option::Option<crate::types::DolbyVision84Settings>) -> Self {
+        self.dolby_vision84_settings = input;
+        self
+    }
+    /// Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8. Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+    pub fn get_dolby_vision84_settings(&self) -> &::std::option::Option<crate::types::DolbyVision84Settings> {
+        &self.dolby_vision84_settings
+    }
     /// Consumes the builder and constructs a [`H265ColorSpaceSettings`](crate::types::H265ColorSpaceSettings).
     pub fn build(self) -> crate::types::H265ColorSpaceSettings {
         crate::types::H265ColorSpaceSettings {
@@ -155,6 +176,7 @@ impl H265ColorSpaceSettingsBuilder {
             rec601_settings: self.rec601_settings,
             rec709_settings: self.rec709_settings,
             hlg2020_settings: self.hlg2020_settings,
+            dolby_vision84_settings: self.dolby_vision84_settings,
         }
     }
 }

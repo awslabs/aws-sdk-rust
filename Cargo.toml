@@ -1,10 +1,10 @@
 [workspace]
 resolver = "2"
 exclude = [
-    "tests/webassembly-wstd",
-    "tests/webassembly-no-os",
+    "tests/no-default-features",
     "tests/telemetry",
-    "tests/no-default-features"
+    "tests/webassembly-wstd",
+    "tests/webassembly-no-os"
 ]
 members = [
     "sdk/abusesignal",
@@ -350,6 +350,7 @@ members = [
     "sdk/osis",
     "sdk/outposts",
     "sdk/partnercentralaccount",
+    "sdk/partnercentralanalytics",
     "sdk/partnercentralbenefits",
     "sdk/partnercentralchannel",
     "sdk/partnercentralmarketing",

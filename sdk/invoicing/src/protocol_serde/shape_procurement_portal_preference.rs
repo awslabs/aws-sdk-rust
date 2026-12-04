@@ -56,6 +56,13 @@ where
                                     .transpose()?,
                             );
                         }
+                        "EinvoiceDeliveryEmail" => {
+                            builder = builder.set_einvoice_delivery_email(
+                                ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?
+                                    .map(|s| s.to_unescaped().map(|u| u.into_owned()))
+                                    .transpose()?,
+                            );
+                        }
                         "SupplierDomain" => {
                             builder = builder.set_supplier_domain(
                                 ::aws_smithy_json::deserialize::token::expect_string_or_null(tokens.next())?

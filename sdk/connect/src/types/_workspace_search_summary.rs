@@ -8,7 +8,7 @@ pub struct WorkspaceSearchSummary {
     pub id: ::std::option::Option<::std::string::String>,
     /// <p>The name of the workspace.</p>
     pub name: ::std::option::Option<::std::string::String>,
-    /// <p>The visibility setting of the workspace.</p>
+    /// <p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>
     pub visibility: ::std::option::Option<crate::types::Visibility>,
     /// <p>The description of the workspace.</p>
     pub description: ::std::option::Option<::std::string::String>,
@@ -30,7 +30,7 @@ impl WorkspaceSearchSummary {
     pub fn name(&self) -> ::std::option::Option<&str> {
         self.name.as_deref()
     }
-    /// <p>The visibility setting of the workspace.</p>
+    /// <p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>
     pub fn visibility(&self) -> ::std::option::Option<&crate::types::Visibility> {
         self.visibility.as_ref()
     }
@@ -104,17 +104,17 @@ impl WorkspaceSearchSummaryBuilder {
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
-    /// <p>The visibility setting of the workspace.</p>
+    /// <p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>
     pub fn visibility(mut self, input: crate::types::Visibility) -> Self {
         self.visibility = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The visibility setting of the workspace.</p>
+    /// <p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>
     pub fn set_visibility(mut self, input: ::std::option::Option<crate::types::Visibility>) -> Self {
         self.visibility = input;
         self
     }
-    /// <p>The visibility setting of the workspace.</p>
+    /// <p>The visibility setting of the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code> (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer profile), and <code>NONE</code> (not visible).</p>
     pub fn get_visibility(&self) -> &::std::option::Option<crate::types::Visibility> {
         &self.visibility
     }

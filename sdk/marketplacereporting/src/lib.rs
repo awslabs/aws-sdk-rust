@@ -42,7 +42,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-marketplacereporting = "1.79.0"
+//! aws-sdk-marketplacereporting = "1.80.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -88,7 +88,7 @@
 //! either a successful output or a [`SdkError`](crate::error::SdkError).
 //!
 //! Some of these API inputs may be structs or enums to provide more complex structured information.
-//! There are some simpler types for
+//! These structs and enums live in [`types`](crate::types). There are some simpler types for
 //! representing data such as date times or binary blobs that live in [`primitives`](crate::primitives).
 //!
 //! All types required to configure a client via the [`Config`](crate::Config) struct live
@@ -159,14 +159,14 @@ pub use config::Config;
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`GetBuyerDashboard`](crate::operation::get_buyer_dashboard) operation has
-/// a [`Client::get_buyer_dashboard`], function which returns a builder for that operation.
+/// For example, the [`CreateDataSubscription`](crate::operation::create_data_subscription) operation has
+/// a [`Client::create_data_subscription`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.get_buyer_dashboard()
-///     .dashboard_identifier("example")
+/// let result = client.create_data_subscription()
+///     .dataset_identifier("example")
 ///     .send()
 ///     .await;
 /// ```
@@ -193,6 +193,9 @@ pub mod operation;
 /// Primitives such as `Blob` or `DateTime` used by other types.
 pub mod primitives;
 
+/// Data structures used by operation inputs/outputs.
+pub mod types;
+
 mod observability_feature;
 
 pub(crate) mod protocol_serde;
@@ -201,10 +204,9 @@ mod sdk_feature_tracker;
 
 mod serialization_settings;
 
-/// Data structures used by operation inputs/outputs.
-pub mod types;
-
 mod endpoint_lib;
+
+mod lens;
 
 mod serde_util;
 

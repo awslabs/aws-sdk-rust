@@ -29,6 +29,16 @@ pub(crate) fn reflens_list_domain_object_types_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_domain_replica_definitions_output_output_next_token(
+    input: &crate::operation::list_domain_replica_definitions::ListDomainReplicaDefinitionsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_event_streams_output_output_next_token(
     input: &crate::operation::list_event_streams::ListEventStreamsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -167,6 +177,13 @@ pub(crate) fn lens_list_domain_object_types_output_output_items(
     input: crate::operation::list_domain_object_types::ListDomainObjectTypesOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::DomainObjectTypesListItem>> {
     let input = input.items?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_domain_replica_definitions_output_output_domain_replica_definitions(
+    input: crate::operation::list_domain_replica_definitions::ListDomainReplicaDefinitionsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::DomainReplicaDefinition>> {
+    let input = input.domain_replica_definitions;
     ::std::option::Option::Some(input)
 }
 

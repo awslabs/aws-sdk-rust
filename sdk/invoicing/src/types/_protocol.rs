@@ -13,6 +13,7 @@
 /// # let protocol = unimplemented!();
 /// match protocol {
 ///     Protocol::Cxml => { /* ... */ },
+///     Protocol::Ubl => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -41,8 +42,10 @@
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum Protocol {
-    #[allow(missing_docs)] // documentation missing in model
+    /// <p>The cXML protocol. Use this protocol for every procurement portal other than Zip.</p>
     Cxml,
+    /// <p>The Universal Business Language (UBL) protocol. Use this protocol only for Zip.</p>
+    Ubl,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -51,6 +54,7 @@ impl ::std::convert::From<&str> for Protocol {
     fn from(s: &str) -> Self {
         match s {
             "CXML" => Protocol::Cxml,
+            "UBL" => Protocol::Ubl,
             other => Protocol::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -67,12 +71,13 @@ impl Protocol {
     pub fn as_str(&self) -> &str {
         match self {
             Protocol::Cxml => "CXML",
+            Protocol::Ubl => "UBL",
             Protocol::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["CXML"]
+        &["CXML", "UBL"]
     }
 }
 impl ::std::convert::AsRef<str> for Protocol {
@@ -96,6 +101,7 @@ impl ::std::fmt::Display for Protocol {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             Protocol::Cxml => write!(f, "CXML"),
+            Protocol::Ubl => write!(f, "UBL"),
             Protocol::Unknown(value) => write!(f, "{value}"),
         }
     }

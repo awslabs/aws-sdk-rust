@@ -12,77 +12,80 @@ pub fn ser_create_procurement_portal_preference_input_input(
     if let Some(var_3) = &input.buyer_identifier {
         object.key("BuyerIdentifier").string(var_3.as_str());
     }
-    if let Some(var_4) = &input.supplier_domain {
-        object.key("SupplierDomain").string(var_4.as_str());
+    if let Some(var_4) = &input.einvoice_delivery_email {
+        object.key("EinvoiceDeliveryEmail").string(var_4.as_str());
     }
-    if let Some(var_5) = &input.supplier_identifier {
-        object.key("SupplierIdentifier").string(var_5.as_str());
+    if let Some(var_5) = &input.supplier_domain {
+        object.key("SupplierDomain").string(var_5.as_str());
     }
-    if let Some(var_6) = &input.selector {
+    if let Some(var_6) = &input.supplier_identifier {
+        object.key("SupplierIdentifier").string(var_6.as_str());
+    }
+    if let Some(var_7) = &input.selector {
         #[allow(unused_mut)]
-        let mut object_7 = object.key("Selector").start_object();
-        crate::protocol_serde::shape_procurement_portal_preference_selector::ser_procurement_portal_preference_selector(&mut object_7, var_6)?;
-        object_7.finish();
+        let mut object_8 = object.key("Selector").start_object();
+        crate::protocol_serde::shape_procurement_portal_preference_selector::ser_procurement_portal_preference_selector(&mut object_8, var_7)?;
+        object_8.finish();
     }
-    if let Some(var_8) = &input.procurement_portal_shared_secret {
-        object.key("ProcurementPortalSharedSecret").string(var_8.as_str());
+    if let Some(var_9) = &input.procurement_portal_shared_secret {
+        object.key("ProcurementPortalSharedSecret").string(var_9.as_str());
     }
-    if let Some(var_9) = &input.procurement_portal_instance_endpoint {
-        object.key("ProcurementPortalInstanceEndpoint").string(var_9.as_str());
+    if let Some(var_10) = &input.procurement_portal_instance_endpoint {
+        object.key("ProcurementPortalInstanceEndpoint").string(var_10.as_str());
     }
-    if let Some(var_10) = &input.test_env_preference {
+    if let Some(var_11) = &input.test_env_preference {
         #[allow(unused_mut)]
-        let mut object_11 = object.key("TestEnvPreference").start_object();
-        crate::protocol_serde::shape_test_env_preference_input::ser_test_env_preference_input(&mut object_11, var_10)?;
-        object_11.finish();
+        let mut object_12 = object.key("TestEnvPreference").start_object();
+        crate::protocol_serde::shape_test_env_preference_input::ser_test_env_preference_input(&mut object_12, var_11)?;
+        object_12.finish();
     }
-    if let Some(var_12) = &input.einvoice_delivery_enabled {
-        object.key("EinvoiceDeliveryEnabled").boolean(*var_12);
+    if let Some(var_13) = &input.einvoice_delivery_enabled {
+        object.key("EinvoiceDeliveryEnabled").boolean(*var_13);
     }
-    if let Some(var_13) = &input.einvoice_delivery_preference {
+    if let Some(var_14) = &input.einvoice_delivery_preference {
         #[allow(unused_mut)]
-        let mut object_14 = object.key("EinvoiceDeliveryPreference").start_object();
-        crate::protocol_serde::shape_einvoice_delivery_preference::ser_einvoice_delivery_preference(&mut object_14, var_13)?;
-        object_14.finish();
+        let mut object_15 = object.key("EinvoiceDeliveryPreference").start_object();
+        crate::protocol_serde::shape_einvoice_delivery_preference::ser_einvoice_delivery_preference(&mut object_15, var_14)?;
+        object_15.finish();
     }
-    if let Some(var_15) = &input.purchase_order_retrieval_enabled {
-        object.key("PurchaseOrderRetrievalEnabled").boolean(*var_15);
+    if let Some(var_16) = &input.purchase_order_retrieval_enabled {
+        object.key("PurchaseOrderRetrievalEnabled").boolean(*var_16);
     }
-    if let Some(var_16) = &input.marketplace_punch_out_enabled {
-        object.key("MarketplacePunchOutEnabled").boolean(*var_16);
+    if let Some(var_17) = &input.marketplace_punch_out_enabled {
+        object.key("MarketplacePunchOutEnabled").boolean(*var_17);
     }
-    if let Some(var_17) = &input.marketplace_punch_out_preference {
+    if let Some(var_18) = &input.marketplace_punch_out_preference {
         #[allow(unused_mut)]
-        let mut object_18 = object.key("MarketplacePunchOutPreference").start_object();
-        crate::protocol_serde::shape_marketplace_punch_out_preference::ser_marketplace_punch_out_preference(&mut object_18, var_17)?;
-        object_18.finish();
+        let mut object_19 = object.key("MarketplacePunchOutPreference").start_object();
+        crate::protocol_serde::shape_marketplace_punch_out_preference::ser_marketplace_punch_out_preference(&mut object_19, var_18)?;
+        object_19.finish();
     }
-    if let Some(var_19) = &input.contacts {
-        let mut array_20 = object.key("Contacts").start_array();
-        for item_21 in var_19 {
+    if let Some(var_20) = &input.contacts {
+        let mut array_21 = object.key("Contacts").start_array();
+        for item_22 in var_20 {
             {
                 #[allow(unused_mut)]
-                let mut object_22 = array_20.value().start_object();
-                crate::protocol_serde::shape_contact::ser_contact(&mut object_22, item_21)?;
-                object_22.finish();
+                let mut object_23 = array_21.value().start_object();
+                crate::protocol_serde::shape_contact::ser_contact(&mut object_23, item_22)?;
+                object_23.finish();
             }
         }
-        array_20.finish();
+        array_21.finish();
     }
-    if let Some(var_23) = &input.resource_tags {
-        let mut array_24 = object.key("ResourceTags").start_array();
-        for item_25 in var_23 {
+    if let Some(var_24) = &input.resource_tags {
+        let mut array_25 = object.key("ResourceTags").start_array();
+        for item_26 in var_24 {
             {
                 #[allow(unused_mut)]
-                let mut object_26 = array_24.value().start_object();
-                crate::protocol_serde::shape_resource_tag::ser_resource_tag(&mut object_26, item_25)?;
-                object_26.finish();
+                let mut object_27 = array_25.value().start_object();
+                crate::protocol_serde::shape_resource_tag::ser_resource_tag(&mut object_27, item_26)?;
+                object_27.finish();
             }
         }
-        array_24.finish();
+        array_25.finish();
     }
-    if let Some(var_27) = &input.client_token {
-        object.key("ClientToken").string(var_27.as_str());
+    if let Some(var_28) = &input.client_token {
+        object.key("ClientToken").string(var_28.as_str());
     }
     Ok(())
 }

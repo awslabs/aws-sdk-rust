@@ -12,6 +12,7 @@
 /// ```text
 /// # let offertargetagreementintentstring = unimplemented!();
 /// match offertargetagreementintentstring {
+///     OfferTargetAgreementIntentString::Amend => { /* ... */ },
 ///     OfferTargetAgreementIntentString::Renew => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -42,6 +43,8 @@
 )]
 pub enum OfferTargetAgreementIntentString {
     #[allow(missing_docs)] // documentation missing in model
+    Amend,
+    #[allow(missing_docs)] // documentation missing in model
     Renew,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -50,6 +53,7 @@ pub enum OfferTargetAgreementIntentString {
 impl ::std::convert::From<&str> for OfferTargetAgreementIntentString {
     fn from(s: &str) -> Self {
         match s {
+            "Amend" => OfferTargetAgreementIntentString::Amend,
             "Renew" => OfferTargetAgreementIntentString::Renew,
             other => OfferTargetAgreementIntentString::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -66,13 +70,14 @@ impl OfferTargetAgreementIntentString {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            OfferTargetAgreementIntentString::Amend => "Amend",
             OfferTargetAgreementIntentString::Renew => "Renew",
             OfferTargetAgreementIntentString::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["Renew"]
+        &["Amend", "Renew"]
     }
 }
 impl ::std::convert::AsRef<str> for OfferTargetAgreementIntentString {
@@ -95,6 +100,7 @@ impl OfferTargetAgreementIntentString {
 impl ::std::fmt::Display for OfferTargetAgreementIntentString {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            OfferTargetAgreementIntentString::Amend => write!(f, "Amend"),
             OfferTargetAgreementIntentString::Renew => write!(f, "Renew"),
             OfferTargetAgreementIntentString::Unknown(value) => write!(f, "{value}"),
         }

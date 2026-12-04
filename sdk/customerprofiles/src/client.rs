@@ -154,6 +154,8 @@ mod create_domain;
 
 mod create_domain_layout;
 
+mod create_domain_replica_definition;
+
 mod create_event_stream;
 
 mod create_event_trigger;
@@ -255,6 +257,8 @@ mod get_domain_layout;
 
 mod get_domain_object_type;
 
+mod get_domain_replica_definition;
+
 mod get_event_stream;
 
 mod get_event_trigger;
@@ -314,6 +318,8 @@ mod list_calculated_attributes_for_profile;
 mod list_domain_layouts;
 
 mod list_domain_object_types;
+
+mod list_domain_replica_definitions;
 
 mod list_domains;
 
@@ -396,6 +402,8 @@ mod update_calculated_attribute_definition;
 mod update_domain;
 
 mod update_domain_layout;
+
+mod update_domain_replica_definition;
 
 mod update_event_trigger;
 

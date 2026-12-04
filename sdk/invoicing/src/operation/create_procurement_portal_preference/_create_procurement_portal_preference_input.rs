@@ -9,9 +9,17 @@ pub struct CreateProcurementPortalPreferenceInput {
     pub buyer_domain: ::std::option::Option<crate::types::BuyerDomain>,
     /// <p>The unique identifier for the buyer in the procurement portal.</p>
     pub buyer_identifier: ::std::option::Option<::std::string::String>,
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub einvoice_delivery_email: ::std::option::Option<::std::string::String>,
     /// <p>The domain identifier for the supplier in the procurement portal.</p>
     pub supplier_domain: ::std::option::Option<crate::types::SupplierDomain>,
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Coupa, specify a free-form value.</p></li>
+    /// <li>
+    /// <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p></li>
+    /// </ul>
     pub supplier_identifier: ::std::option::Option<::std::string::String>,
     /// <p>Specifies criteria for selecting which invoices should be processed using a particular procurement portal preference.</p>
     pub selector: ::std::option::Option<crate::types::ProcurementPortalPreferenceSelector>,
@@ -27,9 +35,9 @@ pub struct CreateProcurementPortalPreferenceInput {
     pub einvoice_delivery_preference: ::std::option::Option<crate::types::EinvoiceDeliveryPreference>,
     /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>
     pub purchase_order_retrieval_enabled: ::std::option::Option<bool>,
-    /// Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
     pub marketplace_punch_out_enabled: ::std::option::Option<bool>,
-    /// Required for Coupa when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub marketplace_punch_out_preference: ::std::option::Option<crate::types::MarketplacePunchOutPreference>,
     /// <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.</p>
     pub contacts: ::std::option::Option<::std::vec::Vec<crate::types::Contact>>,
@@ -51,11 +59,21 @@ impl CreateProcurementPortalPreferenceInput {
     pub fn buyer_identifier(&self) -> ::std::option::Option<&str> {
         self.buyer_identifier.as_deref()
     }
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub fn einvoice_delivery_email(&self) -> ::std::option::Option<&str> {
+        self.einvoice_delivery_email.as_deref()
+    }
     /// <p>The domain identifier for the supplier in the procurement portal.</p>
     pub fn supplier_domain(&self) -> ::std::option::Option<&crate::types::SupplierDomain> {
         self.supplier_domain.as_ref()
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Coupa, specify a free-form value.</p></li>
+    /// <li>
+    /// <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p></li>
+    /// </ul>
     pub fn supplier_identifier(&self) -> ::std::option::Option<&str> {
         self.supplier_identifier.as_deref()
     }
@@ -87,11 +105,11 @@ impl CreateProcurementPortalPreferenceInput {
     pub fn purchase_order_retrieval_enabled(&self) -> ::std::option::Option<bool> {
         self.purchase_order_retrieval_enabled
     }
-    /// Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
     pub fn marketplace_punch_out_enabled(&self) -> ::std::option::Option<bool> {
         self.marketplace_punch_out_enabled
     }
-    /// Required for Coupa when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn marketplace_punch_out_preference(&self) -> ::std::option::Option<&crate::types::MarketplacePunchOutPreference> {
         self.marketplace_punch_out_preference.as_ref()
     }
@@ -118,6 +136,7 @@ impl ::std::fmt::Debug for CreateProcurementPortalPreferenceInput {
         formatter.field("procurement_portal_name", &self.procurement_portal_name);
         formatter.field("buyer_domain", &self.buyer_domain);
         formatter.field("buyer_identifier", &self.buyer_identifier);
+        formatter.field("einvoice_delivery_email", &"*** Sensitive Data Redacted ***");
         formatter.field("supplier_domain", &self.supplier_domain);
         formatter.field("supplier_identifier", &self.supplier_identifier);
         formatter.field("selector", &self.selector);
@@ -149,6 +168,7 @@ pub struct CreateProcurementPortalPreferenceInputBuilder {
     pub(crate) procurement_portal_name: ::std::option::Option<crate::types::ProcurementPortalName>,
     pub(crate) buyer_domain: ::std::option::Option<crate::types::BuyerDomain>,
     pub(crate) buyer_identifier: ::std::option::Option<::std::string::String>,
+    pub(crate) einvoice_delivery_email: ::std::option::Option<::std::string::String>,
     pub(crate) supplier_domain: ::std::option::Option<crate::types::SupplierDomain>,
     pub(crate) supplier_identifier: ::std::option::Option<::std::string::String>,
     pub(crate) selector: ::std::option::Option<crate::types::ProcurementPortalPreferenceSelector>,
@@ -210,6 +230,20 @@ impl CreateProcurementPortalPreferenceInputBuilder {
     pub fn get_buyer_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.buyer_identifier
     }
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub fn einvoice_delivery_email(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.einvoice_delivery_email = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub fn set_einvoice_delivery_email(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.einvoice_delivery_email = input;
+        self
+    }
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub fn get_einvoice_delivery_email(&self) -> &::std::option::Option<::std::string::String> {
+        &self.einvoice_delivery_email
+    }
     /// <p>The domain identifier for the supplier in the procurement portal.</p>
     /// This field is required.
     pub fn supplier_domain(mut self, input: crate::types::SupplierDomain) -> Self {
@@ -225,18 +259,36 @@ impl CreateProcurementPortalPreferenceInputBuilder {
     pub fn get_supplier_domain(&self) -> &::std::option::Option<crate::types::SupplierDomain> {
         &self.supplier_domain
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Coupa, specify a free-form value.</p></li>
+    /// <li>
+    /// <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p></li>
+    /// </ul>
     /// This field is required.
     pub fn supplier_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.supplier_identifier = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Coupa, specify a free-form value.</p></li>
+    /// <li>
+    /// <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p></li>
+    /// </ul>
     pub fn set_supplier_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.supplier_identifier = input;
         self
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the procurement portal. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Coupa, specify a free-form value.</p></li>
+    /// <li>
+    /// <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p></li>
+    /// </ul>
     pub fn get_supplier_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.supplier_identifier
     }
@@ -340,31 +392,31 @@ impl CreateProcurementPortalPreferenceInputBuilder {
     pub fn get_purchase_order_retrieval_enabled(&self) -> &::std::option::Option<bool> {
         &self.purchase_order_retrieval_enabled
     }
-    /// Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
     pub fn marketplace_punch_out_enabled(mut self, input: bool) -> Self {
         self.marketplace_punch_out_enabled = ::std::option::Option::Some(input);
         self
     }
-    /// Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
     pub fn set_marketplace_punch_out_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.marketplace_punch_out_enabled = input;
         self
     }
-    /// Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.</p>
     pub fn get_marketplace_punch_out_enabled(&self) -> &::std::option::Option<bool> {
         &self.marketplace_punch_out_enabled
     }
-    /// Required for Coupa when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn marketplace_punch_out_preference(mut self, input: crate::types::MarketplacePunchOutPreference) -> Self {
         self.marketplace_punch_out_preference = ::std::option::Option::Some(input);
         self
     }
-    /// Required for Coupa when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn set_marketplace_punch_out_preference(mut self, input: ::std::option::Option<crate::types::MarketplacePunchOutPreference>) -> Self {
         self.marketplace_punch_out_preference = input;
         self
     }
-    /// Required for Coupa when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn get_marketplace_punch_out_preference(&self) -> &::std::option::Option<crate::types::MarketplacePunchOutPreference> {
         &self.marketplace_punch_out_preference
     }
@@ -434,6 +486,7 @@ impl CreateProcurementPortalPreferenceInputBuilder {
                 procurement_portal_name: self.procurement_portal_name,
                 buyer_domain: self.buyer_domain,
                 buyer_identifier: self.buyer_identifier,
+                einvoice_delivery_email: self.einvoice_delivery_email,
                 supplier_domain: self.supplier_domain,
                 supplier_identifier: self.supplier_identifier,
                 selector: self.selector,
@@ -458,6 +511,7 @@ impl ::std::fmt::Debug for CreateProcurementPortalPreferenceInputBuilder {
         formatter.field("procurement_portal_name", &self.procurement_portal_name);
         formatter.field("buyer_domain", &self.buyer_domain);
         formatter.field("buyer_identifier", &self.buyer_identifier);
+        formatter.field("einvoice_delivery_email", &"*** Sensitive Data Redacted ***");
         formatter.field("supplier_domain", &self.supplier_domain);
         formatter.field("supplier_identifier", &self.supplier_identifier);
         formatter.field("selector", &self.selector);

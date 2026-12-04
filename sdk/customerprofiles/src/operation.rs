@@ -28,6 +28,9 @@ pub mod create_domain;
 /// Types for the `CreateDomainLayout` operation.
 pub mod create_domain_layout;
 
+/// Types for the `CreateDomainReplicaDefinition` operation.
+pub mod create_domain_replica_definition;
+
 /// Types for the `CreateEventStream` operation.
 pub mod create_event_stream;
 
@@ -139,6 +142,9 @@ pub mod get_domain_layout;
 /// Types for the `GetDomainObjectType` operation.
 pub mod get_domain_object_type;
 
+/// Types for the `GetDomainReplicaDefinition` operation.
+pub mod get_domain_replica_definition;
+
 /// Types for the `GetEventStream` operation.
 pub mod get_event_stream;
 
@@ -228,6 +234,9 @@ pub mod list_domain_layouts;
 
 /// Types for the `ListDomainObjectTypes` operation.
 pub mod list_domain_object_types;
+
+/// Types for the `ListDomainReplicaDefinitions` operation.
+pub mod list_domain_replica_definitions;
 
 /// Types for the `ListDomains` operation.
 pub mod list_domains;
@@ -351,6 +360,9 @@ pub mod update_domain;
 
 /// Types for the `UpdateDomainLayout` operation.
 pub mod update_domain_layout;
+
+/// Types for the `UpdateDomainReplicaDefinition` operation.
+pub mod update_domain_replica_definition;
 
 /// Types for the `UpdateEventTrigger` operation.
 pub mod update_event_trigger;

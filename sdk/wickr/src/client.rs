@@ -211,6 +211,8 @@ mod get_opentdf_config;
 
 mod get_security_group;
 
+mod get_serverless_data_retention_resources;
+
 mod get_user;
 
 mod get_users_count;
@@ -229,13 +231,27 @@ mod list_security_group_users;
 
 mod list_security_groups;
 
+mod list_tags_for_resource;
+
 mod list_users;
+
+mod put_serverless_data_retention_resources;
 
 mod register_oidc_config;
 
 mod register_oidc_config_test;
 
 mod register_opentdf_config;
+
+mod register_serverless_data_retention_portfolio;
+
+mod start_serverless_data_retention_bot_device;
+
+mod stop_data_retention_bot_device;
+
+mod tag_resource;
+
+mod untag_resource;
 
 mod update_bot;
 

@@ -32,6 +32,28 @@ static ABWATERMARKINGCUSTOMPROFILE_MEMBER_TARGET_PSNR: ::aws_smithy_schema::Sche
     2,
 )
 .with_json_name("targetPsnr");
+static ABWATERMARKINGCUSTOMPROFILE_MEMBER_FREQUENCY_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#AbWatermarkingCustomProfile$FrequencyMode",
+        "com.amazonaws.medialive",
+        "AbWatermarkingCustomProfile",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "FrequencyMode",
+    3,
+)
+.with_json_name("frequencyMode");
+static ABWATERMARKINGCUSTOMPROFILE_MEMBER_INITIAL_OFFSET: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#AbWatermarkingCustomProfile$InitialOffset",
+        "com.amazonaws.medialive",
+        "AbWatermarkingCustomProfile",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "InitialOffset",
+    4,
+)
+.with_json_name("initialOffset");
 static ABWATERMARKINGCUSTOMPROFILE_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medialive#AbWatermarkingCustomProfile",
@@ -43,6 +65,8 @@ static ABWATERMARKINGCUSTOMPROFILE_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         &ABWATERMARKINGCUSTOMPROFILE_MEMBER_EMBEDDING_FREQUENCY,
         &ABWATERMARKINGCUSTOMPROFILE_MEMBER_SCENE_CUT,
         &ABWATERMARKINGCUSTOMPROFILE_MEMBER_TARGET_PSNR,
+        &ABWATERMARKINGCUSTOMPROFILE_MEMBER_FREQUENCY_MODE,
+        &ABWATERMARKINGCUSTOMPROFILE_MEMBER_INITIAL_OFFSET,
     ],
 );
 impl crate::types::AbWatermarkingCustomProfile {
@@ -67,6 +91,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AbWatermar
         }
         if let Some(ref val) = self.target_psnr {
             ser.write_double(&ABWATERMARKINGCUSTOMPROFILE_MEMBER_TARGET_PSNR, *val)?;
+        }
+        if let Some(ref val) = self.frequency_mode {
+            ser.write_string(&ABWATERMARKINGCUSTOMPROFILE_MEMBER_FREQUENCY_MODE, val.as_str())?;
+        }
+        if let Some(ref val) = self.initial_offset {
+            ser.write_integer(&ABWATERMARKINGCUSTOMPROFILE_MEMBER_INITIAL_OFFSET, *val)?;
         }
         Ok(())
     }
@@ -104,6 +134,20 @@ impl crate::types::builders::AbWatermarkingCustomProfileBuilder {
                         deser.read_null()?;
                     } else {
                         self.target_psnr = Some(deser.read_double(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.frequency_mode = Some(crate::types::AbWatermarkingFrequencyMode::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.initial_offset = Some(deser.read_integer(member)?);
                     }
                 }
                 _ => {}

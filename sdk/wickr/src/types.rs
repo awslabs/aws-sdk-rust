@@ -49,8 +49,6 @@ pub use crate::types::_basic_device_object::BasicDeviceObject;
 
 pub use crate::types::_guest_user::GuestUser;
 
-pub use crate::types::_network::Network;
-
 pub use crate::types::_read_receipt_config::ReadReceiptConfig;
 
 pub use crate::types::_consent_popup_config::ConsentPopupConfig;
@@ -60,6 +58,8 @@ pub use crate::types::_calling_settings::CallingSettings;
 pub use crate::types::_password_requirements::PasswordRequirements;
 
 pub use crate::types::_shredder_settings::ShredderSettings;
+
+pub use crate::types::_network::Network;
 
 pub use crate::types::_wickr_aws_networks::WickrAwsNetworks;
 

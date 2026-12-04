@@ -21,6 +21,8 @@ pub use crate::types::_rule_based_matching_response::RuleBasedMatchingResponseBu
 
 pub use crate::types::_data_store_response::DataStoreResponseBuilder;
 
+pub use crate::types::_domain_replica_definition::DomainReplicaDefinitionBuilder;
+
 pub use crate::types::_intent_filter_definition::IntentFilterDefinitionBuilder;
 
 pub use crate::types::_event_trigger_limits::EventTriggerLimitsBuilder;

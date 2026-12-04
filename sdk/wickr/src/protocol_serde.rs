@@ -71,6 +71,8 @@ pub(crate) mod shape_get_opentdf_config;
 
 pub(crate) mod shape_get_security_group;
 
+pub(crate) mod shape_get_serverless_data_retention_resources;
+
 pub(crate) mod shape_get_user;
 
 pub(crate) mod shape_get_users_count;
@@ -89,13 +91,27 @@ pub(crate) mod shape_list_security_group_users;
 
 pub(crate) mod shape_list_security_groups;
 
+pub(crate) mod shape_list_tags_for_resource;
+
 pub(crate) mod shape_list_users;
+
+pub(crate) mod shape_put_serverless_data_retention_resources;
 
 pub(crate) mod shape_register_oidc_config;
 
 pub(crate) mod shape_register_oidc_config_test;
 
 pub(crate) mod shape_register_opentdf_config;
+
+pub(crate) mod shape_register_serverless_data_retention_portfolio;
+
+pub(crate) mod shape_start_serverless_data_retention_bot_device;
+
+pub(crate) mod shape_stop_data_retention_bot_device;
+
+pub(crate) mod shape_tag_resource;
+
+pub(crate) mod shape_untag_resource;
 
 pub(crate) mod shape_update_bot;
 
@@ -143,6 +159,8 @@ pub(crate) mod shape_forbidden_error;
 
 pub(crate) mod shape_internal_server_error;
 
+pub(crate) mod shape_put_serverless_data_retention_resources_input;
+
 pub(crate) mod shape_rate_limit_error;
 
 pub(crate) mod shape_register_oidc_config_input;
@@ -152,6 +170,10 @@ pub(crate) mod shape_register_oidc_config_test_input;
 pub(crate) mod shape_register_opentdf_config_input;
 
 pub(crate) mod shape_resource_not_found_error;
+
+pub(crate) mod shape_stop_data_retention_bot_device_input;
+
+pub(crate) mod shape_tag_resource_input;
 
 pub(crate) mod shape_unauthorized_error;
 
@@ -200,6 +222,8 @@ pub(crate) mod shape_guest_user_list;
 pub(crate) mod shape_network_list;
 
 pub(crate) mod shape_network_settings;
+
+pub(crate) mod shape_network_tags;
 
 pub(crate) mod shape_oidc_config_info;
 

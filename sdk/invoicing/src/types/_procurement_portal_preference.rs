@@ -14,9 +14,11 @@ pub struct ProcurementPortalPreference {
     pub buyer_domain: crate::types::BuyerDomain,
     /// <p>The unique identifier for the buyer in the procurement portal.</p>
     pub buyer_identifier: ::std::string::String,
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub einvoice_delivery_email: ::std::option::Option<::std::string::String>,
     /// <p>The domain identifier for the supplier in the procurement portal.</p>
     pub supplier_domain: crate::types::SupplierDomain,
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     pub supplier_identifier: ::std::string::String,
     /// <p>Specifies criteria for selecting which invoices should be processed using a particular procurement portal preference.</p>
     pub selector: ::std::option::Option<crate::types::ProcurementPortalPreferenceSelector>,
@@ -34,9 +36,9 @@ pub struct ProcurementPortalPreference {
     pub einvoice_delivery_preference: ::std::option::Option<crate::types::EinvoiceDeliveryPreference>,
     /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference.</p>
     pub purchase_order_retrieval_enabled: bool,
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub marketplace_punch_out_enabled: ::std::option::Option<bool>,
-    /// <p>The Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
+    /// <p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub marketplace_punch_out_preference: ::std::option::Option<crate::types::MarketplacePunchOutPreference>,
     /// <p>List of contact information for portal administrators and technical contacts.</p>
     pub contacts: ::std::option::Option<::std::vec::Vec<crate::types::Contact>>,
@@ -79,11 +81,15 @@ impl ProcurementPortalPreference {
         use std::ops::Deref;
         self.buyer_identifier.deref()
     }
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub fn einvoice_delivery_email(&self) -> ::std::option::Option<&str> {
+        self.einvoice_delivery_email.as_deref()
+    }
     /// <p>The domain identifier for the supplier in the procurement portal.</p>
     pub fn supplier_domain(&self) -> &crate::types::SupplierDomain {
         &self.supplier_domain
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     pub fn supplier_identifier(&self) -> &str {
         use std::ops::Deref;
         self.supplier_identifier.deref()
@@ -120,11 +126,11 @@ impl ProcurementPortalPreference {
     pub fn purchase_order_retrieval_enabled(&self) -> bool {
         self.purchase_order_retrieval_enabled
     }
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub fn marketplace_punch_out_enabled(&self) -> ::std::option::Option<bool> {
         self.marketplace_punch_out_enabled
     }
-    /// <p>The Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
+    /// <p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn marketplace_punch_out_preference(&self) -> ::std::option::Option<&crate::types::MarketplacePunchOutPreference> {
         self.marketplace_punch_out_preference.as_ref()
     }
@@ -171,6 +177,7 @@ impl ::std::fmt::Debug for ProcurementPortalPreference {
         formatter.field("procurement_portal_name", &self.procurement_portal_name);
         formatter.field("buyer_domain", &self.buyer_domain);
         formatter.field("buyer_identifier", &self.buyer_identifier);
+        formatter.field("einvoice_delivery_email", &"*** Sensitive Data Redacted ***");
         formatter.field("supplier_domain", &self.supplier_domain);
         formatter.field("supplier_identifier", &self.supplier_identifier);
         formatter.field("selector", &self.selector);
@@ -219,6 +226,7 @@ pub struct ProcurementPortalPreferenceBuilder {
     pub(crate) procurement_portal_name: ::std::option::Option<crate::types::ProcurementPortalName>,
     pub(crate) buyer_domain: ::std::option::Option<crate::types::BuyerDomain>,
     pub(crate) buyer_identifier: ::std::option::Option<::std::string::String>,
+    pub(crate) einvoice_delivery_email: ::std::option::Option<::std::string::String>,
     pub(crate) supplier_domain: ::std::option::Option<crate::types::SupplierDomain>,
     pub(crate) supplier_identifier: ::std::option::Option<::std::string::String>,
     pub(crate) selector: ::std::option::Option<crate::types::ProcurementPortalPreferenceSelector>,
@@ -316,6 +324,20 @@ impl ProcurementPortalPreferenceBuilder {
     pub fn get_buyer_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.buyer_identifier
     }
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub fn einvoice_delivery_email(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.einvoice_delivery_email = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub fn set_einvoice_delivery_email(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.einvoice_delivery_email = input;
+        self
+    }
+    /// <p>The production email address that receives customer invoices for Zip.</p>
+    pub fn get_einvoice_delivery_email(&self) -> &::std::option::Option<::std::string::String> {
+        &self.einvoice_delivery_email
+    }
     /// <p>The domain identifier for the supplier in the procurement portal.</p>
     /// This field is required.
     pub fn supplier_domain(mut self, input: crate::types::SupplierDomain) -> Self {
@@ -331,18 +353,18 @@ impl ProcurementPortalPreferenceBuilder {
     pub fn get_supplier_domain(&self) -> &::std::option::Option<crate::types::SupplierDomain> {
         &self.supplier_domain
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     /// This field is required.
     pub fn supplier_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.supplier_identifier = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     pub fn set_supplier_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.supplier_identifier = input;
         self
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     pub fn get_supplier_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.supplier_identifier
     }
@@ -460,31 +482,31 @@ impl ProcurementPortalPreferenceBuilder {
     pub fn get_purchase_order_retrieval_enabled(&self) -> &::std::option::Option<bool> {
         &self.purchase_order_retrieval_enabled
     }
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub fn marketplace_punch_out_enabled(mut self, input: bool) -> Self {
         self.marketplace_punch_out_enabled = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub fn set_marketplace_punch_out_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.marketplace_punch_out_enabled = input;
         self
     }
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub fn get_marketplace_punch_out_enabled(&self) -> &::std::option::Option<bool> {
         &self.marketplace_punch_out_enabled
     }
-    /// <p>The Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
+    /// <p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn marketplace_punch_out_preference(mut self, input: crate::types::MarketplacePunchOutPreference) -> Self {
         self.marketplace_punch_out_preference = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
+    /// <p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn set_marketplace_punch_out_preference(mut self, input: ::std::option::Option<crate::types::MarketplacePunchOutPreference>) -> Self {
         self.marketplace_punch_out_preference = input;
         self
     }
-    /// <p>The Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
+    /// <p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn get_marketplace_punch_out_preference(&self) -> &::std::option::Option<crate::types::MarketplacePunchOutPreference> {
         &self.marketplace_punch_out_preference
     }
@@ -658,6 +680,7 @@ impl ProcurementPortalPreferenceBuilder {
                     "buyer_identifier was not specified but it is required when building ProcurementPortalPreference",
                 )
             })?,
+            einvoice_delivery_email: self.einvoice_delivery_email,
             supplier_domain: self.supplier_domain.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "supplier_domain",
@@ -724,6 +747,7 @@ impl ::std::fmt::Debug for ProcurementPortalPreferenceBuilder {
         formatter.field("procurement_portal_name", &self.procurement_portal_name);
         formatter.field("buyer_domain", &self.buyer_domain);
         formatter.field("buyer_identifier", &self.buyer_identifier);
+        formatter.field("einvoice_delivery_email", &"*** Sensitive Data Redacted ***");
         formatter.field("supplier_domain", &self.supplier_domain);
         formatter.field("supplier_identifier", &self.supplier_identifier);
         formatter.field("selector", &self.selector);

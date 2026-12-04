@@ -3,6 +3,8 @@ pub(crate) mod shape_aac_settings;
 
 pub(crate) mod shape_ab_watermarking_custom_profile;
 
+pub(crate) mod shape_ab_watermarking_vmask_profile;
+
 pub(crate) mod shape_ac3_settings;
 
 pub(crate) mod shape_accept_input_device_transfer_input_input;
@@ -418,6 +420,8 @@ pub(crate) mod shape_describe_thumbnails_output_output;
 pub(crate) mod shape_disabled_locking_settings;
 
 pub(crate) mod shape_dolby_vision81_settings;
+
+pub(crate) mod shape_dolby_vision84_settings;
 
 pub(crate) mod shape_dvb_nit_settings;
 

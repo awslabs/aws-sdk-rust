@@ -24,7 +24,7 @@ pub struct FileSystemDescription {
     pub size_in_bytes: ::std::option::Option<crate::types::FileSystemSize>,
     /// <p>The performance mode of the file system.</p>
     pub performance_mode: crate::types::PerformanceMode,
-    /// <p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems.</p>
+    /// <p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems.</p>
     pub encrypted: ::std::option::Option<bool>,
     /// <p>The ID of an KMS key used to protect the encrypted file system.</p>
     pub kms_key_id: ::std::option::Option<::std::string::String>,
@@ -85,7 +85,7 @@ impl FileSystemDescription {
     pub fn performance_mode(&self) -> &crate::types::PerformanceMode {
         &self.performance_mode
     }
-    /// <p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems.</p>
+    /// <p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems.</p>
     pub fn encrypted(&self) -> ::std::option::Option<bool> {
         self.encrypted
     }
@@ -298,17 +298,17 @@ impl FileSystemDescriptionBuilder {
     pub fn get_performance_mode(&self) -> &::std::option::Option<crate::types::PerformanceMode> {
         &self.performance_mode
     }
-    /// <p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems.</p>
+    /// <p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems.</p>
     pub fn encrypted(mut self, input: bool) -> Self {
         self.encrypted = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems.</p>
+    /// <p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems.</p>
     pub fn set_encrypted(mut self, input: ::std::option::Option<bool>) -> Self {
         self.encrypted = input;
         self
     }
-    /// <p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new file systems.</p>
+    /// <p>Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems.</p>
     pub fn get_encrypted(&self) -> &::std::option::Option<bool> {
         &self.encrypted
     }

@@ -73,6 +73,9 @@ pub mod get_opentdf_config;
 /// Types for the `GetSecurityGroup` operation.
 pub mod get_security_group;
 
+/// Types for the `GetServerlessDataRetentionResources` operation.
+pub mod get_serverless_data_retention_resources;
+
 /// Types for the `GetUser` operation.
 pub mod get_user;
 
@@ -100,8 +103,14 @@ pub mod list_security_group_users;
 /// Types for the `ListSecurityGroups` operation.
 pub mod list_security_groups;
 
+/// Types for the `ListTagsForResource` operation.
+pub mod list_tags_for_resource;
+
 /// Types for the `ListUsers` operation.
 pub mod list_users;
+
+/// Types for the `PutServerlessDataRetentionResources` operation.
+pub mod put_serverless_data_retention_resources;
 
 /// Types for the `RegisterOidcConfig` operation.
 pub mod register_oidc_config;
@@ -111,6 +120,21 @@ pub mod register_oidc_config_test;
 
 /// Types for the `RegisterOpentdfConfig` operation.
 pub mod register_opentdf_config;
+
+/// Types for the `RegisterServerlessDataRetentionPortfolio` operation.
+pub mod register_serverless_data_retention_portfolio;
+
+/// Types for the `StartServerlessDataRetentionBotDevice` operation.
+pub mod start_serverless_data_retention_bot_device;
+
+/// Types for the `StopDataRetentionBotDevice` operation.
+pub mod stop_data_retention_bot_device;
+
+/// Types for the `TagResource` operation.
+pub mod tag_resource;
+
+/// Types for the `UntagResource` operation.
+pub mod untag_resource;
 
 /// Types for the `UpdateBot` operation.
 pub mod update_bot;

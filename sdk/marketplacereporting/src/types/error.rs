@@ -5,13 +5,41 @@ pub use crate::types::error::_bad_request_exception::BadRequestException;
 
 pub use crate::types::error::_internal_server_exception::InternalServerException;
 
+pub use crate::types::error::_resource_not_found_exception::ResourceNotFoundException;
+
+pub use crate::types::error::_throttling_exception::ThrottlingException;
+
 pub use crate::types::error::_unauthorized_exception::UnauthorizedException;
+
+pub use crate::types::error::_conflict_exception::ConflictException;
+
+pub use crate::types::error::_idempotent_parameter_mismatch_exception::IdempotentParameterMismatchException;
+
+pub use crate::types::error::_kms_key_access_exception::KmsKeyAccessException;
+
+pub use crate::types::error::_s3_access_exception::S3AccessException;
+
+pub use crate::types::error::_service_quota_exceeded_exception::ServiceQuotaExceededException;
 
 mod _access_denied_exception;
 
 mod _bad_request_exception;
 
+mod _conflict_exception;
+
+mod _idempotent_parameter_mismatch_exception;
+
 mod _internal_server_exception;
+
+mod _kms_key_access_exception;
+
+mod _resource_not_found_exception;
+
+mod _s3_access_exception;
+
+mod _service_quota_exceeded_exception;
+
+mod _throttling_exception;
 
 mod _unauthorized_exception;
 

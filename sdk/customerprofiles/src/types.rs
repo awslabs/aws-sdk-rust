@@ -29,6 +29,8 @@ pub use crate::types::_data_store_response::DataStoreResponse;
 
 pub use crate::types::_layout_type::LayoutType;
 
+pub use crate::types::_domain_replica_definition::DomainReplicaDefinition;
+
 pub use crate::types::_intent_filter_definition::IntentFilterDefinition;
 
 pub use crate::types::_event_trigger_limits::EventTriggerLimits;
@@ -562,6 +564,8 @@ mod _diversity_config;
 mod _domain_object_type_field;
 
 mod _domain_object_types_list_item;
+
+mod _domain_replica_definition;
 
 mod _domain_stats;
 

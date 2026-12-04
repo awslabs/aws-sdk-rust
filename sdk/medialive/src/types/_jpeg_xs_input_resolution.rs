@@ -35,7 +35,7 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Maximum JPEG XS input resolution; HD is 720 to 1080 lines of vertical resolution
+/// The maximum resolution of a JPEG XS input. HD is 720 to 1080 lines of vertical resolution.
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,

@@ -816,6 +816,61 @@ impl From<crate::operation::get_security_group::GetSecurityGroupError> for Error
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError> for Error {
+    fn from(err: crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError) -> Self {
+        match err {
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError::BadRequestError(inner) => {
+                Error::BadRequestError(inner)
+            }
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError::ForbiddenError(inner) => {
+                Error::ForbiddenError(inner)
+            }
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError::InternalServerError(inner) => {
+                Error::InternalServerError(inner)
+            }
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError::RateLimitError(inner) => {
+                Error::RateLimitError(inner)
+            }
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError::ResourceNotFoundError(inner) => {
+                Error::ResourceNotFoundError(inner)
+            }
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError::UnauthorizedError(inner) => {
+                Error::UnauthorizedError(inner)
+            }
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError::ValidationError(inner) => {
+                Error::ValidationError(inner)
+            }
+            crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResourcesError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_user::GetUserError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1076,6 +1131,34 @@ impl From<crate::operation::list_security_group_users::ListSecurityGroupUsersErr
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_tags_for_resource::ListTagsForResourceError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_tags_for_resource::ListTagsForResourceError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_tags_for_resource::ListTagsForResourceError> for Error {
+    fn from(err: crate::operation::list_tags_for_resource::ListTagsForResourceError) -> Self {
+        match err {
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::BadRequestError(inner) => Error::BadRequestError(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::ForbiddenError(inner) => Error::ForbiddenError(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::InternalServerError(inner) => Error::InternalServerError(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::RateLimitError(inner) => Error::RateLimitError(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::ResourceNotFoundError(inner) => Error::ResourceNotFoundError(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::UnauthorizedError(inner) => Error::UnauthorizedError(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::ValidationError(inner) => Error::ValidationError(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_users::ListUsersError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1101,6 +1184,61 @@ impl From<crate::operation::list_users::ListUsersError> for Error {
             crate::operation::list_users::ListUsersError::UnauthorizedError(inner) => Error::UnauthorizedError(inner),
             crate::operation::list_users::ListUsersError::ValidationError(inner) => Error::ValidationError(inner),
             crate::operation::list_users::ListUsersError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError> for Error {
+    fn from(err: crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError) -> Self {
+        match err {
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError::BadRequestError(inner) => {
+                Error::BadRequestError(inner)
+            }
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError::ForbiddenError(inner) => {
+                Error::ForbiddenError(inner)
+            }
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError::InternalServerError(inner) => {
+                Error::InternalServerError(inner)
+            }
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError::RateLimitError(inner) => {
+                Error::RateLimitError(inner)
+            }
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError::ResourceNotFoundError(inner) => {
+                Error::ResourceNotFoundError(inner)
+            }
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError::UnauthorizedError(inner) => {
+                Error::UnauthorizedError(inner)
+            }
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError::ValidationError(inner) => {
+                Error::ValidationError(inner)
+            }
+            crate::operation::put_serverless_data_retention_resources::PutServerlessDataRetentionResourcesError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
         }
     }
 }
@@ -1194,6 +1332,213 @@ impl From<crate::operation::register_opentdf_config::RegisterOpentdfConfigError>
             crate::operation::register_opentdf_config::RegisterOpentdfConfigError::UnauthorizedError(inner) => Error::UnauthorizedError(inner),
             crate::operation::register_opentdf_config::RegisterOpentdfConfigError::ValidationError(inner) => Error::ValidationError(inner),
             crate::operation::register_opentdf_config::RegisterOpentdfConfigError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError> for Error {
+    fn from(err: crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError) -> Self {
+        match err {
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError::BadRequestError(inner) => {
+                Error::BadRequestError(inner)
+            }
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError::ForbiddenError(inner) => {
+                Error::ForbiddenError(inner)
+            }
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError::InternalServerError(
+                inner,
+            ) => Error::InternalServerError(inner),
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError::RateLimitError(inner) => {
+                Error::RateLimitError(inner)
+            }
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError::ResourceNotFoundError(
+                inner,
+            ) => Error::ResourceNotFoundError(inner),
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError::UnauthorizedError(
+                inner,
+            ) => Error::UnauthorizedError(inner),
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError::ValidationError(inner) => {
+                Error::ValidationError(inner)
+            }
+            crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolioError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError> for Error {
+    fn from(err: crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError) -> Self {
+        match err {
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError::BadRequestError(inner) => {
+                Error::BadRequestError(inner)
+            }
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError::ForbiddenError(inner) => {
+                Error::ForbiddenError(inner)
+            }
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError::InternalServerError(inner) => {
+                Error::InternalServerError(inner)
+            }
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError::RateLimitError(inner) => {
+                Error::RateLimitError(inner)
+            }
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError::ResourceNotFoundError(
+                inner,
+            ) => Error::ResourceNotFoundError(inner),
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError::UnauthorizedError(inner) => {
+                Error::UnauthorizedError(inner)
+            }
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError::ValidationError(inner) => {
+                Error::ValidationError(inner)
+            }
+            crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDeviceError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError> for Error {
+    fn from(err: crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError) -> Self {
+        match err {
+            crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError::BadRequestError(inner) => {
+                Error::BadRequestError(inner)
+            }
+            crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError::ForbiddenError(inner) => Error::ForbiddenError(inner),
+            crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError::InternalServerError(inner) => {
+                Error::InternalServerError(inner)
+            }
+            crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError::RateLimitError(inner) => Error::RateLimitError(inner),
+            crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError::ResourceNotFoundError(inner) => {
+                Error::ResourceNotFoundError(inner)
+            }
+            crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError::UnauthorizedError(inner) => {
+                Error::UnauthorizedError(inner)
+            }
+            crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError::ValidationError(inner) => {
+                Error::ValidationError(inner)
+            }
+            crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDeviceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::tag_resource::TagResourceError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::tag_resource::TagResourceError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::tag_resource::TagResourceError> for Error {
+    fn from(err: crate::operation::tag_resource::TagResourceError) -> Self {
+        match err {
+            crate::operation::tag_resource::TagResourceError::BadRequestError(inner) => Error::BadRequestError(inner),
+            crate::operation::tag_resource::TagResourceError::ForbiddenError(inner) => Error::ForbiddenError(inner),
+            crate::operation::tag_resource::TagResourceError::InternalServerError(inner) => Error::InternalServerError(inner),
+            crate::operation::tag_resource::TagResourceError::RateLimitError(inner) => Error::RateLimitError(inner),
+            crate::operation::tag_resource::TagResourceError::ResourceNotFoundError(inner) => Error::ResourceNotFoundError(inner),
+            crate::operation::tag_resource::TagResourceError::UnauthorizedError(inner) => Error::UnauthorizedError(inner),
+            crate::operation::tag_resource::TagResourceError::ValidationError(inner) => Error::ValidationError(inner),
+            crate::operation::tag_resource::TagResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::untag_resource::UntagResourceError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::untag_resource::UntagResourceError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::untag_resource::UntagResourceError> for Error {
+    fn from(err: crate::operation::untag_resource::UntagResourceError) -> Self {
+        match err {
+            crate::operation::untag_resource::UntagResourceError::BadRequestError(inner) => Error::BadRequestError(inner),
+            crate::operation::untag_resource::UntagResourceError::ForbiddenError(inner) => Error::ForbiddenError(inner),
+            crate::operation::untag_resource::UntagResourceError::InternalServerError(inner) => Error::InternalServerError(inner),
+            crate::operation::untag_resource::UntagResourceError::RateLimitError(inner) => Error::RateLimitError(inner),
+            crate::operation::untag_resource::UntagResourceError::ResourceNotFoundError(inner) => Error::ResourceNotFoundError(inner),
+            crate::operation::untag_resource::UntagResourceError::UnauthorizedError(inner) => Error::UnauthorizedError(inner),
+            crate::operation::untag_resource::UntagResourceError::ValidationError(inner) => Error::ValidationError(inner),
+            crate::operation::untag_resource::UntagResourceError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

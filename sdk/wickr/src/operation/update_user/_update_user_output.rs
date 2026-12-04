@@ -22,10 +22,16 @@ pub struct UpdateUserOutput {
     /// <p>The user's status after the update.</p>
     pub status: ::std::option::Option<i32>,
     /// <p>The updated invite code for the user, if applicable.</p>
+    #[deprecated(
+        note = "Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.",
+        since = "2026-07-30"
+    )]
     pub invite_code: ::std::option::Option<::std::string::String>,
     /// <p>The expiration time of the user's invite code, specified in epoch seconds.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub invite_expiration: ::std::option::Option<i32>,
     /// <p>Indicates whether the user can be verified through a custom invite code.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub code_validation: ::std::option::Option<bool>,
     _request_id: Option<String>,
 }
@@ -71,14 +77,20 @@ impl UpdateUserOutput {
         self.status
     }
     /// <p>The updated invite code for the user, if applicable.</p>
+    #[deprecated(
+        note = "Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.",
+        since = "2026-07-30"
+    )]
     pub fn invite_code(&self) -> ::std::option::Option<&str> {
         self.invite_code.as_deref()
     }
     /// <p>The expiration time of the user's invite code, specified in epoch seconds.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub fn invite_expiration(&self) -> ::std::option::Option<i32> {
         self.invite_expiration
     }
     /// <p>Indicates whether the user can be verified through a custom invite code.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub fn code_validation(&self) -> ::std::option::Option<bool> {
         self.code_validation
     }
@@ -269,44 +281,62 @@ impl UpdateUserOutputBuilder {
         &self.status
     }
     /// <p>The updated invite code for the user, if applicable.</p>
+    #[deprecated(
+        note = "Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.",
+        since = "2026-07-30"
+    )]
     pub fn invite_code(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.invite_code = ::std::option::Option::Some(input.into());
         self
     }
     /// <p>The updated invite code for the user, if applicable.</p>
+    #[deprecated(
+        note = "Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.",
+        since = "2026-07-30"
+    )]
     pub fn set_invite_code(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.invite_code = input;
         self
     }
     /// <p>The updated invite code for the user, if applicable.</p>
+    #[deprecated(
+        note = "Invite code fields are no longer returned in UpdateUser responses. Use BatchCreateUser for invite code functionality.",
+        since = "2026-07-30"
+    )]
     pub fn get_invite_code(&self) -> &::std::option::Option<::std::string::String> {
         &self.invite_code
     }
     /// <p>The expiration time of the user's invite code, specified in epoch seconds.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub fn invite_expiration(mut self, input: i32) -> Self {
         self.invite_expiration = ::std::option::Option::Some(input);
         self
     }
     /// <p>The expiration time of the user's invite code, specified in epoch seconds.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub fn set_invite_expiration(mut self, input: ::std::option::Option<i32>) -> Self {
         self.invite_expiration = input;
         self
     }
     /// <p>The expiration time of the user's invite code, specified in epoch seconds.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub fn get_invite_expiration(&self) -> &::std::option::Option<i32> {
         &self.invite_expiration
     }
     /// <p>Indicates whether the user can be verified through a custom invite code.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub fn code_validation(mut self, input: bool) -> Self {
         self.code_validation = ::std::option::Option::Some(input);
         self
     }
     /// <p>Indicates whether the user can be verified through a custom invite code.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub fn set_code_validation(mut self, input: ::std::option::Option<bool>) -> Self {
         self.code_validation = input;
         self
     }
     /// <p>Indicates whether the user can be verified through a custom invite code.</p>
+    #[deprecated(note = "Invite code fields are no longer returned in UpdateUser responses.", since = "2026-07-30")]
     pub fn get_code_validation(&self) -> &::std::option::Option<bool> {
         &self.code_validation
     }

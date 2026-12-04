@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ProcurementPortalSupplier {
-    /// <p>The unique identifier of the supplier within the procurement portal.</p>
+    /// <p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>
     pub supplier_identifier: ::std::string::String,
     /// <p>The Amazon Web Services seller of record associated with the supplier—the Amazon Web Services legal entity that issues invoices for the account (for example, <code>AWS_INC</code> or <code>AWS_EUROPE</code>).</p>
     pub seller_of_record: ::std::option::Option<::std::string::String>,
@@ -14,7 +14,7 @@ pub struct ProcurementPortalSupplier {
     pub environment: ::std::option::Option<crate::types::ProcurementPortalEnv>,
 }
 impl ProcurementPortalSupplier {
-    /// <p>The unique identifier of the supplier within the procurement portal.</p>
+    /// <p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>
     pub fn supplier_identifier(&self) -> &str {
         use std::ops::Deref;
         self.supplier_identifier.deref()
@@ -49,18 +49,18 @@ pub struct ProcurementPortalSupplierBuilder {
     pub(crate) environment: ::std::option::Option<crate::types::ProcurementPortalEnv>,
 }
 impl ProcurementPortalSupplierBuilder {
-    /// <p>The unique identifier of the supplier within the procurement portal.</p>
+    /// <p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>
     /// This field is required.
     pub fn supplier_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.supplier_identifier = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier of the supplier within the procurement portal.</p>
+    /// <p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>
     pub fn set_supplier_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.supplier_identifier = input;
         self
     }
-    /// <p>The unique identifier of the supplier within the procurement portal.</p>
+    /// <p>The allowlisted supplier identifier in the procurement portal. Use this exact value as the <code>SupplierIdentifier</code> when you create the procurement portal preference.</p>
     pub fn get_supplier_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.supplier_identifier
     }

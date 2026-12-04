@@ -14,6 +14,7 @@ impl super::Client {
     ///   - [`free_trial_expiration(Option<String>)`](crate::operation::get_network::GetNetworkOutput::free_trial_expiration): <p>The expiration date and time for the network's free trial period, if applicable.</p>
     ///   - [`migration_state(Option<i32>)`](crate::operation::get_network::GetNetworkOutput::migration_state): <p>The SSO redirect URI migration state, managed by the SSO redirect migration wizard. Values: 0 (not started), 1 (in progress), or 2 (completed).</p>
     ///   - [`encryption_key_arn(Option<String>)`](crate::operation::get_network::GetNetworkOutput::encryption_key_arn): <p>The ARN of the Amazon Web Services KMS customer managed key used for encrypting sensitive data in the network.</p>
+    ///   - [`tags(Option<HashMap::<String, String>>)`](crate::operation::get_network::GetNetworkOutput::tags): <p>The tag key-value pairs associated with the network.</p>
     /// - On failure, responds with [`SdkError<GetNetworkError>`](crate::operation::get_network::GetNetworkError)
     pub fn get_network(&self) -> crate::operation::get_network::builders::GetNetworkFluentBuilder {
         crate::operation::get_network::builders::GetNetworkFluentBuilder::new(self.handle.clone())

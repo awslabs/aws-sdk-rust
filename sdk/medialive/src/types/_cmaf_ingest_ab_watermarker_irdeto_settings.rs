@@ -20,6 +20,8 @@ pub struct CmafIngestAbWatermarkerIrdetoSettings {
     pub profile: ::std::option::Option<crate::types::AbWatermarkingProfile>,
     /// The number of bits that compose the watermarking identifier to be embedded.
     pub watermark_id_length: ::std::option::Option<crate::types::AbWatermarkerIdLength>,
+    /// The vendor-provided visibility mask profile values. Used when profile is set to "vmask". Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+    pub vmask_profile: ::std::option::Option<crate::types::AbWatermarkingVmaskProfile>,
 }
 impl CmafIngestAbWatermarkerIrdetoSettings {
     /// The "B" pipeline renditions for the additional destinations.
@@ -56,6 +58,10 @@ impl CmafIngestAbWatermarkerIrdetoSettings {
     pub fn watermark_id_length(&self) -> ::std::option::Option<&crate::types::AbWatermarkerIdLength> {
         self.watermark_id_length.as_ref()
     }
+    /// The vendor-provided visibility mask profile values. Used when profile is set to "vmask". Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+    pub fn vmask_profile(&self) -> ::std::option::Option<&crate::types::AbWatermarkingVmaskProfile> {
+        self.vmask_profile.as_ref()
+    }
 }
 impl CmafIngestAbWatermarkerIrdetoSettings {
     /// Creates a new builder-style object to manufacture [`CmafIngestAbWatermarkerIrdetoSettings`](crate::types::CmafIngestAbWatermarkerIrdetoSettings).
@@ -76,6 +82,7 @@ pub struct CmafIngestAbWatermarkerIrdetoSettingsBuilder {
     pub(crate) poly_period: ::std::option::Option<i32>,
     pub(crate) profile: ::std::option::Option<crate::types::AbWatermarkingProfile>,
     pub(crate) watermark_id_length: ::std::option::Option<crate::types::AbWatermarkerIdLength>,
+    pub(crate) vmask_profile: ::std::option::Option<crate::types::AbWatermarkingVmaskProfile>,
 }
 impl CmafIngestAbWatermarkerIrdetoSettingsBuilder {
     /// Appends an item to `additional_destinations_alternate_destinations`.
@@ -202,6 +209,20 @@ impl CmafIngestAbWatermarkerIrdetoSettingsBuilder {
     pub fn get_watermark_id_length(&self) -> &::std::option::Option<crate::types::AbWatermarkerIdLength> {
         &self.watermark_id_length
     }
+    /// The vendor-provided visibility mask profile values. Used when profile is set to "vmask". Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+    pub fn vmask_profile(mut self, input: crate::types::AbWatermarkingVmaskProfile) -> Self {
+        self.vmask_profile = ::std::option::Option::Some(input);
+        self
+    }
+    /// The vendor-provided visibility mask profile values. Used when profile is set to "vmask". Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+    pub fn set_vmask_profile(mut self, input: ::std::option::Option<crate::types::AbWatermarkingVmaskProfile>) -> Self {
+        self.vmask_profile = input;
+        self
+    }
+    /// The vendor-provided visibility mask profile values. Used when profile is set to "vmask". Vmask provides content-adaptive embedding that masks out frame areas where the watermark may become visible.
+    pub fn get_vmask_profile(&self) -> &::std::option::Option<crate::types::AbWatermarkingVmaskProfile> {
+        &self.vmask_profile
+    }
     /// Consumes the builder and constructs a [`CmafIngestAbWatermarkerIrdetoSettings`](crate::types::CmafIngestAbWatermarkerIrdetoSettings).
     pub fn build(self) -> crate::types::CmafIngestAbWatermarkerIrdetoSettings {
         crate::types::CmafIngestAbWatermarkerIrdetoSettings {
@@ -213,6 +234,7 @@ impl CmafIngestAbWatermarkerIrdetoSettingsBuilder {
             poly_period: self.poly_period,
             profile: self.profile,
             watermark_id_length: self.watermark_id_length,
+            vmask_profile: self.vmask_profile,
         }
     }
 }

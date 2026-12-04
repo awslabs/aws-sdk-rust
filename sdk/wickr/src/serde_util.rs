@@ -239,6 +239,15 @@ pub(crate) fn register_opentdf_config_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn register_serverless_data_retention_portfolio_output_output_correct_errors(
+    mut builder: crate::operation::register_serverless_data_retention_portfolio::builders::RegisterServerlessDataRetentionPortfolioOutputBuilder,
+) -> crate::operation::register_serverless_data_retention_portfolio::builders::RegisterServerlessDataRetentionPortfolioOutputBuilder {
+    if builder.portfolio_id.is_none() {
+        builder.portfolio_id = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn update_network_settings_output_output_correct_errors(
     mut builder: crate::operation::update_network_settings::builders::UpdateNetworkSettingsOutputBuilder,
 ) -> crate::operation::update_network_settings::builders::UpdateNetworkSettingsOutputBuilder {

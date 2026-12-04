@@ -8,7 +8,7 @@ pub struct H265Settings {
     pub adaptive_quantization: ::std::option::Option<crate::types::H265AdaptiveQuantization>,
     /// Indicates that AFD values will be written into the output stream. If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
     pub afd_signaling: ::std::option::Option<crate::types::AfdSignaling>,
-    /// Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+    /// When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays. - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18. - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI. For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
     pub alternative_transfer_function: ::std::option::Option<crate::types::H265AlternativeTransferFunction>,
     /// Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
     pub bitrate: ::std::option::Option<i32>,
@@ -98,7 +98,7 @@ impl H265Settings {
     pub fn afd_signaling(&self) -> ::std::option::Option<&crate::types::AfdSignaling> {
         self.afd_signaling.as_ref()
     }
-    /// Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+    /// When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays. - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18. - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI. For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
     pub fn alternative_transfer_function(&self) -> ::std::option::Option<&crate::types::H265AlternativeTransferFunction> {
         self.alternative_transfer_function.as_ref()
     }
@@ -342,17 +342,17 @@ impl H265SettingsBuilder {
     pub fn get_afd_signaling(&self) -> &::std::option::Option<crate::types::AfdSignaling> {
         &self.afd_signaling
     }
-    /// Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+    /// When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays. - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18. - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI. For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
     pub fn alternative_transfer_function(mut self, input: crate::types::H265AlternativeTransferFunction) -> Self {
         self.alternative_transfer_function = ::std::option::Option::Some(input);
         self
     }
-    /// Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+    /// When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays. - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18. - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI. For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
     pub fn set_alternative_transfer_function(mut self, input: ::std::option::Option<crate::types::H265AlternativeTransferFunction>) -> Self {
         self.alternative_transfer_function = input;
         self
     }
-    /// Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays.
+    /// When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays. - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18. - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI. For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
     pub fn get_alternative_transfer_function(&self) -> &::std::option::Option<crate::types::H265AlternativeTransferFunction> {
         &self.alternative_transfer_function
     }

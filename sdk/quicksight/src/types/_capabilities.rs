@@ -1000,6 +1000,118 @@ pub struct Capabilities {
     pub share_gong_action: ::std::option::Option<crate::types::CapabilityState>,
     /// <p>The ability to use Gong actions.</p>
     pub use_gong_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Amplitude connectors.</p>
+    pub amplitude_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Amplitude actions.</p>
+    pub create_and_update_amplitude_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Amplitude actions.</p>
+    pub share_amplitude_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Amplitude actions.</p>
+    pub use_amplitude_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Amazon Selling Partner connectors.</p>
+    pub amazon_selling_partner_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Amazon Selling Partner actions.</p>
+    pub create_and_update_amazon_selling_partner_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Amazon Selling Partner actions.</p>
+    pub share_amazon_selling_partner_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Amazon Selling Partner actions.</p>
+    pub use_amazon_selling_partner_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Docusign connectors.</p>
+    pub docusign_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Docusign actions.</p>
+    pub create_and_update_docusign_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Docusign actions.</p>
+    pub share_docusign_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Docusign actions.</p>
+    pub use_docusign_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Epiq AI connectors.</p>
+    pub epiq_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Epiq AI actions.</p>
+    pub create_and_update_epiq_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Epiq AI actions.</p>
+    pub share_epiq_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Epiq AI actions.</p>
+    pub use_epiq_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Informatica Catalog Discovery connectors.</p>
+    pub informatica_catalog_discovery_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Informatica Catalog Discovery actions.</p>
+    pub create_and_update_informatica_catalog_discovery_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Informatica Catalog Discovery actions.</p>
+    pub share_informatica_catalog_discovery_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Informatica Catalog Discovery actions.</p>
+    pub use_informatica_catalog_discovery_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Informatica Data Exploration Agent connectors.</p>
+    pub informatica_data_explorer_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Informatica Data Exploration Agent actions.</p>
+    pub create_and_update_informatica_data_explorer_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Informatica Data Exploration Agent actions.</p>
+    pub share_informatica_data_explorer_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Informatica Data Exploration Agent actions.</p>
+    pub use_informatica_data_explorer_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using NetDocuments connectors.</p>
+    pub net_documents_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update NetDocuments actions.</p>
+    pub create_and_update_net_documents_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share NetDocuments actions.</p>
+    pub share_net_documents_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use NetDocuments actions.</p>
+    pub use_net_documents_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Verisk Underwriting Intelligence connectors.</p>
+    pub verisk_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Verisk Underwriting Intelligence actions.</p>
+    pub create_and_update_verisk_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Verisk Underwriting Intelligence actions.</p>
+    pub share_verisk_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Verisk Underwriting Intelligence actions.</p>
+    pub use_verisk_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Harvey Legal AI connectors.</p>
+    pub harvey_legal_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Harvey Legal AI actions.</p>
+    pub create_and_update_harvey_legal_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Harvey Legal AI actions.</p>
+    pub share_harvey_legal_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Harvey Legal AI actions.</p>
+    pub use_harvey_legal_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using AWS Events Central connectors.</p>
+    pub aws_events_central_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update AWS Events Central actions.</p>
+    pub create_and_update_aws_events_central_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share AWS Events Central actions.</p>
+    pub share_aws_events_central_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use AWS Events Central actions.</p>
+    pub use_aws_events_central_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Tableau connectors.</p>
+    pub tableau_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Tableau actions.</p>
+    pub create_and_update_tableau_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Tableau actions.</p>
+    pub share_tableau_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Tableau actions.</p>
+    pub use_tableau_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Clio connectors.</p>
+    pub clio_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Clio actions.</p>
+    pub create_and_update_clio_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Clio actions.</p>
+    pub share_clio_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Clio actions.</p>
+    pub use_clio_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Legora connectors.</p>
+    pub legora_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Legora actions.</p>
+    pub create_and_update_legora_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Legora actions.</p>
+    pub share_legora_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Legora actions.</p>
+    pub use_legora_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to perform actions using Meta Ads connectors.</p>
+    pub meta_ads_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update Meta Ads actions.</p>
+    pub create_and_update_meta_ads_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share Meta Ads actions.</p>
+    pub share_meta_ads_action: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use Meta Ads actions.</p>
+    pub use_meta_ads_action: ::std::option::Option<crate::types::CapabilityState>,
     /// <p>The ability to perform Topic-related actions.</p>
     pub topic: ::std::option::Option<crate::types::CapabilityState>,
     /// <p>The ability to Edit Visual with AI</p>
@@ -1413,6 +1525,56 @@ pub struct Capabilities {
     pub update_dynamo_db_data_source: ::std::option::Option<crate::types::CapabilityState>,
     /// <p>The ability to share Amazon DynamoDB data sources.</p>
     pub share_dynamo_db_data_source: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to automate remote managed browser actions.</p>
+    pub remote_managed_browser_automation: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to automate browser actions.</p>
+    pub browser_automation: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to build and manage engrams.</p>
+    pub engram_builder: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and access knowledge memory.</p>
+    pub knowledge_memory: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to create and update brand kits.</p>
+    pub create_and_update_brand_kit: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to execute code locally.</p>
+    pub code_execution: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share flows.</p>
+    pub share_flows: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share flows with all users in the namespace.</p>
+    pub share_flows_with_namespace: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to generate images.</p>
+    pub image_generation: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to manage tasks.</p>
+    pub task_management: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use desktop features.</p>
+    pub quick_desktop: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to receive chat notifications.</p>
+    pub chat_notifications: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use skills.</p>
+    pub skill: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share skills.</p>
+    pub share_skill: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share skills with all users in the namespace.</p>
+    pub share_skill_with_namespace: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use plugins.</p>
+    pub plugin: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to share plugins.</p>
+    pub share_plugin: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use smart approvals.</p>
+    pub use_smart_approvals: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use voice mode.</p>
+    pub use_voice_mode: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to manage triggers.</p>
+    pub manage_triggers: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use briefings.</p>
+    pub briefing: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to use coding agents.</p>
+    pub acp_agents: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to publish skills that are installed by default for other users.</p>
+    pub set_skill_default_install: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to publish skills that are installed by default for all users in the namespace.</p>
+    pub set_skill_default_install_for_namespace: ::std::option::Option<crate::types::CapabilityState>,
+    /// <p>The ability to publish chat agents that are installed by default for other users.</p>
+    pub set_chat_agent_default_install: ::std::option::Option<crate::types::CapabilityState>,
 }
 impl Capabilities {
     /// <p>The ability to export to CSV files from the UI.</p>
@@ -3155,6 +3317,230 @@ impl Capabilities {
     pub fn use_gong_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
         self.use_gong_action.as_ref()
     }
+    /// <p>The ability to perform actions using Amplitude connectors.</p>
+    pub fn amplitude_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.amplitude_action.as_ref()
+    }
+    /// <p>The ability to create and update Amplitude actions.</p>
+    pub fn create_and_update_amplitude_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_amplitude_action.as_ref()
+    }
+    /// <p>The ability to share Amplitude actions.</p>
+    pub fn share_amplitude_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_amplitude_action.as_ref()
+    }
+    /// <p>The ability to use Amplitude actions.</p>
+    pub fn use_amplitude_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_amplitude_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Amazon Selling Partner connectors.</p>
+    pub fn amazon_selling_partner_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.amazon_selling_partner_action.as_ref()
+    }
+    /// <p>The ability to create and update Amazon Selling Partner actions.</p>
+    pub fn create_and_update_amazon_selling_partner_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_amazon_selling_partner_action.as_ref()
+    }
+    /// <p>The ability to share Amazon Selling Partner actions.</p>
+    pub fn share_amazon_selling_partner_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_amazon_selling_partner_action.as_ref()
+    }
+    /// <p>The ability to use Amazon Selling Partner actions.</p>
+    pub fn use_amazon_selling_partner_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_amazon_selling_partner_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Docusign connectors.</p>
+    pub fn docusign_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.docusign_action.as_ref()
+    }
+    /// <p>The ability to create and update Docusign actions.</p>
+    pub fn create_and_update_docusign_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_docusign_action.as_ref()
+    }
+    /// <p>The ability to share Docusign actions.</p>
+    pub fn share_docusign_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_docusign_action.as_ref()
+    }
+    /// <p>The ability to use Docusign actions.</p>
+    pub fn use_docusign_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_docusign_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Epiq AI connectors.</p>
+    pub fn epiq_ai_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.epiq_ai_action.as_ref()
+    }
+    /// <p>The ability to create and update Epiq AI actions.</p>
+    pub fn create_and_update_epiq_ai_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_epiq_ai_action.as_ref()
+    }
+    /// <p>The ability to share Epiq AI actions.</p>
+    pub fn share_epiq_ai_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_epiq_ai_action.as_ref()
+    }
+    /// <p>The ability to use Epiq AI actions.</p>
+    pub fn use_epiq_ai_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_epiq_ai_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Informatica Catalog Discovery connectors.</p>
+    pub fn informatica_catalog_discovery_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.informatica_catalog_discovery_action.as_ref()
+    }
+    /// <p>The ability to create and update Informatica Catalog Discovery actions.</p>
+    pub fn create_and_update_informatica_catalog_discovery_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_informatica_catalog_discovery_action.as_ref()
+    }
+    /// <p>The ability to share Informatica Catalog Discovery actions.</p>
+    pub fn share_informatica_catalog_discovery_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_informatica_catalog_discovery_action.as_ref()
+    }
+    /// <p>The ability to use Informatica Catalog Discovery actions.</p>
+    pub fn use_informatica_catalog_discovery_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_informatica_catalog_discovery_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Informatica Data Exploration Agent connectors.</p>
+    pub fn informatica_data_explorer_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.informatica_data_explorer_action.as_ref()
+    }
+    /// <p>The ability to create and update Informatica Data Exploration Agent actions.</p>
+    pub fn create_and_update_informatica_data_explorer_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_informatica_data_explorer_action.as_ref()
+    }
+    /// <p>The ability to share Informatica Data Exploration Agent actions.</p>
+    pub fn share_informatica_data_explorer_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_informatica_data_explorer_action.as_ref()
+    }
+    /// <p>The ability to use Informatica Data Exploration Agent actions.</p>
+    pub fn use_informatica_data_explorer_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_informatica_data_explorer_action.as_ref()
+    }
+    /// <p>The ability to perform actions using NetDocuments connectors.</p>
+    pub fn net_documents_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.net_documents_action.as_ref()
+    }
+    /// <p>The ability to create and update NetDocuments actions.</p>
+    pub fn create_and_update_net_documents_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_net_documents_action.as_ref()
+    }
+    /// <p>The ability to share NetDocuments actions.</p>
+    pub fn share_net_documents_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_net_documents_action.as_ref()
+    }
+    /// <p>The ability to use NetDocuments actions.</p>
+    pub fn use_net_documents_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_net_documents_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Verisk Underwriting Intelligence connectors.</p>
+    pub fn verisk_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.verisk_action.as_ref()
+    }
+    /// <p>The ability to create and update Verisk Underwriting Intelligence actions.</p>
+    pub fn create_and_update_verisk_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_verisk_action.as_ref()
+    }
+    /// <p>The ability to share Verisk Underwriting Intelligence actions.</p>
+    pub fn share_verisk_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_verisk_action.as_ref()
+    }
+    /// <p>The ability to use Verisk Underwriting Intelligence actions.</p>
+    pub fn use_verisk_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_verisk_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Harvey Legal AI connectors.</p>
+    pub fn harvey_legal_ai_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.harvey_legal_ai_action.as_ref()
+    }
+    /// <p>The ability to create and update Harvey Legal AI actions.</p>
+    pub fn create_and_update_harvey_legal_ai_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_harvey_legal_ai_action.as_ref()
+    }
+    /// <p>The ability to share Harvey Legal AI actions.</p>
+    pub fn share_harvey_legal_ai_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_harvey_legal_ai_action.as_ref()
+    }
+    /// <p>The ability to use Harvey Legal AI actions.</p>
+    pub fn use_harvey_legal_ai_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_harvey_legal_ai_action.as_ref()
+    }
+    /// <p>The ability to perform actions using AWS Events Central connectors.</p>
+    pub fn aws_events_central_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.aws_events_central_action.as_ref()
+    }
+    /// <p>The ability to create and update AWS Events Central actions.</p>
+    pub fn create_and_update_aws_events_central_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_aws_events_central_action.as_ref()
+    }
+    /// <p>The ability to share AWS Events Central actions.</p>
+    pub fn share_aws_events_central_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_aws_events_central_action.as_ref()
+    }
+    /// <p>The ability to use AWS Events Central actions.</p>
+    pub fn use_aws_events_central_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_aws_events_central_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Tableau connectors.</p>
+    pub fn tableau_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.tableau_action.as_ref()
+    }
+    /// <p>The ability to create and update Tableau actions.</p>
+    pub fn create_and_update_tableau_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_tableau_action.as_ref()
+    }
+    /// <p>The ability to share Tableau actions.</p>
+    pub fn share_tableau_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_tableau_action.as_ref()
+    }
+    /// <p>The ability to use Tableau actions.</p>
+    pub fn use_tableau_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_tableau_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Clio connectors.</p>
+    pub fn clio_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.clio_action.as_ref()
+    }
+    /// <p>The ability to create and update Clio actions.</p>
+    pub fn create_and_update_clio_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_clio_action.as_ref()
+    }
+    /// <p>The ability to share Clio actions.</p>
+    pub fn share_clio_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_clio_action.as_ref()
+    }
+    /// <p>The ability to use Clio actions.</p>
+    pub fn use_clio_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_clio_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Legora connectors.</p>
+    pub fn legora_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.legora_action.as_ref()
+    }
+    /// <p>The ability to create and update Legora actions.</p>
+    pub fn create_and_update_legora_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_legora_action.as_ref()
+    }
+    /// <p>The ability to share Legora actions.</p>
+    pub fn share_legora_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_legora_action.as_ref()
+    }
+    /// <p>The ability to use Legora actions.</p>
+    pub fn use_legora_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_legora_action.as_ref()
+    }
+    /// <p>The ability to perform actions using Meta Ads connectors.</p>
+    pub fn meta_ads_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.meta_ads_action.as_ref()
+    }
+    /// <p>The ability to create and update Meta Ads actions.</p>
+    pub fn create_and_update_meta_ads_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_meta_ads_action.as_ref()
+    }
+    /// <p>The ability to share Meta Ads actions.</p>
+    pub fn share_meta_ads_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_meta_ads_action.as_ref()
+    }
+    /// <p>The ability to use Meta Ads actions.</p>
+    pub fn use_meta_ads_action(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_meta_ads_action.as_ref()
+    }
     /// <p>The ability to perform Topic-related actions.</p>
     pub fn topic(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
         self.topic.as_ref()
@@ -3980,6 +4366,106 @@ impl Capabilities {
     pub fn share_dynamo_db_data_source(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
         self.share_dynamo_db_data_source.as_ref()
     }
+    /// <p>The ability to automate remote managed browser actions.</p>
+    pub fn remote_managed_browser_automation(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.remote_managed_browser_automation.as_ref()
+    }
+    /// <p>The ability to automate browser actions.</p>
+    pub fn browser_automation(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.browser_automation.as_ref()
+    }
+    /// <p>The ability to build and manage engrams.</p>
+    pub fn engram_builder(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.engram_builder.as_ref()
+    }
+    /// <p>The ability to create and access knowledge memory.</p>
+    pub fn knowledge_memory(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.knowledge_memory.as_ref()
+    }
+    /// <p>The ability to create and update brand kits.</p>
+    pub fn create_and_update_brand_kit(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.create_and_update_brand_kit.as_ref()
+    }
+    /// <p>The ability to execute code locally.</p>
+    pub fn code_execution(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.code_execution.as_ref()
+    }
+    /// <p>The ability to share flows.</p>
+    pub fn share_flows(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_flows.as_ref()
+    }
+    /// <p>The ability to share flows with all users in the namespace.</p>
+    pub fn share_flows_with_namespace(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_flows_with_namespace.as_ref()
+    }
+    /// <p>The ability to generate images.</p>
+    pub fn image_generation(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.image_generation.as_ref()
+    }
+    /// <p>The ability to manage tasks.</p>
+    pub fn task_management(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.task_management.as_ref()
+    }
+    /// <p>The ability to use desktop features.</p>
+    pub fn quick_desktop(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.quick_desktop.as_ref()
+    }
+    /// <p>The ability to receive chat notifications.</p>
+    pub fn chat_notifications(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.chat_notifications.as_ref()
+    }
+    /// <p>The ability to use skills.</p>
+    pub fn skill(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.skill.as_ref()
+    }
+    /// <p>The ability to share skills.</p>
+    pub fn share_skill(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_skill.as_ref()
+    }
+    /// <p>The ability to share skills with all users in the namespace.</p>
+    pub fn share_skill_with_namespace(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_skill_with_namespace.as_ref()
+    }
+    /// <p>The ability to use plugins.</p>
+    pub fn plugin(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.plugin.as_ref()
+    }
+    /// <p>The ability to share plugins.</p>
+    pub fn share_plugin(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.share_plugin.as_ref()
+    }
+    /// <p>The ability to use smart approvals.</p>
+    pub fn use_smart_approvals(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_smart_approvals.as_ref()
+    }
+    /// <p>The ability to use voice mode.</p>
+    pub fn use_voice_mode(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.use_voice_mode.as_ref()
+    }
+    /// <p>The ability to manage triggers.</p>
+    pub fn manage_triggers(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.manage_triggers.as_ref()
+    }
+    /// <p>The ability to use briefings.</p>
+    pub fn briefing(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.briefing.as_ref()
+    }
+    /// <p>The ability to use coding agents.</p>
+    pub fn acp_agents(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.acp_agents.as_ref()
+    }
+    /// <p>The ability to publish skills that are installed by default for other users.</p>
+    pub fn set_skill_default_install(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.set_skill_default_install.as_ref()
+    }
+    /// <p>The ability to publish skills that are installed by default for all users in the namespace.</p>
+    pub fn set_skill_default_install_for_namespace(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.set_skill_default_install_for_namespace.as_ref()
+    }
+    /// <p>The ability to publish chat agents that are installed by default for other users.</p>
+    pub fn set_chat_agent_default_install(&self) -> ::std::option::Option<&crate::types::CapabilityState> {
+        self.set_chat_agent_default_install.as_ref()
+    }
 }
 impl Capabilities {
     /// Creates a new builder-style object to manufacture [`Capabilities`](crate::types::Capabilities).
@@ -4364,6 +4850,62 @@ pub struct CapabilitiesBuilder {
     pub(crate) create_and_update_gong_action: ::std::option::Option<crate::types::CapabilityState>,
     pub(crate) share_gong_action: ::std::option::Option<crate::types::CapabilityState>,
     pub(crate) use_gong_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) amplitude_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_amplitude_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_amplitude_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_amplitude_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) amazon_selling_partner_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_amazon_selling_partner_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_amazon_selling_partner_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_amazon_selling_partner_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) docusign_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_docusign_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_docusign_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_docusign_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) epiq_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_epiq_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_epiq_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_epiq_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) informatica_catalog_discovery_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_informatica_catalog_discovery_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_informatica_catalog_discovery_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_informatica_catalog_discovery_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) informatica_data_explorer_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_informatica_data_explorer_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_informatica_data_explorer_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_informatica_data_explorer_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) net_documents_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_net_documents_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_net_documents_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_net_documents_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) verisk_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_verisk_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_verisk_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_verisk_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) harvey_legal_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_harvey_legal_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_harvey_legal_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_harvey_legal_ai_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) aws_events_central_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_aws_events_central_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_aws_events_central_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_aws_events_central_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) tableau_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_tableau_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_tableau_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_tableau_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) clio_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_clio_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_clio_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_clio_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) legora_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_legora_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_legora_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_legora_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) meta_ads_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_meta_ads_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_meta_ads_action: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_meta_ads_action: ::std::option::Option<crate::types::CapabilityState>,
     pub(crate) topic: ::std::option::Option<crate::types::CapabilityState>,
     pub(crate) edit_visual_with_q: ::std::option::Option<crate::types::CapabilityState>,
     pub(crate) build_calculated_field_with_q: ::std::option::Option<crate::types::CapabilityState>,
@@ -4570,6 +5112,31 @@ pub struct CapabilitiesBuilder {
     pub(crate) create_dynamo_db_data_source: ::std::option::Option<crate::types::CapabilityState>,
     pub(crate) update_dynamo_db_data_source: ::std::option::Option<crate::types::CapabilityState>,
     pub(crate) share_dynamo_db_data_source: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) remote_managed_browser_automation: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) browser_automation: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) engram_builder: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) knowledge_memory: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) create_and_update_brand_kit: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) code_execution: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_flows: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_flows_with_namespace: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) image_generation: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) task_management: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) quick_desktop: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) chat_notifications: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) skill: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_skill: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_skill_with_namespace: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) plugin: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) share_plugin: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_smart_approvals: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) use_voice_mode: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) manage_triggers: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) briefing: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) acp_agents: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) set_skill_default_install: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) set_skill_default_install_for_namespace: ::std::option::Option<crate::types::CapabilityState>,
+    pub(crate) set_chat_agent_default_install: ::std::option::Option<crate::types::CapabilityState>,
 }
 impl CapabilitiesBuilder {
     /// <p>The ability to export to CSV files from the UI.</p>
@@ -10536,6 +11103,790 @@ impl CapabilitiesBuilder {
     pub fn get_use_gong_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
         &self.use_gong_action
     }
+    /// <p>The ability to perform actions using Amplitude connectors.</p>
+    pub fn amplitude_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.amplitude_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Amplitude connectors.</p>
+    pub fn set_amplitude_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.amplitude_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Amplitude connectors.</p>
+    pub fn get_amplitude_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.amplitude_action
+    }
+    /// <p>The ability to create and update Amplitude actions.</p>
+    pub fn create_and_update_amplitude_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_amplitude_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Amplitude actions.</p>
+    pub fn set_create_and_update_amplitude_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_amplitude_action = input;
+        self
+    }
+    /// <p>The ability to create and update Amplitude actions.</p>
+    pub fn get_create_and_update_amplitude_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_amplitude_action
+    }
+    /// <p>The ability to share Amplitude actions.</p>
+    pub fn share_amplitude_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_amplitude_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Amplitude actions.</p>
+    pub fn set_share_amplitude_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_amplitude_action = input;
+        self
+    }
+    /// <p>The ability to share Amplitude actions.</p>
+    pub fn get_share_amplitude_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_amplitude_action
+    }
+    /// <p>The ability to use Amplitude actions.</p>
+    pub fn use_amplitude_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_amplitude_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Amplitude actions.</p>
+    pub fn set_use_amplitude_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_amplitude_action = input;
+        self
+    }
+    /// <p>The ability to use Amplitude actions.</p>
+    pub fn get_use_amplitude_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_amplitude_action
+    }
+    /// <p>The ability to perform actions using Amazon Selling Partner connectors.</p>
+    pub fn amazon_selling_partner_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.amazon_selling_partner_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Amazon Selling Partner connectors.</p>
+    pub fn set_amazon_selling_partner_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.amazon_selling_partner_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Amazon Selling Partner connectors.</p>
+    pub fn get_amazon_selling_partner_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.amazon_selling_partner_action
+    }
+    /// <p>The ability to create and update Amazon Selling Partner actions.</p>
+    pub fn create_and_update_amazon_selling_partner_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_amazon_selling_partner_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Amazon Selling Partner actions.</p>
+    pub fn set_create_and_update_amazon_selling_partner_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_amazon_selling_partner_action = input;
+        self
+    }
+    /// <p>The ability to create and update Amazon Selling Partner actions.</p>
+    pub fn get_create_and_update_amazon_selling_partner_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_amazon_selling_partner_action
+    }
+    /// <p>The ability to share Amazon Selling Partner actions.</p>
+    pub fn share_amazon_selling_partner_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_amazon_selling_partner_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Amazon Selling Partner actions.</p>
+    pub fn set_share_amazon_selling_partner_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_amazon_selling_partner_action = input;
+        self
+    }
+    /// <p>The ability to share Amazon Selling Partner actions.</p>
+    pub fn get_share_amazon_selling_partner_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_amazon_selling_partner_action
+    }
+    /// <p>The ability to use Amazon Selling Partner actions.</p>
+    pub fn use_amazon_selling_partner_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_amazon_selling_partner_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Amazon Selling Partner actions.</p>
+    pub fn set_use_amazon_selling_partner_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_amazon_selling_partner_action = input;
+        self
+    }
+    /// <p>The ability to use Amazon Selling Partner actions.</p>
+    pub fn get_use_amazon_selling_partner_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_amazon_selling_partner_action
+    }
+    /// <p>The ability to perform actions using Docusign connectors.</p>
+    pub fn docusign_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.docusign_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Docusign connectors.</p>
+    pub fn set_docusign_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.docusign_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Docusign connectors.</p>
+    pub fn get_docusign_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.docusign_action
+    }
+    /// <p>The ability to create and update Docusign actions.</p>
+    pub fn create_and_update_docusign_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_docusign_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Docusign actions.</p>
+    pub fn set_create_and_update_docusign_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_docusign_action = input;
+        self
+    }
+    /// <p>The ability to create and update Docusign actions.</p>
+    pub fn get_create_and_update_docusign_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_docusign_action
+    }
+    /// <p>The ability to share Docusign actions.</p>
+    pub fn share_docusign_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_docusign_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Docusign actions.</p>
+    pub fn set_share_docusign_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_docusign_action = input;
+        self
+    }
+    /// <p>The ability to share Docusign actions.</p>
+    pub fn get_share_docusign_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_docusign_action
+    }
+    /// <p>The ability to use Docusign actions.</p>
+    pub fn use_docusign_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_docusign_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Docusign actions.</p>
+    pub fn set_use_docusign_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_docusign_action = input;
+        self
+    }
+    /// <p>The ability to use Docusign actions.</p>
+    pub fn get_use_docusign_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_docusign_action
+    }
+    /// <p>The ability to perform actions using Epiq AI connectors.</p>
+    pub fn epiq_ai_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.epiq_ai_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Epiq AI connectors.</p>
+    pub fn set_epiq_ai_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.epiq_ai_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Epiq AI connectors.</p>
+    pub fn get_epiq_ai_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.epiq_ai_action
+    }
+    /// <p>The ability to create and update Epiq AI actions.</p>
+    pub fn create_and_update_epiq_ai_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_epiq_ai_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Epiq AI actions.</p>
+    pub fn set_create_and_update_epiq_ai_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_epiq_ai_action = input;
+        self
+    }
+    /// <p>The ability to create and update Epiq AI actions.</p>
+    pub fn get_create_and_update_epiq_ai_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_epiq_ai_action
+    }
+    /// <p>The ability to share Epiq AI actions.</p>
+    pub fn share_epiq_ai_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_epiq_ai_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Epiq AI actions.</p>
+    pub fn set_share_epiq_ai_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_epiq_ai_action = input;
+        self
+    }
+    /// <p>The ability to share Epiq AI actions.</p>
+    pub fn get_share_epiq_ai_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_epiq_ai_action
+    }
+    /// <p>The ability to use Epiq AI actions.</p>
+    pub fn use_epiq_ai_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_epiq_ai_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Epiq AI actions.</p>
+    pub fn set_use_epiq_ai_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_epiq_ai_action = input;
+        self
+    }
+    /// <p>The ability to use Epiq AI actions.</p>
+    pub fn get_use_epiq_ai_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_epiq_ai_action
+    }
+    /// <p>The ability to perform actions using Informatica Catalog Discovery connectors.</p>
+    pub fn informatica_catalog_discovery_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.informatica_catalog_discovery_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Informatica Catalog Discovery connectors.</p>
+    pub fn set_informatica_catalog_discovery_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.informatica_catalog_discovery_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Informatica Catalog Discovery connectors.</p>
+    pub fn get_informatica_catalog_discovery_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.informatica_catalog_discovery_action
+    }
+    /// <p>The ability to create and update Informatica Catalog Discovery actions.</p>
+    pub fn create_and_update_informatica_catalog_discovery_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_informatica_catalog_discovery_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Informatica Catalog Discovery actions.</p>
+    pub fn set_create_and_update_informatica_catalog_discovery_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_informatica_catalog_discovery_action = input;
+        self
+    }
+    /// <p>The ability to create and update Informatica Catalog Discovery actions.</p>
+    pub fn get_create_and_update_informatica_catalog_discovery_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_informatica_catalog_discovery_action
+    }
+    /// <p>The ability to share Informatica Catalog Discovery actions.</p>
+    pub fn share_informatica_catalog_discovery_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_informatica_catalog_discovery_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Informatica Catalog Discovery actions.</p>
+    pub fn set_share_informatica_catalog_discovery_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_informatica_catalog_discovery_action = input;
+        self
+    }
+    /// <p>The ability to share Informatica Catalog Discovery actions.</p>
+    pub fn get_share_informatica_catalog_discovery_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_informatica_catalog_discovery_action
+    }
+    /// <p>The ability to use Informatica Catalog Discovery actions.</p>
+    pub fn use_informatica_catalog_discovery_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_informatica_catalog_discovery_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Informatica Catalog Discovery actions.</p>
+    pub fn set_use_informatica_catalog_discovery_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_informatica_catalog_discovery_action = input;
+        self
+    }
+    /// <p>The ability to use Informatica Catalog Discovery actions.</p>
+    pub fn get_use_informatica_catalog_discovery_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_informatica_catalog_discovery_action
+    }
+    /// <p>The ability to perform actions using Informatica Data Exploration Agent connectors.</p>
+    pub fn informatica_data_explorer_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.informatica_data_explorer_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Informatica Data Exploration Agent connectors.</p>
+    pub fn set_informatica_data_explorer_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.informatica_data_explorer_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Informatica Data Exploration Agent connectors.</p>
+    pub fn get_informatica_data_explorer_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.informatica_data_explorer_action
+    }
+    /// <p>The ability to create and update Informatica Data Exploration Agent actions.</p>
+    pub fn create_and_update_informatica_data_explorer_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_informatica_data_explorer_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Informatica Data Exploration Agent actions.</p>
+    pub fn set_create_and_update_informatica_data_explorer_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_informatica_data_explorer_action = input;
+        self
+    }
+    /// <p>The ability to create and update Informatica Data Exploration Agent actions.</p>
+    pub fn get_create_and_update_informatica_data_explorer_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_informatica_data_explorer_action
+    }
+    /// <p>The ability to share Informatica Data Exploration Agent actions.</p>
+    pub fn share_informatica_data_explorer_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_informatica_data_explorer_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Informatica Data Exploration Agent actions.</p>
+    pub fn set_share_informatica_data_explorer_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_informatica_data_explorer_action = input;
+        self
+    }
+    /// <p>The ability to share Informatica Data Exploration Agent actions.</p>
+    pub fn get_share_informatica_data_explorer_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_informatica_data_explorer_action
+    }
+    /// <p>The ability to use Informatica Data Exploration Agent actions.</p>
+    pub fn use_informatica_data_explorer_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_informatica_data_explorer_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Informatica Data Exploration Agent actions.</p>
+    pub fn set_use_informatica_data_explorer_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_informatica_data_explorer_action = input;
+        self
+    }
+    /// <p>The ability to use Informatica Data Exploration Agent actions.</p>
+    pub fn get_use_informatica_data_explorer_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_informatica_data_explorer_action
+    }
+    /// <p>The ability to perform actions using NetDocuments connectors.</p>
+    pub fn net_documents_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.net_documents_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using NetDocuments connectors.</p>
+    pub fn set_net_documents_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.net_documents_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using NetDocuments connectors.</p>
+    pub fn get_net_documents_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.net_documents_action
+    }
+    /// <p>The ability to create and update NetDocuments actions.</p>
+    pub fn create_and_update_net_documents_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_net_documents_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update NetDocuments actions.</p>
+    pub fn set_create_and_update_net_documents_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_net_documents_action = input;
+        self
+    }
+    /// <p>The ability to create and update NetDocuments actions.</p>
+    pub fn get_create_and_update_net_documents_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_net_documents_action
+    }
+    /// <p>The ability to share NetDocuments actions.</p>
+    pub fn share_net_documents_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_net_documents_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share NetDocuments actions.</p>
+    pub fn set_share_net_documents_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_net_documents_action = input;
+        self
+    }
+    /// <p>The ability to share NetDocuments actions.</p>
+    pub fn get_share_net_documents_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_net_documents_action
+    }
+    /// <p>The ability to use NetDocuments actions.</p>
+    pub fn use_net_documents_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_net_documents_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use NetDocuments actions.</p>
+    pub fn set_use_net_documents_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_net_documents_action = input;
+        self
+    }
+    /// <p>The ability to use NetDocuments actions.</p>
+    pub fn get_use_net_documents_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_net_documents_action
+    }
+    /// <p>The ability to perform actions using Verisk Underwriting Intelligence connectors.</p>
+    pub fn verisk_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.verisk_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Verisk Underwriting Intelligence connectors.</p>
+    pub fn set_verisk_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.verisk_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Verisk Underwriting Intelligence connectors.</p>
+    pub fn get_verisk_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.verisk_action
+    }
+    /// <p>The ability to create and update Verisk Underwriting Intelligence actions.</p>
+    pub fn create_and_update_verisk_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_verisk_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Verisk Underwriting Intelligence actions.</p>
+    pub fn set_create_and_update_verisk_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_verisk_action = input;
+        self
+    }
+    /// <p>The ability to create and update Verisk Underwriting Intelligence actions.</p>
+    pub fn get_create_and_update_verisk_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_verisk_action
+    }
+    /// <p>The ability to share Verisk Underwriting Intelligence actions.</p>
+    pub fn share_verisk_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_verisk_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Verisk Underwriting Intelligence actions.</p>
+    pub fn set_share_verisk_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_verisk_action = input;
+        self
+    }
+    /// <p>The ability to share Verisk Underwriting Intelligence actions.</p>
+    pub fn get_share_verisk_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_verisk_action
+    }
+    /// <p>The ability to use Verisk Underwriting Intelligence actions.</p>
+    pub fn use_verisk_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_verisk_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Verisk Underwriting Intelligence actions.</p>
+    pub fn set_use_verisk_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_verisk_action = input;
+        self
+    }
+    /// <p>The ability to use Verisk Underwriting Intelligence actions.</p>
+    pub fn get_use_verisk_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_verisk_action
+    }
+    /// <p>The ability to perform actions using Harvey Legal AI connectors.</p>
+    pub fn harvey_legal_ai_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.harvey_legal_ai_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Harvey Legal AI connectors.</p>
+    pub fn set_harvey_legal_ai_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.harvey_legal_ai_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Harvey Legal AI connectors.</p>
+    pub fn get_harvey_legal_ai_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.harvey_legal_ai_action
+    }
+    /// <p>The ability to create and update Harvey Legal AI actions.</p>
+    pub fn create_and_update_harvey_legal_ai_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_harvey_legal_ai_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Harvey Legal AI actions.</p>
+    pub fn set_create_and_update_harvey_legal_ai_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_harvey_legal_ai_action = input;
+        self
+    }
+    /// <p>The ability to create and update Harvey Legal AI actions.</p>
+    pub fn get_create_and_update_harvey_legal_ai_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_harvey_legal_ai_action
+    }
+    /// <p>The ability to share Harvey Legal AI actions.</p>
+    pub fn share_harvey_legal_ai_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_harvey_legal_ai_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Harvey Legal AI actions.</p>
+    pub fn set_share_harvey_legal_ai_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_harvey_legal_ai_action = input;
+        self
+    }
+    /// <p>The ability to share Harvey Legal AI actions.</p>
+    pub fn get_share_harvey_legal_ai_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_harvey_legal_ai_action
+    }
+    /// <p>The ability to use Harvey Legal AI actions.</p>
+    pub fn use_harvey_legal_ai_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_harvey_legal_ai_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Harvey Legal AI actions.</p>
+    pub fn set_use_harvey_legal_ai_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_harvey_legal_ai_action = input;
+        self
+    }
+    /// <p>The ability to use Harvey Legal AI actions.</p>
+    pub fn get_use_harvey_legal_ai_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_harvey_legal_ai_action
+    }
+    /// <p>The ability to perform actions using AWS Events Central connectors.</p>
+    pub fn aws_events_central_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.aws_events_central_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using AWS Events Central connectors.</p>
+    pub fn set_aws_events_central_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.aws_events_central_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using AWS Events Central connectors.</p>
+    pub fn get_aws_events_central_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.aws_events_central_action
+    }
+    /// <p>The ability to create and update AWS Events Central actions.</p>
+    pub fn create_and_update_aws_events_central_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_aws_events_central_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update AWS Events Central actions.</p>
+    pub fn set_create_and_update_aws_events_central_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_aws_events_central_action = input;
+        self
+    }
+    /// <p>The ability to create and update AWS Events Central actions.</p>
+    pub fn get_create_and_update_aws_events_central_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_aws_events_central_action
+    }
+    /// <p>The ability to share AWS Events Central actions.</p>
+    pub fn share_aws_events_central_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_aws_events_central_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share AWS Events Central actions.</p>
+    pub fn set_share_aws_events_central_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_aws_events_central_action = input;
+        self
+    }
+    /// <p>The ability to share AWS Events Central actions.</p>
+    pub fn get_share_aws_events_central_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_aws_events_central_action
+    }
+    /// <p>The ability to use AWS Events Central actions.</p>
+    pub fn use_aws_events_central_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_aws_events_central_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use AWS Events Central actions.</p>
+    pub fn set_use_aws_events_central_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_aws_events_central_action = input;
+        self
+    }
+    /// <p>The ability to use AWS Events Central actions.</p>
+    pub fn get_use_aws_events_central_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_aws_events_central_action
+    }
+    /// <p>The ability to perform actions using Tableau connectors.</p>
+    pub fn tableau_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.tableau_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Tableau connectors.</p>
+    pub fn set_tableau_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.tableau_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Tableau connectors.</p>
+    pub fn get_tableau_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.tableau_action
+    }
+    /// <p>The ability to create and update Tableau actions.</p>
+    pub fn create_and_update_tableau_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_tableau_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Tableau actions.</p>
+    pub fn set_create_and_update_tableau_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_tableau_action = input;
+        self
+    }
+    /// <p>The ability to create and update Tableau actions.</p>
+    pub fn get_create_and_update_tableau_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_tableau_action
+    }
+    /// <p>The ability to share Tableau actions.</p>
+    pub fn share_tableau_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_tableau_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Tableau actions.</p>
+    pub fn set_share_tableau_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_tableau_action = input;
+        self
+    }
+    /// <p>The ability to share Tableau actions.</p>
+    pub fn get_share_tableau_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_tableau_action
+    }
+    /// <p>The ability to use Tableau actions.</p>
+    pub fn use_tableau_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_tableau_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Tableau actions.</p>
+    pub fn set_use_tableau_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_tableau_action = input;
+        self
+    }
+    /// <p>The ability to use Tableau actions.</p>
+    pub fn get_use_tableau_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_tableau_action
+    }
+    /// <p>The ability to perform actions using Clio connectors.</p>
+    pub fn clio_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.clio_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Clio connectors.</p>
+    pub fn set_clio_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.clio_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Clio connectors.</p>
+    pub fn get_clio_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.clio_action
+    }
+    /// <p>The ability to create and update Clio actions.</p>
+    pub fn create_and_update_clio_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_clio_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Clio actions.</p>
+    pub fn set_create_and_update_clio_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_clio_action = input;
+        self
+    }
+    /// <p>The ability to create and update Clio actions.</p>
+    pub fn get_create_and_update_clio_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_clio_action
+    }
+    /// <p>The ability to share Clio actions.</p>
+    pub fn share_clio_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_clio_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Clio actions.</p>
+    pub fn set_share_clio_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_clio_action = input;
+        self
+    }
+    /// <p>The ability to share Clio actions.</p>
+    pub fn get_share_clio_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_clio_action
+    }
+    /// <p>The ability to use Clio actions.</p>
+    pub fn use_clio_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_clio_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Clio actions.</p>
+    pub fn set_use_clio_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_clio_action = input;
+        self
+    }
+    /// <p>The ability to use Clio actions.</p>
+    pub fn get_use_clio_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_clio_action
+    }
+    /// <p>The ability to perform actions using Legora connectors.</p>
+    pub fn legora_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.legora_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Legora connectors.</p>
+    pub fn set_legora_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.legora_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Legora connectors.</p>
+    pub fn get_legora_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.legora_action
+    }
+    /// <p>The ability to create and update Legora actions.</p>
+    pub fn create_and_update_legora_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_legora_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Legora actions.</p>
+    pub fn set_create_and_update_legora_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_legora_action = input;
+        self
+    }
+    /// <p>The ability to create and update Legora actions.</p>
+    pub fn get_create_and_update_legora_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_legora_action
+    }
+    /// <p>The ability to share Legora actions.</p>
+    pub fn share_legora_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_legora_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Legora actions.</p>
+    pub fn set_share_legora_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_legora_action = input;
+        self
+    }
+    /// <p>The ability to share Legora actions.</p>
+    pub fn get_share_legora_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_legora_action
+    }
+    /// <p>The ability to use Legora actions.</p>
+    pub fn use_legora_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_legora_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Legora actions.</p>
+    pub fn set_use_legora_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_legora_action = input;
+        self
+    }
+    /// <p>The ability to use Legora actions.</p>
+    pub fn get_use_legora_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_legora_action
+    }
+    /// <p>The ability to perform actions using Meta Ads connectors.</p>
+    pub fn meta_ads_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.meta_ads_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to perform actions using Meta Ads connectors.</p>
+    pub fn set_meta_ads_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.meta_ads_action = input;
+        self
+    }
+    /// <p>The ability to perform actions using Meta Ads connectors.</p>
+    pub fn get_meta_ads_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.meta_ads_action
+    }
+    /// <p>The ability to create and update Meta Ads actions.</p>
+    pub fn create_and_update_meta_ads_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_meta_ads_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update Meta Ads actions.</p>
+    pub fn set_create_and_update_meta_ads_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_meta_ads_action = input;
+        self
+    }
+    /// <p>The ability to create and update Meta Ads actions.</p>
+    pub fn get_create_and_update_meta_ads_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_meta_ads_action
+    }
+    /// <p>The ability to share Meta Ads actions.</p>
+    pub fn share_meta_ads_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_meta_ads_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share Meta Ads actions.</p>
+    pub fn set_share_meta_ads_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_meta_ads_action = input;
+        self
+    }
+    /// <p>The ability to share Meta Ads actions.</p>
+    pub fn get_share_meta_ads_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_meta_ads_action
+    }
+    /// <p>The ability to use Meta Ads actions.</p>
+    pub fn use_meta_ads_action(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_meta_ads_action = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use Meta Ads actions.</p>
+    pub fn set_use_meta_ads_action(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_meta_ads_action = input;
+        self
+    }
+    /// <p>The ability to use Meta Ads actions.</p>
+    pub fn get_use_meta_ads_action(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_meta_ads_action
+    }
     /// <p>The ability to perform Topic-related actions.</p>
     pub fn topic(mut self, input: crate::types::CapabilityState) -> Self {
         self.topic = ::std::option::Option::Some(input);
@@ -13423,6 +14774,356 @@ impl CapabilitiesBuilder {
     pub fn get_share_dynamo_db_data_source(&self) -> &::std::option::Option<crate::types::CapabilityState> {
         &self.share_dynamo_db_data_source
     }
+    /// <p>The ability to automate remote managed browser actions.</p>
+    pub fn remote_managed_browser_automation(mut self, input: crate::types::CapabilityState) -> Self {
+        self.remote_managed_browser_automation = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to automate remote managed browser actions.</p>
+    pub fn set_remote_managed_browser_automation(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.remote_managed_browser_automation = input;
+        self
+    }
+    /// <p>The ability to automate remote managed browser actions.</p>
+    pub fn get_remote_managed_browser_automation(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.remote_managed_browser_automation
+    }
+    /// <p>The ability to automate browser actions.</p>
+    pub fn browser_automation(mut self, input: crate::types::CapabilityState) -> Self {
+        self.browser_automation = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to automate browser actions.</p>
+    pub fn set_browser_automation(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.browser_automation = input;
+        self
+    }
+    /// <p>The ability to automate browser actions.</p>
+    pub fn get_browser_automation(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.browser_automation
+    }
+    /// <p>The ability to build and manage engrams.</p>
+    pub fn engram_builder(mut self, input: crate::types::CapabilityState) -> Self {
+        self.engram_builder = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to build and manage engrams.</p>
+    pub fn set_engram_builder(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.engram_builder = input;
+        self
+    }
+    /// <p>The ability to build and manage engrams.</p>
+    pub fn get_engram_builder(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.engram_builder
+    }
+    /// <p>The ability to create and access knowledge memory.</p>
+    pub fn knowledge_memory(mut self, input: crate::types::CapabilityState) -> Self {
+        self.knowledge_memory = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and access knowledge memory.</p>
+    pub fn set_knowledge_memory(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.knowledge_memory = input;
+        self
+    }
+    /// <p>The ability to create and access knowledge memory.</p>
+    pub fn get_knowledge_memory(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.knowledge_memory
+    }
+    /// <p>The ability to create and update brand kits.</p>
+    pub fn create_and_update_brand_kit(mut self, input: crate::types::CapabilityState) -> Self {
+        self.create_and_update_brand_kit = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to create and update brand kits.</p>
+    pub fn set_create_and_update_brand_kit(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.create_and_update_brand_kit = input;
+        self
+    }
+    /// <p>The ability to create and update brand kits.</p>
+    pub fn get_create_and_update_brand_kit(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.create_and_update_brand_kit
+    }
+    /// <p>The ability to execute code locally.</p>
+    pub fn code_execution(mut self, input: crate::types::CapabilityState) -> Self {
+        self.code_execution = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to execute code locally.</p>
+    pub fn set_code_execution(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.code_execution = input;
+        self
+    }
+    /// <p>The ability to execute code locally.</p>
+    pub fn get_code_execution(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.code_execution
+    }
+    /// <p>The ability to share flows.</p>
+    pub fn share_flows(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_flows = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share flows.</p>
+    pub fn set_share_flows(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_flows = input;
+        self
+    }
+    /// <p>The ability to share flows.</p>
+    pub fn get_share_flows(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_flows
+    }
+    /// <p>The ability to share flows with all users in the namespace.</p>
+    pub fn share_flows_with_namespace(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_flows_with_namespace = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share flows with all users in the namespace.</p>
+    pub fn set_share_flows_with_namespace(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_flows_with_namespace = input;
+        self
+    }
+    /// <p>The ability to share flows with all users in the namespace.</p>
+    pub fn get_share_flows_with_namespace(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_flows_with_namespace
+    }
+    /// <p>The ability to generate images.</p>
+    pub fn image_generation(mut self, input: crate::types::CapabilityState) -> Self {
+        self.image_generation = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to generate images.</p>
+    pub fn set_image_generation(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.image_generation = input;
+        self
+    }
+    /// <p>The ability to generate images.</p>
+    pub fn get_image_generation(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.image_generation
+    }
+    /// <p>The ability to manage tasks.</p>
+    pub fn task_management(mut self, input: crate::types::CapabilityState) -> Self {
+        self.task_management = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to manage tasks.</p>
+    pub fn set_task_management(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.task_management = input;
+        self
+    }
+    /// <p>The ability to manage tasks.</p>
+    pub fn get_task_management(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.task_management
+    }
+    /// <p>The ability to use desktop features.</p>
+    pub fn quick_desktop(mut self, input: crate::types::CapabilityState) -> Self {
+        self.quick_desktop = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use desktop features.</p>
+    pub fn set_quick_desktop(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.quick_desktop = input;
+        self
+    }
+    /// <p>The ability to use desktop features.</p>
+    pub fn get_quick_desktop(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.quick_desktop
+    }
+    /// <p>The ability to receive chat notifications.</p>
+    pub fn chat_notifications(mut self, input: crate::types::CapabilityState) -> Self {
+        self.chat_notifications = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to receive chat notifications.</p>
+    pub fn set_chat_notifications(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.chat_notifications = input;
+        self
+    }
+    /// <p>The ability to receive chat notifications.</p>
+    pub fn get_chat_notifications(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.chat_notifications
+    }
+    /// <p>The ability to use skills.</p>
+    pub fn skill(mut self, input: crate::types::CapabilityState) -> Self {
+        self.skill = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use skills.</p>
+    pub fn set_skill(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.skill = input;
+        self
+    }
+    /// <p>The ability to use skills.</p>
+    pub fn get_skill(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.skill
+    }
+    /// <p>The ability to share skills.</p>
+    pub fn share_skill(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_skill = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share skills.</p>
+    pub fn set_share_skill(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_skill = input;
+        self
+    }
+    /// <p>The ability to share skills.</p>
+    pub fn get_share_skill(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_skill
+    }
+    /// <p>The ability to share skills with all users in the namespace.</p>
+    pub fn share_skill_with_namespace(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_skill_with_namespace = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share skills with all users in the namespace.</p>
+    pub fn set_share_skill_with_namespace(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_skill_with_namespace = input;
+        self
+    }
+    /// <p>The ability to share skills with all users in the namespace.</p>
+    pub fn get_share_skill_with_namespace(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_skill_with_namespace
+    }
+    /// <p>The ability to use plugins.</p>
+    pub fn plugin(mut self, input: crate::types::CapabilityState) -> Self {
+        self.plugin = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use plugins.</p>
+    pub fn set_plugin(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.plugin = input;
+        self
+    }
+    /// <p>The ability to use plugins.</p>
+    pub fn get_plugin(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.plugin
+    }
+    /// <p>The ability to share plugins.</p>
+    pub fn share_plugin(mut self, input: crate::types::CapabilityState) -> Self {
+        self.share_plugin = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to share plugins.</p>
+    pub fn set_share_plugin(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.share_plugin = input;
+        self
+    }
+    /// <p>The ability to share plugins.</p>
+    pub fn get_share_plugin(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.share_plugin
+    }
+    /// <p>The ability to use smart approvals.</p>
+    pub fn use_smart_approvals(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_smart_approvals = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use smart approvals.</p>
+    pub fn set_use_smart_approvals(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_smart_approvals = input;
+        self
+    }
+    /// <p>The ability to use smart approvals.</p>
+    pub fn get_use_smart_approvals(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_smart_approvals
+    }
+    /// <p>The ability to use voice mode.</p>
+    pub fn use_voice_mode(mut self, input: crate::types::CapabilityState) -> Self {
+        self.use_voice_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use voice mode.</p>
+    pub fn set_use_voice_mode(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.use_voice_mode = input;
+        self
+    }
+    /// <p>The ability to use voice mode.</p>
+    pub fn get_use_voice_mode(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.use_voice_mode
+    }
+    /// <p>The ability to manage triggers.</p>
+    pub fn manage_triggers(mut self, input: crate::types::CapabilityState) -> Self {
+        self.manage_triggers = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to manage triggers.</p>
+    pub fn set_manage_triggers(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.manage_triggers = input;
+        self
+    }
+    /// <p>The ability to manage triggers.</p>
+    pub fn get_manage_triggers(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.manage_triggers
+    }
+    /// <p>The ability to use briefings.</p>
+    pub fn briefing(mut self, input: crate::types::CapabilityState) -> Self {
+        self.briefing = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use briefings.</p>
+    pub fn set_briefing(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.briefing = input;
+        self
+    }
+    /// <p>The ability to use briefings.</p>
+    pub fn get_briefing(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.briefing
+    }
+    /// <p>The ability to use coding agents.</p>
+    pub fn acp_agents(mut self, input: crate::types::CapabilityState) -> Self {
+        self.acp_agents = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to use coding agents.</p>
+    pub fn set_acp_agents(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.acp_agents = input;
+        self
+    }
+    /// <p>The ability to use coding agents.</p>
+    pub fn get_acp_agents(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.acp_agents
+    }
+    /// <p>The ability to publish skills that are installed by default for other users.</p>
+    pub fn set_skill_default_install(mut self, input: crate::types::CapabilityState) -> Self {
+        self.set_skill_default_install = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to publish skills that are installed by default for other users.</p>
+    pub fn set_set_skill_default_install(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.set_skill_default_install = input;
+        self
+    }
+    /// <p>The ability to publish skills that are installed by default for other users.</p>
+    pub fn get_set_skill_default_install(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.set_skill_default_install
+    }
+    /// <p>The ability to publish skills that are installed by default for all users in the namespace.</p>
+    pub fn set_skill_default_install_for_namespace(mut self, input: crate::types::CapabilityState) -> Self {
+        self.set_skill_default_install_for_namespace = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to publish skills that are installed by default for all users in the namespace.</p>
+    pub fn set_set_skill_default_install_for_namespace(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.set_skill_default_install_for_namespace = input;
+        self
+    }
+    /// <p>The ability to publish skills that are installed by default for all users in the namespace.</p>
+    pub fn get_set_skill_default_install_for_namespace(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.set_skill_default_install_for_namespace
+    }
+    /// <p>The ability to publish chat agents that are installed by default for other users.</p>
+    pub fn set_chat_agent_default_install(mut self, input: crate::types::CapabilityState) -> Self {
+        self.set_chat_agent_default_install = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The ability to publish chat agents that are installed by default for other users.</p>
+    pub fn set_set_chat_agent_default_install(mut self, input: ::std::option::Option<crate::types::CapabilityState>) -> Self {
+        self.set_chat_agent_default_install = input;
+        self
+    }
+    /// <p>The ability to publish chat agents that are installed by default for other users.</p>
+    pub fn get_set_chat_agent_default_install(&self) -> &::std::option::Option<crate::types::CapabilityState> {
+        &self.set_chat_agent_default_install
+    }
     /// Consumes the builder and constructs a [`Capabilities`](crate::types::Capabilities).
     pub fn build(self) -> crate::types::Capabilities {
         crate::types::Capabilities {
@@ -13798,6 +15499,62 @@ impl CapabilitiesBuilder {
             create_and_update_gong_action: self.create_and_update_gong_action,
             share_gong_action: self.share_gong_action,
             use_gong_action: self.use_gong_action,
+            amplitude_action: self.amplitude_action,
+            create_and_update_amplitude_action: self.create_and_update_amplitude_action,
+            share_amplitude_action: self.share_amplitude_action,
+            use_amplitude_action: self.use_amplitude_action,
+            amazon_selling_partner_action: self.amazon_selling_partner_action,
+            create_and_update_amazon_selling_partner_action: self.create_and_update_amazon_selling_partner_action,
+            share_amazon_selling_partner_action: self.share_amazon_selling_partner_action,
+            use_amazon_selling_partner_action: self.use_amazon_selling_partner_action,
+            docusign_action: self.docusign_action,
+            create_and_update_docusign_action: self.create_and_update_docusign_action,
+            share_docusign_action: self.share_docusign_action,
+            use_docusign_action: self.use_docusign_action,
+            epiq_ai_action: self.epiq_ai_action,
+            create_and_update_epiq_ai_action: self.create_and_update_epiq_ai_action,
+            share_epiq_ai_action: self.share_epiq_ai_action,
+            use_epiq_ai_action: self.use_epiq_ai_action,
+            informatica_catalog_discovery_action: self.informatica_catalog_discovery_action,
+            create_and_update_informatica_catalog_discovery_action: self.create_and_update_informatica_catalog_discovery_action,
+            share_informatica_catalog_discovery_action: self.share_informatica_catalog_discovery_action,
+            use_informatica_catalog_discovery_action: self.use_informatica_catalog_discovery_action,
+            informatica_data_explorer_action: self.informatica_data_explorer_action,
+            create_and_update_informatica_data_explorer_action: self.create_and_update_informatica_data_explorer_action,
+            share_informatica_data_explorer_action: self.share_informatica_data_explorer_action,
+            use_informatica_data_explorer_action: self.use_informatica_data_explorer_action,
+            net_documents_action: self.net_documents_action,
+            create_and_update_net_documents_action: self.create_and_update_net_documents_action,
+            share_net_documents_action: self.share_net_documents_action,
+            use_net_documents_action: self.use_net_documents_action,
+            verisk_action: self.verisk_action,
+            create_and_update_verisk_action: self.create_and_update_verisk_action,
+            share_verisk_action: self.share_verisk_action,
+            use_verisk_action: self.use_verisk_action,
+            harvey_legal_ai_action: self.harvey_legal_ai_action,
+            create_and_update_harvey_legal_ai_action: self.create_and_update_harvey_legal_ai_action,
+            share_harvey_legal_ai_action: self.share_harvey_legal_ai_action,
+            use_harvey_legal_ai_action: self.use_harvey_legal_ai_action,
+            aws_events_central_action: self.aws_events_central_action,
+            create_and_update_aws_events_central_action: self.create_and_update_aws_events_central_action,
+            share_aws_events_central_action: self.share_aws_events_central_action,
+            use_aws_events_central_action: self.use_aws_events_central_action,
+            tableau_action: self.tableau_action,
+            create_and_update_tableau_action: self.create_and_update_tableau_action,
+            share_tableau_action: self.share_tableau_action,
+            use_tableau_action: self.use_tableau_action,
+            clio_action: self.clio_action,
+            create_and_update_clio_action: self.create_and_update_clio_action,
+            share_clio_action: self.share_clio_action,
+            use_clio_action: self.use_clio_action,
+            legora_action: self.legora_action,
+            create_and_update_legora_action: self.create_and_update_legora_action,
+            share_legora_action: self.share_legora_action,
+            use_legora_action: self.use_legora_action,
+            meta_ads_action: self.meta_ads_action,
+            create_and_update_meta_ads_action: self.create_and_update_meta_ads_action,
+            share_meta_ads_action: self.share_meta_ads_action,
+            use_meta_ads_action: self.use_meta_ads_action,
             topic: self.topic,
             edit_visual_with_q: self.edit_visual_with_q,
             build_calculated_field_with_q: self.build_calculated_field_with_q,
@@ -14004,6 +15761,31 @@ impl CapabilitiesBuilder {
             create_dynamo_db_data_source: self.create_dynamo_db_data_source,
             update_dynamo_db_data_source: self.update_dynamo_db_data_source,
             share_dynamo_db_data_source: self.share_dynamo_db_data_source,
+            remote_managed_browser_automation: self.remote_managed_browser_automation,
+            browser_automation: self.browser_automation,
+            engram_builder: self.engram_builder,
+            knowledge_memory: self.knowledge_memory,
+            create_and_update_brand_kit: self.create_and_update_brand_kit,
+            code_execution: self.code_execution,
+            share_flows: self.share_flows,
+            share_flows_with_namespace: self.share_flows_with_namespace,
+            image_generation: self.image_generation,
+            task_management: self.task_management,
+            quick_desktop: self.quick_desktop,
+            chat_notifications: self.chat_notifications,
+            skill: self.skill,
+            share_skill: self.share_skill,
+            share_skill_with_namespace: self.share_skill_with_namespace,
+            plugin: self.plugin,
+            share_plugin: self.share_plugin,
+            use_smart_approvals: self.use_smart_approvals,
+            use_voice_mode: self.use_voice_mode,
+            manage_triggers: self.manage_triggers,
+            briefing: self.briefing,
+            acp_agents: self.acp_agents,
+            set_skill_default_install: self.set_skill_default_install,
+            set_skill_default_install_for_namespace: self.set_skill_default_install_for_namespace,
+            set_chat_agent_default_install: self.set_chat_agent_default_install,
         }
     }
 }

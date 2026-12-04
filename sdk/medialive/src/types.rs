@@ -1223,6 +1223,8 @@ pub use crate::types::_dolby_vision81_settings::DolbyVision81Settings;
 
 pub use crate::types::_hlg2020_settings::Hlg2020Settings;
 
+pub use crate::types::_dolby_vision84_settings::DolbyVision84Settings;
+
 pub use crate::types::_audio_silence_failover_settings::AudioSilenceFailoverSettings;
 
 pub use crate::types::_input_loss_failover_settings::InputLossFailoverSettings;
@@ -1281,6 +1283,8 @@ pub use crate::types::_ab_watermarking_profile::AbWatermarkingProfile;
 
 pub use crate::types::_ab_watermarker_id_length::AbWatermarkerIdLength;
 
+pub use crate::types::_ab_watermarking_vmask_profile::AbWatermarkingVmaskProfile;
+
 pub use crate::types::_archive_container_settings::ArchiveContainerSettings;
 
 pub use crate::types::_hls_h265_packaging_type::HlsH265PackagingType;
@@ -1334,6 +1338,10 @@ pub use crate::types::_caption_rectangle::CaptionRectangle;
 pub use crate::types::_caption_synchronization_mode::CaptionSynchronizationMode;
 
 pub use crate::types::_scte35_segmentation_descriptor::Scte35SegmentationDescriptor;
+
+pub use crate::types::_ab_watermarking_frequency_mode::AbWatermarkingFrequencyMode;
+
+pub use crate::types::_ab_watermarking_vmask_preset::AbWatermarkingVmaskPreset;
 
 pub use crate::types::_m2ts_settings::M2tsSettings;
 
@@ -1463,7 +1471,13 @@ mod _ab_watermarker_id_length;
 
 mod _ab_watermarking_custom_profile;
 
+mod _ab_watermarking_frequency_mode;
+
 mod _ab_watermarking_profile;
+
+mod _ab_watermarking_vmask_preset;
+
+mod _ab_watermarking_vmask_profile;
 
 mod _ac3_attenuation_control;
 
@@ -1772,6 +1786,8 @@ mod _disabled_locking_settings;
 mod _dolby_e_program_selection;
 
 mod _dolby_vision81_settings;
+
+mod _dolby_vision84_settings;
 
 mod _dvb_dash_accessibility;
 

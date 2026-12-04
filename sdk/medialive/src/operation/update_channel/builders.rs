@@ -361,17 +361,17 @@ impl UpdateChannelFluentBuilder {
     pub fn get_special_router_settings(&self) -> &::std::option::Option<crate::types::SpecialRouterSettings> {
         self.inner.get_special_router_settings()
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
     pub fn jpeg_xs_input_specification(mut self, input: crate::types::JpegXsInputSpecification) -> Self {
         self.inner = self.inner.jpeg_xs_input_specification(input);
         self
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
     pub fn set_jpeg_xs_input_specification(mut self, input: ::std::option::Option<crate::types::JpegXsInputSpecification>) -> Self {
         self.inner = self.inner.set_jpeg_xs_input_specification(input);
         self
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
     pub fn get_jpeg_xs_input_specification(&self) -> &::std::option::Option<crate::types::JpegXsInputSpecification> {
         self.inner.get_jpeg_xs_input_specification()
     }

@@ -102,6 +102,17 @@ static CMAFINGESTABWATERMARKERIRDETOSETTINGS_MEMBER_WATERMARK_ID_LENGTH: ::aws_s
         7,
     )
     .with_json_name("watermarkIdLength");
+static CMAFINGESTABWATERMARKERIRDETOSETTINGS_MEMBER_VMASK_PROFILE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#CmafIngestAbWatermarkerIrdetoSettings$VmaskProfile",
+        "com.amazonaws.medialive",
+        "CmafIngestAbWatermarkerIrdetoSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "VmaskProfile",
+    8,
+)
+.with_json_name("vmaskProfile");
 static CMAFINGESTABWATERMARKERIRDETOSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medialive#CmafIngestAbWatermarkerIrdetoSettings",
@@ -118,6 +129,7 @@ static CMAFINGESTABWATERMARKERIRDETOSETTINGS_SCHEMA: ::aws_smithy_schema::Schema
         &CMAFINGESTABWATERMARKERIRDETOSETTINGS_MEMBER_POLY_PERIOD,
         &CMAFINGESTABWATERMARKERIRDETOSETTINGS_MEMBER_PROFILE,
         &CMAFINGESTABWATERMARKERIRDETOSETTINGS_MEMBER_WATERMARK_ID_LENGTH,
+        &CMAFINGESTABWATERMARKERIRDETOSETTINGS_MEMBER_VMASK_PROFILE,
     ],
 );
 impl crate::types::CmafIngestAbWatermarkerIrdetoSettings {
@@ -165,6 +177,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::CmafIngest
         }
         if let Some(ref val) = self.watermark_id_length {
             ser.write_string(&CMAFINGESTABWATERMARKERIRDETOSETTINGS_MEMBER_WATERMARK_ID_LENGTH, val.as_str())?;
+        }
+        if let Some(ref val) = self.vmask_profile {
+            ser.write_struct(&CMAFINGESTABWATERMARKERIRDETOSETTINGS_MEMBER_VMASK_PROFILE, val)?;
         }
         Ok(())
     }
@@ -244,6 +259,13 @@ impl crate::types::builders::CmafIngestAbWatermarkerIrdetoSettingsBuilder {
                         deser.read_null()?;
                     } else {
                         self.watermark_id_length = Some(crate::types::AbWatermarkerIdLength::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.vmask_profile = Some(crate::types::AbWatermarkingVmaskProfile::deserialize(deser)?);
                     }
                 }
                 _ => {}

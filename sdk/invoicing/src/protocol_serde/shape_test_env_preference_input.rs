@@ -21,5 +21,8 @@ pub fn ser_test_env_preference_input(
     if let Some(var_2) = &input.procurement_portal_instance_endpoint {
         object.key("ProcurementPortalInstanceEndpoint").string(var_2.as_str());
     }
+    if let Some(var_3) = &input.einvoice_delivery_email {
+        object.key("EinvoiceDeliveryEmail").string(var_3.as_str());
+    }
     Ok(())
 }

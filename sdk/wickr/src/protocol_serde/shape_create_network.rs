@@ -140,6 +140,24 @@ pub fn de_create_network_http_response(
     })
 }
 
+pub fn ser_create_network_headers(
+    input: &crate::operation::create_network::CreateNetworkInput,
+    mut builder: ::http_1x::request::Builder,
+) -> std::result::Result<::http_1x::request::Builder, ::aws_smithy_types::error::operation::BuildError> {
+    if let ::std::option::Option::Some(inner_1) = &input.client_token {
+        let formatted_2 = inner_1.as_str();
+        let header_value = formatted_2;
+        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+            ::aws_smithy_types::error::operation::BuildError::invalid_field(
+                "client_token",
+                format!("`{}` cannot be used as a header value: {}", &"*** Sensitive Data Redacted ***", err),
+            )
+        })?;
+        builder = builder.header("X-Client-Token", header_value);
+    }
+    Ok(builder)
+}
+
 pub fn ser_create_network_input(
     input: &crate::operation::create_network::CreateNetworkInput,
 ) -> ::std::result::Result<::aws_smithy_types::body::SdkBody, ::aws_smithy_types::error::operation::SerializationError> {

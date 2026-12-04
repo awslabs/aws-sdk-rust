@@ -431,6 +431,7 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | Nova Act Service | [aws-sdk-novaact](https://crates.io/crates/aws-sdk-novaact) ([docs](https://docs.rs/aws-sdk-novaact)) |
 | OpenSearch Service Serverless | [aws-sdk-opensearchserverless](https://crates.io/crates/aws-sdk-opensearchserverless) ([docs](https://docs.rs/aws-sdk-opensearchserverless)) |
 | Partner Central Account API | [aws-sdk-partnercentralaccount](https://crates.io/crates/aws-sdk-partnercentralaccount) ([docs](https://docs.rs/aws-sdk-partnercentralaccount)) |
+| Partner Central Analytics API | [aws-sdk-partnercentralanalytics](https://crates.io/crates/aws-sdk-partnercentralanalytics) ([docs](https://docs.rs/aws-sdk-partnercentralanalytics)) |
 | Partner Central Benefits API | [aws-sdk-partnercentralbenefits](https://crates.io/crates/aws-sdk-partnercentralbenefits) ([docs](https://docs.rs/aws-sdk-partnercentralbenefits)) |
 | Partner Central Channel API | [aws-sdk-partnercentralchannel](https://crates.io/crates/aws-sdk-partnercentralchannel) ([docs](https://docs.rs/aws-sdk-partnercentralchannel)) |
 | Partner Central Marketing API | [aws-sdk-partnercentralmarketing](https://crates.io/crates/aws-sdk-partnercentralmarketing) ([docs](https://docs.rs/aws-sdk-partnercentralmarketing)) |

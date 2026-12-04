@@ -5,21 +5,53 @@
 pub struct GetOidcInfoInput {
     /// <p>The ID of the Wickr network whose OIDC configuration will be retrieved.</p>
     pub network_id: ::std::option::Option<::std::string::String>,
-    /// <p>The OAuth client ID for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub client_id: ::std::option::Option<::std::string::String>,
-    /// <p>The authorization code for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub code: ::std::option::Option<::std::string::String>,
-    /// <p>The OAuth grant type for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub grant_type: ::std::option::Option<::std::string::String>,
-    /// <p>The redirect URI for the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub redirect_uri: ::std::option::Option<::std::string::String>,
-    /// <p>The URL for the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub url: ::std::option::Option<::std::string::String>,
-    /// <p>The OAuth client secret for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub client_secret: ::std::option::Option<::std::string::String>,
-    /// <p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub code_verifier: ::std::option::Option<::std::string::String>,
-    /// <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub certificate: ::std::option::Option<::std::string::String>,
 }
 impl GetOidcInfoInput {
@@ -27,35 +59,67 @@ impl GetOidcInfoInput {
     pub fn network_id(&self) -> ::std::option::Option<&str> {
         self.network_id.as_deref()
     }
-    /// <p>The OAuth client ID for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn client_id(&self) -> ::std::option::Option<&str> {
         self.client_id.as_deref()
     }
-    /// <p>The authorization code for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn code(&self) -> ::std::option::Option<&str> {
         self.code.as_deref()
     }
-    /// <p>The OAuth grant type for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn grant_type(&self) -> ::std::option::Option<&str> {
         self.grant_type.as_deref()
     }
-    /// <p>The redirect URI for the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn redirect_uri(&self) -> ::std::option::Option<&str> {
         self.redirect_uri.as_deref()
     }
-    /// <p>The URL for the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn url(&self) -> ::std::option::Option<&str> {
         self.url.as_deref()
     }
-    /// <p>The OAuth client secret for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn client_secret(&self) -> ::std::option::Option<&str> {
         self.client_secret.as_deref()
     }
-    /// <p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn code_verifier(&self) -> ::std::option::Option<&str> {
         self.code_verifier.as_deref()
     }
-    /// <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn certificate(&self) -> ::std::option::Option<&str> {
         self.certificate.as_deref()
     }
@@ -112,115 +176,211 @@ impl GetOidcInfoInputBuilder {
     pub fn get_network_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.network_id
     }
-    /// <p>The OAuth client ID for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn client_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The OAuth client ID for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_client_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.client_id = input;
         self
     }
-    /// <p>The OAuth client ID for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client ID for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_client_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_id
     }
-    /// <p>The authorization code for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn code(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.code = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The authorization code for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_code(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.code = input;
         self
     }
-    /// <p>The authorization code for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The authorization code for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_code(&self) -> &::std::option::Option<::std::string::String> {
         &self.code
     }
-    /// <p>The OAuth grant type for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn grant_type(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.grant_type = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The OAuth grant type for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_grant_type(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.grant_type = input;
         self
     }
-    /// <p>The OAuth grant type for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth grant type for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_grant_type(&self) -> &::std::option::Option<::std::string::String> {
         &self.grant_type
     }
-    /// <p>The redirect URI for the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn redirect_uri(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.redirect_uri = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The redirect URI for the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_redirect_uri(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.redirect_uri = input;
         self
     }
-    /// <p>The redirect URI for the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The redirect URI for the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_redirect_uri(&self) -> &::std::option::Option<::std::string::String> {
         &self.redirect_uri
     }
-    /// <p>The URL for the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn url(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.url = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The URL for the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_url(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.url = input;
         self
     }
-    /// <p>The URL for the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The URL for the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_url(&self) -> &::std::option::Option<::std::string::String> {
         &self.url
     }
-    /// <p>The OAuth client secret for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn client_secret(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_secret = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The OAuth client secret for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_client_secret(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.client_secret = input;
         self
     }
-    /// <p>The OAuth client secret for retrieving access tokens (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The OAuth client secret for retrieving access tokens (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_client_secret(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_secret
     }
-    /// <p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn code_verifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.code_verifier = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_code_verifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.code_verifier = input;
         self
     }
-    /// <p>The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_code_verifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.code_verifier
     }
-    /// <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn certificate(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.certificate = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_certificate(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.certificate = input;
         self
     }
-    /// <p>The CA certificate for secure communication with the OIDC provider (optional).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through <code>GetOidcInfo</code> query parameters. The CA certificate for secure communication with the OIDC provider (optional).</p>
+    #[deprecated(
+        note = "Do not send OIDC token exchange data through GetOidcInfo query parameters. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_certificate(&self) -> &::std::option::Option<::std::string::String> {
         &self.certificate
     }

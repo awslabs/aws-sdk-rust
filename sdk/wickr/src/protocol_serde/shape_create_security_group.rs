@@ -156,7 +156,7 @@ pub fn ser_create_security_group_headers(
         let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "client_token",
-                format!("`{}` cannot be used as a header value: {}", &header_value, err),
+                format!("`{}` cannot be used as a header value: {}", &"*** Sensitive Data Redacted ***", err),
             )
         })?;
         builder = builder.header("X-Client-Token", header_value);

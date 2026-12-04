@@ -21,6 +21,8 @@ pub struct GetNetworkOutput {
     pub migration_state: ::std::option::Option<i32>,
     /// <p>The ARN of the Amazon Web Services KMS customer managed key used for encrypting sensitive data in the network.</p>
     pub encryption_key_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The tag key-value pairs associated with the network.</p>
+    pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
 impl GetNetworkOutput {
@@ -64,6 +66,10 @@ impl GetNetworkOutput {
     pub fn encryption_key_arn(&self) -> ::std::option::Option<&str> {
         self.encryption_key_arn.as_deref()
     }
+    /// <p>The tag key-value pairs associated with the network.</p>
+    pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        self.tags.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetNetworkOutput {
     fn request_id(&self) -> Option<&str> {
@@ -90,6 +96,7 @@ pub struct GetNetworkOutputBuilder {
     pub(crate) free_trial_expiration: ::std::option::Option<::std::string::String>,
     pub(crate) migration_state: ::std::option::Option<i32>,
     pub(crate) encryption_key_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
 impl GetNetworkOutputBuilder {
@@ -224,6 +231,26 @@ impl GetNetworkOutputBuilder {
     pub fn get_encryption_key_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.encryption_key_arn
     }
+    /// Adds a key-value pair to `tags`.
+    ///
+    /// To override the contents of this collection use [`set_tags`](Self::set_tags).
+    ///
+    /// <p>The tag key-value pairs associated with the network.</p>
+    pub fn tags(mut self, k: impl ::std::convert::Into<::std::string::String>, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut hash_map = self.tags.unwrap_or_default();
+        hash_map.insert(k.into(), v.into());
+        self.tags = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>The tag key-value pairs associated with the network.</p>
+    pub fn set_tags(mut self, input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>) -> Self {
+        self.tags = input;
+        self
+    }
+    /// <p>The tag key-value pairs associated with the network.</p>
+    pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
+        &self.tags
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -276,6 +303,7 @@ impl GetNetworkOutputBuilder {
             free_trial_expiration: self.free_trial_expiration,
             migration_state: self.migration_state,
             encryption_key_arn: self.encryption_key_arn,
+            tags: self.tags,
             _request_id: self._request_id,
         })
     }

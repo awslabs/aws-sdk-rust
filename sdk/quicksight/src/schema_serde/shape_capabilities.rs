@@ -3725,11 +3725,575 @@ static CAPABILITIES_MEMBER_USE_GONG_ACTION: ::aws_smithy_schema::Schema<'static>
     "UseGongAction",
     371,
 );
+static CAPABILITIES_MEMBER_AMPLITUDE_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$AmplitudeAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "AmplitudeAction",
+    372,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AMPLITUDE_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateAmplitudeAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateAmplitudeAction",
+    373,
+);
+static CAPABILITIES_MEMBER_SHARE_AMPLITUDE_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareAmplitudeAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareAmplitudeAction",
+    374,
+);
+static CAPABILITIES_MEMBER_USE_AMPLITUDE_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseAmplitudeAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseAmplitudeAction",
+    375,
+);
+static CAPABILITIES_MEMBER_AMAZON_SELLING_PARTNER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$AmazonSellingPartnerAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "AmazonSellingPartnerAction",
+    376,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AMAZON_SELLING_PARTNER_ACTION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.quicksight#Capabilities$CreateAndUpdateAmazonSellingPartnerAction",
+            "com.amazonaws.quicksight",
+            "Capabilities",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "CreateAndUpdateAmazonSellingPartnerAction",
+        377,
+    );
+static CAPABILITIES_MEMBER_SHARE_AMAZON_SELLING_PARTNER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareAmazonSellingPartnerAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareAmazonSellingPartnerAction",
+    378,
+);
+static CAPABILITIES_MEMBER_USE_AMAZON_SELLING_PARTNER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseAmazonSellingPartnerAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseAmazonSellingPartnerAction",
+    379,
+);
+static CAPABILITIES_MEMBER_DOCUSIGN_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$DocusignAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "DocusignAction",
+    380,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_DOCUSIGN_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateDocusignAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateDocusignAction",
+    381,
+);
+static CAPABILITIES_MEMBER_SHARE_DOCUSIGN_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareDocusignAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareDocusignAction",
+    382,
+);
+static CAPABILITIES_MEMBER_USE_DOCUSIGN_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseDocusignAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseDocusignAction",
+    383,
+);
+static CAPABILITIES_MEMBER_EPIQ_AI_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$EpiqAIAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "EpiqAIAction",
+    384,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_EPIQ_AI_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateEpiqAIAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateEpiqAIAction",
+    385,
+);
+static CAPABILITIES_MEMBER_SHARE_EPIQ_AI_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareEpiqAIAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareEpiqAIAction",
+    386,
+);
+static CAPABILITIES_MEMBER_USE_EPIQ_AI_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseEpiqAIAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseEpiqAIAction",
+    387,
+);
+static CAPABILITIES_MEMBER_INFORMATICA_CATALOG_DISCOVERY_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$InformaticaCatalogDiscoveryAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "InformaticaCatalogDiscoveryAction",
+    388,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_INFORMATICA_CATALOG_DISCOVERY_ACTION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.quicksight#Capabilities$CreateAndUpdateInformaticaCatalogDiscoveryAction",
+            "com.amazonaws.quicksight",
+            "Capabilities",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "CreateAndUpdateInformaticaCatalogDiscoveryAction",
+        389,
+    );
+static CAPABILITIES_MEMBER_SHARE_INFORMATICA_CATALOG_DISCOVERY_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareInformaticaCatalogDiscoveryAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareInformaticaCatalogDiscoveryAction",
+    390,
+);
+static CAPABILITIES_MEMBER_USE_INFORMATICA_CATALOG_DISCOVERY_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseInformaticaCatalogDiscoveryAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseInformaticaCatalogDiscoveryAction",
+    391,
+);
+static CAPABILITIES_MEMBER_INFORMATICA_DATA_EXPLORER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$InformaticaDataExplorerAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "InformaticaDataExplorerAction",
+    392,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_INFORMATICA_DATA_EXPLORER_ACTION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.quicksight#Capabilities$CreateAndUpdateInformaticaDataExplorerAction",
+            "com.amazonaws.quicksight",
+            "Capabilities",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "CreateAndUpdateInformaticaDataExplorerAction",
+        393,
+    );
+static CAPABILITIES_MEMBER_SHARE_INFORMATICA_DATA_EXPLORER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareInformaticaDataExplorerAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareInformaticaDataExplorerAction",
+    394,
+);
+static CAPABILITIES_MEMBER_USE_INFORMATICA_DATA_EXPLORER_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseInformaticaDataExplorerAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseInformaticaDataExplorerAction",
+    395,
+);
+static CAPABILITIES_MEMBER_NET_DOCUMENTS_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$NetDocumentsAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "NetDocumentsAction",
+    396,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_NET_DOCUMENTS_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateNetDocumentsAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateNetDocumentsAction",
+    397,
+);
+static CAPABILITIES_MEMBER_SHARE_NET_DOCUMENTS_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareNetDocumentsAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareNetDocumentsAction",
+    398,
+);
+static CAPABILITIES_MEMBER_USE_NET_DOCUMENTS_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseNetDocumentsAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseNetDocumentsAction",
+    399,
+);
+static CAPABILITIES_MEMBER_VERISK_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$VeriskAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "VeriskAction",
+    400,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_VERISK_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateVeriskAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateVeriskAction",
+    401,
+);
+static CAPABILITIES_MEMBER_SHARE_VERISK_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareVeriskAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareVeriskAction",
+    402,
+);
+static CAPABILITIES_MEMBER_USE_VERISK_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseVeriskAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseVeriskAction",
+    403,
+);
+static CAPABILITIES_MEMBER_HARVEY_LEGAL_AI_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$HarveyLegalAIAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "HarveyLegalAIAction",
+    404,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_HARVEY_LEGAL_AI_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateHarveyLegalAIAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateHarveyLegalAIAction",
+    405,
+);
+static CAPABILITIES_MEMBER_SHARE_HARVEY_LEGAL_AI_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareHarveyLegalAIAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareHarveyLegalAIAction",
+    406,
+);
+static CAPABILITIES_MEMBER_USE_HARVEY_LEGAL_AI_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseHarveyLegalAIAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseHarveyLegalAIAction",
+    407,
+);
+static CAPABILITIES_MEMBER_AWS_EVENTS_CENTRAL_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$AWSEventsCentralAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "AWSEventsCentralAction",
+    408,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AWS_EVENTS_CENTRAL_ACTION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.quicksight#Capabilities$CreateAndUpdateAWSEventsCentralAction",
+            "com.amazonaws.quicksight",
+            "Capabilities",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "CreateAndUpdateAWSEventsCentralAction",
+        409,
+    );
+static CAPABILITIES_MEMBER_SHARE_AWS_EVENTS_CENTRAL_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareAWSEventsCentralAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareAWSEventsCentralAction",
+    410,
+);
+static CAPABILITIES_MEMBER_USE_AWS_EVENTS_CENTRAL_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseAWSEventsCentralAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseAWSEventsCentralAction",
+    411,
+);
+static CAPABILITIES_MEMBER_TABLEAU_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$TableauAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "TableauAction",
+    412,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_TABLEAU_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateTableauAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateTableauAction",
+    413,
+);
+static CAPABILITIES_MEMBER_SHARE_TABLEAU_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareTableauAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareTableauAction",
+    414,
+);
+static CAPABILITIES_MEMBER_USE_TABLEAU_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseTableauAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseTableauAction",
+    415,
+);
+static CAPABILITIES_MEMBER_CLIO_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ClioAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ClioAction",
+    416,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_CLIO_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateClioAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateClioAction",
+    417,
+);
+static CAPABILITIES_MEMBER_SHARE_CLIO_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareClioAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareClioAction",
+    418,
+);
+static CAPABILITIES_MEMBER_USE_CLIO_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseClioAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseClioAction",
+    419,
+);
+static CAPABILITIES_MEMBER_LEGORA_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$LegoraAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "LegoraAction",
+    420,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_LEGORA_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateLegoraAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateLegoraAction",
+    421,
+);
+static CAPABILITIES_MEMBER_SHARE_LEGORA_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareLegoraAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareLegoraAction",
+    422,
+);
+static CAPABILITIES_MEMBER_USE_LEGORA_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseLegoraAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseLegoraAction",
+    423,
+);
+static CAPABILITIES_MEMBER_META_ADS_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$MetaAdsAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "MetaAdsAction",
+    424,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_META_ADS_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateMetaAdsAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateMetaAdsAction",
+    425,
+);
+static CAPABILITIES_MEMBER_SHARE_META_ADS_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareMetaAdsAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareMetaAdsAction",
+    426,
+);
+static CAPABILITIES_MEMBER_USE_META_ADS_ACTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseMetaAdsAction",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseMetaAdsAction",
+    427,
+);
 static CAPABILITIES_MEMBER_TOPIC: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Capabilities$Topic", "com.amazonaws.quicksight", "Capabilities"),
     ::aws_smithy_schema::ShapeType::String,
     "Topic",
-    372,
+    428,
 );
 static CAPABILITIES_MEMBER_EDIT_VISUAL_WITH_Q: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3739,7 +4303,7 @@ static CAPABILITIES_MEMBER_EDIT_VISUAL_WITH_Q: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "EditVisualWithQ",
-    373,
+    429,
 );
 static CAPABILITIES_MEMBER_BUILD_CALCULATED_FIELD_WITH_Q: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3749,7 +4313,7 @@ static CAPABILITIES_MEMBER_BUILD_CALCULATED_FIELD_WITH_Q: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "BuildCalculatedFieldWithQ",
-    374,
+    430,
 );
 static CAPABILITIES_MEMBER_CREATE_DASHBOARD_EXECUTIVE_SUMMARY_WITH_Q: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3759,13 +4323,13 @@ static CAPABILITIES_MEMBER_CREATE_DASHBOARD_EXECUTIVE_SUMMARY_WITH_Q: ::aws_smit
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateDashboardExecutiveSummaryWithQ",
-    375,
+    431,
 );
 static CAPABILITIES_MEMBER_SPACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Capabilities$Space", "com.amazonaws.quicksight", "Capabilities"),
     ::aws_smithy_schema::ShapeType::String,
     "Space",
-    376,
+    432,
 );
 static CAPABILITIES_MEMBER_CREATE_SPACES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3775,7 +4339,7 @@ static CAPABILITIES_MEMBER_CREATE_SPACES: ::aws_smithy_schema::Schema<'static> =
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateSpaces",
-    377,
+    433,
 );
 static CAPABILITIES_MEMBER_SHARE_SPACES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3785,7 +4349,7 @@ static CAPABILITIES_MEMBER_SHARE_SPACES: ::aws_smithy_schema::Schema<'static> = 
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareSpaces",
-    378,
+    434,
 );
 static CAPABILITIES_MEMBER_CHAT_AGENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3795,7 +4359,7 @@ static CAPABILITIES_MEMBER_CHAT_AGENT: ::aws_smithy_schema::Schema<'static> = ::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ChatAgent",
-    379,
+    435,
 );
 static CAPABILITIES_MEMBER_CREATE_CHAT_AGENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3805,7 +4369,7 @@ static CAPABILITIES_MEMBER_CREATE_CHAT_AGENTS: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateChatAgents",
-    380,
+    436,
 );
 static CAPABILITIES_MEMBER_SHARE_CHAT_AGENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3815,7 +4379,7 @@ static CAPABILITIES_MEMBER_SHARE_CHAT_AGENTS: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareChatAgents",
-    381,
+    437,
 );
 static CAPABILITIES_MEMBER_RESEARCH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3825,7 +4389,7 @@ static CAPABILITIES_MEMBER_RESEARCH: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Research",
-    382,
+    438,
 );
 static CAPABILITIES_MEMBER_SELF_UPGRADE_USER_ROLE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3835,7 +4399,7 @@ static CAPABILITIES_MEMBER_SELF_UPGRADE_USER_ROLE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SelfUpgradeUserRole",
-    383,
+    439,
 );
 static CAPABILITIES_MEMBER_EXTENSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3845,7 +4409,7 @@ static CAPABILITIES_MEMBER_EXTENSION: ::aws_smithy_schema::Schema<'static> = ::a
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Extension",
-    384,
+    440,
 );
 static CAPABILITIES_MEMBER_USE_BROWSER_EXTENSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3855,7 +4419,7 @@ static CAPABILITIES_MEMBER_USE_BROWSER_EXTENSION: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UseBrowserExtension",
-    385,
+    441,
 );
 static CAPABILITIES_MEMBER_USE_WORD_ADD_IN_EXTENSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3865,7 +4429,7 @@ static CAPABILITIES_MEMBER_USE_WORD_ADD_IN_EXTENSION: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UseWordAddInExtension",
-    386,
+    442,
 );
 static CAPABILITIES_MEMBER_USE_OUTLOOK_ADD_IN_EXTENSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3875,7 +4439,7 @@ static CAPABILITIES_MEMBER_USE_OUTLOOK_ADD_IN_EXTENSION: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UseOutlookAddInExtension",
-    387,
+    443,
 );
 static CAPABILITIES_MEMBER_USE_EXCEL_ADD_IN_EXTENSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3885,7 +4449,7 @@ static CAPABILITIES_MEMBER_USE_EXCEL_ADD_IN_EXTENSION: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UseExcelAddInExtension",
-    388,
+    444,
 );
 static CAPABILITIES_MEMBER_USE_POWERPOINT_ADD_IN_EXTENSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3895,7 +4459,7 @@ static CAPABILITIES_MEMBER_USE_POWERPOINT_ADD_IN_EXTENSION: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UsePowerpointAddInExtension",
-    389,
+    445,
 );
 static CAPABILITIES_MEMBER_MANAGE_SHARED_FOLDERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3905,7 +4469,7 @@ static CAPABILITIES_MEMBER_MANAGE_SHARED_FOLDERS: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ManageSharedFolders",
-    390,
+    446,
 );
 static CAPABILITIES_MEMBER_GENERATE_ANALYSES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3915,13 +4479,13 @@ static CAPABILITIES_MEMBER_GENERATE_ANALYSES: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "GenerateAnalyses",
-    391,
+    447,
 );
 static CAPABILITIES_MEMBER_STORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Capabilities$Story", "com.amazonaws.quicksight", "Capabilities"),
     ::aws_smithy_schema::ShapeType::String,
     "Story",
-    392,
+    448,
 );
 static CAPABILITIES_MEMBER_SCENARIO: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3931,7 +4495,7 @@ static CAPABILITIES_MEMBER_SCENARIO: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Scenario",
-    393,
+    449,
 );
 static CAPABILITIES_MEMBER_TRIGGER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3941,7 +4505,7 @@ static CAPABILITIES_MEMBER_TRIGGER: ::aws_smithy_schema::Schema<'static> = ::aws
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Trigger",
-    394,
+    450,
 );
 static CAPABILITIES_MEMBER_SCHEDULE_TRIGGER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3951,7 +4515,7 @@ static CAPABILITIES_MEMBER_SCHEDULE_TRIGGER: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ScheduleTrigger",
-    395,
+    451,
 );
 static CAPABILITIES_MEMBER_INBOUND_EMAIL_TRIGGER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3961,7 +4525,7 @@ static CAPABILITIES_MEMBER_INBOUND_EMAIL_TRIGGER: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "InboundEmailTrigger",
-    396,
+    452,
 );
 static CAPABILITIES_MEMBER_QUICK_EVENT_TRIGGER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3971,7 +4535,7 @@ static CAPABILITIES_MEMBER_QUICK_EVENT_TRIGGER: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "QuickEventTrigger",
-    397,
+    453,
 );
 static CAPABILITIES_MEMBER_FILE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3981,7 +4545,7 @@ static CAPABILITIES_MEMBER_FILE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::String,
     "FileDataSource",
-    398,
+    454,
 );
 static CAPABILITIES_MEMBER_CREATE_FILE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -3991,7 +4555,7 @@ static CAPABILITIES_MEMBER_CREATE_FILE_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateFileDataSource",
-    399,
+    455,
 );
 static CAPABILITIES_MEMBER_UPDATE_FILE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4001,7 +4565,7 @@ static CAPABILITIES_MEMBER_UPDATE_FILE_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateFileDataSource",
-    400,
+    456,
 );
 static CAPABILITIES_MEMBER_SHARE_FILE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4011,7 +4575,7 @@ static CAPABILITIES_MEMBER_SHARE_FILE_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareFileDataSource",
-    401,
+    457,
 );
 static CAPABILITIES_MEMBER_S3_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4021,7 +4585,7 @@ static CAPABILITIES_MEMBER_S3_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> 
     ),
     ::aws_smithy_schema::ShapeType::String,
     "S3DataSource",
-    402,
+    458,
 );
 static CAPABILITIES_MEMBER_CREATE_S3_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4031,7 +4595,7 @@ static CAPABILITIES_MEMBER_CREATE_S3_DATA_SOURCE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateS3DataSource",
-    403,
+    459,
 );
 static CAPABILITIES_MEMBER_UPDATE_S3_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4041,7 +4605,7 @@ static CAPABILITIES_MEMBER_UPDATE_S3_DATA_SOURCE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateS3DataSource",
-    404,
+    460,
 );
 static CAPABILITIES_MEMBER_SHARE_S3_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4051,7 +4615,7 @@ static CAPABILITIES_MEMBER_SHARE_S3_DATA_SOURCE: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareS3DataSource",
-    405,
+    461,
 );
 static CAPABILITIES_MEMBER_S3_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4061,7 +4625,7 @@ static CAPABILITIES_MEMBER_S3_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "S3AnalyticsDataSource",
-    406,
+    462,
 );
 static CAPABILITIES_MEMBER_CREATE_S3_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4071,7 +4635,7 @@ static CAPABILITIES_MEMBER_CREATE_S3_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateS3AnalyticsDataSource",
-    407,
+    463,
 );
 static CAPABILITIES_MEMBER_UPDATE_S3_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4081,7 +4645,7 @@ static CAPABILITIES_MEMBER_UPDATE_S3_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateS3AnalyticsDataSource",
-    408,
+    464,
 );
 static CAPABILITIES_MEMBER_SHARE_S3_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4091,7 +4655,7 @@ static CAPABILITIES_MEMBER_SHARE_S3_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareS3AnalyticsDataSource",
-    409,
+    465,
 );
 static CAPABILITIES_MEMBER_S3_TABLES_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4101,7 +4665,7 @@ static CAPABILITIES_MEMBER_S3_TABLES_DATA_SOURCE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "S3TablesDataSource",
-    410,
+    466,
 );
 static CAPABILITIES_MEMBER_CREATE_S3_TABLES_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4111,7 +4675,7 @@ static CAPABILITIES_MEMBER_CREATE_S3_TABLES_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateS3TablesDataSource",
-    411,
+    467,
 );
 static CAPABILITIES_MEMBER_UPDATE_S3_TABLES_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4121,7 +4685,7 @@ static CAPABILITIES_MEMBER_UPDATE_S3_TABLES_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateS3TablesDataSource",
-    412,
+    468,
 );
 static CAPABILITIES_MEMBER_SHARE_S3_TABLES_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4131,7 +4695,7 @@ static CAPABILITIES_MEMBER_SHARE_S3_TABLES_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareS3TablesDataSource",
-    413,
+    469,
 );
 static CAPABILITIES_MEMBER_ATHENA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4141,7 +4705,7 @@ static CAPABILITIES_MEMBER_ATHENA_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "AthenaDataSource",
-    414,
+    470,
 );
 static CAPABILITIES_MEMBER_CREATE_ATHENA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4151,7 +4715,7 @@ static CAPABILITIES_MEMBER_CREATE_ATHENA_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateAthenaDataSource",
-    415,
+    471,
 );
 static CAPABILITIES_MEMBER_UPDATE_ATHENA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4161,7 +4725,7 @@ static CAPABILITIES_MEMBER_UPDATE_ATHENA_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateAthenaDataSource",
-    416,
+    472,
 );
 static CAPABILITIES_MEMBER_SHARE_ATHENA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4171,7 +4735,7 @@ static CAPABILITIES_MEMBER_SHARE_ATHENA_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareAthenaDataSource",
-    417,
+    473,
 );
 static CAPABILITIES_MEMBER_RDS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4181,7 +4745,7 @@ static CAPABILITIES_MEMBER_RDS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::String,
     "RdsDataSource",
-    418,
+    474,
 );
 static CAPABILITIES_MEMBER_CREATE_RDS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4191,7 +4755,7 @@ static CAPABILITIES_MEMBER_CREATE_RDS_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateRdsDataSource",
-    419,
+    475,
 );
 static CAPABILITIES_MEMBER_UPDATE_RDS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4201,7 +4765,7 @@ static CAPABILITIES_MEMBER_UPDATE_RDS_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateRdsDataSource",
-    420,
+    476,
 );
 static CAPABILITIES_MEMBER_SHARE_RDS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4211,7 +4775,7 @@ static CAPABILITIES_MEMBER_SHARE_RDS_DATA_SOURCE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareRdsDataSource",
-    421,
+    477,
 );
 static CAPABILITIES_MEMBER_REDSHIFT_AUTO_DISCOVERED_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4221,7 +4785,7 @@ static CAPABILITIES_MEMBER_REDSHIFT_AUTO_DISCOVERED_DATA_SOURCE: ::aws_smithy_sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "RedshiftAutoDiscoveredDataSource",
-    422,
+    478,
 );
 static CAPABILITIES_MEMBER_CREATE_REDSHIFT_AUTO_DISCOVERED_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -4232,7 +4796,7 @@ static CAPABILITIES_MEMBER_CREATE_REDSHIFT_AUTO_DISCOVERED_DATA_SOURCE: ::aws_sm
         ),
         ::aws_smithy_schema::ShapeType::String,
         "CreateRedshiftAutoDiscoveredDataSource",
-        423,
+        479,
     );
 static CAPABILITIES_MEMBER_UPDATE_REDSHIFT_AUTO_DISCOVERED_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -4243,7 +4807,7 @@ static CAPABILITIES_MEMBER_UPDATE_REDSHIFT_AUTO_DISCOVERED_DATA_SOURCE: ::aws_sm
         ),
         ::aws_smithy_schema::ShapeType::String,
         "UpdateRedshiftAutoDiscoveredDataSource",
-        424,
+        480,
     );
 static CAPABILITIES_MEMBER_SHARE_REDSHIFT_AUTO_DISCOVERED_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4253,7 +4817,7 @@ static CAPABILITIES_MEMBER_SHARE_REDSHIFT_AUTO_DISCOVERED_DATA_SOURCE: ::aws_smi
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareRedshiftAutoDiscoveredDataSource",
-    425,
+    481,
 );
 static CAPABILITIES_MEMBER_REDSHIFT_MANUAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4263,7 +4827,7 @@ static CAPABILITIES_MEMBER_REDSHIFT_MANUAL_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "RedshiftManualDataSource",
-    426,
+    482,
 );
 static CAPABILITIES_MEMBER_CREATE_REDSHIFT_MANUAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4273,7 +4837,7 @@ static CAPABILITIES_MEMBER_CREATE_REDSHIFT_MANUAL_DATA_SOURCE: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateRedshiftManualDataSource",
-    427,
+    483,
 );
 static CAPABILITIES_MEMBER_UPDATE_REDSHIFT_MANUAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4283,7 +4847,7 @@ static CAPABILITIES_MEMBER_UPDATE_REDSHIFT_MANUAL_DATA_SOURCE: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateRedshiftManualDataSource",
-    428,
+    484,
 );
 static CAPABILITIES_MEMBER_SHARE_REDSHIFT_MANUAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4293,7 +4857,7 @@ static CAPABILITIES_MEMBER_SHARE_REDSHIFT_MANUAL_DATA_SOURCE: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareRedshiftManualDataSource",
-    429,
+    485,
 );
 static CAPABILITIES_MEMBER_OPEN_SEARCH_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4303,7 +4867,7 @@ static CAPABILITIES_MEMBER_OPEN_SEARCH_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "OpenSearchDataSource",
-    430,
+    486,
 );
 static CAPABILITIES_MEMBER_CREATE_OPEN_SEARCH_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4313,7 +4877,7 @@ static CAPABILITIES_MEMBER_CREATE_OPEN_SEARCH_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateOpenSearchDataSource",
-    431,
+    487,
 );
 static CAPABILITIES_MEMBER_UPDATE_OPEN_SEARCH_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4323,7 +4887,7 @@ static CAPABILITIES_MEMBER_UPDATE_OPEN_SEARCH_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateOpenSearchDataSource",
-    432,
+    488,
 );
 static CAPABILITIES_MEMBER_SHARE_OPEN_SEARCH_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4333,7 +4897,7 @@ static CAPABILITIES_MEMBER_SHARE_OPEN_SEARCH_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareOpenSearchDataSource",
-    433,
+    489,
 );
 static CAPABILITIES_MEMBER_TIMESTREAM_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4343,7 +4907,7 @@ static CAPABILITIES_MEMBER_TIMESTREAM_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "TimestreamDataSource",
-    434,
+    490,
 );
 static CAPABILITIES_MEMBER_CREATE_TIMESTREAM_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4353,7 +4917,7 @@ static CAPABILITIES_MEMBER_CREATE_TIMESTREAM_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateTimestreamDataSource",
-    435,
+    491,
 );
 static CAPABILITIES_MEMBER_UPDATE_TIMESTREAM_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4363,7 +4927,7 @@ static CAPABILITIES_MEMBER_UPDATE_TIMESTREAM_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateTimestreamDataSource",
-    436,
+    492,
 );
 static CAPABILITIES_MEMBER_SHARE_TIMESTREAM_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4373,7 +4937,7 @@ static CAPABILITIES_MEMBER_SHARE_TIMESTREAM_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareTimestreamDataSource",
-    437,
+    493,
 );
 static CAPABILITIES_MEMBER_AURORA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4383,7 +4947,7 @@ static CAPABILITIES_MEMBER_AURORA_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "AuroraDataSource",
-    438,
+    494,
 );
 static CAPABILITIES_MEMBER_CREATE_AURORA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4393,7 +4957,7 @@ static CAPABILITIES_MEMBER_CREATE_AURORA_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateAuroraDataSource",
-    439,
+    495,
 );
 static CAPABILITIES_MEMBER_UPDATE_AURORA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4403,7 +4967,7 @@ static CAPABILITIES_MEMBER_UPDATE_AURORA_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateAuroraDataSource",
-    440,
+    496,
 );
 static CAPABILITIES_MEMBER_SHARE_AURORA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4413,7 +4977,7 @@ static CAPABILITIES_MEMBER_SHARE_AURORA_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareAuroraDataSource",
-    441,
+    497,
 );
 static CAPABILITIES_MEMBER_MY_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4423,7 +4987,7 @@ static CAPABILITIES_MEMBER_MY_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MySqlDataSource",
-    442,
+    498,
 );
 static CAPABILITIES_MEMBER_CREATE_MY_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4433,7 +4997,7 @@ static CAPABILITIES_MEMBER_CREATE_MY_SQL_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateMySqlDataSource",
-    443,
+    499,
 );
 static CAPABILITIES_MEMBER_UPDATE_MY_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4443,7 +5007,7 @@ static CAPABILITIES_MEMBER_UPDATE_MY_SQL_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateMySqlDataSource",
-    444,
+    500,
 );
 static CAPABILITIES_MEMBER_SHARE_MY_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4453,7 +5017,7 @@ static CAPABILITIES_MEMBER_SHARE_MY_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareMySqlDataSource",
-    445,
+    501,
 );
 static CAPABILITIES_MEMBER_POSTGRE_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4463,7 +5027,7 @@ static CAPABILITIES_MEMBER_POSTGRE_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "PostgreSqlDataSource",
-    446,
+    502,
 );
 static CAPABILITIES_MEMBER_CREATE_POSTGRE_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4473,7 +5037,7 @@ static CAPABILITIES_MEMBER_CREATE_POSTGRE_SQL_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreatePostgreSqlDataSource",
-    447,
+    503,
 );
 static CAPABILITIES_MEMBER_UPDATE_POSTGRE_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4483,7 +5047,7 @@ static CAPABILITIES_MEMBER_UPDATE_POSTGRE_SQL_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdatePostgreSqlDataSource",
-    448,
+    504,
 );
 static CAPABILITIES_MEMBER_SHARE_POSTGRE_SQL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4493,7 +5057,7 @@ static CAPABILITIES_MEMBER_SHARE_POSTGRE_SQL_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SharePostgreSqlDataSource",
-    449,
+    505,
 );
 static CAPABILITIES_MEMBER_ORACLE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4503,7 +5067,7 @@ static CAPABILITIES_MEMBER_ORACLE_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "OracleDataSource",
-    450,
+    506,
 );
 static CAPABILITIES_MEMBER_CREATE_ORACLE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4513,7 +5077,7 @@ static CAPABILITIES_MEMBER_CREATE_ORACLE_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateOracleDataSource",
-    451,
+    507,
 );
 static CAPABILITIES_MEMBER_UPDATE_ORACLE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4523,7 +5087,7 @@ static CAPABILITIES_MEMBER_UPDATE_ORACLE_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateOracleDataSource",
-    452,
+    508,
 );
 static CAPABILITIES_MEMBER_SHARE_ORACLE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4533,7 +5097,7 @@ static CAPABILITIES_MEMBER_SHARE_ORACLE_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareOracleDataSource",
-    453,
+    509,
 );
 static CAPABILITIES_MEMBER_SQL_SERVER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4543,7 +5107,7 @@ static CAPABILITIES_MEMBER_SQL_SERVER_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SqlServerDataSource",
-    454,
+    510,
 );
 static CAPABILITIES_MEMBER_CREATE_SQL_SERVER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4553,7 +5117,7 @@ static CAPABILITIES_MEMBER_CREATE_SQL_SERVER_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateSqlServerDataSource",
-    455,
+    511,
 );
 static CAPABILITIES_MEMBER_UPDATE_SQL_SERVER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4563,7 +5127,7 @@ static CAPABILITIES_MEMBER_UPDATE_SQL_SERVER_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateSqlServerDataSource",
-    456,
+    512,
 );
 static CAPABILITIES_MEMBER_SHARE_SQL_SERVER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4573,7 +5137,7 @@ static CAPABILITIES_MEMBER_SHARE_SQL_SERVER_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareSqlServerDataSource",
-    457,
+    513,
 );
 static CAPABILITIES_MEMBER_MARIA_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4583,7 +5147,7 @@ static CAPABILITIES_MEMBER_MARIA_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MariaDbDataSource",
-    458,
+    514,
 );
 static CAPABILITIES_MEMBER_CREATE_MARIA_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4593,7 +5157,7 @@ static CAPABILITIES_MEMBER_CREATE_MARIA_DB_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateMariaDbDataSource",
-    459,
+    515,
 );
 static CAPABILITIES_MEMBER_UPDATE_MARIA_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4603,7 +5167,7 @@ static CAPABILITIES_MEMBER_UPDATE_MARIA_DB_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateMariaDbDataSource",
-    460,
+    516,
 );
 static CAPABILITIES_MEMBER_SHARE_MARIA_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4613,7 +5177,7 @@ static CAPABILITIES_MEMBER_SHARE_MARIA_DB_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareMariaDbDataSource",
-    461,
+    517,
 );
 static CAPABILITIES_MEMBER_SNOWFLAKE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4623,7 +5187,7 @@ static CAPABILITIES_MEMBER_SNOWFLAKE_DATA_SOURCE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SnowflakeDataSource",
-    462,
+    518,
 );
 static CAPABILITIES_MEMBER_CREATE_SNOWFLAKE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4633,7 +5197,7 @@ static CAPABILITIES_MEMBER_CREATE_SNOWFLAKE_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateSnowflakeDataSource",
-    463,
+    519,
 );
 static CAPABILITIES_MEMBER_UPDATE_SNOWFLAKE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4643,7 +5207,7 @@ static CAPABILITIES_MEMBER_UPDATE_SNOWFLAKE_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateSnowflakeDataSource",
-    464,
+    520,
 );
 static CAPABILITIES_MEMBER_SHARE_SNOWFLAKE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4653,7 +5217,7 @@ static CAPABILITIES_MEMBER_SHARE_SNOWFLAKE_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareSnowflakeDataSource",
-    465,
+    521,
 );
 static CAPABILITIES_MEMBER_GOOGLE_BIG_QUERY_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4663,7 +5227,7 @@ static CAPABILITIES_MEMBER_GOOGLE_BIG_QUERY_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "GoogleBigQueryDataSource",
-    466,
+    522,
 );
 static CAPABILITIES_MEMBER_CREATE_GOOGLE_BIG_QUERY_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4673,7 +5237,7 @@ static CAPABILITIES_MEMBER_CREATE_GOOGLE_BIG_QUERY_DATA_SOURCE: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateGoogleBigQueryDataSource",
-    467,
+    523,
 );
 static CAPABILITIES_MEMBER_UPDATE_GOOGLE_BIG_QUERY_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4683,7 +5247,7 @@ static CAPABILITIES_MEMBER_UPDATE_GOOGLE_BIG_QUERY_DATA_SOURCE: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateGoogleBigQueryDataSource",
-    468,
+    524,
 );
 static CAPABILITIES_MEMBER_SHARE_GOOGLE_BIG_QUERY_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4693,7 +5257,7 @@ static CAPABILITIES_MEMBER_SHARE_GOOGLE_BIG_QUERY_DATA_SOURCE: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareGoogleBigQueryDataSource",
-    469,
+    525,
 );
 static CAPABILITIES_MEMBER_DATABRICKS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4703,7 +5267,7 @@ static CAPABILITIES_MEMBER_DATABRICKS_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "DatabricksDataSource",
-    470,
+    526,
 );
 static CAPABILITIES_MEMBER_CREATE_DATABRICKS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4713,7 +5277,7 @@ static CAPABILITIES_MEMBER_CREATE_DATABRICKS_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateDatabricksDataSource",
-    471,
+    527,
 );
 static CAPABILITIES_MEMBER_UPDATE_DATABRICKS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4723,7 +5287,7 @@ static CAPABILITIES_MEMBER_UPDATE_DATABRICKS_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateDatabricksDataSource",
-    472,
+    528,
 );
 static CAPABILITIES_MEMBER_SHARE_DATABRICKS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4733,7 +5297,7 @@ static CAPABILITIES_MEMBER_SHARE_DATABRICKS_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareDatabricksDataSource",
-    473,
+    529,
 );
 static CAPABILITIES_MEMBER_STARBURST_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4743,7 +5307,7 @@ static CAPABILITIES_MEMBER_STARBURST_DATA_SOURCE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "StarburstDataSource",
-    474,
+    530,
 );
 static CAPABILITIES_MEMBER_CREATE_STARBURST_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4753,7 +5317,7 @@ static CAPABILITIES_MEMBER_CREATE_STARBURST_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateStarburstDataSource",
-    475,
+    531,
 );
 static CAPABILITIES_MEMBER_UPDATE_STARBURST_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4763,7 +5327,7 @@ static CAPABILITIES_MEMBER_UPDATE_STARBURST_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateStarburstDataSource",
-    476,
+    532,
 );
 static CAPABILITIES_MEMBER_SHARE_STARBURST_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4773,7 +5337,7 @@ static CAPABILITIES_MEMBER_SHARE_STARBURST_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareStarburstDataSource",
-    477,
+    533,
 );
 static CAPABILITIES_MEMBER_TRINO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4783,7 +5347,7 @@ static CAPABILITIES_MEMBER_TRINO_DATA_SOURCE: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "TrinoDataSource",
-    478,
+    534,
 );
 static CAPABILITIES_MEMBER_CREATE_TRINO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4793,7 +5357,7 @@ static CAPABILITIES_MEMBER_CREATE_TRINO_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateTrinoDataSource",
-    479,
+    535,
 );
 static CAPABILITIES_MEMBER_UPDATE_TRINO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4803,7 +5367,7 @@ static CAPABILITIES_MEMBER_UPDATE_TRINO_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateTrinoDataSource",
-    480,
+    536,
 );
 static CAPABILITIES_MEMBER_SHARE_TRINO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4813,7 +5377,7 @@ static CAPABILITIES_MEMBER_SHARE_TRINO_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareTrinoDataSource",
-    481,
+    537,
 );
 static CAPABILITIES_MEMBER_IMPALA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4823,7 +5387,7 @@ static CAPABILITIES_MEMBER_IMPALA_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ImpalaDataSource",
-    482,
+    538,
 );
 static CAPABILITIES_MEMBER_CREATE_IMPALA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4833,7 +5397,7 @@ static CAPABILITIES_MEMBER_CREATE_IMPALA_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateImpalaDataSource",
-    483,
+    539,
 );
 static CAPABILITIES_MEMBER_UPDATE_IMPALA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4843,7 +5407,7 @@ static CAPABILITIES_MEMBER_UPDATE_IMPALA_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateImpalaDataSource",
-    484,
+    540,
 );
 static CAPABILITIES_MEMBER_SHARE_IMPALA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4853,7 +5417,7 @@ static CAPABILITIES_MEMBER_SHARE_IMPALA_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareImpalaDataSource",
-    485,
+    541,
 );
 static CAPABILITIES_MEMBER_TERADATA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4863,7 +5427,7 @@ static CAPABILITIES_MEMBER_TERADATA_DATA_SOURCE: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "TeradataDataSource",
-    486,
+    542,
 );
 static CAPABILITIES_MEMBER_CREATE_TERADATA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4873,7 +5437,7 @@ static CAPABILITIES_MEMBER_CREATE_TERADATA_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateTeradataDataSource",
-    487,
+    543,
 );
 static CAPABILITIES_MEMBER_UPDATE_TERADATA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4883,7 +5447,7 @@ static CAPABILITIES_MEMBER_UPDATE_TERADATA_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateTeradataDataSource",
-    488,
+    544,
 );
 static CAPABILITIES_MEMBER_SHARE_TERADATA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4893,7 +5457,7 @@ static CAPABILITIES_MEMBER_SHARE_TERADATA_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareTeradataDataSource",
-    489,
+    545,
 );
 static CAPABILITIES_MEMBER_PRESTO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4903,7 +5467,7 @@ static CAPABILITIES_MEMBER_PRESTO_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "PrestoDataSource",
-    490,
+    546,
 );
 static CAPABILITIES_MEMBER_CREATE_PRESTO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4913,7 +5477,7 @@ static CAPABILITIES_MEMBER_CREATE_PRESTO_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreatePrestoDataSource",
-    491,
+    547,
 );
 static CAPABILITIES_MEMBER_UPDATE_PRESTO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4923,7 +5487,7 @@ static CAPABILITIES_MEMBER_UPDATE_PRESTO_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdatePrestoDataSource",
-    492,
+    548,
 );
 static CAPABILITIES_MEMBER_SHARE_PRESTO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4933,7 +5497,7 @@ static CAPABILITIES_MEMBER_SHARE_PRESTO_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SharePrestoDataSource",
-    493,
+    549,
 );
 static CAPABILITIES_MEMBER_SPARK_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4943,7 +5507,7 @@ static CAPABILITIES_MEMBER_SPARK_DATA_SOURCE: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SparkDataSource",
-    494,
+    550,
 );
 static CAPABILITIES_MEMBER_CREATE_SPARK_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4953,7 +5517,7 @@ static CAPABILITIES_MEMBER_CREATE_SPARK_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateSparkDataSource",
-    495,
+    551,
 );
 static CAPABILITIES_MEMBER_UPDATE_SPARK_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4963,7 +5527,7 @@ static CAPABILITIES_MEMBER_UPDATE_SPARK_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateSparkDataSource",
-    496,
+    552,
 );
 static CAPABILITIES_MEMBER_SHARE_SPARK_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4973,7 +5537,7 @@ static CAPABILITIES_MEMBER_SHARE_SPARK_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareSparkDataSource",
-    497,
+    553,
 );
 static CAPABILITIES_MEMBER_EXASOL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4983,7 +5547,7 @@ static CAPABILITIES_MEMBER_EXASOL_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ExasolDataSource",
-    498,
+    554,
 );
 static CAPABILITIES_MEMBER_CREATE_EXASOL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -4993,7 +5557,7 @@ static CAPABILITIES_MEMBER_CREATE_EXASOL_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateExasolDataSource",
-    499,
+    555,
 );
 static CAPABILITIES_MEMBER_UPDATE_EXASOL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5003,7 +5567,7 @@ static CAPABILITIES_MEMBER_UPDATE_EXASOL_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateExasolDataSource",
-    500,
+    556,
 );
 static CAPABILITIES_MEMBER_SHARE_EXASOL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5013,7 +5577,7 @@ static CAPABILITIES_MEMBER_SHARE_EXASOL_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareExasolDataSource",
-    501,
+    557,
 );
 static CAPABILITIES_MEMBER_DB2_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5023,7 +5587,7 @@ static CAPABILITIES_MEMBER_DB2_DATA_SOURCE: ::aws_smithy_schema::Schema<'static>
     ),
     ::aws_smithy_schema::ShapeType::String,
     "Db2DataSource",
-    502,
+    558,
 );
 static CAPABILITIES_MEMBER_CREATE_DB2_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5033,7 +5597,7 @@ static CAPABILITIES_MEMBER_CREATE_DB2_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateDb2DataSource",
-    503,
+    559,
 );
 static CAPABILITIES_MEMBER_UPDATE_DB2_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5043,7 +5607,7 @@ static CAPABILITIES_MEMBER_UPDATE_DB2_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateDb2DataSource",
-    504,
+    560,
 );
 static CAPABILITIES_MEMBER_SHARE_DB2_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5053,7 +5617,7 @@ static CAPABILITIES_MEMBER_SHARE_DB2_DATA_SOURCE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareDb2DataSource",
-    505,
+    561,
 );
 static CAPABILITIES_MEMBER_SAP_HANA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5063,7 +5627,7 @@ static CAPABILITIES_MEMBER_SAP_HANA_DATA_SOURCE: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SapHanaDataSource",
-    506,
+    562,
 );
 static CAPABILITIES_MEMBER_CREATE_SAP_HANA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5073,7 +5637,7 @@ static CAPABILITIES_MEMBER_CREATE_SAP_HANA_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateSapHanaDataSource",
-    507,
+    563,
 );
 static CAPABILITIES_MEMBER_UPDATE_SAP_HANA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5083,7 +5647,7 @@ static CAPABILITIES_MEMBER_UPDATE_SAP_HANA_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateSapHanaDataSource",
-    508,
+    564,
 );
 static CAPABILITIES_MEMBER_SHARE_SAP_HANA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5093,7 +5657,7 @@ static CAPABILITIES_MEMBER_SHARE_SAP_HANA_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareSapHanaDataSource",
-    509,
+    565,
 );
 static CAPABILITIES_MEMBER_DENODO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5103,7 +5667,7 @@ static CAPABILITIES_MEMBER_DENODO_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "DenodoDataSource",
-    510,
+    566,
 );
 static CAPABILITIES_MEMBER_CREATE_DENODO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5113,7 +5677,7 @@ static CAPABILITIES_MEMBER_CREATE_DENODO_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateDenodoDataSource",
-    511,
+    567,
 );
 static CAPABILITIES_MEMBER_UPDATE_DENODO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5123,7 +5687,7 @@ static CAPABILITIES_MEMBER_UPDATE_DENODO_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateDenodoDataSource",
-    512,
+    568,
 );
 static CAPABILITIES_MEMBER_SHARE_DENODO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5133,7 +5697,7 @@ static CAPABILITIES_MEMBER_SHARE_DENODO_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareDenodoDataSource",
-    513,
+    569,
 );
 static CAPABILITIES_MEMBER_DREMIO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5143,7 +5707,7 @@ static CAPABILITIES_MEMBER_DREMIO_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "DremioDataSource",
-    514,
+    570,
 );
 static CAPABILITIES_MEMBER_CREATE_DREMIO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5153,7 +5717,7 @@ static CAPABILITIES_MEMBER_CREATE_DREMIO_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateDremioDataSource",
-    515,
+    571,
 );
 static CAPABILITIES_MEMBER_UPDATE_DREMIO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5163,7 +5727,7 @@ static CAPABILITIES_MEMBER_UPDATE_DREMIO_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateDremioDataSource",
-    516,
+    572,
 );
 static CAPABILITIES_MEMBER_SHARE_DREMIO_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5173,7 +5737,7 @@ static CAPABILITIES_MEMBER_SHARE_DREMIO_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareDremioDataSource",
-    517,
+    573,
 );
 static CAPABILITIES_MEMBER_SALESFORCE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5183,7 +5747,7 @@ static CAPABILITIES_MEMBER_SALESFORCE_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SalesforceDataSource",
-    518,
+    574,
 );
 static CAPABILITIES_MEMBER_CREATE_SALESFORCE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5193,7 +5757,7 @@ static CAPABILITIES_MEMBER_CREATE_SALESFORCE_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateSalesforceDataSource",
-    519,
+    575,
 );
 static CAPABILITIES_MEMBER_UPDATE_SALESFORCE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5203,7 +5767,7 @@ static CAPABILITIES_MEMBER_UPDATE_SALESFORCE_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateSalesforceDataSource",
-    520,
+    576,
 );
 static CAPABILITIES_MEMBER_SHARE_SALESFORCE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5213,7 +5777,7 @@ static CAPABILITIES_MEMBER_SHARE_SALESFORCE_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareSalesforceDataSource",
-    521,
+    577,
 );
 static CAPABILITIES_MEMBER_RADIANT_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5223,7 +5787,7 @@ static CAPABILITIES_MEMBER_RADIANT_DATA_SOURCE: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "RadiantDataSource",
-    522,
+    578,
 );
 static CAPABILITIES_MEMBER_CREATE_RADIANT_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5233,7 +5797,7 @@ static CAPABILITIES_MEMBER_CREATE_RADIANT_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateRadiantDataSource",
-    523,
+    579,
 );
 static CAPABILITIES_MEMBER_UPDATE_RADIANT_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5243,7 +5807,7 @@ static CAPABILITIES_MEMBER_UPDATE_RADIANT_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateRadiantDataSource",
-    524,
+    580,
 );
 static CAPABILITIES_MEMBER_SHARE_RADIANT_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5253,7 +5817,7 @@ static CAPABILITIES_MEMBER_SHARE_RADIANT_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareRadiantDataSource",
-    525,
+    581,
 );
 static CAPABILITIES_MEMBER_PAY_PAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5263,7 +5827,7 @@ static CAPABILITIES_MEMBER_PAY_PAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "PayPalDataSource",
-    526,
+    582,
 );
 static CAPABILITIES_MEMBER_CREATE_PAY_PAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5273,7 +5837,7 @@ static CAPABILITIES_MEMBER_CREATE_PAY_PAL_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreatePayPalDataSource",
-    527,
+    583,
 );
 static CAPABILITIES_MEMBER_UPDATE_PAY_PAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5283,7 +5847,7 @@ static CAPABILITIES_MEMBER_UPDATE_PAY_PAL_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdatePayPalDataSource",
-    528,
+    584,
 );
 static CAPABILITIES_MEMBER_SHARE_PAY_PAL_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5293,7 +5857,7 @@ static CAPABILITIES_MEMBER_SHARE_PAY_PAL_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SharePayPalDataSource",
-    529,
+    585,
 );
 static CAPABILITIES_MEMBER_SQUARE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5303,7 +5867,7 @@ static CAPABILITIES_MEMBER_SQUARE_DATA_SOURCE: ::aws_smithy_schema::Schema<'stat
     ),
     ::aws_smithy_schema::ShapeType::String,
     "SquareDataSource",
-    530,
+    586,
 );
 static CAPABILITIES_MEMBER_CREATE_SQUARE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5313,7 +5877,7 @@ static CAPABILITIES_MEMBER_CREATE_SQUARE_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateSquareDataSource",
-    531,
+    587,
 );
 static CAPABILITIES_MEMBER_UPDATE_SQUARE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5323,7 +5887,7 @@ static CAPABILITIES_MEMBER_UPDATE_SQUARE_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateSquareDataSource",
-    532,
+    588,
 );
 static CAPABILITIES_MEMBER_SHARE_SQUARE_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5333,7 +5897,7 @@ static CAPABILITIES_MEMBER_SHARE_SQUARE_DATA_SOURCE: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareSquareDataSource",
-    533,
+    589,
 );
 static CAPABILITIES_MEMBER_GIT_HUB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5343,7 +5907,7 @@ static CAPABILITIES_MEMBER_GIT_HUB_DATA_SOURCE: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "GitHubDataSource",
-    534,
+    590,
 );
 static CAPABILITIES_MEMBER_CREATE_GIT_HUB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5353,7 +5917,7 @@ static CAPABILITIES_MEMBER_CREATE_GIT_HUB_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateGitHubDataSource",
-    535,
+    591,
 );
 static CAPABILITIES_MEMBER_UPDATE_GIT_HUB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5363,7 +5927,7 @@ static CAPABILITIES_MEMBER_UPDATE_GIT_HUB_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateGitHubDataSource",
-    536,
+    592,
 );
 static CAPABILITIES_MEMBER_SHARE_GIT_HUB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5373,7 +5937,7 @@ static CAPABILITIES_MEMBER_SHARE_GIT_HUB_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareGitHubDataSource",
-    537,
+    593,
 );
 static CAPABILITIES_MEMBER_TWITTER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5383,7 +5947,7 @@ static CAPABILITIES_MEMBER_TWITTER_DATA_SOURCE: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "TwitterDataSource",
-    538,
+    594,
 );
 static CAPABILITIES_MEMBER_CREATE_TWITTER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5393,7 +5957,7 @@ static CAPABILITIES_MEMBER_CREATE_TWITTER_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateTwitterDataSource",
-    539,
+    595,
 );
 static CAPABILITIES_MEMBER_UPDATE_TWITTER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5403,7 +5967,7 @@ static CAPABILITIES_MEMBER_UPDATE_TWITTER_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateTwitterDataSource",
-    540,
+    596,
 );
 static CAPABILITIES_MEMBER_SHARE_TWITTER_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5413,7 +5977,7 @@ static CAPABILITIES_MEMBER_SHARE_TWITTER_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareTwitterDataSource",
-    541,
+    597,
 );
 static CAPABILITIES_MEMBER_JIRA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5423,7 +5987,7 @@ static CAPABILITIES_MEMBER_JIRA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::String,
     "JiraDataSource",
-    542,
+    598,
 );
 static CAPABILITIES_MEMBER_CREATE_JIRA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5433,7 +5997,7 @@ static CAPABILITIES_MEMBER_CREATE_JIRA_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateJiraDataSource",
-    543,
+    599,
 );
 static CAPABILITIES_MEMBER_UPDATE_JIRA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5443,7 +6007,7 @@ static CAPABILITIES_MEMBER_UPDATE_JIRA_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateJiraDataSource",
-    544,
+    600,
 );
 static CAPABILITIES_MEMBER_SHARE_JIRA_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5453,7 +6017,7 @@ static CAPABILITIES_MEMBER_SHARE_JIRA_DATA_SOURCE: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareJiraDataSource",
-    545,
+    601,
 );
 static CAPABILITIES_MEMBER_SERVICE_NOW_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5463,7 +6027,7 @@ static CAPABILITIES_MEMBER_SERVICE_NOW_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ServiceNowDataSource",
-    546,
+    602,
 );
 static CAPABILITIES_MEMBER_CREATE_SERVICE_NOW_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5473,7 +6037,7 @@ static CAPABILITIES_MEMBER_CREATE_SERVICE_NOW_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateServiceNowDataSource",
-    547,
+    603,
 );
 static CAPABILITIES_MEMBER_UPDATE_SERVICE_NOW_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5483,7 +6047,7 @@ static CAPABILITIES_MEMBER_UPDATE_SERVICE_NOW_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateServiceNowDataSource",
-    548,
+    604,
 );
 static CAPABILITIES_MEMBER_SHARE_SERVICE_NOW_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5493,7 +6057,7 @@ static CAPABILITIES_MEMBER_SHARE_SERVICE_NOW_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareServiceNowDataSource",
-    549,
+    605,
 );
 static CAPABILITIES_MEMBER_ADOBE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5503,7 +6067,7 @@ static CAPABILITIES_MEMBER_ADOBE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "AdobeAnalyticsDataSource",
-    550,
+    606,
 );
 static CAPABILITIES_MEMBER_CREATE_ADOBE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5513,7 +6077,7 @@ static CAPABILITIES_MEMBER_CREATE_ADOBE_ANALYTICS_DATA_SOURCE: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateAdobeAnalyticsDataSource",
-    551,
+    607,
 );
 static CAPABILITIES_MEMBER_UPDATE_ADOBE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5523,7 +6087,7 @@ static CAPABILITIES_MEMBER_UPDATE_ADOBE_ANALYTICS_DATA_SOURCE: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateAdobeAnalyticsDataSource",
-    552,
+    608,
 );
 static CAPABILITIES_MEMBER_SHARE_ADOBE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5533,7 +6097,7 @@ static CAPABILITIES_MEMBER_SHARE_ADOBE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareAdobeAnalyticsDataSource",
-    553,
+    609,
 );
 static CAPABILITIES_MEMBER_GOOGLE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5543,7 +6107,7 @@ static CAPABILITIES_MEMBER_GOOGLE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "GoogleAnalyticsDataSource",
-    554,
+    610,
 );
 static CAPABILITIES_MEMBER_CREATE_GOOGLE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5553,7 +6117,7 @@ static CAPABILITIES_MEMBER_CREATE_GOOGLE_ANALYTICS_DATA_SOURCE: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateGoogleAnalyticsDataSource",
-    555,
+    611,
 );
 static CAPABILITIES_MEMBER_UPDATE_GOOGLE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5563,7 +6127,7 @@ static CAPABILITIES_MEMBER_UPDATE_GOOGLE_ANALYTICS_DATA_SOURCE: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateGoogleAnalyticsDataSource",
-    556,
+    612,
 );
 static CAPABILITIES_MEMBER_SHARE_GOOGLE_ANALYTICS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5573,7 +6137,7 @@ static CAPABILITIES_MEMBER_SHARE_GOOGLE_ANALYTICS_DATA_SOURCE: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareGoogleAnalyticsDataSource",
-    557,
+    613,
 );
 static CAPABILITIES_MEMBER_GOOGLE_SHEETS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5583,7 +6147,7 @@ static CAPABILITIES_MEMBER_GOOGLE_SHEETS_DATA_SOURCE: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::String,
     "GoogleSheetsDataSource",
-    558,
+    614,
 );
 static CAPABILITIES_MEMBER_CREATE_GOOGLE_SHEETS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5593,7 +6157,7 @@ static CAPABILITIES_MEMBER_CREATE_GOOGLE_SHEETS_DATA_SOURCE: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateGoogleSheetsDataSource",
-    559,
+    615,
 );
 static CAPABILITIES_MEMBER_UPDATE_GOOGLE_SHEETS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5603,7 +6167,7 @@ static CAPABILITIES_MEMBER_UPDATE_GOOGLE_SHEETS_DATA_SOURCE: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateGoogleSheetsDataSource",
-    560,
+    616,
 );
 static CAPABILITIES_MEMBER_SHARE_GOOGLE_SHEETS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5613,7 +6177,7 @@ static CAPABILITIES_MEMBER_SHARE_GOOGLE_SHEETS_DATA_SOURCE: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareGoogleSheetsDataSource",
-    561,
+    617,
 );
 static CAPABILITIES_MEMBER_DOCUMENT_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5623,7 +6187,7 @@ static CAPABILITIES_MEMBER_DOCUMENT_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "DocumentDbDataSource",
-    562,
+    618,
 );
 static CAPABILITIES_MEMBER_CREATE_DOCUMENT_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5633,7 +6197,7 @@ static CAPABILITIES_MEMBER_CREATE_DOCUMENT_DB_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateDocumentDbDataSource",
-    563,
+    619,
 );
 static CAPABILITIES_MEMBER_UPDATE_DOCUMENT_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5643,7 +6207,7 @@ static CAPABILITIES_MEMBER_UPDATE_DOCUMENT_DB_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateDocumentDbDataSource",
-    564,
+    620,
 );
 static CAPABILITIES_MEMBER_SHARE_DOCUMENT_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5653,7 +6217,7 @@ static CAPABILITIES_MEMBER_SHARE_DOCUMENT_DB_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareDocumentDbDataSource",
-    565,
+    621,
 );
 static CAPABILITIES_MEMBER_MONGO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5663,7 +6227,7 @@ static CAPABILITIES_MEMBER_MONGO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MongoDbDataSource",
-    566,
+    622,
 );
 static CAPABILITIES_MEMBER_CREATE_MONGO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5673,7 +6237,7 @@ static CAPABILITIES_MEMBER_CREATE_MONGO_DB_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateMongoDbDataSource",
-    567,
+    623,
 );
 static CAPABILITIES_MEMBER_UPDATE_MONGO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5683,7 +6247,7 @@ static CAPABILITIES_MEMBER_UPDATE_MONGO_DB_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateMongoDbDataSource",
-    568,
+    624,
 );
 static CAPABILITIES_MEMBER_SHARE_MONGO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5693,7 +6257,7 @@ static CAPABILITIES_MEMBER_SHARE_MONGO_DB_DATA_SOURCE: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareMongoDbDataSource",
-    569,
+    625,
 );
 static CAPABILITIES_MEMBER_MONGO_ATLAS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5703,7 +6267,7 @@ static CAPABILITIES_MEMBER_MONGO_ATLAS_DATA_SOURCE: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::String,
     "MongoAtlasDataSource",
-    570,
+    626,
 );
 static CAPABILITIES_MEMBER_CREATE_MONGO_ATLAS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5713,7 +6277,7 @@ static CAPABILITIES_MEMBER_CREATE_MONGO_ATLAS_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateMongoAtlasDataSource",
-    571,
+    627,
 );
 static CAPABILITIES_MEMBER_UPDATE_MONGO_ATLAS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5723,7 +6287,7 @@ static CAPABILITIES_MEMBER_UPDATE_MONGO_ATLAS_DATA_SOURCE: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateMongoAtlasDataSource",
-    572,
+    628,
 );
 static CAPABILITIES_MEMBER_SHARE_MONGO_ATLAS_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5733,7 +6297,7 @@ static CAPABILITIES_MEMBER_SHARE_MONGO_ATLAS_DATA_SOURCE: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareMongoAtlasDataSource",
-    573,
+    629,
 );
 static CAPABILITIES_MEMBER_DYNAMO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5743,7 +6307,7 @@ static CAPABILITIES_MEMBER_DYNAMO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "DynamoDbDataSource",
-    574,
+    630,
 );
 static CAPABILITIES_MEMBER_CREATE_DYNAMO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5753,7 +6317,7 @@ static CAPABILITIES_MEMBER_CREATE_DYNAMO_DB_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CreateDynamoDbDataSource",
-    575,
+    631,
 );
 static CAPABILITIES_MEMBER_UPDATE_DYNAMO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5763,7 +6327,7 @@ static CAPABILITIES_MEMBER_UPDATE_DYNAMO_DB_DATA_SOURCE: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpdateDynamoDbDataSource",
-    576,
+    632,
 );
 static CAPABILITIES_MEMBER_SHARE_DYNAMO_DB_DATA_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -5773,7 +6337,249 @@ static CAPABILITIES_MEMBER_SHARE_DYNAMO_DB_DATA_SOURCE: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "ShareDynamoDbDataSource",
-    577,
+    633,
+);
+static CAPABILITIES_MEMBER_REMOTE_MANAGED_BROWSER_AUTOMATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$RemoteManagedBrowserAutomation",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "RemoteManagedBrowserAutomation",
+    634,
+);
+static CAPABILITIES_MEMBER_BROWSER_AUTOMATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$BrowserAutomation",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "BrowserAutomation",
+    635,
+);
+static CAPABILITIES_MEMBER_ENGRAM_BUILDER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$EngramBuilder",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "EngramBuilder",
+    636,
+);
+static CAPABILITIES_MEMBER_KNOWLEDGE_MEMORY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$KnowledgeMemory",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "KnowledgeMemory",
+    637,
+);
+static CAPABILITIES_MEMBER_CREATE_AND_UPDATE_BRAND_KIT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CreateAndUpdateBrandKit",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CreateAndUpdateBrandKit",
+    638,
+);
+static CAPABILITIES_MEMBER_CODE_EXECUTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$CodeExecution",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "CodeExecution",
+    639,
+);
+static CAPABILITIES_MEMBER_SHARE_FLOWS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareFlows",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareFlows",
+    640,
+);
+static CAPABILITIES_MEMBER_SHARE_FLOWS_WITH_NAMESPACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareFlowsWithNamespace",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareFlowsWithNamespace",
+    641,
+);
+static CAPABILITIES_MEMBER_IMAGE_GENERATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ImageGeneration",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ImageGeneration",
+    642,
+);
+static CAPABILITIES_MEMBER_TASK_MANAGEMENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$TaskManagement",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "TaskManagement",
+    643,
+);
+static CAPABILITIES_MEMBER_QUICK_DESKTOP: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$QuickDesktop",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "QuickDesktop",
+    644,
+);
+static CAPABILITIES_MEMBER_CHAT_NOTIFICATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ChatNotifications",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ChatNotifications",
+    645,
+);
+static CAPABILITIES_MEMBER_SKILL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Capabilities$Skill", "com.amazonaws.quicksight", "Capabilities"),
+    ::aws_smithy_schema::ShapeType::String,
+    "Skill",
+    646,
+);
+static CAPABILITIES_MEMBER_SHARE_SKILL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareSkill",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareSkill",
+    647,
+);
+static CAPABILITIES_MEMBER_SHARE_SKILL_WITH_NAMESPACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ShareSkillWithNamespace",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ShareSkillWithNamespace",
+    648,
+);
+static CAPABILITIES_MEMBER_PLUGIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Capabilities$Plugin", "com.amazonaws.quicksight", "Capabilities"),
+    ::aws_smithy_schema::ShapeType::String,
+    "Plugin",
+    649,
+);
+static CAPABILITIES_MEMBER_SHARE_PLUGIN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$SharePlugin",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "SharePlugin",
+    650,
+);
+static CAPABILITIES_MEMBER_USE_SMART_APPROVALS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseSmartApprovals",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseSmartApprovals",
+    651,
+);
+static CAPABILITIES_MEMBER_USE_VOICE_MODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$UseVoiceMode",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "UseVoiceMode",
+    652,
+);
+static CAPABILITIES_MEMBER_MANAGE_TRIGGERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ManageTriggers",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ManageTriggers",
+    653,
+);
+static CAPABILITIES_MEMBER_BRIEFING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$Briefing",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "Briefing",
+    654,
+);
+static CAPABILITIES_MEMBER_ACP_AGENTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$ACPAgents",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "ACPAgents",
+    655,
+);
+static CAPABILITIES_MEMBER_SET_SKILL_DEFAULT_INSTALL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$SetSkillDefaultInstall",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "SetSkillDefaultInstall",
+    656,
+);
+static CAPABILITIES_MEMBER_SET_SKILL_DEFAULT_INSTALL_FOR_NAMESPACE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$SetSkillDefaultInstallForNamespace",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "SetSkillDefaultInstallForNamespace",
+    657,
+);
+static CAPABILITIES_MEMBER_SET_CHAT_AGENT_DEFAULT_INSTALL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.quicksight#Capabilities$SetChatAgentDefaultInstall",
+        "com.amazonaws.quicksight",
+        "Capabilities",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "SetChatAgentDefaultInstall",
+    658,
 );
 static CAPABILITIES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.quicksight#Capabilities", "com.amazonaws.quicksight", "Capabilities"),
@@ -6151,6 +6957,62 @@ static CAPABILITIES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_GONG_ACTION,
         &CAPABILITIES_MEMBER_SHARE_GONG_ACTION,
         &CAPABILITIES_MEMBER_USE_GONG_ACTION,
+        &CAPABILITIES_MEMBER_AMPLITUDE_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AMPLITUDE_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_AMPLITUDE_ACTION,
+        &CAPABILITIES_MEMBER_USE_AMPLITUDE_ACTION,
+        &CAPABILITIES_MEMBER_AMAZON_SELLING_PARTNER_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AMAZON_SELLING_PARTNER_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_AMAZON_SELLING_PARTNER_ACTION,
+        &CAPABILITIES_MEMBER_USE_AMAZON_SELLING_PARTNER_ACTION,
+        &CAPABILITIES_MEMBER_DOCUSIGN_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_DOCUSIGN_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_DOCUSIGN_ACTION,
+        &CAPABILITIES_MEMBER_USE_DOCUSIGN_ACTION,
+        &CAPABILITIES_MEMBER_EPIQ_AI_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_EPIQ_AI_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_EPIQ_AI_ACTION,
+        &CAPABILITIES_MEMBER_USE_EPIQ_AI_ACTION,
+        &CAPABILITIES_MEMBER_INFORMATICA_CATALOG_DISCOVERY_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_INFORMATICA_CATALOG_DISCOVERY_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_INFORMATICA_CATALOG_DISCOVERY_ACTION,
+        &CAPABILITIES_MEMBER_USE_INFORMATICA_CATALOG_DISCOVERY_ACTION,
+        &CAPABILITIES_MEMBER_INFORMATICA_DATA_EXPLORER_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_INFORMATICA_DATA_EXPLORER_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_INFORMATICA_DATA_EXPLORER_ACTION,
+        &CAPABILITIES_MEMBER_USE_INFORMATICA_DATA_EXPLORER_ACTION,
+        &CAPABILITIES_MEMBER_NET_DOCUMENTS_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_NET_DOCUMENTS_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_NET_DOCUMENTS_ACTION,
+        &CAPABILITIES_MEMBER_USE_NET_DOCUMENTS_ACTION,
+        &CAPABILITIES_MEMBER_VERISK_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_VERISK_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_VERISK_ACTION,
+        &CAPABILITIES_MEMBER_USE_VERISK_ACTION,
+        &CAPABILITIES_MEMBER_HARVEY_LEGAL_AI_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_HARVEY_LEGAL_AI_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_HARVEY_LEGAL_AI_ACTION,
+        &CAPABILITIES_MEMBER_USE_HARVEY_LEGAL_AI_ACTION,
+        &CAPABILITIES_MEMBER_AWS_EVENTS_CENTRAL_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AWS_EVENTS_CENTRAL_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_AWS_EVENTS_CENTRAL_ACTION,
+        &CAPABILITIES_MEMBER_USE_AWS_EVENTS_CENTRAL_ACTION,
+        &CAPABILITIES_MEMBER_TABLEAU_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_TABLEAU_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_TABLEAU_ACTION,
+        &CAPABILITIES_MEMBER_USE_TABLEAU_ACTION,
+        &CAPABILITIES_MEMBER_CLIO_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_CLIO_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_CLIO_ACTION,
+        &CAPABILITIES_MEMBER_USE_CLIO_ACTION,
+        &CAPABILITIES_MEMBER_LEGORA_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_LEGORA_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_LEGORA_ACTION,
+        &CAPABILITIES_MEMBER_USE_LEGORA_ACTION,
+        &CAPABILITIES_MEMBER_META_ADS_ACTION,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_META_ADS_ACTION,
+        &CAPABILITIES_MEMBER_SHARE_META_ADS_ACTION,
+        &CAPABILITIES_MEMBER_USE_META_ADS_ACTION,
         &CAPABILITIES_MEMBER_TOPIC,
         &CAPABILITIES_MEMBER_EDIT_VISUAL_WITH_Q,
         &CAPABILITIES_MEMBER_BUILD_CALCULATED_FIELD_WITH_Q,
@@ -6357,6 +7219,31 @@ static CAPABILITIES_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_
         &CAPABILITIES_MEMBER_CREATE_DYNAMO_DB_DATA_SOURCE,
         &CAPABILITIES_MEMBER_UPDATE_DYNAMO_DB_DATA_SOURCE,
         &CAPABILITIES_MEMBER_SHARE_DYNAMO_DB_DATA_SOURCE,
+        &CAPABILITIES_MEMBER_REMOTE_MANAGED_BROWSER_AUTOMATION,
+        &CAPABILITIES_MEMBER_BROWSER_AUTOMATION,
+        &CAPABILITIES_MEMBER_ENGRAM_BUILDER,
+        &CAPABILITIES_MEMBER_KNOWLEDGE_MEMORY,
+        &CAPABILITIES_MEMBER_CREATE_AND_UPDATE_BRAND_KIT,
+        &CAPABILITIES_MEMBER_CODE_EXECUTION,
+        &CAPABILITIES_MEMBER_SHARE_FLOWS,
+        &CAPABILITIES_MEMBER_SHARE_FLOWS_WITH_NAMESPACE,
+        &CAPABILITIES_MEMBER_IMAGE_GENERATION,
+        &CAPABILITIES_MEMBER_TASK_MANAGEMENT,
+        &CAPABILITIES_MEMBER_QUICK_DESKTOP,
+        &CAPABILITIES_MEMBER_CHAT_NOTIFICATIONS,
+        &CAPABILITIES_MEMBER_SKILL,
+        &CAPABILITIES_MEMBER_SHARE_SKILL,
+        &CAPABILITIES_MEMBER_SHARE_SKILL_WITH_NAMESPACE,
+        &CAPABILITIES_MEMBER_PLUGIN,
+        &CAPABILITIES_MEMBER_SHARE_PLUGIN,
+        &CAPABILITIES_MEMBER_USE_SMART_APPROVALS,
+        &CAPABILITIES_MEMBER_USE_VOICE_MODE,
+        &CAPABILITIES_MEMBER_MANAGE_TRIGGERS,
+        &CAPABILITIES_MEMBER_BRIEFING,
+        &CAPABILITIES_MEMBER_ACP_AGENTS,
+        &CAPABILITIES_MEMBER_SET_SKILL_DEFAULT_INSTALL,
+        &CAPABILITIES_MEMBER_SET_SKILL_DEFAULT_INSTALL_FOR_NAMESPACE,
+        &CAPABILITIES_MEMBER_SET_CHAT_AGENT_DEFAULT_INSTALL,
     ],
 );
 impl crate::types::Capabilities {
@@ -7489,6 +8376,174 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Capabiliti
         if let Some(ref val) = self.use_gong_action {
             ser.write_string(&CAPABILITIES_MEMBER_USE_GONG_ACTION, val.as_str())?;
         }
+        if let Some(ref val) = self.amplitude_action {
+            ser.write_string(&CAPABILITIES_MEMBER_AMPLITUDE_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_amplitude_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AMPLITUDE_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_amplitude_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_AMPLITUDE_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_amplitude_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_AMPLITUDE_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.amazon_selling_partner_action {
+            ser.write_string(&CAPABILITIES_MEMBER_AMAZON_SELLING_PARTNER_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_amazon_selling_partner_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AMAZON_SELLING_PARTNER_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_amazon_selling_partner_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_AMAZON_SELLING_PARTNER_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_amazon_selling_partner_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_AMAZON_SELLING_PARTNER_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.docusign_action {
+            ser.write_string(&CAPABILITIES_MEMBER_DOCUSIGN_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_docusign_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_DOCUSIGN_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_docusign_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_DOCUSIGN_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_docusign_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_DOCUSIGN_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.epiq_ai_action {
+            ser.write_string(&CAPABILITIES_MEMBER_EPIQ_AI_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_epiq_ai_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_EPIQ_AI_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_epiq_ai_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_EPIQ_AI_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_epiq_ai_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_EPIQ_AI_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.informatica_catalog_discovery_action {
+            ser.write_string(&CAPABILITIES_MEMBER_INFORMATICA_CATALOG_DISCOVERY_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_informatica_catalog_discovery_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_INFORMATICA_CATALOG_DISCOVERY_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_informatica_catalog_discovery_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_INFORMATICA_CATALOG_DISCOVERY_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_informatica_catalog_discovery_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_INFORMATICA_CATALOG_DISCOVERY_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.informatica_data_explorer_action {
+            ser.write_string(&CAPABILITIES_MEMBER_INFORMATICA_DATA_EXPLORER_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_informatica_data_explorer_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_INFORMATICA_DATA_EXPLORER_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_informatica_data_explorer_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_INFORMATICA_DATA_EXPLORER_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_informatica_data_explorer_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_INFORMATICA_DATA_EXPLORER_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.net_documents_action {
+            ser.write_string(&CAPABILITIES_MEMBER_NET_DOCUMENTS_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_net_documents_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_NET_DOCUMENTS_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_net_documents_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_NET_DOCUMENTS_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_net_documents_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_NET_DOCUMENTS_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.verisk_action {
+            ser.write_string(&CAPABILITIES_MEMBER_VERISK_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_verisk_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_VERISK_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_verisk_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_VERISK_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_verisk_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_VERISK_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.harvey_legal_ai_action {
+            ser.write_string(&CAPABILITIES_MEMBER_HARVEY_LEGAL_AI_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_harvey_legal_ai_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_HARVEY_LEGAL_AI_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_harvey_legal_ai_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_HARVEY_LEGAL_AI_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_harvey_legal_ai_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_HARVEY_LEGAL_AI_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.aws_events_central_action {
+            ser.write_string(&CAPABILITIES_MEMBER_AWS_EVENTS_CENTRAL_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_aws_events_central_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_AWS_EVENTS_CENTRAL_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_aws_events_central_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_AWS_EVENTS_CENTRAL_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_aws_events_central_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_AWS_EVENTS_CENTRAL_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.tableau_action {
+            ser.write_string(&CAPABILITIES_MEMBER_TABLEAU_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_tableau_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_TABLEAU_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_tableau_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_TABLEAU_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_tableau_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_TABLEAU_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.clio_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CLIO_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_clio_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_CLIO_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_clio_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_CLIO_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_clio_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_CLIO_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.legora_action {
+            ser.write_string(&CAPABILITIES_MEMBER_LEGORA_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_legora_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_LEGORA_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_legora_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_LEGORA_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_legora_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_LEGORA_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.meta_ads_action {
+            ser.write_string(&CAPABILITIES_MEMBER_META_ADS_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_meta_ads_action {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_META_ADS_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_meta_ads_action {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_META_ADS_ACTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_meta_ads_action {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_META_ADS_ACTION, val.as_str())?;
+        }
         if let Some(ref val) = self.topic {
             ser.write_string(&CAPABILITIES_MEMBER_TOPIC, val.as_str())?;
         }
@@ -8106,6 +9161,81 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Capabiliti
         }
         if let Some(ref val) = self.share_dynamo_db_data_source {
             ser.write_string(&CAPABILITIES_MEMBER_SHARE_DYNAMO_DB_DATA_SOURCE, val.as_str())?;
+        }
+        if let Some(ref val) = self.remote_managed_browser_automation {
+            ser.write_string(&CAPABILITIES_MEMBER_REMOTE_MANAGED_BROWSER_AUTOMATION, val.as_str())?;
+        }
+        if let Some(ref val) = self.browser_automation {
+            ser.write_string(&CAPABILITIES_MEMBER_BROWSER_AUTOMATION, val.as_str())?;
+        }
+        if let Some(ref val) = self.engram_builder {
+            ser.write_string(&CAPABILITIES_MEMBER_ENGRAM_BUILDER, val.as_str())?;
+        }
+        if let Some(ref val) = self.knowledge_memory {
+            ser.write_string(&CAPABILITIES_MEMBER_KNOWLEDGE_MEMORY, val.as_str())?;
+        }
+        if let Some(ref val) = self.create_and_update_brand_kit {
+            ser.write_string(&CAPABILITIES_MEMBER_CREATE_AND_UPDATE_BRAND_KIT, val.as_str())?;
+        }
+        if let Some(ref val) = self.code_execution {
+            ser.write_string(&CAPABILITIES_MEMBER_CODE_EXECUTION, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_flows {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_FLOWS, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_flows_with_namespace {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_FLOWS_WITH_NAMESPACE, val.as_str())?;
+        }
+        if let Some(ref val) = self.image_generation {
+            ser.write_string(&CAPABILITIES_MEMBER_IMAGE_GENERATION, val.as_str())?;
+        }
+        if let Some(ref val) = self.task_management {
+            ser.write_string(&CAPABILITIES_MEMBER_TASK_MANAGEMENT, val.as_str())?;
+        }
+        if let Some(ref val) = self.quick_desktop {
+            ser.write_string(&CAPABILITIES_MEMBER_QUICK_DESKTOP, val.as_str())?;
+        }
+        if let Some(ref val) = self.chat_notifications {
+            ser.write_string(&CAPABILITIES_MEMBER_CHAT_NOTIFICATIONS, val.as_str())?;
+        }
+        if let Some(ref val) = self.skill {
+            ser.write_string(&CAPABILITIES_MEMBER_SKILL, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_skill {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_SKILL, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_skill_with_namespace {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_SKILL_WITH_NAMESPACE, val.as_str())?;
+        }
+        if let Some(ref val) = self.plugin {
+            ser.write_string(&CAPABILITIES_MEMBER_PLUGIN, val.as_str())?;
+        }
+        if let Some(ref val) = self.share_plugin {
+            ser.write_string(&CAPABILITIES_MEMBER_SHARE_PLUGIN, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_smart_approvals {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_SMART_APPROVALS, val.as_str())?;
+        }
+        if let Some(ref val) = self.use_voice_mode {
+            ser.write_string(&CAPABILITIES_MEMBER_USE_VOICE_MODE, val.as_str())?;
+        }
+        if let Some(ref val) = self.manage_triggers {
+            ser.write_string(&CAPABILITIES_MEMBER_MANAGE_TRIGGERS, val.as_str())?;
+        }
+        if let Some(ref val) = self.briefing {
+            ser.write_string(&CAPABILITIES_MEMBER_BRIEFING, val.as_str())?;
+        }
+        if let Some(ref val) = self.acp_agents {
+            ser.write_string(&CAPABILITIES_MEMBER_ACP_AGENTS, val.as_str())?;
+        }
+        if let Some(ref val) = self.set_skill_default_install {
+            ser.write_string(&CAPABILITIES_MEMBER_SET_SKILL_DEFAULT_INSTALL, val.as_str())?;
+        }
+        if let Some(ref val) = self.set_skill_default_install_for_namespace {
+            ser.write_string(&CAPABILITIES_MEMBER_SET_SKILL_DEFAULT_INSTALL_FOR_NAMESPACE, val.as_str())?;
+        }
+        if let Some(ref val) = self.set_chat_agent_default_install {
+            ser.write_string(&CAPABILITIES_MEMBER_SET_CHAT_AGENT_DEFAULT_INSTALL, val.as_str())?;
         }
         Ok(())
     }
@@ -10758,24 +11888,423 @@ impl crate::types::builders::CapabilitiesBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.topic = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                        self.amplitude_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(373) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.edit_visual_with_q = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                        self.create_and_update_amplitude_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(374) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.build_calculated_field_with_q = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                        self.share_amplitude_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(375) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_amplitude_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(376) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.amazon_selling_partner_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(377) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_amazon_selling_partner_action =
+                            Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(378) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_amazon_selling_partner_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(379) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_amazon_selling_partner_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(380) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.docusign_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(381) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_docusign_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(382) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_docusign_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(383) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_docusign_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(384) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.epiq_ai_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(385) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_epiq_ai_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(386) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_epiq_ai_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(387) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_epiq_ai_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(388) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.informatica_catalog_discovery_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(389) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_informatica_catalog_discovery_action =
+                            Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(390) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_informatica_catalog_discovery_action =
+                            Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(391) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_informatica_catalog_discovery_action =
+                            Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(392) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.informatica_data_explorer_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(393) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_informatica_data_explorer_action =
+                            Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(394) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_informatica_data_explorer_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(395) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_informatica_data_explorer_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(396) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.net_documents_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(397) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_net_documents_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(398) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_net_documents_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(399) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_net_documents_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(400) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.verisk_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(401) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_verisk_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(402) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_verisk_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(403) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_verisk_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(404) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.harvey_legal_ai_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(405) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_harvey_legal_ai_action =
+                            Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(406) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_harvey_legal_ai_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(407) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_harvey_legal_ai_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(408) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.aws_events_central_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(409) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_aws_events_central_action =
+                            Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(410) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_aws_events_central_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(411) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_aws_events_central_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(412) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tableau_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(413) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_tableau_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(414) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_tableau_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(415) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_tableau_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(416) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.clio_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(417) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_clio_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(418) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_clio_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(419) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_clio_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(420) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.legora_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(421) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_legora_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(422) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_legora_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(423) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_legora_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(424) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.meta_ads_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(425) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_meta_ads_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(426) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_meta_ads_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(427) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_meta_ads_action = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(428) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.topic = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(429) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.edit_visual_with_q = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(430) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.build_calculated_field_with_q = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(431) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -10783,336 +12312,336 @@ impl crate::types::builders::CapabilitiesBuilder {
                             Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(376) => {
+                Some(432) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.space = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(377) => {
+                Some(433) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_spaces = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(378) => {
+                Some(434) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_spaces = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(379) => {
+                Some(435) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.chat_agent = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(380) => {
+                Some(436) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_chat_agents = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(381) => {
+                Some(437) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_chat_agents = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(382) => {
+                Some(438) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.research = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(383) => {
+                Some(439) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.self_upgrade_user_role = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(384) => {
+                Some(440) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.extension = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(385) => {
+                Some(441) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.use_browser_extension = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(386) => {
+                Some(442) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.use_word_add_in_extension = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(387) => {
+                Some(443) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.use_outlook_add_in_extension = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(388) => {
+                Some(444) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.use_excel_add_in_extension = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(389) => {
+                Some(445) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.use_powerpoint_add_in_extension = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(390) => {
+                Some(446) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.manage_shared_folders = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(391) => {
+                Some(447) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.generate_analyses = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(392) => {
+                Some(448) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.story = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(393) => {
+                Some(449) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.scenario = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(394) => {
+                Some(450) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.trigger = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(395) => {
+                Some(451) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.schedule_trigger = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(396) => {
+                Some(452) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.inbound_email_trigger = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(397) => {
+                Some(453) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.quick_event_trigger = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(398) => {
+                Some(454) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.file_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(399) => {
+                Some(455) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_file_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(400) => {
+                Some(456) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_file_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(401) => {
+                Some(457) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_file_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(402) => {
+                Some(458) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.s3_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(403) => {
+                Some(459) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_s3_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(404) => {
+                Some(460) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_s3_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(405) => {
+                Some(461) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_s3_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(406) => {
+                Some(462) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.s3_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(407) => {
+                Some(463) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_s3_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(408) => {
+                Some(464) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_s3_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(409) => {
+                Some(465) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_s3_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(410) => {
+                Some(466) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.s3_tables_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(411) => {
+                Some(467) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_s3_tables_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(412) => {
+                Some(468) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_s3_tables_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(413) => {
+                Some(469) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_s3_tables_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(414) => {
+                Some(470) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.athena_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(415) => {
+                Some(471) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_athena_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(416) => {
+                Some(472) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_athena_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(417) => {
+                Some(473) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_athena_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(418) => {
+                Some(474) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.rds_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(419) => {
+                Some(475) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_rds_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(420) => {
+                Some(476) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_rds_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(421) => {
+                Some(477) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_rds_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(422) => {
+                Some(478) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.redshift_auto_discovered_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(423) => {
+                Some(479) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -11120,7 +12649,7 @@ impl crate::types::builders::CapabilitiesBuilder {
                             Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(424) => {
+                Some(480) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -11128,7 +12657,7 @@ impl crate::types::builders::CapabilitiesBuilder {
                             Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(425) => {
+                Some(481) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
@@ -11136,1068 +12665,1243 @@ impl crate::types::builders::CapabilitiesBuilder {
                             Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(426) => {
+                Some(482) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.redshift_manual_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(427) => {
+                Some(483) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_redshift_manual_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(428) => {
+                Some(484) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_redshift_manual_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(429) => {
+                Some(485) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_redshift_manual_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(430) => {
+                Some(486) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.open_search_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(431) => {
+                Some(487) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_open_search_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(432) => {
+                Some(488) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_open_search_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(433) => {
+                Some(489) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_open_search_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(434) => {
+                Some(490) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.timestream_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(435) => {
+                Some(491) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_timestream_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(436) => {
+                Some(492) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_timestream_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(437) => {
+                Some(493) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_timestream_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(438) => {
+                Some(494) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.aurora_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(439) => {
+                Some(495) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_aurora_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(440) => {
+                Some(496) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_aurora_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(441) => {
+                Some(497) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_aurora_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(442) => {
+                Some(498) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.my_sql_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(443) => {
+                Some(499) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_my_sql_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(444) => {
+                Some(500) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_my_sql_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(445) => {
+                Some(501) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_my_sql_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(446) => {
+                Some(502) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.postgre_sql_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(447) => {
+                Some(503) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_postgre_sql_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(448) => {
+                Some(504) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_postgre_sql_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(449) => {
+                Some(505) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_postgre_sql_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(450) => {
+                Some(506) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.oracle_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(451) => {
+                Some(507) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_oracle_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(452) => {
+                Some(508) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_oracle_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(453) => {
+                Some(509) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_oracle_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(454) => {
+                Some(510) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.sql_server_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(455) => {
+                Some(511) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_sql_server_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(456) => {
+                Some(512) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_sql_server_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(457) => {
+                Some(513) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_sql_server_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(458) => {
+                Some(514) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.maria_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(459) => {
+                Some(515) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_maria_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(460) => {
+                Some(516) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_maria_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(461) => {
+                Some(517) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_maria_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(462) => {
+                Some(518) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.snowflake_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(463) => {
+                Some(519) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_snowflake_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(464) => {
+                Some(520) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_snowflake_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(465) => {
+                Some(521) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_snowflake_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(466) => {
+                Some(522) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.google_big_query_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(467) => {
+                Some(523) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_google_big_query_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(468) => {
+                Some(524) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_google_big_query_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(469) => {
+                Some(525) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_google_big_query_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(470) => {
+                Some(526) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.databricks_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(471) => {
+                Some(527) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_databricks_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(472) => {
+                Some(528) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_databricks_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(473) => {
+                Some(529) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_databricks_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(474) => {
+                Some(530) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.starburst_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(475) => {
+                Some(531) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_starburst_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(476) => {
+                Some(532) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_starburst_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(477) => {
+                Some(533) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_starburst_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(478) => {
+                Some(534) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.trino_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(479) => {
+                Some(535) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_trino_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(480) => {
+                Some(536) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_trino_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(481) => {
+                Some(537) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_trino_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(482) => {
+                Some(538) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.impala_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(483) => {
+                Some(539) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_impala_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(484) => {
+                Some(540) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_impala_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(485) => {
+                Some(541) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_impala_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(486) => {
+                Some(542) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.teradata_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(487) => {
+                Some(543) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_teradata_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(488) => {
+                Some(544) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_teradata_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(489) => {
+                Some(545) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_teradata_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(490) => {
+                Some(546) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.presto_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(491) => {
+                Some(547) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_presto_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(492) => {
+                Some(548) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_presto_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(493) => {
+                Some(549) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_presto_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(494) => {
+                Some(550) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.spark_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(495) => {
+                Some(551) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_spark_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(496) => {
+                Some(552) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_spark_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(497) => {
+                Some(553) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_spark_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(498) => {
+                Some(554) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.exasol_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(499) => {
+                Some(555) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_exasol_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(500) => {
+                Some(556) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_exasol_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(501) => {
+                Some(557) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_exasol_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(502) => {
+                Some(558) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.db2_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(503) => {
+                Some(559) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_db2_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(504) => {
+                Some(560) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_db2_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(505) => {
+                Some(561) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_db2_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(506) => {
+                Some(562) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.sap_hana_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(507) => {
+                Some(563) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_sap_hana_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(508) => {
+                Some(564) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_sap_hana_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(509) => {
+                Some(565) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_sap_hana_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(510) => {
+                Some(566) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.denodo_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(511) => {
+                Some(567) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_denodo_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(512) => {
+                Some(568) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_denodo_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(513) => {
+                Some(569) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_denodo_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(514) => {
+                Some(570) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.dremio_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(515) => {
+                Some(571) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_dremio_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(516) => {
+                Some(572) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_dremio_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(517) => {
+                Some(573) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_dremio_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(518) => {
+                Some(574) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.salesforce_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(519) => {
+                Some(575) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_salesforce_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(520) => {
+                Some(576) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_salesforce_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(521) => {
+                Some(577) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_salesforce_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(522) => {
+                Some(578) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.radiant_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(523) => {
+                Some(579) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_radiant_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(524) => {
+                Some(580) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_radiant_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(525) => {
+                Some(581) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_radiant_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(526) => {
+                Some(582) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.pay_pal_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(527) => {
+                Some(583) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_pay_pal_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(528) => {
+                Some(584) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_pay_pal_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(529) => {
+                Some(585) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_pay_pal_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(530) => {
+                Some(586) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.square_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(531) => {
+                Some(587) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_square_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(532) => {
+                Some(588) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_square_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(533) => {
+                Some(589) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_square_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(534) => {
+                Some(590) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.git_hub_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(535) => {
+                Some(591) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_git_hub_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(536) => {
+                Some(592) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_git_hub_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(537) => {
+                Some(593) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_git_hub_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(538) => {
+                Some(594) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.twitter_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(539) => {
+                Some(595) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_twitter_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(540) => {
+                Some(596) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_twitter_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(541) => {
+                Some(597) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_twitter_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(542) => {
+                Some(598) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.jira_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(543) => {
+                Some(599) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_jira_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(544) => {
+                Some(600) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_jira_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(545) => {
+                Some(601) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_jira_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(546) => {
+                Some(602) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.service_now_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(547) => {
+                Some(603) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_service_now_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(548) => {
+                Some(604) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_service_now_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(549) => {
+                Some(605) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_service_now_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(550) => {
+                Some(606) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.adobe_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(551) => {
+                Some(607) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_adobe_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(552) => {
+                Some(608) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_adobe_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(553) => {
+                Some(609) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_adobe_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(554) => {
+                Some(610) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.google_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(555) => {
+                Some(611) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_google_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(556) => {
+                Some(612) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_google_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(557) => {
+                Some(613) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_google_analytics_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(558) => {
+                Some(614) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.google_sheets_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(559) => {
+                Some(615) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_google_sheets_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(560) => {
+                Some(616) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_google_sheets_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(561) => {
+                Some(617) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_google_sheets_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(562) => {
+                Some(618) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.document_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(563) => {
+                Some(619) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_document_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(564) => {
+                Some(620) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_document_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(565) => {
+                Some(621) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_document_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(566) => {
+                Some(622) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.mongo_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(567) => {
+                Some(623) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_mongo_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(568) => {
+                Some(624) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_mongo_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(569) => {
+                Some(625) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_mongo_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(570) => {
+                Some(626) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.mongo_atlas_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(571) => {
+                Some(627) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_mongo_atlas_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(572) => {
+                Some(628) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_mongo_atlas_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(573) => {
+                Some(629) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_mongo_atlas_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(574) => {
+                Some(630) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.dynamo_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(575) => {
+                Some(631) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.create_dynamo_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(576) => {
+                Some(632) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.update_dynamo_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
-                Some(577) => {
+                Some(633) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.share_dynamo_db_data_source = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(634) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.remote_managed_browser_automation = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(635) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.browser_automation = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(636) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.engram_builder = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(637) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.knowledge_memory = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(638) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.create_and_update_brand_kit = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(639) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.code_execution = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(640) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_flows = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(641) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_flows_with_namespace = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(642) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.image_generation = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(643) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.task_management = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(644) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.quick_desktop = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(645) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.chat_notifications = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(646) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.skill = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(647) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_skill = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(648) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_skill_with_namespace = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(649) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.plugin = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(650) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.share_plugin = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(651) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_smart_approvals = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(652) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.use_voice_mode = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(653) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.manage_triggers = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(654) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.briefing = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(655) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.acp_agents = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(656) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.set_skill_default_install = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(657) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.set_skill_default_install_for_namespace = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(658) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.set_chat_agent_default_install = Some(crate::types::CapabilityState::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 _ => {}

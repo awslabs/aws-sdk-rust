@@ -22,7 +22,7 @@ impl crate::operation::list_procurement_portal_suppliers::builders::ListProcurem
 }
 /// Fluent builder constructing a request to `ListProcurementPortalSuppliers`.
 ///
-/// <p>Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.</p>
+/// <p>Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListProcurementPortalSuppliersFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

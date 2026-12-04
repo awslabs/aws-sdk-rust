@@ -19,9 +19,9 @@ pub struct PutProcurementPortalPreferenceInput {
     pub einvoice_delivery_preference: ::std::option::Option<crate::types::EinvoiceDeliveryPreference>,
     /// <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>
     pub purchase_order_retrieval_enabled: ::std::option::Option<bool>,
-    /// Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
     pub marketplace_punch_out_enabled: ::std::option::Option<bool>,
-    /// Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub marketplace_punch_out_preference: ::std::option::Option<crate::types::MarketplacePunchOutPreference>,
     /// <p>Updated list of contact information for portal administrators and technical contacts.</p>
     pub contacts: ::std::option::Option<::std::vec::Vec<crate::types::Contact>>,
@@ -61,11 +61,11 @@ impl PutProcurementPortalPreferenceInput {
     pub fn purchase_order_retrieval_enabled(&self) -> ::std::option::Option<bool> {
         self.purchase_order_retrieval_enabled
     }
-    /// Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
     pub fn marketplace_punch_out_enabled(&self) -> ::std::option::Option<bool> {
         self.marketplace_punch_out_enabled
     }
-    /// Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn marketplace_punch_out_preference(&self) -> ::std::option::Option<&crate::types::MarketplacePunchOutPreference> {
         self.marketplace_punch_out_preference.as_ref()
     }
@@ -238,31 +238,31 @@ impl PutProcurementPortalPreferenceInputBuilder {
     pub fn get_purchase_order_retrieval_enabled(&self) -> &::std::option::Option<bool> {
         &self.purchase_order_retrieval_enabled
     }
-    /// Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
     pub fn marketplace_punch_out_enabled(mut self, input: bool) -> Self {
         self.marketplace_punch_out_enabled = ::std::option::Option::Some(input);
         self
     }
-    /// Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
     pub fn set_marketplace_punch_out_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.marketplace_punch_out_enabled = input;
         self
     }
-    /// Whether Marketplace PunchOut is enabled for this connection. Defaults to false if not provided.
+    /// <p>Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.</p>
     pub fn get_marketplace_punch_out_enabled(&self) -> &::std::option::Option<bool> {
         &self.marketplace_punch_out_enabled
     }
-    /// Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn marketplace_punch_out_preference(mut self, input: crate::types::MarketplacePunchOutPreference) -> Self {
         self.marketplace_punch_out_preference = ::std::option::Option::Some(input);
         self
     }
-    /// Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn set_marketplace_punch_out_preference(mut self, input: ::std::option::Option<crate::types::MarketplacePunchOutPreference>) -> Self {
         self.marketplace_punch_out_preference = input;
         self
     }
-    /// Configuration for Marketplace PunchOut. Required when MarketplacePunchOutEnabled is true.
+    /// <p>The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub fn get_marketplace_punch_out_preference(&self) -> &::std::option::Option<crate::types::MarketplacePunchOutPreference> {
         &self.marketplace_punch_out_preference
     }

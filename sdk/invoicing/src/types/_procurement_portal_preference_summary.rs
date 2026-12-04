@@ -16,7 +16,7 @@ pub struct ProcurementPortalPreferenceSummary {
     pub buyer_identifier: ::std::string::String,
     /// <p>The domain identifier for the supplier in the procurement portal.</p>
     pub supplier_domain: crate::types::SupplierDomain,
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     pub supplier_identifier: ::std::string::String,
     /// <p>Specifies criteria for selecting which invoices should be processed using a particular procurement portal preference.</p>
     pub selector: ::std::option::Option<crate::types::ProcurementPortalPreferenceSelector>,
@@ -24,7 +24,7 @@ pub struct ProcurementPortalPreferenceSummary {
     pub einvoice_delivery_enabled: bool,
     /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference.</p>
     pub purchase_order_retrieval_enabled: bool,
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub marketplace_punch_out_enabled: ::std::option::Option<bool>,
     /// <p>The current status of the e-invoice delivery preference in this summary.</p>
     pub einvoice_delivery_preference_status: ::std::option::Option<crate::types::ProcurementPortalPreferenceStatus>,
@@ -69,7 +69,7 @@ impl ProcurementPortalPreferenceSummary {
     pub fn supplier_domain(&self) -> &crate::types::SupplierDomain {
         &self.supplier_domain
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     pub fn supplier_identifier(&self) -> &str {
         use std::ops::Deref;
         self.supplier_identifier.deref()
@@ -86,7 +86,7 @@ impl ProcurementPortalPreferenceSummary {
     pub fn purchase_order_retrieval_enabled(&self) -> bool {
         self.purchase_order_retrieval_enabled
     }
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub fn marketplace_punch_out_enabled(&self) -> ::std::option::Option<bool> {
         self.marketplace_punch_out_enabled
     }
@@ -240,18 +240,18 @@ impl ProcurementPortalPreferenceSummaryBuilder {
     pub fn get_supplier_domain(&self) -> &::std::option::Option<crate::types::SupplierDomain> {
         &self.supplier_domain
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     /// This field is required.
     pub fn supplier_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.supplier_identifier = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     pub fn set_supplier_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.supplier_identifier = input;
         self
     }
-    /// <p>The unique identifier for the supplier in the procurement portal.</p>
+    /// <p>The supplier identifier in the procurement portal.</p>
     pub fn get_supplier_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.supplier_identifier
     }
@@ -299,17 +299,17 @@ impl ProcurementPortalPreferenceSummaryBuilder {
     pub fn get_purchase_order_retrieval_enabled(&self) -> &::std::option::Option<bool> {
         &self.purchase_order_retrieval_enabled
     }
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub fn marketplace_punch_out_enabled(mut self, input: bool) -> Self {
         self.marketplace_punch_out_enabled = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub fn set_marketplace_punch_out_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.marketplace_punch_out_enabled = input;
         self
     }
-    /// <p>Indicates whether Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
+    /// <p>Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to <code>false</code>.</p>
     pub fn get_marketplace_punch_out_enabled(&self) -> &::std::option::Option<bool> {
         &self.marketplace_punch_out_enabled
     }

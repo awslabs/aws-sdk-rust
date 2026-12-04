@@ -59,14 +59,14 @@ pub(crate) struct Handle {
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`GetBuyerDashboard`](crate::operation::get_buyer_dashboard) operation has
-/// a [`Client::get_buyer_dashboard`], function which returns a builder for that operation.
+/// For example, the [`CreateDataSubscription`](crate::operation::create_data_subscription) operation has
+/// a [`Client::create_data_subscription`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.get_buyer_dashboard()
-///     .dashboard_identifier("example")
+/// let result = client.create_data_subscription()
+///     .dataset_identifier("example")
 ///     .send()
 ///     .await;
 /// ```
@@ -136,6 +136,8 @@ impl Client {
     }
 }
 
+mod create_data_subscription;
+
 /// Operation customization and supporting types.
 ///
 /// The underlying HTTP requests made during an operation can be customized
@@ -147,7 +149,7 @@ impl Client {
 /// # let client: aws_sdk_marketplacereporting::Client = unimplemented!();
 /// use ::http_1x::header::{HeaderName, HeaderValue};
 ///
-/// let result = client.get_buyer_dashboard()
+/// let result = client.create_data_subscription()
 ///     .customize()
 ///     .mutate_request(|req| {
 ///         // Add `x-example-header` with value
@@ -163,4 +165,16 @@ impl Client {
 /// ```
 pub mod customize;
 
+mod delete_data_subscription;
+
 mod get_buyer_dashboard;
+
+mod get_data_subscription;
+
+mod list_data_subscriptions;
+
+mod list_tags_for_resource;
+
+mod tag_resource;
+
+mod untag_resource;

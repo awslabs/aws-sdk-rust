@@ -14,6 +14,7 @@
 /// match procurementportalname {
 ///     ProcurementPortalName::Coupa => { /* ... */ },
 ///     ProcurementPortalName::SapBusinessNetwork => { /* ... */ },
+///     ProcurementPortalName::Zip => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -46,6 +47,8 @@ pub enum ProcurementPortalName {
     Coupa,
     #[allow(missing_docs)] // documentation missing in model
     SapBusinessNetwork,
+    #[allow(missing_docs)] // documentation missing in model
+    Zip,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -55,6 +58,7 @@ impl ::std::convert::From<&str> for ProcurementPortalName {
         match s {
             "COUPA" => ProcurementPortalName::Coupa,
             "SAP_BUSINESS_NETWORK" => ProcurementPortalName::SapBusinessNetwork,
+            "ZIP" => ProcurementPortalName::Zip,
             other => ProcurementPortalName::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -72,12 +76,13 @@ impl ProcurementPortalName {
         match self {
             ProcurementPortalName::Coupa => "COUPA",
             ProcurementPortalName::SapBusinessNetwork => "SAP_BUSINESS_NETWORK",
+            ProcurementPortalName::Zip => "ZIP",
             ProcurementPortalName::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["COUPA", "SAP_BUSINESS_NETWORK"]
+        &["COUPA", "SAP_BUSINESS_NETWORK", "ZIP"]
     }
 }
 impl ::std::convert::AsRef<str> for ProcurementPortalName {
@@ -102,6 +107,7 @@ impl ::std::fmt::Display for ProcurementPortalName {
         match self {
             ProcurementPortalName::Coupa => write!(f, "COUPA"),
             ProcurementPortalName::SapBusinessNetwork => write!(f, "SAP_BUSINESS_NETWORK"),
+            ProcurementPortalName::Zip => write!(f, "ZIP"),
             ProcurementPortalName::Unknown(value) => write!(f, "{value}"),
         }
     }

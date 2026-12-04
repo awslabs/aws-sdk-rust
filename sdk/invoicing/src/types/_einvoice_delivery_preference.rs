@@ -8,7 +8,13 @@ pub struct EinvoiceDeliveryPreference {
     pub einvoice_delivery_document_types: ::std::vec::Vec<crate::types::EinvoiceDeliveryDocumentType>,
     /// <p>The types of attachments to include with the e-invoice delivery.</p>
     pub einvoice_delivery_attachment_types: ::std::option::Option<::std::vec::Vec<crate::types::EinvoiceDeliveryAttachmentType>>,
-    /// <p>The communication protocol to use for e-invoice delivery.</p>
+    /// <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
+    /// <li>
+    /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
+    /// </ul>
     pub protocol: crate::types::Protocol,
     /// <p>The sources of purchase order data to use for e-invoice generation and delivery.</p>
     pub purchase_order_data_sources: ::std::vec::Vec<crate::types::PurchaseOrderDataSource>,
@@ -29,7 +35,13 @@ impl EinvoiceDeliveryPreference {
     pub fn einvoice_delivery_attachment_types(&self) -> &[crate::types::EinvoiceDeliveryAttachmentType] {
         self.einvoice_delivery_attachment_types.as_deref().unwrap_or_default()
     }
-    /// <p>The communication protocol to use for e-invoice delivery.</p>
+    /// <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
+    /// <li>
+    /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
+    /// </ul>
     pub fn protocol(&self) -> &crate::types::Protocol {
         &self.protocol
     }
@@ -112,18 +124,36 @@ impl EinvoiceDeliveryPreferenceBuilder {
     pub fn get_einvoice_delivery_attachment_types(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::EinvoiceDeliveryAttachmentType>> {
         &self.einvoice_delivery_attachment_types
     }
-    /// <p>The communication protocol to use for e-invoice delivery.</p>
+    /// <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
+    /// <li>
+    /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
+    /// </ul>
     /// This field is required.
     pub fn protocol(mut self, input: crate::types::Protocol) -> Self {
         self.protocol = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The communication protocol to use for e-invoice delivery.</p>
+    /// <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
+    /// <li>
+    /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
+    /// </ul>
     pub fn set_protocol(mut self, input: ::std::option::Option<crate::types::Protocol>) -> Self {
         self.protocol = input;
         self
     }
-    /// <p>The communication protocol to use for e-invoice delivery.</p>
+    /// <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p>
+    /// <ul>
+    /// <li>
+    /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
+    /// <li>
+    /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
+    /// </ul>
     pub fn get_protocol(&self) -> &::std::option::Option<crate::types::Protocol> {
         &self.protocol
     }

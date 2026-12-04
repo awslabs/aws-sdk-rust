@@ -219,6 +219,9 @@ pub(crate) fn de_get_network(
                             .transpose()?,
                     );
                 }
+                "tags" => {
+                    builder = builder.set_tags(crate::protocol_serde::shape_network_tags::de_network_tags(tokens, _value, depth + 1)?);
+                }
                 _ => ::aws_smithy_json::deserialize::token::skip_value(tokens)?,
             },
             other => {

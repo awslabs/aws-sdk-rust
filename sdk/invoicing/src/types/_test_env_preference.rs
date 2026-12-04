@@ -2,7 +2,7 @@
 
 /// <p>Contains configuration settings for testing the procurement portal integration in a non-production environment.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct TestEnvPreference {
     /// <p>The domain identifier for the buyer in the test environment of the procurement portal.</p>
     pub buyer_domain: crate::types::BuyerDomain,
@@ -10,7 +10,7 @@ pub struct TestEnvPreference {
     pub buyer_identifier: ::std::string::String,
     /// <p>The domain identifier for the supplier in the test environment of the procurement portal.</p>
     pub supplier_domain: crate::types::SupplierDomain,
-    /// <p>The unique identifier for the supplier in the test environment of the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the test environment of the procurement portal.</p>
     pub supplier_identifier: ::std::string::String,
     /// <p>The shared secret or authentication credential used for secure communication with the test environment.</p>
     pub procurement_portal_shared_secret: ::std::option::Option<::std::string::String>,
@@ -18,6 +18,8 @@ pub struct TestEnvPreference {
     pub procurement_portal_instance_endpoint: ::std::option::Option<::std::string::String>,
     /// <p>The endpoint URL used for retrieving purchase orders in the test environment.</p>
     pub purchase_order_retrieval_endpoint: ::std::option::Option<::std::string::String>,
+    /// <p>The test environment email address that receives customer invoices for Zip.</p>
+    pub einvoice_delivery_email: ::std::option::Option<::std::string::String>,
 }
 impl TestEnvPreference {
     /// <p>The domain identifier for the buyer in the test environment of the procurement portal.</p>
@@ -33,7 +35,7 @@ impl TestEnvPreference {
     pub fn supplier_domain(&self) -> &crate::types::SupplierDomain {
         &self.supplier_domain
     }
-    /// <p>The unique identifier for the supplier in the test environment of the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the test environment of the procurement portal.</p>
     pub fn supplier_identifier(&self) -> &str {
         use std::ops::Deref;
         self.supplier_identifier.deref()
@@ -50,6 +52,24 @@ impl TestEnvPreference {
     pub fn purchase_order_retrieval_endpoint(&self) -> ::std::option::Option<&str> {
         self.purchase_order_retrieval_endpoint.as_deref()
     }
+    /// <p>The test environment email address that receives customer invoices for Zip.</p>
+    pub fn einvoice_delivery_email(&self) -> ::std::option::Option<&str> {
+        self.einvoice_delivery_email.as_deref()
+    }
+}
+impl ::std::fmt::Debug for TestEnvPreference {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TestEnvPreference");
+        formatter.field("buyer_domain", &self.buyer_domain);
+        formatter.field("buyer_identifier", &self.buyer_identifier);
+        formatter.field("supplier_domain", &self.supplier_domain);
+        formatter.field("supplier_identifier", &self.supplier_identifier);
+        formatter.field("procurement_portal_shared_secret", &self.procurement_portal_shared_secret);
+        formatter.field("procurement_portal_instance_endpoint", &self.procurement_portal_instance_endpoint);
+        formatter.field("purchase_order_retrieval_endpoint", &self.purchase_order_retrieval_endpoint);
+        formatter.field("einvoice_delivery_email", &"*** Sensitive Data Redacted ***");
+        formatter.finish()
+    }
 }
 impl TestEnvPreference {
     /// Creates a new builder-style object to manufacture [`TestEnvPreference`](crate::types::TestEnvPreference).
@@ -59,7 +79,7 @@ impl TestEnvPreference {
 }
 
 /// A builder for [`TestEnvPreference`](crate::types::TestEnvPreference).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct TestEnvPreferenceBuilder {
     pub(crate) buyer_domain: ::std::option::Option<crate::types::BuyerDomain>,
@@ -69,6 +89,7 @@ pub struct TestEnvPreferenceBuilder {
     pub(crate) procurement_portal_shared_secret: ::std::option::Option<::std::string::String>,
     pub(crate) procurement_portal_instance_endpoint: ::std::option::Option<::std::string::String>,
     pub(crate) purchase_order_retrieval_endpoint: ::std::option::Option<::std::string::String>,
+    pub(crate) einvoice_delivery_email: ::std::option::Option<::std::string::String>,
 }
 impl TestEnvPreferenceBuilder {
     /// <p>The domain identifier for the buyer in the test environment of the procurement portal.</p>
@@ -116,18 +137,18 @@ impl TestEnvPreferenceBuilder {
     pub fn get_supplier_domain(&self) -> &::std::option::Option<crate::types::SupplierDomain> {
         &self.supplier_domain
     }
-    /// <p>The unique identifier for the supplier in the test environment of the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the test environment of the procurement portal.</p>
     /// This field is required.
     pub fn supplier_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.supplier_identifier = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The unique identifier for the supplier in the test environment of the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the test environment of the procurement portal.</p>
     pub fn set_supplier_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.supplier_identifier = input;
         self
     }
-    /// <p>The unique identifier for the supplier in the test environment of the procurement portal.</p>
+    /// <p>Specifies the supplier identifier in the test environment of the procurement portal.</p>
     pub fn get_supplier_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.supplier_identifier
     }
@@ -173,6 +194,20 @@ impl TestEnvPreferenceBuilder {
     pub fn get_purchase_order_retrieval_endpoint(&self) -> &::std::option::Option<::std::string::String> {
         &self.purchase_order_retrieval_endpoint
     }
+    /// <p>The test environment email address that receives customer invoices for Zip.</p>
+    pub fn einvoice_delivery_email(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.einvoice_delivery_email = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The test environment email address that receives customer invoices for Zip.</p>
+    pub fn set_einvoice_delivery_email(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.einvoice_delivery_email = input;
+        self
+    }
+    /// <p>The test environment email address that receives customer invoices for Zip.</p>
+    pub fn get_einvoice_delivery_email(&self) -> &::std::option::Option<::std::string::String> {
+        &self.einvoice_delivery_email
+    }
     /// Consumes the builder and constructs a [`TestEnvPreference`](crate::types::TestEnvPreference).
     /// This method will fail if any of the following fields are not set:
     /// - [`buyer_domain`](crate::types::builders::TestEnvPreferenceBuilder::buyer_domain)
@@ -208,6 +243,21 @@ impl TestEnvPreferenceBuilder {
             procurement_portal_shared_secret: self.procurement_portal_shared_secret,
             procurement_portal_instance_endpoint: self.procurement_portal_instance_endpoint,
             purchase_order_retrieval_endpoint: self.purchase_order_retrieval_endpoint,
+            einvoice_delivery_email: self.einvoice_delivery_email,
         })
+    }
+}
+impl ::std::fmt::Debug for TestEnvPreferenceBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TestEnvPreferenceBuilder");
+        formatter.field("buyer_domain", &self.buyer_domain);
+        formatter.field("buyer_identifier", &self.buyer_identifier);
+        formatter.field("supplier_domain", &self.supplier_domain);
+        formatter.field("supplier_identifier", &self.supplier_identifier);
+        formatter.field("procurement_portal_shared_secret", &self.procurement_portal_shared_secret);
+        formatter.field("procurement_portal_instance_endpoint", &self.procurement_portal_instance_endpoint);
+        formatter.field("purchase_order_retrieval_endpoint", &self.purchase_order_retrieval_endpoint);
+        formatter.field("einvoice_delivery_email", &"*** Sensitive Data Redacted ***");
+        formatter.finish()
     }
 }

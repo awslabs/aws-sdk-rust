@@ -66,6 +66,17 @@ static H265COLORSPACESETTINGS_MEMBER_HLG2020_SETTINGS: ::aws_smithy_schema::Sche
     5,
 )
 .with_json_name("hlg2020Settings");
+static H265COLORSPACESETTINGS_MEMBER_DOLBY_VISION84_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#H265ColorSpaceSettings$DolbyVision84Settings",
+        "com.amazonaws.medialive",
+        "H265ColorSpaceSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "DolbyVision84Settings",
+    6,
+)
+.with_json_name("dolbyVision84Settings");
 static H265COLORSPACESETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medialive#H265ColorSpaceSettings",
@@ -80,6 +91,7 @@ static H265COLORSPACESETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &H265COLORSPACESETTINGS_MEMBER_REC601_SETTINGS,
         &H265COLORSPACESETTINGS_MEMBER_REC709_SETTINGS,
         &H265COLORSPACESETTINGS_MEMBER_HLG2020_SETTINGS,
+        &H265COLORSPACESETTINGS_MEMBER_DOLBY_VISION84_SETTINGS,
     ],
 );
 impl crate::types::H265ColorSpaceSettings {
@@ -113,6 +125,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::H265ColorS
         }
         if let Some(ref val) = self.hlg2020_settings {
             ser.write_struct(&H265COLORSPACESETTINGS_MEMBER_HLG2020_SETTINGS, val)?;
+        }
+        if let Some(ref val) = self.dolby_vision84_settings {
+            ser.write_struct(&H265COLORSPACESETTINGS_MEMBER_DOLBY_VISION84_SETTINGS, val)?;
         }
         Ok(())
     }
@@ -171,6 +186,13 @@ impl crate::types::builders::H265ColorSpaceSettingsBuilder {
                         deser.read_null()?;
                     } else {
                         self.hlg2020_settings = Some(crate::types::Hlg2020Settings::deserialize(deser)?);
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.dolby_vision84_settings = Some(crate::types::DolbyVision84Settings::deserialize(deser)?);
                     }
                 }
                 _ => {}

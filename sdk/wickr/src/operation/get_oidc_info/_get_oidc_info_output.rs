@@ -5,7 +5,11 @@
 pub struct GetOidcInfoOutput {
     /// <p>The OpenID Connect configuration information for the network, including issuer, client ID, scopes, and other SSO settings.</p>
     pub openid_connect_info: ::std::option::Option<crate::types::OidcConfigInfo>,
-    /// <p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    #[deprecated(
+        note = "Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub token_info: ::std::option::Option<crate::types::OidcTokenInfo>,
     _request_id: Option<String>,
 }
@@ -14,7 +18,11 @@ impl GetOidcInfoOutput {
     pub fn openid_connect_info(&self) -> ::std::option::Option<&crate::types::OidcConfigInfo> {
         self.openid_connect_info.as_ref()
     }
-    /// <p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    #[deprecated(
+        note = "Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn token_info(&self) -> ::std::option::Option<&crate::types::OidcTokenInfo> {
         self.token_info.as_ref()
     }
@@ -54,17 +62,29 @@ impl GetOidcInfoOutputBuilder {
     pub fn get_openid_connect_info(&self) -> &::std::option::Option<crate::types::OidcConfigInfo> {
         &self.openid_connect_info
     }
-    /// <p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    #[deprecated(
+        note = "Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn token_info(mut self, input: crate::types::OidcTokenInfo) -> Self {
         self.token_info = ::std::option::Option::Some(input);
         self
     }
-    /// <p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    #[deprecated(
+        note = "Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn set_token_info(mut self, input: ::std::option::Option<crate::types::OidcTokenInfo>) -> Self {
         self.token_info = input;
         self
     }
-    /// <p>OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    /// <p>Deprecated. This member is retained only for backward compatibility. Do not use <code>GetOidcInfo</code> for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).</p>
+    #[deprecated(
+        note = "Do not use GetOidcInfo for OIDC token exchange. This member is retained only for backward compatibility.",
+        since = "2026-10-05"
+    )]
     pub fn get_token_info(&self) -> &::std::option::Option<crate::types::OidcTokenInfo> {
         &self.token_info
     }

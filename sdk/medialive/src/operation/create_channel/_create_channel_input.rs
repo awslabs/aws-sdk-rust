@@ -45,7 +45,7 @@ pub struct CreateChannelInput {
     pub channel_security_groups: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// Include this setting to include Elemental Inference features in this channel.
     pub inference_settings: ::std::option::Option<crate::types::InferenceSettings>,
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
     pub jpeg_xs_input_specification: ::std::option::Option<crate::types::JpegXsInputSpecification>,
 }
 impl CreateChannelInput {
@@ -136,7 +136,7 @@ impl CreateChannelInput {
     pub fn inference_settings(&self) -> ::std::option::Option<&crate::types::InferenceSettings> {
         self.inference_settings.as_ref()
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
     pub fn jpeg_xs_input_specification(&self) -> ::std::option::Option<&crate::types::JpegXsInputSpecification> {
         self.jpeg_xs_input_specification.as_ref()
     }
@@ -482,17 +482,17 @@ impl CreateChannelInputBuilder {
     pub fn get_inference_settings(&self) -> &::std::option::Option<crate::types::InferenceSettings> {
         &self.inference_settings
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
     pub fn jpeg_xs_input_specification(mut self, input: crate::types::JpegXsInputSpecification) -> Self {
         self.jpeg_xs_input_specification = ::std::option::Option::Some(input);
         self
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
     pub fn set_jpeg_xs_input_specification(mut self, input: ::std::option::Option<crate::types::JpegXsInputSpecification>) -> Self {
         self.jpeg_xs_input_specification = input;
         self
     }
-    /// Specification of JPEG XS inputs for this channel
+    /// Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
     pub fn get_jpeg_xs_input_specification(&self) -> &::std::option::Option<crate::types::JpegXsInputSpecification> {
         &self.jpeg_xs_input_specification
     }

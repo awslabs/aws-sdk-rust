@@ -23,7 +23,21 @@ pub fn parse_http_error_metadata(
     crate::json_errors::parse_error_metadata(response_body, response_headers)
 }
 
+pub(crate) mod shape_create_data_subscription;
+
+pub(crate) mod shape_delete_data_subscription;
+
 pub(crate) mod shape_get_buyer_dashboard;
+
+pub(crate) mod shape_get_data_subscription;
+
+pub(crate) mod shape_list_data_subscriptions;
+
+pub(crate) mod shape_list_tags_for_resource;
+
+pub(crate) mod shape_tag_resource;
+
+pub(crate) mod shape_untag_resource;
 
 pub(crate) fn or_empty_doc(data: &[u8]) -> &[u8] {
     if data.is_empty() {
@@ -37,10 +51,44 @@ pub(crate) mod shape_access_denied_exception;
 
 pub(crate) mod shape_bad_request_exception;
 
+pub(crate) mod shape_conflict_exception;
+
+pub(crate) mod shape_create_data_subscription_input;
+
+pub(crate) mod shape_delete_data_subscription_input;
+
 pub(crate) mod shape_get_buyer_dashboard_input;
+
+pub(crate) mod shape_get_data_subscription_input;
+
+pub(crate) mod shape_idempotent_parameter_mismatch_exception;
 
 pub(crate) mod shape_internal_server_exception;
 
+pub(crate) mod shape_kms_key_access_exception;
+
+pub(crate) mod shape_list_data_subscriptions_input;
+
+pub(crate) mod shape_list_tags_for_resource_input;
+
+pub(crate) mod shape_resource_not_found_exception;
+
+pub(crate) mod shape_s3_access_exception;
+
+pub(crate) mod shape_service_quota_exceeded_exception;
+
+pub(crate) mod shape_tag_resource_input;
+
+pub(crate) mod shape_throttling_exception;
+
 pub(crate) mod shape_unauthorized_exception;
 
+pub(crate) mod shape_untag_resource_input;
+
+pub(crate) mod shape_data_subscription_summary_list;
+
 pub(crate) mod shape_embedding_domains;
+
+pub(crate) mod shape_tag_map;
+
+pub(crate) mod shape_data_subscription_summary;

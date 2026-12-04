@@ -22,7 +22,7 @@ impl crate::operation::update_workspace_visibility::builders::UpdateWorkspaceVis
 }
 /// Fluent builder constructing a request to `UpdateWorkspaceVisibility`.
 ///
-/// <p>Updates the visibility setting of a workspace, controlling whether it is available to all users, assigned users only, or none.</p>
+/// <p>Updates the visibility setting of a workspace. The setting controls whether the workspace is available to all users, only to assigned users and routing profiles, to end customers who sign in with a customer profile, or to no one.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateWorkspaceVisibilityFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

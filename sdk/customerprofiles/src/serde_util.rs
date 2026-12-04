@@ -56,6 +56,27 @@ pub(crate) fn create_domain_layout_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn conflict_exception_correct_errors(
+    mut builder: crate::types::error::builders::ConflictExceptionBuilder,
+) -> crate::types::error::builders::ConflictExceptionBuilder {
+    if builder.message.is_none() {
+        builder.message = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn create_domain_replica_definition_output_output_correct_errors(
+    mut builder: crate::operation::create_domain_replica_definition::builders::CreateDomainReplicaDefinitionOutputBuilder,
+) -> crate::operation::create_domain_replica_definition::builders::CreateDomainReplicaDefinitionOutputBuilder {
+    if builder.domain_replica_definition.is_none() {
+        builder.domain_replica_definition = {
+            let builder = crate::types::builders::DomainReplicaDefinitionBuilder::default();
+            crate::serde_util::domain_replica_definition_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn create_event_stream_output_output_correct_errors(
     mut builder: crate::operation::create_event_stream::builders::CreateEventStreamOutputBuilder,
 ) -> crate::operation::create_event_stream::builders::CreateEventStreamOutputBuilder {
@@ -269,6 +290,18 @@ pub(crate) fn get_domain_object_type_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_domain_replica_definition_output_output_correct_errors(
+    mut builder: crate::operation::get_domain_replica_definition::builders::GetDomainReplicaDefinitionOutputBuilder,
+) -> crate::operation::get_domain_replica_definition::builders::GetDomainReplicaDefinitionOutputBuilder {
+    if builder.domain_replica_definition.is_none() {
+        builder.domain_replica_definition = {
+            let builder = crate::types::builders::DomainReplicaDefinitionBuilder::default();
+            crate::serde_util::domain_replica_definition_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn get_event_stream_output_output_correct_errors(
     mut builder: crate::operation::get_event_stream::builders::GetEventStreamOutputBuilder,
 ) -> crate::operation::get_event_stream::builders::GetEventStreamOutputBuilder {
@@ -463,6 +496,15 @@ pub(crate) fn get_upload_job_path_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_domain_replica_definitions_output_output_correct_errors(
+    mut builder: crate::operation::list_domain_replica_definitions::builders::ListDomainReplicaDefinitionsOutputBuilder,
+) -> crate::operation::list_domain_replica_definitions::builders::ListDomainReplicaDefinitionsOutputBuilder {
+    if builder.domain_replica_definitions.is_none() {
+        builder.domain_replica_definitions = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_intent_types_output_output_correct_errors(
     mut builder: crate::operation::list_intent_types::builders::ListIntentTypesOutputBuilder,
 ) -> crate::operation::list_intent_types::builders::ListIntentTypesOutputBuilder {
@@ -541,6 +583,18 @@ pub(crate) fn update_domain_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn update_domain_replica_definition_output_output_correct_errors(
+    mut builder: crate::operation::update_domain_replica_definition::builders::UpdateDomainReplicaDefinitionOutputBuilder,
+) -> crate::operation::update_domain_replica_definition::builders::UpdateDomainReplicaDefinitionOutputBuilder {
+    if builder.domain_replica_definition.is_none() {
+        builder.domain_replica_definition = {
+            let builder = crate::types::builders::DomainReplicaDefinitionBuilder::default();
+            crate::serde_util::domain_replica_definition_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn update_profile_output_output_correct_errors(
     mut builder: crate::operation::update_profile::builders::UpdateProfileOutputBuilder,
 ) -> crate::operation::update_profile::builders::UpdateProfileOutputBuilder {
@@ -555,6 +609,24 @@ pub(crate) fn update_recommender_output_output_correct_errors(
 ) -> crate::operation::update_recommender::builders::UpdateRecommenderOutputBuilder {
     if builder.recommender_name.is_none() {
         builder.recommender_name = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn domain_replica_definition_correct_errors(
+    mut builder: crate::types::builders::DomainReplicaDefinitionBuilder,
+) -> crate::types::builders::DomainReplicaDefinitionBuilder {
+    if builder.region.is_none() {
+        builder.region = Some(Default::default())
+    }
+    if builder.kms_key.is_none() {
+        builder.kms_key = Some(Default::default())
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.last_updated_at.is_none() {
+        builder.last_updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }

@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum Destination {
-    /// <p>Contains information about an Amazon Kinesis Data Firehose delivery stream.</p>
+    /// <p>Contains information about an Amazon Data Firehose delivery stream.</p>
     FirehoseStream(crate::types::FirehoseStream),
     /// <p>Contains information about an Amazon S3 bucket.</p>
     S3Bucket(crate::types::S3Bucket),
