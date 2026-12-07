@@ -39,6 +39,7 @@ impl crate::operation::accept_handshake::builders::AcceptHandshakeInputBuilder {
 /// <p>Approve all features request (<code>ENABLE_ALL_FEATURES</code>)</p></li>
 /// </ul>
 /// <p>For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_accept-decline-invite.html">Responding to invitations</a> and <a href="https://docs.aws.amazon.com/organizations/latest/userguide/manage-begin-all-features-standard-migration.html#manage-approve-all-features-invite">Enabling all features</a> in the <i>Organizations User Guide</i>.</p>
+/// <p>Some invitation handshakes require a one-time passcode to join an organization. For these invitations, the handshake's <code>Resources</code> includes a <code>VERIFICATION_METHOD</code> entry with the value <code>ONE_TIME_PASSCODE</code>, and we send a one-time passcode to the primary email address of the invited account. To accept the invitation, specify the passcode in the <code>OneTimePasscode</code> parameter. A passcode is valid for 15 minutes. To get a new passcode, call <code>ResendOneTimePasscode</code>.</p>
 /// <p>When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an <code>AccountJoinedOrganization</code> event is logged with <code>joinedMethod:INVITED</code> and <code>joinedTime</code> fields. If the account departed one organization and joined another, both an <code>AccountDepartedOrganization</code> event with <code>departureMethod:LEFT</code> and <code>departureTime</code> and an <code>AccountJoinedOrganization</code> event with <code>joinedMethod:INVITED</code> and <code>joinedTime</code> are logged in their respective management accounts.</p>
 /// <p>When a billing transfer (<code>TRANSFER_RESPONSIBILITY</code>) handshake is accepted, Organizations publishes a <code>ResponsibilityTransferAccepted</code> service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_cloudtrail-integration.html#Log-entries-accept-responsibility-transfer">Example log entries: AcceptResponsibilityTransfer</a> in the <i>Organizations User Guide</i>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
@@ -142,5 +143,19 @@ impl AcceptHandshakeFluentBuilder {
     /// <p>The <a href="http://wikipedia.org/wiki/regex">regex pattern</a> for handshake ID string requires "h-" followed by from 8 to 32 lowercase letters or digits.</p>
     pub fn get_handshake_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_handshake_id()
+    }
+    /// <p>The one-time passcode that we sent to the primary email address of the invited account. Required only when the handshake's <code>Resources</code> includes a <code>VERIFICATION_METHOD</code> entry with the value <code>ONE_TIME_PASSCODE</code>. If you requested a new passcode, specify the most recent one. If you specify this parameter for a handshake that doesn't require a passcode, the operation fails with <code>ConstraintViolationException</code> and the reason <code>ONE_TIME_PASSCODE_NOT_APPLICABLE</code>.</p>
+    pub fn one_time_passcode(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.one_time_passcode(input.into());
+        self
+    }
+    /// <p>The one-time passcode that we sent to the primary email address of the invited account. Required only when the handshake's <code>Resources</code> includes a <code>VERIFICATION_METHOD</code> entry with the value <code>ONE_TIME_PASSCODE</code>. If you requested a new passcode, specify the most recent one. If you specify this parameter for a handshake that doesn't require a passcode, the operation fails with <code>ConstraintViolationException</code> and the reason <code>ONE_TIME_PASSCODE_NOT_APPLICABLE</code>.</p>
+    pub fn set_one_time_passcode(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_one_time_passcode(input);
+        self
+    }
+    /// <p>The one-time passcode that we sent to the primary email address of the invited account. Required only when the handshake's <code>Resources</code> includes a <code>VERIFICATION_METHOD</code> entry with the value <code>ONE_TIME_PASSCODE</code>. If you requested a new passcode, specify the most recent one. If you specify this parameter for a handshake that doesn't require a passcode, the operation fails with <code>ConstraintViolationException</code> and the reason <code>ONE_TIME_PASSCODE_NOT_APPLICABLE</code>.</p>
+    pub fn get_one_time_passcode(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_one_time_passcode()
     }
 }

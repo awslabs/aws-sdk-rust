@@ -20,6 +20,8 @@ pub struct HandshakeResource {
     /// <p><b>OWNER_NAME</b>: Name of the sender.</p></li>
     /// <li>
     /// <p><b>NOTES</b>: Additional text included by the sender for the recipient.</p></li>
+    /// <li>
+    /// <p><b>VERIFICATION_METHOD</b>: Verification required to accept the handshake. The value <code>ONE_TIME_PASSCODE</code> means the recipient must specify a one-time passcode in the <code>OneTimePasscode</code> parameter of <code>AcceptHandshake</code>.</p></li>
     /// </ul>
     pub r#type: ::std::option::Option<crate::types::HandshakeResourceType>,
     /// <p>An array of <code>HandshakeResource</code> objects. When needed, contains additional details for a handshake. For example, the email address for the sender.</p>
@@ -44,6 +46,8 @@ impl HandshakeResource {
     /// <p><b>OWNER_NAME</b>: Name of the sender.</p></li>
     /// <li>
     /// <p><b>NOTES</b>: Additional text included by the sender for the recipient.</p></li>
+    /// <li>
+    /// <p><b>VERIFICATION_METHOD</b>: Verification required to accept the handshake. The value <code>ONE_TIME_PASSCODE</code> means the recipient must specify a one-time passcode in the <code>OneTimePasscode</code> parameter of <code>AcceptHandshake</code>.</p></li>
     /// </ul>
     pub fn r#type(&self) -> ::std::option::Option<&crate::types::HandshakeResourceType> {
         self.r#type.as_ref()
@@ -108,6 +112,8 @@ impl HandshakeResourceBuilder {
     /// <p><b>OWNER_NAME</b>: Name of the sender.</p></li>
     /// <li>
     /// <p><b>NOTES</b>: Additional text included by the sender for the recipient.</p></li>
+    /// <li>
+    /// <p><b>VERIFICATION_METHOD</b>: Verification required to accept the handshake. The value <code>ONE_TIME_PASSCODE</code> means the recipient must specify a one-time passcode in the <code>OneTimePasscode</code> parameter of <code>AcceptHandshake</code>.</p></li>
     /// </ul>
     pub fn r#type(mut self, input: crate::types::HandshakeResourceType) -> Self {
         self.r#type = ::std::option::Option::Some(input);
@@ -127,6 +133,8 @@ impl HandshakeResourceBuilder {
     /// <p><b>OWNER_NAME</b>: Name of the sender.</p></li>
     /// <li>
     /// <p><b>NOTES</b>: Additional text included by the sender for the recipient.</p></li>
+    /// <li>
+    /// <p><b>VERIFICATION_METHOD</b>: Verification required to accept the handshake. The value <code>ONE_TIME_PASSCODE</code> means the recipient must specify a one-time passcode in the <code>OneTimePasscode</code> parameter of <code>AcceptHandshake</code>.</p></li>
     /// </ul>
     pub fn set_type(mut self, input: ::std::option::Option<crate::types::HandshakeResourceType>) -> Self {
         self.r#type = input;
@@ -146,6 +154,8 @@ impl HandshakeResourceBuilder {
     /// <p><b>OWNER_NAME</b>: Name of the sender.</p></li>
     /// <li>
     /// <p><b>NOTES</b>: Additional text included by the sender for the recipient.</p></li>
+    /// <li>
+    /// <p><b>VERIFICATION_METHOD</b>: Verification required to accept the handshake. The value <code>ONE_TIME_PASSCODE</code> means the recipient must specify a one-time passcode in the <code>OneTimePasscode</code> parameter of <code>AcceptHandshake</code>.</p></li>
     /// </ul>
     pub fn get_type(&self) -> &::std::option::Option<crate::types::HandshakeResourceType> {
         &self.r#type

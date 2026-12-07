@@ -3,6 +3,8 @@ pub use crate::types::error::_access_denied_exception::AccessDeniedException;
 
 pub use crate::types::error::_bad_request_exception::BadRequestException;
 
+pub use crate::types::error::_conflict_exception::ConflictException;
+
 pub use crate::types::error::_forbidden_exception::ForbiddenException;
 
 pub use crate::types::error::_not_found_exception::NotFoundException;
@@ -16,8 +18,6 @@ pub use crate::types::error::_throttled_client_exception::ThrottledClientExcepti
 pub use crate::types::error::_unauthorized_client_exception::UnauthorizedClientException;
 
 pub use crate::types::error::_resource_limit_exceeded_exception::ResourceLimitExceededException;
-
-pub use crate::types::error::_conflict_exception::ConflictException;
 
 pub use crate::types::error::_gone_exception::GoneException;
 

@@ -36,18 +36,21 @@ pub struct DescribeTrainingPlanOutput {
     /// <p>The total number of UltraServers reserved to this training plan.</p>
     pub total_ultra_server_count: ::std::option::Option<i32>,
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
+    /// <p>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.</p>
     pub target_resources: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>,
+    /// <p>The target resources that the training plan is associated with by using <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a> </code>, and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in <code>TargetResources</code>.</p>
+    pub resource_associations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceAssociation>>,
     /// <p>The list of Reserved Capacity providing the underlying compute resources of the plan.</p>
     pub reserved_capacity_summaries: ::std::option::Option<::std::vec::Vec<crate::types::ReservedCapacitySummary>>,
     _request_id: Option<String>,
@@ -118,21 +121,28 @@ impl DescribeTrainingPlanOutput {
         self.total_ultra_server_count
     }
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
+    /// <p>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.target_resources.is_none()`.
     pub fn target_resources(&self) -> &[crate::types::SageMakerResourceName] {
         self.target_resources.as_deref().unwrap_or_default()
+    }
+    /// <p>The target resources that the training plan is associated with by using <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a> </code>, and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in <code>TargetResources</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.resource_associations.is_none()`.
+    pub fn resource_associations(&self) -> &[crate::types::ResourceAssociation] {
+        self.resource_associations.as_deref().unwrap_or_default()
     }
     /// <p>The list of Reserved Capacity providing the underlying compute resources of the plan.</p>
     ///
@@ -174,6 +184,7 @@ pub struct DescribeTrainingPlanOutputBuilder {
     pub(crate) available_spare_instance_count: ::std::option::Option<i32>,
     pub(crate) total_ultra_server_count: ::std::option::Option<i32>,
     pub(crate) target_resources: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>,
+    pub(crate) resource_associations: ::std::option::Option<::std::vec::Vec<crate::types::ResourceAssociation>>,
     pub(crate) reserved_capacity_summaries: ::std::option::Option<::std::vec::Vec<crate::types::ReservedCapacitySummary>>,
     _request_id: Option<String>,
 }
@@ -410,17 +421,18 @@ impl DescribeTrainingPlanOutputBuilder {
     /// To override the contents of this collection use [`set_target_resources`](Self::set_target_resources).
     ///
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
+    /// <p>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.</p>
     pub fn target_resources(mut self, input: crate::types::SageMakerResourceName) -> Self {
         let mut v = self.target_resources.unwrap_or_default();
         v.push(input);
@@ -428,35 +440,57 @@ impl DescribeTrainingPlanOutputBuilder {
         self
     }
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
+    /// <p>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.</p>
     pub fn set_target_resources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>) -> Self {
         self.target_resources = input;
         self
     }
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) that can use this training plan.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
+    /// <p>The first value is the target resource that the plan was bought for. The other values are the other target resources that can use the plan's capacity.</p>
     pub fn get_target_resources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>> {
         &self.target_resources
+    }
+    /// Appends an item to `resource_associations`.
+    ///
+    /// To override the contents of this collection use [`set_resource_associations`](Self::set_resource_associations).
+    ///
+    /// <p>The target resources that the training plan is associated with by using <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a> </code>, and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in <code>TargetResources</code>.</p>
+    pub fn resource_associations(mut self, input: crate::types::ResourceAssociation) -> Self {
+        let mut v = self.resource_associations.unwrap_or_default();
+        v.push(input);
+        self.resource_associations = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The target resources that the training plan is associated with by using <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a> </code>, and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in <code>TargetResources</code>.</p>
+    pub fn set_resource_associations(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ResourceAssociation>>) -> Self {
+        self.resource_associations = input;
+        self
+    }
+    /// <p>The target resources that the training plan is associated with by using <code> <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a> </code>, and the status of each association. The target resource that the plan was bought for isn't included. A target resource that can use the plan's capacity without an association appears only in <code>TargetResources</code>.</p>
+    pub fn get_resource_associations(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ResourceAssociation>> {
+        &self.resource_associations
     }
     /// Appends an item to `reserved_capacity_summaries`.
     ///
@@ -507,6 +541,7 @@ impl DescribeTrainingPlanOutputBuilder {
             available_spare_instance_count: self.available_spare_instance_count,
             total_ultra_server_count: self.total_ultra_server_count,
             target_resources: self.target_resources,
+            resource_associations: self.resource_associations,
             reserved_capacity_summaries: self.reserved_capacity_summaries,
             _request_id: self._request_id,
         }

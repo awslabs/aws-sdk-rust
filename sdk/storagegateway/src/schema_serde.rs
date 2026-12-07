@@ -359,6 +359,10 @@ pub(crate) mod shape_shutdown_gateway_output_output;
 
 pub(crate) mod shape_smb_file_share_info;
 
+pub(crate) mod shape_smb_ldaps_certificate_info;
+
+pub(crate) mod shape_smb_ldaps_settings;
+
 pub(crate) mod shape_smb_local_groups;
 
 pub(crate) mod shape_software_update_preferences;
@@ -432,6 +436,10 @@ pub(crate) mod shape_update_smb_file_share_output_output;
 pub(crate) mod shape_update_smb_file_share_visibility_input_input;
 
 pub(crate) mod shape_update_smb_file_share_visibility_output_output;
+
+pub(crate) mod shape_update_smb_ldaps_settings_input_input;
+
+pub(crate) mod shape_update_smb_ldaps_settings_output_output;
 
 pub(crate) mod shape_update_smb_local_groups_input_input;
 

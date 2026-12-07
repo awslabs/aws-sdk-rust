@@ -299,6 +299,8 @@ pub(crate) mod shape_move_account_input_input;
 
 pub(crate) mod shape_move_account_output_output;
 
+pub(crate) mod shape_one_time_passcode_resend_cooldown_exception;
+
 pub(crate) mod shape_organization;
 
 pub(crate) mod shape_organization_not_empty_exception;
@@ -346,6 +348,10 @@ pub(crate) mod shape_register_delegated_administrator_output_output;
 pub(crate) mod shape_remove_account_from_organization_input_input;
 
 pub(crate) mod shape_remove_account_from_organization_output_output;
+
+pub(crate) mod shape_resend_one_time_passcode_input_input;
+
+pub(crate) mod shape_resend_one_time_passcode_output_output;
 
 pub(crate) mod shape_resource_policy;
 

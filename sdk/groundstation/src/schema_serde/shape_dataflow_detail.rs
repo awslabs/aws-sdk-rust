@@ -29,6 +29,16 @@ static DATAFLOWDETAIL_MEMBER_ERROR_MESSAGE: ::aws_smithy_schema::Schema<'static>
     "errorMessage",
     2,
 );
+static DATAFLOWDETAIL_MEMBER_DATAFLOW_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.groundstation#DataflowDetail$dataflowId",
+        "com.amazonaws.groundstation",
+        "DataflowDetail",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "dataflowId",
+    3,
+);
 static DATAFLOWDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.groundstation#DataflowDetail",
@@ -40,6 +50,7 @@ static DATAFLOWDETAIL_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &DATAFLOWDETAIL_MEMBER_SOURCE,
         &DATAFLOWDETAIL_MEMBER_DESTINATION,
         &DATAFLOWDETAIL_MEMBER_ERROR_MESSAGE,
+        &DATAFLOWDETAIL_MEMBER_DATAFLOW_ID,
     ],
 );
 impl crate::types::DataflowDetail {
@@ -64,6 +75,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::DataflowDe
         }
         if let Some(ref val) = self.error_message {
             ser.write_string(&DATAFLOWDETAIL_MEMBER_ERROR_MESSAGE, val)?;
+        }
+        if let Some(ref val) = self.dataflow_id {
+            ser.write_string(&DATAFLOWDETAIL_MEMBER_DATAFLOW_ID, val)?;
         }
         Ok(())
     }
@@ -101,6 +115,13 @@ impl crate::types::builders::DataflowDetailBuilder {
                         deser.read_null()?;
                     } else {
                         self.error_message = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.dataflow_id = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

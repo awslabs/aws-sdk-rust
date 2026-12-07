@@ -59,6 +59,16 @@ static RESERVEDCAPACITYOFFERING_MEMBER_AVAILABILITY_ZONE: ::aws_smithy_schema::S
     "AvailabilityZone",
     5,
 );
+static RESERVEDCAPACITYOFFERING_MEMBER_AVAILABILITY_ZONE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#ReservedCapacityOffering$AvailabilityZoneId",
+        "com.amazonaws.sagemaker",
+        "ReservedCapacityOffering",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "AvailabilityZoneId",
+    6,
+);
 static RESERVEDCAPACITYOFFERING_MEMBER_DURATION_HOURS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker#ReservedCapacityOffering$DurationHours",
@@ -67,7 +77,7 @@ static RESERVEDCAPACITYOFFERING_MEMBER_DURATION_HOURS: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "DurationHours",
-    6,
+    7,
 );
 static RESERVEDCAPACITYOFFERING_MEMBER_DURATION_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -77,7 +87,7 @@ static RESERVEDCAPACITYOFFERING_MEMBER_DURATION_MINUTES: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "DurationMinutes",
-    7,
+    8,
 );
 static RESERVEDCAPACITYOFFERING_MEMBER_START_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -87,7 +97,7 @@ static RESERVEDCAPACITYOFFERING_MEMBER_START_TIME: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "StartTime",
-    8,
+    9,
 );
 static RESERVEDCAPACITYOFFERING_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -97,7 +107,7 @@ static RESERVEDCAPACITYOFFERING_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "EndTime",
-    9,
+    10,
 );
 static RESERVEDCAPACITYOFFERING_MEMBER_EXTENSION_START_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -107,7 +117,7 @@ static RESERVEDCAPACITYOFFERING_MEMBER_EXTENSION_START_TIME: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "ExtensionStartTime",
-    10,
+    11,
 );
 static RESERVEDCAPACITYOFFERING_MEMBER_EXTENSION_END_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -117,7 +127,7 @@ static RESERVEDCAPACITYOFFERING_MEMBER_EXTENSION_END_TIME: ::aws_smithy_schema::
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "ExtensionEndTime",
-    11,
+    12,
 );
 static RESERVEDCAPACITYOFFERING_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -133,6 +143,7 @@ static RESERVEDCAPACITYOFFERING_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
         &RESERVEDCAPACITYOFFERING_MEMBER_INSTANCE_TYPE,
         &RESERVEDCAPACITYOFFERING_MEMBER_INSTANCE_COUNT,
         &RESERVEDCAPACITYOFFERING_MEMBER_AVAILABILITY_ZONE,
+        &RESERVEDCAPACITYOFFERING_MEMBER_AVAILABILITY_ZONE_ID,
         &RESERVEDCAPACITYOFFERING_MEMBER_DURATION_HOURS,
         &RESERVEDCAPACITYOFFERING_MEMBER_DURATION_MINUTES,
         &RESERVEDCAPACITYOFFERING_MEMBER_START_TIME,
@@ -172,6 +183,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ReservedCa
         }
         if let Some(ref val) = self.availability_zone {
             ser.write_string(&RESERVEDCAPACITYOFFERING_MEMBER_AVAILABILITY_ZONE, val)?;
+        }
+        if let Some(ref val) = self.availability_zone_id {
+            ser.write_string(&RESERVEDCAPACITYOFFERING_MEMBER_AVAILABILITY_ZONE_ID, val)?;
         }
         if let Some(ref val) = self.duration_hours {
             ser.write_long(&RESERVEDCAPACITYOFFERING_MEMBER_DURATION_HOURS, *val)?;
@@ -254,38 +268,45 @@ impl crate::types::builders::ReservedCapacityOfferingBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.duration_hours = Some(deser.read_long(member)?);
+                        self.availability_zone_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.duration_minutes = Some(deser.read_long(member)?);
+                        self.duration_hours = Some(deser.read_long(member)?);
                     }
                 }
                 Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.start_time = Some(deser.read_timestamp(member)?);
+                        self.duration_minutes = Some(deser.read_long(member)?);
                     }
                 }
                 Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.end_time = Some(deser.read_timestamp(member)?);
+                        self.start_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.extension_start_time = Some(deser.read_timestamp(member)?);
+                        self.end_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.extension_start_time = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(12) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

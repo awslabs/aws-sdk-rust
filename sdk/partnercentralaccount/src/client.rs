@@ -140,11 +140,21 @@ mod accept_connection_invitation;
 
 mod associate_aws_training_certification_email_domain;
 
+mod associate_business_plan;
+
+mod cancel_business_plan;
+
+mod cancel_business_plan_submission_task;
+
 mod cancel_connection;
 
 mod cancel_connection_invitation;
 
 mod cancel_profile_update_task;
+
+mod create_business_plan;
+
+mod create_business_plan_item;
 
 mod create_connection_invitation;
 
@@ -177,9 +187,29 @@ mod create_partner;
 /// ```
 pub mod customize;
 
+mod delete_business_plan_attachment;
+
+mod delete_business_plan_item;
+
 mod disassociate_aws_training_certification_email_domain;
 
+mod disassociate_business_plan;
+
 mod get_alliance_lead_contact;
+
+mod get_business_plan;
+
+mod get_business_plan_attachment;
+
+mod get_business_plan_attachment_import_task;
+
+mod get_business_plan_item;
+
+mod get_business_plan_item_schema;
+
+mod get_business_plan_settings;
+
+mod get_business_plan_submission_task;
 
 mod get_connection;
 
@@ -201,6 +231,20 @@ mod get_qualifications_disassociation_task;
 
 mod get_verification;
 
+mod list_business_plan_associations;
+
+mod list_business_plan_attachment_import_tasks;
+
+mod list_business_plan_attachments;
+
+mod list_business_plan_history;
+
+mod list_business_plan_items;
+
+mod list_business_plan_submission_tasks;
+
+mod list_business_plans;
+
 mod list_connection_invitations;
 
 mod list_connections;
@@ -211,11 +255,17 @@ mod list_tags_for_resource;
 
 mod put_alliance_lead_contact;
 
+mod put_business_plan_settings;
+
 mod put_profile_visibility;
 
 mod reject_connection_invitation;
 
 mod send_email_verification_code;
+
+mod start_business_plan_attachment_import_task;
+
+mod start_business_plan_submission_task;
 
 mod start_profile_update_task;
 
@@ -228,5 +278,9 @@ mod start_verification;
 mod tag_resource;
 
 mod untag_resource;
+
+mod update_business_plan;
+
+mod update_business_plan_item;
 
 mod update_connection_preferences;

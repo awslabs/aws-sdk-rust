@@ -14,6 +14,7 @@
 /// match accessdeniedexceptionreason {
 ///     AccessDeniedExceptionReason::AccessDenied => { /* ... */ },
 ///     AccessDeniedExceptionReason::IncompatibleBenefitAwsPartnerState => { /* ... */ },
+///     AccessDeniedExceptionReason::IncompatiblePartnerState => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -46,6 +47,8 @@ pub enum AccessDeniedExceptionReason {
     AccessDenied,
     #[allow(missing_docs)] // documentation missing in model
     IncompatibleBenefitAwsPartnerState,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatiblePartnerState,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -55,6 +58,7 @@ impl ::std::convert::From<&str> for AccessDeniedExceptionReason {
         match s {
             "ACCESS_DENIED" => AccessDeniedExceptionReason::AccessDenied,
             "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE" => AccessDeniedExceptionReason::IncompatibleBenefitAwsPartnerState,
+            "INCOMPATIBLE_PARTNER_STATE" => AccessDeniedExceptionReason::IncompatiblePartnerState,
             other => AccessDeniedExceptionReason::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -72,12 +76,13 @@ impl AccessDeniedExceptionReason {
         match self {
             AccessDeniedExceptionReason::AccessDenied => "ACCESS_DENIED",
             AccessDeniedExceptionReason::IncompatibleBenefitAwsPartnerState => "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE",
+            AccessDeniedExceptionReason::IncompatiblePartnerState => "INCOMPATIBLE_PARTNER_STATE",
             AccessDeniedExceptionReason::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ACCESS_DENIED", "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE"]
+        &["ACCESS_DENIED", "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE", "INCOMPATIBLE_PARTNER_STATE"]
     }
 }
 impl ::std::convert::AsRef<str> for AccessDeniedExceptionReason {
@@ -102,6 +107,7 @@ impl ::std::fmt::Display for AccessDeniedExceptionReason {
         match self {
             AccessDeniedExceptionReason::AccessDenied => write!(f, "ACCESS_DENIED"),
             AccessDeniedExceptionReason::IncompatibleBenefitAwsPartnerState => write!(f, "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE"),
+            AccessDeniedExceptionReason::IncompatiblePartnerState => write!(f, "INCOMPATIBLE_PARTNER_STATE"),
             AccessDeniedExceptionReason::Unknown(value) => write!(f, "{value}"),
         }
     }

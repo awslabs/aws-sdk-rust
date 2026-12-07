@@ -17,6 +17,8 @@ pub struct ReservedCapacityOffering {
     pub instance_count: ::std::option::Option<i32>,
     /// <p>The availability zone for the reserved capacity offering.</p>
     pub availability_zone: ::std::option::Option<::std::string::String>,
+    /// <p>The ID of the Availability Zone for the reserved capacity offering, for example <code>usw2-az1</code>.</p>
+    pub availability_zone_id: ::std::option::Option<::std::string::String>,
     /// <p>The number of whole hours in the total duration for this reserved capacity offering.</p>
     pub duration_hours: ::std::option::Option<i64>,
     /// <p>The additional minutes beyond whole hours in the total duration for this reserved capacity offering.</p>
@@ -54,6 +56,10 @@ impl ReservedCapacityOffering {
     /// <p>The availability zone for the reserved capacity offering.</p>
     pub fn availability_zone(&self) -> ::std::option::Option<&str> {
         self.availability_zone.as_deref()
+    }
+    /// <p>The ID of the Availability Zone for the reserved capacity offering, for example <code>usw2-az1</code>.</p>
+    pub fn availability_zone_id(&self) -> ::std::option::Option<&str> {
+        self.availability_zone_id.as_deref()
     }
     /// <p>The number of whole hours in the total duration for this reserved capacity offering.</p>
     pub fn duration_hours(&self) -> ::std::option::Option<i64> {
@@ -97,6 +103,7 @@ pub struct ReservedCapacityOfferingBuilder {
     pub(crate) instance_type: ::std::option::Option<crate::types::ReservedCapacityInstanceType>,
     pub(crate) instance_count: ::std::option::Option<i32>,
     pub(crate) availability_zone: ::std::option::Option<::std::string::String>,
+    pub(crate) availability_zone_id: ::std::option::Option<::std::string::String>,
     pub(crate) duration_hours: ::std::option::Option<i64>,
     pub(crate) duration_minutes: ::std::option::Option<i64>,
     pub(crate) start_time: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -191,6 +198,20 @@ impl ReservedCapacityOfferingBuilder {
     pub fn get_availability_zone(&self) -> &::std::option::Option<::std::string::String> {
         &self.availability_zone
     }
+    /// <p>The ID of the Availability Zone for the reserved capacity offering, for example <code>usw2-az1</code>.</p>
+    pub fn availability_zone_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.availability_zone_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The ID of the Availability Zone for the reserved capacity offering, for example <code>usw2-az1</code>.</p>
+    pub fn set_availability_zone_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.availability_zone_id = input;
+        self
+    }
+    /// <p>The ID of the Availability Zone for the reserved capacity offering, for example <code>usw2-az1</code>.</p>
+    pub fn get_availability_zone_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.availability_zone_id
+    }
     /// <p>The number of whole hours in the total duration for this reserved capacity offering.</p>
     pub fn duration_hours(mut self, input: i64) -> Self {
         self.duration_hours = ::std::option::Option::Some(input);
@@ -284,6 +305,7 @@ impl ReservedCapacityOfferingBuilder {
             instance_type: self.instance_type,
             instance_count: self.instance_count,
             availability_zone: self.availability_zone,
+            availability_zone_id: self.availability_zone_id,
             duration_hours: self.duration_hours,
             duration_minutes: self.duration_minutes,
             start_time: self.start_time,

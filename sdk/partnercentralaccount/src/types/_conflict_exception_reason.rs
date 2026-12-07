@@ -14,9 +14,13 @@
 /// match conflictexceptionreason {
 ///     ConflictExceptionReason::AccountAlreadyVerified => { /* ... */ },
 ///     ConflictExceptionReason::ConflictClientToken => { /* ... */ },
+///     ConflictExceptionReason::DuplicateBusinessPlanName => { /* ... */ },
 ///     ConflictExceptionReason::DuplicateConnection => { /* ... */ },
 ///     ConflictExceptionReason::DuplicateConnectionInvitation => { /* ... */ },
+///     ConflictExceptionReason::DuplicateMetricName => { /* ... */ },
 ///     ConflictExceptionReason::DuplicatePartner => { /* ... */ },
+///     ConflictExceptionReason::IncompatibleBusinessPlanLinkedItem => { /* ... */ },
+///     ConflictExceptionReason::IncompatibleBusinessPlanState => { /* ... */ },
 ///     ConflictExceptionReason::IncompatibleConnectionInvitationReceiver => { /* ... */ },
 ///     ConflictExceptionReason::IncompatibleConnectionInvitationState => { /* ... */ },
 ///     ConflictExceptionReason::IncompatibleConnectionPreferencesRevision => { /* ... */ },
@@ -24,6 +28,7 @@
 ///     ConflictExceptionReason::IncompatiblePartnerProfileTaskState => { /* ... */ },
 ///     ConflictExceptionReason::IncompatibleProfileState => { /* ... */ },
 ///     ConflictExceptionReason::IncompatibleQualificationsAssociationTaskState => { /* ... */ },
+///     ConflictExceptionReason::IncompatibleTaskState => { /* ... */ },
 ///     ConflictExceptionReason::VerificationAlreadyInProgress => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
@@ -58,11 +63,19 @@ pub enum ConflictExceptionReason {
     #[allow(missing_docs)] // documentation missing in model
     ConflictClientToken,
     #[allow(missing_docs)] // documentation missing in model
+    DuplicateBusinessPlanName,
+    #[allow(missing_docs)] // documentation missing in model
     DuplicateConnection,
     #[allow(missing_docs)] // documentation missing in model
     DuplicateConnectionInvitation,
     #[allow(missing_docs)] // documentation missing in model
+    DuplicateMetricName,
+    #[allow(missing_docs)] // documentation missing in model
     DuplicatePartner,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleBusinessPlanLinkedItem,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleBusinessPlanState,
     #[allow(missing_docs)] // documentation missing in model
     IncompatibleConnectionInvitationReceiver,
     #[allow(missing_docs)] // documentation missing in model
@@ -78,6 +91,8 @@ pub enum ConflictExceptionReason {
     #[allow(missing_docs)] // documentation missing in model
     IncompatibleQualificationsAssociationTaskState,
     #[allow(missing_docs)] // documentation missing in model
+    IncompatibleTaskState,
+    #[allow(missing_docs)] // documentation missing in model
     VerificationAlreadyInProgress,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
@@ -88,9 +103,13 @@ impl ::std::convert::From<&str> for ConflictExceptionReason {
         match s {
             "ACCOUNT_ALREADY_VERIFIED" => ConflictExceptionReason::AccountAlreadyVerified,
             "CONFLICT_CLIENT_TOKEN" => ConflictExceptionReason::ConflictClientToken,
+            "DUPLICATE_BUSINESS_PLAN_NAME" => ConflictExceptionReason::DuplicateBusinessPlanName,
             "DUPLICATE_CONNECTION" => ConflictExceptionReason::DuplicateConnection,
             "DUPLICATE_CONNECTION_INVITATION" => ConflictExceptionReason::DuplicateConnectionInvitation,
+            "DUPLICATE_METRIC_NAME" => ConflictExceptionReason::DuplicateMetricName,
             "DUPLICATE_PARTNER" => ConflictExceptionReason::DuplicatePartner,
+            "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM" => ConflictExceptionReason::IncompatibleBusinessPlanLinkedItem,
+            "INCOMPATIBLE_BUSINESS_PLAN_STATE" => ConflictExceptionReason::IncompatibleBusinessPlanState,
             "INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER" => ConflictExceptionReason::IncompatibleConnectionInvitationReceiver,
             "INCOMPATIBLE_CONNECTION_INVITATION_STATE" => ConflictExceptionReason::IncompatibleConnectionInvitationState,
             "INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION" => ConflictExceptionReason::IncompatibleConnectionPreferencesRevision,
@@ -98,6 +117,7 @@ impl ::std::convert::From<&str> for ConflictExceptionReason {
             "INCOMPATIBLE_PARTNER_PROFILE_TASK_STATE" => ConflictExceptionReason::IncompatiblePartnerProfileTaskState,
             "INCOMPATIBLE_PROFILE_STATE" => ConflictExceptionReason::IncompatibleProfileState,
             "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE" => ConflictExceptionReason::IncompatibleQualificationsAssociationTaskState,
+            "INCOMPATIBLE_TASK_STATE" => ConflictExceptionReason::IncompatibleTaskState,
             "VERIFICATION_ALREADY_IN_PROGRESS" => ConflictExceptionReason::VerificationAlreadyInProgress,
             other => ConflictExceptionReason::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
@@ -116,9 +136,13 @@ impl ConflictExceptionReason {
         match self {
             ConflictExceptionReason::AccountAlreadyVerified => "ACCOUNT_ALREADY_VERIFIED",
             ConflictExceptionReason::ConflictClientToken => "CONFLICT_CLIENT_TOKEN",
+            ConflictExceptionReason::DuplicateBusinessPlanName => "DUPLICATE_BUSINESS_PLAN_NAME",
             ConflictExceptionReason::DuplicateConnection => "DUPLICATE_CONNECTION",
             ConflictExceptionReason::DuplicateConnectionInvitation => "DUPLICATE_CONNECTION_INVITATION",
+            ConflictExceptionReason::DuplicateMetricName => "DUPLICATE_METRIC_NAME",
             ConflictExceptionReason::DuplicatePartner => "DUPLICATE_PARTNER",
+            ConflictExceptionReason::IncompatibleBusinessPlanLinkedItem => "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM",
+            ConflictExceptionReason::IncompatibleBusinessPlanState => "INCOMPATIBLE_BUSINESS_PLAN_STATE",
             ConflictExceptionReason::IncompatibleConnectionInvitationReceiver => "INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER",
             ConflictExceptionReason::IncompatibleConnectionInvitationState => "INCOMPATIBLE_CONNECTION_INVITATION_STATE",
             ConflictExceptionReason::IncompatibleConnectionPreferencesRevision => "INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION",
@@ -126,6 +150,7 @@ impl ConflictExceptionReason {
             ConflictExceptionReason::IncompatiblePartnerProfileTaskState => "INCOMPATIBLE_PARTNER_PROFILE_TASK_STATE",
             ConflictExceptionReason::IncompatibleProfileState => "INCOMPATIBLE_PROFILE_STATE",
             ConflictExceptionReason::IncompatibleQualificationsAssociationTaskState => "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE",
+            ConflictExceptionReason::IncompatibleTaskState => "INCOMPATIBLE_TASK_STATE",
             ConflictExceptionReason::VerificationAlreadyInProgress => "VERIFICATION_ALREADY_IN_PROGRESS",
             ConflictExceptionReason::Unknown(value) => value.as_str(),
         }
@@ -135,9 +160,13 @@ impl ConflictExceptionReason {
         &[
             "ACCOUNT_ALREADY_VERIFIED",
             "CONFLICT_CLIENT_TOKEN",
+            "DUPLICATE_BUSINESS_PLAN_NAME",
             "DUPLICATE_CONNECTION",
             "DUPLICATE_CONNECTION_INVITATION",
+            "DUPLICATE_METRIC_NAME",
             "DUPLICATE_PARTNER",
+            "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM",
+            "INCOMPATIBLE_BUSINESS_PLAN_STATE",
             "INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER",
             "INCOMPATIBLE_CONNECTION_INVITATION_STATE",
             "INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION",
@@ -145,6 +174,7 @@ impl ConflictExceptionReason {
             "INCOMPATIBLE_PARTNER_PROFILE_TASK_STATE",
             "INCOMPATIBLE_PROFILE_STATE",
             "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE",
+            "INCOMPATIBLE_TASK_STATE",
             "VERIFICATION_ALREADY_IN_PROGRESS",
         ]
     }
@@ -171,9 +201,13 @@ impl ::std::fmt::Display for ConflictExceptionReason {
         match self {
             ConflictExceptionReason::AccountAlreadyVerified => write!(f, "ACCOUNT_ALREADY_VERIFIED"),
             ConflictExceptionReason::ConflictClientToken => write!(f, "CONFLICT_CLIENT_TOKEN"),
+            ConflictExceptionReason::DuplicateBusinessPlanName => write!(f, "DUPLICATE_BUSINESS_PLAN_NAME"),
             ConflictExceptionReason::DuplicateConnection => write!(f, "DUPLICATE_CONNECTION"),
             ConflictExceptionReason::DuplicateConnectionInvitation => write!(f, "DUPLICATE_CONNECTION_INVITATION"),
+            ConflictExceptionReason::DuplicateMetricName => write!(f, "DUPLICATE_METRIC_NAME"),
             ConflictExceptionReason::DuplicatePartner => write!(f, "DUPLICATE_PARTNER"),
+            ConflictExceptionReason::IncompatibleBusinessPlanLinkedItem => write!(f, "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM"),
+            ConflictExceptionReason::IncompatibleBusinessPlanState => write!(f, "INCOMPATIBLE_BUSINESS_PLAN_STATE"),
             ConflictExceptionReason::IncompatibleConnectionInvitationReceiver => write!(f, "INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER"),
             ConflictExceptionReason::IncompatibleConnectionInvitationState => write!(f, "INCOMPATIBLE_CONNECTION_INVITATION_STATE"),
             ConflictExceptionReason::IncompatibleConnectionPreferencesRevision => write!(f, "INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION"),
@@ -183,6 +217,7 @@ impl ::std::fmt::Display for ConflictExceptionReason {
             ConflictExceptionReason::IncompatibleQualificationsAssociationTaskState => {
                 write!(f, "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE")
             }
+            ConflictExceptionReason::IncompatibleTaskState => write!(f, "INCOMPATIBLE_TASK_STATE"),
             ConflictExceptionReason::VerificationAlreadyInProgress => write!(f, "VERIFICATION_ALREADY_IN_PROGRESS"),
             ConflictExceptionReason::Unknown(value) => write!(f, "{value}"),
         }

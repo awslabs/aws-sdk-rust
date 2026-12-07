@@ -12,6 +12,11 @@
 /// ```text
 /// # let resourcenotfoundexceptionreason = unimplemented!();
 /// match resourcenotfoundexceptionreason {
+///     ResourceNotFoundExceptionReason::BusinessPlanAttachmentImportTaskNotFound => { /* ... */ },
+///     ResourceNotFoundExceptionReason::BusinessPlanAttachmentNotFound => { /* ... */ },
+///     ResourceNotFoundExceptionReason::BusinessPlanItemNotFound => { /* ... */ },
+///     ResourceNotFoundExceptionReason::BusinessPlanNotFound => { /* ... */ },
+///     ResourceNotFoundExceptionReason::BusinessPlanSubmissionTaskNotFound => { /* ... */ },
 ///     ResourceNotFoundExceptionReason::ConnectionInvitationNotFound => { /* ... */ },
 ///     ResourceNotFoundExceptionReason::ConnectionNotFound => { /* ... */ },
 ///     ResourceNotFoundExceptionReason::PartnerDomainNotFound => { /* ... */ },
@@ -52,6 +57,16 @@
 )]
 pub enum ResourceNotFoundExceptionReason {
     #[allow(missing_docs)] // documentation missing in model
+    BusinessPlanAttachmentImportTaskNotFound,
+    #[allow(missing_docs)] // documentation missing in model
+    BusinessPlanAttachmentNotFound,
+    #[allow(missing_docs)] // documentation missing in model
+    BusinessPlanItemNotFound,
+    #[allow(missing_docs)] // documentation missing in model
+    BusinessPlanNotFound,
+    #[allow(missing_docs)] // documentation missing in model
+    BusinessPlanSubmissionTaskNotFound,
+    #[allow(missing_docs)] // documentation missing in model
     ConnectionInvitationNotFound,
     #[allow(missing_docs)] // documentation missing in model
     ConnectionNotFound,
@@ -80,6 +95,11 @@ pub enum ResourceNotFoundExceptionReason {
 impl ::std::convert::From<&str> for ResourceNotFoundExceptionReason {
     fn from(s: &str) -> Self {
         match s {
+            "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND" => ResourceNotFoundExceptionReason::BusinessPlanAttachmentImportTaskNotFound,
+            "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND" => ResourceNotFoundExceptionReason::BusinessPlanAttachmentNotFound,
+            "BUSINESS_PLAN_ITEM_NOT_FOUND" => ResourceNotFoundExceptionReason::BusinessPlanItemNotFound,
+            "BUSINESS_PLAN_NOT_FOUND" => ResourceNotFoundExceptionReason::BusinessPlanNotFound,
+            "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND" => ResourceNotFoundExceptionReason::BusinessPlanSubmissionTaskNotFound,
             "CONNECTION_INVITATION_NOT_FOUND" => ResourceNotFoundExceptionReason::ConnectionInvitationNotFound,
             "CONNECTION_NOT_FOUND" => ResourceNotFoundExceptionReason::ConnectionNotFound,
             "PARTNER_DOMAIN_NOT_FOUND" => ResourceNotFoundExceptionReason::PartnerDomainNotFound,
@@ -106,6 +126,11 @@ impl ResourceNotFoundExceptionReason {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            ResourceNotFoundExceptionReason::BusinessPlanAttachmentImportTaskNotFound => "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND",
+            ResourceNotFoundExceptionReason::BusinessPlanAttachmentNotFound => "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND",
+            ResourceNotFoundExceptionReason::BusinessPlanItemNotFound => "BUSINESS_PLAN_ITEM_NOT_FOUND",
+            ResourceNotFoundExceptionReason::BusinessPlanNotFound => "BUSINESS_PLAN_NOT_FOUND",
+            ResourceNotFoundExceptionReason::BusinessPlanSubmissionTaskNotFound => "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND",
             ResourceNotFoundExceptionReason::ConnectionInvitationNotFound => "CONNECTION_INVITATION_NOT_FOUND",
             ResourceNotFoundExceptionReason::ConnectionNotFound => "CONNECTION_NOT_FOUND",
             ResourceNotFoundExceptionReason::PartnerDomainNotFound => "PARTNER_DOMAIN_NOT_FOUND",
@@ -123,6 +148,11 @@ impl ResourceNotFoundExceptionReason {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND",
+            "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND",
+            "BUSINESS_PLAN_ITEM_NOT_FOUND",
+            "BUSINESS_PLAN_NOT_FOUND",
+            "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND",
             "CONNECTION_INVITATION_NOT_FOUND",
             "CONNECTION_NOT_FOUND",
             "PARTNER_DOMAIN_NOT_FOUND",
@@ -157,6 +187,11 @@ impl ResourceNotFoundExceptionReason {
 impl ::std::fmt::Display for ResourceNotFoundExceptionReason {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            ResourceNotFoundExceptionReason::BusinessPlanAttachmentImportTaskNotFound => write!(f, "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND"),
+            ResourceNotFoundExceptionReason::BusinessPlanAttachmentNotFound => write!(f, "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND"),
+            ResourceNotFoundExceptionReason::BusinessPlanItemNotFound => write!(f, "BUSINESS_PLAN_ITEM_NOT_FOUND"),
+            ResourceNotFoundExceptionReason::BusinessPlanNotFound => write!(f, "BUSINESS_PLAN_NOT_FOUND"),
+            ResourceNotFoundExceptionReason::BusinessPlanSubmissionTaskNotFound => write!(f, "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND"),
             ResourceNotFoundExceptionReason::ConnectionInvitationNotFound => write!(f, "CONNECTION_INVITATION_NOT_FOUND"),
             ResourceNotFoundExceptionReason::ConnectionNotFound => write!(f, "CONNECTION_NOT_FOUND"),
             ResourceNotFoundExceptionReason::PartnerDomainNotFound => write!(f, "PARTNER_DOMAIN_NOT_FOUND"),

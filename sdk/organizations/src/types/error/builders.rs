@@ -95,6 +95,8 @@ pub use crate::types::error::_source_parent_not_found_exception::SourceParentNot
 
 pub use crate::types::error::_account_already_registered_exception::AccountAlreadyRegisteredExceptionBuilder;
 
+pub use crate::types::error::_one_time_passcode_resend_cooldown_exception::OneTimePasscodeResendCooldownExceptionBuilder;
+
 pub use crate::types::error::_invalid_responsibility_transfer_transition_exception::InvalidResponsibilityTransferTransitionExceptionBuilder;
 
 pub use crate::types::error::_responsibility_transfer_already_in_status_exception::ResponsibilityTransferAlreadyInStatusExceptionBuilder;

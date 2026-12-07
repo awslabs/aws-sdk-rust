@@ -13,6 +13,8 @@ pub use crate::types::_software_update_preferences::SoftwareUpdatePreferencesBui
 
 pub use crate::types::_smb_local_groups::SmbLocalGroupsBuilder;
 
+pub use crate::types::_smb_ldaps_settings::SmbLdapsSettingsBuilder;
+
 pub use crate::types::_tag::TagBuilder;
 
 pub use crate::types::_bandwidth_rate_limit_interval::BandwidthRateLimitIntervalBuilder;
@@ -62,6 +64,8 @@ pub use crate::types::_cache_report_filter::CacheReportFilterBuilder;
 pub use crate::types::_automatic_tape_creation_rule::AutomaticTapeCreationRuleBuilder;
 
 pub use crate::types::_volumei_scsi_attributes::VolumeiScsiAttributesBuilder;
+
+pub use crate::types::_smb_ldaps_certificate_info::SmbLdapsCertificateInfoBuilder;
 
 pub use crate::types::_devicei_scsi_attributes::DeviceiScsiAttributesBuilder;
 

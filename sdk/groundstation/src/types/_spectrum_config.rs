@@ -4,35 +4,21 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct SpectrumConfig {
-    /// <p>Center frequency of a spectral <code>Config</code>. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>
+    /// <p>Specifies the center frequency of a spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     pub center_frequency: ::std::option::Option<crate::types::Frequency>,
-    /// <p>Bandwidth of a spectral <code>Config</code>. AWS Ground Station currently has the following bandwidth limitations:</p>
-    /// <ul>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkconfig</code> valid values are between 10 kHz to 54 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p></li>
-    /// </ul>
+    /// <p>Specifies the signal bandwidth of a spectral <code>Config</code>. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>For the uplink bandwidth, use the <code>bandwidth</code> field of <code>UplinkSpectrumConfig</code>.</p>
     pub bandwidth: ::std::option::Option<crate::types::FrequencyBandwidth>,
     /// <p>Polarization of a spectral <code>Config</code>. Capturing both <code>"RIGHT_HAND"</code> and <code>"LEFT_HAND"</code> polarization requires two separate configs.</p>
     pub polarization: ::std::option::Option<crate::types::Polarization>,
 }
 impl SpectrumConfig {
-    /// <p>Center frequency of a spectral <code>Config</code>. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>
+    /// <p>Specifies the center frequency of a spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     pub fn center_frequency(&self) -> ::std::option::Option<&crate::types::Frequency> {
         self.center_frequency.as_ref()
     }
-    /// <p>Bandwidth of a spectral <code>Config</code>. AWS Ground Station currently has the following bandwidth limitations:</p>
-    /// <ul>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkconfig</code> valid values are between 10 kHz to 54 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p></li>
-    /// </ul>
+    /// <p>Specifies the signal bandwidth of a spectral <code>Config</code>. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>For the uplink bandwidth, use the <code>bandwidth</code> field of <code>UplinkSpectrumConfig</code>.</p>
     pub fn bandwidth(&self) -> ::std::option::Option<&crate::types::FrequencyBandwidth> {
         self.bandwidth.as_ref()
     }
@@ -57,57 +43,36 @@ pub struct SpectrumConfigBuilder {
     pub(crate) polarization: ::std::option::Option<crate::types::Polarization>,
 }
 impl SpectrumConfigBuilder {
-    /// <p>Center frequency of a spectral <code>Config</code>. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>
+    /// <p>Specifies the center frequency of a spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     /// This field is required.
     pub fn center_frequency(mut self, input: crate::types::Frequency) -> Self {
         self.center_frequency = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Center frequency of a spectral <code>Config</code>. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>
+    /// <p>Specifies the center frequency of a spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     pub fn set_center_frequency(mut self, input: ::std::option::Option<crate::types::Frequency>) -> Self {
         self.center_frequency = input;
         self
     }
-    /// <p>Center frequency of a spectral <code>Config</code>. Valid values are between 2200 to 2300 MHz and 7750 to 8400 MHz for downlink and 2025 to 2120 MHz for uplink.</p>
+    /// <p>Specifies the center frequency of a spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     pub fn get_center_frequency(&self) -> &::std::option::Option<crate::types::Frequency> {
         &self.center_frequency
     }
-    /// <p>Bandwidth of a spectral <code>Config</code>. AWS Ground Station currently has the following bandwidth limitations:</p>
-    /// <ul>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkconfig</code> valid values are between 10 kHz to 54 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p></li>
-    /// </ul>
+    /// <p>Specifies the signal bandwidth of a spectral <code>Config</code>. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>For the uplink bandwidth, use the <code>bandwidth</code> field of <code>UplinkSpectrumConfig</code>.</p>
     /// This field is required.
     pub fn bandwidth(mut self, input: crate::types::FrequencyBandwidth) -> Self {
         self.bandwidth = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Bandwidth of a spectral <code>Config</code>. AWS Ground Station currently has the following bandwidth limitations:</p>
-    /// <ul>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkconfig</code> valid values are between 10 kHz to 54 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p></li>
-    /// </ul>
+    /// <p>Specifies the signal bandwidth of a spectral <code>Config</code>. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>For the uplink bandwidth, use the <code>bandwidth</code> field of <code>UplinkSpectrumConfig</code>.</p>
     pub fn set_bandwidth(mut self, input: ::std::option::Option<crate::types::FrequencyBandwidth>) -> Self {
         self.bandwidth = input;
         self
     }
-    /// <p>Bandwidth of a spectral <code>Config</code>. AWS Ground Station currently has the following bandwidth limitations:</p>
-    /// <ul>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkDemodDecodeconfig</code>, valid values are between 125 kHz to 650 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaDownlinkconfig</code> valid values are between 10 kHz to 54 MHz.</p></li>
-    /// <li>
-    /// <p>For <code>AntennaUplinkConfig</code>, valid values are between 10 kHz to 54 MHz.</p></li>
-    /// </ul>
+    /// <p>Specifies the signal bandwidth of a spectral <code>Config</code>. Valid values depend on the <code>Config</code> type and on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>For the uplink bandwidth, use the <code>bandwidth</code> field of <code>UplinkSpectrumConfig</code>.</p>
     pub fn get_bandwidth(&self) -> &::std::option::Option<crate::types::FrequencyBandwidth> {
         &self.bandwidth
     }

@@ -32,6 +32,7 @@
 ///     ConstraintViolationExceptionReason::EmailVerificationCodeExpired => { /* ... */ },
 ///     ConstraintViolationExceptionReason::HandshakeRateLimitExceeded => { /* ... */ },
 ///     ConstraintViolationExceptionReason::InvalidPaymentInstrument => { /* ... */ },
+///     ConstraintViolationExceptionReason::InvalidResourceState => { /* ... */ },
 ///     ConstraintViolationExceptionReason::MasterAccountAddressDoesNotMatchMarketplace => { /* ... */ },
 ///     ConstraintViolationExceptionReason::MasterAccountMissingBusinessLicense => { /* ... */ },
 ///     ConstraintViolationExceptionReason::MasterAccountMissingContactInfo => { /* ... */ },
@@ -42,6 +43,12 @@
 ///     ConstraintViolationExceptionReason::MaxTagLimitExceeded => { /* ... */ },
 ///     ConstraintViolationExceptionReason::MemberAccountPaymentInstrumentRequired => { /* ... */ },
 ///     ConstraintViolationExceptionReason::MinPolicyTypeAttachmentLimitExceeded => { /* ... */ },
+///     ConstraintViolationExceptionReason::OneTimePasscodeAttemptsExceeded => { /* ... */ },
+///     ConstraintViolationExceptionReason::OneTimePasscodeExpired => { /* ... */ },
+///     ConstraintViolationExceptionReason::OneTimePasscodeInvalid => { /* ... */ },
+///     ConstraintViolationExceptionReason::OneTimePasscodeNotApplicable => { /* ... */ },
+///     ConstraintViolationExceptionReason::OneTimePasscodeRequired => { /* ... */ },
+///     ConstraintViolationExceptionReason::OneTimePasscodeResendLimitExceeded => { /* ... */ },
 ///     ConstraintViolationExceptionReason::OrganizationNotInAllFeaturesMode => { /* ... */ },
 ///     ConstraintViolationExceptionReason::OuDepthLimitExceeded => { /* ... */ },
 ///     ConstraintViolationExceptionReason::OuNumberLimitExceeded => { /* ... */ },
@@ -129,6 +136,8 @@ pub enum ConstraintViolationExceptionReason {
     #[allow(missing_docs)] // documentation missing in model
     InvalidPaymentInstrument,
     #[allow(missing_docs)] // documentation missing in model
+    InvalidResourceState,
+    #[allow(missing_docs)] // documentation missing in model
     MasterAccountAddressDoesNotMatchMarketplace,
     #[allow(missing_docs)] // documentation missing in model
     MasterAccountMissingBusinessLicense,
@@ -148,6 +157,18 @@ pub enum ConstraintViolationExceptionReason {
     MemberAccountPaymentInstrumentRequired,
     #[allow(missing_docs)] // documentation missing in model
     MinPolicyTypeAttachmentLimitExceeded,
+    #[allow(missing_docs)] // documentation missing in model
+    OneTimePasscodeAttemptsExceeded,
+    #[allow(missing_docs)] // documentation missing in model
+    OneTimePasscodeExpired,
+    #[allow(missing_docs)] // documentation missing in model
+    OneTimePasscodeInvalid,
+    #[allow(missing_docs)] // documentation missing in model
+    OneTimePasscodeNotApplicable,
+    #[allow(missing_docs)] // documentation missing in model
+    OneTimePasscodeRequired,
+    #[allow(missing_docs)] // documentation missing in model
+    OneTimePasscodeResendLimitExceeded,
     #[allow(missing_docs)] // documentation missing in model
     OrganizationNotInAllFeaturesMode,
     #[allow(missing_docs)] // documentation missing in model
@@ -217,6 +238,7 @@ impl ::std::convert::From<&str> for ConstraintViolationExceptionReason {
             "EMAIL_VERIFICATION_CODE_EXPIRED" => ConstraintViolationExceptionReason::EmailVerificationCodeExpired,
             "HANDSHAKE_RATE_LIMIT_EXCEEDED" => ConstraintViolationExceptionReason::HandshakeRateLimitExceeded,
             "INVALID_PAYMENT_INSTRUMENT" => ConstraintViolationExceptionReason::InvalidPaymentInstrument,
+            "INVALID_RESOURCE_STATE" => ConstraintViolationExceptionReason::InvalidResourceState,
             "MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE" => ConstraintViolationExceptionReason::MasterAccountAddressDoesNotMatchMarketplace,
             "MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE" => ConstraintViolationExceptionReason::MasterAccountMissingBusinessLicense,
             "MASTER_ACCOUNT_MISSING_CONTACT_INFO" => ConstraintViolationExceptionReason::MasterAccountMissingContactInfo,
@@ -229,6 +251,12 @@ impl ::std::convert::From<&str> for ConstraintViolationExceptionReason {
             "MAX_TAG_LIMIT_EXCEEDED" => ConstraintViolationExceptionReason::MaxTagLimitExceeded,
             "MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED" => ConstraintViolationExceptionReason::MemberAccountPaymentInstrumentRequired,
             "MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED" => ConstraintViolationExceptionReason::MinPolicyTypeAttachmentLimitExceeded,
+            "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED" => ConstraintViolationExceptionReason::OneTimePasscodeAttemptsExceeded,
+            "ONE_TIME_PASSCODE_EXPIRED" => ConstraintViolationExceptionReason::OneTimePasscodeExpired,
+            "ONE_TIME_PASSCODE_INVALID" => ConstraintViolationExceptionReason::OneTimePasscodeInvalid,
+            "ONE_TIME_PASSCODE_NOT_APPLICABLE" => ConstraintViolationExceptionReason::OneTimePasscodeNotApplicable,
+            "ONE_TIME_PASSCODE_REQUIRED" => ConstraintViolationExceptionReason::OneTimePasscodeRequired,
+            "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED" => ConstraintViolationExceptionReason::OneTimePasscodeResendLimitExceeded,
             "ORGANIZATION_NOT_IN_ALL_FEATURES_MODE" => ConstraintViolationExceptionReason::OrganizationNotInAllFeaturesMode,
             "OU_DEPTH_LIMIT_EXCEEDED" => ConstraintViolationExceptionReason::OuDepthLimitExceeded,
             "OU_NUMBER_LIMIT_EXCEEDED" => ConstraintViolationExceptionReason::OuNumberLimitExceeded,
@@ -298,6 +326,7 @@ impl ConstraintViolationExceptionReason {
             ConstraintViolationExceptionReason::EmailVerificationCodeExpired => "EMAIL_VERIFICATION_CODE_EXPIRED",
             ConstraintViolationExceptionReason::HandshakeRateLimitExceeded => "HANDSHAKE_RATE_LIMIT_EXCEEDED",
             ConstraintViolationExceptionReason::InvalidPaymentInstrument => "INVALID_PAYMENT_INSTRUMENT",
+            ConstraintViolationExceptionReason::InvalidResourceState => "INVALID_RESOURCE_STATE",
             ConstraintViolationExceptionReason::MasterAccountAddressDoesNotMatchMarketplace => "MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE",
             ConstraintViolationExceptionReason::MasterAccountMissingBusinessLicense => "MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE",
             ConstraintViolationExceptionReason::MasterAccountMissingContactInfo => "MASTER_ACCOUNT_MISSING_CONTACT_INFO",
@@ -310,6 +339,12 @@ impl ConstraintViolationExceptionReason {
             ConstraintViolationExceptionReason::MaxTagLimitExceeded => "MAX_TAG_LIMIT_EXCEEDED",
             ConstraintViolationExceptionReason::MemberAccountPaymentInstrumentRequired => "MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED",
             ConstraintViolationExceptionReason::MinPolicyTypeAttachmentLimitExceeded => "MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED",
+            ConstraintViolationExceptionReason::OneTimePasscodeAttemptsExceeded => "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED",
+            ConstraintViolationExceptionReason::OneTimePasscodeExpired => "ONE_TIME_PASSCODE_EXPIRED",
+            ConstraintViolationExceptionReason::OneTimePasscodeInvalid => "ONE_TIME_PASSCODE_INVALID",
+            ConstraintViolationExceptionReason::OneTimePasscodeNotApplicable => "ONE_TIME_PASSCODE_NOT_APPLICABLE",
+            ConstraintViolationExceptionReason::OneTimePasscodeRequired => "ONE_TIME_PASSCODE_REQUIRED",
+            ConstraintViolationExceptionReason::OneTimePasscodeResendLimitExceeded => "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED",
             ConstraintViolationExceptionReason::OrganizationNotInAllFeaturesMode => "ORGANIZATION_NOT_IN_ALL_FEATURES_MODE",
             ConstraintViolationExceptionReason::OuDepthLimitExceeded => "OU_DEPTH_LIMIT_EXCEEDED",
             ConstraintViolationExceptionReason::OuNumberLimitExceeded => "OU_NUMBER_LIMIT_EXCEEDED",
@@ -364,6 +399,7 @@ impl ConstraintViolationExceptionReason {
             "EMAIL_VERIFICATION_CODE_EXPIRED",
             "HANDSHAKE_RATE_LIMIT_EXCEEDED",
             "INVALID_PAYMENT_INSTRUMENT",
+            "INVALID_RESOURCE_STATE",
             "MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE",
             "MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE",
             "MASTER_ACCOUNT_MISSING_CONTACT_INFO",
@@ -374,6 +410,12 @@ impl ConstraintViolationExceptionReason {
             "MAX_TAG_LIMIT_EXCEEDED",
             "MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED",
             "MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED",
+            "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED",
+            "ONE_TIME_PASSCODE_EXPIRED",
+            "ONE_TIME_PASSCODE_INVALID",
+            "ONE_TIME_PASSCODE_NOT_APPLICABLE",
+            "ONE_TIME_PASSCODE_REQUIRED",
+            "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED",
             "ORGANIZATION_NOT_IN_ALL_FEATURES_MODE",
             "OU_DEPTH_LIMIT_EXCEEDED",
             "OU_NUMBER_LIMIT_EXCEEDED",
@@ -451,6 +493,7 @@ impl ::std::fmt::Display for ConstraintViolationExceptionReason {
             ConstraintViolationExceptionReason::EmailVerificationCodeExpired => write!(f, "EMAIL_VERIFICATION_CODE_EXPIRED"),
             ConstraintViolationExceptionReason::HandshakeRateLimitExceeded => write!(f, "HANDSHAKE_RATE_LIMIT_EXCEEDED"),
             ConstraintViolationExceptionReason::InvalidPaymentInstrument => write!(f, "INVALID_PAYMENT_INSTRUMENT"),
+            ConstraintViolationExceptionReason::InvalidResourceState => write!(f, "INVALID_RESOURCE_STATE"),
             ConstraintViolationExceptionReason::MasterAccountAddressDoesNotMatchMarketplace => {
                 write!(f, "MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE")
             }
@@ -465,6 +508,12 @@ impl ::std::fmt::Display for ConstraintViolationExceptionReason {
             ConstraintViolationExceptionReason::MaxTagLimitExceeded => write!(f, "MAX_TAG_LIMIT_EXCEEDED"),
             ConstraintViolationExceptionReason::MemberAccountPaymentInstrumentRequired => write!(f, "MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED"),
             ConstraintViolationExceptionReason::MinPolicyTypeAttachmentLimitExceeded => write!(f, "MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED"),
+            ConstraintViolationExceptionReason::OneTimePasscodeAttemptsExceeded => write!(f, "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED"),
+            ConstraintViolationExceptionReason::OneTimePasscodeExpired => write!(f, "ONE_TIME_PASSCODE_EXPIRED"),
+            ConstraintViolationExceptionReason::OneTimePasscodeInvalid => write!(f, "ONE_TIME_PASSCODE_INVALID"),
+            ConstraintViolationExceptionReason::OneTimePasscodeNotApplicable => write!(f, "ONE_TIME_PASSCODE_NOT_APPLICABLE"),
+            ConstraintViolationExceptionReason::OneTimePasscodeRequired => write!(f, "ONE_TIME_PASSCODE_REQUIRED"),
+            ConstraintViolationExceptionReason::OneTimePasscodeResendLimitExceeded => write!(f, "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED"),
             ConstraintViolationExceptionReason::OrganizationNotInAllFeaturesMode => write!(f, "ORGANIZATION_NOT_IN_ALL_FEATURES_MODE"),
             ConstraintViolationExceptionReason::OuDepthLimitExceeded => write!(f, "OU_DEPTH_LIMIT_EXCEEDED"),
             ConstraintViolationExceptionReason::OuNumberLimitExceeded => write!(f, "OU_NUMBER_LIMIT_EXCEEDED"),

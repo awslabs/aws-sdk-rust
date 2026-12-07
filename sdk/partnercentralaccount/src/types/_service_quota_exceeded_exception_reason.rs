@@ -13,9 +13,12 @@
 /// # let servicequotaexceededexceptionreason = unimplemented!();
 /// match servicequotaexceededexceptionreason {
 ///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfActiveConnection => { /* ... */ },
+///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfAttachmentPerBusinessPlan => { /* ... */ },
+///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfBusinessPlanPerYear => { /* ... */ },
 ///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfConnectionInvitationPerDay => { /* ... */ },
 ///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfDomain => { /* ... */ },
 ///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfEmail => { /* ... */ },
+///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfItemPerBusinessPlan => { /* ... */ },
 ///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfOpenConnectionInvitation => { /* ... */ },
 ///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfProfileUpdatePerDay => { /* ... */ },
 ///     ServiceQuotaExceededExceptionReason::LimitExceededNumberOfProfileVisibilityUpdatePerDay => { /* ... */ },
@@ -50,11 +53,17 @@ pub enum ServiceQuotaExceededExceptionReason {
     #[allow(missing_docs)] // documentation missing in model
     LimitExceededNumberOfActiveConnection,
     #[allow(missing_docs)] // documentation missing in model
+    LimitExceededNumberOfAttachmentPerBusinessPlan,
+    #[allow(missing_docs)] // documentation missing in model
+    LimitExceededNumberOfBusinessPlanPerYear,
+    #[allow(missing_docs)] // documentation missing in model
     LimitExceededNumberOfConnectionInvitationPerDay,
     #[allow(missing_docs)] // documentation missing in model
     LimitExceededNumberOfDomain,
     #[allow(missing_docs)] // documentation missing in model
     LimitExceededNumberOfEmail,
+    #[allow(missing_docs)] // documentation missing in model
+    LimitExceededNumberOfItemPerBusinessPlan,
     #[allow(missing_docs)] // documentation missing in model
     LimitExceededNumberOfOpenConnectionInvitation,
     #[allow(missing_docs)] // documentation missing in model
@@ -69,11 +78,16 @@ impl ::std::convert::From<&str> for ServiceQuotaExceededExceptionReason {
     fn from(s: &str) -> Self {
         match s {
             "LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION" => ServiceQuotaExceededExceptionReason::LimitExceededNumberOfActiveConnection,
+            "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN" => {
+                ServiceQuotaExceededExceptionReason::LimitExceededNumberOfAttachmentPerBusinessPlan
+            }
+            "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR" => ServiceQuotaExceededExceptionReason::LimitExceededNumberOfBusinessPlanPerYear,
             "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY" => {
                 ServiceQuotaExceededExceptionReason::LimitExceededNumberOfConnectionInvitationPerDay
             }
             "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN" => ServiceQuotaExceededExceptionReason::LimitExceededNumberOfDomain,
             "LIMIT_EXCEEDED_NUMBER_OF_EMAIL" => ServiceQuotaExceededExceptionReason::LimitExceededNumberOfEmail,
+            "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN" => ServiceQuotaExceededExceptionReason::LimitExceededNumberOfItemPerBusinessPlan,
             "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION" => {
                 ServiceQuotaExceededExceptionReason::LimitExceededNumberOfOpenConnectionInvitation
             }
@@ -97,11 +111,16 @@ impl ServiceQuotaExceededExceptionReason {
     pub fn as_str(&self) -> &str {
         match self {
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfActiveConnection => "LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION",
+            ServiceQuotaExceededExceptionReason::LimitExceededNumberOfAttachmentPerBusinessPlan => {
+                "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN"
+            }
+            ServiceQuotaExceededExceptionReason::LimitExceededNumberOfBusinessPlanPerYear => "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR",
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfConnectionInvitationPerDay => {
                 "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY"
             }
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfDomain => "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN",
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfEmail => "LIMIT_EXCEEDED_NUMBER_OF_EMAIL",
+            ServiceQuotaExceededExceptionReason::LimitExceededNumberOfItemPerBusinessPlan => "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN",
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfOpenConnectionInvitation => {
                 "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION"
             }
@@ -116,9 +135,12 @@ impl ServiceQuotaExceededExceptionReason {
     pub const fn values() -> &'static [&'static str] {
         &[
             "LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION",
+            "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN",
+            "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR",
             "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY",
             "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN",
             "LIMIT_EXCEEDED_NUMBER_OF_EMAIL",
+            "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN",
             "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION",
             "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY",
             "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY",
@@ -146,11 +168,20 @@ impl ::std::fmt::Display for ServiceQuotaExceededExceptionReason {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfActiveConnection => write!(f, "LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION"),
+            ServiceQuotaExceededExceptionReason::LimitExceededNumberOfAttachmentPerBusinessPlan => {
+                write!(f, "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN")
+            }
+            ServiceQuotaExceededExceptionReason::LimitExceededNumberOfBusinessPlanPerYear => {
+                write!(f, "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR")
+            }
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfConnectionInvitationPerDay => {
                 write!(f, "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY")
             }
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfDomain => write!(f, "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN"),
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfEmail => write!(f, "LIMIT_EXCEEDED_NUMBER_OF_EMAIL"),
+            ServiceQuotaExceededExceptionReason::LimitExceededNumberOfItemPerBusinessPlan => {
+                write!(f, "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN")
+            }
             ServiceQuotaExceededExceptionReason::LimitExceededNumberOfOpenConnectionInvitation => {
                 write!(f, "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION")
             }

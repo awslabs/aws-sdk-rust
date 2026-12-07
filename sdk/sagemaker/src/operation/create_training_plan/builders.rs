@@ -26,6 +26,7 @@ impl crate::operation::create_training_plan::builders::CreateTrainingPlanInputBu
 /// <p>Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.</p>
 /// <p><b>How it works</b></p>
 /// <p>Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.</p>
+/// <p>After you create a plan, you can associate it with more target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>, so that several types of workloads can use one plan's capacity.</p>
 /// <p><b>Plan creation workflow</b></p>
 /// <ul>
 /// <li>

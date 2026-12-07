@@ -22,7 +22,8 @@ impl crate::operation::update_gateway_software_now::builders::UpdateGatewaySoftw
 }
 /// Fluent builder constructing a request to `UpdateGatewaySoftwareNow`.
 ///
-/// <p>Updates the gateway virtual machine (VM) software. The request immediately triggers the software update.</p><note>
+/// <p>Updates the gateway virtual machine (VM) software. The request immediately triggers the software update. By default, the gateway updates to the latest software version that is available to it. To update the gateway to a specific software version that was already made available to it instead, specify <code>TargetSoftwareVersion</code>. You can't specify <code>TargetSoftwareVersion</code> for Amazon FSx File Gateway.</p>
+/// <p>For information about the software versions for each gateway type, see the release notes in the <a href="https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html">Amazon S3 File Gateway User Guide</a>, the <a href="https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html">Volume Gateway User Guide</a>, or the <a href="https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html">Tape Gateway User Guide</a>.</p><note>
 /// <p>When you make this request, you get a <code>200 OK</code> success response immediately. However, it might take some time for the update to complete. You can call <code>DescribeGatewayInformation</code> to verify the gateway is in the <code>STATE_RUNNING</code> state.</p>
 /// </note> <important>
 /// <p>A software update forces a system restart of your gateway. You can minimize the chance of any disruption to your applications by increasing your iSCSI Initiators' timeouts. For more information about increasing iSCSI Initiator timeouts for Windows and Linux, see <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorWindowsClient.html#CustomizeWindowsiSCSISettings">Customizing your Windows iSCSI settings</a> and <a href="https://docs.aws.amazon.com/storagegateway/latest/userguide/ConfiguringiSCSIClientInitiatorRedHatClient.html#CustomizeLinuxiSCSISettings">Customizing your Linux iSCSI settings</a>, respectively.</p>
@@ -125,5 +126,19 @@ impl UpdateGatewaySoftwareNowFluentBuilder {
     /// <p>The Amazon Resource Name (ARN) of the gateway. Use the <code>ListGateways</code> operation to return a list of gateways for your account and Amazon Web Services Region.</p>
     pub fn get_gateway_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_gateway_arn()
+    }
+    /// <p>The available software version that you want to update the gateway to.</p>
+    pub fn target_software_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.target_software_version(input.into());
+        self
+    }
+    /// <p>The available software version that you want to update the gateway to.</p>
+    pub fn set_target_software_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_target_software_version(input);
+        self
+    }
+    /// <p>The available software version that you want to update the gateway to.</p>
+    pub fn get_target_software_version(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_target_software_version()
     }
 }

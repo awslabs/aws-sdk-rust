@@ -1345,6 +1345,9 @@ pub mod update_space;
 /// Types for the `UpdateTrainingJob` operation.
 pub mod update_training_job;
 
+/// Types for the `UpdateTrainingPlan` operation.
+pub mod update_training_plan;
+
 /// Types for the `UpdateTrial` operation.
 pub mod update_trial;
 

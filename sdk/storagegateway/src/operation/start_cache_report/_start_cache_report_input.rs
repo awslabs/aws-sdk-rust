@@ -5,7 +5,16 @@
 pub struct StartCacheReportInput {
     /// <p>The Amazon Resource Name (ARN) of the file share.</p>
     pub file_share_arn: ::std::option::Option<::std::string::String>,
-    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>
+    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p><note>
+    /// <p>The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>s3:PutObject</code></p></li>
+    /// <li>
+    /// <p><code>s3:AbortMultipartUpload</code></p></li>
+    /// </ul>
+    /// <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to assume the role using the <code>sts:AssumeRole</code> action.</p>
+    /// </note>
     pub role: ::std::option::Option<::std::string::String>,
     /// <p>The ARN of the Amazon S3 bucket where you want to save the cache report.</p><note>
     /// <p>We do not recommend saving the cache report to the same Amazon S3 bucket for which you are generating the report.</p>
@@ -14,7 +23,9 @@ pub struct StartCacheReportInput {
     pub location_arn: ::std::option::Option<::std::string::String>,
     /// <p>The Amazon Web Services Region of the Amazon S3 bucket where you want to save the cache report.</p>
     pub bucket_region: ::std::option::Option<::std::string::String>,
-    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional.</p>
+    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.</p><note>
+    /// <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your <code>StartCacheReport</code> request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p>
+    /// </note>
     pub vpc_endpoint_dns_name: ::std::option::Option<::std::string::String>,
     /// <p>The list of filters and parameters that determine which files are included in the report. You must specify at least one value for <code>InclusionFilters</code> or <code>ExclusionFilters</code> in a <code>StartCacheReport</code> request.</p>
     pub inclusion_filters: ::std::option::Option<::std::vec::Vec<crate::types::CacheReportFilter>>,
@@ -30,7 +41,16 @@ impl StartCacheReportInput {
     pub fn file_share_arn(&self) -> ::std::option::Option<&str> {
         self.file_share_arn.as_deref()
     }
-    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>
+    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p><note>
+    /// <p>The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>s3:PutObject</code></p></li>
+    /// <li>
+    /// <p><code>s3:AbortMultipartUpload</code></p></li>
+    /// </ul>
+    /// <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to assume the role using the <code>sts:AssumeRole</code> action.</p>
+    /// </note>
     pub fn role(&self) -> ::std::option::Option<&str> {
         self.role.as_deref()
     }
@@ -45,7 +65,9 @@ impl StartCacheReportInput {
     pub fn bucket_region(&self) -> ::std::option::Option<&str> {
         self.bucket_region.as_deref()
     }
-    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional.</p>
+    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.</p><note>
+    /// <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your <code>StartCacheReport</code> request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p>
+    /// </note>
     pub fn vpc_endpoint_dns_name(&self) -> ::std::option::Option<&str> {
         self.vpc_endpoint_dns_name.as_deref()
     }
@@ -109,18 +131,45 @@ impl StartCacheReportInputBuilder {
     pub fn get_file_share_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.file_share_arn
     }
-    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>
+    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p><note>
+    /// <p>The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>s3:PutObject</code></p></li>
+    /// <li>
+    /// <p><code>s3:AbortMultipartUpload</code></p></li>
+    /// </ul>
+    /// <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to assume the role using the <code>sts:AssumeRole</code> action.</p>
+    /// </note>
     /// This field is required.
     pub fn role(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.role = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>
+    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p><note>
+    /// <p>The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>s3:PutObject</code></p></li>
+    /// <li>
+    /// <p><code>s3:AbortMultipartUpload</code></p></li>
+    /// </ul>
+    /// <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to assume the role using the <code>sts:AssumeRole</code> action.</p>
+    /// </note>
     pub fn set_role(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.role = input;
         self
     }
-    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p>
+    /// <p>The ARN of the IAM role used when saving the cache report to Amazon S3.</p><note>
+    /// <p>The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>s3:PutObject</code></p></li>
+    /// <li>
+    /// <p><code>s3:AbortMultipartUpload</code></p></li>
+    /// </ul>
+    /// <p>The role must also allow the <code>storagegateway.amazonaws.com</code> service to assume the role using the <code>sts:AssumeRole</code> action.</p>
+    /// </note>
     pub fn get_role(&self) -> &::std::option::Option<::std::string::String> {
         &self.role
     }
@@ -163,17 +212,23 @@ impl StartCacheReportInputBuilder {
     pub fn get_bucket_region(&self) -> &::std::option::Option<::std::string::String> {
         &self.bucket_region
     }
-    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional.</p>
+    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.</p><note>
+    /// <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your <code>StartCacheReport</code> request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p>
+    /// </note>
     pub fn vpc_endpoint_dns_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.vpc_endpoint_dns_name = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional.</p>
+    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.</p><note>
+    /// <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your <code>StartCacheReport</code> request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p>
+    /// </note>
     pub fn set_vpc_endpoint_dns_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.vpc_endpoint_dns_name = input;
         self
     }
-    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional.</p>
+    /// <p>The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.</p><note>
+    /// <p>If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your <code>StartCacheReport</code> request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.</p>
+    /// </note>
     pub fn get_vpc_endpoint_dns_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.vpc_endpoint_dns_name
     }

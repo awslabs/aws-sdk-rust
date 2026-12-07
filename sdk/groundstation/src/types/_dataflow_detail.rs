@@ -10,6 +10,8 @@ pub struct DataflowDetail {
     pub destination: ::std::option::Option<crate::types::Destination>,
     /// <p>Error message for a dataflow.</p>
     pub error_message: ::std::option::Option<::std::string::String>,
+    /// <p>The UUID of the dataflow.</p>
+    pub dataflow_id: ::std::option::Option<::std::string::String>,
 }
 impl DataflowDetail {
     /// <p>Dataflow details for the source side.</p>
@@ -23,6 +25,10 @@ impl DataflowDetail {
     /// <p>Error message for a dataflow.</p>
     pub fn error_message(&self) -> ::std::option::Option<&str> {
         self.error_message.as_deref()
+    }
+    /// <p>The UUID of the dataflow.</p>
+    pub fn dataflow_id(&self) -> ::std::option::Option<&str> {
+        self.dataflow_id.as_deref()
     }
 }
 impl DataflowDetail {
@@ -39,6 +45,7 @@ pub struct DataflowDetailBuilder {
     pub(crate) source: ::std::option::Option<crate::types::Source>,
     pub(crate) destination: ::std::option::Option<crate::types::Destination>,
     pub(crate) error_message: ::std::option::Option<::std::string::String>,
+    pub(crate) dataflow_id: ::std::option::Option<::std::string::String>,
 }
 impl DataflowDetailBuilder {
     /// <p>Dataflow details for the source side.</p>
@@ -83,12 +90,27 @@ impl DataflowDetailBuilder {
     pub fn get_error_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.error_message
     }
+    /// <p>The UUID of the dataflow.</p>
+    pub fn dataflow_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.dataflow_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The UUID of the dataflow.</p>
+    pub fn set_dataflow_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.dataflow_id = input;
+        self
+    }
+    /// <p>The UUID of the dataflow.</p>
+    pub fn get_dataflow_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.dataflow_id
+    }
     /// Consumes the builder and constructs a [`DataflowDetail`](crate::types::DataflowDetail).
     pub fn build(self) -> crate::types::DataflowDetail {
         crate::types::DataflowDetail {
             source: self.source,
             destination: self.destination,
             error_message: self.error_message,
+            dataflow_id: self.dataflow_id,
         }
     }
 }

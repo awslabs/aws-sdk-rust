@@ -18,6 +18,8 @@ pub struct AgenticWorkspaceConfiguration {
     pub agent_enforced_policy: ::std::option::Option<crate::types::AgentEnforcedPolicyAssociation>,
     /// <p>The health of the agent on the WorkSpace. This field isn't returned if the service can't get the agent's health.</p>
     pub agentic_runtime_state: ::std::option::Option<crate::types::AgenticRuntimeState>,
+    /// <p>The management mode of the persona configuration that the WorkSpace was created from.</p>
+    pub agentic_management_mode: ::std::option::Option<crate::types::AgenticManagementMode>,
 }
 impl AgenticWorkspaceConfiguration {
     /// <p>The models associated with the WorkSpace.</p>
@@ -53,6 +55,10 @@ impl AgenticWorkspaceConfiguration {
     pub fn agentic_runtime_state(&self) -> ::std::option::Option<&crate::types::AgenticRuntimeState> {
         self.agentic_runtime_state.as_ref()
     }
+    /// <p>The management mode of the persona configuration that the WorkSpace was created from.</p>
+    pub fn agentic_management_mode(&self) -> ::std::option::Option<&crate::types::AgenticManagementMode> {
+        self.agentic_management_mode.as_ref()
+    }
 }
 impl AgenticWorkspaceConfiguration {
     /// Creates a new builder-style object to manufacture [`AgenticWorkspaceConfiguration`](crate::types::AgenticWorkspaceConfiguration).
@@ -72,6 +78,7 @@ pub struct AgenticWorkspaceConfigurationBuilder {
     pub(crate) workspace_enforced_policy: ::std::option::Option<crate::types::WorkspaceEnforcedPolicyAssociation>,
     pub(crate) agent_enforced_policy: ::std::option::Option<crate::types::AgentEnforcedPolicyAssociation>,
     pub(crate) agentic_runtime_state: ::std::option::Option<crate::types::AgenticRuntimeState>,
+    pub(crate) agentic_management_mode: ::std::option::Option<crate::types::AgenticManagementMode>,
 }
 impl AgenticWorkspaceConfigurationBuilder {
     /// Appends an item to `models`.
@@ -191,6 +198,20 @@ impl AgenticWorkspaceConfigurationBuilder {
     pub fn get_agentic_runtime_state(&self) -> &::std::option::Option<crate::types::AgenticRuntimeState> {
         &self.agentic_runtime_state
     }
+    /// <p>The management mode of the persona configuration that the WorkSpace was created from.</p>
+    pub fn agentic_management_mode(mut self, input: crate::types::AgenticManagementMode) -> Self {
+        self.agentic_management_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The management mode of the persona configuration that the WorkSpace was created from.</p>
+    pub fn set_agentic_management_mode(mut self, input: ::std::option::Option<crate::types::AgenticManagementMode>) -> Self {
+        self.agentic_management_mode = input;
+        self
+    }
+    /// <p>The management mode of the persona configuration that the WorkSpace was created from.</p>
+    pub fn get_agentic_management_mode(&self) -> &::std::option::Option<crate::types::AgenticManagementMode> {
+        &self.agentic_management_mode
+    }
     /// Consumes the builder and constructs a [`AgenticWorkspaceConfiguration`](crate::types::AgenticWorkspaceConfiguration).
     /// This method will fail if any of the following fields are not set:
     /// - [`models`](crate::types::builders::AgenticWorkspaceConfigurationBuilder::models)
@@ -208,6 +229,7 @@ impl AgenticWorkspaceConfigurationBuilder {
             workspace_enforced_policy: self.workspace_enforced_policy,
             agent_enforced_policy: self.agent_enforced_policy,
             agentic_runtime_state: self.agentic_runtime_state,
+            agentic_management_mode: self.agentic_management_mode,
         })
     }
 }

@@ -12,20 +12,33 @@
 /// ```text
 /// # let businessvalidationcode = unimplemented!();
 /// match businessvalidationcode {
+///     BusinessValidationCode::IncompatibleAnalysisDocument => { /* ... */ },
+///     BusinessValidationCode::IncompatibleAssociationResource => { /* ... */ },
+///     BusinessValidationCode::IncompatibleBusinessPlanAssociation => { /* ... */ },
+///     BusinessValidationCode::IncompatibleBusinessPlanDate => { /* ... */ },
+///     BusinessValidationCode::IncompatibleBusinessPlanItem => { /* ... */ },
+///     BusinessValidationCode::IncompatibleBusinessPlanLinkedItem => { /* ... */ },
+///     BusinessValidationCode::IncompatibleBusinessPlanParentItem => { /* ... */ },
+///     BusinessValidationCode::IncompatibleCatalog => { /* ... */ },
 ///     BusinessValidationCode::IncompatibleConnectionInvitationRequest => { /* ... */ },
 ///     BusinessValidationCode::IncompatibleDomain => { /* ... */ },
 ///     BusinessValidationCode::IncompatibleIdentityVerificationStatus => { /* ... */ },
 ///     BusinessValidationCode::IncompatibleKnowYourBusinessStatus => { /* ... */ },
 ///     BusinessValidationCode::IncompatibleLegalName => { /* ... */ },
+///     BusinessValidationCode::IncompatibleLocation => { /* ... */ },
 ///     BusinessValidationCode::IncompatiblePrimaryPartner => { /* ... */ },
+///     BusinessValidationCode::IncompatibleSubsidiaryAuthorization => { /* ... */ },
 ///     BusinessValidationCode::IncompatibleSubsidiaryConnection => { /* ... */ },
 ///     BusinessValidationCode::IneligibleAccountTier => { /* ... */ },
+///     BusinessValidationCode::InternalProcessingError => { /* ... */ },
 ///     BusinessValidationCode::InvalidAccountLinkingStatus => { /* ... */ },
 ///     BusinessValidationCode::InvalidAccountState => { /* ... */ },
+///     BusinessValidationCode::InvalidValue => { /* ... */ },
 ///     BusinessValidationCode::MissingActiveSubsidiaryConnection => { /* ... */ },
 ///     BusinessValidationCode::QualificationsAssociationExists => { /* ... */ },
 ///     BusinessValidationCode::QualificationsAssociationLimitExceeded => { /* ... */ },
 ///     BusinessValidationCode::QualificationsAssociationNotFound => { /* ... */ },
+///     BusinessValidationCode::ReworkNeeded => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
 ///     _ => { /* ... */ },
 /// }
@@ -55,6 +68,22 @@
 )]
 pub enum BusinessValidationCode {
     #[allow(missing_docs)] // documentation missing in model
+    IncompatibleAnalysisDocument,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleAssociationResource,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleBusinessPlanAssociation,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleBusinessPlanDate,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleBusinessPlanItem,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleBusinessPlanLinkedItem,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleBusinessPlanParentItem,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleCatalog,
+    #[allow(missing_docs)] // documentation missing in model
     IncompatibleConnectionInvitationRequest,
     #[allow(missing_docs)] // documentation missing in model
     IncompatibleDomain,
@@ -65,15 +94,23 @@ pub enum BusinessValidationCode {
     #[allow(missing_docs)] // documentation missing in model
     IncompatibleLegalName,
     #[allow(missing_docs)] // documentation missing in model
+    IncompatibleLocation,
+    #[allow(missing_docs)] // documentation missing in model
     IncompatiblePrimaryPartner,
+    #[allow(missing_docs)] // documentation missing in model
+    IncompatibleSubsidiaryAuthorization,
     #[allow(missing_docs)] // documentation missing in model
     IncompatibleSubsidiaryConnection,
     #[allow(missing_docs)] // documentation missing in model
     IneligibleAccountTier,
     #[allow(missing_docs)] // documentation missing in model
+    InternalProcessingError,
+    #[allow(missing_docs)] // documentation missing in model
     InvalidAccountLinkingStatus,
     #[allow(missing_docs)] // documentation missing in model
     InvalidAccountState,
+    #[allow(missing_docs)] // documentation missing in model
+    InvalidValue,
     #[allow(missing_docs)] // documentation missing in model
     MissingActiveSubsidiaryConnection,
     #[allow(missing_docs)] // documentation missing in model
@@ -82,6 +119,8 @@ pub enum BusinessValidationCode {
     QualificationsAssociationLimitExceeded,
     #[allow(missing_docs)] // documentation missing in model
     QualificationsAssociationNotFound,
+    #[allow(missing_docs)] // documentation missing in model
+    ReworkNeeded,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]
     Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue),
@@ -89,20 +128,33 @@ pub enum BusinessValidationCode {
 impl ::std::convert::From<&str> for BusinessValidationCode {
     fn from(s: &str) -> Self {
         match s {
+            "INCOMPATIBLE_ANALYSIS_DOCUMENT" => BusinessValidationCode::IncompatibleAnalysisDocument,
+            "INCOMPATIBLE_ASSOCIATION_RESOURCE" => BusinessValidationCode::IncompatibleAssociationResource,
+            "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION" => BusinessValidationCode::IncompatibleBusinessPlanAssociation,
+            "INCOMPATIBLE_BUSINESS_PLAN_DATE" => BusinessValidationCode::IncompatibleBusinessPlanDate,
+            "INCOMPATIBLE_BUSINESS_PLAN_ITEM" => BusinessValidationCode::IncompatibleBusinessPlanItem,
+            "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM" => BusinessValidationCode::IncompatibleBusinessPlanLinkedItem,
+            "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM" => BusinessValidationCode::IncompatibleBusinessPlanParentItem,
+            "INCOMPATIBLE_CATALOG" => BusinessValidationCode::IncompatibleCatalog,
             "INCOMPATIBLE_CONNECTION_INVITATION_REQUEST" => BusinessValidationCode::IncompatibleConnectionInvitationRequest,
             "INCOMPATIBLE_DOMAIN" => BusinessValidationCode::IncompatibleDomain,
             "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS" => BusinessValidationCode::IncompatibleIdentityVerificationStatus,
             "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS" => BusinessValidationCode::IncompatibleKnowYourBusinessStatus,
             "INCOMPATIBLE_LEGAL_NAME" => BusinessValidationCode::IncompatibleLegalName,
+            "INCOMPATIBLE_LOCATION" => BusinessValidationCode::IncompatibleLocation,
             "INCOMPATIBLE_PRIMARY_PARTNER" => BusinessValidationCode::IncompatiblePrimaryPartner,
+            "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION" => BusinessValidationCode::IncompatibleSubsidiaryAuthorization,
             "INCOMPATIBLE_SUBSIDIARY_CONNECTION" => BusinessValidationCode::IncompatibleSubsidiaryConnection,
             "INELIGIBLE_ACCOUNT_TIER" => BusinessValidationCode::IneligibleAccountTier,
+            "INTERNAL_PROCESSING_ERROR" => BusinessValidationCode::InternalProcessingError,
             "INVALID_ACCOUNT_LINKING_STATUS" => BusinessValidationCode::InvalidAccountLinkingStatus,
             "INVALID_ACCOUNT_STATE" => BusinessValidationCode::InvalidAccountState,
+            "INVALID_VALUE" => BusinessValidationCode::InvalidValue,
             "MISSING_ACTIVE_SUBSIDIARY_CONNECTION" => BusinessValidationCode::MissingActiveSubsidiaryConnection,
             "QUALIFICATIONS_ASSOCIATION_EXISTS" => BusinessValidationCode::QualificationsAssociationExists,
             "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED" => BusinessValidationCode::QualificationsAssociationLimitExceeded,
             "QUALIFICATIONS_ASSOCIATION_NOT_FOUND" => BusinessValidationCode::QualificationsAssociationNotFound,
+            "REWORK_NEEDED" => BusinessValidationCode::ReworkNeeded,
             other => BusinessValidationCode::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
         }
     }
@@ -118,40 +170,66 @@ impl BusinessValidationCode {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            BusinessValidationCode::IncompatibleAnalysisDocument => "INCOMPATIBLE_ANALYSIS_DOCUMENT",
+            BusinessValidationCode::IncompatibleAssociationResource => "INCOMPATIBLE_ASSOCIATION_RESOURCE",
+            BusinessValidationCode::IncompatibleBusinessPlanAssociation => "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION",
+            BusinessValidationCode::IncompatibleBusinessPlanDate => "INCOMPATIBLE_BUSINESS_PLAN_DATE",
+            BusinessValidationCode::IncompatibleBusinessPlanItem => "INCOMPATIBLE_BUSINESS_PLAN_ITEM",
+            BusinessValidationCode::IncompatibleBusinessPlanLinkedItem => "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM",
+            BusinessValidationCode::IncompatibleBusinessPlanParentItem => "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM",
+            BusinessValidationCode::IncompatibleCatalog => "INCOMPATIBLE_CATALOG",
             BusinessValidationCode::IncompatibleConnectionInvitationRequest => "INCOMPATIBLE_CONNECTION_INVITATION_REQUEST",
             BusinessValidationCode::IncompatibleDomain => "INCOMPATIBLE_DOMAIN",
             BusinessValidationCode::IncompatibleIdentityVerificationStatus => "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS",
             BusinessValidationCode::IncompatibleKnowYourBusinessStatus => "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS",
             BusinessValidationCode::IncompatibleLegalName => "INCOMPATIBLE_LEGAL_NAME",
+            BusinessValidationCode::IncompatibleLocation => "INCOMPATIBLE_LOCATION",
             BusinessValidationCode::IncompatiblePrimaryPartner => "INCOMPATIBLE_PRIMARY_PARTNER",
+            BusinessValidationCode::IncompatibleSubsidiaryAuthorization => "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION",
             BusinessValidationCode::IncompatibleSubsidiaryConnection => "INCOMPATIBLE_SUBSIDIARY_CONNECTION",
             BusinessValidationCode::IneligibleAccountTier => "INELIGIBLE_ACCOUNT_TIER",
+            BusinessValidationCode::InternalProcessingError => "INTERNAL_PROCESSING_ERROR",
             BusinessValidationCode::InvalidAccountLinkingStatus => "INVALID_ACCOUNT_LINKING_STATUS",
             BusinessValidationCode::InvalidAccountState => "INVALID_ACCOUNT_STATE",
+            BusinessValidationCode::InvalidValue => "INVALID_VALUE",
             BusinessValidationCode::MissingActiveSubsidiaryConnection => "MISSING_ACTIVE_SUBSIDIARY_CONNECTION",
             BusinessValidationCode::QualificationsAssociationExists => "QUALIFICATIONS_ASSOCIATION_EXISTS",
             BusinessValidationCode::QualificationsAssociationLimitExceeded => "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED",
             BusinessValidationCode::QualificationsAssociationNotFound => "QUALIFICATIONS_ASSOCIATION_NOT_FOUND",
+            BusinessValidationCode::ReworkNeeded => "REWORK_NEEDED",
             BusinessValidationCode::Unknown(value) => value.as_str(),
         }
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "INCOMPATIBLE_ANALYSIS_DOCUMENT",
+            "INCOMPATIBLE_ASSOCIATION_RESOURCE",
+            "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION",
+            "INCOMPATIBLE_BUSINESS_PLAN_DATE",
+            "INCOMPATIBLE_BUSINESS_PLAN_ITEM",
+            "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM",
+            "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM",
+            "INCOMPATIBLE_CATALOG",
             "INCOMPATIBLE_CONNECTION_INVITATION_REQUEST",
             "INCOMPATIBLE_DOMAIN",
             "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS",
             "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS",
             "INCOMPATIBLE_LEGAL_NAME",
+            "INCOMPATIBLE_LOCATION",
             "INCOMPATIBLE_PRIMARY_PARTNER",
+            "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION",
             "INCOMPATIBLE_SUBSIDIARY_CONNECTION",
             "INELIGIBLE_ACCOUNT_TIER",
+            "INTERNAL_PROCESSING_ERROR",
             "INVALID_ACCOUNT_LINKING_STATUS",
             "INVALID_ACCOUNT_STATE",
+            "INVALID_VALUE",
             "MISSING_ACTIVE_SUBSIDIARY_CONNECTION",
             "QUALIFICATIONS_ASSOCIATION_EXISTS",
             "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED",
             "QUALIFICATIONS_ASSOCIATION_NOT_FOUND",
+            "REWORK_NEEDED",
         ]
     }
 }
@@ -175,20 +253,33 @@ impl BusinessValidationCode {
 impl ::std::fmt::Display for BusinessValidationCode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            BusinessValidationCode::IncompatibleAnalysisDocument => write!(f, "INCOMPATIBLE_ANALYSIS_DOCUMENT"),
+            BusinessValidationCode::IncompatibleAssociationResource => write!(f, "INCOMPATIBLE_ASSOCIATION_RESOURCE"),
+            BusinessValidationCode::IncompatibleBusinessPlanAssociation => write!(f, "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION"),
+            BusinessValidationCode::IncompatibleBusinessPlanDate => write!(f, "INCOMPATIBLE_BUSINESS_PLAN_DATE"),
+            BusinessValidationCode::IncompatibleBusinessPlanItem => write!(f, "INCOMPATIBLE_BUSINESS_PLAN_ITEM"),
+            BusinessValidationCode::IncompatibleBusinessPlanLinkedItem => write!(f, "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM"),
+            BusinessValidationCode::IncompatibleBusinessPlanParentItem => write!(f, "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM"),
+            BusinessValidationCode::IncompatibleCatalog => write!(f, "INCOMPATIBLE_CATALOG"),
             BusinessValidationCode::IncompatibleConnectionInvitationRequest => write!(f, "INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"),
             BusinessValidationCode::IncompatibleDomain => write!(f, "INCOMPATIBLE_DOMAIN"),
             BusinessValidationCode::IncompatibleIdentityVerificationStatus => write!(f, "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS"),
             BusinessValidationCode::IncompatibleKnowYourBusinessStatus => write!(f, "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS"),
             BusinessValidationCode::IncompatibleLegalName => write!(f, "INCOMPATIBLE_LEGAL_NAME"),
+            BusinessValidationCode::IncompatibleLocation => write!(f, "INCOMPATIBLE_LOCATION"),
             BusinessValidationCode::IncompatiblePrimaryPartner => write!(f, "INCOMPATIBLE_PRIMARY_PARTNER"),
+            BusinessValidationCode::IncompatibleSubsidiaryAuthorization => write!(f, "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION"),
             BusinessValidationCode::IncompatibleSubsidiaryConnection => write!(f, "INCOMPATIBLE_SUBSIDIARY_CONNECTION"),
             BusinessValidationCode::IneligibleAccountTier => write!(f, "INELIGIBLE_ACCOUNT_TIER"),
+            BusinessValidationCode::InternalProcessingError => write!(f, "INTERNAL_PROCESSING_ERROR"),
             BusinessValidationCode::InvalidAccountLinkingStatus => write!(f, "INVALID_ACCOUNT_LINKING_STATUS"),
             BusinessValidationCode::InvalidAccountState => write!(f, "INVALID_ACCOUNT_STATE"),
+            BusinessValidationCode::InvalidValue => write!(f, "INVALID_VALUE"),
             BusinessValidationCode::MissingActiveSubsidiaryConnection => write!(f, "MISSING_ACTIVE_SUBSIDIARY_CONNECTION"),
             BusinessValidationCode::QualificationsAssociationExists => write!(f, "QUALIFICATIONS_ASSOCIATION_EXISTS"),
             BusinessValidationCode::QualificationsAssociationLimitExceeded => write!(f, "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED"),
             BusinessValidationCode::QualificationsAssociationNotFound => write!(f, "QUALIFICATIONS_ASSOCIATION_NOT_FOUND"),
+            BusinessValidationCode::ReworkNeeded => write!(f, "REWORK_NEEDED"),
             BusinessValidationCode::Unknown(value) => write!(f, "{value}"),
         }
     }

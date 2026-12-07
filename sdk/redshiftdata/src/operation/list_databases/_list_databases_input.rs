@@ -5,7 +5,7 @@
 pub struct ListDatabasesInput {
     /// <p>The cluster identifier. This parameter is required when connecting to a cluster and authenticating using either Secrets Manager or temporary credentials.</p>
     pub cluster_identifier: ::std::option::Option<::std::string::String>,
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub database: ::std::option::Option<::std::string::String>,
     /// <p>The name or ARN of the secret that enables access to the database. This parameter is required when authenticating using Secrets Manager.</p>
     pub secret_arn: ::std::option::Option<::std::string::String>,
@@ -23,7 +23,7 @@ impl ListDatabasesInput {
     pub fn cluster_identifier(&self) -> ::std::option::Option<&str> {
         self.cluster_identifier.as_deref()
     }
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn database(&self) -> ::std::option::Option<&str> {
         self.database.as_deref()
     }
@@ -82,17 +82,17 @@ impl ListDatabasesInputBuilder {
     pub fn get_cluster_identifier(&self) -> &::std::option::Option<::std::string::String> {
         &self.cluster_identifier
     }
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn database(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.database = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn set_database(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.database = input;
         self
     }
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn get_database(&self) -> &::std::option::Option<::std::string::String> {
         &self.database
     }

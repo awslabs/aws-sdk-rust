@@ -33,6 +33,10 @@ pub use crate::types::_smb_security_strategy::SmbSecurityStrategy;
 
 pub use crate::types::_smb_local_groups::SmbLocalGroups;
 
+pub use crate::types::_smb_ldaps_settings::SmbLdapsSettings;
+
+pub use crate::types::_ldap_transport::LdapTransport;
+
 pub use crate::types::_tag::Tag;
 
 pub use crate::types::_error_code::ErrorCode;
@@ -88,6 +92,8 @@ pub use crate::types::_cache_report_filter::CacheReportFilter;
 pub use crate::types::_automatic_tape_creation_rule::AutomaticTapeCreationRule;
 
 pub use crate::types::_volumei_scsi_attributes::VolumeiScsiAttributes;
+
+pub use crate::types::_smb_ldaps_certificate_info::SmbLdapsCertificateInfo;
 
 pub use crate::types::_devicei_scsi_attributes::DeviceiScsiAttributes;
 
@@ -153,6 +159,8 @@ mod _gateway_info;
 
 mod _host_environment;
 
+mod _ldap_transport;
+
 mod _network_interface;
 
 mod _nfs_file_share_defaults;
@@ -168,6 +176,10 @@ mod _pool_status;
 mod _retention_lock_type;
 
 mod _smb_file_share_info;
+
+mod _smb_ldaps_certificate_info;
+
+mod _smb_ldaps_settings;
 
 mod _smb_local_groups;
 

@@ -172,6 +172,9 @@ pub mod register_delegated_administrator;
 /// Types for the `RemoveAccountFromOrganization` operation.
 pub mod remove_account_from_organization;
 
+/// Types for the `ResendOneTimePasscode` operation.
+pub mod resend_one_time_passcode;
+
 /// Types for the `TagResource` operation.
 pub mod tag_resource;
 

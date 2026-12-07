@@ -29,7 +29,7 @@ pub struct ListStatementsInput {
     pub status: ::std::option::Option<crate::types::StatusString>,
     /// <p>A value that filters which statements to return in the response. If true, all statements run by the caller's IAM role are returned. If false, only statements run by the caller's IAM role in the current IAM session are returned. The default is true.</p>
     pub role_level: ::std::option::Option<bool>,
-    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>.</p>
+    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub database: ::std::option::Option<::std::string::String>,
     /// <p>The cluster identifier. Only statements that ran on this cluster are returned. When providing <code>ClusterIdentifier</code>, then <code>WorkgroupName</code> can't be specified.</p>
     pub cluster_identifier: ::std::option::Option<::std::string::String>,
@@ -73,7 +73,7 @@ impl ListStatementsInput {
     pub fn role_level(&self) -> ::std::option::Option<bool> {
         self.role_level
     }
-    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>.</p>
+    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn database(&self) -> ::std::option::Option<&str> {
         self.database.as_deref()
     }
@@ -225,17 +225,17 @@ impl ListStatementsInputBuilder {
     pub fn get_role_level(&self) -> &::std::option::Option<bool> {
         &self.role_level
     }
-    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>.</p>
+    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn database(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.database = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>.</p>
+    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn set_database(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.database = input;
         self
     }
-    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>.</p>
+    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn get_database(&self) -> &::std::option::Option<::std::string::String> {
         &self.database
     }

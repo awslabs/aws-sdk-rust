@@ -23,6 +23,7 @@ impl crate::operation::create_config::builders::CreateConfigInputBuilder {
 /// Fluent builder constructing a request to `CreateConfig`.
 ///
 /// <p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p>
+/// <p>If you omit <code>bandwidth</code> from an <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p>
 /// <p>Only one type of <code>configData</code> can be specified.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateConfigFluentBuilder {

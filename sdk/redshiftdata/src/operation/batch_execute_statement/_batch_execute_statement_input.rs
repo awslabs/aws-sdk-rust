@@ -11,7 +11,7 @@ pub struct BatchExecuteStatementInput {
     pub secret_arn: ::std::option::Option<::std::string::String>,
     /// <p>The database user name. This parameter is required when connecting to a cluster as a database user and authenticating using temporary credentials.</p>
     pub db_user: ::std::option::Option<::std::string::String>,
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to <code>dev</code>; you can also specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub database: ::std::option::Option<::std::string::String>,
     /// <p>A value that indicates whether to send an event to the Amazon EventBridge event bus after the SQL statements run.</p>
     pub with_event: ::std::option::Option<bool>,
@@ -53,7 +53,7 @@ impl BatchExecuteStatementInput {
     pub fn db_user(&self) -> ::std::option::Option<&str> {
         self.db_user.as_deref()
     }
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to <code>dev</code>; you can also specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn database(&self) -> ::std::option::Option<&str> {
         self.database.as_deref()
     }
@@ -190,17 +190,17 @@ impl BatchExecuteStatementInputBuilder {
     pub fn get_db_user(&self) -> &::std::option::Option<::std::string::String> {
         &self.db_user
     }
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to <code>dev</code>; you can also specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn database(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.database = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to <code>dev</code>; you can also specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn set_database(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.database = input;
         self
     }
-    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials.</p>
+    /// <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to <code>dev</code>; you can also specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn get_database(&self) -> &::std::option::Option<::std::string::String> {
         &self.database
     }

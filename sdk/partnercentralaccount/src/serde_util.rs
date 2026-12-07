@@ -89,6 +89,66 @@ pub(crate) fn accept_connection_invitation_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn cancel_business_plan_output_output_correct_errors(
+    mut builder: crate::operation::cancel_business_plan::builders::CancelBusinessPlanOutputBuilder,
+) -> crate::operation::cancel_business_plan::builders::CancelBusinessPlanOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.ended_at.is_none() {
+        builder.ended_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.location.is_none() {
+        builder.location = "no value was set".parse::<crate::types::BusinessPlanLocation>().ok()
+    }
+    if builder.analysis_document.is_none() {
+        builder.analysis_document = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn cancel_business_plan_submission_task_output_output_correct_errors(
+    mut builder: crate::operation::cancel_business_plan_submission_task::builders::CancelBusinessPlanSubmissionTaskOutputBuilder,
+) -> crate::operation::cancel_business_plan_submission_task::builders::CancelBusinessPlanSubmissionTaskOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.task_id.is_none() {
+        builder.task_id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanSubmissionTaskStatus>().ok()
+    }
+    if builder.started_at.is_none() {
+        builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn cancel_connection_output_output_correct_errors(
     mut builder: crate::operation::cancel_connection::builders::CancelConnectionOutputBuilder,
 ) -> crate::operation::cancel_connection::builders::CancelConnectionOutputBuilder {
@@ -185,6 +245,75 @@ pub(crate) fn cancel_profile_update_task_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn create_business_plan_output_output_correct_errors(
+    mut builder: crate::operation::create_business_plan::builders::CreateBusinessPlanOutputBuilder,
+) -> crate::operation::create_business_plan::builders::CreateBusinessPlanOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.ended_at.is_none() {
+        builder.ended_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.location.is_none() {
+        builder.location = "no value was set".parse::<crate::types::BusinessPlanLocation>().ok()
+    }
+    if builder.analysis_document.is_none() {
+        builder.analysis_document = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn create_business_plan_item_output_output_correct_errors(
+    mut builder: crate::operation::create_business_plan_item::builders::CreateBusinessPlanItemOutputBuilder,
+) -> crate::operation::create_business_plan_item::builders::CreateBusinessPlanItemOutputBuilder {
+    if builder.plan_id.is_none() {
+        builder.plan_id = Some(Default::default())
+    }
+    if builder.plan_arn.is_none() {
+        builder.plan_arn = Some(Default::default())
+    }
+    if builder.plan_item_id.is_none() {
+        builder.plan_item_id = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.r#type.is_none() {
+        builder.r#type = "no value was set".parse::<crate::types::BusinessPlanItemType>().ok()
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanItemStatus>().ok()
+    }
+    if builder.detail.is_none() {
+        builder.detail = Some(Default::default())
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn create_connection_invitation_output_output_correct_errors(
     mut builder: crate::operation::create_connection_invitation::builders::CreateConnectionInvitationOutputBuilder,
 ) -> crate::operation::create_connection_invitation::builders::CreateConnectionInvitationOutputBuilder {
@@ -260,6 +389,27 @@ pub(crate) fn create_partner_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn delete_business_plan_attachment_output_output_correct_errors(
+    mut builder: crate::operation::delete_business_plan_attachment::builders::DeleteBusinessPlanAttachmentOutputBuilder,
+) -> crate::operation::delete_business_plan_attachment::builders::DeleteBusinessPlanAttachmentOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.attachment.is_none() {
+        builder.attachment = {
+            let builder = crate::types::builders::AttachmentSummaryBuilder::default();
+            crate::serde_util::attachment_summary_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn get_alliance_lead_contact_output_output_correct_errors(
     mut builder: crate::operation::get_alliance_lead_contact::builders::GetAllianceLeadContactOutputBuilder,
 ) -> crate::operation::get_alliance_lead_contact::builders::GetAllianceLeadContactOutputBuilder {
@@ -277,6 +427,177 @@ pub(crate) fn get_alliance_lead_contact_output_output_correct_errors(
             let builder = crate::types::builders::AllianceLeadContactBuilder::default();
             crate::serde_util::alliance_lead_contact_correct_errors(builder).build().ok()
         }
+    }
+    builder
+}
+
+pub(crate) fn get_business_plan_output_output_correct_errors(
+    mut builder: crate::operation::get_business_plan::builders::GetBusinessPlanOutputBuilder,
+) -> crate::operation::get_business_plan::builders::GetBusinessPlanOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.ended_at.is_none() {
+        builder.ended_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.location.is_none() {
+        builder.location = "no value was set".parse::<crate::types::BusinessPlanLocation>().ok()
+    }
+    if builder.analysis_document.is_none() {
+        builder.analysis_document = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_business_plan_attachment_output_output_correct_errors(
+    mut builder: crate::operation::get_business_plan_attachment::builders::GetBusinessPlanAttachmentOutputBuilder,
+) -> crate::operation::get_business_plan_attachment::builders::GetBusinessPlanAttachmentOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.attachment.is_none() {
+        builder.attachment = {
+            let builder = crate::types::builders::AttachmentDetailBuilder::default();
+            crate::serde_util::attachment_detail_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.download_url.is_none() {
+        builder.download_url = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_business_plan_attachment_import_task_output_output_correct_errors(
+    mut builder: crate::operation::get_business_plan_attachment_import_task::builders::GetBusinessPlanAttachmentImportTaskOutputBuilder,
+) -> crate::operation::get_business_plan_attachment_import_task::builders::GetBusinessPlanAttachmentImportTaskOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.task_id.is_none() {
+        builder.task_id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanAttachmentImportTaskStatus>().ok()
+    }
+    if builder.file_name.is_none() {
+        builder.file_name = Some(Default::default())
+    }
+    if builder.started_at.is_none() {
+        builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_business_plan_item_output_output_correct_errors(
+    mut builder: crate::operation::get_business_plan_item::builders::GetBusinessPlanItemOutputBuilder,
+) -> crate::operation::get_business_plan_item::builders::GetBusinessPlanItemOutputBuilder {
+    if builder.plan_id.is_none() {
+        builder.plan_id = Some(Default::default())
+    }
+    if builder.plan_arn.is_none() {
+        builder.plan_arn = Some(Default::default())
+    }
+    if builder.plan_item_id.is_none() {
+        builder.plan_item_id = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.r#type.is_none() {
+        builder.r#type = "no value was set".parse::<crate::types::BusinessPlanItemType>().ok()
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanItemStatus>().ok()
+    }
+    if builder.detail.is_none() {
+        builder.detail = Some(Default::default())
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn get_business_plan_item_schema_output_output_correct_errors(
+    mut builder: crate::operation::get_business_plan_item_schema::builders::GetBusinessPlanItemSchemaOutputBuilder,
+) -> crate::operation::get_business_plan_item_schema::builders::GetBusinessPlanItemSchemaOutputBuilder {
+    if builder.plan_id.is_none() {
+        builder.plan_id = Some(Default::default())
+    }
+    if builder.plan_arn.is_none() {
+        builder.plan_arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.schema.is_none() {
+        builder.schema = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_business_plan_settings_output_output_correct_errors(
+    mut builder: crate::operation::get_business_plan_settings::builders::GetBusinessPlanSettingsOutputBuilder,
+) -> crate::operation::get_business_plan_settings::builders::GetBusinessPlanSettingsOutputBuilder {
+    if builder.allow_aws_engagement.is_none() {
+        builder.allow_aws_engagement = "no value was set".parse::<crate::types::AwsEngagement>().ok()
+    }
+    builder
+}
+
+pub(crate) fn get_business_plan_submission_task_output_output_correct_errors(
+    mut builder: crate::operation::get_business_plan_submission_task::builders::GetBusinessPlanSubmissionTaskOutputBuilder,
+) -> crate::operation::get_business_plan_submission_task::builders::GetBusinessPlanSubmissionTaskOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.task_id.is_none() {
+        builder.task_id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanSubmissionTaskStatus>().ok()
+    }
+    if builder.started_at.is_none() {
+        builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }
@@ -542,6 +863,69 @@ pub(crate) fn get_verification_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_business_plan_associations_output_output_correct_errors(
+    mut builder: crate::operation::list_business_plan_associations::builders::ListBusinessPlanAssociationsOutputBuilder,
+) -> crate::operation::list_business_plan_associations::builders::ListBusinessPlanAssociationsOutputBuilder {
+    if builder.associations.is_none() {
+        builder.associations = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_business_plan_attachment_import_tasks_output_output_correct_errors(
+    mut builder: crate::operation::list_business_plan_attachment_import_tasks::builders::ListBusinessPlanAttachmentImportTasksOutputBuilder,
+) -> crate::operation::list_business_plan_attachment_import_tasks::builders::ListBusinessPlanAttachmentImportTasksOutputBuilder {
+    if builder.tasks.is_none() {
+        builder.tasks = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_business_plan_attachments_output_output_correct_errors(
+    mut builder: crate::operation::list_business_plan_attachments::builders::ListBusinessPlanAttachmentsOutputBuilder,
+) -> crate::operation::list_business_plan_attachments::builders::ListBusinessPlanAttachmentsOutputBuilder {
+    if builder.attachment_summary_list.is_none() {
+        builder.attachment_summary_list = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_business_plan_history_output_output_correct_errors(
+    mut builder: crate::operation::list_business_plan_history::builders::ListBusinessPlanHistoryOutputBuilder,
+) -> crate::operation::list_business_plan_history::builders::ListBusinessPlanHistoryOutputBuilder {
+    if builder.entries.is_none() {
+        builder.entries = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_business_plan_items_output_output_correct_errors(
+    mut builder: crate::operation::list_business_plan_items::builders::ListBusinessPlanItemsOutputBuilder,
+) -> crate::operation::list_business_plan_items::builders::ListBusinessPlanItemsOutputBuilder {
+    if builder.business_plan_item_summary_list.is_none() {
+        builder.business_plan_item_summary_list = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_business_plan_submission_tasks_output_output_correct_errors(
+    mut builder: crate::operation::list_business_plan_submission_tasks::builders::ListBusinessPlanSubmissionTasksOutputBuilder,
+) -> crate::operation::list_business_plan_submission_tasks::builders::ListBusinessPlanSubmissionTasksOutputBuilder {
+    if builder.tasks.is_none() {
+        builder.tasks = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_business_plans_output_output_correct_errors(
+    mut builder: crate::operation::list_business_plans::builders::ListBusinessPlansOutputBuilder,
+) -> crate::operation::list_business_plans::builders::ListBusinessPlansOutputBuilder {
+    if builder.business_plan_summary_list.is_none() {
+        builder.business_plan_summary_list = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_connection_invitations_output_output_correct_errors(
     mut builder: crate::operation::list_connection_invitations::builders::ListConnectionInvitationsOutputBuilder,
 ) -> crate::operation::list_connection_invitations::builders::ListConnectionInvitationsOutputBuilder {
@@ -595,6 +979,15 @@ pub(crate) fn put_alliance_lead_contact_output_output_correct_errors(
             let builder = crate::types::builders::AllianceLeadContactBuilder::default();
             crate::serde_util::alliance_lead_contact_correct_errors(builder).build().ok()
         }
+    }
+    builder
+}
+
+pub(crate) fn put_business_plan_settings_output_output_correct_errors(
+    mut builder: crate::operation::put_business_plan_settings::builders::PutBusinessPlanSettingsOutputBuilder,
+) -> crate::operation::put_business_plan_settings::builders::PutBusinessPlanSettingsOutputBuilder {
+    if builder.allow_aws_engagement.is_none() {
+        builder.allow_aws_engagement = "no value was set".parse::<crate::types::AwsEngagement>().ok()
     }
     builder
 }
@@ -658,6 +1051,57 @@ pub(crate) fn reject_connection_invitation_output_output_correct_errors(
     }
     if builder.inviter_name.is_none() {
         builder.inviter_name = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn start_business_plan_attachment_import_task_output_output_correct_errors(
+    mut builder: crate::operation::start_business_plan_attachment_import_task::builders::StartBusinessPlanAttachmentImportTaskOutputBuilder,
+) -> crate::operation::start_business_plan_attachment_import_task::builders::StartBusinessPlanAttachmentImportTaskOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.task_id.is_none() {
+        builder.task_id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanAttachmentImportTaskStatus>().ok()
+    }
+    if builder.file_name.is_none() {
+        builder.file_name = Some(Default::default())
+    }
+    if builder.started_at.is_none() {
+        builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn start_business_plan_submission_task_output_output_correct_errors(
+    mut builder: crate::operation::start_business_plan_submission_task::builders::StartBusinessPlanSubmissionTaskOutputBuilder,
+) -> crate::operation::start_business_plan_submission_task::builders::StartBusinessPlanSubmissionTaskOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.task_id.is_none() {
+        builder.task_id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanSubmissionTaskStatus>().ok()
+    }
+    if builder.started_at.is_none() {
+        builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }
@@ -766,6 +1210,75 @@ pub(crate) fn start_verification_output_output_correct_errors(
     }
     if builder.started_at.is_none() {
         builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn update_business_plan_output_output_correct_errors(
+    mut builder: crate::operation::update_business_plan::builders::UpdateBusinessPlanOutputBuilder,
+) -> crate::operation::update_business_plan::builders::UpdateBusinessPlanOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.ended_at.is_none() {
+        builder.ended_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.location.is_none() {
+        builder.location = "no value was set".parse::<crate::types::BusinessPlanLocation>().ok()
+    }
+    if builder.analysis_document.is_none() {
+        builder.analysis_document = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn update_business_plan_item_output_output_correct_errors(
+    mut builder: crate::operation::update_business_plan_item::builders::UpdateBusinessPlanItemOutputBuilder,
+) -> crate::operation::update_business_plan_item::builders::UpdateBusinessPlanItemOutputBuilder {
+    if builder.plan_id.is_none() {
+        builder.plan_id = Some(Default::default())
+    }
+    if builder.plan_arn.is_none() {
+        builder.plan_arn = Some(Default::default())
+    }
+    if builder.plan_item_id.is_none() {
+        builder.plan_item_id = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.r#type.is_none() {
+        builder.r#type = "no value was set".parse::<crate::types::BusinessPlanItemType>().ok()
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanItemStatus>().ok()
+    }
+    if builder.detail.is_none() {
+        builder.detail = Some(Default::default())
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }
@@ -879,6 +1392,210 @@ pub(crate) fn alliance_lead_contact_correct_errors(
     }
     if builder.business_title.is_none() {
         builder.business_title = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn attachment_summary_correct_errors(
+    mut builder: crate::types::builders::AttachmentSummaryBuilder,
+) -> crate::types::builders::AttachmentSummaryBuilder {
+    if builder.file_name.is_none() {
+        builder.file_name = Some(Default::default())
+    }
+    if builder.source.is_none() {
+        builder.source = "no value was set".parse::<crate::types::AttachmentSource>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn attachment_detail_correct_errors(
+    mut builder: crate::types::builders::AttachmentDetailBuilder,
+) -> crate::types::builders::AttachmentDetailBuilder {
+    if builder.file_name.is_none() {
+        builder.file_name = Some(Default::default())
+    }
+    if builder.source.is_none() {
+        builder.source = "no value was set".parse::<crate::types::AttachmentSource>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn association_summary_correct_errors(
+    mut builder: crate::types::builders::AssociationSummaryBuilder,
+) -> crate::types::builders::AssociationSummaryBuilder {
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.plan_id.is_none() {
+        builder.plan_id = Some(Default::default())
+    }
+    if builder.plan_item_id.is_none() {
+        builder.plan_item_id = Some(Default::default())
+    }
+    if builder.association_resource_arn.is_none() {
+        builder.association_resource_arn = Some(Default::default())
+    }
+    if builder.associated_at.is_none() {
+        builder.associated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn business_plan_attachment_import_task_correct_errors(
+    mut builder: crate::types::builders::BusinessPlanAttachmentImportTaskBuilder,
+) -> crate::types::builders::BusinessPlanAttachmentImportTaskBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.task_id.is_none() {
+        builder.task_id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanAttachmentImportTaskStatus>().ok()
+    }
+    if builder.file_name.is_none() {
+        builder.file_name = Some(Default::default())
+    }
+    if builder.started_at.is_none() {
+        builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn business_plan_error_detail_correct_errors(
+    mut builder: crate::types::builders::BusinessPlanErrorDetailBuilder,
+) -> crate::types::builders::BusinessPlanErrorDetailBuilder {
+    if builder.reason.is_none() {
+        builder.reason = "no value was set".parse::<crate::types::BusinessValidationCode>().ok()
+    }
+    if builder.message.is_none() {
+        builder.message = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn business_plan_history_entry_correct_errors(
+    mut builder: crate::types::builders::BusinessPlanHistoryEntryBuilder,
+) -> crate::types::builders::BusinessPlanHistoryEntryBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.scope.is_none() {
+        builder.scope = "no value was set".parse::<crate::types::BusinessPlanHistoryScope>().ok()
+    }
+    if builder.action.is_none() {
+        builder.action = "no value was set".parse::<crate::types::BusinessPlanHistoryAction>().ok()
+    }
+    if builder.plan_id.is_none() {
+        builder.plan_id = Some(Default::default())
+    }
+    if builder.plan_arn.is_none() {
+        builder.plan_arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.changed_by.is_none() {
+        builder.changed_by = "no value was set".parse::<crate::types::BusinessPlanHistoryChangeActor>().ok()
+    }
+    if builder.changed_at.is_none() {
+        builder.changed_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.changes.is_none() {
+        builder.changes = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn business_plan_item_summary_correct_errors(
+    mut builder: crate::types::builders::BusinessPlanItemSummaryBuilder,
+) -> crate::types::builders::BusinessPlanItemSummaryBuilder {
+    if builder.plan_item_id.is_none() {
+        builder.plan_item_id = Some(Default::default())
+    }
+    if builder.plan_id.is_none() {
+        builder.plan_id = Some(Default::default())
+    }
+    if builder.plan_arn.is_none() {
+        builder.plan_arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.r#type.is_none() {
+        builder.r#type = "no value was set".parse::<crate::types::BusinessPlanItemType>().ok()
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanItemStatus>().ok()
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn business_plan_submission_task_correct_errors(
+    mut builder: crate::types::builders::BusinessPlanSubmissionTaskBuilder,
+) -> crate::types::builders::BusinessPlanSubmissionTaskBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.task_id.is_none() {
+        builder.task_id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanSubmissionTaskStatus>().ok()
+    }
+    if builder.started_at.is_none() {
+        builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn business_plan_summary_correct_errors(
+    mut builder: crate::types::builders::BusinessPlanSummaryBuilder,
+) -> crate::types::builders::BusinessPlanSummaryBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.arn.is_none() {
+        builder.arn = Some(Default::default())
+    }
+    if builder.catalog.is_none() {
+        builder.catalog = Some(Default::default())
+    }
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::BusinessPlanStatus>().ok()
+    }
+    if builder.location.is_none() {
+        builder.location = "no value was set".parse::<crate::types::BusinessPlanLocation>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
     }
     builder
 }
@@ -1119,6 +1836,15 @@ pub(crate) fn account_summary_correct_errors(
 ) -> crate::types::builders::AccountSummaryBuilder {
     if builder.name.is_none() {
         builder.name = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn business_plan_history_attribute_change_correct_errors(
+    mut builder: crate::types::builders::BusinessPlanHistoryAttributeChangeBuilder,
+) -> crate::types::builders::BusinessPlanHistoryAttributeChangeBuilder {
+    if builder.attribute_name.is_none() {
+        builder.attribute_name = Some(Default::default())
     }
     builder
 }

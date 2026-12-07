@@ -2943,6 +2943,8 @@ pub(crate) mod shape_resolved_attributes;
 
 pub(crate) mod shape_resource_already_exists;
 
+pub(crate) mod shape_resource_association;
+
 pub(crate) mod shape_resource_catalog;
 
 pub(crate) mod shape_resource_config;
@@ -3536,6 +3538,10 @@ pub(crate) mod shape_update_template_provider;
 pub(crate) mod shape_update_training_job_input_input;
 
 pub(crate) mod shape_update_training_job_output_output;
+
+pub(crate) mod shape_update_training_plan_input_input;
+
+pub(crate) mod shape_update_training_plan_output_output;
 
 pub(crate) mod shape_update_trial_component_input_input;
 

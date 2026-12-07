@@ -8,18 +8,20 @@ pub struct TrainingPlanOffering {
     /// <p>The unique identifier for this training plan offering.</p>
     pub training_plan_offering_id: ::std::option::Option<::std::string::String>,
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
     pub target_resources: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>,
+    /// <p>The target resources that a training plan bought from this offering can be associated with by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>, in addition to the offering's target resource.</p>
+    pub eligible_resources: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>,
     /// <p>The requested start time that the user specified when searching for the training plan offering.</p>
     pub requested_start_time_after: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The requested end time that the user specified when searching for the training plan offering.</p>
@@ -41,21 +43,27 @@ impl TrainingPlanOffering {
         self.training_plan_offering_id.as_deref()
     }
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.target_resources.is_none()`.
     pub fn target_resources(&self) -> &[crate::types::SageMakerResourceName] {
         self.target_resources.as_deref().unwrap_or_default()
+    }
+    /// <p>The target resources that a training plan bought from this offering can be associated with by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>, in addition to the offering's target resource.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.eligible_resources.is_none()`.
+    pub fn eligible_resources(&self) -> &[crate::types::SageMakerResourceName] {
+        self.eligible_resources.as_deref().unwrap_or_default()
     }
     /// <p>The requested start time that the user specified when searching for the training plan offering.</p>
     pub fn requested_start_time_after(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
@@ -101,6 +109,7 @@ impl TrainingPlanOffering {
 pub struct TrainingPlanOfferingBuilder {
     pub(crate) training_plan_offering_id: ::std::option::Option<::std::string::String>,
     pub(crate) target_resources: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>,
+    pub(crate) eligible_resources: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>,
     pub(crate) requested_start_time_after: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) requested_end_time_before: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) duration_hours: ::std::option::Option<i64>,
@@ -130,16 +139,16 @@ impl TrainingPlanOfferingBuilder {
     /// To override the contents of this collection use [`set_target_resources`](Self::set_target_resources).
     ///
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
     pub fn target_resources(mut self, input: crate::types::SageMakerResourceName) -> Self {
         let mut v = self.target_resources.unwrap_or_default();
@@ -148,35 +157,55 @@ impl TrainingPlanOfferingBuilder {
         self
     }
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
     pub fn set_target_resources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>) -> Self {
         self.target_resources = input;
         self
     }
     /// <p>The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) for this training plan offering.</p>
-    /// <p>Training plans are specific to their target resource.</p>
+    /// <p>You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>.</p>
     /// <ul>
     /// <li>
-    /// <p>A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.</p></li>
+    /// <p>SageMaker training jobs use the capacity to schedule and run training jobs.</p></li>
     /// <li>
-    /// <p>A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.</p></li>
+    /// <p>HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.</p></li>
     /// <li>
-    /// <p>A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.</p></li>
+    /// <p>SageMaker endpoints use the capacity to provide compute resources for model deployment.</p></li>
     /// <li>
-    /// <p>A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.</p></li>
+    /// <p>Studio apps use the capacity to launch JupyterLab and Code Editor apps.</p></li>
     /// </ul>
     pub fn get_target_resources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>> {
         &self.target_resources
+    }
+    /// Appends an item to `eligible_resources`.
+    ///
+    /// To override the contents of this collection use [`set_eligible_resources`](Self::set_eligible_resources).
+    ///
+    /// <p>The target resources that a training plan bought from this offering can be associated with by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>, in addition to the offering's target resource.</p>
+    pub fn eligible_resources(mut self, input: crate::types::SageMakerResourceName) -> Self {
+        let mut v = self.eligible_resources.unwrap_or_default();
+        v.push(input);
+        self.eligible_resources = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The target resources that a training plan bought from this offering can be associated with by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>, in addition to the offering's target resource.</p>
+    pub fn set_eligible_resources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>>) -> Self {
+        self.eligible_resources = input;
+        self
+    }
+    /// <p>The target resources that a training plan bought from this offering can be associated with by using <a href="https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateTrainingPlan.html">UpdateTrainingPlan</a>, in addition to the offering's target resource.</p>
+    pub fn get_eligible_resources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SageMakerResourceName>> {
+        &self.eligible_resources
     }
     /// <p>The requested start time that the user specified when searching for the training plan offering.</p>
     pub fn requested_start_time_after(mut self, input: ::aws_smithy_types::DateTime) -> Self {
@@ -287,6 +316,7 @@ impl TrainingPlanOfferingBuilder {
         crate::types::TrainingPlanOffering {
             training_plan_offering_id: self.training_plan_offering_id,
             target_resources: self.target_resources,
+            eligible_resources: self.eligible_resources,
             requested_start_time_after: self.requested_start_time_after,
             requested_end_time_before: self.requested_end_time_before,
             duration_hours: self.duration_hours,

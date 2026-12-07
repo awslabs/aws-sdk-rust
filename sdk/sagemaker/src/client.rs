@@ -1201,6 +1201,8 @@ mod update_space;
 
 mod update_training_job;
 
+mod update_training_plan;
+
 mod update_trial;
 
 mod update_trial_component;

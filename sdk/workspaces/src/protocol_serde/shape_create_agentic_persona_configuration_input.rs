@@ -46,12 +46,15 @@ pub fn ser_create_agentic_persona_configuration_input_input(
     if let Some(var_11) = &input.agent_enforced_policy_id {
         encoder.str("AgentEnforcedPolicyId").str(var_11.as_str());
     }
-    if let Some(var_12) = &input.tags {
+    if let Some(var_12) = &input.agentic_management_mode {
+        encoder.str("AgenticManagementMode").str(var_12.as_str());
+    }
+    if let Some(var_13) = &input.tags {
         encoder.str("Tags");
-        encoder.array((*var_12).len());
-        for item_13 in var_12 {
+        encoder.array((*var_13).len());
+        for item_14 in var_13 {
             {
-                crate::protocol_serde::shape_tag::ser_tag(encoder, item_13)?;
+                crate::protocol_serde::shape_tag::ser_tag(encoder, item_14)?;
             }
         }
     }

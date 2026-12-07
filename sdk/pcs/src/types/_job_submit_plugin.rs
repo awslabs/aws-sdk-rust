@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct JobSubmitPlugin {
-    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
+    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
     pub name: ::std::string::String,
     /// <p>The runtime language used to execute the custom script. Valid values:</p>
     /// <ul>
@@ -16,7 +16,7 @@ pub struct JobSubmitPlugin {
     pub script_source: ::std::option::Option<crate::types::JobSubmitScriptSource>,
 }
 impl JobSubmitPlugin {
-    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
+    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
     pub fn name(&self) -> &str {
         use std::ops::Deref;
         self.name.deref()
@@ -50,18 +50,18 @@ pub struct JobSubmitPluginBuilder {
     pub(crate) script_source: ::std::option::Option<crate::types::JobSubmitScriptSource>,
 }
 impl JobSubmitPluginBuilder {
-    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
+    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
     /// This field is required.
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.name = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
+    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
     pub fn set_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.name = input;
         self
     }
-    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, spaces, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
+    /// <p>A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (<code>_</code>), and hyphens (<code>-</code>). The first character must be a letter or a number.</p>
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }

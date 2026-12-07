@@ -277,6 +277,9 @@ pub mod update_smb_file_share;
 /// Types for the `UpdateSMBFileShareVisibility` operation.
 pub mod update_smb_file_share_visibility;
 
+/// Types for the `UpdateSMBLdapsSettings` operation.
+pub mod update_smb_ldaps_settings;
+
 /// Types for the `UpdateSMBLocalGroups` operation.
 pub mod update_smb_local_groups;
 

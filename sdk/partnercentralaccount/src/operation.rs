@@ -7,6 +7,15 @@ pub mod accept_connection_invitation;
 /// Types for the `AssociateAwsTrainingCertificationEmailDomain` operation.
 pub mod associate_aws_training_certification_email_domain;
 
+/// Types for the `AssociateBusinessPlan` operation.
+pub mod associate_business_plan;
+
+/// Types for the `CancelBusinessPlan` operation.
+pub mod cancel_business_plan;
+
+/// Types for the `CancelBusinessPlanSubmissionTask` operation.
+pub mod cancel_business_plan_submission_task;
+
 /// Types for the `CancelConnection` operation.
 pub mod cancel_connection;
 
@@ -16,17 +25,53 @@ pub mod cancel_connection_invitation;
 /// Types for the `CancelProfileUpdateTask` operation.
 pub mod cancel_profile_update_task;
 
+/// Types for the `CreateBusinessPlan` operation.
+pub mod create_business_plan;
+
+/// Types for the `CreateBusinessPlanItem` operation.
+pub mod create_business_plan_item;
+
 /// Types for the `CreateConnectionInvitation` operation.
 pub mod create_connection_invitation;
 
 /// Types for the `CreatePartner` operation.
 pub mod create_partner;
 
+/// Types for the `DeleteBusinessPlanAttachment` operation.
+pub mod delete_business_plan_attachment;
+
+/// Types for the `DeleteBusinessPlanItem` operation.
+pub mod delete_business_plan_item;
+
 /// Types for the `DisassociateAwsTrainingCertificationEmailDomain` operation.
 pub mod disassociate_aws_training_certification_email_domain;
 
+/// Types for the `DisassociateBusinessPlan` operation.
+pub mod disassociate_business_plan;
+
 /// Types for the `GetAllianceLeadContact` operation.
 pub mod get_alliance_lead_contact;
+
+/// Types for the `GetBusinessPlan` operation.
+pub mod get_business_plan;
+
+/// Types for the `GetBusinessPlanAttachment` operation.
+pub mod get_business_plan_attachment;
+
+/// Types for the `GetBusinessPlanAttachmentImportTask` operation.
+pub mod get_business_plan_attachment_import_task;
+
+/// Types for the `GetBusinessPlanItem` operation.
+pub mod get_business_plan_item;
+
+/// Types for the `GetBusinessPlanItemSchema` operation.
+pub mod get_business_plan_item_schema;
+
+/// Types for the `GetBusinessPlanSettings` operation.
+pub mod get_business_plan_settings;
+
+/// Types for the `GetBusinessPlanSubmissionTask` operation.
+pub mod get_business_plan_submission_task;
 
 /// Types for the `GetConnection` operation.
 pub mod get_connection;
@@ -58,6 +103,27 @@ pub mod get_qualifications_disassociation_task;
 /// Types for the `GetVerification` operation.
 pub mod get_verification;
 
+/// Types for the `ListBusinessPlanAssociations` operation.
+pub mod list_business_plan_associations;
+
+/// Types for the `ListBusinessPlanAttachmentImportTasks` operation.
+pub mod list_business_plan_attachment_import_tasks;
+
+/// Types for the `ListBusinessPlanAttachments` operation.
+pub mod list_business_plan_attachments;
+
+/// Types for the `ListBusinessPlanHistory` operation.
+pub mod list_business_plan_history;
+
+/// Types for the `ListBusinessPlanItems` operation.
+pub mod list_business_plan_items;
+
+/// Types for the `ListBusinessPlanSubmissionTasks` operation.
+pub mod list_business_plan_submission_tasks;
+
+/// Types for the `ListBusinessPlans` operation.
+pub mod list_business_plans;
+
 /// Types for the `ListConnectionInvitations` operation.
 pub mod list_connection_invitations;
 
@@ -73,6 +139,9 @@ pub mod list_tags_for_resource;
 /// Types for the `PutAllianceLeadContact` operation.
 pub mod put_alliance_lead_contact;
 
+/// Types for the `PutBusinessPlanSettings` operation.
+pub mod put_business_plan_settings;
+
 /// Types for the `PutProfileVisibility` operation.
 pub mod put_profile_visibility;
 
@@ -81,6 +150,12 @@ pub mod reject_connection_invitation;
 
 /// Types for the `SendEmailVerificationCode` operation.
 pub mod send_email_verification_code;
+
+/// Types for the `StartBusinessPlanAttachmentImportTask` operation.
+pub mod start_business_plan_attachment_import_task;
+
+/// Types for the `StartBusinessPlanSubmissionTask` operation.
+pub mod start_business_plan_submission_task;
 
 /// Types for the `StartProfileUpdateTask` operation.
 pub mod start_profile_update_task;
@@ -99,6 +174,12 @@ pub mod tag_resource;
 
 /// Types for the `UntagResource` operation.
 pub mod untag_resource;
+
+/// Types for the `UpdateBusinessPlan` operation.
+pub mod update_business_plan;
+
+/// Types for the `UpdateBusinessPlanItem` operation.
+pub mod update_business_plan_item;
 
 /// Types for the `UpdateConnectionPreferences` operation.
 pub mod update_connection_preferences;

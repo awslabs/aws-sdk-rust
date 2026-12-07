@@ -388,6 +388,8 @@ mod update_smb_file_share;
 
 mod update_smb_file_share_visibility;
 
+mod update_smb_ldaps_settings;
+
 mod update_smb_local_groups;
 
 mod update_smb_security_strategy;

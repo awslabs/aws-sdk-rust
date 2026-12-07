@@ -181,6 +181,27 @@ static DESCRIBETRAININGPLANOUTPUT_MEMBER_TARGET_RESOURCES: ::aws_smithy_schema::
     16,
 )
 .with_list_member(&DESCRIBETRAININGPLANOUTPUT_MEMBER_TARGET_RESOURCES_MEMBER);
+static DESCRIBETRAININGPLANOUTPUT_MEMBER_RESOURCE_ASSOCIATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#ResourceAssociations$member",
+        "com.amazonaws.sagemaker",
+        "ResourceAssociations",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "member",
+    0,
+);
+static DESCRIBETRAININGPLANOUTPUT_MEMBER_RESOURCE_ASSOCIATIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#DescribeTrainingPlanOutput$ResourceAssociations",
+        "com.amazonaws.sagemaker.synthetic",
+        "DescribeTrainingPlanOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "ResourceAssociations",
+    17,
+)
+.with_list_member(&DESCRIBETRAININGPLANOUTPUT_MEMBER_RESOURCE_ASSOCIATIONS_MEMBER);
 static DESCRIBETRAININGPLANOUTPUT_MEMBER_RESERVED_CAPACITY_SUMMARIES_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -200,7 +221,7 @@ static DESCRIBETRAININGPLANOUTPUT_MEMBER_RESERVED_CAPACITY_SUMMARIES: ::aws_smit
     ),
     ::aws_smithy_schema::ShapeType::List,
     "ReservedCapacitySummaries",
-    17,
+    18,
 )
 .with_list_member(&DESCRIBETRAININGPLANOUTPUT_MEMBER_RESERVED_CAPACITY_SUMMARIES_MEMBER);
 static DESCRIBETRAININGPLANOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -228,6 +249,7 @@ static DESCRIBETRAININGPLANOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> =
         &DESCRIBETRAININGPLANOUTPUT_MEMBER_AVAILABLE_SPARE_INSTANCE_COUNT,
         &DESCRIBETRAININGPLANOUTPUT_MEMBER_TOTAL_ULTRA_SERVER_COUNT,
         &DESCRIBETRAININGPLANOUTPUT_MEMBER_TARGET_RESOURCES,
+        &DESCRIBETRAININGPLANOUTPUT_MEMBER_RESOURCE_ASSOCIATIONS,
         &DESCRIBETRAININGPLANOUTPUT_MEMBER_RESERVED_CAPACITY_SUMMARIES,
     ],
 )
@@ -300,6 +322,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.resource_associations {
+            ser.write_list(
+                &DESCRIBETRAININGPLANOUTPUT_MEMBER_RESOURCE_ASSOCIATIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::ResourceAssociation::SCHEMA, item)?;
                     }
                     Ok(())
                 },
@@ -462,6 +495,20 @@ impl crate::operation::describe_training_plan::builders::DescribeTrainingPlanOut
                     }
                 }
                 Some(17) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.resource_associations = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::ResourceAssociation::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
+                    }
+                }
+                Some(18) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

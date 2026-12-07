@@ -700,6 +700,8 @@ pub enum RemoveAccountFromOrganizationError {
     /// <li>
     /// <p>INVALID_PAYMENT_INSTRUMENT: You cannot remove an account because no supported payment method is associated with the account. Amazon Web Services does not support cards issued by financial institutions in Russia or Belarus. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-general.html">Managing your Amazon Web Services payments</a>.</p></li>
     /// <li>
+    /// <p>INVALID_RESOURCE_STATE: The resource isn't in a valid state for this request. For example, you can't request a one-time passcode for a handshake that isn't in the OPEN state.</p></li>
+    /// <li>
     /// <p>MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in this organization, you first must migrate the organization's management account to the marketplace that corresponds to the management account's address. All accounts in an organization must be associated with the same marketplace.</p></li>
     /// <li>
     /// <p>MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE: Applies only to the Amazon Web Services Regions in China. To create an organization, the master must have a valid business license. For more information, contact customer support.</p></li>
@@ -719,6 +721,18 @@ pub enum RemoveAccountFromOrganizationError {
     /// <p>MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED: To complete this operation with this member account, you first must associate a valid payment instrument, such as a credit card, with the account. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html">Considerations before removing an account from an organization</a> in the <i>Organizations User Guide</i>.</p></li>
     /// <li>
     /// <p>MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy from an entity that would cause the entity to have fewer than the minimum number of policies of a certain type required.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED: Too many incorrect one-time passcode attempts. Request a new passcode with <code>ResendOneTimePasscode</code>, and then try again.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_EXPIRED: The one-time passcode expired. A passcode is valid for 15 minutes. Request a new passcode with <code>ResendOneTimePasscode</code>, and then try again.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_INVALID: The one-time passcode doesn't match. Check the passcode in the most recent email, and then try again.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_NOT_APPLICABLE: One-time passcodes don't apply to this resource.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_REQUIRED: This operation requires a one-time passcode. In the <code>OneTimePasscode</code> parameter, specify the passcode that we sent to the primary email address of the account.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED: You requested the maximum number of new one-time passcodes for this resource. For next steps, see the <i>Organizations User Guide</i>.</p></li>
     /// <li>
     /// <p>ORGANIZATION_NOT_IN_ALL_FEATURES_MODE: You attempted to perform an operation that requires the organization to be configured to support all features. An organization that supports only consolidated billing features can't perform this operation.</p></li>
     /// <li>

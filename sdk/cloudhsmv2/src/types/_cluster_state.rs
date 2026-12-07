@@ -20,6 +20,7 @@
 ///     ClusterState::Initialized => { /* ... */ },
 ///     ClusterState::InitializeInProgress => { /* ... */ },
 ///     ClusterState::ModifyInProgress => { /* ... */ },
+///     ClusterState::PendingRollback => { /* ... */ },
 ///     ClusterState::RollbackInProgress => { /* ... */ },
 ///     ClusterState::Uninitialized => { /* ... */ },
 ///     ClusterState::UpdateInProgress => { /* ... */ },
@@ -68,6 +69,8 @@ pub enum ClusterState {
     #[allow(missing_docs)] // documentation missing in model
     ModifyInProgress,
     #[allow(missing_docs)] // documentation missing in model
+    PendingRollback,
+    #[allow(missing_docs)] // documentation missing in model
     RollbackInProgress,
     #[allow(missing_docs)] // documentation missing in model
     Uninitialized,
@@ -88,6 +91,7 @@ impl ::std::convert::From<&str> for ClusterState {
             "INITIALIZED" => ClusterState::Initialized,
             "INITIALIZE_IN_PROGRESS" => ClusterState::InitializeInProgress,
             "MODIFY_IN_PROGRESS" => ClusterState::ModifyInProgress,
+            "PENDING_ROLLBACK" => ClusterState::PendingRollback,
             "ROLLBACK_IN_PROGRESS" => ClusterState::RollbackInProgress,
             "UNINITIALIZED" => ClusterState::Uninitialized,
             "UPDATE_IN_PROGRESS" => ClusterState::UpdateInProgress,
@@ -114,6 +118,7 @@ impl ClusterState {
             ClusterState::Initialized => "INITIALIZED",
             ClusterState::InitializeInProgress => "INITIALIZE_IN_PROGRESS",
             ClusterState::ModifyInProgress => "MODIFY_IN_PROGRESS",
+            ClusterState::PendingRollback => "PENDING_ROLLBACK",
             ClusterState::RollbackInProgress => "ROLLBACK_IN_PROGRESS",
             ClusterState::Uninitialized => "UNINITIALIZED",
             ClusterState::UpdateInProgress => "UPDATE_IN_PROGRESS",
@@ -131,6 +136,7 @@ impl ClusterState {
             "INITIALIZED",
             "INITIALIZE_IN_PROGRESS",
             "MODIFY_IN_PROGRESS",
+            "PENDING_ROLLBACK",
             "ROLLBACK_IN_PROGRESS",
             "UNINITIALIZED",
             "UPDATE_IN_PROGRESS",
@@ -165,6 +171,7 @@ impl ::std::fmt::Display for ClusterState {
             ClusterState::Initialized => write!(f, "INITIALIZED"),
             ClusterState::InitializeInProgress => write!(f, "INITIALIZE_IN_PROGRESS"),
             ClusterState::ModifyInProgress => write!(f, "MODIFY_IN_PROGRESS"),
+            ClusterState::PendingRollback => write!(f, "PENDING_ROLLBACK"),
             ClusterState::RollbackInProgress => write!(f, "ROLLBACK_IN_PROGRESS"),
             ClusterState::Uninitialized => write!(f, "UNINITIALIZED"),
             ClusterState::UpdateInProgress => write!(f, "UPDATE_IN_PROGRESS"),

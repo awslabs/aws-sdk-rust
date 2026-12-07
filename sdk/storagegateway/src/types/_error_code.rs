@@ -41,6 +41,9 @@
 ///     ErrorCode::InvalidParameters => { /* ... */ },
 ///     ErrorCode::InvalidSchedule => { /* ... */ },
 ///     ErrorCode::JoinDomainInProgress => { /* ... */ },
+///     ErrorCode::LdapsCertificateExpired => { /* ... */ },
+///     ErrorCode::LdapsCertificateInvalid => { /* ... */ },
+///     ErrorCode::LdapsCertificateNotFound => { /* ... */ },
 ///     ErrorCode::LocalStorageLimitExceeded => { /* ... */ },
 ///     ErrorCode::LunAlreadyAllocated => { /* ... */ },
 ///     ErrorCode::LunInvalid => { /* ... */ },
@@ -161,6 +164,12 @@ pub enum ErrorCode {
     #[allow(missing_docs)] // documentation missing in model
     JoinDomainInProgress,
     #[allow(missing_docs)] // documentation missing in model
+    LdapsCertificateExpired,
+    #[allow(missing_docs)] // documentation missing in model
+    LdapsCertificateInvalid,
+    #[allow(missing_docs)] // documentation missing in model
+    LdapsCertificateNotFound,
+    #[allow(missing_docs)] // documentation missing in model
     LocalStorageLimitExceeded,
     #[allow(missing_docs)] // documentation missing in model
     LunAlreadyAllocated,
@@ -262,6 +271,9 @@ impl ::std::convert::From<&str> for ErrorCode {
             "InvalidParameters" => ErrorCode::InvalidParameters,
             "InvalidSchedule" => ErrorCode::InvalidSchedule,
             "JoinDomainInProgress" => ErrorCode::JoinDomainInProgress,
+            "LdapsCertificateExpired" => ErrorCode::LdapsCertificateExpired,
+            "LdapsCertificateInvalid" => ErrorCode::LdapsCertificateInvalid,
+            "LdapsCertificateNotFound" => ErrorCode::LdapsCertificateNotFound,
             "LocalStorageLimitExceeded" => ErrorCode::LocalStorageLimitExceeded,
             "LunAlreadyAllocated " => ErrorCode::LunAlreadyAllocated,
             "LunInvalid" => ErrorCode::LunInvalid,
@@ -339,6 +351,9 @@ impl ErrorCode {
             ErrorCode::InvalidParameters => "InvalidParameters",
             ErrorCode::InvalidSchedule => "InvalidSchedule",
             ErrorCode::JoinDomainInProgress => "JoinDomainInProgress",
+            ErrorCode::LdapsCertificateExpired => "LdapsCertificateExpired",
+            ErrorCode::LdapsCertificateInvalid => "LdapsCertificateInvalid",
+            ErrorCode::LdapsCertificateNotFound => "LdapsCertificateNotFound",
             ErrorCode::LocalStorageLimitExceeded => "LocalStorageLimitExceeded",
             ErrorCode::LunAlreadyAllocated => "LunAlreadyAllocated ",
             ErrorCode::LunInvalid => "LunInvalid",
@@ -407,6 +422,9 @@ impl ErrorCode {
             "InvalidParameters",
             "InvalidSchedule",
             "JoinDomainInProgress",
+            "LdapsCertificateExpired",
+            "LdapsCertificateInvalid",
+            "LdapsCertificateNotFound",
             "LocalStorageLimitExceeded",
             "LunAlreadyAllocated ",
             "LunInvalid",
@@ -492,6 +510,9 @@ impl ::std::fmt::Display for ErrorCode {
             ErrorCode::InvalidParameters => write!(f, "InvalidParameters"),
             ErrorCode::InvalidSchedule => write!(f, "InvalidSchedule"),
             ErrorCode::JoinDomainInProgress => write!(f, "JoinDomainInProgress"),
+            ErrorCode::LdapsCertificateExpired => write!(f, "LdapsCertificateExpired"),
+            ErrorCode::LdapsCertificateInvalid => write!(f, "LdapsCertificateInvalid"),
+            ErrorCode::LdapsCertificateNotFound => write!(f, "LdapsCertificateNotFound"),
             ErrorCode::LocalStorageLimitExceeded => write!(f, "LocalStorageLimitExceeded"),
             ErrorCode::LunAlreadyAllocated => write!(f, "LunAlreadyAllocated "),
             ErrorCode::LunInvalid => write!(f, "LunInvalid"),

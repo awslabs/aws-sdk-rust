@@ -151,6 +151,121 @@ impl From<crate::operation::associate_aws_training_certification_email_domain::A
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_business_plan::AssociateBusinessPlanError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::associate_business_plan::AssociateBusinessPlanError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::associate_business_plan::AssociateBusinessPlanError> for Error {
+    fn from(err: crate::operation::associate_business_plan::AssociateBusinessPlanError) -> Self {
+        match err {
+            crate::operation::associate_business_plan::AssociateBusinessPlanError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::associate_business_plan::AssociateBusinessPlanError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::associate_business_plan::AssociateBusinessPlanError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::associate_business_plan::AssociateBusinessPlanError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::associate_business_plan::AssociateBusinessPlanError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::associate_business_plan::AssociateBusinessPlanError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_business_plan::CancelBusinessPlanError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_business_plan::CancelBusinessPlanError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::cancel_business_plan::CancelBusinessPlanError> for Error {
+    fn from(err: crate::operation::cancel_business_plan::CancelBusinessPlanError) -> Self {
+        match err {
+            crate::operation::cancel_business_plan::CancelBusinessPlanError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::cancel_business_plan::CancelBusinessPlanError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::cancel_business_plan::CancelBusinessPlanError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::cancel_business_plan::CancelBusinessPlanError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::cancel_business_plan::CancelBusinessPlanError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::cancel_business_plan::CancelBusinessPlanError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::cancel_business_plan::CancelBusinessPlanError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError> for Error {
+    fn from(err: crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError) -> Self {
+        match err {
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::cancel_business_plan_submission_task::CancelBusinessPlanSubmissionTaskError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::cancel_connection::CancelConnectionError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -260,6 +375,74 @@ impl From<crate::operation::cancel_profile_update_task::CancelProfileUpdateTaskE
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_business_plan::CreateBusinessPlanError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_business_plan::CreateBusinessPlanError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_business_plan::CreateBusinessPlanError> for Error {
+    fn from(err: crate::operation::create_business_plan::CreateBusinessPlanError) -> Self {
+        match err {
+            crate::operation::create_business_plan::CreateBusinessPlanError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_business_plan::CreateBusinessPlanError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_business_plan::CreateBusinessPlanError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::create_business_plan::CreateBusinessPlanError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_business_plan::CreateBusinessPlanError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_business_plan::CreateBusinessPlanError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_business_plan::CreateBusinessPlanError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_business_plan_item::CreateBusinessPlanItemError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_business_plan_item::CreateBusinessPlanItemError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_business_plan_item::CreateBusinessPlanItemError> for Error {
+    fn from(err: crate::operation::create_business_plan_item::CreateBusinessPlanItemError) -> Self {
+        match err {
+            crate::operation::create_business_plan_item::CreateBusinessPlanItemError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::create_business_plan_item::CreateBusinessPlanItemError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_business_plan_item::CreateBusinessPlanItemError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::create_business_plan_item::CreateBusinessPlanItemError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::create_business_plan_item::CreateBusinessPlanItemError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::create_business_plan_item::CreateBusinessPlanItemError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::create_business_plan_item::CreateBusinessPlanItemError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::create_business_plan_item::CreateBusinessPlanItemError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_connection_invitation::CreateConnectionInvitationError, R>>
     for Error
 where
@@ -332,6 +515,88 @@ impl From<crate::operation::create_partner::CreatePartnerError> for Error {
     }
 }
 impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError> for Error {
+    fn from(err: crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError) -> Self {
+        match err {
+            crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::delete_business_plan_attachment::DeleteBusinessPlanAttachmentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError> for Error {
+    fn from(err: crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError) -> Self {
+        match err {
+            crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_business_plan_item::DeleteBusinessPlanItemError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
     From<
         ::aws_smithy_runtime_api::client::result::SdkError<
             crate::operation::disassociate_aws_training_certification_email_domain::DisassociateAwsTrainingCertificationEmailDomainError,
@@ -370,6 +635,45 @@ impl From<crate::operation::disassociate_aws_training_certification_email_domain
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_business_plan::DisassociateBusinessPlanError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::disassociate_business_plan::DisassociateBusinessPlanError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::disassociate_business_plan::DisassociateBusinessPlanError> for Error {
+    fn from(err: crate::operation::disassociate_business_plan::DisassociateBusinessPlanError) -> Self {
+        match err {
+            crate::operation::disassociate_business_plan::DisassociateBusinessPlanError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::disassociate_business_plan::DisassociateBusinessPlanError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::disassociate_business_plan::DisassociateBusinessPlanError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::disassociate_business_plan::DisassociateBusinessPlanError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::disassociate_business_plan::DisassociateBusinessPlanError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::disassociate_business_plan::DisassociateBusinessPlanError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_alliance_lead_contact::GetAllianceLeadContactError, R>>
     for Error
 where
@@ -402,6 +706,272 @@ impl From<crate::operation::get_alliance_lead_contact::GetAllianceLeadContactErr
             crate::operation::get_alliance_lead_contact::GetAllianceLeadContactError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::get_alliance_lead_contact::GetAllianceLeadContactError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::get_alliance_lead_contact::GetAllianceLeadContactError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan::GetBusinessPlanError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan::GetBusinessPlanError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_business_plan::GetBusinessPlanError> for Error {
+    fn from(err: crate::operation::get_business_plan::GetBusinessPlanError) -> Self {
+        match err {
+            crate::operation::get_business_plan::GetBusinessPlanError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_business_plan::GetBusinessPlanError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_business_plan::GetBusinessPlanError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_business_plan::GetBusinessPlanError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_business_plan::GetBusinessPlanError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_business_plan::GetBusinessPlanError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError> for Error {
+    fn from(err: crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError) -> Self {
+        match err {
+            crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_business_plan_attachment::GetBusinessPlanAttachmentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError> for Error {
+    fn from(err: crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError) -> Self {
+        match err {
+            crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_business_plan_attachment_import_task::GetBusinessPlanAttachmentImportTaskError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan_item::GetBusinessPlanItemError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan_item::GetBusinessPlanItemError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_business_plan_item::GetBusinessPlanItemError> for Error {
+    fn from(err: crate::operation::get_business_plan_item::GetBusinessPlanItemError) -> Self {
+        match err {
+            crate::operation::get_business_plan_item::GetBusinessPlanItemError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_business_plan_item::GetBusinessPlanItemError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_business_plan_item::GetBusinessPlanItemError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_business_plan_item::GetBusinessPlanItemError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_business_plan_item::GetBusinessPlanItemError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_business_plan_item::GetBusinessPlanItemError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError> for Error {
+    fn from(err: crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError) -> Self {
+        match err {
+            crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_business_plan_item_schema::GetBusinessPlanItemSchemaError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError> for Error {
+    fn from(err: crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError) -> Self {
+        match err {
+            crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_business_plan_settings::GetBusinessPlanSettingsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError> for Error {
+    fn from(err: crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError) -> Self {
+        match err {
+            crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_business_plan_submission_task::GetBusinessPlanSubmissionTaskError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -765,6 +1335,280 @@ impl From<crate::operation::get_verification::GetVerificationError> for Error {
         }
     }
 }
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError> for Error {
+    fn from(err: crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError) -> Self {
+        match err {
+            crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_business_plan_associations::ListBusinessPlanAssociationsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError> for Error {
+    fn from(err: crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError) -> Self {
+        match err {
+            crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError::AccessDeniedException(
+                inner,
+            ) => Error::AccessDeniedException(inner),
+            crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError::InternalServerException(
+                inner,
+            ) => Error::InternalServerException(inner),
+            crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError::ResourceNotFoundException(
+                inner,
+            ) => Error::ResourceNotFoundException(inner),
+            crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_business_plan_attachment_import_tasks::ListBusinessPlanAttachmentImportTasksError::Unhandled(inner) => {
+                Error::Unhandled(inner)
+            }
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError> for Error {
+    fn from(err: crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError) -> Self {
+        match err {
+            crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_business_plan_attachments::ListBusinessPlanAttachmentsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_business_plan_history::ListBusinessPlanHistoryError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_business_plan_history::ListBusinessPlanHistoryError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_business_plan_history::ListBusinessPlanHistoryError> for Error {
+    fn from(err: crate::operation::list_business_plan_history::ListBusinessPlanHistoryError) -> Self {
+        match err {
+            crate::operation::list_business_plan_history::ListBusinessPlanHistoryError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_business_plan_history::ListBusinessPlanHistoryError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_business_plan_history::ListBusinessPlanHistoryError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_business_plan_history::ListBusinessPlanHistoryError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_business_plan_history::ListBusinessPlanHistoryError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_business_plan_history::ListBusinessPlanHistoryError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_business_plan_items::ListBusinessPlanItemsError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_business_plan_items::ListBusinessPlanItemsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_business_plan_items::ListBusinessPlanItemsError> for Error {
+    fn from(err: crate::operation::list_business_plan_items::ListBusinessPlanItemsError) -> Self {
+        match err {
+            crate::operation::list_business_plan_items::ListBusinessPlanItemsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_business_plan_items::ListBusinessPlanItemsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_business_plan_items::ListBusinessPlanItemsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_business_plan_items::ListBusinessPlanItemsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_business_plan_items::ListBusinessPlanItemsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_business_plans::ListBusinessPlansError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_business_plans::ListBusinessPlansError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_business_plans::ListBusinessPlansError> for Error {
+    fn from(err: crate::operation::list_business_plans::ListBusinessPlansError) -> Self {
+        match err {
+            crate::operation::list_business_plans::ListBusinessPlansError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_business_plans::ListBusinessPlansError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::list_business_plans::ListBusinessPlansError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::list_business_plans::ListBusinessPlansError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_business_plans::ListBusinessPlansError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError> for Error {
+    fn from(err: crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError) -> Self {
+        match err {
+            crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_business_plan_submission_tasks::ListBusinessPlanSubmissionTasksError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_connection_invitations::ListConnectionInvitationsError, R>>
     for Error
 where
@@ -916,6 +1760,43 @@ impl From<crate::operation::put_alliance_lead_contact::PutAllianceLeadContactErr
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError> for Error {
+    fn from(err: crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError) -> Self {
+        match err {
+            crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::put_business_plan_settings::PutBusinessPlanSettingsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_profile_visibility::PutProfileVisibilityError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1027,6 +1908,95 @@ impl From<crate::operation::send_email_verification_code::SendEmailVerificationC
                 Error::ValidationException(inner)
             }
             crate::operation::send_email_verification_code::SendEmailVerificationCodeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError> for Error {
+    fn from(err: crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError) -> Self {
+        match err {
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError::ServiceQuotaExceededException(inner) => Error::ServiceQuotaExceededException(inner),
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::start_business_plan_attachment_import_task::StartBusinessPlanAttachmentImportTaskError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError> for Error {
+    fn from(err: crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError) -> Self {
+        match err {
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTaskError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1253,6 +2223,71 @@ impl From<crate::operation::untag_resource::UntagResourceError> for Error {
             crate::operation::untag_resource::UntagResourceError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::untag_resource::UntagResourceError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::untag_resource::UntagResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_business_plan::UpdateBusinessPlanError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_business_plan::UpdateBusinessPlanError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_business_plan::UpdateBusinessPlanError> for Error {
+    fn from(err: crate::operation::update_business_plan::UpdateBusinessPlanError) -> Self {
+        match err {
+            crate::operation::update_business_plan::UpdateBusinessPlanError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_business_plan::UpdateBusinessPlanError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_business_plan::UpdateBusinessPlanError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::update_business_plan::UpdateBusinessPlanError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_business_plan::UpdateBusinessPlanError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_business_plan::UpdateBusinessPlanError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_business_plan::UpdateBusinessPlanError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_business_plan_item::UpdateBusinessPlanItemError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_business_plan_item::UpdateBusinessPlanItemError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_business_plan_item::UpdateBusinessPlanItemError> for Error {
+    fn from(err: crate::operation::update_business_plan_item::UpdateBusinessPlanItemError) -> Self {
+        match err {
+            crate::operation::update_business_plan_item::UpdateBusinessPlanItemError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::update_business_plan_item::UpdateBusinessPlanItemError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::update_business_plan_item::UpdateBusinessPlanItemError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::update_business_plan_item::UpdateBusinessPlanItemError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_business_plan_item::UpdateBusinessPlanItemError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::update_business_plan_item::UpdateBusinessPlanItemError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_business_plan_item::UpdateBusinessPlanItemError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

@@ -46,6 +46,8 @@ pub struct DescribeSmbSettingsOutput {
     pub file_shares_visible: ::std::option::Option<bool>,
     /// <p>A list of Active Directory users and groups that have special permissions for SMB file shares on the gateway.</p>
     pub smb_local_groups: ::std::option::Option<crate::types::SmbLocalGroups>,
+    /// <p>The transport that is set for the gateway's communication with your Active Directory domain controllers, and details of the certificates in the certificate authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3 File Gateways.</p>
+    pub smb_ldaps_settings: ::std::option::Option<crate::types::SmbLdapsSettings>,
     _request_id: Option<String>,
 }
 impl DescribeSmbSettingsOutput {
@@ -106,6 +108,10 @@ impl DescribeSmbSettingsOutput {
     pub fn smb_local_groups(&self) -> ::std::option::Option<&crate::types::SmbLocalGroups> {
         self.smb_local_groups.as_ref()
     }
+    /// <p>The transport that is set for the gateway's communication with your Active Directory domain controllers, and details of the certificates in the certificate authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3 File Gateways.</p>
+    pub fn smb_ldaps_settings(&self) -> ::std::option::Option<&crate::types::SmbLdapsSettings> {
+        self.smb_ldaps_settings.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for DescribeSmbSettingsOutput {
     fn request_id(&self) -> Option<&str> {
@@ -130,6 +136,7 @@ pub struct DescribeSmbSettingsOutputBuilder {
     pub(crate) smb_security_strategy: ::std::option::Option<crate::types::SmbSecurityStrategy>,
     pub(crate) file_shares_visible: ::std::option::Option<bool>,
     pub(crate) smb_local_groups: ::std::option::Option<crate::types::SmbLocalGroups>,
+    pub(crate) smb_ldaps_settings: ::std::option::Option<crate::types::SmbLdapsSettings>,
     _request_id: Option<String>,
 }
 impl DescribeSmbSettingsOutputBuilder {
@@ -318,6 +325,20 @@ impl DescribeSmbSettingsOutputBuilder {
     pub fn get_smb_local_groups(&self) -> &::std::option::Option<crate::types::SmbLocalGroups> {
         &self.smb_local_groups
     }
+    /// <p>The transport that is set for the gateway's communication with your Active Directory domain controllers, and details of the certificates in the certificate authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3 File Gateways.</p>
+    pub fn smb_ldaps_settings(mut self, input: crate::types::SmbLdapsSettings) -> Self {
+        self.smb_ldaps_settings = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The transport that is set for the gateway's communication with your Active Directory domain controllers, and details of the certificates in the certificate authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3 File Gateways.</p>
+    pub fn set_smb_ldaps_settings(mut self, input: ::std::option::Option<crate::types::SmbLdapsSettings>) -> Self {
+        self.smb_ldaps_settings = input;
+        self
+    }
+    /// <p>The transport that is set for the gateway's communication with your Active Directory domain controllers, and details of the certificates in the certificate authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3 File Gateways.</p>
+    pub fn get_smb_ldaps_settings(&self) -> &::std::option::Option<crate::types::SmbLdapsSettings> {
+        &self.smb_ldaps_settings
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -337,6 +358,7 @@ impl DescribeSmbSettingsOutputBuilder {
             smb_security_strategy: self.smb_security_strategy,
             file_shares_visible: self.file_shares_visible,
             smb_local_groups: self.smb_local_groups,
+            smb_ldaps_settings: self.smb_ldaps_settings,
             _request_id: self._request_id,
         }
     }

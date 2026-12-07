@@ -234,17 +234,17 @@ impl ListStatementsFluentBuilder {
     pub fn get_role_level(&self) -> &::std::option::Option<bool> {
         self.inner.get_role_level()
     }
-    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>.</p>
+    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn database(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.database(input.into());
         self
     }
-    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>.</p>
+    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn set_database(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_database(input);
         self
     }
-    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>.</p>
+    /// <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
     pub fn get_database(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_database()
     }

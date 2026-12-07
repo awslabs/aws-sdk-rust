@@ -239,6 +239,44 @@ impl CreateAgenticPersonaConfigurationFluentBuilder {
     pub fn get_agent_enforced_policy_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_agent_enforced_policy_id()
     }
+    /// <p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p></li>
+    /// <li>
+    /// <p><code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p></li>
+    /// </ul>
+    /// <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p>
+    /// <p>You can't change the management mode after you create the configuration.</p>
+    pub fn agentic_management_mode(mut self, input: crate::types::AgenticManagementMode) -> Self {
+        self.inner = self.inner.agentic_management_mode(input);
+        self
+    }
+    /// <p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p></li>
+    /// <li>
+    /// <p><code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p></li>
+    /// </ul>
+    /// <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p>
+    /// <p>You can't change the management mode after you create the configuration.</p>
+    pub fn set_agentic_management_mode(mut self, input: ::std::option::Option<crate::types::AgenticManagementMode>) -> Self {
+        self.inner = self.inner.set_agentic_management_mode(input);
+        self
+    }
+    /// <p>The management mode of WorkSpaces that you create with this persona configuration. The management mode specifies who manages the agent. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AMAZON_MANAGED</code> – WorkSpaces applies the configuration's models, connectors, contexts, and policies to the WorkSpace, and routes the agent's model requests through the WorkSpaces gateway.</p></li>
+    /// <li>
+    /// <p><code>SELF_MANAGED</code> – You manage how the agent is configured and used, and users sign in with the methods that you allow. WorkSpaces stores the configuration but doesn't apply any of it or use the WorkSpaces gateway. WorkSpaces that you create with this configuration don't enforce its WorkSpace-enforced or agent-enforced policies.</p></li>
+    /// </ul>
+    /// <p>If you don't specify a management mode, the persona configuration is <code>AMAZON_MANAGED</code>.</p>
+    /// <p>You can't change the management mode after you create the configuration.</p>
+    pub fn get_agentic_management_mode(&self) -> &::std::option::Option<crate::types::AgenticManagementMode> {
+        self.inner.get_agentic_management_mode()
+    }
     ///
     /// Appends an item to `Tags`.
     ///

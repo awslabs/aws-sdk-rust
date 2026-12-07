@@ -95,6 +95,8 @@ pub use crate::types::error::_source_parent_not_found_exception::SourceParentNot
 
 pub use crate::types::error::_account_already_registered_exception::AccountAlreadyRegisteredException;
 
+pub use crate::types::error::_one_time_passcode_resend_cooldown_exception::OneTimePasscodeResendCooldownException;
+
 pub use crate::types::error::_invalid_responsibility_transfer_transition_exception::InvalidResponsibilityTransferTransitionException;
 
 pub use crate::types::error::_responsibility_transfer_already_in_status_exception::ResponsibilityTransferAlreadyInStatusException;
@@ -158,6 +160,8 @@ mod _invalid_responsibility_transfer_transition_exception;
 mod _malformed_policy_document_exception;
 
 mod _master_cannot_leave_organization_exception;
+
+mod _one_time_passcode_resend_cooldown_exception;
 
 mod _organization_not_empty_exception;
 

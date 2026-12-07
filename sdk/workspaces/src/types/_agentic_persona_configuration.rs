@@ -24,6 +24,8 @@ pub struct AgenticPersonaConfiguration {
     pub workspace_enforced_policy_id: ::std::option::Option<::std::string::String>,
     /// <p>The identifier of the agent-enforced policy.</p>
     pub agent_enforced_policy_id: ::std::option::Option<::std::string::String>,
+    /// <p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code> or <code>SELF_MANAGED</code>. For what each value means, see <code>CreateAgenticPersonaConfiguration</code>.</p>
+    pub agentic_management_mode: ::std::option::Option<crate::types::AgenticManagementMode>,
 }
 impl AgenticPersonaConfiguration {
     /// <p>The identifier of the persona configuration.</p>
@@ -74,6 +76,10 @@ impl AgenticPersonaConfiguration {
     pub fn agent_enforced_policy_id(&self) -> ::std::option::Option<&str> {
         self.agent_enforced_policy_id.as_deref()
     }
+    /// <p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code> or <code>SELF_MANAGED</code>. For what each value means, see <code>CreateAgenticPersonaConfiguration</code>.</p>
+    pub fn agentic_management_mode(&self) -> ::std::option::Option<&crate::types::AgenticManagementMode> {
+        self.agentic_management_mode.as_ref()
+    }
 }
 impl AgenticPersonaConfiguration {
     /// Creates a new builder-style object to manufacture [`AgenticPersonaConfiguration`](crate::types::AgenticPersonaConfiguration).
@@ -96,6 +102,7 @@ pub struct AgenticPersonaConfigurationBuilder {
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) workspace_enforced_policy_id: ::std::option::Option<::std::string::String>,
     pub(crate) agent_enforced_policy_id: ::std::option::Option<::std::string::String>,
+    pub(crate) agentic_management_mode: ::std::option::Option<crate::types::AgenticManagementMode>,
 }
 impl AgenticPersonaConfigurationBuilder {
     /// <p>The identifier of the persona configuration.</p>
@@ -260,6 +267,20 @@ impl AgenticPersonaConfigurationBuilder {
     pub fn get_agent_enforced_policy_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.agent_enforced_policy_id
     }
+    /// <p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code> or <code>SELF_MANAGED</code>. For what each value means, see <code>CreateAgenticPersonaConfiguration</code>.</p>
+    pub fn agentic_management_mode(mut self, input: crate::types::AgenticManagementMode) -> Self {
+        self.agentic_management_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code> or <code>SELF_MANAGED</code>. For what each value means, see <code>CreateAgenticPersonaConfiguration</code>.</p>
+    pub fn set_agentic_management_mode(mut self, input: ::std::option::Option<crate::types::AgenticManagementMode>) -> Self {
+        self.agentic_management_mode = input;
+        self
+    }
+    /// <p>The management mode of the persona configuration: <code>AMAZON_MANAGED</code> or <code>SELF_MANAGED</code>. For what each value means, see <code>CreateAgenticPersonaConfiguration</code>.</p>
+    pub fn get_agentic_management_mode(&self) -> &::std::option::Option<crate::types::AgenticManagementMode> {
+        &self.agentic_management_mode
+    }
     /// Consumes the builder and constructs a [`AgenticPersonaConfiguration`](crate::types::AgenticPersonaConfiguration).
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](crate::types::builders::AgenticPersonaConfigurationBuilder::id)
@@ -304,6 +325,7 @@ impl AgenticPersonaConfigurationBuilder {
             })?,
             workspace_enforced_policy_id: self.workspace_enforced_policy_id,
             agent_enforced_policy_id: self.agent_enforced_policy_id,
+            agentic_management_mode: self.agentic_management_mode,
         })
     }
 }

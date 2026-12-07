@@ -9,6 +9,16 @@ static ACCEPTHANDSHAKEINPUT_MEMBER_HANDSHAKE_ID: ::aws_smithy_schema::Schema<'st
     "HandshakeId",
     0,
 );
+static ACCEPTHANDSHAKEINPUT_MEMBER_ONE_TIME_PASSCODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.organizations.synthetic#AcceptHandshakeInput$OneTimePasscode",
+        "com.amazonaws.organizations.synthetic",
+        "AcceptHandshakeInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "OneTimePasscode",
+    1,
+);
 static ACCEPTHANDSHAKEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.organizations.synthetic#AcceptHandshakeInput",
@@ -16,7 +26,7 @@ static ACCEPTHANDSHAKEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         "AcceptHandshakeInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&ACCEPTHANDSHAKEINPUT_MEMBER_HANDSHAKE_ID],
+    &[&ACCEPTHANDSHAKEINPUT_MEMBER_HANDSHAKE_ID, &ACCEPTHANDSHAKEINPUT_MEMBER_ONE_TIME_PASSCODE],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
 .with_original_name("AcceptHandshakeRequest");
@@ -36,6 +46,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::accept
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.handshake_id {
             ser.write_string(&ACCEPTHANDSHAKEINPUT_MEMBER_HANDSHAKE_ID, val)?;
+        }
+        if let Some(ref val) = self.one_time_passcode {
+            ser.write_string(&ACCEPTHANDSHAKEINPUT_MEMBER_ONE_TIME_PASSCODE, val)?;
         }
         Ok(())
     }
@@ -59,6 +72,13 @@ impl crate::operation::accept_handshake::builders::AcceptHandshakeInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.handshake_id = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.one_time_passcode = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

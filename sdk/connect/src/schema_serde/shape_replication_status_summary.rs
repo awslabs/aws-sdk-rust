@@ -29,6 +29,16 @@ static REPLICATIONSTATUSSUMMARY_MEMBER_REPLICATION_STATUS_REASON: ::aws_smithy_s
     "ReplicationStatusReason",
     2,
 );
+static REPLICATIONSTATUSSUMMARY_MEMBER_REGIONAL_ACCESS_URL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.connect#ReplicationStatusSummary$RegionalAccessUrl",
+        "com.amazonaws.connect",
+        "ReplicationStatusSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "RegionalAccessUrl",
+    3,
+);
 static REPLICATIONSTATUSSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.connect#ReplicationStatusSummary",
@@ -40,6 +50,7 @@ static REPLICATIONSTATUSSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = :
         &REPLICATIONSTATUSSUMMARY_MEMBER_REGION,
         &REPLICATIONSTATUSSUMMARY_MEMBER_REPLICATION_STATUS,
         &REPLICATIONSTATUSSUMMARY_MEMBER_REPLICATION_STATUS_REASON,
+        &REPLICATIONSTATUSSUMMARY_MEMBER_REGIONAL_ACCESS_URL,
     ],
 );
 impl crate::types::ReplicationStatusSummary {
@@ -64,6 +75,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Replicatio
         }
         if let Some(ref val) = self.replication_status_reason {
             ser.write_string(&REPLICATIONSTATUSSUMMARY_MEMBER_REPLICATION_STATUS_REASON, val)?;
+        }
+        if let Some(ref val) = self.regional_access_url {
+            ser.write_string(&REPLICATIONSTATUSSUMMARY_MEMBER_REGIONAL_ACCESS_URL, val)?;
         }
         Ok(())
     }
@@ -101,6 +115,13 @@ impl crate::types::builders::ReplicationStatusSummaryBuilder {
                         deser.read_null()?;
                     } else {
                         self.replication_status_reason = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.regional_access_url = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

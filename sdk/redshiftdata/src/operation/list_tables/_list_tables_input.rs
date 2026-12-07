@@ -11,7 +11,7 @@ pub struct ListTablesInput {
     pub db_user: ::std::option::Option<::std::string::String>,
     /// <p>The name of the database that contains the tables to list. If <code>ConnectedDatabase</code> is not specified, this is also the database to connect to with your authentication credentials.</p>
     pub database: ::std::option::Option<::std::string::String>,
-    /// <p>A database name. The connected database is specified when you connect with your authentication credentials.</p>
+    /// <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub connected_database: ::std::option::Option<::std::string::String>,
     /// <p>A pattern to filter results by schema name. Within a schema pattern, "%" means match any substring of 0 or more characters and "_" means match any one character. Only schema name entries matching the search pattern are returned. If <code>SchemaPattern</code> is not specified, then all tables that match <code>TablePattern</code> are returned. If neither <code>SchemaPattern</code> or <code>TablePattern</code> are specified, then all tables are returned.</p>
     pub schema_pattern: ::std::option::Option<::std::string::String>,
@@ -41,7 +41,7 @@ impl ListTablesInput {
     pub fn database(&self) -> ::std::option::Option<&str> {
         self.database.as_deref()
     }
-    /// <p>A database name. The connected database is specified when you connect with your authentication credentials.</p>
+    /// <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn connected_database(&self) -> ::std::option::Option<&str> {
         self.connected_database.as_deref()
     }
@@ -146,17 +146,17 @@ impl ListTablesInputBuilder {
     pub fn get_database(&self) -> &::std::option::Option<::std::string::String> {
         &self.database
     }
-    /// <p>A database name. The connected database is specified when you connect with your authentication credentials.</p>
+    /// <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn connected_database(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.connected_database = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>A database name. The connected database is specified when you connect with your authentication credentials.</p>
+    /// <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn set_connected_database(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.connected_database = input;
         self
     }
-    /// <p>A database name. The connected database is specified when you connect with your authentication credentials.</p>
+    /// <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn get_connected_database(&self) -> &::std::option::Option<::std::string::String> {
         &self.connected_database
     }

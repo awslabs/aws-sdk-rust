@@ -3065,6 +3065,18 @@ pub(crate) fn update_training_job_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn update_training_plan_output_output_correct_errors(
+    mut builder: crate::operation::update_training_plan::builders::UpdateTrainingPlanOutputBuilder,
+) -> crate::operation::update_training_plan::builders::UpdateTrainingPlanOutputBuilder {
+    if builder.training_plan_arn.is_none() {
+        builder.training_plan_arn = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::TrainingPlanStatus>().ok()
+    }
+    builder
+}
+
 pub(crate) fn update_workforce_output_output_correct_errors(
     mut builder: crate::operation::update_workforce::builders::UpdateWorkforceOutputBuilder,
 ) -> crate::operation::update_workforce::builders::UpdateWorkforceOutputBuilder {

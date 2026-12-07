@@ -36,6 +36,8 @@ impl crate::operation::describe_table::builders::DescribeTableInputBuilder {
 /// <li>
 /// <p>When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the <code>redshift:GetClusterCredentials</code> operation is required.</p></li>
 /// </ul></li>
+/// <li>
+/// <p>Express configuration - to look up schemas, tables, or columns in Amazon Redshift Serverless with express configuration, set <code>Database</code> to the database that contains them, and omit <code>ClusterIdentifier</code> and <code>WorkgroupName</code> or set <code>WorkgroupName</code> to <code>express-default</code>. Access uses your IAM identity. Also, permission to call the <code>redshift-serverless:GetCredentials</code> operation is required. <code>SecretArn</code> and <code>ConnectedDatabase</code> aren't supported.</p></li>
 /// </ul>
 /// <p>For more information about the Amazon Redshift Data API and CLI usage examples, see <a href="https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html">Using the Amazon Redshift Data API</a> in the <i>Amazon Redshift Management Guide</i>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
@@ -185,17 +187,17 @@ impl DescribeTableFluentBuilder {
     pub fn get_database(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_database()
     }
-    /// <p>A database name. The connected database is specified when you connect with your authentication credentials.</p>
+    /// <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn connected_database(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.connected_database(input.into());
         self
     }
-    /// <p>A database name. The connected database is specified when you connect with your authentication credentials.</p>
+    /// <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn set_connected_database(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_connected_database(input);
         self
     }
-    /// <p>A database name. The connected database is specified when you connect with your authentication credentials.</p>
+    /// <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
     pub fn get_connected_database(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_connected_database()
     }

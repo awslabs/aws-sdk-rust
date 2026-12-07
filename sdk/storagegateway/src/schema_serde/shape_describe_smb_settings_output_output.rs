@@ -69,6 +69,16 @@ static DESCRIBESMBSETTINGSOUTPUT_MEMBER_SMB_LOCAL_GROUPS: ::aws_smithy_schema::S
     "SMBLocalGroups",
     6,
 );
+static DESCRIBESMBSETTINGSOUTPUT_MEMBER_SMB_LDAPS_SETTINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.storagegateway.synthetic#DescribeSMBSettingsOutput$SMBLdapsSettings",
+        "com.amazonaws.storagegateway.synthetic",
+        "DescribeSMBSettingsOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "SMBLdapsSettings",
+    7,
+);
 static DESCRIBESMBSETTINGSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.storagegateway.synthetic#DescribeSMBSettingsOutput",
@@ -84,6 +94,7 @@ static DESCRIBESMBSETTINGSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = 
         &DESCRIBESMBSETTINGSOUTPUT_MEMBER_SMB_SECURITY_STRATEGY,
         &DESCRIBESMBSETTINGSOUTPUT_MEMBER_FILE_SHARES_VISIBLE,
         &DESCRIBESMBSETTINGSOUTPUT_MEMBER_SMB_LOCAL_GROUPS,
+        &DESCRIBESMBSETTINGSOUTPUT_MEMBER_SMB_LDAPS_SETTINGS,
     ],
 )
 .with_original_name("DescribeSMBSettingsOutput");
@@ -121,6 +132,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.smb_local_groups {
             ser.write_struct(&DESCRIBESMBSETTINGSOUTPUT_MEMBER_SMB_LOCAL_GROUPS, val)?;
+        }
+        if let Some(ref val) = self.smb_ldaps_settings {
+            ser.write_struct(&DESCRIBESMBSETTINGSOUTPUT_MEMBER_SMB_LDAPS_SETTINGS, val)?;
         }
         Ok(())
     }
@@ -186,6 +200,13 @@ impl crate::operation::describe_smb_settings::builders::DescribeSmbSettingsOutpu
                         deser.read_null()?;
                     } else {
                         self.smb_local_groups = Some(crate::types::SmbLocalGroups::deserialize(deser)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.smb_ldaps_settings = Some(crate::types::SmbLdapsSettings::deserialize(deser)?);
                     }
                 }
                 _ => {}

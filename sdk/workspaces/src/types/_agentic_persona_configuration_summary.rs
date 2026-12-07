@@ -10,6 +10,8 @@ pub struct AgenticPersonaConfigurationSummary {
     pub name: ::std::string::String,
     /// <p>The description of the persona configuration.</p>
     pub description: ::std::option::Option<::std::string::String>,
+    /// <p>The management mode of the persona configuration.</p>
+    pub agentic_management_mode: ::std::option::Option<crate::types::AgenticManagementMode>,
 }
 impl AgenticPersonaConfigurationSummary {
     /// <p>The identifier of the persona configuration.</p>
@@ -26,6 +28,10 @@ impl AgenticPersonaConfigurationSummary {
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
+    /// <p>The management mode of the persona configuration.</p>
+    pub fn agentic_management_mode(&self) -> ::std::option::Option<&crate::types::AgenticManagementMode> {
+        self.agentic_management_mode.as_ref()
+    }
 }
 impl AgenticPersonaConfigurationSummary {
     /// Creates a new builder-style object to manufacture [`AgenticPersonaConfigurationSummary`](crate::types::AgenticPersonaConfigurationSummary).
@@ -41,6 +47,7 @@ pub struct AgenticPersonaConfigurationSummaryBuilder {
     pub(crate) id: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) agentic_management_mode: ::std::option::Option<crate::types::AgenticManagementMode>,
 }
 impl AgenticPersonaConfigurationSummaryBuilder {
     /// <p>The identifier of the persona configuration.</p>
@@ -87,6 +94,20 @@ impl AgenticPersonaConfigurationSummaryBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
+    /// <p>The management mode of the persona configuration.</p>
+    pub fn agentic_management_mode(mut self, input: crate::types::AgenticManagementMode) -> Self {
+        self.agentic_management_mode = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The management mode of the persona configuration.</p>
+    pub fn set_agentic_management_mode(mut self, input: ::std::option::Option<crate::types::AgenticManagementMode>) -> Self {
+        self.agentic_management_mode = input;
+        self
+    }
+    /// <p>The management mode of the persona configuration.</p>
+    pub fn get_agentic_management_mode(&self) -> &::std::option::Option<crate::types::AgenticManagementMode> {
+        &self.agentic_management_mode
+    }
     /// Consumes the builder and constructs a [`AgenticPersonaConfigurationSummary`](crate::types::AgenticPersonaConfigurationSummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](crate::types::builders::AgenticPersonaConfigurationSummaryBuilder::id)
@@ -106,6 +127,7 @@ impl AgenticPersonaConfigurationSummaryBuilder {
                 )
             })?,
             description: self.description,
+            agentic_management_mode: self.agentic_management_mode,
         })
     }
 }

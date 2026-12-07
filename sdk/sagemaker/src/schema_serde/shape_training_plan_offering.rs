@@ -30,6 +30,27 @@ static TRAININGPLANOFFERING_MEMBER_TARGET_RESOURCES: ::aws_smithy_schema::Schema
     1,
 )
 .with_list_member(&TRAININGPLANOFFERING_MEMBER_TARGET_RESOURCES_MEMBER);
+static TRAININGPLANOFFERING_MEMBER_ELIGIBLE_RESOURCES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#SageMakerResourceNames$member",
+        "com.amazonaws.sagemaker",
+        "SageMakerResourceNames",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static TRAININGPLANOFFERING_MEMBER_ELIGIBLE_RESOURCES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#TrainingPlanOffering$EligibleResources",
+        "com.amazonaws.sagemaker",
+        "TrainingPlanOffering",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "EligibleResources",
+    2,
+)
+.with_list_member(&TRAININGPLANOFFERING_MEMBER_ELIGIBLE_RESOURCES_MEMBER);
 static TRAININGPLANOFFERING_MEMBER_REQUESTED_START_TIME_AFTER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker#TrainingPlanOffering$RequestedStartTimeAfter",
@@ -38,7 +59,7 @@ static TRAININGPLANOFFERING_MEMBER_REQUESTED_START_TIME_AFTER: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "RequestedStartTimeAfter",
-    2,
+    3,
 );
 static TRAININGPLANOFFERING_MEMBER_REQUESTED_END_TIME_BEFORE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -48,7 +69,7 @@ static TRAININGPLANOFFERING_MEMBER_REQUESTED_END_TIME_BEFORE: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "RequestedEndTimeBefore",
-    3,
+    4,
 );
 static TRAININGPLANOFFERING_MEMBER_DURATION_HOURS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -58,7 +79,7 @@ static TRAININGPLANOFFERING_MEMBER_DURATION_HOURS: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "DurationHours",
-    4,
+    5,
 );
 static TRAININGPLANOFFERING_MEMBER_DURATION_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -68,7 +89,7 @@ static TRAININGPLANOFFERING_MEMBER_DURATION_MINUTES: ::aws_smithy_schema::Schema
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "DurationMinutes",
-    5,
+    6,
 );
 static TRAININGPLANOFFERING_MEMBER_UPFRONT_FEE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -78,7 +99,7 @@ static TRAININGPLANOFFERING_MEMBER_UPFRONT_FEE: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "UpfrontFee",
-    6,
+    7,
 );
 static TRAININGPLANOFFERING_MEMBER_CURRENCY_CODE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -88,7 +109,7 @@ static TRAININGPLANOFFERING_MEMBER_CURRENCY_CODE: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::String,
     "CurrencyCode",
-    7,
+    8,
 );
 static TRAININGPLANOFFERING_MEMBER_RESERVED_CAPACITY_OFFERINGS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -108,7 +129,7 @@ static TRAININGPLANOFFERING_MEMBER_RESERVED_CAPACITY_OFFERINGS: ::aws_smithy_sch
     ),
     ::aws_smithy_schema::ShapeType::List,
     "ReservedCapacityOfferings",
-    8,
+    9,
 )
 .with_list_member(&TRAININGPLANOFFERING_MEMBER_RESERVED_CAPACITY_OFFERINGS_MEMBER);
 static TRAININGPLANOFFERING_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -121,6 +142,7 @@ static TRAININGPLANOFFERING_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
     &[
         &TRAININGPLANOFFERING_MEMBER_TRAINING_PLAN_OFFERING_ID,
         &TRAININGPLANOFFERING_MEMBER_TARGET_RESOURCES,
+        &TRAININGPLANOFFERING_MEMBER_ELIGIBLE_RESOURCES,
         &TRAININGPLANOFFERING_MEMBER_REQUESTED_START_TIME_AFTER,
         &TRAININGPLANOFFERING_MEMBER_REQUESTED_END_TIME_BEFORE,
         &TRAININGPLANOFFERING_MEMBER_DURATION_HOURS,
@@ -150,6 +172,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TrainingPl
         if let Some(ref val) = self.target_resources {
             ser.write_list(
                 &TRAININGPLANOFFERING_MEMBER_TARGET_RESOURCES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
+        }
+        if let Some(ref val) = self.eligible_resources {
+            ser.write_list(
+                &TRAININGPLANOFFERING_MEMBER_ELIGIBLE_RESOURCES,
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
                     for item in val {
                         ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
@@ -231,45 +264,61 @@ impl crate::types::builders::TrainingPlanOfferingBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.requested_start_time_after = Some(deser.read_timestamp(member)?);
+                        self.eligible_resources = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::SageMakerResourceName::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 Some(3) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.requested_end_time_before = Some(deser.read_timestamp(member)?);
+                        self.requested_start_time_after = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.duration_hours = Some(deser.read_long(member)?);
+                        self.requested_end_time_before = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.duration_minutes = Some(deser.read_long(member)?);
+                        self.duration_hours = Some(deser.read_long(member)?);
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.upfront_fee = Some(deser.read_string(member)?);
+                        self.duration_minutes = Some(deser.read_long(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.currency_code = Some(deser.read_string(member)?);
+                        self.upfront_fee = Some(deser.read_string(member)?);
                     }
                 }
                 Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.currency_code = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

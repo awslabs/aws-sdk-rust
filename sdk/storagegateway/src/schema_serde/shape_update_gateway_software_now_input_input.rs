@@ -9,6 +9,16 @@ static UPDATEGATEWAYSOFTWARENOWINPUT_MEMBER_GATEWAY_ARN: ::aws_smithy_schema::Sc
     "GatewayARN",
     0,
 );
+static UPDATEGATEWAYSOFTWARENOWINPUT_MEMBER_TARGET_SOFTWARE_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.storagegateway.synthetic#UpdateGatewaySoftwareNowInput$TargetSoftwareVersion",
+        "com.amazonaws.storagegateway.synthetic",
+        "UpdateGatewaySoftwareNowInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "TargetSoftwareVersion",
+    1,
+);
 static UPDATEGATEWAYSOFTWARENOWINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.storagegateway.synthetic#UpdateGatewaySoftwareNowInput",
@@ -16,7 +26,10 @@ static UPDATEGATEWAYSOFTWARENOWINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static
         "UpdateGatewaySoftwareNowInput",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&UPDATEGATEWAYSOFTWARENOWINPUT_MEMBER_GATEWAY_ARN],
+    &[
+        &UPDATEGATEWAYSOFTWARENOWINPUT_MEMBER_GATEWAY_ARN,
+        &UPDATEGATEWAYSOFTWARENOWINPUT_MEMBER_TARGET_SOFTWARE_VERSION,
+    ],
 )
 .with_payload_hint(::aws_smithy_schema::PayloadHint::NoStructPayload)
 .with_original_name("UpdateGatewaySoftwareNowInput");
@@ -36,6 +49,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
         if let Some(ref val) = self.gateway_arn {
             ser.write_string(&UPDATEGATEWAYSOFTWARENOWINPUT_MEMBER_GATEWAY_ARN, val)?;
+        }
+        if let Some(ref val) = self.target_software_version {
+            ser.write_string(&UPDATEGATEWAYSOFTWARENOWINPUT_MEMBER_TARGET_SOFTWARE_VERSION, val)?;
         }
         Ok(())
     }
@@ -59,6 +75,13 @@ impl crate::operation::update_gateway_software_now::builders::UpdateGatewaySoftw
                         deser.read_null()?;
                     } else {
                         self.gateway_arn = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(1) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.target_software_version = Some(deser.read_string(member)?);
                     }
                 }
                 _ => {}

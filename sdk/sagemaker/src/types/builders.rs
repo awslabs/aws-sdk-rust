@@ -845,6 +845,8 @@ pub use crate::types::_debug_rule_evaluation_status::DebugRuleEvaluationStatusBu
 
 pub use crate::types::_profiler_rule_evaluation_status::ProfilerRuleEvaluationStatusBuilder;
 
+pub use crate::types::_resource_association::ResourceAssociationBuilder;
+
 pub use crate::types::_reserved_capacity_summary::ReservedCapacitySummaryBuilder;
 
 pub use crate::types::_training_plan_extension::TrainingPlanExtensionBuilder;

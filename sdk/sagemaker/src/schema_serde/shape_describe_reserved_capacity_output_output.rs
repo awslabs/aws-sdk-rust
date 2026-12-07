@@ -39,6 +39,16 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_AVAILABILITY_ZONE: ::aws_smithy_sch
     "AvailabilityZone",
     3,
 );
+static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_AVAILABILITY_ZONE_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker.synthetic#DescribeReservedCapacityOutput$AvailabilityZoneId",
+        "com.amazonaws.sagemaker.synthetic",
+        "DescribeReservedCapacityOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "AvailabilityZoneId",
+    4,
+);
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_DURATION_HOURS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker.synthetic#DescribeReservedCapacityOutput$DurationHours",
@@ -47,7 +57,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_DURATION_HOURS: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "DurationHours",
-    4,
+    5,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_DURATION_MINUTES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -57,7 +67,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_DURATION_MINUTES: ::aws_smithy_sche
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "DurationMinutes",
-    5,
+    6,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_START_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -67,7 +77,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_START_TIME: ::aws_smithy_schema::Sc
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "StartTime",
-    6,
+    7,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -77,7 +87,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_END_TIME: ::aws_smithy_schema::Sche
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "EndTime",
-    7,
+    8,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_INSTANCE_TYPE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -87,7 +97,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_INSTANCE_TYPE: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::String,
     "InstanceType",
-    8,
+    9,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_TOTAL_INSTANCE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -97,7 +107,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_TOTAL_INSTANCE_COUNT: ::aws_smithy_
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "TotalInstanceCount",
-    9,
+    10,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_AVAILABLE_INSTANCE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -107,7 +117,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_AVAILABLE_INSTANCE_COUNT: ::aws_smi
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "AvailableInstanceCount",
-    10,
+    11,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_IN_USE_INSTANCE_COUNT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -117,7 +127,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_IN_USE_INSTANCE_COUNT: ::aws_smithy
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "InUseInstanceCount",
-    11,
+    12,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_ULTRA_SERVER_SUMMARY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -127,7 +137,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_ULTRA_SERVER_SUMMARY: ::aws_smithy_
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "UltraServerSummary",
-    12,
+    13,
 );
 static DESCRIBERESERVEDCAPACITYOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -141,6 +151,7 @@ static DESCRIBERESERVEDCAPACITYOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'stati
         &DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_RESERVED_CAPACITY_TYPE,
         &DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_STATUS,
         &DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_AVAILABILITY_ZONE,
+        &DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_AVAILABILITY_ZONE_ID,
         &DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_DURATION_HOURS,
         &DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_DURATION_MINUTES,
         &DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_START_TIME,
@@ -178,6 +189,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.availability_zone {
             ser.write_string(&DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_AVAILABILITY_ZONE, val)?;
+        }
+        if let Some(ref val) = self.availability_zone_id {
+            ser.write_string(&DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_AVAILABILITY_ZONE_ID, val)?;
         }
         if let Some(ref val) = self.duration_hours {
             ser.write_long(&DESCRIBERESERVEDCAPACITYOUTPUT_MEMBER_DURATION_HOURS, *val)?;
@@ -255,59 +269,66 @@ impl crate::operation::describe_reserved_capacity::builders::DescribeReservedCap
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.duration_hours = Some(deser.read_long(member)?);
+                        self.availability_zone_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.duration_minutes = Some(deser.read_long(member)?);
+                        self.duration_hours = Some(deser.read_long(member)?);
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.start_time = Some(deser.read_timestamp(member)?);
+                        self.duration_minutes = Some(deser.read_long(member)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.end_time = Some(deser.read_timestamp(member)?);
+                        self.start_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.instance_type = Some(crate::types::ReservedCapacityInstanceType::from(deser.read_string(member)?.as_str()));
+                        self.end_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.total_instance_count = Some(deser.read_integer(member)?);
+                        self.instance_type = Some(crate::types::ReservedCapacityInstanceType::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.available_instance_count = Some(deser.read_integer(member)?);
+                        self.total_instance_count = Some(deser.read_integer(member)?);
                     }
                 }
                 Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.in_use_instance_count = Some(deser.read_integer(member)?);
+                        self.available_instance_count = Some(deser.read_integer(member)?);
                     }
                 }
                 Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.in_use_instance_count = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

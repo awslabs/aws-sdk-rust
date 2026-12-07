@@ -75,6 +75,8 @@ pub enum Error {
     /// <li>
     /// <p>INVALID_PAYMENT_INSTRUMENT: You cannot remove an account because no supported payment method is associated with the account. Amazon Web Services does not support cards issued by financial institutions in Russia or Belarus. For more information, see <a href="https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-general.html">Managing your Amazon Web Services payments</a>.</p></li>
     /// <li>
+    /// <p>INVALID_RESOURCE_STATE: The resource isn't in a valid state for this request. For example, you can't request a one-time passcode for a handshake that isn't in the OPEN state.</p></li>
+    /// <li>
     /// <p>MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in this organization, you first must migrate the organization's management account to the marketplace that corresponds to the management account's address. All accounts in an organization must be associated with the same marketplace.</p></li>
     /// <li>
     /// <p>MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE: Applies only to the Amazon Web Services Regions in China. To create an organization, the master must have a valid business license. For more information, contact customer support.</p></li>
@@ -94,6 +96,18 @@ pub enum Error {
     /// <p>MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED: To complete this operation with this member account, you first must associate a valid payment instrument, such as a credit card, with the account. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_account-before-remove.html">Considerations before removing an account from an organization</a> in the <i>Organizations User Guide</i>.</p></li>
     /// <li>
     /// <p>MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy from an entity that would cause the entity to have fewer than the minimum number of policies of a certain type required.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED: Too many incorrect one-time passcode attempts. Request a new passcode with <code>ResendOneTimePasscode</code>, and then try again.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_EXPIRED: The one-time passcode expired. A passcode is valid for 15 minutes. Request a new passcode with <code>ResendOneTimePasscode</code>, and then try again.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_INVALID: The one-time passcode doesn't match. Check the passcode in the most recent email, and then try again.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_NOT_APPLICABLE: One-time passcodes don't apply to this resource.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_REQUIRED: This operation requires a one-time passcode. In the <code>OneTimePasscode</code> parameter, specify the passcode that we sent to the primary email address of the account.</p></li>
+    /// <li>
+    /// <p>ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED: You requested the maximum number of new one-time passcodes for this resource. For next steps, see the <i>Organizations User Guide</i>.</p></li>
     /// <li>
     /// <p>ORGANIZATION_NOT_IN_ALL_FEATURES_MODE: You attempted to perform an operation that requires the organization to be configured to support all features. An organization that supports only consolidated billing features can't perform this operation.</p></li>
     /// <li>
@@ -286,6 +300,8 @@ pub enum Error {
     MalformedPolicyDocumentException(crate::types::error::MalformedPolicyDocumentException),
     /// <p>You can't remove a management account from an organization. If you want the management account to become a member account in another organization, you must first delete the current organization of the management account.</p>
     MasterCannotLeaveOrganizationException(crate::types::error::MasterCannotLeaveOrganizationException),
+    /// <p>You just requested a one-time passcode. You can request a new one after the time shown in <code>NextPasscodeAvailableAt</code>.</p>
+    OneTimePasscodeResendCooldownException(crate::types::error::OneTimePasscodeResendCooldownException),
     /// <p>The organization isn't empty. To delete an organization, you must first remove all accounts except the management account.</p>
     OrganizationNotEmptyException(crate::types::error::OrganizationNotEmptyException),
     /// <p>The specified OU is not empty. Move all accounts to another root or to other OUs, remove all child OUs, and try the operation again.</p>
@@ -369,6 +385,7 @@ impl ::std::fmt::Display for Error {
             Error::InvalidResponsibilityTransferTransitionException(inner) => inner.fmt(f),
             Error::MalformedPolicyDocumentException(inner) => inner.fmt(f),
             Error::MasterCannotLeaveOrganizationException(inner) => inner.fmt(f),
+            Error::OneTimePasscodeResendCooldownException(inner) => inner.fmt(f),
             Error::OrganizationNotEmptyException(inner) => inner.fmt(f),
             Error::OrganizationalUnitNotEmptyException(inner) => inner.fmt(f),
             Error::OrganizationalUnitNotFoundException(inner) => inner.fmt(f),
@@ -440,6 +457,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::InvalidResponsibilityTransferTransitionException(inner) => inner.meta(),
             Self::MalformedPolicyDocumentException(inner) => inner.meta(),
             Self::MasterCannotLeaveOrganizationException(inner) => inner.meta(),
+            Self::OneTimePasscodeResendCooldownException(inner) => inner.meta(),
             Self::OrganizationNotEmptyException(inner) => inner.meta(),
             Self::OrganizationalUnitNotEmptyException(inner) => inner.meta(),
             Self::OrganizationalUnitNotFoundException(inner) => inner.meta(),
@@ -2843,6 +2861,54 @@ impl From<crate::operation::remove_account_from_organization::RemoveAccountFromO
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError> for Error {
+    fn from(err: crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError) -> Self {
+        match err {
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::ConcurrentModificationException(inner) => {
+                Error::ConcurrentModificationException(inner)
+            }
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::ConstraintViolationException(inner) => {
+                Error::ConstraintViolationException(inner)
+            }
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::HandshakeNotFoundException(inner) => {
+                Error::HandshakeNotFoundException(inner)
+            }
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::InvalidInputException(inner) => {
+                Error::InvalidInputException(inner)
+            }
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::OneTimePasscodeResendCooldownException(inner) => {
+                Error::OneTimePasscodeResendCooldownException(inner)
+            }
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::UnsupportedApiEndpointException(inner) => {
+                Error::UnsupportedApiEndpointException(inner)
+            }
+            crate::operation::resend_one_time_passcode::ResendOneTimePasscodeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::tag_resource::TagResourceError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -3124,6 +3190,7 @@ impl ::std::error::Error for Error {
             Error::InvalidResponsibilityTransferTransitionException(inner) => inner.source(),
             Error::MalformedPolicyDocumentException(inner) => inner.source(),
             Error::MasterCannotLeaveOrganizationException(inner) => inner.source(),
+            Error::OneTimePasscodeResendCooldownException(inner) => inner.source(),
             Error::OrganizationNotEmptyException(inner) => inner.source(),
             Error::OrganizationalUnitNotEmptyException(inner) => inner.source(),
             Error::OrganizationalUnitNotFoundException(inner) => inner.source(),
@@ -3181,6 +3248,7 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::InvalidResponsibilityTransferTransitionException(e) => e.request_id(),
             Self::MalformedPolicyDocumentException(e) => e.request_id(),
             Self::MasterCannotLeaveOrganizationException(e) => e.request_id(),
+            Self::OneTimePasscodeResendCooldownException(e) => e.request_id(),
             Self::OrganizationNotEmptyException(e) => e.request_id(),
             Self::OrganizationalUnitNotEmptyException(e) => e.request_id(),
             Self::OrganizationalUnitNotFoundException(e) => e.request_id(),

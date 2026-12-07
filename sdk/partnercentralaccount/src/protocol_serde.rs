@@ -27,19 +27,49 @@ pub(crate) mod shape_accept_connection_invitation;
 
 pub(crate) mod shape_associate_aws_training_certification_email_domain;
 
+pub(crate) mod shape_associate_business_plan;
+
+pub(crate) mod shape_cancel_business_plan;
+
+pub(crate) mod shape_cancel_business_plan_submission_task;
+
 pub(crate) mod shape_cancel_connection;
 
 pub(crate) mod shape_cancel_connection_invitation;
 
 pub(crate) mod shape_cancel_profile_update_task;
 
+pub(crate) mod shape_create_business_plan;
+
+pub(crate) mod shape_create_business_plan_item;
+
 pub(crate) mod shape_create_connection_invitation;
 
 pub(crate) mod shape_create_partner;
 
+pub(crate) mod shape_delete_business_plan_attachment;
+
+pub(crate) mod shape_delete_business_plan_item;
+
 pub(crate) mod shape_disassociate_aws_training_certification_email_domain;
 
+pub(crate) mod shape_disassociate_business_plan;
+
 pub(crate) mod shape_get_alliance_lead_contact;
+
+pub(crate) mod shape_get_business_plan;
+
+pub(crate) mod shape_get_business_plan_attachment;
+
+pub(crate) mod shape_get_business_plan_attachment_import_task;
+
+pub(crate) mod shape_get_business_plan_item;
+
+pub(crate) mod shape_get_business_plan_item_schema;
+
+pub(crate) mod shape_get_business_plan_settings;
+
+pub(crate) mod shape_get_business_plan_submission_task;
 
 pub(crate) mod shape_get_connection;
 
@@ -61,6 +91,20 @@ pub(crate) mod shape_get_qualifications_disassociation_task;
 
 pub(crate) mod shape_get_verification;
 
+pub(crate) mod shape_list_business_plan_associations;
+
+pub(crate) mod shape_list_business_plan_attachment_import_tasks;
+
+pub(crate) mod shape_list_business_plan_attachments;
+
+pub(crate) mod shape_list_business_plan_history;
+
+pub(crate) mod shape_list_business_plan_items;
+
+pub(crate) mod shape_list_business_plan_submission_tasks;
+
+pub(crate) mod shape_list_business_plans;
+
 pub(crate) mod shape_list_connection_invitations;
 
 pub(crate) mod shape_list_connections;
@@ -71,11 +115,17 @@ pub(crate) mod shape_list_tags_for_resource;
 
 pub(crate) mod shape_put_alliance_lead_contact;
 
+pub(crate) mod shape_put_business_plan_settings;
+
 pub(crate) mod shape_put_profile_visibility;
 
 pub(crate) mod shape_reject_connection_invitation;
 
 pub(crate) mod shape_send_email_verification_code;
+
+pub(crate) mod shape_start_business_plan_attachment_import_task;
+
+pub(crate) mod shape_start_business_plan_submission_task;
 
 pub(crate) mod shape_start_profile_update_task;
 
@@ -88,6 +138,10 @@ pub(crate) mod shape_start_verification;
 pub(crate) mod shape_tag_resource;
 
 pub(crate) mod shape_untag_resource;
+
+pub(crate) mod shape_update_business_plan;
+
+pub(crate) mod shape_update_business_plan_item;
 
 pub(crate) mod shape_update_connection_preferences;
 
@@ -105,6 +159,12 @@ pub(crate) mod shape_access_denied_exception;
 
 pub(crate) mod shape_associate_aws_training_certification_email_domain_input;
 
+pub(crate) mod shape_associate_business_plan_input;
+
+pub(crate) mod shape_cancel_business_plan_input;
+
+pub(crate) mod shape_cancel_business_plan_submission_task_input;
+
 pub(crate) mod shape_cancel_connection_input;
 
 pub(crate) mod shape_cancel_connection_invitation_input;
@@ -113,13 +173,37 @@ pub(crate) mod shape_cancel_profile_update_task_input;
 
 pub(crate) mod shape_conflict_exception;
 
+pub(crate) mod shape_create_business_plan_input;
+
+pub(crate) mod shape_create_business_plan_item_input;
+
 pub(crate) mod shape_create_connection_invitation_input;
 
 pub(crate) mod shape_create_partner_input;
 
+pub(crate) mod shape_delete_business_plan_attachment_input;
+
+pub(crate) mod shape_delete_business_plan_item_input;
+
 pub(crate) mod shape_disassociate_aws_training_certification_email_domain_input;
 
+pub(crate) mod shape_disassociate_business_plan_input;
+
 pub(crate) mod shape_get_alliance_lead_contact_input;
+
+pub(crate) mod shape_get_business_plan_attachment_import_task_input;
+
+pub(crate) mod shape_get_business_plan_attachment_input;
+
+pub(crate) mod shape_get_business_plan_input;
+
+pub(crate) mod shape_get_business_plan_item_input;
+
+pub(crate) mod shape_get_business_plan_item_schema_input;
+
+pub(crate) mod shape_get_business_plan_settings_input;
+
+pub(crate) mod shape_get_business_plan_submission_task_input;
 
 pub(crate) mod shape_get_connection_input;
 
@@ -143,6 +227,20 @@ pub(crate) mod shape_get_verification_input;
 
 pub(crate) mod shape_internal_server_exception;
 
+pub(crate) mod shape_list_business_plan_associations_input;
+
+pub(crate) mod shape_list_business_plan_attachment_import_tasks_input;
+
+pub(crate) mod shape_list_business_plan_attachments_input;
+
+pub(crate) mod shape_list_business_plan_history_input;
+
+pub(crate) mod shape_list_business_plan_items_input;
+
+pub(crate) mod shape_list_business_plan_submission_tasks_input;
+
+pub(crate) mod shape_list_business_plans_input;
+
 pub(crate) mod shape_list_connection_invitations_input;
 
 pub(crate) mod shape_list_connections_input;
@@ -153,6 +251,8 @@ pub(crate) mod shape_list_tags_for_resource_input;
 
 pub(crate) mod shape_put_alliance_lead_contact_input;
 
+pub(crate) mod shape_put_business_plan_settings_input;
+
 pub(crate) mod shape_put_profile_visibility_input;
 
 pub(crate) mod shape_reject_connection_invitation_input;
@@ -162,6 +262,10 @@ pub(crate) mod shape_resource_not_found_exception;
 pub(crate) mod shape_send_email_verification_code_input;
 
 pub(crate) mod shape_service_quota_exceeded_exception;
+
+pub(crate) mod shape_start_business_plan_attachment_import_task_input;
+
+pub(crate) mod shape_start_business_plan_submission_task_input;
 
 pub(crate) mod shape_start_profile_update_task_input;
 
@@ -177,6 +281,10 @@ pub(crate) mod shape_throttling_exception;
 
 pub(crate) mod shape_untag_resource_input;
 
+pub(crate) mod shape_update_business_plan_input;
+
+pub(crate) mod shape_update_business_plan_item_input;
+
 pub(crate) mod shape_update_connection_preferences_input;
 
 pub(crate) mod shape_validation_exception;
@@ -184,6 +292,30 @@ pub(crate) mod shape_validation_exception;
 pub(crate) mod shape_alliance_lead_contact;
 
 pub(crate) mod shape_associated_partner_list;
+
+pub(crate) mod shape_association_summary_list;
+
+pub(crate) mod shape_attachment_detail;
+
+pub(crate) mod shape_attachment_summary;
+
+pub(crate) mod shape_attachment_summary_list;
+
+pub(crate) mod shape_business_plan_attachment_import_task_list;
+
+pub(crate) mod shape_business_plan_error_detail_list;
+
+pub(crate) mod shape_business_plan_history_entry_list;
+
+pub(crate) mod shape_business_plan_item_id_list;
+
+pub(crate) mod shape_business_plan_item_keyword_list;
+
+pub(crate) mod shape_business_plan_item_summary_list;
+
+pub(crate) mod shape_business_plan_submission_task_list;
+
+pub(crate) mod shape_business_plan_summary_list;
 
 pub(crate) mod shape_connection;
 
@@ -217,6 +349,20 @@ pub(crate) mod shape_verification_details;
 
 pub(crate) mod shape_verification_response_details;
 
+pub(crate) mod shape_association_summary;
+
+pub(crate) mod shape_business_plan_attachment_import_task;
+
+pub(crate) mod shape_business_plan_error_detail;
+
+pub(crate) mod shape_business_plan_history_entry;
+
+pub(crate) mod shape_business_plan_item_summary;
+
+pub(crate) mod shape_business_plan_submission_task;
+
+pub(crate) mod shape_business_plan_summary;
+
 pub(crate) mod shape_business_verification_details;
 
 pub(crate) mod shape_business_verification_response;
@@ -247,6 +393,8 @@ pub(crate) mod shape_registrant_verification_response;
 
 pub(crate) mod shape_validation_error;
 
+pub(crate) mod shape_business_plan_history_attribute_change_list;
+
 pub(crate) mod shape_business_validation_error;
 
 pub(crate) mod shape_connection_type_summary_map;
@@ -256,6 +404,8 @@ pub(crate) mod shape_field_validation_error;
 pub(crate) mod shape_participant;
 
 pub(crate) mod shape_account_summary;
+
+pub(crate) mod shape_business_plan_history_attribute_change;
 
 pub(crate) mod shape_connection_type_summary;
 

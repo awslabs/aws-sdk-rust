@@ -4,19 +4,29 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct UplinkSpectrumConfig {
-    /// <p>Center frequency of an uplink spectral <code>Config</code>. Valid values are between 2025 to 2120 MHz.</p>
+    /// <p>Specifies the center frequency of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     pub center_frequency: ::std::option::Option<crate::types::Frequency>,
     /// <p>Polarization of an uplink spectral <code>Config</code>. Capturing both <code>"RIGHT_HAND"</code> and <code>"LEFT_HAND"</code> polarization requires two separate configs.</p>
     pub polarization: ::std::option::Option<crate::types::Polarization>,
+    /// <p>Specifies the signal bandwidth of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p>
+    /// <p>Provide the <code>bandwidth</code> field so that AWS Ground Station validates your request against the antenna capabilities at scheduling time. If the bandwidth isn't supported at the selected ground station, the contact ends in <code>FAILED_TO_SCHEDULE</code> status. This lets you correct the configuration before the contact runs. The service can also use this value to configure the data streams, which further reduces the likelihood of data loss.</p>
+    pub bandwidth: ::std::option::Option<crate::types::FrequencyBandwidth>,
 }
 impl UplinkSpectrumConfig {
-    /// <p>Center frequency of an uplink spectral <code>Config</code>. Valid values are between 2025 to 2120 MHz.</p>
+    /// <p>Specifies the center frequency of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     pub fn center_frequency(&self) -> ::std::option::Option<&crate::types::Frequency> {
         self.center_frequency.as_ref()
     }
     /// <p>Polarization of an uplink spectral <code>Config</code>. Capturing both <code>"RIGHT_HAND"</code> and <code>"LEFT_HAND"</code> polarization requires two separate configs.</p>
     pub fn polarization(&self) -> ::std::option::Option<&crate::types::Polarization> {
         self.polarization.as_ref()
+    }
+    /// <p>Specifies the signal bandwidth of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p>
+    /// <p>Provide the <code>bandwidth</code> field so that AWS Ground Station validates your request against the antenna capabilities at scheduling time. If the bandwidth isn't supported at the selected ground station, the contact ends in <code>FAILED_TO_SCHEDULE</code> status. This lets you correct the configuration before the contact runs. The service can also use this value to configure the data streams, which further reduces the likelihood of data loss.</p>
+    pub fn bandwidth(&self) -> ::std::option::Option<&crate::types::FrequencyBandwidth> {
+        self.bandwidth.as_ref()
     }
 }
 impl UplinkSpectrumConfig {
@@ -32,20 +42,21 @@ impl UplinkSpectrumConfig {
 pub struct UplinkSpectrumConfigBuilder {
     pub(crate) center_frequency: ::std::option::Option<crate::types::Frequency>,
     pub(crate) polarization: ::std::option::Option<crate::types::Polarization>,
+    pub(crate) bandwidth: ::std::option::Option<crate::types::FrequencyBandwidth>,
 }
 impl UplinkSpectrumConfigBuilder {
-    /// <p>Center frequency of an uplink spectral <code>Config</code>. Valid values are between 2025 to 2120 MHz.</p>
+    /// <p>Specifies the center frequency of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     /// This field is required.
     pub fn center_frequency(mut self, input: crate::types::Frequency) -> Self {
         self.center_frequency = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Center frequency of an uplink spectral <code>Config</code>. Valid values are between 2025 to 2120 MHz.</p>
+    /// <p>Specifies the center frequency of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     pub fn set_center_frequency(mut self, input: ::std::option::Option<crate::types::Frequency>) -> Self {
         self.center_frequency = input;
         self
     }
-    /// <p>Center frequency of an uplink spectral <code>Config</code>. Valid values are between 2025 to 2120 MHz.</p>
+    /// <p>Specifies the center frequency of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the frequency ranges supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
     pub fn get_center_frequency(&self) -> &::std::option::Option<crate::types::Frequency> {
         &self.center_frequency
     }
@@ -63,11 +74,32 @@ impl UplinkSpectrumConfigBuilder {
     pub fn get_polarization(&self) -> &::std::option::Option<crate::types::Polarization> {
         &self.polarization
     }
+    /// <p>Specifies the signal bandwidth of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p>
+    /// <p>Provide the <code>bandwidth</code> field so that AWS Ground Station validates your request against the antenna capabilities at scheduling time. If the bandwidth isn't supported at the selected ground station, the contact ends in <code>FAILED_TO_SCHEDULE</code> status. This lets you correct the configuration before the contact runs. The service can also use this value to configure the data streams, which further reduces the likelihood of data loss.</p>
+    pub fn bandwidth(mut self, input: crate::types::FrequencyBandwidth) -> Self {
+        self.bandwidth = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Specifies the signal bandwidth of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p>
+    /// <p>Provide the <code>bandwidth</code> field so that AWS Ground Station validates your request against the antenna capabilities at scheduling time. If the bandwidth isn't supported at the selected ground station, the contact ends in <code>FAILED_TO_SCHEDULE</code> status. This lets you correct the configuration before the contact runs. The service can also use this value to configure the data streams, which further reduces the likelihood of data loss.</p>
+    pub fn set_bandwidth(mut self, input: ::std::option::Option<crate::types::FrequencyBandwidth>) -> Self {
+        self.bandwidth = input;
+        self
+    }
+    /// <p>Specifies the signal bandwidth of an uplink spectral <code>Config</code>. Valid values depend on the antenna capabilities at the ground station used for the contact. For the bandwidths supported at public ground stations, see the <a href="https://docs.aws.amazon.com/ground-station/latest/ug/locations.capabilities.html">AWS Ground Station Site Capabilities</a>. If you have access to a Dedicated Antenna, the Dedicated Antenna contract holder can provide this information.</p>
+    /// <p>If you don't provide a value, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p>
+    /// <p>Provide the <code>bandwidth</code> field so that AWS Ground Station validates your request against the antenna capabilities at scheduling time. If the bandwidth isn't supported at the selected ground station, the contact ends in <code>FAILED_TO_SCHEDULE</code> status. This lets you correct the configuration before the contact runs. The service can also use this value to configure the data streams, which further reduces the likelihood of data loss.</p>
+    pub fn get_bandwidth(&self) -> &::std::option::Option<crate::types::FrequencyBandwidth> {
+        &self.bandwidth
+    }
     /// Consumes the builder and constructs a [`UplinkSpectrumConfig`](crate::types::UplinkSpectrumConfig).
     pub fn build(self) -> crate::types::UplinkSpectrumConfig {
         crate::types::UplinkSpectrumConfig {
             center_frequency: self.center_frequency,
             polarization: self.polarization,
+            bandwidth: self.bandwidth,
         }
     }
 }

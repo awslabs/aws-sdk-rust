@@ -318,6 +318,8 @@ mod register_delegated_administrator;
 
 mod remove_account_from_organization;
 
+mod resend_one_time_passcode;
+
 mod tag_resource;
 
 mod terminate_responsibility_transfer;

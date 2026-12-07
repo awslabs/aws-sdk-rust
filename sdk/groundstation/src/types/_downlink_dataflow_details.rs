@@ -4,7 +4,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub enum DownlinkDataflowDetails {
-    /// <p>Downlink connection details for customer to Agent and Agent to Ground Station</p>
+    /// <p>Downlink connection details for Ground Station to Agent and Agent to customer</p>
     AgentConnectionDetails(crate::types::DownlinkConnectionDetails),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant

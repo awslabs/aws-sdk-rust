@@ -19,6 +19,16 @@ static UPLINKSPECTRUMCONFIG_MEMBER_POLARIZATION: ::aws_smithy_schema::Schema<'st
     "polarization",
     1,
 );
+static UPLINKSPECTRUMCONFIG_MEMBER_BANDWIDTH: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.groundstation#UplinkSpectrumConfig$bandwidth",
+        "com.amazonaws.groundstation",
+        "UplinkSpectrumConfig",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "bandwidth",
+    2,
+);
 static UPLINKSPECTRUMCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.groundstation#UplinkSpectrumConfig",
@@ -26,7 +36,11 @@ static UPLINKSPECTRUMCONFIG_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws
         "UplinkSpectrumConfig",
     ),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&UPLINKSPECTRUMCONFIG_MEMBER_CENTER_FREQUENCY, &UPLINKSPECTRUMCONFIG_MEMBER_POLARIZATION],
+    &[
+        &UPLINKSPECTRUMCONFIG_MEMBER_CENTER_FREQUENCY,
+        &UPLINKSPECTRUMCONFIG_MEMBER_POLARIZATION,
+        &UPLINKSPECTRUMCONFIG_MEMBER_BANDWIDTH,
+    ],
 );
 impl crate::types::UplinkSpectrumConfig {
     /// The schema for this shape.
@@ -47,6 +61,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::UplinkSpec
         }
         if let Some(ref val) = self.polarization {
             ser.write_string(&UPLINKSPECTRUMCONFIG_MEMBER_POLARIZATION, val.as_str())?;
+        }
+        if let Some(ref val) = self.bandwidth {
+            ser.write_struct(&UPLINKSPECTRUMCONFIG_MEMBER_BANDWIDTH, val)?;
         }
         Ok(())
     }
@@ -77,6 +94,13 @@ impl crate::types::builders::UplinkSpectrumConfigBuilder {
                         deser.read_null()?;
                     } else {
                         self.polarization = Some(crate::types::Polarization::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.bandwidth = Some(crate::types::FrequencyBandwidth::deserialize(deser)?);
                     }
                 }
                 _ => {}

@@ -14,6 +14,7 @@
 /// match fieldvalidationcode {
 ///     FieldValidationCode::ActionNotPermitted => { /* ... */ },
 ///     FieldValidationCode::DuplicateValue => { /* ... */ },
+///     FieldValidationCode::InvalidDateRange => { /* ... */ },
 ///     FieldValidationCode::InvalidEnumValue => { /* ... */ },
 ///     FieldValidationCode::InvalidStringFormat => { /* ... */ },
 ///     FieldValidationCode::InvalidValue => { /* ... */ },
@@ -52,6 +53,8 @@ pub enum FieldValidationCode {
     #[allow(missing_docs)] // documentation missing in model
     DuplicateValue,
     #[allow(missing_docs)] // documentation missing in model
+    InvalidDateRange,
+    #[allow(missing_docs)] // documentation missing in model
     InvalidEnumValue,
     #[allow(missing_docs)] // documentation missing in model
     InvalidStringFormat,
@@ -70,6 +73,7 @@ impl ::std::convert::From<&str> for FieldValidationCode {
         match s {
             "ACTION_NOT_PERMITTED" => FieldValidationCode::ActionNotPermitted,
             "DUPLICATE_VALUE" => FieldValidationCode::DuplicateValue,
+            "INVALID_DATE_RANGE" => FieldValidationCode::InvalidDateRange,
             "INVALID_ENUM_VALUE" => FieldValidationCode::InvalidEnumValue,
             "INVALID_STRING_FORMAT" => FieldValidationCode::InvalidStringFormat,
             "INVALID_VALUE" => FieldValidationCode::InvalidValue,
@@ -92,6 +96,7 @@ impl FieldValidationCode {
         match self {
             FieldValidationCode::ActionNotPermitted => "ACTION_NOT_PERMITTED",
             FieldValidationCode::DuplicateValue => "DUPLICATE_VALUE",
+            FieldValidationCode::InvalidDateRange => "INVALID_DATE_RANGE",
             FieldValidationCode::InvalidEnumValue => "INVALID_ENUM_VALUE",
             FieldValidationCode::InvalidStringFormat => "INVALID_STRING_FORMAT",
             FieldValidationCode::InvalidValue => "INVALID_VALUE",
@@ -105,6 +110,7 @@ impl FieldValidationCode {
         &[
             "ACTION_NOT_PERMITTED",
             "DUPLICATE_VALUE",
+            "INVALID_DATE_RANGE",
             "INVALID_ENUM_VALUE",
             "INVALID_STRING_FORMAT",
             "INVALID_VALUE",
@@ -135,6 +141,7 @@ impl ::std::fmt::Display for FieldValidationCode {
         match self {
             FieldValidationCode::ActionNotPermitted => write!(f, "ACTION_NOT_PERMITTED"),
             FieldValidationCode::DuplicateValue => write!(f, "DUPLICATE_VALUE"),
+            FieldValidationCode::InvalidDateRange => write!(f, "INVALID_DATE_RANGE"),
             FieldValidationCode::InvalidEnumValue => write!(f, "INVALID_ENUM_VALUE"),
             FieldValidationCode::InvalidStringFormat => write!(f, "INVALID_STRING_FORMAT"),
             FieldValidationCode::InvalidValue => write!(f, "INVALID_VALUE"),

@@ -21,6 +21,9 @@ pub(crate) fn de_agentic_persona_configuration_summary(
             "Description" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_description(Some(decoder.string()?))))?
             }
+            "AgenticManagementMode" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_agentic_management_mode(Some(decoder.string().map(|s| crate::types::AgenticManagementMode::from(s.as_str()))?)))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

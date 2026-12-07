@@ -1399,6 +1399,8 @@ pub use crate::types::_profiler_rule_evaluation_status::ProfilerRuleEvaluationSt
 
 pub use crate::types::_sage_maker_resource_name::SageMakerResourceName;
 
+pub use crate::types::_resource_association::ResourceAssociation;
+
 pub use crate::types::_reserved_capacity_summary::ReservedCapacitySummary;
 
 pub use crate::types::_training_plan_extension::TrainingPlanExtension;
@@ -2022,6 +2024,8 @@ pub use crate::types::_capacity_reservation_hyper_pod_clusters_association::Capa
 pub use crate::types::_capacity_reservation_endpoints_association::CapacityReservationEndpointsAssociation;
 
 pub use crate::types::_rule_evaluation_status::RuleEvaluationStatus;
+
+pub use crate::types::_resource_association_status::ResourceAssociationStatus;
 
 pub use crate::types::_scaling_policy::ScalingPolicy;
 
@@ -4660,6 +4664,10 @@ mod _reserved_capacity_summary;
 mod _reserved_capacity_type;
 
 mod _resolved_attributes;
+
+mod _resource_association;
+
+mod _resource_association_status;
 
 mod _resource_catalog;
 

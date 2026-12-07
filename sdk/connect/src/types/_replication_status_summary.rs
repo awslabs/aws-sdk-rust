@@ -10,6 +10,8 @@ pub struct ReplicationStatusSummary {
     pub replication_status: ::std::option::Option<crate::types::InstanceReplicationStatus>,
     /// <p>A description of the replication status. Use this information to resolve any issues that are preventing the successful replication of your Connect Customer instance to another Region.</p>
     pub replication_status_reason: ::std::option::Option<::std::string::String>,
+    /// <p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>
+    pub regional_access_url: ::std::option::Option<::std::string::String>,
 }
 impl ReplicationStatusSummary {
     /// <p>The Amazon Web Services Region. This can be either the source or the replica Region, depending where it appears in the summary list.</p>
@@ -23,6 +25,10 @@ impl ReplicationStatusSummary {
     /// <p>A description of the replication status. Use this information to resolve any issues that are preventing the successful replication of your Connect Customer instance to another Region.</p>
     pub fn replication_status_reason(&self) -> ::std::option::Option<&str> {
         self.replication_status_reason.as_deref()
+    }
+    /// <p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>
+    pub fn regional_access_url(&self) -> ::std::option::Option<&str> {
+        self.regional_access_url.as_deref()
     }
 }
 impl ReplicationStatusSummary {
@@ -39,6 +45,7 @@ pub struct ReplicationStatusSummaryBuilder {
     pub(crate) region: ::std::option::Option<::std::string::String>,
     pub(crate) replication_status: ::std::option::Option<crate::types::InstanceReplicationStatus>,
     pub(crate) replication_status_reason: ::std::option::Option<::std::string::String>,
+    pub(crate) regional_access_url: ::std::option::Option<::std::string::String>,
 }
 impl ReplicationStatusSummaryBuilder {
     /// <p>The Amazon Web Services Region. This can be either the source or the replica Region, depending where it appears in the summary list.</p>
@@ -83,12 +90,27 @@ impl ReplicationStatusSummaryBuilder {
     pub fn get_replication_status_reason(&self) -> &::std::option::Option<::std::string::String> {
         &self.replication_status_reason
     }
+    /// <p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>
+    pub fn regional_access_url(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.regional_access_url = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>
+    pub fn set_regional_access_url(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.regional_access_url = input;
+        self
+    }
+    /// <p>The URL that you use to access your Connect Customer instance in this Region. This value is returned only when <code>ReplicationStatus</code> is <code>INSTANCE_REPLICATION_COMPLETE</code>.</p>
+    pub fn get_regional_access_url(&self) -> &::std::option::Option<::std::string::String> {
+        &self.regional_access_url
+    }
     /// Consumes the builder and constructs a [`ReplicationStatusSummary`](crate::types::ReplicationStatusSummary).
     pub fn build(self) -> crate::types::ReplicationStatusSummary {
         crate::types::ReplicationStatusSummary {
             region: self.region,
             replication_status: self.replication_status,
             replication_status_reason: self.replication_status_reason,
+            regional_access_url: self.regional_access_url,
         }
     }
 }

@@ -6,11 +6,17 @@
 pub struct UpdateGatewaySoftwareNowInput {
     /// <p>The Amazon Resource Name (ARN) of the gateway. Use the <code>ListGateways</code> operation to return a list of gateways for your account and Amazon Web Services Region.</p>
     pub gateway_arn: ::std::option::Option<::std::string::String>,
+    /// <p>The available software version that you want to update the gateway to.</p>
+    pub target_software_version: ::std::option::Option<::std::string::String>,
 }
 impl UpdateGatewaySoftwareNowInput {
     /// <p>The Amazon Resource Name (ARN) of the gateway. Use the <code>ListGateways</code> operation to return a list of gateways for your account and Amazon Web Services Region.</p>
     pub fn gateway_arn(&self) -> ::std::option::Option<&str> {
         self.gateway_arn.as_deref()
+    }
+    /// <p>The available software version that you want to update the gateway to.</p>
+    pub fn target_software_version(&self) -> ::std::option::Option<&str> {
+        self.target_software_version.as_deref()
     }
 }
 impl UpdateGatewaySoftwareNowInput {
@@ -25,6 +31,7 @@ impl UpdateGatewaySoftwareNowInput {
 #[non_exhaustive]
 pub struct UpdateGatewaySoftwareNowInputBuilder {
     pub(crate) gateway_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) target_software_version: ::std::option::Option<::std::string::String>,
 }
 impl UpdateGatewaySoftwareNowInputBuilder {
     /// <p>The Amazon Resource Name (ARN) of the gateway. Use the <code>ListGateways</code> operation to return a list of gateways for your account and Amazon Web Services Region.</p>
@@ -42,6 +49,20 @@ impl UpdateGatewaySoftwareNowInputBuilder {
     pub fn get_gateway_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.gateway_arn
     }
+    /// <p>The available software version that you want to update the gateway to.</p>
+    pub fn target_software_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.target_software_version = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The available software version that you want to update the gateway to.</p>
+    pub fn set_target_software_version(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.target_software_version = input;
+        self
+    }
+    /// <p>The available software version that you want to update the gateway to.</p>
+    pub fn get_target_software_version(&self) -> &::std::option::Option<::std::string::String> {
+        &self.target_software_version
+    }
     /// Consumes the builder and constructs a [`UpdateGatewaySoftwareNowInput`](crate::operation::update_gateway_software_now::UpdateGatewaySoftwareNowInput).
     pub fn build(
         self,
@@ -51,6 +72,7 @@ impl UpdateGatewaySoftwareNowInputBuilder {
     > {
         ::std::result::Result::Ok(crate::operation::update_gateway_software_now::UpdateGatewaySoftwareNowInput {
             gateway_arn: self.gateway_arn,
+            target_software_version: self.target_software_version,
         })
     }
 }

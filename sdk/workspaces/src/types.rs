@@ -7,6 +7,8 @@ pub use crate::types::_agent_enforced_policy_summary::AgentEnforcedPolicySummary
 
 pub use crate::types::_agentic_context_type::AgenticContextType;
 
+pub use crate::types::_agentic_management_mode::AgenticManagementMode;
+
 pub use crate::types::_compute_type::ComputeType;
 
 pub use crate::types::_user_storage::UserStorage;
@@ -502,6 +504,8 @@ mod _agentic_context_metadata;
 mod _agentic_context_summary;
 
 mod _agentic_context_type;
+
+mod _agentic_management_mode;
 
 mod _agentic_persona_configuration;
 
