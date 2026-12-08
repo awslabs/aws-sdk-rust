@@ -89,6 +89,7 @@ impl DescribeQuickSightQSearchConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_quick_sight_q_search_configuration::DescribeQuickSightQSearchConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

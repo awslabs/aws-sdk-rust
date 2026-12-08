@@ -86,6 +86,7 @@ impl GetPlanEvaluationStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_plan_evaluation_status::GetPlanEvaluationStatus::orchestrate(&runtime_plugins, input).await
     }
 

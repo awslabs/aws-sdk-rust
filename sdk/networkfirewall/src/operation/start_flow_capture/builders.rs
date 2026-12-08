@@ -89,6 +89,7 @@ impl StartFlowCaptureFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_flow_capture::StartFlowCapture::orchestrate(&runtime_plugins, input).await
     }
 

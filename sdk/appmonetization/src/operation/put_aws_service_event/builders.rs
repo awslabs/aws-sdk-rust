@@ -86,6 +86,7 @@ impl PutAwsServiceEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_aws_service_event::PutAwsServiceEvent::orchestrate(&runtime_plugins, input).await
     }
 

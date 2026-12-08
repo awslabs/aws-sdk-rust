@@ -86,6 +86,7 @@ impl BatchStartViewerSessionRevocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_start_viewer_session_revocation::BatchStartViewerSessionRevocation::orchestrate(&runtime_plugins, input).await
     }
 

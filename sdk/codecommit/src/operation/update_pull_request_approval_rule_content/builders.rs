@@ -89,6 +89,7 @@ impl UpdatePullRequestApprovalRuleContentFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_pull_request_approval_rule_content::UpdatePullRequestApprovalRuleContent::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartMetricStreamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_metric_streams::StartMetricStreams::orchestrate(&runtime_plugins, input).await
     }
 

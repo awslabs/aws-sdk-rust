@@ -86,6 +86,7 @@ impl UpdateBrowserStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_browser_stream::UpdateBrowserStream::orchestrate(&runtime_plugins, input).await
     }
 

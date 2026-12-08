@@ -87,6 +87,7 @@ impl UpdateTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_table::UpdateTable::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetRegionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_regions::GetRegions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl CompleteVaultLockFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_vault_lock::CompleteVaultLock::orchestrate(&runtime_plugins, input).await
     }
 

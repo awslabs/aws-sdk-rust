@@ -87,6 +87,7 @@ impl BatchGetImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_image::BatchGetImage::orchestrate(&runtime_plugins, input).await
     }
 

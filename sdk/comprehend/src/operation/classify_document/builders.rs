@@ -94,6 +94,7 @@ impl ClassifyDocumentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::classify_document::ClassifyDocument::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetSystemTablesConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_system_tables_configuration::GetSystemTablesConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

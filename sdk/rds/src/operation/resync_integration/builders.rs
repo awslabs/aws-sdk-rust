@@ -86,6 +86,7 @@ impl ResyncIntegrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resync_integration::ResyncIntegration::orchestrate(&runtime_plugins, input).await
     }
 

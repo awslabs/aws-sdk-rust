@@ -93,6 +93,7 @@ impl PutMetricDataQueryDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_metric_data_query_definition::PutMetricDataQueryDefinition::orchestrate(&runtime_plugins, input).await
     }
 

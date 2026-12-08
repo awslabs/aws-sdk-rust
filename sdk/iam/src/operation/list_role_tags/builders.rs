@@ -86,6 +86,7 @@ impl ListRoleTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_role_tags::ListRoleTags::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl SearchTestCasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_test_cases::SearchTestCases::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeTemplatePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_template_permissions::DescribeTemplatePermissions::orchestrate(&runtime_plugins, input).await
     }
 

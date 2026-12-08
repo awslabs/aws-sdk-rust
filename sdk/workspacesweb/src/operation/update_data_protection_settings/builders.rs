@@ -86,6 +86,7 @@ impl UpdateDataProtectionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_protection_settings::UpdateDataProtectionSettings::orchestrate(&runtime_plugins, input).await
     }
 

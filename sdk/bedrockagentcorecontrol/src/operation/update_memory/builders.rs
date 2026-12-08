@@ -86,6 +86,7 @@ impl UpdateMemoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_memory::UpdateMemory::orchestrate(&runtime_plugins, input).await
     }
 

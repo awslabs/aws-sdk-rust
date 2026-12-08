@@ -500,50 +500,70 @@ impl StartCallAnalyticsStreamTranscriptionOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::start_call_analytics_stream_transcription::StartCallAnalyticsStreamTranscriptionOutput {
-                request_id: self.request_id
+                request_id:
+                    self.request_id
                 ,
-                language_code: self.language_code
+                language_code:
+                    self.language_code
                 ,
-                media_sample_rate_hertz: self.media_sample_rate_hertz
+                media_sample_rate_hertz:
+                    self.media_sample_rate_hertz
                 ,
-                media_encoding: self.media_encoding
+                media_encoding:
+                    self.media_encoding
                 ,
-                vocabulary_name: self.vocabulary_name
+                vocabulary_name:
+                    self.vocabulary_name
                 ,
-                session_id: self.session_id
+                session_id:
+                    self.session_id
                 ,
-                call_analytics_transcript_result_stream: self.call_analytics_transcript_result_stream
+                call_analytics_transcript_result_stream:
+                    self.call_analytics_transcript_result_stream
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("call_analytics_transcript_result_stream", "call_analytics_transcript_result_stream was not specified but it is required when building StartCallAnalyticsStreamTranscriptionOutput")
                     )?
                 ,
-                vocabulary_filter_name: self.vocabulary_filter_name
+                vocabulary_filter_name:
+                    self.vocabulary_filter_name
                 ,
-                vocabulary_filter_method: self.vocabulary_filter_method
+                vocabulary_filter_method:
+                    self.vocabulary_filter_method
                 ,
-                language_model_name: self.language_model_name
+                language_model_name:
+                    self.language_model_name
                 ,
-                identify_language: self.identify_language
+                identify_language:
+                    self.identify_language
                     .unwrap_or_default()
                 ,
-                language_options: self.language_options
+                language_options:
+                    self.language_options
                 ,
-                preferred_language: self.preferred_language
+                preferred_language:
+                    self.preferred_language
                 ,
-                vocabulary_names: self.vocabulary_names
+                vocabulary_names:
+                    self.vocabulary_names
                 ,
-                vocabulary_filter_names: self.vocabulary_filter_names
+                vocabulary_filter_names:
+                    self.vocabulary_filter_names
                 ,
-                enable_partial_results_stabilization: self.enable_partial_results_stabilization
+                enable_partial_results_stabilization:
+                    self.enable_partial_results_stabilization
                     .unwrap_or_default()
                 ,
-                partial_results_stability: self.partial_results_stability
+                partial_results_stability:
+                    self.partial_results_stability
                 ,
-                content_identification_type: self.content_identification_type
+                content_identification_type:
+                    self.content_identification_type
                 ,
-                content_redaction_type: self.content_redaction_type
+                content_redaction_type:
+                    self.content_redaction_type
                 ,
-                pii_entity_types: self.pii_entity_types
+                pii_entity_types:
+                    self.pii_entity_types
                 ,
                 _request_id: self._request_id,
             }

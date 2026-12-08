@@ -86,6 +86,7 @@ impl UpdateRelayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_relay::UpdateRelay::orchestrate(&runtime_plugins, input).await
     }
 

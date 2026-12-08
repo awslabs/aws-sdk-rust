@@ -87,6 +87,7 @@ impl UpdateTerminationProtectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_termination_protection::UpdateTerminationProtection::orchestrate(&runtime_plugins, input).await
     }
 

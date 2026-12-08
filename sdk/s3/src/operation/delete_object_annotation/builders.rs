@@ -99,6 +99,7 @@ impl DeleteObjectAnnotationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_object_annotation::DeleteObjectAnnotation::orchestrate(&runtime_plugins, input).await
     }
 

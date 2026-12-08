@@ -86,6 +86,7 @@ impl DisableMacieFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_macie::DisableMacie::orchestrate(&runtime_plugins, input).await
     }
 

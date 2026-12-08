@@ -88,6 +88,7 @@ impl GetAccessTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_access_token::GetAccessToken::orchestrate(&runtime_plugins, input).await
     }
 

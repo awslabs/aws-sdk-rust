@@ -86,6 +86,7 @@ impl UpdateReportDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_report_definition::UpdateReportDefinition::orchestrate(&runtime_plugins, input).await
     }
 

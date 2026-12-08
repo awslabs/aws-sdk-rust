@@ -89,6 +89,7 @@ impl ListCentralizationRulesForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_centralization_rules_for_organization::ListCentralizationRulesForOrganization::orchestrate(&runtime_plugins, input)
             .await
     }

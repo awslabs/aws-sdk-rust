@@ -100,6 +100,7 @@ impl CreateInvestigationGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_investigation_group::CreateInvestigationGroup::orchestrate(&runtime_plugins, input).await
     }
 

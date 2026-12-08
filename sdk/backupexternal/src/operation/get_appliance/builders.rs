@@ -86,6 +86,7 @@ impl GetApplianceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_appliance::GetAppliance::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl AcceptAdministratorInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_administrator_invitation::AcceptAdministratorInvitation::orchestrate(&runtime_plugins, input).await
     }
 

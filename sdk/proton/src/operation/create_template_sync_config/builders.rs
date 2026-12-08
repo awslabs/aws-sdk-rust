@@ -88,6 +88,7 @@ impl CreateTemplateSyncConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_template_sync_config::CreateTemplateSyncConfig::orchestrate(&runtime_plugins, input).await
     }
 

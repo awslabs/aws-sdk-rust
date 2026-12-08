@@ -86,6 +86,7 @@ impl GetReplicationSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_replication_set::GetReplicationSet::orchestrate(&runtime_plugins, input).await
     }
 

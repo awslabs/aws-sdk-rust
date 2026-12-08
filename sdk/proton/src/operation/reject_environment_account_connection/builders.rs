@@ -90,6 +90,7 @@ impl RejectEnvironmentAccountConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_environment_account_connection::RejectEnvironmentAccountConnection::orchestrate(&runtime_plugins, input).await
     }
 

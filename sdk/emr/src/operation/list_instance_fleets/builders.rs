@@ -88,6 +88,7 @@ impl ListInstanceFleetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_instance_fleets::ListInstanceFleets::orchestrate(&runtime_plugins, input).await
     }
 

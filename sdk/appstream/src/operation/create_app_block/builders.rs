@@ -88,6 +88,7 @@ impl CreateAppBlockFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_app_block::CreateAppBlock::orchestrate(&runtime_plugins, input).await
     }
 

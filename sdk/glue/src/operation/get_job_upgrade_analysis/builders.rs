@@ -86,6 +86,7 @@ impl GetJobUpgradeAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_job_upgrade_analysis::GetJobUpgradeAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

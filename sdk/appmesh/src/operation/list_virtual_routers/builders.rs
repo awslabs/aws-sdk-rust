@@ -86,6 +86,7 @@ impl ListVirtualRoutersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_virtual_routers::ListVirtualRouters::orchestrate(&runtime_plugins, input).await
     }
 

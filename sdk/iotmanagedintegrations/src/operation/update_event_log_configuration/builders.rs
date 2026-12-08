@@ -86,6 +86,7 @@ impl UpdateEventLogConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_event_log_configuration::UpdateEventLogConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

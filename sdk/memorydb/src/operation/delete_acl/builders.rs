@@ -80,6 +80,7 @@ impl DeleteACLFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_acl::DeleteACL::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateAvailabilityOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_availability_options::UpdateAvailabilityOptions::orchestrate(&runtime_plugins, input).await
     }
 

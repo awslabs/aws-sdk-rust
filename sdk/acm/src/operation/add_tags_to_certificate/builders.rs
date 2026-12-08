@@ -90,6 +90,7 @@ impl AddTagsToCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_tags_to_certificate::AddTagsToCertificate::orchestrate(&runtime_plugins, input).await
     }
 

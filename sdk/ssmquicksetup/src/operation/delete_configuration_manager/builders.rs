@@ -86,6 +86,7 @@ impl DeleteConfigurationManagerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configuration_manager::DeleteConfigurationManager::orchestrate(&runtime_plugins, input).await
     }
 

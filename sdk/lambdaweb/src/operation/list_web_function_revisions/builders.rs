@@ -86,6 +86,7 @@ impl ListWebFunctionRevisionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_web_function_revisions::ListWebFunctionRevisions::orchestrate(&runtime_plugins, input).await
     }
 

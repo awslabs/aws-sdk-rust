@@ -91,6 +91,7 @@ impl ListAssessmentControlInsightsByControlDomainFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::list_assessment_control_insights_by_control_domain::ListAssessmentControlInsightsByControlDomain::orchestrate(
             &runtime_plugins,
             input,

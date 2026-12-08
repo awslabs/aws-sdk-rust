@@ -86,6 +86,7 @@ impl ListResourcesInProtectionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resources_in_protection_group::ListResourcesInProtectionGroup::orchestrate(&runtime_plugins, input).await
     }
 

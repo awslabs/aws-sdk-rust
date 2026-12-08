@@ -86,6 +86,7 @@ impl GetPartitionIndexesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_partition_indexes::GetPartitionIndexes::orchestrate(&runtime_plugins, input).await
     }
 

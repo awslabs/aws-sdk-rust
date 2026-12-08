@@ -86,6 +86,7 @@ impl ListWorkloadDeploymentPatternsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workload_deployment_patterns::ListWorkloadDeploymentPatterns::orchestrate(&runtime_plugins, input).await
     }
 

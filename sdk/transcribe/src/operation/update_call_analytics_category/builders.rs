@@ -87,6 +87,7 @@ impl UpdateCallAnalyticsCategoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_call_analytics_category::UpdateCallAnalyticsCategory::orchestrate(&runtime_plugins, input).await
     }
 

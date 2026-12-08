@@ -88,6 +88,7 @@ impl CancelUpdateStackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_update_stack::CancelUpdateStack::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchDetectSentimentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_detect_sentiment::BatchDetectSentiment::orchestrate(&runtime_plugins, input).await
     }
 

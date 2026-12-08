@@ -87,6 +87,7 @@ impl ListCustomDetectionRuleAssociationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_custom_detection_rule_associations::ListCustomDetectionRuleAssociations::orchestrate(&runtime_plugins, input).await
     }
 

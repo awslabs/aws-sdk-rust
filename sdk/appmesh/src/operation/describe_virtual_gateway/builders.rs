@@ -86,6 +86,7 @@ impl DescribeVirtualGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_virtual_gateway::DescribeVirtualGateway::orchestrate(&runtime_plugins, input).await
     }
 

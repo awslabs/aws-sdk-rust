@@ -86,6 +86,7 @@ impl DeleteNatGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_nat_gateway::DeleteNatGateway::orchestrate(&runtime_plugins, input).await
     }
 

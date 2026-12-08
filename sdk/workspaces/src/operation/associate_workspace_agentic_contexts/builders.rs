@@ -86,6 +86,7 @@ impl AssociateWorkspaceAgenticContextsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_workspace_agentic_contexts::AssociateWorkspaceAgenticContexts::orchestrate(&runtime_plugins, input).await
     }
 

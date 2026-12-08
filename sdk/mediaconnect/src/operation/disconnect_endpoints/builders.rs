@@ -86,6 +86,7 @@ impl DisconnectEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disconnect_endpoints::DisconnectEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

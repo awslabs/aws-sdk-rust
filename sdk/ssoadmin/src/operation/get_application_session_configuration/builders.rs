@@ -87,6 +87,7 @@ impl GetApplicationSessionConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_application_session_configuration::GetApplicationSessionConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

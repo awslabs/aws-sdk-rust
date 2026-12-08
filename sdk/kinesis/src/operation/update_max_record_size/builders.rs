@@ -86,6 +86,7 @@ impl UpdateMaxRecordSizeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_max_record_size::UpdateMaxRecordSize::orchestrate(&runtime_plugins, input).await
     }
 

@@ -140,8 +140,10 @@ impl InvocationId {
     /// # Panics
     /// This constructor will panic if the given invocation ID is not a valid HTTP header value.
     pub fn new(invocation_id: String) -> Self {
+        // Not `HeaderValue::try_from(String)`, which rejects non-ASCII characters since `http`
+        // 1.6.0. Converting the bytes accepts the same values as earlier `http` versions.
         Self(
-            HeaderValue::try_from(invocation_id)
+            HeaderValue::from_maybe_shared(bytes::Bytes::from(invocation_id))
                 .expect("invocation ID must be a valid HTTP header value"),
         )
     }
@@ -254,6 +256,20 @@ mod tests {
         assert_eq!(expected.0, header, "the invocation ID in the config bag must match the invocation ID in the request header");
         // UUID should include 32 chars and 4 dashes
         assert_eq!(header.len(), 36);
+    }
+
+    #[test]
+    fn non_ascii_invocation_id() {
+        assert_eq!(
+            "café".as_bytes(),
+            InvocationId::new("café".into()).0.as_bytes()
+        );
+    }
+
+    #[test]
+    #[should_panic(expected = "invocation ID must be a valid HTTP header value")]
+    fn invocation_id_with_control_characters_panics() {
+        InvocationId::new("a\nb".into());
     }
 
     #[cfg(feature = "test-util")]

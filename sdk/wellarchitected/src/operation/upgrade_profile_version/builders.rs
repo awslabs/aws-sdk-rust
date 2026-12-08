@@ -86,6 +86,7 @@ impl UpgradeProfileVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::upgrade_profile_version::UpgradeProfileVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeTopicRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_topic_refresh::DescribeTopicRefresh::orchestrate(&runtime_plugins, input).await
     }
 

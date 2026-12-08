@@ -86,6 +86,7 @@ impl ListScheduleGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_schedule_groups::ListScheduleGroups::orchestrate(&runtime_plugins, input).await
     }
 

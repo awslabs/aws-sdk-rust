@@ -86,6 +86,7 @@ impl DeleteTypedLinkFacetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_typed_link_facet::DeleteTypedLinkFacet::orchestrate(&runtime_plugins, input).await
     }
 

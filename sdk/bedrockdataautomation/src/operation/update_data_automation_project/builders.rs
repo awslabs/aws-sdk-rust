@@ -86,6 +86,7 @@ impl UpdateDataAutomationProjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_automation_project::UpdateDataAutomationProject::orchestrate(&runtime_plugins, input).await
     }
 

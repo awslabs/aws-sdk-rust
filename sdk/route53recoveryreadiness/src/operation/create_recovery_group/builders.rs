@@ -86,6 +86,7 @@ impl CreateRecoveryGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_recovery_group::CreateRecoveryGroup::orchestrate(&runtime_plugins, input).await
     }
 

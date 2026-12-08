@@ -90,6 +90,7 @@ impl RebootCacheClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_cache_cluster::RebootCacheCluster::orchestrate(&runtime_plugins, input).await
     }
 

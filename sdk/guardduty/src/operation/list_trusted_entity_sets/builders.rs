@@ -86,6 +86,7 @@ impl ListTrustedEntitySetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_trusted_entity_sets::ListTrustedEntitySets::orchestrate(&runtime_plugins, input).await
     }
 

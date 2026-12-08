@@ -86,6 +86,7 @@ impl GetUserDefinedFunctionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_user_defined_functions::GetUserDefinedFunctions::orchestrate(&runtime_plugins, input).await
     }
 

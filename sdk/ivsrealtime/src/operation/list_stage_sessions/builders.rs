@@ -86,6 +86,7 @@ impl ListStageSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stage_sessions::ListStageSessions::orchestrate(&runtime_plugins, input).await
     }
 

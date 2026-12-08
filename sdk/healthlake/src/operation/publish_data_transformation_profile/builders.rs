@@ -86,6 +86,7 @@ impl PublishDataTransformationProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_data_transformation_profile::PublishDataTransformationProfile::orchestrate(&runtime_plugins, input).await
     }
 

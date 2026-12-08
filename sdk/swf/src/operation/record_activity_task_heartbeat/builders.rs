@@ -105,6 +105,7 @@ impl RecordActivityTaskHeartbeatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::record_activity_task_heartbeat::RecordActivityTaskHeartbeat::orchestrate(&runtime_plugins, input).await
     }
 

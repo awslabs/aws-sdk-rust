@@ -87,6 +87,7 @@ impl GetDomainReplicaDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_replica_definition::GetDomainReplicaDefinition::orchestrate(&runtime_plugins, input).await
     }
 

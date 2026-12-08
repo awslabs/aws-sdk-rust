@@ -86,6 +86,7 @@ impl ContinueDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::continue_deployment::ContinueDeployment::orchestrate(&runtime_plugins, input).await
     }
 

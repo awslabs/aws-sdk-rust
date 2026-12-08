@@ -86,6 +86,7 @@ impl PreviewPrivacyImpactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::preview_privacy_impact::PreviewPrivacyImpact::orchestrate(&runtime_plugins, input).await
     }
 

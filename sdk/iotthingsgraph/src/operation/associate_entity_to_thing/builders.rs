@@ -88,6 +88,7 @@ impl AssociateEntityToThingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_entity_to_thing::AssociateEntityToThing::orchestrate(&runtime_plugins, input).await
     }
 

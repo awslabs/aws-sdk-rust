@@ -88,6 +88,7 @@ impl CreateResourcePolicyStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_resource_policy_statement::CreateResourcePolicyStatement::orchestrate(&runtime_plugins, input).await
     }
 

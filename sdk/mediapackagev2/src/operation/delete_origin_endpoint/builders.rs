@@ -86,6 +86,7 @@ impl DeleteOriginEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_origin_endpoint::DeleteOriginEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

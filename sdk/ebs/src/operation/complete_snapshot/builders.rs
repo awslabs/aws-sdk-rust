@@ -88,6 +88,7 @@ impl CompleteSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_snapshot::CompleteSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

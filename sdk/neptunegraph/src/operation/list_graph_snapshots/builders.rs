@@ -86,6 +86,7 @@ impl ListGraphSnapshotsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_graph_snapshots::ListGraphSnapshots::orchestrate(&runtime_plugins, input).await
     }
 

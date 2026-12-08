@@ -86,6 +86,7 @@ impl UpdateAcceleratorAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_accelerator_attributes::UpdateAcceleratorAttributes::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartLifecyclePolicyPreviewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_lifecycle_policy_preview::StartLifecyclePolicyPreview::orchestrate(&runtime_plugins, input).await
     }
 

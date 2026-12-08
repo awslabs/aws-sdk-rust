@@ -87,6 +87,7 @@ impl DescribeThingRegistrationTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_thing_registration_task::DescribeThingRegistrationTask::orchestrate(&runtime_plugins, input).await
     }
 

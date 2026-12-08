@@ -86,6 +86,7 @@ impl GetKMSEncryptionKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_kms_encryption_key::GetKMSEncryptionKey::orchestrate(&runtime_plugins, input).await
     }
 

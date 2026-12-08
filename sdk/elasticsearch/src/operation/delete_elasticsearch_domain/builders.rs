@@ -86,6 +86,7 @@ impl DeleteElasticsearchDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_elasticsearch_domain::DeleteElasticsearchDomain::orchestrate(&runtime_plugins, input).await
     }
 

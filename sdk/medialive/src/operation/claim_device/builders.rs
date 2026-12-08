@@ -86,6 +86,7 @@ impl ClaimDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::claim_device::ClaimDevice::orchestrate(&runtime_plugins, input).await
     }
 

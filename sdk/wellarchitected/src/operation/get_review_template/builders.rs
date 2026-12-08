@@ -86,6 +86,7 @@ impl GetReviewTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_review_template::GetReviewTemplate::orchestrate(&runtime_plugins, input).await
     }
 

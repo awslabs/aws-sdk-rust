@@ -86,6 +86,7 @@ impl StartDependencyInsightsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_dependency_insights::StartDependencyInsights::orchestrate(&runtime_plugins, input).await
     }
 

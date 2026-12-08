@@ -86,6 +86,7 @@ impl DeleteSinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_sink::DeleteSink::orchestrate(&runtime_plugins, input).await
     }
 

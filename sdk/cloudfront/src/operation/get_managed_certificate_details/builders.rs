@@ -86,6 +86,7 @@ impl GetManagedCertificateDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_managed_certificate_details::GetManagedCertificateDetails::orchestrate(&runtime_plugins, input).await
     }
 

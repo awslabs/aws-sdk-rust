@@ -86,6 +86,7 @@ impl UpdateSoftwareSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_software_set::UpdateSoftwareSet::orchestrate(&runtime_plugins, input).await
     }
 

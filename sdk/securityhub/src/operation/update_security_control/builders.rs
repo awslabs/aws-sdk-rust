@@ -86,6 +86,7 @@ impl UpdateSecurityControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_security_control::UpdateSecurityControl::orchestrate(&runtime_plugins, input).await
     }
 

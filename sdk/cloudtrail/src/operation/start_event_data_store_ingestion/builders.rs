@@ -89,6 +89,7 @@ impl StartEventDataStoreIngestionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_event_data_store_ingestion::StartEventDataStoreIngestion::orchestrate(&runtime_plugins, input).await
     }
 

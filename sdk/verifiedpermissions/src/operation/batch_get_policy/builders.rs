@@ -88,6 +88,7 @@ impl BatchGetPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_policy::BatchGetPolicy::orchestrate(&runtime_plugins, input).await
     }
 

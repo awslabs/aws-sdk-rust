@@ -113,7 +113,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         if let Some(ref val) = self.description {
             ser.write_string(&CREATEFLOWINPUT_MEMBER_DESCRIPTION, val)?;
         }
-        if let Some(ref val) = self.flow_definition {
+        if let Some(val) = self.flow_definition_v2() {
+            ser.write_document_v2(&CREATEFLOWINPUT_MEMBER_FLOW_DEFINITION, val)?;
+        } else if let Some(ref val) = self.flow_definition {
             ser.write_document(&CREATEFLOWINPUT_MEMBER_FLOW_DEFINITION, val)?;
         }
         if let Some(ref val) = self.permissions {
@@ -172,7 +174,7 @@ impl crate::operation::create_flow::builders::CreateFlowInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.flow_definition = Some(deser.read_document(member)?);
+                        self.flow_definition_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(4) => {

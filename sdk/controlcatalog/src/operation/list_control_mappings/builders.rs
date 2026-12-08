@@ -86,6 +86,7 @@ impl ListControlMappingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_control_mappings::ListControlMappings::orchestrate(&runtime_plugins, input).await
     }
 

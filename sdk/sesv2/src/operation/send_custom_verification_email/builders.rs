@@ -88,6 +88,7 @@ impl SendCustomVerificationEmailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_custom_verification_email::SendCustomVerificationEmail::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopSourceNetworkReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_source_network_replication::StopSourceNetworkReplication::orchestrate(&runtime_plugins, input).await
     }
 

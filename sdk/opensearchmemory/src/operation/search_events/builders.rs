@@ -89,6 +89,7 @@ impl SearchEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_events::SearchEvents::orchestrate(&runtime_plugins, input).await
     }
 
@@ -181,6 +182,29 @@ impl SearchEventsFluentBuilder {
     pub fn get_query(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_query()
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `query` or [`set_query`](Self::set_query).
+    /// When it is set, the built value's `query` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn query_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.query_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query`.
+    ///
+    /// Clearing it with `None` lets a value set with `query` or [`set_query`](Self::set_query) take effect again.
+    pub fn set_query_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_query_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query`, if one was set.
+    pub fn get_query_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_query_v2()
+    }
     /// <p>The sort order (see <code>SearchSort</code>). Omit to return the most relevant events first.</p>
     pub fn sort(mut self, input: ::aws_smithy_types::Document) -> Self {
         self.inner = self.inner.sort(input);
@@ -194,6 +218,27 @@ impl SearchEventsFluentBuilder {
     /// <p>The sort order (see <code>SearchSort</code>). Omit to return the most relevant events first.</p>
     pub fn get_sort(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_sort()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sort`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `sort` or [`set_sort`](Self::set_sort).
+    /// When it is set, the built value's `sort` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn sort_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.sort_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sort`.
+    ///
+    /// Clearing it with `None` lets a value set with `sort` or [`set_sort`](Self::set_sort) take effect again.
+    pub fn set_sort_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_sort_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sort`, if one was set.
+    pub fn get_sort_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_sort_v2()
     }
     /// <p>The maximum number of events to return, from 1 to 100. The default is 20.</p>
     pub fn max_results(mut self, input: i32) -> Self {

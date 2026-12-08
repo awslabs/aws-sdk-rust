@@ -87,6 +87,7 @@ impl SetResourceAccessForBucketFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_resource_access_for_bucket::SetResourceAccessForBucket::orchestrate(&runtime_plugins, input).await
     }
 

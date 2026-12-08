@@ -52,19 +52,3 @@ pub(crate) fn service_quota_exceeded_exception_correct_errors(
     }
     builder
 }
-
-pub(crate) fn resource_summary_correct_errors(
-    mut builder: crate::types::builders::ResourceSummaryBuilder,
-) -> crate::types::builders::ResourceSummaryBuilder {
-    if builder.resource_type.is_none() {
-        builder.resource_type = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn task_summary_correct_errors(mut builder: crate::types::builders::TaskSummaryBuilder) -> crate::types::builders::TaskSummaryBuilder {
-    if builder.task_id.is_none() {
-        builder.task_id = Some(Default::default())
-    }
-    builder
-}

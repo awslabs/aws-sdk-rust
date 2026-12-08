@@ -86,6 +86,7 @@ impl UpdateRebalancingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rebalancing::UpdateRebalancing::orchestrate(&runtime_plugins, input).await
     }
 

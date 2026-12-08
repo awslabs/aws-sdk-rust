@@ -86,6 +86,7 @@ impl ListAppInputSourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_app_input_sources::ListAppInputSources::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl StartServerlessDataRetentionBotDeviceFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::start_serverless_data_retention_bot_device::StartServerlessDataRetentionBotDevice::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -86,6 +86,7 @@ impl BatchRevokeSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_revoke_sessions::BatchRevokeSessions::orchestrate(&runtime_plugins, input).await
     }
 

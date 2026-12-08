@@ -86,6 +86,7 @@ impl UpdateDataLakeNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_lake_namespace::UpdateDataLakeNamespace::orchestrate(&runtime_plugins, input).await
     }
 

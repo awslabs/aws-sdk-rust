@@ -93,6 +93,7 @@ impl UpdateConnectionAliasPermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_connection_alias_permission::UpdateConnectionAliasPermission::orchestrate(&runtime_plugins, input).await
     }
 

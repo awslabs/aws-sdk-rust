@@ -86,6 +86,7 @@ impl ShrinkAutonomousDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::shrink_autonomous_database::ShrinkAutonomousDatabase::orchestrate(&runtime_plugins, input).await
     }
 

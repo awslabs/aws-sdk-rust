@@ -88,6 +88,7 @@ impl RemoveThingFromThingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_thing_from_thing_group::RemoveThingFromThingGroup::orchestrate(&runtime_plugins, input).await
     }
 

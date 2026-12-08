@@ -86,6 +86,7 @@ impl ListIntermediateTablesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_intermediate_tables::ListIntermediateTables::orchestrate(&runtime_plugins, input).await
     }
 

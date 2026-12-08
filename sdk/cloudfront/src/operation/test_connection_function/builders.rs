@@ -86,6 +86,7 @@ impl TestConnectionFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_connection_function::TestConnectionFunction::orchestrate(&runtime_plugins, input).await
     }
 

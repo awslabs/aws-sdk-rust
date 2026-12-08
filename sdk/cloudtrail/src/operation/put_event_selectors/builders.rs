@@ -115,6 +115,7 @@ impl PutEventSelectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_event_selectors::PutEventSelectors::orchestrate(&runtime_plugins, input).await
     }
 

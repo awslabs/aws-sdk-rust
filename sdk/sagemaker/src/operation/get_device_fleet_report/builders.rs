@@ -86,6 +86,7 @@ impl GetDeviceFleetReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_device_fleet_report::GetDeviceFleetReport::orchestrate(&runtime_plugins, input).await
     }
 

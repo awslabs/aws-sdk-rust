@@ -86,6 +86,7 @@ impl ListSSERegionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sse_regions::ListSSERegions::orchestrate(&runtime_plugins, input).await
     }
 

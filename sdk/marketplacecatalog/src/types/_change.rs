@@ -2,7 +2,7 @@
 
 /// <p>An object that contains the <code>ChangeType</code>, <code>Details</code>, and <code>Entity</code>.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct Change {
     /// <p>Change types are single string values that describe your intention for the change. Each change type is unique for each <code>EntityType</code> provided in the change's scope. For more information about change types available for single-AMI products, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/ami-products.html#working-with-single-AMI-products">Working with single-AMI products</a>. Also, for more information about change types available for container-based products, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/container-products.html#working-with-container-products">Working with container products</a>.</p>
     pub change_type: ::std::string::String,
@@ -17,6 +17,7 @@ pub struct Change {
     pub details_document: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Optional name for the change.</p>
     pub change_name: ::std::option::Option<::std::string::String>,
+    details_document_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl Change {
     /// <p>Change types are single string values that describe your intention for the change. Each change type is unique for each <code>EntityType</code> provided in the change's scope. For more information about change types available for single-AMI products, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/ami-products.html#working-with-single-AMI-products">Working with single-AMI products</a>. Also, for more information about change types available for container-based products, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/container-products.html#working-with-container-products">Working with container products</a>.</p>
@@ -48,6 +49,34 @@ impl Change {
         self.change_name.as_deref()
     }
 }
+impl ::std::fmt::Debug for Change {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("Change");
+        formatter.field("change_type", &self.change_type);
+        formatter.field("entity", &self.entity);
+        formatter.field("entity_tags", &self.entity_tags);
+        formatter.field("details", &self.details);
+        formatter.field("details_document", &self.details_document);
+        formatter.field("change_name", &self.change_name);
+        formatter.finish()
+    }
+}
+impl Change {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `details_document`, unless `details_document` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `details_document` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `details_document` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `details_document`.
+    pub fn details_document_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.details_document_v2.0.as_ref(), self.details_document.as_ref())
+    }
+}
 impl Change {
     /// Creates a new builder-style object to manufacture [`Change`](crate::types::Change).
     pub fn builder() -> crate::types::builders::ChangeBuilder {
@@ -56,7 +85,7 @@ impl Change {
 }
 
 /// A builder for [`Change`](crate::types::Change).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ChangeBuilder {
     pub(crate) change_type: ::std::option::Option<::std::string::String>,
@@ -65,6 +94,7 @@ pub struct ChangeBuilder {
     pub(crate) details: ::std::option::Option<::std::string::String>,
     pub(crate) details_document: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) change_name: ::std::option::Option<::std::string::String>,
+    pub(crate) details_document_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ChangeBuilder {
     /// <p>Change types are single string values that describe your intention for the change. Each change type is unique for each <code>EntityType</code> provided in the change's scope. For more information about change types available for single-AMI products, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/ami-products.html#working-with-single-AMI-products">Working with single-AMI products</a>. Also, for more information about change types available for container-based products, see <a href="https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/container-products.html#working-with-container-products">Working with container products</a>.</p>
@@ -162,6 +192,27 @@ impl ChangeBuilder {
     pub fn get_change_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.change_name
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `details_document`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `details_document` or [`set_details_document`](Self::set_details_document).
+    /// When it is set, the built value's `details_document` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn details_document_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.details_document_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `details_document`.
+    ///
+    /// Clearing it with `None` lets a value set with `details_document` or [`set_details_document`](Self::set_details_document) take effect again.
+    pub fn set_details_document_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.details_document_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `details_document`, if one was set.
+    pub fn get_details_document_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.details_document_v2
+    }
     /// Consumes the builder and constructs a [`Change`](crate::types::Change).
     /// This method will fail if any of the following fields are not set:
     /// - [`change_type`](crate::types::builders::ChangeBuilder::change_type)
@@ -176,8 +227,21 @@ impl ChangeBuilder {
             entity: self.entity,
             entity_tags: self.entity_tags,
             details: self.details,
-            details_document: self.details_document,
+            details_document: crate::document_v2_slot::public_value(self.details_document_v2.as_ref(), self.details_document),
             change_name: self.change_name,
+            details_document_v2: crate::document_v2_slot::DocumentV2Slot(self.details_document_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for ChangeBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ChangeBuilder");
+        formatter.field("change_type", &self.change_type);
+        formatter.field("entity", &self.entity);
+        formatter.field("entity_tags", &self.entity_tags);
+        formatter.field("details", &self.details);
+        formatter.field("details_document", &self.details_document);
+        formatter.field("change_name", &self.change_name);
+        formatter.finish()
     }
 }

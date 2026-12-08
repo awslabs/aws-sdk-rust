@@ -86,6 +86,7 @@ impl GetRecoveryPointRestoreMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_recovery_point_restore_metadata::GetRecoveryPointRestoreMetadata::orchestrate(&runtime_plugins, input).await
     }
 

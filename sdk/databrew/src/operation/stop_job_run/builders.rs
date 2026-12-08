@@ -86,6 +86,7 @@ impl StopJobRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_job_run::StopJobRun::orchestrate(&runtime_plugins, input).await
     }
 

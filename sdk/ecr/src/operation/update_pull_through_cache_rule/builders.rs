@@ -86,6 +86,7 @@ impl UpdatePullThroughCacheRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_pull_through_cache_rule::UpdatePullThroughCacheRule::orchestrate(&runtime_plugins, input).await
     }
 

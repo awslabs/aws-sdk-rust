@@ -86,6 +86,7 @@ impl DescribeThemeForStackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_theme_for_stack::DescribeThemeForStack::orchestrate(&runtime_plugins, input).await
     }
 

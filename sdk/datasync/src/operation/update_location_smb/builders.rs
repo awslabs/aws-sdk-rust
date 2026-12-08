@@ -87,6 +87,7 @@ impl UpdateLocationSmbFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_location_smb::UpdateLocationSmb::orchestrate(&runtime_plugins, input).await
     }
 

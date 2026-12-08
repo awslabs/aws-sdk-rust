@@ -91,6 +91,7 @@ impl UpdateAutoshiftObserverNotificationStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_autoshift_observer_notification_status::UpdateAutoshiftObserverNotificationStatus::orchestrate(
             &runtime_plugins,
             input,

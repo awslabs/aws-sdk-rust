@@ -83,6 +83,7 @@ impl ListQAppsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_q_apps::ListQApps::orchestrate(&runtime_plugins, input).await
     }
 

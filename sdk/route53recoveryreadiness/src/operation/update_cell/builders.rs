@@ -86,6 +86,7 @@ impl UpdateCellFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cell::UpdateCell::orchestrate(&runtime_plugins, input).await
     }
 

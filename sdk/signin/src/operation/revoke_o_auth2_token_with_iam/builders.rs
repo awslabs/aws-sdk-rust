@@ -86,6 +86,7 @@ impl RevokeOAuth2TokenWithIAMFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_o_auth2_token_with_iam::RevokeOAuth2TokenWithIAM::orchestrate(&runtime_plugins, input).await
     }
 

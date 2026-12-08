@@ -95,276 +95,366 @@ impl PutFile {
 pub(crate) mod error_registry {
     pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry::TypeRegistry> = ::std::sync::LazyLock::new(|| {
         ::aws_smithy_schema::registry::TypeRegistry::builder()
-                            .insert_error_shape(
-                        crate::types::error::BranchDoesNotExistException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            .insert(
+                    crate::types::error::BranchDoesNotExistException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::BranchDoesNotExistException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::BranchDoesNotExistException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::BranchDoesNotExistException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::BranchNameIsTagNameException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::BranchDoesNotExistException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::BranchDoesNotExistException>(),
+                )
+.insert(
+                    crate::types::error::BranchNameIsTagNameException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::BranchNameIsTagNameException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::BranchNameIsTagNameException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::BranchNameIsTagNameException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::BranchNameRequiredException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::BranchNameIsTagNameException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::BranchNameIsTagNameException>(),
+                )
+.insert(
+                    crate::types::error::BranchNameRequiredException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::BranchNameRequiredException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::BranchNameRequiredException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::BranchNameRequiredException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::CommitMessageLengthExceededException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::BranchNameRequiredException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::BranchNameRequiredException>(),
+                )
+.insert(
+                    crate::types::error::CommitMessageLengthExceededException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::CommitMessageLengthExceededException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::CommitMessageLengthExceededException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::CommitMessageLengthExceededException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::DirectoryNameConflictsWithFileNameException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::CommitMessageLengthExceededException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::CommitMessageLengthExceededException>(),
+                )
+.insert(
+                    crate::types::error::DirectoryNameConflictsWithFileNameException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::DirectoryNameConflictsWithFileNameException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::DirectoryNameConflictsWithFileNameException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DirectoryNameConflictsWithFileNameException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::EncryptionIntegrityChecksFailedException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::DirectoryNameConflictsWithFileNameException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::DirectoryNameConflictsWithFileNameException>(),
+                )
+.insert(
+                    crate::types::error::EncryptionIntegrityChecksFailedException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::EncryptionIntegrityChecksFailedException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::EncryptionIntegrityChecksFailedException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionIntegrityChecksFailedException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::EncryptionKeyAccessDeniedException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionIntegrityChecksFailedException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::EncryptionIntegrityChecksFailedException>(),
+                )
+.insert(
+                    crate::types::error::EncryptionKeyAccessDeniedException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::EncryptionKeyAccessDeniedException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::EncryptionKeyAccessDeniedException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionKeyAccessDeniedException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::EncryptionKeyDisabledException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionKeyAccessDeniedException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::EncryptionKeyAccessDeniedException>(),
+                )
+.insert(
+                    crate::types::error::EncryptionKeyDisabledException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::EncryptionKeyDisabledException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::EncryptionKeyDisabledException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionKeyDisabledException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::EncryptionKeyNotFoundException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionKeyDisabledException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::EncryptionKeyDisabledException>(),
+                )
+.insert(
+                    crate::types::error::EncryptionKeyNotFoundException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::EncryptionKeyNotFoundException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::EncryptionKeyNotFoundException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionKeyNotFoundException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::EncryptionKeyUnavailableException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionKeyNotFoundException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::EncryptionKeyNotFoundException>(),
+                )
+.insert(
+                    crate::types::error::EncryptionKeyUnavailableException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::EncryptionKeyUnavailableException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::EncryptionKeyUnavailableException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionKeyUnavailableException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::FileContentRequiredException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::EncryptionKeyUnavailableException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::EncryptionKeyUnavailableException>(),
+                )
+.insert(
+                    crate::types::error::FileContentRequiredException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::FileContentRequiredException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::FileContentRequiredException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FileContentRequiredException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::FileContentSizeLimitExceededException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FileContentRequiredException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::FileContentRequiredException>(),
+                )
+.insert(
+                    crate::types::error::FileContentSizeLimitExceededException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::FileContentSizeLimitExceededException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::FileContentSizeLimitExceededException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FileContentSizeLimitExceededException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::FileNameConflictsWithDirectoryNameException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FileContentSizeLimitExceededException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::FileContentSizeLimitExceededException>(),
+                )
+.insert(
+                    crate::types::error::FileNameConflictsWithDirectoryNameException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::FileNameConflictsWithDirectoryNameException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::FileNameConflictsWithDirectoryNameException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FileNameConflictsWithDirectoryNameException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::FilePathConflictsWithSubmodulePathException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FileNameConflictsWithDirectoryNameException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::FileNameConflictsWithDirectoryNameException>(),
+                )
+.insert(
+                    crate::types::error::FilePathConflictsWithSubmodulePathException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::FilePathConflictsWithSubmodulePathException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::FilePathConflictsWithSubmodulePathException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FilePathConflictsWithSubmodulePathException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::FolderContentSizeLimitExceededException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FilePathConflictsWithSubmodulePathException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::FilePathConflictsWithSubmodulePathException>(),
+                )
+.insert(
+                    crate::types::error::FolderContentSizeLimitExceededException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::FolderContentSizeLimitExceededException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::FolderContentSizeLimitExceededException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FolderContentSizeLimitExceededException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::InvalidBranchNameException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::FolderContentSizeLimitExceededException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::FolderContentSizeLimitExceededException>(),
+                )
+.insert(
+                    crate::types::error::InvalidBranchNameException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidBranchNameException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidBranchNameException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidBranchNameException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::InvalidDeletionParameterException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidBranchNameException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidBranchNameException>(),
+                )
+.insert(
+                    crate::types::error::InvalidDeletionParameterException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidDeletionParameterException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidDeletionParameterException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidDeletionParameterException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::InvalidEmailException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidDeletionParameterException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidDeletionParameterException>(),
+                )
+.insert(
+                    crate::types::error::InvalidEmailException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidEmailException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidEmailException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidEmailException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::InvalidFileModeException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidEmailException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidEmailException>(),
+                )
+.insert(
+                    crate::types::error::InvalidFileModeException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidFileModeException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidFileModeException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidFileModeException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::InvalidParentCommitIdException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidFileModeException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidFileModeException>(),
+                )
+.insert(
+                    crate::types::error::InvalidParentCommitIdException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidParentCommitIdException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidParentCommitIdException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidParentCommitIdException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::InvalidPathException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidParentCommitIdException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidParentCommitIdException>(),
+                )
+.insert(
+                    crate::types::error::InvalidPathException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidPathException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidPathException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidPathException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::InvalidRepositoryNameException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidPathException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidPathException>(),
+                )
+.insert(
+                    crate::types::error::InvalidRepositoryNameException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InvalidRepositoryNameException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InvalidRepositoryNameException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidRepositoryNameException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::NameLengthExceededException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InvalidRepositoryNameException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InvalidRepositoryNameException>(),
+                )
+.insert(
+                    crate::types::error::NameLengthExceededException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::NameLengthExceededException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::NameLengthExceededException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::NameLengthExceededException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::ParentCommitDoesNotExistException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::NameLengthExceededException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::NameLengthExceededException>(),
+                )
+.insert(
+                    crate::types::error::ParentCommitDoesNotExistException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ParentCommitDoesNotExistException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ParentCommitDoesNotExistException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ParentCommitDoesNotExistException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::ParentCommitIdOutdatedException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ParentCommitDoesNotExistException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ParentCommitDoesNotExistException>(),
+                )
+.insert(
+                    crate::types::error::ParentCommitIdOutdatedException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ParentCommitIdOutdatedException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ParentCommitIdOutdatedException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ParentCommitIdOutdatedException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::ParentCommitIdRequiredException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ParentCommitIdOutdatedException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ParentCommitIdOutdatedException>(),
+                )
+.insert(
+                    crate::types::error::ParentCommitIdRequiredException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ParentCommitIdRequiredException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ParentCommitIdRequiredException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ParentCommitIdRequiredException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::PathRequiredException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ParentCommitIdRequiredException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ParentCommitIdRequiredException>(),
+                )
+.insert(
+                    crate::types::error::PathRequiredException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::PathRequiredException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::PathRequiredException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::PathRequiredException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::RepositoryDoesNotExistException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::PathRequiredException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::PathRequiredException>(),
+                )
+.insert(
+                    crate::types::error::RepositoryDoesNotExistException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::RepositoryDoesNotExistException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::RepositoryDoesNotExistException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::RepositoryDoesNotExistException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::RepositoryNameRequiredException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::RepositoryDoesNotExistException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::RepositoryDoesNotExistException>(),
+                )
+.insert(
+                    crate::types::error::RepositoryNameRequiredException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::RepositoryNameRequiredException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::RepositoryNameRequiredException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::RepositoryNameRequiredException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::SameFileContentException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::RepositoryNameRequiredException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::RepositoryNameRequiredException>(),
+                )
+.insert(
+                    crate::types::error::SameFileContentException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::SameFileContentException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::SameFileContentException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::SameFileContentException::deserialize(d)?))
-                        },
-                    )
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::SameFileContentException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::SameFileContentException>(),
+                )
                             .build()
     });
 }
@@ -531,15 +621,19 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for PutFileRe
                 .expect("a SharedClientProtocol is required");
             #[allow(unused_mut)]
             let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
-                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(crate::operation::put_file::PutFileError::unhandled(e)),
+                )
             })?;
             generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
             let generic = generic_builder.build();
             let error_code = match generic.code() {
                 ::std::option::Option::Some(code) => code,
                 ::std::option::Option::None => {
-                    return ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
-                        ::aws_smithy_runtime_api::box_error::BoxError::from(crate::operation::put_file::PutFileError::unhandled(generic)),
+                    return ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                        ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(crate::operation::put_file::PutFileError::unhandled(
+                            generic,
+                        )),
                     ))
                 }
             };
@@ -1103,12 +1197,7 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for PutFileRe
                         .deserialize_error_response(response, _cfg)
                         .ok()
                         .and_then(|mut deser| {
-                            ::aws_smithy_schema::registry::reify_error(
-                                crate::operation::put_file::error_registry::REGISTRY
-                                    .or(&crate::error_type_registry::REGISTRY),
-                                error_code,
-                                &mut *deser,
-                            )
+                            ::aws_smithy_schema::registry::reify_error(crate::operation::put_file::error_registry::REGISTRY.or(&crate::error_type_registry::REGISTRY), error_code, &mut *deser)
                         }) {
                         ::std::option::Option::Some(source) => <crate::operation::put_file::PutFileError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(source, ::std::option::Option::Some(generic)),
                         ::std::option::Option::None => crate::operation::put_file::PutFileError::generic(generic),

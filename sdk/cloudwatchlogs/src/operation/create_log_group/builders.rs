@@ -102,6 +102,7 @@ impl CreateLogGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_log_group::CreateLogGroup::orchestrate(&runtime_plugins, input).await
     }
 

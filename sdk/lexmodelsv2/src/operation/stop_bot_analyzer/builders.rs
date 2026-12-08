@@ -86,6 +86,7 @@ impl StopBotAnalyzerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_bot_analyzer::StopBotAnalyzer::orchestrate(&runtime_plugins, input).await
     }
 

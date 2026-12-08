@@ -86,6 +86,7 @@ impl UnquarantineRegisteredWorkloadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unquarantine_registered_workload::UnquarantineRegisteredWorkload::orchestrate(&runtime_plugins, input).await
     }
 

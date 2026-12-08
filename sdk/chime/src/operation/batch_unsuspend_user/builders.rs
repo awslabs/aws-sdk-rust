@@ -87,6 +87,7 @@ impl BatchUnsuspendUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_unsuspend_user::BatchUnsuspendUser::orchestrate(&runtime_plugins, input).await
     }
 

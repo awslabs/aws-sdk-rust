@@ -100,6 +100,7 @@ impl DeleteBucketCorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bucket_cors::DeleteBucketCors::orchestrate(&runtime_plugins, input).await
     }
 

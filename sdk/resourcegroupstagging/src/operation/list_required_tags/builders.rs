@@ -86,6 +86,7 @@ impl ListRequiredTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_required_tags::ListRequiredTags::orchestrate(&runtime_plugins, input).await
     }
 

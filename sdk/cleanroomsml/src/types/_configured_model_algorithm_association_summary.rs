@@ -214,39 +214,47 @@ impl ConfiguredModelAlgorithmAssociationSummaryBuilder {
     ) -> ::std::result::Result<crate::types::ConfiguredModelAlgorithmAssociationSummary, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::ConfiguredModelAlgorithmAssociationSummary {
-                create_time: self.create_time
+                create_time:
+                    self.create_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("create_time", "create_time was not specified but it is required when building ConfiguredModelAlgorithmAssociationSummary")
                     )?
                 ,
-                update_time: self.update_time
+                update_time:
+                    self.update_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("update_time", "update_time was not specified but it is required when building ConfiguredModelAlgorithmAssociationSummary")
                     )?
                 ,
-                configured_model_algorithm_association_arn: self.configured_model_algorithm_association_arn
+                configured_model_algorithm_association_arn:
+                    self.configured_model_algorithm_association_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_model_algorithm_association_arn", "configured_model_algorithm_association_arn was not specified but it is required when building ConfiguredModelAlgorithmAssociationSummary")
                     )?
                 ,
-                configured_model_algorithm_arn: self.configured_model_algorithm_arn
+                configured_model_algorithm_arn:
+                    self.configured_model_algorithm_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_model_algorithm_arn", "configured_model_algorithm_arn was not specified but it is required when building ConfiguredModelAlgorithmAssociationSummary")
                     )?
                 ,
-                name: self.name
+                name:
+                    self.name
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("name", "name was not specified but it is required when building ConfiguredModelAlgorithmAssociationSummary")
                     )?
                 ,
-                description: self.description
+                description:
+                    self.description
                 ,
-                membership_identifier: self.membership_identifier
+                membership_identifier:
+                    self.membership_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("membership_identifier", "membership_identifier was not specified but it is required when building ConfiguredModelAlgorithmAssociationSummary")
                     )?
                 ,
-                collaboration_identifier: self.collaboration_identifier
+                collaboration_identifier:
+                    self.collaboration_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_identifier", "collaboration_identifier was not specified but it is required when building ConfiguredModelAlgorithmAssociationSummary")
                     )?

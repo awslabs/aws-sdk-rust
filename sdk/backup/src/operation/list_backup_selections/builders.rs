@@ -86,6 +86,7 @@ impl ListBackupSelectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_backup_selections::ListBackupSelections::orchestrate(&runtime_plugins, input).await
     }
 

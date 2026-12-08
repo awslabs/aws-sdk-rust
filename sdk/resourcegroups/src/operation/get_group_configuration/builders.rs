@@ -92,6 +92,7 @@ impl GetGroupConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_group_configuration::GetGroupConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

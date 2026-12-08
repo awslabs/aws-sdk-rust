@@ -86,6 +86,7 @@ impl UpdateScopeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_scope::UpdateScope::orchestrate(&runtime_plugins, input).await
     }
 

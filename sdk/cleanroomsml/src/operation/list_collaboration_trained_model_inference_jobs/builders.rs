@@ -89,6 +89,7 @@ impl ListCollaborationTrainedModelInferenceJobsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_collaboration_trained_model_inference_jobs::ListCollaborationTrainedModelInferenceJobs::orchestrate(
             &runtime_plugins,
             input,

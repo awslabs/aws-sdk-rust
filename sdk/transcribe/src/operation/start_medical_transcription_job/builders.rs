@@ -105,6 +105,7 @@ impl StartMedicalTranscriptionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_medical_transcription_job::StartMedicalTranscriptionJob::orchestrate(&runtime_plugins, input).await
     }
 

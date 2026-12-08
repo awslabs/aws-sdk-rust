@@ -95,6 +95,7 @@ impl ShutdownGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::shutdown_gateway::ShutdownGateway::orchestrate(&runtime_plugins, input).await
     }
 

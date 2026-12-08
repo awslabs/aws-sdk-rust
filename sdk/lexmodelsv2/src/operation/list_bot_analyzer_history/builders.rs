@@ -87,6 +87,7 @@ impl ListBotAnalyzerHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bot_analyzer_history::ListBotAnalyzerHistory::orchestrate(&runtime_plugins, input).await
     }
 

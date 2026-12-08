@@ -88,6 +88,7 @@ impl ListDelegationRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_delegation_requests::ListDelegationRequests::orchestrate(&runtime_plugins, input).await
     }
 

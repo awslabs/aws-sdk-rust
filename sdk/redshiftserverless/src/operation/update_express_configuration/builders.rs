@@ -86,6 +86,7 @@ impl UpdateExpressConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_express_configuration::UpdateExpressConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

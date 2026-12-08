@@ -86,6 +86,7 @@ impl GetMinuteUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_minute_usage::GetMinuteUsage::orchestrate(&runtime_plugins, input).await
     }
 

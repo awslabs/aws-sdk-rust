@@ -80,6 +80,7 @@ impl GetSystemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_system::GetSystem::orchestrate(&runtime_plugins, input).await
     }
 

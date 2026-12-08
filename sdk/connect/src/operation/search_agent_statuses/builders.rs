@@ -86,6 +86,7 @@ impl SearchAgentStatusesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_agent_statuses::SearchAgentStatuses::orchestrate(&runtime_plugins, input).await
     }
 

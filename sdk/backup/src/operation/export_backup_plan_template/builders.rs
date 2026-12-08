@@ -86,6 +86,7 @@ impl ExportBackupPlanTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_backup_plan_template::ExportBackupPlanTemplate::orchestrate(&runtime_plugins, input).await
     }
 

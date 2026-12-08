@@ -86,6 +86,7 @@ impl DeleteVerifiedDestinationNumberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_verified_destination_number::DeleteVerifiedDestinationNumber::orchestrate(&runtime_plugins, input).await
     }
 

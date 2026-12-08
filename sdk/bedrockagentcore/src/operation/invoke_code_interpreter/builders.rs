@@ -95,6 +95,7 @@ impl InvokeCodeInterpreterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_code_interpreter::InvokeCodeInterpreter::orchestrate(&runtime_plugins, input).await
     }
 

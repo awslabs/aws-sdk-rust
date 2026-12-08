@@ -87,6 +87,7 @@ impl StopTrainingEntityRecognizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_training_entity_recognizer::StopTrainingEntityRecognizer::orchestrate(&runtime_plugins, input).await
     }
 

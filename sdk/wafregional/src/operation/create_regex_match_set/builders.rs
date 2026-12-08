@@ -102,6 +102,7 @@ impl CreateRegexMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_regex_match_set::CreateRegexMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

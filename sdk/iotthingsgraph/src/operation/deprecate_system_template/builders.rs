@@ -87,6 +87,7 @@ impl DeprecateSystemTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deprecate_system_template::DeprecateSystemTemplate::orchestrate(&runtime_plugins, input).await
     }
 

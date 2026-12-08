@@ -86,6 +86,7 @@ impl DescribeVocabularyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_vocabulary::DescribeVocabulary::orchestrate(&runtime_plugins, input).await
     }
 

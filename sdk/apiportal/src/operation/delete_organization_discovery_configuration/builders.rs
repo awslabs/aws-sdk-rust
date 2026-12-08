@@ -89,6 +89,7 @@ impl DeleteOrganizationDiscoveryConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_organization_discovery_configuration::DeleteOrganizationDiscoveryConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

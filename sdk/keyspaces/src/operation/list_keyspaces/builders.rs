@@ -86,6 +86,7 @@ impl ListKeyspacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_keyspaces::ListKeyspaces::orchestrate(&runtime_plugins, input).await
     }
 

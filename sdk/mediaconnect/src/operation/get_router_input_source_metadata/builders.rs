@@ -86,6 +86,7 @@ impl GetRouterInputSourceMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_router_input_source_metadata::GetRouterInputSourceMetadata::orchestrate(&runtime_plugins, input).await
     }
 

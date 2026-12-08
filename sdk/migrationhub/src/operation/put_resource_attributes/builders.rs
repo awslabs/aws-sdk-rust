@@ -95,6 +95,7 @@ impl PutResourceAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_resource_attributes::PutResourceAttributes::orchestrate(&runtime_plugins, input).await
     }
 

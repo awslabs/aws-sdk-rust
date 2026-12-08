@@ -86,6 +86,7 @@ impl DeleteNodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_node::DeleteNode::orchestrate(&runtime_plugins, input).await
     }
 

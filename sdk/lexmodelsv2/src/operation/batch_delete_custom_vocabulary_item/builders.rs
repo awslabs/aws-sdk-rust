@@ -86,6 +86,7 @@ impl BatchDeleteCustomVocabularyItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_custom_vocabulary_item::BatchDeleteCustomVocabularyItem::orchestrate(&runtime_plugins, input).await
     }
 

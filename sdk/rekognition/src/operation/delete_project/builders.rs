@@ -88,6 +88,7 @@ impl DeleteProjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_project::DeleteProject::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl SearchAnalysesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_analyses::SearchAnalyses::orchestrate(&runtime_plugins, input).await
     }
 

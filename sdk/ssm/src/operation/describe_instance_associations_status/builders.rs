@@ -86,6 +86,7 @@ impl DescribeInstanceAssociationsStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_instance_associations_status::DescribeInstanceAssociationsStatus::orchestrate(&runtime_plugins, input).await
     }
 

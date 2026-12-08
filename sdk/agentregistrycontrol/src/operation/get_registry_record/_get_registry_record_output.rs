@@ -54,6 +54,7 @@ pub struct GetRegistryRecordOutput {
     pub artifact: ::std::option::Option<crate::types::RegistryRecordArtifactDownload>,
     /// <p>The source that the registry last synchronized the record's skill content from, including when the registry read the source and which version it read. Absent until the first successful synchronization, and after an update replaces the synchronized content, for example with an uploaded package. A failed synchronization leaves this member unchanged. After you change the source, this member shows the previous source until the registry successfully synchronizes from the new source.</p>
     pub synchronized_source: ::std::option::Option<crate::types::RegistryRecordSynchronizedSource>,
+    custom_metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl GetRegistryRecordOutput {
@@ -196,6 +197,22 @@ impl ::std::fmt::Debug for GetRegistryRecordOutput {
         formatter.finish()
     }
 }
+impl GetRegistryRecordOutput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`, unless `custom_metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `custom_metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `custom_metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `custom_metadata`.
+    pub fn custom_metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.custom_metadata_v2.0.as_ref(), self.custom_metadata.as_ref())
+    }
+}
 impl ::aws_types::request_id::RequestId for GetRegistryRecordOutput {
     fn request_id(&self) -> Option<&str> {
         self._request_id.as_deref()
@@ -237,6 +254,7 @@ pub struct GetRegistryRecordOutputBuilder {
     pub(crate) publisher_association: ::std::option::Option<crate::types::RegistryRecordPublisherAssociation>,
     pub(crate) artifact: ::std::option::Option<crate::types::RegistryRecordArtifactDownload>,
     pub(crate) synchronized_source: ::std::option::Option<crate::types::RegistryRecordSynchronizedSource>,
+    pub(crate) custom_metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl GetRegistryRecordOutputBuilder {
@@ -607,6 +625,27 @@ impl GetRegistryRecordOutputBuilder {
     pub fn get_synchronized_source(&self) -> &::std::option::Option<crate::types::RegistryRecordSynchronizedSource> {
         &self.synchronized_source
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `custom_metadata` or [`set_custom_metadata`](Self::set_custom_metadata).
+    /// When it is set, the built value's `custom_metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn custom_metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.custom_metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `custom_metadata` or [`set_custom_metadata`](Self::set_custom_metadata) take effect again.
+    pub fn set_custom_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.custom_metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`, if one was set.
+    pub fn get_custom_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.custom_metadata_v2
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -686,7 +725,7 @@ impl GetRegistryRecordOutputBuilder {
             provenance: self.provenance,
             created_by_auto_detection: self.created_by_auto_detection,
             created_by: self.created_by,
-            custom_metadata: self.custom_metadata,
+            custom_metadata: crate::document_v2_slot::public_value(self.custom_metadata_v2.as_ref(), self.custom_metadata),
             custom_metadata_schema_compliance_status: self.custom_metadata_schema_compliance_status,
             quarantine_status: self.quarantine_status,
             quarantined_by: self.quarantined_by,
@@ -695,6 +734,7 @@ impl GetRegistryRecordOutputBuilder {
             publisher_association: self.publisher_association,
             artifact: self.artifact,
             synchronized_source: self.synchronized_source,
+            custom_metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.custom_metadata_v2),
             _request_id: self._request_id,
         })
     }

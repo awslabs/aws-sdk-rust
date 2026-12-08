@@ -86,6 +86,7 @@ impl GetLoadBalancerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_load_balancer::GetLoadBalancer::orchestrate(&runtime_plugins, input).await
     }
 

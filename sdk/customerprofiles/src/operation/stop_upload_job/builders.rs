@@ -86,6 +86,7 @@ impl StopUploadJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_upload_job::StopUploadJob::orchestrate(&runtime_plugins, input).await
     }
 

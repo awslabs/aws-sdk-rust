@@ -86,6 +86,7 @@ impl DeleteMedicalVocabularyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_medical_vocabulary::DeleteMedicalVocabulary::orchestrate(&runtime_plugins, input).await
     }
 

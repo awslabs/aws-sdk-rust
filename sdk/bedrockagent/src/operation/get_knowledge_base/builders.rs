@@ -86,6 +86,7 @@ impl GetKnowledgeBaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_knowledge_base::GetKnowledgeBase::orchestrate(&runtime_plugins, input).await
     }
 

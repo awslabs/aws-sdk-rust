@@ -141,16 +141,20 @@ impl GetSavingsPlansUtilizationDetailsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_savings_plans_utilization_details::GetSavingsPlansUtilizationDetailsOutput {
-                savings_plans_utilization_details: self.savings_plans_utilization_details
+                savings_plans_utilization_details:
+                    self.savings_plans_utilization_details
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("savings_plans_utilization_details", "savings_plans_utilization_details was not specified but it is required when building GetSavingsPlansUtilizationDetailsOutput")
                     )?
                 ,
-                total: self.total
+                total:
+                    self.total
                 ,
-                time_period: self.time_period
+                time_period:
+                    self.time_period
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

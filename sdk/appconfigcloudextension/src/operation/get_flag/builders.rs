@@ -80,6 +80,7 @@ impl GetFlagFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_flag::GetFlag::orchestrate(&runtime_plugins, input).await
     }
 

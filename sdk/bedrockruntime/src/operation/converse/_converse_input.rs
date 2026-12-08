@@ -49,6 +49,7 @@ pub struct ConverseInput {
     pub service_tier: ::std::option::Option<crate::types::ServiceTier>,
     /// <p>Output configuration for a model response.</p>
     pub output_config: ::std::option::Option<crate::types::OutputConfig>,
+    additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ConverseInput {
     /// <p>Specifies the model or throughput with which to run inference, or the prompt resource to use in inference. The value depends on the resource that you use:</p>
@@ -153,6 +154,25 @@ impl ::std::fmt::Debug for ConverseInput {
     }
 }
 impl ConverseInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, unless `additional_model_request_fields` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `additional_model_request_fields` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `additional_model_request_fields` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `additional_model_request_fields`.
+    pub fn additional_model_request_fields_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(
+            self.additional_model_request_fields_v2.0.as_ref(),
+            self.additional_model_request_fields.as_ref(),
+        )
+    }
+}
+impl ConverseInput {
     /// Creates a new builder-style object to manufacture [`ConverseInput`](crate::operation::converse::ConverseInput).
     pub fn builder() -> crate::operation::converse::builders::ConverseInputBuilder {
         crate::operation::converse::builders::ConverseInputBuilder::default()
@@ -177,6 +197,7 @@ pub struct ConverseInputBuilder {
     pub(crate) performance_config: ::std::option::Option<crate::types::PerformanceConfiguration>,
     pub(crate) service_tier: ::std::option::Option<crate::types::ServiceTier>,
     pub(crate) output_config: ::std::option::Option<crate::types::OutputConfig>,
+    pub(crate) additional_model_request_fields_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ConverseInputBuilder {
     /// <p>Specifies the model or throughput with which to run inference, or the prompt resource to use in inference. The value depends on the resource that you use:</p>
@@ -472,6 +493,27 @@ impl ConverseInputBuilder {
     pub fn get_output_config(&self) -> &::std::option::Option<crate::types::OutputConfig> {
         &self.output_config
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields).
+    /// When it is set, the built value's `additional_model_request_fields` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_model_request_fields_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.additional_model_request_fields_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields) take effect again.
+    pub fn set_additional_model_request_fields_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.additional_model_request_fields_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, if one was set.
+    pub fn get_additional_model_request_fields_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.additional_model_request_fields_v2
+    }
     /// Consumes the builder and constructs a [`ConverseInput`](crate::operation::converse::ConverseInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::converse::ConverseInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::converse::ConverseInput {
@@ -482,13 +524,17 @@ impl ConverseInputBuilder {
             tool_config: self.tool_config,
             guardrail_config: self.guardrail_config,
             project_identifier: self.project_identifier,
-            additional_model_request_fields: self.additional_model_request_fields,
+            additional_model_request_fields: crate::document_v2_slot::public_value(
+                self.additional_model_request_fields_v2.as_ref(),
+                self.additional_model_request_fields,
+            ),
             prompt_variables: self.prompt_variables,
             additional_model_response_field_paths: self.additional_model_response_field_paths,
             request_metadata: self.request_metadata,
             performance_config: self.performance_config,
             service_tier: self.service_tier,
             output_config: self.output_config,
+            additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_model_request_fields_v2),
         })
     }
 }

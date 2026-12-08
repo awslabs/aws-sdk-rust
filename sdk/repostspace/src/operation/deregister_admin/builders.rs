@@ -86,6 +86,7 @@ impl DeregisterAdminFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_admin::DeregisterAdmin::orchestrate(&runtime_plugins, input).await
     }
 

@@ -83,6 +83,7 @@ impl PutTraceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_trace::PutTrace::orchestrate(&runtime_plugins, input).await
     }
 

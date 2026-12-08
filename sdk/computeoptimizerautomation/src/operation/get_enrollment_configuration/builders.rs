@@ -86,6 +86,7 @@ impl GetEnrollmentConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_enrollment_configuration::GetEnrollmentConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

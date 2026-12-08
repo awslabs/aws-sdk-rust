@@ -90,6 +90,7 @@ impl GetAccuracyMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_accuracy_metrics::GetAccuracyMetrics::orchestrate(&runtime_plugins, input).await
     }
 

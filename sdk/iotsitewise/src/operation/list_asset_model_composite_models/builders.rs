@@ -86,6 +86,7 @@ impl ListAssetModelCompositeModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_asset_model_composite_models::ListAssetModelCompositeModels::orchestrate(&runtime_plugins, input).await
     }
 

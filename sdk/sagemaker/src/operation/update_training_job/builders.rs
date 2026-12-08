@@ -86,6 +86,7 @@ impl UpdateTrainingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_training_job::UpdateTrainingJob::orchestrate(&runtime_plugins, input).await
     }
 

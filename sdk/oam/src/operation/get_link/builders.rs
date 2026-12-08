@@ -81,6 +81,7 @@ impl GetLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_link::GetLink::orchestrate(&runtime_plugins, input).await
     }
 

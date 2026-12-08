@@ -86,6 +86,7 @@ impl ListOtaTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ota_tasks::ListOtaTasks::orchestrate(&runtime_plugins, input).await
     }
 

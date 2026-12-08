@@ -147,7 +147,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::PromptVari
                 },
             )?;
         }
-        if let Some(ref val) = self.additional_model_request_fields {
+        if let Some(val) = self.additional_model_request_fields_v2() {
+            ser.write_document_v2(&PROMPTVARIANT_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
+        } else if let Some(ref val) = self.additional_model_request_fields {
             ser.write_document(&PROMPTVARIANT_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
         }
         if let Some(ref val) = self.gen_ai_resource {
@@ -215,7 +217,7 @@ impl crate::types::builders::PromptVariantBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.additional_model_request_fields = Some(deser.read_document(member)?);
+                        self.additional_model_request_fields_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(7) => {

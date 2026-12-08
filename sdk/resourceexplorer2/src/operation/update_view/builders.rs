@@ -86,6 +86,7 @@ impl UpdateViewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_view::UpdateView::orchestrate(&runtime_plugins, input).await
     }
 

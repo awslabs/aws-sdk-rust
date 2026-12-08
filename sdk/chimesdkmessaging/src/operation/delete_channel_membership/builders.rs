@@ -88,6 +88,7 @@ impl DeleteChannelMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_channel_membership::DeleteChannelMembership::orchestrate(&runtime_plugins, input).await
     }
 

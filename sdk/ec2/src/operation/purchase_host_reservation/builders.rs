@@ -86,6 +86,7 @@ impl PurchaseHostReservationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::purchase_host_reservation::PurchaseHostReservation::orchestrate(&runtime_plugins, input).await
     }
 

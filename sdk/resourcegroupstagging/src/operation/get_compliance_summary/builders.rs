@@ -89,6 +89,7 @@ impl GetComplianceSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_compliance_summary::GetComplianceSummary::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopDataRetentionBotDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_data_retention_bot_device::StopDataRetentionBotDevice::orchestrate(&runtime_plugins, input).await
     }
 

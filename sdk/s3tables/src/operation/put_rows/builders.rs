@@ -28,7 +28,7 @@ impl crate::operation::put_rows::builders::PutRowsInputBuilder {
 /// <li>
 /// <p>The maximum payload size is 50 MiB (52,428,800 bytes). If the payload is larger, the request fails with a <code>BadRequestException</code> error.</p></li>
 /// <li>
-/// <p>The maximum number of rows in a payload is 500,000. If the payload contains more rows, the request fails with a <code>BadRequestException</code> error.</p></li>
+/// <p>The maximum number of rows in a payload is 100,000. If the payload contains more rows, the request fails with a <code>BadRequestException</code> error.</p></li>
 /// <li>
 /// <p>Only the <code>default</code> channel is supported. If you specify any other <code>channelId</code>, the request fails with a <code>BadRequestException</code> error.</p></li>
 /// </ul>
@@ -109,6 +109,7 @@ impl PutRowsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_rows::PutRows::orchestrate(&runtime_plugins, input).await
     }
 
@@ -156,17 +157,17 @@ impl PutRowsFluentBuilder {
     pub fn get_channel_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_channel_id()
     }
-    /// <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000.</p>
+    /// <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.</p>
     pub fn payload(mut self, input: ::aws_smithy_types::Blob) -> Self {
         self.inner = self.inner.payload(input);
         self
     }
-    /// <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000.</p>
+    /// <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.</p>
     pub fn set_payload(mut self, input: ::std::option::Option<::aws_smithy_types::Blob>) -> Self {
         self.inner = self.inner.set_payload(input);
         self
     }
-    /// <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 500,000.</p>
+    /// <p>The rows to write, encoded in the format that you specify in <code>payloadFormat</code>. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.</p>
     pub fn get_payload(&self) -> &::std::option::Option<::aws_smithy_types::Blob> {
         self.inner.get_payload()
     }

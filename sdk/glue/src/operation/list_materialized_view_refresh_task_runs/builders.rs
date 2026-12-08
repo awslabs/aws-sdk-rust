@@ -87,6 +87,7 @@ impl ListMaterializedViewRefreshTaskRunsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_materialized_view_refresh_task_runs::ListMaterializedViewRefreshTaskRuns::orchestrate(&runtime_plugins, input).await
     }
 

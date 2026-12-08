@@ -88,6 +88,7 @@ impl SearchRoutingProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_routing_profiles::SearchRoutingProfiles::orchestrate(&runtime_plugins, input).await
     }
 

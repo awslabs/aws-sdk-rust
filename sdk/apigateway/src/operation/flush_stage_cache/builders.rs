@@ -86,6 +86,7 @@ impl FlushStageCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::flush_stage_cache::FlushStageCache::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CancelResizeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_resize::CancelResize::orchestrate(&runtime_plugins, input).await
     }
 

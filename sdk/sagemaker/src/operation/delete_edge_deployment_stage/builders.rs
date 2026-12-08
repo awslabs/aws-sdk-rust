@@ -86,6 +86,7 @@ impl DeleteEdgeDeploymentStageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_edge_deployment_stage::DeleteEdgeDeploymentStage::orchestrate(&runtime_plugins, input).await
     }
 

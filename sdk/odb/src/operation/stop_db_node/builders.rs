@@ -86,6 +86,7 @@ impl StopDbNodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_db_node::StopDbNode::orchestrate(&runtime_plugins, input).await
     }
 

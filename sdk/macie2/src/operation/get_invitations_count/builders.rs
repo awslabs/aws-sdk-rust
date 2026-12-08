@@ -86,6 +86,7 @@ impl GetInvitationsCountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_invitations_count::GetInvitationsCount::orchestrate(&runtime_plugins, input).await
     }
 

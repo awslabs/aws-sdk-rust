@@ -87,6 +87,7 @@ impl ListThingsInThingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_things_in_thing_group::ListThingsInThingGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteCoreNetworkPolicyVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_core_network_policy_version::DeleteCoreNetworkPolicyVersion::orchestrate(&runtime_plugins, input).await
     }
 

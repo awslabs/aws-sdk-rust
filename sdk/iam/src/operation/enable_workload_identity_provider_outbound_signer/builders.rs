@@ -94,6 +94,7 @@ impl EnableWorkloadIdentityProviderOutboundSignerFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::enable_workload_identity_provider_outbound_signer::EnableWorkloadIdentityProviderOutboundSigner::orchestrate(
             &runtime_plugins,
             input,

@@ -87,6 +87,7 @@ impl DeleteLifecyclePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_lifecycle_policy::DeleteLifecyclePolicy::orchestrate(&runtime_plugins, input).await
     }
 

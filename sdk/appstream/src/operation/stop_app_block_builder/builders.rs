@@ -87,6 +87,7 @@ impl StopAppBlockBuilderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_app_block_builder::StopAppBlockBuilder::orchestrate(&runtime_plugins, input).await
     }
 

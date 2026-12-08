@@ -86,6 +86,7 @@ impl UpdateImageGenerationConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_image_generation_configuration::UpdateImageGenerationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

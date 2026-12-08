@@ -89,6 +89,7 @@ impl DescribeEffectivePatchesForPatchBaselineFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_effective_patches_for_patch_baseline::DescribeEffectivePatchesForPatchBaseline::orchestrate(
             &runtime_plugins,
             input,

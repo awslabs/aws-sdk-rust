@@ -86,6 +86,7 @@ impl RemoveAttributesFromFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_attributes_from_findings::RemoveAttributesFromFindings::orchestrate(&runtime_plugins, input).await
     }
 

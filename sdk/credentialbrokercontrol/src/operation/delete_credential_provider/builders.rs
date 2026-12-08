@@ -88,6 +88,7 @@ impl DeleteCredentialProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_credential_provider::DeleteCredentialProvider::orchestrate(&runtime_plugins, input).await
     }
 

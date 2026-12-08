@@ -86,6 +86,7 @@ impl DeleteAIRecommendationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ai_recommendation_job::DeleteAIRecommendationJob::orchestrate(&runtime_plugins, input).await
     }
 

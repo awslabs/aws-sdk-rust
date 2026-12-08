@@ -86,6 +86,7 @@ impl DeleteSystemTableConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_system_table_configuration::DeleteSystemTableConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

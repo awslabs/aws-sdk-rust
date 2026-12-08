@@ -87,6 +87,7 @@ impl DeleteFlywheelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_flywheel::DeleteFlywheel::orchestrate(&runtime_plugins, input).await
     }
 

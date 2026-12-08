@@ -86,6 +86,7 @@ impl ListKeyPhrasesDetectionJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_key_phrases_detection_jobs::ListKeyPhrasesDetectionJobs::orchestrate(&runtime_plugins, input).await
     }
 

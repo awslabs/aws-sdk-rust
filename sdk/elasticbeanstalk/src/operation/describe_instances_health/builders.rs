@@ -89,6 +89,7 @@ impl DescribeInstancesHealthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_instances_health::DescribeInstancesHealth::orchestrate(&runtime_plugins, input).await
     }
 

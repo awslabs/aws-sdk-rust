@@ -103,6 +103,7 @@ impl StartConfigRulesEvaluationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_config_rules_evaluation::StartConfigRulesEvaluation::orchestrate(&runtime_plugins, input).await
     }
 

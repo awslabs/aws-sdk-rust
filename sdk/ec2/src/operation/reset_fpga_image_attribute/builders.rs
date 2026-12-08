@@ -86,6 +86,7 @@ impl ResetFpgaImageAttributeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_fpga_image_attribute::ResetFpgaImageAttribute::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl AssignPrivateIpAddressesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assign_private_ip_addresses::AssignPrivateIpAddresses::orchestrate(&runtime_plugins, input).await
     }
 

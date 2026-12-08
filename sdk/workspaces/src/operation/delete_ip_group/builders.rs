@@ -87,6 +87,7 @@ impl DeleteIpGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ip_group::DeleteIpGroup::orchestrate(&runtime_plugins, input).await
     }
 

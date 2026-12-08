@@ -86,6 +86,7 @@ impl ListOneTimePricesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_one_time_prices::ListOneTimePrices::orchestrate(&runtime_plugins, input).await
     }
 

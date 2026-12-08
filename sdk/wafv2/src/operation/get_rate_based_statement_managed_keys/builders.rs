@@ -89,6 +89,7 @@ impl GetRateBasedStatementManagedKeysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_rate_based_statement_managed_keys::GetRateBasedStatementManagedKeys::orchestrate(&runtime_plugins, input).await
     }
 

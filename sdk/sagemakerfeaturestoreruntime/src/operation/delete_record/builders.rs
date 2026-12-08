@@ -94,6 +94,7 @@ impl DeleteRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_record::DeleteRecord::orchestrate(&runtime_plugins, input).await
     }
 

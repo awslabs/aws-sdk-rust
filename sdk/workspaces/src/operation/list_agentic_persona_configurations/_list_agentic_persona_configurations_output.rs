@@ -100,12 +100,14 @@ impl ListAgenticPersonaConfigurationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurationsOutput {
-                agentic_persona_configuration_summaries: self.agentic_persona_configuration_summaries
+                agentic_persona_configuration_summaries:
+                    self.agentic_persona_configuration_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("agentic_persona_configuration_summaries", "agentic_persona_configuration_summaries was not specified but it is required when building ListAgenticPersonaConfigurationsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

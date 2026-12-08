@@ -86,6 +86,7 @@ impl ListDevicePositionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_device_positions::ListDevicePositions::orchestrate(&runtime_plugins, input).await
     }
 

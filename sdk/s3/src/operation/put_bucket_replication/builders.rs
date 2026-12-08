@@ -122,6 +122,7 @@ impl PutBucketReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_bucket_replication::PutBucketReplication::orchestrate(&runtime_plugins, input).await
     }
 

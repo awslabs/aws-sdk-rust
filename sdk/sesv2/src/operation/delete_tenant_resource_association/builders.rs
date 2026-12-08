@@ -87,6 +87,7 @@ impl DeleteTenantResourceAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_tenant_resource_association::DeleteTenantResourceAssociation::orchestrate(&runtime_plugins, input).await
     }
 

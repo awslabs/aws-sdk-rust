@@ -67,15 +67,3 @@ pub(crate) fn list_tags_for_resource_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn data_subscription_summary_correct_errors(
-    mut builder: crate::types::builders::DataSubscriptionSummaryBuilder,
-) -> crate::types::builders::DataSubscriptionSummaryBuilder {
-    if builder.data_subscription_identifier.is_none() {
-        builder.data_subscription_identifier = Some(Default::default())
-    }
-    if builder.dataset_identifier.is_none() {
-        builder.dataset_identifier = Some(Default::default())
-    }
-    builder
-}

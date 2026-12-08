@@ -90,6 +90,7 @@ impl ListIPSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ip_sets::ListIPSets::orchestrate(&runtime_plugins, input).await
     }
 

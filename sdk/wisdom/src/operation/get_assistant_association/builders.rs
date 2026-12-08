@@ -86,6 +86,7 @@ impl GetAssistantAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_assistant_association::GetAssistantAssociation::orchestrate(&runtime_plugins, input).await
     }
 

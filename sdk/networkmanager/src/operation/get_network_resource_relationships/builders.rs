@@ -86,6 +86,7 @@ impl GetNetworkResourceRelationshipsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_network_resource_relationships::GetNetworkResourceRelationships::orchestrate(&runtime_plugins, input).await
     }
 

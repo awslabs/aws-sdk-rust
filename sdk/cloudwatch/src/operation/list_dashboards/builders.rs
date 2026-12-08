@@ -88,6 +88,7 @@ impl ListDashboardsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_dashboards::ListDashboards::orchestrate(&runtime_plugins, input).await
     }
 

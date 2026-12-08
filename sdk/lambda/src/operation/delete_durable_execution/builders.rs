@@ -87,6 +87,7 @@ impl DeleteDurableExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_durable_execution::DeleteDurableExecution::orchestrate(&runtime_plugins, input).await
     }
 

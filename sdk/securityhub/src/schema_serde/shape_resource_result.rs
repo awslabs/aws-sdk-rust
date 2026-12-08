@@ -372,7 +372,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ResourceRe
                 },
             )?;
         }
-        if let Some(ref val) = self.resource_config {
+        if let Some(val) = self.resource_config_v2() {
+            ser.write_document_v2(&RESOURCERESULT_MEMBER_RESOURCE_CONFIG, val)?;
+        } else if let Some(ref val) = self.resource_config {
             ser.write_document(&RESOURCERESULT_MEMBER_RESOURCE_CONFIG, val)?;
         }
         if let Some(ref val) = self.resource_sub_category {
@@ -552,7 +554,7 @@ impl crate::types::builders::ResourceResultBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.resource_config = Some(deser.read_document(member)?);
+                        self.resource_config_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(18) => {

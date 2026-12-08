@@ -86,6 +86,7 @@ impl DescribeTopicPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_topic_permissions::DescribeTopicPermissions::orchestrate(&runtime_plugins, input).await
     }
 

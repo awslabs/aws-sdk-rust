@@ -86,6 +86,7 @@ impl DescribeSafetyRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_safety_rule::DescribeSafetyRule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -108,6 +108,7 @@ impl DetectProtectiveEquipmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_protective_equipment::DetectProtectiveEquipment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteRegistryPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_registry_policy::DeleteRegistryPolicy::orchestrate(&runtime_plugins, input).await
     }
 

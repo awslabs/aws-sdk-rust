@@ -86,6 +86,7 @@ impl SearchMessageTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_message_templates::SearchMessageTemplates::orchestrate(&runtime_plugins, input).await
     }
 

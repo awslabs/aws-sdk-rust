@@ -87,6 +87,7 @@ impl UpdateZonalAutoshiftConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_zonal_autoshift_configuration::UpdateZonalAutoshiftConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

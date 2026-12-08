@@ -86,6 +86,7 @@ impl CreateCapacityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_capacity_provider::CreateCapacityProvider::orchestrate(&runtime_plugins, input).await
     }
 

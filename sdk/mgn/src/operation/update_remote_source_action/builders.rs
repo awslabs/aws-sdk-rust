@@ -86,6 +86,7 @@ impl UpdateRemoteSourceActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_remote_source_action::UpdateRemoteSourceAction::orchestrate(&runtime_plugins, input).await
     }
 

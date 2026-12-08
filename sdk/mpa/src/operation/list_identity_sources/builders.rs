@@ -86,6 +86,7 @@ impl ListIdentitySourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_identity_sources::ListIdentitySources::orchestrate(&runtime_plugins, input).await
     }
 

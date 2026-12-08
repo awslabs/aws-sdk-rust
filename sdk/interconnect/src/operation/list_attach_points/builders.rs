@@ -86,6 +86,7 @@ impl ListAttachPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_attach_points::ListAttachPoints::orchestrate(&runtime_plugins, input).await
     }
 

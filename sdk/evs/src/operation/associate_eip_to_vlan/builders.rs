@@ -86,6 +86,7 @@ impl AssociateEipToVlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_eip_to_vlan::AssociateEipToVlan::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateRelationshipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_relationship::UpdateRelationship::orchestrate(&runtime_plugins, input).await
     }
 

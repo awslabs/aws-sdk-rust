@@ -86,6 +86,7 @@ impl RetryWorkflowStepFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retry_workflow_step::RetryWorkflowStep::orchestrate(&runtime_plugins, input).await
     }
 

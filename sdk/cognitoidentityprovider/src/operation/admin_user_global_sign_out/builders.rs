@@ -105,6 +105,7 @@ impl AdminUserGlobalSignOutFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_user_global_sign_out::AdminUserGlobalSignOut::orchestrate(&runtime_plugins, input).await
     }
 

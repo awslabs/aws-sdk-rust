@@ -88,6 +88,7 @@ impl UpdateShareInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_share_invitation::UpdateShareInvitation::orchestrate(&runtime_plugins, input).await
     }
 

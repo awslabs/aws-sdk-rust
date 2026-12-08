@@ -86,6 +86,7 @@ impl GetReferenceStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_reference_store::GetReferenceStore::orchestrate(&runtime_plugins, input).await
     }
 

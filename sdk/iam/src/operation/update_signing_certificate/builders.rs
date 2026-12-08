@@ -87,6 +87,7 @@ impl UpdateSigningCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_signing_certificate::UpdateSigningCertificate::orchestrate(&runtime_plugins, input).await
     }
 

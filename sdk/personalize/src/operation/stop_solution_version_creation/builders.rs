@@ -95,6 +95,7 @@ impl StopSolutionVersionCreationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_solution_version_creation::StopSolutionVersionCreation::orchestrate(&runtime_plugins, input).await
     }
 

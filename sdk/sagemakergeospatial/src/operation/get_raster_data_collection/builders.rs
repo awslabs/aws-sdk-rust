@@ -86,6 +86,7 @@ impl GetRasterDataCollectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_raster_data_collection::GetRasterDataCollection::orchestrate(&runtime_plugins, input).await
     }
 

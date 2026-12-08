@@ -88,6 +88,7 @@ impl ModifyListenerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_listener::ModifyListener::orchestrate(&runtime_plugins, input).await
     }
 

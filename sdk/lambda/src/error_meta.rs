@@ -1108,6 +1108,9 @@ where
 impl From<crate::operation::get_account_settings::GetAccountSettingsError> for Error {
     fn from(err: crate::operation::get_account_settings::GetAccountSettingsError) -> Self {
         match err {
+            crate::operation::get_account_settings::GetAccountSettingsError::InvalidParameterValueException(inner) => {
+                Error::InvalidParameterValueException(inner)
+            }
             crate::operation::get_account_settings::GetAccountSettingsError::ServiceException(inner) => Error::ServiceException(inner),
             crate::operation::get_account_settings::GetAccountSettingsError::TooManyRequestsException(inner) => {
                 Error::TooManyRequestsException(inner)
@@ -3146,6 +3149,7 @@ impl From<crate::operation::remove_permission::RemovePermissionError> for Error 
                 Error::PreconditionFailedException(inner)
             }
             crate::operation::remove_permission::RemovePermissionError::PublicPolicyException(inner) => Error::PublicPolicyException(inner),
+            crate::operation::remove_permission::RemovePermissionError::ResourceConflictException(inner) => Error::ResourceConflictException(inner),
             crate::operation::remove_permission::RemovePermissionError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::remove_permission::RemovePermissionError::ServiceException(inner) => Error::ServiceException(inner),
             crate::operation::remove_permission::RemovePermissionError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),

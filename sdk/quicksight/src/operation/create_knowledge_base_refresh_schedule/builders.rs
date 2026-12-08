@@ -87,6 +87,7 @@ impl CreateKnowledgeBaseRefreshScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_knowledge_base_refresh_schedule::CreateKnowledgeBaseRefreshSchedule::orchestrate(&runtime_plugins, input).await
     }
 

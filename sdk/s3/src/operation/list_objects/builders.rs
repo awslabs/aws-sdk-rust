@@ -106,6 +106,7 @@ impl ListObjectsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_objects::ListObjects::orchestrate(&runtime_plugins, input).await
     }
 

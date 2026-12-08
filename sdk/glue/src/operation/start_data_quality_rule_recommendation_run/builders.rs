@@ -90,6 +90,7 @@ impl StartDataQualityRuleRecommendationRunFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::start_data_quality_rule_recommendation_run::StartDataQualityRuleRecommendationRun::orchestrate(&runtime_plugins, input)
             .await
     }

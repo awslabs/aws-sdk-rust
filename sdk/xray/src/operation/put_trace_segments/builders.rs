@@ -114,6 +114,7 @@ impl PutTraceSegmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_trace_segments::PutTraceSegments::orchestrate(&runtime_plugins, input).await
     }
 

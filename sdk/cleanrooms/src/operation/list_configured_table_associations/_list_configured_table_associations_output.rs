@@ -100,12 +100,14 @@ impl ListConfiguredTableAssociationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_configured_table_associations::ListConfiguredTableAssociationsOutput {
-                configured_table_association_summaries: self.configured_table_association_summaries
+                configured_table_association_summaries:
+                    self.configured_table_association_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_table_association_summaries", "configured_table_association_summaries was not specified but it is required when building ListConfiguredTableAssociationsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

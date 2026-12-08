@@ -86,6 +86,7 @@ impl DeleteTemplateAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_template_alias::DeleteTemplateAlias::orchestrate(&runtime_plugins, input).await
     }
 

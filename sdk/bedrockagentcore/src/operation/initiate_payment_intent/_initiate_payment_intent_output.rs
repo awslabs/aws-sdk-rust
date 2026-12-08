@@ -14,6 +14,7 @@ pub struct InitiatePaymentIntentOutput {
     pub partner_intent_reference: ::std::string::String,
     /// Partner intent data needed for frontend rendering (stringified JSON or encrypted string). For the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout Session URL the buyer opens to save a payment method with no charge — the setup Checkout Session is created here, during InitiatePaymentIntent, not at CreatePaymentIntent.
     pub partner_intent_data: ::aws_smithy_types::Document,
+    partner_intent_data_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl InitiatePaymentIntentOutput {
@@ -54,6 +55,25 @@ impl ::std::fmt::Debug for InitiatePaymentIntentOutput {
         formatter.finish()
     }
 }
+impl InitiatePaymentIntentOutput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `partner_intent_data`, unless `partner_intent_data` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `partner_intent_data` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `partner_intent_data` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `partner_intent_data`.
+    pub fn partner_intent_data_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(
+            self.partner_intent_data_v2.0.as_ref(),
+            ::std::option::Option::Some(&self.partner_intent_data),
+        )
+    }
+}
 impl ::aws_types::request_id::RequestId for InitiatePaymentIntentOutput {
     fn request_id(&self) -> Option<&str> {
         self._request_id.as_deref()
@@ -75,6 +95,7 @@ pub struct InitiatePaymentIntentOutputBuilder {
     pub(crate) payment_intent_id: ::std::option::Option<::std::string::String>,
     pub(crate) partner_intent_reference: ::std::option::Option<::std::string::String>,
     pub(crate) partner_intent_data: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) partner_intent_data_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl InitiatePaymentIntentOutputBuilder {
@@ -153,6 +174,29 @@ impl InitiatePaymentIntentOutputBuilder {
     pub fn get_partner_intent_data(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.partner_intent_data
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `partner_intent_data`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `partner_intent_data` or [`set_partner_intent_data`](Self::set_partner_intent_data).
+    /// When it is set, the built value's `partner_intent_data` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn partner_intent_data_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.partner_intent_data_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `partner_intent_data`.
+    ///
+    /// Clearing it with `None` lets a value set with `partner_intent_data` or [`set_partner_intent_data`](Self::set_partner_intent_data) take effect again.
+    pub fn set_partner_intent_data_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.partner_intent_data_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `partner_intent_data`, if one was set.
+    pub fn get_partner_intent_data_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.partner_intent_data_v2
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -198,12 +242,15 @@ impl InitiatePaymentIntentOutputBuilder {
                     "partner_intent_reference was not specified but it is required when building InitiatePaymentIntentOutput",
                 )
             })?,
-            partner_intent_data: self.partner_intent_data.ok_or_else(|| {
-                ::aws_smithy_types::error::operation::BuildError::missing_field(
-                    "partner_intent_data",
-                    "partner_intent_data was not specified but it is required when building InitiatePaymentIntentOutput",
-                )
-            })?,
+            partner_intent_data: crate::document_v2_slot::public_value(self.partner_intent_data_v2.as_ref(), self.partner_intent_data).ok_or_else(
+                || {
+                    ::aws_smithy_types::error::operation::BuildError::missing_field(
+                        "partner_intent_data",
+                        "partner_intent_data was not specified but it is required when building InitiatePaymentIntentOutput",
+                    )
+                },
+            )?,
+            partner_intent_data_v2: crate::document_v2_slot::DocumentV2Slot(self.partner_intent_data_v2),
             _request_id: self._request_id,
         })
     }

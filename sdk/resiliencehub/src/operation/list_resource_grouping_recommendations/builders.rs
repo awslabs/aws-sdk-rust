@@ -87,6 +87,7 @@ impl ListResourceGroupingRecommendationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_resource_grouping_recommendations::ListResourceGroupingRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

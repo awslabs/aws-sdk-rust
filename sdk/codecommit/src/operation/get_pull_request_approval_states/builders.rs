@@ -86,6 +86,7 @@ impl GetPullRequestApprovalStatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_pull_request_approval_states::GetPullRequestApprovalStates::orchestrate(&runtime_plugins, input).await
     }
 

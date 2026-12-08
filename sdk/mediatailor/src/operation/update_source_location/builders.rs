@@ -86,6 +86,7 @@ impl UpdateSourceLocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_source_location::UpdateSourceLocation::orchestrate(&runtime_plugins, input).await
     }
 

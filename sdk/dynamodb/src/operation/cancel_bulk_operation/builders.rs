@@ -86,6 +86,7 @@ impl CancelBulkOperationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_bulk_operation::CancelBulkOperation::orchestrate(&runtime_plugins, input).await
     }
 

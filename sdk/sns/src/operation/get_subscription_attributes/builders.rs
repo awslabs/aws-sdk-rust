@@ -86,6 +86,7 @@ impl GetSubscriptionAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_subscription_attributes::GetSubscriptionAttributes::orchestrate(&runtime_plugins, input).await
     }
 

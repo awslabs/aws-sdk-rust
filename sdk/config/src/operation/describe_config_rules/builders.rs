@@ -86,6 +86,7 @@ impl DescribeConfigRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_config_rules::DescribeConfigRules::orchestrate(&runtime_plugins, input).await
     }
 

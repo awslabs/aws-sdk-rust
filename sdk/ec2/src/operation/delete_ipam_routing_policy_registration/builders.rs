@@ -87,6 +87,7 @@ impl DeleteIpamRoutingPolicyRegistrationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_ipam_routing_policy_registration::DeleteIpamRoutingPolicyRegistration::orchestrate(&runtime_plugins, input).await
     }
 

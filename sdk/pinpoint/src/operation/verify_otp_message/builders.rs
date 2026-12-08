@@ -86,6 +86,7 @@ impl VerifyOTPMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_otp_message::VerifyOTPMessage::orchestrate(&runtime_plugins, input).await
     }
 

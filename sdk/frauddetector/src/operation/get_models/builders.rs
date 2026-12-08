@@ -81,6 +81,7 @@ impl GetModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_models::GetModels::orchestrate(&runtime_plugins, input).await
     }
 

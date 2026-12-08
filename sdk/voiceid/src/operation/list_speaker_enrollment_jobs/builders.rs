@@ -86,6 +86,7 @@ impl ListSpeakerEnrollmentJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_speaker_enrollment_jobs::ListSpeakerEnrollmentJobs::orchestrate(&runtime_plugins, input).await
     }
 

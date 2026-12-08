@@ -89,6 +89,7 @@ impl StopRelationalDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_relational_database::StopRelationalDatabase::orchestrate(&runtime_plugins, input).await
     }
 

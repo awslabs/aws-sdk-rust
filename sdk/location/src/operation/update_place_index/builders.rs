@@ -101,6 +101,7 @@ impl UpdatePlaceIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_place_index::UpdatePlaceIndex::orchestrate(&runtime_plugins, input).await
     }
 

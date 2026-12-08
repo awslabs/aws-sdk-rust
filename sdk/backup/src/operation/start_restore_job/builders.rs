@@ -86,6 +86,7 @@ impl StartRestoreJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_restore_job::StartRestoreJob::orchestrate(&runtime_plugins, input).await
     }
 

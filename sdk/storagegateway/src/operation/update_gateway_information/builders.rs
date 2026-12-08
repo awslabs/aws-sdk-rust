@@ -88,6 +88,7 @@ impl UpdateGatewayInformationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_gateway_information::UpdateGatewayInformation::orchestrate(&runtime_plugins, input).await
     }
 

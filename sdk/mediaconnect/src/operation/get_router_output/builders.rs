@@ -86,6 +86,7 @@ impl GetRouterOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_router_output::GetRouterOutput::orchestrate(&runtime_plugins, input).await
     }
 

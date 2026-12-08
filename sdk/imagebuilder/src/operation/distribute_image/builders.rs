@@ -86,6 +86,7 @@ impl DistributeImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::distribute_image::DistributeImage::orchestrate(&runtime_plugins, input).await
     }
 

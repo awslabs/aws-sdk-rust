@@ -86,6 +86,7 @@ impl DescribeLogPatternFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_log_pattern::DescribeLogPattern::orchestrate(&runtime_plugins, input).await
     }
 

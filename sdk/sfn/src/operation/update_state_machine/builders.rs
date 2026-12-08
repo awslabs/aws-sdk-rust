@@ -127,6 +127,7 @@ impl UpdateStateMachineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_state_machine::UpdateStateMachine::orchestrate(&runtime_plugins, input).await
     }
 

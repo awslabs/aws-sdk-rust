@@ -98,6 +98,7 @@ impl DeleteBucketTaggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bucket_tagging::DeleteBucketTagging::orchestrate(&runtime_plugins, input).await
     }
 

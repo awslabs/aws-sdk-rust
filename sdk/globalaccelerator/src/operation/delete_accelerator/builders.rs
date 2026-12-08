@@ -89,6 +89,7 @@ impl DeleteAcceleratorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_accelerator::DeleteAccelerator::orchestrate(&runtime_plugins, input).await
     }
 

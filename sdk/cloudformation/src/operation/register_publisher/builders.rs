@@ -88,6 +88,7 @@ impl RegisterPublisherFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_publisher::RegisterPublisher::orchestrate(&runtime_plugins, input).await
     }
 

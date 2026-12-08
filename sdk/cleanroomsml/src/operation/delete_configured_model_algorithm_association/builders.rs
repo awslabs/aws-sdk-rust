@@ -89,6 +89,7 @@ impl DeleteConfiguredModelAlgorithmAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_configured_model_algorithm_association::DeleteConfiguredModelAlgorithmAssociation::orchestrate(
             &runtime_plugins,
             input,

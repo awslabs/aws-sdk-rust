@@ -86,6 +86,7 @@ impl RebootInputDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_input_device::RebootInputDevice::orchestrate(&runtime_plugins, input).await
     }
 

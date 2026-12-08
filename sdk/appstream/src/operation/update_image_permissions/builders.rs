@@ -86,6 +86,7 @@ impl UpdateImagePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_image_permissions::UpdateImagePermissions::orchestrate(&runtime_plugins, input).await
     }
 

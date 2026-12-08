@@ -90,6 +90,7 @@ impl GetRequestAuthorizationDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_request_authorization_details::GetRequestAuthorizationDetails::orchestrate(&runtime_plugins, input).await
     }
 

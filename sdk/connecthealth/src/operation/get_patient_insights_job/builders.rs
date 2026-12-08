@@ -86,6 +86,7 @@ impl GetPatientInsightsJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_patient_insights_job::GetPatientInsightsJob::orchestrate(&runtime_plugins, input).await
     }
 

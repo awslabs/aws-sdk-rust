@@ -86,6 +86,7 @@ impl GetAttendeeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_attendee::GetAttendee::orchestrate(&runtime_plugins, input).await
     }
 

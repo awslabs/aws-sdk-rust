@@ -87,6 +87,7 @@ impl DescribeSpotPriceHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_spot_price_history::DescribeSpotPriceHistory::orchestrate(&runtime_plugins, input).await
     }
 

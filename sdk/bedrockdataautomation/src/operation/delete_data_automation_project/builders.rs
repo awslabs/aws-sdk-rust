@@ -86,6 +86,7 @@ impl DeleteDataAutomationProjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_automation_project::DeleteDataAutomationProject::orchestrate(&runtime_plugins, input).await
     }
 

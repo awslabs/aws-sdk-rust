@@ -86,6 +86,7 @@ impl DeleteInternetGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_internet_gateway::DeleteInternetGateway::orchestrate(&runtime_plugins, input).await
     }
 

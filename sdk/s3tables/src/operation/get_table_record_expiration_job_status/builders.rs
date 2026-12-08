@@ -94,6 +94,7 @@ impl GetTableRecordExpirationJobStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_record_expiration_job_status::GetTableRecordExpirationJobStatus::orchestrate(&runtime_plugins, input).await
     }
 

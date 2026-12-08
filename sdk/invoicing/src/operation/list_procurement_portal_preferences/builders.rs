@@ -87,6 +87,7 @@ impl ListProcurementPortalPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_procurement_portal_preferences::ListProcurementPortalPreferences::orchestrate(&runtime_plugins, input).await
     }
 

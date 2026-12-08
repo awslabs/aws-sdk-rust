@@ -86,6 +86,7 @@ impl ListImportFileTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_import_file_task::ListImportFileTask::orchestrate(&runtime_plugins, input).await
     }
 

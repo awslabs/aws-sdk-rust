@@ -91,6 +91,7 @@ impl DeleteWorkloadIdentityProviderResourcePolicyFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::delete_workload_identity_provider_resource_policy::DeleteWorkloadIdentityProviderResourcePolicy::orchestrate(
             &runtime_plugins,
             input,

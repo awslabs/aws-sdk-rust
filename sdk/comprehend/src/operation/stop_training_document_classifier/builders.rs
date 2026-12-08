@@ -87,6 +87,7 @@ impl StopTrainingDocumentClassifierFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_training_document_classifier::StopTrainingDocumentClassifier::orchestrate(&runtime_plugins, input).await
     }
 

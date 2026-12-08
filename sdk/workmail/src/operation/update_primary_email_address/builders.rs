@@ -86,6 +86,7 @@ impl UpdatePrimaryEmailAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_primary_email_address::UpdatePrimaryEmailAddress::orchestrate(&runtime_plugins, input).await
     }
 

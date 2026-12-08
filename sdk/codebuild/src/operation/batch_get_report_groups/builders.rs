@@ -86,6 +86,7 @@ impl BatchGetReportGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_report_groups::BatchGetReportGroups::orchestrate(&runtime_plugins, input).await
     }
 

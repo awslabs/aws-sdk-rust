@@ -86,6 +86,7 @@ impl UpdateMethodFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_method::UpdateMethod::orchestrate(&runtime_plugins, input).await
     }
 

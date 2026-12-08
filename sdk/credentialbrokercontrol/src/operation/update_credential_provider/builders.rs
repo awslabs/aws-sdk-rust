@@ -88,6 +88,7 @@ impl UpdateCredentialProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_credential_provider::UpdateCredentialProvider::orchestrate(&runtime_plugins, input).await
     }
 

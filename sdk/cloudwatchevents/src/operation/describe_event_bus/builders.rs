@@ -88,6 +88,7 @@ impl DescribeEventBusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_event_bus::DescribeEventBus::orchestrate(&runtime_plugins, input).await
     }
 

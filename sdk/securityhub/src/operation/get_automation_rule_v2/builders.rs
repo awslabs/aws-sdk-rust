@@ -86,6 +86,7 @@ impl GetAutomationRuleV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_automation_rule_v2::GetAutomationRuleV2::orchestrate(&runtime_plugins, input).await
     }
 

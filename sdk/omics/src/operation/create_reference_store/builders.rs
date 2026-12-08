@@ -87,6 +87,7 @@ impl CreateReferenceStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_reference_store::CreateReferenceStore::orchestrate(&runtime_plugins, input).await
     }
 

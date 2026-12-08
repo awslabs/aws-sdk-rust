@@ -90,6 +90,7 @@ impl ReleaseAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::release_address::ReleaseAddress::orchestrate(&runtime_plugins, input).await
     }
 

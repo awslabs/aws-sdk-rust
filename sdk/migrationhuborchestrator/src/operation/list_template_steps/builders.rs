@@ -86,6 +86,7 @@ impl ListTemplateStepsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_template_steps::ListTemplateSteps::orchestrate(&runtime_plugins, input).await
     }
 

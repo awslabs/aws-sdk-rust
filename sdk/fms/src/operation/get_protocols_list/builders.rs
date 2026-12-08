@@ -86,6 +86,7 @@ impl GetProtocolsListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_protocols_list::GetProtocolsList::orchestrate(&runtime_plugins, input).await
     }
 

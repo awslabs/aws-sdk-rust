@@ -86,6 +86,7 @@ impl ListPageResolutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_page_resolutions::ListPageResolutions::orchestrate(&runtime_plugins, input).await
     }
 

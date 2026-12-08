@@ -86,6 +86,7 @@ impl UpdateWorkerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_worker::UpdateWorker::orchestrate(&runtime_plugins, input).await
     }
 

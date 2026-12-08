@@ -101,6 +101,7 @@ impl DeleteStateMachineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_state_machine::DeleteStateMachine::orchestrate(&runtime_plugins, input).await
     }
 

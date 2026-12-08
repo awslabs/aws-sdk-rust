@@ -99,6 +99,7 @@ impl CreateMacSystemIntegrityProtectionModificationTaskFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::create_mac_system_integrity_protection_modification_task::CreateMacSystemIntegrityProtectionModificationTask::orchestrate(
             &runtime_plugins,
             input,

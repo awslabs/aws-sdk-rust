@@ -87,6 +87,7 @@ impl PutRegistryPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_registry_policy::PutRegistryPolicy::orchestrate(&runtime_plugins, input).await
     }
 

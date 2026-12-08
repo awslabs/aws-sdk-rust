@@ -86,6 +86,7 @@ impl GetMFADeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_mfa_device::GetMFADevice::orchestrate(&runtime_plugins, input).await
     }
 

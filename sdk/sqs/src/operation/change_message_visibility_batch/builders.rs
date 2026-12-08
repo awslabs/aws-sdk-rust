@@ -88,6 +88,7 @@ impl ChangeMessageVisibilityBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::change_message_visibility_batch::ChangeMessageVisibilityBatch::orchestrate(&runtime_plugins, input).await
     }
 

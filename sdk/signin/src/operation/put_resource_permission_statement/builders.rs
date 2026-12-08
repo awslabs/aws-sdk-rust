@@ -86,6 +86,7 @@ impl PutResourcePermissionStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_resource_permission_statement::PutResourcePermissionStatement::orchestrate(&runtime_plugins, input).await
     }
 

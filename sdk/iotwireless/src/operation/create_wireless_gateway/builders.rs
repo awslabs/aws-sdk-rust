@@ -95,6 +95,7 @@ impl CreateWirelessGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_wireless_gateway::CreateWirelessGateway::orchestrate(&runtime_plugins, input).await
     }
 

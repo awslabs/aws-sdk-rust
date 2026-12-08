@@ -87,6 +87,7 @@ impl GetHookResultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_hook_result::GetHookResult::orchestrate(&runtime_plugins, input).await
     }
 

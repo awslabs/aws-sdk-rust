@@ -86,6 +86,7 @@ impl DeleteCloudWatchAlarmTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cloud_watch_alarm_template::DeleteCloudWatchAlarmTemplate::orchestrate(&runtime_plugins, input).await
     }
 

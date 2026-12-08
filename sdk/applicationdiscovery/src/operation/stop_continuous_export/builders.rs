@@ -86,6 +86,7 @@ impl StopContinuousExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_continuous_export::StopContinuousExport::orchestrate(&runtime_plugins, input).await
     }
 

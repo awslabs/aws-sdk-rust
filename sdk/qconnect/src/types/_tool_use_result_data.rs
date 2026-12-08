@@ -12,6 +12,8 @@ pub struct ToolUseResultData {
     pub tool_result: ::aws_smithy_types::Document,
     /// <p>The input schema for the tool use result.</p>
     pub input_schema: ::std::option::Option<::aws_smithy_types::Document>,
+    tool_result_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    input_schema_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ToolUseResultData {
     /// <p>The identifier of the tool use instance.</p>
@@ -44,6 +46,36 @@ impl ::std::fmt::Debug for ToolUseResultData {
     }
 }
 impl ToolUseResultData {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `tool_result`, unless `tool_result` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `tool_result` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `tool_result` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `tool_result`.
+    pub fn tool_result_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.tool_result_v2.0.as_ref(), ::std::option::Option::Some(&self.tool_result))
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input_schema`, unless `input_schema` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `input_schema` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `input_schema` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `input_schema`.
+    pub fn input_schema_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.input_schema_v2.0.as_ref(), self.input_schema.as_ref())
+    }
+}
+impl ToolUseResultData {
     /// Creates a new builder-style object to manufacture [`ToolUseResultData`](crate::types::ToolUseResultData).
     pub fn builder() -> crate::types::builders::ToolUseResultDataBuilder {
         crate::types::builders::ToolUseResultDataBuilder::default()
@@ -58,6 +90,8 @@ pub struct ToolUseResultDataBuilder {
     pub(crate) tool_name: ::std::option::Option<::std::string::String>,
     pub(crate) tool_result: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) input_schema: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) tool_result_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) input_schema_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ToolUseResultDataBuilder {
     /// <p>The identifier of the tool use instance.</p>
@@ -119,6 +153,50 @@ impl ToolUseResultDataBuilder {
     pub fn get_input_schema(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.input_schema
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `tool_result`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `tool_result` or [`set_tool_result`](Self::set_tool_result).
+    /// When it is set, the built value's `tool_result` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn tool_result_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.tool_result_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `tool_result`.
+    ///
+    /// Clearing it with `None` lets a value set with `tool_result` or [`set_tool_result`](Self::set_tool_result) take effect again.
+    pub fn set_tool_result_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.tool_result_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `tool_result`, if one was set.
+    pub fn get_tool_result_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.tool_result_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input_schema`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `input_schema` or [`set_input_schema`](Self::set_input_schema).
+    /// When it is set, the built value's `input_schema` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn input_schema_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.input_schema_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input_schema`.
+    ///
+    /// Clearing it with `None` lets a value set with `input_schema` or [`set_input_schema`](Self::set_input_schema) take effect again.
+    pub fn set_input_schema_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.input_schema_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input_schema`, if one was set.
+    pub fn get_input_schema_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.input_schema_v2
+    }
     /// Consumes the builder and constructs a [`ToolUseResultData`](crate::types::ToolUseResultData).
     /// This method will fail if any of the following fields are not set:
     /// - [`tool_use_id`](crate::types::builders::ToolUseResultDataBuilder::tool_use_id)
@@ -138,13 +216,15 @@ impl ToolUseResultDataBuilder {
                     "tool_name was not specified but it is required when building ToolUseResultData",
                 )
             })?,
-            tool_result: self.tool_result.ok_or_else(|| {
+            tool_result: crate::document_v2_slot::public_value(self.tool_result_v2.as_ref(), self.tool_result).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "tool_result",
                     "tool_result was not specified but it is required when building ToolUseResultData",
                 )
             })?,
-            input_schema: self.input_schema,
+            input_schema: crate::document_v2_slot::public_value(self.input_schema_v2.as_ref(), self.input_schema),
+            tool_result_v2: crate::document_v2_slot::DocumentV2Slot(self.tool_result_v2),
+            input_schema_v2: crate::document_v2_slot::DocumentV2Slot(self.input_schema_v2),
         })
     }
 }

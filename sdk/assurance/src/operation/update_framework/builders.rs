@@ -86,6 +86,7 @@ impl UpdateFrameworkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_framework::UpdateFramework::orchestrate(&runtime_plugins, input).await
     }
 

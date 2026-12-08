@@ -86,6 +86,7 @@ impl ListPartnerEventSourceAccountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_partner_event_source_accounts::ListPartnerEventSourceAccounts::orchestrate(&runtime_plugins, input).await
     }
 

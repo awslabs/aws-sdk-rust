@@ -107,6 +107,7 @@ impl PutCompositeAlarmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_composite_alarm::PutCompositeAlarm::orchestrate(&runtime_plugins, input).await
     }
 

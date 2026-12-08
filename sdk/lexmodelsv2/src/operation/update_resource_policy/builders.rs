@@ -86,6 +86,7 @@ impl UpdateResourcePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_policy::UpdateResourcePolicy::orchestrate(&runtime_plugins, input).await
     }
 

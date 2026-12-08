@@ -89,6 +89,7 @@ impl StartInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_instance::StartInstance::orchestrate(&runtime_plugins, input).await
     }
 

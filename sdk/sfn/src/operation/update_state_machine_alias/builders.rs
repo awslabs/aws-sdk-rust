@@ -102,6 +102,7 @@ impl UpdateStateMachineAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_state_machine_alias::UpdateStateMachineAlias::orchestrate(&runtime_plugins, input).await
     }
 

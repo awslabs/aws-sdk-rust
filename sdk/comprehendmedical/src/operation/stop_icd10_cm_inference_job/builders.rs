@@ -86,6 +86,7 @@ impl StopICD10CMInferenceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_icd10_cm_inference_job::StopICD10CMInferenceJob::orchestrate(&runtime_plugins, input).await
     }
 

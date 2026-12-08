@@ -86,6 +86,7 @@ impl DeleteFailoverSlateConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_failover_slate_configuration::DeleteFailoverSlateConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

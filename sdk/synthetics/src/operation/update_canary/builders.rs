@@ -96,6 +96,7 @@ impl UpdateCanaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_canary::UpdateCanary::orchestrate(&runtime_plugins, input).await
     }
 

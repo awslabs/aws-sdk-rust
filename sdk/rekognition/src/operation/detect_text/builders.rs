@@ -93,6 +93,7 @@ impl DetectTextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_text::DetectText::orchestrate(&runtime_plugins, input).await
     }
 

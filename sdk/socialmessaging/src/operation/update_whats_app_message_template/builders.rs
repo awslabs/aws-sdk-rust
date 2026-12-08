@@ -86,6 +86,7 @@ impl UpdateWhatsAppMessageTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_whats_app_message_template::UpdateWhatsAppMessageTemplate::orchestrate(&runtime_plugins, input).await
     }
 

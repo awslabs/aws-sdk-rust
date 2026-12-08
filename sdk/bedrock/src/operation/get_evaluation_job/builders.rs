@@ -86,6 +86,7 @@ impl GetEvaluationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_evaluation_job::GetEvaluationJob::orchestrate(&runtime_plugins, input).await
     }
 

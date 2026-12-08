@@ -87,6 +87,7 @@ impl PutDefaultApplicationSettingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_default_application_setting::PutDefaultApplicationSetting::orchestrate(&runtime_plugins, input).await
     }
 

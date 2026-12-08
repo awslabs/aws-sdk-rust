@@ -86,6 +86,7 @@ impl ModifyDocumentPermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_document_permission::ModifyDocumentPermission::orchestrate(&runtime_plugins, input).await
     }
 

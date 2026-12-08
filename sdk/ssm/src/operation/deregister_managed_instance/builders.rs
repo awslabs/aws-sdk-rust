@@ -87,6 +87,7 @@ impl DeregisterManagedInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_managed_instance::DeregisterManagedInstance::orchestrate(&runtime_plugins, input).await
     }
 

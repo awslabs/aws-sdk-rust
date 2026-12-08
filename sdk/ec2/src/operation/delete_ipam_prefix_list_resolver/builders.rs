@@ -86,6 +86,7 @@ impl DeleteIpamPrefixListResolverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ipam_prefix_list_resolver::DeleteIpamPrefixListResolver::orchestrate(&runtime_plugins, input).await
     }
 

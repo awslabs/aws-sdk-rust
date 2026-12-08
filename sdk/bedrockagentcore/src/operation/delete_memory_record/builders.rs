@@ -87,6 +87,7 @@ impl DeleteMemoryRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_memory_record::DeleteMemoryRecord::orchestrate(&runtime_plugins, input).await
     }
 

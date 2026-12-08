@@ -90,6 +90,7 @@ impl ListLabelGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_label_groups::ListLabelGroups::orchestrate(&runtime_plugins, input).await
     }
 

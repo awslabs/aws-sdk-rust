@@ -138,6 +138,7 @@ impl GetDASHStreamingSessionURLFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dash_streaming_session_url::GetDASHStreamingSessionURL::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateMulticastGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_multicast_group::UpdateMulticastGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchGetSecurityControlsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_security_controls::BatchGetSecurityControls::orchestrate(&runtime_plugins, input).await
     }
 

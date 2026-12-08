@@ -100,6 +100,7 @@ impl TagSAMLProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_saml_provider::TagSAMLProvider::orchestrate(&runtime_plugins, input).await
     }
 

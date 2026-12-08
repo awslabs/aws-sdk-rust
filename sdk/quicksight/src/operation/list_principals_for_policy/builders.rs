@@ -87,6 +87,7 @@ impl ListPrincipalsForPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_principals_for_policy::ListPrincipalsForPolicy::orchestrate(&runtime_plugins, input).await
     }
 

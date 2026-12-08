@@ -86,6 +86,7 @@ impl PutVoiceConnectorOriginationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_voice_connector_origination::PutVoiceConnectorOrigination::orchestrate(&runtime_plugins, input).await
     }
 

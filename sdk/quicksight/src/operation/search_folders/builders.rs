@@ -86,6 +86,7 @@ impl SearchFoldersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_folders::SearchFolders::orchestrate(&runtime_plugins, input).await
     }
 

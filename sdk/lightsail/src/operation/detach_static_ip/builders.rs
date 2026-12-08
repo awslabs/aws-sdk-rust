@@ -86,6 +86,7 @@ impl DetachStaticIpFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_static_ip::DetachStaticIp::orchestrate(&runtime_plugins, input).await
     }
 

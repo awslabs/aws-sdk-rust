@@ -86,6 +86,7 @@ impl GetArchitectureRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_architecture_recommendations::GetArchitectureRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

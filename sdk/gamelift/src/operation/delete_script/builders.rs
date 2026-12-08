@@ -92,6 +92,7 @@ impl DeleteScriptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_script::DeleteScript::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl GenerateMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_mapping::GenerateMapping::orchestrate(&runtime_plugins, input).await
     }
 

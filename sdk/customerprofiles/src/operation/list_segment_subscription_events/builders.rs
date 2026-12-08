@@ -87,6 +87,7 @@ impl ListSegmentSubscriptionEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_segment_subscription_events::ListSegmentSubscriptionEvents::orchestrate(&runtime_plugins, input).await
     }
 

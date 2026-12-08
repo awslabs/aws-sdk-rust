@@ -86,6 +86,7 @@ impl ListAIPromptVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ai_prompt_versions::ListAIPromptVersions::orchestrate(&runtime_plugins, input).await
     }
 

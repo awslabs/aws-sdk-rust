@@ -90,6 +90,7 @@ impl ListPlatformVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_platform_versions::ListPlatformVersions::orchestrate(&runtime_plugins, input).await
     }
 

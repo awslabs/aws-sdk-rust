@@ -86,6 +86,7 @@ impl DisallowIntermediateTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disallow_intermediate_table::DisallowIntermediateTable::orchestrate(&runtime_plugins, input).await
     }
 

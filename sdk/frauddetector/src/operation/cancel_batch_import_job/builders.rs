@@ -86,6 +86,7 @@ impl CancelBatchImportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_batch_import_job::CancelBatchImportJob::orchestrate(&runtime_plugins, input).await
     }
 

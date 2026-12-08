@@ -87,6 +87,7 @@ impl DescribeImageSigningStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_image_signing_status::DescribeImageSigningStatus::orchestrate(&runtime_plugins, input).await
     }
 

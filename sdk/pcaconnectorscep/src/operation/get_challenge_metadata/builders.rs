@@ -86,6 +86,7 @@ impl GetChallengeMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_challenge_metadata::GetChallengeMetadata::orchestrate(&runtime_plugins, input).await
     }
 

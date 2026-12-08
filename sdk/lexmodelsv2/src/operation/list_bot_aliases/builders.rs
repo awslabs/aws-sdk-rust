@@ -86,6 +86,7 @@ impl ListBotAliasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bot_aliases::ListBotAliases::orchestrate(&runtime_plugins, input).await
     }
 

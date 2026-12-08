@@ -86,6 +86,7 @@ impl DeletePrivateGraphEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_private_graph_endpoint::DeletePrivateGraphEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

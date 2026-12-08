@@ -87,6 +87,7 @@ impl UpdateLoginProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_login_profile::UpdateLoginProfile::orchestrate(&runtime_plugins, input).await
     }
 

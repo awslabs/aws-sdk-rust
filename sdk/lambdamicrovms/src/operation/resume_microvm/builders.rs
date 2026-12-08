@@ -86,6 +86,7 @@ impl ResumeMicrovmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_microvm::ResumeMicrovm::orchestrate(&runtime_plugins, input).await
     }
 

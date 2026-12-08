@@ -87,6 +87,7 @@ impl ResetNotificationSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_notification_settings::ResetNotificationSettings::orchestrate(&runtime_plugins, input).await
     }
 

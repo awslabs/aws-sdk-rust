@@ -92,6 +92,7 @@ impl DescribeFleetAdvisorSchemaObjectSummaryFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_fleet_advisor_schema_object_summary::DescribeFleetAdvisorSchemaObjectSummary::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -88,6 +88,7 @@ impl StopCalculationExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_calculation_execution::StopCalculationExecution::orchestrate(&runtime_plugins, input).await
     }
 

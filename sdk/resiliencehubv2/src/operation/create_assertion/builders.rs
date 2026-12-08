@@ -86,6 +86,7 @@ impl CreateAssertionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_assertion::CreateAssertion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl CreateScheduledAuditFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_scheduled_audit::CreateScheduledAudit::orchestrate(&runtime_plugins, input).await
     }
 

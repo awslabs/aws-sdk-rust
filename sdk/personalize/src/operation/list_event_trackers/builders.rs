@@ -86,6 +86,7 @@ impl ListEventTrackersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_event_trackers::ListEventTrackers::orchestrate(&runtime_plugins, input).await
     }
 

@@ -99,6 +99,7 @@ impl PutBucketOwnershipControlsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_bucket_ownership_controls::PutBucketOwnershipControls::orchestrate(&runtime_plugins, input).await
     }
 

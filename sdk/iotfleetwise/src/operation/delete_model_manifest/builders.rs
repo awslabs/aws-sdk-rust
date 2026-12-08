@@ -86,6 +86,7 @@ impl DeleteModelManifestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_model_manifest::DeleteModelManifest::orchestrate(&runtime_plugins, input).await
     }
 

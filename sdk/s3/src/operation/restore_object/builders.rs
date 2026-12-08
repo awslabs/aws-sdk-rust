@@ -175,6 +175,7 @@ impl RestoreObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_object::RestoreObject::orchestrate(&runtime_plugins, input).await
     }
 

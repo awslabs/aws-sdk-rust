@@ -87,6 +87,7 @@ impl GetQueryLoggingConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_query_logging_config::GetQueryLoggingConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl ListActivatedRulesInRuleGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_activated_rules_in_rule_group::ListActivatedRulesInRuleGroup::orchestrate(&runtime_plugins, input).await
     }
 

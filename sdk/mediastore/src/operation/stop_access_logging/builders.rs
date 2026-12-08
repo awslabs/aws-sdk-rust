@@ -86,6 +86,7 @@ impl StopAccessLoggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_access_logging::StopAccessLogging::orchestrate(&runtime_plugins, input).await
     }
 

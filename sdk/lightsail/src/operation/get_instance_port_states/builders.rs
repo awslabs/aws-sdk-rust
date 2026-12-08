@@ -86,6 +86,7 @@ impl GetInstancePortStatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_instance_port_states::GetInstancePortStates::orchestrate(&runtime_plugins, input).await
     }
 

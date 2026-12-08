@@ -86,6 +86,7 @@ impl EnableInsightRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_insight_rules::EnableInsightRules::orchestrate(&runtime_plugins, input).await
     }
 

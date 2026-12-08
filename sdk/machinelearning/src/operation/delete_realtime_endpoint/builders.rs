@@ -86,6 +86,7 @@ impl DeleteRealtimeEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_realtime_endpoint::DeleteRealtimeEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

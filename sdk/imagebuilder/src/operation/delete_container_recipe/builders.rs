@@ -86,6 +86,7 @@ impl DeleteContainerRecipeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_container_recipe::DeleteContainerRecipe::orchestrate(&runtime_plugins, input).await
     }
 

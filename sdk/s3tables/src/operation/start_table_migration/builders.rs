@@ -104,6 +104,7 @@ impl StartTableMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_table_migration::StartTableMigration::orchestrate(&runtime_plugins, input).await
     }
 

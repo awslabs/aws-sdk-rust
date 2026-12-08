@@ -89,6 +89,7 @@ impl ListPermissionSetsProvisionedToAccountFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_permission_sets_provisioned_to_account::ListPermissionSetsProvisionedToAccount::orchestrate(&runtime_plugins, input)
             .await
     }

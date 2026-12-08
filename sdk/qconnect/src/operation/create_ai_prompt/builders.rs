@@ -86,6 +86,7 @@ impl CreateAIPromptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_ai_prompt::CreateAIPrompt::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl StartReportCreationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_report_creation::StartReportCreation::orchestrate(&runtime_plugins, input).await
     }
 

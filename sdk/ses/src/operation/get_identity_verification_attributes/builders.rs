@@ -89,6 +89,7 @@ impl GetIdentityVerificationAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_identity_verification_attributes::GetIdentityVerificationAttributes::orchestrate(&runtime_plugins, input).await
     }
 

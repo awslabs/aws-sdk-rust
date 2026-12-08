@@ -94,6 +94,7 @@ impl ListMetadataGenerationRunsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_metadata_generation_runs::ListMetadataGenerationRuns::orchestrate(&runtime_plugins, input).await
     }
 

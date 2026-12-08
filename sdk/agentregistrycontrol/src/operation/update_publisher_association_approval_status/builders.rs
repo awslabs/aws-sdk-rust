@@ -89,6 +89,7 @@ impl UpdatePublisherAssociationApprovalStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_publisher_association_approval_status::UpdatePublisherAssociationApprovalStatus::orchestrate(&runtime_plugins, input)
             .await
     }

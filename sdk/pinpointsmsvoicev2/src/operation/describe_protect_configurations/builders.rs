@@ -86,6 +86,7 @@ impl DescribeProtectConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_protect_configurations::DescribeProtectConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListResourcesByConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resources_by_connector::ListResourcesByConnector::orchestrate(&runtime_plugins, input).await
     }
 

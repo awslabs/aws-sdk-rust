@@ -86,6 +86,7 @@ impl ModifyGlobalReplicationGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_global_replication_group::ModifyGlobalReplicationGroup::orchestrate(&runtime_plugins, input).await
     }
 

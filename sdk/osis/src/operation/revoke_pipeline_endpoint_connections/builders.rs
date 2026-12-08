@@ -86,6 +86,7 @@ impl RevokePipelineEndpointConnectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_pipeline_endpoint_connections::RevokePipelineEndpointConnections::orchestrate(&runtime_plugins, input).await
     }
 

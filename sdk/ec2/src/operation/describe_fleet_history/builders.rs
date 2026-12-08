@@ -88,6 +88,7 @@ impl DescribeFleetHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_fleet_history::DescribeFleetHistory::orchestrate(&runtime_plugins, input).await
     }
 

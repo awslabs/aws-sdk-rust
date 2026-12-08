@@ -86,6 +86,7 @@ impl PutConnectorTelemetryManifestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_connector_telemetry_manifest::PutConnectorTelemetryManifest::orchestrate(&runtime_plugins, input).await
     }
 

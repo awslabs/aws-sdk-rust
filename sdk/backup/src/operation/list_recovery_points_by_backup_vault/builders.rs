@@ -86,6 +86,7 @@ impl ListRecoveryPointsByBackupVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recovery_points_by_backup_vault::ListRecoveryPointsByBackupVault::orchestrate(&runtime_plugins, input).await
     }
 

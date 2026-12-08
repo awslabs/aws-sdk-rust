@@ -88,6 +88,7 @@ impl AcknowledgeDeadLetterQueueRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::acknowledge_dead_letter_queue_records::AcknowledgeDeadLetterQueueRecords::orchestrate(&runtime_plugins, input).await
     }
 

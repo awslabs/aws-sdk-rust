@@ -86,6 +86,7 @@ impl DeleteSignalMapFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_signal_map::DeleteSignalMap::orchestrate(&runtime_plugins, input).await
     }
 

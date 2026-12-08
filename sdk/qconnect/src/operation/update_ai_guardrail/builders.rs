@@ -86,6 +86,7 @@ impl UpdateAIGuardrailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ai_guardrail::UpdateAIGuardrail::orchestrate(&runtime_plugins, input).await
     }
 

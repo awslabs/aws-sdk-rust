@@ -86,6 +86,7 @@ impl ListChatSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_chat_sessions::ListChatSessions::orchestrate(&runtime_plugins, input).await
     }
 

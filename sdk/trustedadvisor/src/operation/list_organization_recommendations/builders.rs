@@ -86,6 +86,7 @@ impl ListOrganizationRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_organization_recommendations::ListOrganizationRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

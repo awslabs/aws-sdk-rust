@@ -105,6 +105,7 @@ impl ListGrantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_grants::ListGrants::orchestrate(&runtime_plugins, input).await
     }
 

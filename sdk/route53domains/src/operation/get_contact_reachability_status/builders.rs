@@ -87,6 +87,7 @@ impl GetContactReachabilityStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_contact_reachability_status::GetContactReachabilityStatus::orchestrate(&runtime_plugins, input).await
     }
 

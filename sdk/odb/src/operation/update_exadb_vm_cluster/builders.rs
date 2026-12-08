@@ -86,6 +86,7 @@ impl UpdateExadbVmClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_exadb_vm_cluster::UpdateExadbVmCluster::orchestrate(&runtime_plugins, input).await
     }
 

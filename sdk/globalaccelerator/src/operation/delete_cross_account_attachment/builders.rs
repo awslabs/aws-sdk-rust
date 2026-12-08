@@ -87,6 +87,7 @@ impl DeleteCrossAccountAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cross_account_attachment::DeleteCrossAccountAttachment::orchestrate(&runtime_plugins, input).await
     }
 

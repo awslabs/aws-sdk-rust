@@ -86,6 +86,7 @@ impl StopArchiveSearchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_archive_search::StopArchiveSearch::orchestrate(&runtime_plugins, input).await
     }
 

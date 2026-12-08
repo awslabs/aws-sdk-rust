@@ -86,6 +86,7 @@ impl GetReadSetMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_read_set_metadata::GetReadSetMetadata::orchestrate(&runtime_plugins, input).await
     }
 

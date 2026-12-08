@@ -86,6 +86,7 @@ impl ResetRuntimeLogConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_runtime_log_configuration::ResetRuntimeLogConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

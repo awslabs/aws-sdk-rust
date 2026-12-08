@@ -86,6 +86,7 @@ impl ListAgentRuntimesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agent_runtimes::ListAgentRuntimes::orchestrate(&runtime_plugins, input).await
     }
 

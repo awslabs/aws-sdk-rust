@@ -129,6 +129,7 @@ impl UpdateThemePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_theme_permissions::UpdateThemePermissions::orchestrate(&runtime_plugins, input).await
     }
 

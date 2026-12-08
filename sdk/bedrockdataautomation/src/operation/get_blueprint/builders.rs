@@ -86,6 +86,7 @@ impl GetBlueprintFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_blueprint::GetBlueprint::orchestrate(&runtime_plugins, input).await
     }
 

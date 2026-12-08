@@ -86,6 +86,7 @@ impl ListDurableExecutionsByFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_durable_executions_by_function::ListDurableExecutionsByFunction::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateQuoteFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_quote::UpdateQuote::orchestrate(&runtime_plugins, input).await
     }
 

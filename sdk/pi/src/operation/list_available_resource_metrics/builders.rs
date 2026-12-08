@@ -86,6 +86,7 @@ impl ListAvailableResourceMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_available_resource_metrics::ListAvailableResourceMetrics::orchestrate(&runtime_plugins, input).await
     }
 

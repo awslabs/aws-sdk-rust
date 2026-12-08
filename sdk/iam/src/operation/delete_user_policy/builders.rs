@@ -87,6 +87,7 @@ impl DeleteUserPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_user_policy::DeleteUserPolicy::orchestrate(&runtime_plugins, input).await
     }
 

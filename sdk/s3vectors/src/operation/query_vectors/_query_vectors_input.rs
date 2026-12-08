@@ -34,6 +34,7 @@ pub struct QueryVectorsInput {
     pub return_scores: ::std::option::Option<bool>,
     /// <p>Pagination token from a previous request. The value of this field is empty for an initial request.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
+    filter_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl QueryVectorsInput {
     /// <p>The name of the vector bucket that contains the vector index.</p>
@@ -113,6 +114,22 @@ impl ::std::fmt::Debug for QueryVectorsInput {
     }
 }
 impl QueryVectorsInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filter`, unless `filter` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `filter` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `filter` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `filter`.
+    pub fn filter_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.filter_v2.0.as_ref(), self.filter.as_ref())
+    }
+}
+impl QueryVectorsInput {
     /// Creates a new builder-style object to manufacture [`QueryVectorsInput`](crate::operation::query_vectors::QueryVectorsInput).
     pub fn builder() -> crate::operation::query_vectors::builders::QueryVectorsInputBuilder {
         crate::operation::query_vectors::builders::QueryVectorsInputBuilder::default()
@@ -135,6 +152,7 @@ pub struct QueryVectorsInputBuilder {
     pub(crate) query_texts: ::std::option::Option<::std::vec::Vec<crate::types::QueryText>>,
     pub(crate) return_scores: ::std::option::Option<bool>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
+    pub(crate) filter_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl QueryVectorsInputBuilder {
     /// <p>The name of the vector bucket that contains the vector index.</p>
@@ -333,6 +351,27 @@ impl QueryVectorsInputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filter`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `filter` or [`set_filter`](Self::set_filter).
+    /// When it is set, the built value's `filter` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn filter_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.filter_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filter`.
+    ///
+    /// Clearing it with `None` lets a value set with `filter` or [`set_filter`](Self::set_filter) take effect again.
+    pub fn set_filter_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.filter_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filter`, if one was set.
+    pub fn get_filter_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.filter_v2
+    }
     /// Consumes the builder and constructs a [`QueryVectorsInput`](crate::operation::query_vectors::QueryVectorsInput).
     pub fn build(
         self,
@@ -343,13 +382,14 @@ impl QueryVectorsInputBuilder {
             index_arn: self.index_arn,
             top_k: self.top_k,
             query_vector: self.query_vector,
-            filter: self.filter,
+            filter: crate::document_v2_slot::public_value(self.filter_v2.as_ref(), self.filter),
             query_mode: self.query_mode,
             return_metadata: self.return_metadata,
             return_distance: self.return_distance,
             query_texts: self.query_texts,
             return_scores: self.return_scores,
             next_token: self.next_token,
+            filter_v2: crate::document_v2_slot::DocumentV2Slot(self.filter_v2),
         })
     }
 }

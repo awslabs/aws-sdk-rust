@@ -89,6 +89,7 @@ impl SendAgentOrganizationalReportDataToS3FluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::send_agent_organizational_report_data_to_s3::SendAgentOrganizationalReportDataToS3::orchestrate(&runtime_plugins, input)
             .await
     }

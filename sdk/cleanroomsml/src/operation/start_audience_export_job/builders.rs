@@ -86,6 +86,7 @@ impl StartAudienceExportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_audience_export_job::StartAudienceExportJob::orchestrate(&runtime_plugins, input).await
     }
 

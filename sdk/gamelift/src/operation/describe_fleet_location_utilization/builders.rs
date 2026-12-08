@@ -93,6 +93,7 @@ impl DescribeFleetLocationUtilizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_fleet_location_utilization::DescribeFleetLocationUtilization::orchestrate(&runtime_plugins, input).await
     }
 

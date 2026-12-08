@@ -146,7 +146,9 @@ impl From<&Request> for http_1x::Request<()> {
         let mut builder = http_1x::Request::builder().uri(request.uri.as_str());
         for (k, values) in request.headers.iter() {
             for v in values {
-                builder = builder.header(k, v);
+                // Bytes rather than `&String`, whose conversion rejects non-ASCII characters
+                // since `http` 1.6.0. Recorded values can be any UTF-8 header value.
+                builder = builder.header(k, v.as_bytes());
             }
         }
         builder.method(request.method.as_str()).body(()).unwrap()
@@ -407,7 +409,7 @@ mod tests {
             connection.events().as_slice(),
             network_traffic.events.as_slice()
         );
-        let requests = inner.take_requests().await;
+        let requests = inner.take_requests_http_02x().await;
         assert_eq!(
             requests[0].uri(),
             &http_02x::Uri::from_static("https://www.example.com")
@@ -416,6 +418,39 @@ mod tests {
             requests[0].body(),
             &Bytes::from_static("hello world".as_bytes())
         );
+        Ok(())
+    }
+
+    #[test]
+    fn non_ascii_request_header_values_are_replayed() {
+        let request = Request {
+            uri: "https://www.example.com/".into(),
+            headers: IndexMap::from([("x-meta".to_string(), vec!["café".to_string()])]),
+            method: "POST".into(),
+        };
+        let replayed: http_1x::Request<()> = (&request).into();
+        assert_eq!("café".as_bytes(), replayed.headers()["x-meta"].as_bytes());
+    }
+
+    #[tokio::test]
+    async fn non_ascii_response_header_values_are_replayed() -> Result<(), Box<dyn Error>> {
+        use aws_smithy_runtime_api::client::http::HttpConnector;
+
+        let network_traffic = fs::read_to_string("test-data/example.com.json")?;
+        let mut network_traffic: NetworkTraffic = serde_json::from_str(&network_traffic)?;
+        for event in &mut network_traffic.events {
+            if let Action::Response {
+                response: Ok(Response { headers, .. }),
+            } = &mut event.action
+            {
+                headers.insert("x-meta".into(), vec!["café".into()]);
+            }
+        }
+        let client = ReplayingClient::new(network_traffic.events);
+        let request = http_1x::Request::post("https://www.example.com")
+            .body(aws_smithy_types::body::SdkBody::from("hello world"))?;
+        let response = client.call(request.try_into()?).await?;
+        assert_eq!(Some("café"), response.headers().get("x-meta"));
         Ok(())
     }
 }

@@ -86,6 +86,7 @@ impl GetEncryptionKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_encryption_key::GetEncryptionKey::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartFuotaTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_fuota_task::StartFuotaTask::orchestrate(&runtime_plugins, input).await
     }
 

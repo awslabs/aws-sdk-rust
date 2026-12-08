@@ -88,6 +88,7 @@ impl GetCustomVerificationEmailTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_custom_verification_email_template::GetCustomVerificationEmailTemplate::orchestrate(&runtime_plugins, input).await
     }
 

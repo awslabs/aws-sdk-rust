@@ -86,6 +86,7 @@ impl ListIdNamespacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_id_namespaces::ListIdNamespaces::orchestrate(&runtime_plugins, input).await
     }
 

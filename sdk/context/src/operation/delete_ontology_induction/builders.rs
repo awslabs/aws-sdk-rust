@@ -86,6 +86,7 @@ impl DeleteOntologyInductionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ontology_induction::DeleteOntologyInduction::orchestrate(&runtime_plugins, input).await
     }
 

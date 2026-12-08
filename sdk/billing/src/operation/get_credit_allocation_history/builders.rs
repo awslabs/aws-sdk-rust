@@ -86,6 +86,7 @@ impl GetCreditAllocationHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_credit_allocation_history::GetCreditAllocationHistory::orchestrate(&runtime_plugins, input).await
     }
 

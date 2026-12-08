@@ -91,6 +91,7 @@ impl RemoveTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_targets::RemoveTargets::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateApiKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_api_key::UpdateApiKey::orchestrate(&runtime_plugins, input).await
     }
 

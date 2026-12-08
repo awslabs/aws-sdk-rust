@@ -89,6 +89,7 @@ impl StartDBInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_db_instance::StartDBInstance::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RemoveSchemaVersionMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_schema_version_metadata::RemoveSchemaVersionMetadata::orchestrate(&runtime_plugins, input).await
     }
 

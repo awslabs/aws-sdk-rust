@@ -86,6 +86,7 @@ impl StopSpeakerSearchTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_speaker_search_task::StopSpeakerSearchTask::orchestrate(&runtime_plugins, input).await
     }
 

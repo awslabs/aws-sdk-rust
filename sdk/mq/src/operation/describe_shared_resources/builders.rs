@@ -86,6 +86,7 @@ impl DescribeSharedResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_shared_resources::DescribeSharedResources::orchestrate(&runtime_plugins, input).await
     }
 

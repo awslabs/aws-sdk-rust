@@ -88,6 +88,7 @@ impl CreateProvisioningArtifactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_provisioning_artifact::CreateProvisioningArtifact::orchestrate(&runtime_plugins, input).await
     }
 

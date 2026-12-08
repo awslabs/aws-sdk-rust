@@ -87,6 +87,7 @@ impl DeleteTrustAnchorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_trust_anchor::DeleteTrustAnchor::orchestrate(&runtime_plugins, input).await
     }
 

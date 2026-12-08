@@ -86,6 +86,7 @@ impl GetCertificateAuthorityCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_certificate_authority_certificate::GetCertificateAuthorityCertificate::orchestrate(&runtime_plugins, input).await
     }
 

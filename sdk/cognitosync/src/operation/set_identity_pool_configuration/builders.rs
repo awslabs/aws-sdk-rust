@@ -108,6 +108,7 @@ impl SetIdentityPoolConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_identity_pool_configuration::SetIdentityPoolConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

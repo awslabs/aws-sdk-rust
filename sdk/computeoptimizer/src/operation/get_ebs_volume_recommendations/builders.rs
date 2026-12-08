@@ -87,6 +87,7 @@ impl GetEBSVolumeRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ebs_volume_recommendations::GetEBSVolumeRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListOauth2CredentialProvidersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_oauth2_credential_providers::ListOauth2CredentialProviders::orchestrate(&runtime_plugins, input).await
     }
 

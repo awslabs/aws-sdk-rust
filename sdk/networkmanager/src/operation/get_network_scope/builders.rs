@@ -86,6 +86,7 @@ impl GetNetworkScopeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_network_scope::GetNetworkScope::orchestrate(&runtime_plugins, input).await
     }
 

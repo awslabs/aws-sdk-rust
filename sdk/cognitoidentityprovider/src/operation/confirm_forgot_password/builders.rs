@@ -88,6 +88,7 @@ impl ConfirmForgotPasswordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_forgot_password::ConfirmForgotPassword::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListDetectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_detectors::ListDetectors::orchestrate(&runtime_plugins, input).await
     }
 

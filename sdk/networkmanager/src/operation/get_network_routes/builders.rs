@@ -86,6 +86,7 @@ impl GetNetworkRoutesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_network_routes::GetNetworkRoutes::orchestrate(&runtime_plugins, input).await
     }
 

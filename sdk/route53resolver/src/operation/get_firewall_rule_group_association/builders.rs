@@ -86,6 +86,7 @@ impl GetFirewallRuleGroupAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_firewall_rule_group_association::GetFirewallRuleGroupAssociation::orchestrate(&runtime_plugins, input).await
     }
 

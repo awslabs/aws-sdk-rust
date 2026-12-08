@@ -86,6 +86,7 @@ impl DeleteContactFlowModuleAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_contact_flow_module_alias::DeleteContactFlowModuleAlias::orchestrate(&runtime_plugins, input).await
     }
 

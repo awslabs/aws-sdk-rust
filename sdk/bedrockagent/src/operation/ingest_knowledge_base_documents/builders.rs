@@ -86,6 +86,7 @@ impl IngestKnowledgeBaseDocumentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::ingest_knowledge_base_documents::IngestKnowledgeBaseDocuments::orchestrate(&runtime_plugins, input).await
     }
 

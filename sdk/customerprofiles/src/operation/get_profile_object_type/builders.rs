@@ -86,6 +86,7 @@ impl GetProfileObjectTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_profile_object_type::GetProfileObjectType::orchestrate(&runtime_plugins, input).await
     }
 

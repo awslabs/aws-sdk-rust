@@ -87,6 +87,7 @@ impl GetRoleTemplateVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_role_template_version::GetRoleTemplateVersion::orchestrate(&runtime_plugins, input).await
     }
 

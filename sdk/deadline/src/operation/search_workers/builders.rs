@@ -86,6 +86,7 @@ impl SearchWorkersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_workers::SearchWorkers::orchestrate(&runtime_plugins, input).await
     }
 

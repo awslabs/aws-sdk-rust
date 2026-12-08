@@ -86,6 +86,7 @@ impl AssociateThirdPartyFirewallFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_third_party_firewall::AssociateThirdPartyFirewall::orchestrate(&runtime_plugins, input).await
     }
 

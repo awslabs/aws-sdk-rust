@@ -86,6 +86,7 @@ impl GetUserAccessLoggingSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_user_access_logging_settings::GetUserAccessLoggingSettings::orchestrate(&runtime_plugins, input).await
     }
 

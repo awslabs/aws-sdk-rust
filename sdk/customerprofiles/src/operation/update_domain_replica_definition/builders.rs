@@ -88,6 +88,7 @@ impl UpdateDomainReplicaDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_domain_replica_definition::UpdateDomainReplicaDefinition::orchestrate(&runtime_plugins, input).await
     }
 

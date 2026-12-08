@@ -86,6 +86,7 @@ impl GetAnycastIpListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_anycast_ip_list::GetAnycastIpList::orchestrate(&runtime_plugins, input).await
     }
 

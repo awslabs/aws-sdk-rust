@@ -86,6 +86,7 @@ impl DescribeImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_image::DescribeImage::orchestrate(&runtime_plugins, input).await
     }
 

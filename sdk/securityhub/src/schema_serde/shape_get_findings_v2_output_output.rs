@@ -54,7 +54,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_fi
         &self,
         ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer,
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
-        if let Some(ref val) = self.findings {
+        if let Some(val) = self.findings_v2() {
+            ser.write_list(
+                &GETFINDINGSV2OUTPUT_MEMBER_FINDINGS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_document_v2(&aws_smithy_schema::prelude::DOCUMENT, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        } else if let Some(ref val) = self.findings {
             ser.write_list(
                 &GETFINDINGSV2OUTPUT_MEMBER_FINDINGS,
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
@@ -89,10 +99,10 @@ impl crate::operation::get_findings_v2::builders::GetFindingsV2OutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.findings = Some({
+                        self.findings_v2 = Some({
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
-                                container.push(deser.read_document(&::aws_smithy_schema::prelude::DOCUMENT)?);
+                                container.push(deser.read_document_v2(&::aws_smithy_schema::prelude::DOCUMENT)?);
                                 Ok(())
                             })?;
                             container

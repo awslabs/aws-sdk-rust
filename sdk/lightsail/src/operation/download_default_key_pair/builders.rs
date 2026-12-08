@@ -87,6 +87,7 @@ impl DownloadDefaultKeyPairFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::download_default_key_pair::DownloadDefaultKeyPair::orchestrate(&runtime_plugins, input).await
     }
 

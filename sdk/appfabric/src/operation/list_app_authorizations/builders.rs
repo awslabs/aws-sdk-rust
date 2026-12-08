@@ -86,6 +86,7 @@ impl ListAppAuthorizationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_app_authorizations::ListAppAuthorizations::orchestrate(&runtime_plugins, input).await
     }
 

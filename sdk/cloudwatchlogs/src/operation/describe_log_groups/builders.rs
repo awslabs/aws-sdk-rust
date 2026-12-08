@@ -89,6 +89,7 @@ impl DescribeLogGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_log_groups::DescribeLogGroups::orchestrate(&runtime_plugins, input).await
     }
 

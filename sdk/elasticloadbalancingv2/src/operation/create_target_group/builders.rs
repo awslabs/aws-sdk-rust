@@ -96,6 +96,7 @@ impl CreateTargetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_target_group::CreateTargetGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopModelCustomizationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_model_customization_job::StopModelCustomizationJob::orchestrate(&runtime_plugins, input).await
     }
 

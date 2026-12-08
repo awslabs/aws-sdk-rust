@@ -86,6 +86,7 @@ impl DeleteCollectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_collector::DeleteCollector::orchestrate(&runtime_plugins, input).await
     }
 

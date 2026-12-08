@@ -100,12 +100,14 @@ impl ListObservabilityConfigurationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_observability_configurations::ListObservabilityConfigurationsOutput {
-                observability_configuration_summary_list: self.observability_configuration_summary_list
+                observability_configuration_summary_list:
+                    self.observability_configuration_summary_list
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("observability_configuration_summary_list", "observability_configuration_summary_list was not specified but it is required when building ListObservabilityConfigurationsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

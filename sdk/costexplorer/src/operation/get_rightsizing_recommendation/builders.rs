@@ -87,6 +87,7 @@ impl GetRightsizingRecommendationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_rightsizing_recommendation::GetRightsizingRecommendation::orchestrate(&runtime_plugins, input).await
     }
 

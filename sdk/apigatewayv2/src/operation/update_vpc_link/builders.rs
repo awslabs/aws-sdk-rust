@@ -86,6 +86,7 @@ impl UpdateVpcLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_vpc_link::UpdateVpcLink::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteRelationalDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_relational_database::DeleteRelationalDatabase::orchestrate(&runtime_plugins, input).await
     }
 

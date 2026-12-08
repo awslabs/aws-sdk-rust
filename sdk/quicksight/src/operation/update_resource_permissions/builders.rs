@@ -87,6 +87,7 @@ impl UpdateResourcePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_permissions::UpdateResourcePermissions::orchestrate(&runtime_plugins, input).await
     }
 

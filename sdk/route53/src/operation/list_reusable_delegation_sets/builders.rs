@@ -86,6 +86,7 @@ impl ListReusableDelegationSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_reusable_delegation_sets::ListReusableDelegationSets::orchestrate(&runtime_plugins, input).await
     }
 

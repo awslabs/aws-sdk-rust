@@ -87,6 +87,7 @@ impl ListJobTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_job_templates::ListJobTemplates::orchestrate(&runtime_plugins, input).await
     }
 

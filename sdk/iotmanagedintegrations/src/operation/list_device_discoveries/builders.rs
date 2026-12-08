@@ -86,6 +86,7 @@ impl ListDeviceDiscoveriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_device_discoveries::ListDeviceDiscoveries::orchestrate(&runtime_plugins, input).await
     }
 

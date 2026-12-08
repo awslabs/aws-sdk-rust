@@ -89,6 +89,7 @@ impl DeregisterInstancesFromLoadBalancerFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::deregister_instances_from_load_balancer::DeregisterInstancesFromLoadBalancer::orchestrate(&runtime_plugins, input).await
     }
 

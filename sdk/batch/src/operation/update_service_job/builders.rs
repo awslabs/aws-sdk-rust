@@ -86,6 +86,7 @@ impl UpdateServiceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_job::UpdateServiceJob::orchestrate(&runtime_plugins, input).await
     }
 

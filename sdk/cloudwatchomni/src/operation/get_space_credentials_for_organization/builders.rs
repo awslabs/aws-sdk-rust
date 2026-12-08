@@ -86,6 +86,7 @@ impl GetSpaceCredentialsForOrganizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_space_credentials_for_organization::GetSpaceCredentialsForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

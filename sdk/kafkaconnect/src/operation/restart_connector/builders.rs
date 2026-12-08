@@ -86,6 +86,7 @@ impl RestartConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restart_connector::RestartConnector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeletePushTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_push_template::DeletePushTemplate::orchestrate(&runtime_plugins, input).await
     }
 

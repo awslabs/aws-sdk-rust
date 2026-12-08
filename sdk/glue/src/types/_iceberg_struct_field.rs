@@ -2,7 +2,7 @@
 
 /// <p>Defines a single field within an Iceberg table schema, including its identifier, name, data type, nullability, and documentation.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct IcebergStructField {
     /// <p>The unique identifier assigned to this field within the Iceberg table schema, used for schema evolution and field tracking.</p>
     pub id: i32,
@@ -18,6 +18,9 @@ pub struct IcebergStructField {
     pub initial_default: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Default value used to populate the field's value for any records written after the field was added to the schema, if the writer does not supply the field's value. This can be changed through schema evolution.</p>
     pub write_default: ::std::option::Option<::aws_smithy_types::Document>,
+    type_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    initial_default_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    write_default_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl IcebergStructField {
     /// <p>The unique identifier assigned to this field within the Iceberg table schema, used for schema evolution and field tracking.</p>
@@ -50,6 +53,63 @@ impl IcebergStructField {
         self.write_default.as_ref()
     }
 }
+impl ::std::fmt::Debug for IcebergStructField {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("IcebergStructField");
+        formatter.field("id", &self.id);
+        formatter.field("name", &self.name);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("required", &self.required);
+        formatter.field("doc", &self.doc);
+        formatter.field("initial_default", &self.initial_default);
+        formatter.field("write_default", &self.write_default);
+        formatter.finish()
+    }
+}
+impl IcebergStructField {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `type`, unless `type` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `type` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `type` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `type`.
+    pub fn type_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.type_v2.0.as_ref(), ::std::option::Option::Some(&self.r#type))
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `initial_default`, unless `initial_default` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `initial_default` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `initial_default` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `initial_default`.
+    pub fn initial_default_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.initial_default_v2.0.as_ref(), self.initial_default.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `write_default`, unless `write_default` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `write_default` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `write_default` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `write_default`.
+    pub fn write_default_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.write_default_v2.0.as_ref(), self.write_default.as_ref())
+    }
+}
 impl IcebergStructField {
     /// Creates a new builder-style object to manufacture [`IcebergStructField`](crate::types::IcebergStructField).
     pub fn builder() -> crate::types::builders::IcebergStructFieldBuilder {
@@ -58,7 +118,7 @@ impl IcebergStructField {
 }
 
 /// A builder for [`IcebergStructField`](crate::types::IcebergStructField).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct IcebergStructFieldBuilder {
     pub(crate) id: ::std::option::Option<i32>,
@@ -68,6 +128,9 @@ pub struct IcebergStructFieldBuilder {
     pub(crate) doc: ::std::option::Option<::std::string::String>,
     pub(crate) initial_default: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) write_default: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) type_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) initial_default_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) write_default_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl IcebergStructFieldBuilder {
     /// <p>The unique identifier assigned to this field within the Iceberg table schema, used for schema evolution and field tracking.</p>
@@ -172,6 +235,71 @@ impl IcebergStructFieldBuilder {
     pub fn get_write_default(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.write_default
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `type`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `type` or [`set_type`](Self::set_type).
+    /// When it is set, the built value's `type` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn type_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.type_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `type`.
+    ///
+    /// Clearing it with `None` lets a value set with `type` or [`set_type`](Self::set_type) take effect again.
+    pub fn set_type_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.type_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `type`, if one was set.
+    pub fn get_type_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.type_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `initial_default`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `initial_default` or [`set_initial_default`](Self::set_initial_default).
+    /// When it is set, the built value's `initial_default` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn initial_default_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.initial_default_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `initial_default`.
+    ///
+    /// Clearing it with `None` lets a value set with `initial_default` or [`set_initial_default`](Self::set_initial_default) take effect again.
+    pub fn set_initial_default_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.initial_default_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `initial_default`, if one was set.
+    pub fn get_initial_default_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.initial_default_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `write_default`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `write_default` or [`set_write_default`](Self::set_write_default).
+    /// When it is set, the built value's `write_default` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn write_default_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.write_default_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `write_default`.
+    ///
+    /// Clearing it with `None` lets a value set with `write_default` or [`set_write_default`](Self::set_write_default) take effect again.
+    pub fn set_write_default_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.write_default_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `write_default`, if one was set.
+    pub fn get_write_default_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.write_default_v2
+    }
     /// Consumes the builder and constructs a [`IcebergStructField`](crate::types::IcebergStructField).
     /// This method will fail if any of the following fields are not set:
     /// - [`name`](crate::types::builders::IcebergStructFieldBuilder::name)
@@ -185,7 +313,7 @@ impl IcebergStructFieldBuilder {
                     "name was not specified but it is required when building IcebergStructField",
                 )
             })?,
-            r#type: self.r#type.ok_or_else(|| {
+            r#type: crate::document_v2_slot::public_value(self.type_v2.as_ref(), self.r#type).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "r#type",
                     "r#type was not specified but it is required when building IcebergStructField",
@@ -193,8 +321,24 @@ impl IcebergStructFieldBuilder {
             })?,
             required: self.required.unwrap_or_default(),
             doc: self.doc,
-            initial_default: self.initial_default,
-            write_default: self.write_default,
+            initial_default: crate::document_v2_slot::public_value(self.initial_default_v2.as_ref(), self.initial_default),
+            write_default: crate::document_v2_slot::public_value(self.write_default_v2.as_ref(), self.write_default),
+            type_v2: crate::document_v2_slot::DocumentV2Slot(self.type_v2),
+            initial_default_v2: crate::document_v2_slot::DocumentV2Slot(self.initial_default_v2),
+            write_default_v2: crate::document_v2_slot::DocumentV2Slot(self.write_default_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for IcebergStructFieldBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("IcebergStructFieldBuilder");
+        formatter.field("id", &self.id);
+        formatter.field("name", &self.name);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("required", &self.required);
+        formatter.field("doc", &self.doc);
+        formatter.field("initial_default", &self.initial_default);
+        formatter.field("write_default", &self.write_default);
+        formatter.finish()
     }
 }

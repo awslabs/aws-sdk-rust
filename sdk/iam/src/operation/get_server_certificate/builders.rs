@@ -87,6 +87,7 @@ impl GetServerCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_server_certificate::GetServerCertificate::orchestrate(&runtime_plugins, input).await
     }
 

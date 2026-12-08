@@ -93,6 +93,7 @@ impl ListAssociatedAssetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_associated_assets::ListAssociatedAssets::orchestrate(&runtime_plugins, input).await
     }
 

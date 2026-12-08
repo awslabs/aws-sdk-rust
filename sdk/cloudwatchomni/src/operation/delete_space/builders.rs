@@ -86,6 +86,7 @@ impl DeleteSpaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_space::DeleteSpace::orchestrate(&runtime_plugins, input).await
     }
 

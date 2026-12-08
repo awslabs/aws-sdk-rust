@@ -99,6 +99,7 @@ impl RefreshCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::refresh_cache::RefreshCache::orchestrate(&runtime_plugins, input).await
     }
 

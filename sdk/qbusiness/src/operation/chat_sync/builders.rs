@@ -80,6 +80,7 @@ impl ChatSyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::chat_sync::ChatSync::orchestrate(&runtime_plugins, input).await
     }
 

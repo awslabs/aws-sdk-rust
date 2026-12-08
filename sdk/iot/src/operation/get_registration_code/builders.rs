@@ -88,6 +88,7 @@ impl GetRegistrationCodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_registration_code::GetRegistrationCode::orchestrate(&runtime_plugins, input).await
     }
 

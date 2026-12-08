@@ -86,6 +86,7 @@ impl RevokeUserSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_user_session::RevokeUserSession::orchestrate(&runtime_plugins, input).await
     }
 

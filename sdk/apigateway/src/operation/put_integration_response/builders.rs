@@ -86,6 +86,7 @@ impl PutIntegrationResponseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_integration_response::PutIntegrationResponse::orchestrate(&runtime_plugins, input).await
     }
 

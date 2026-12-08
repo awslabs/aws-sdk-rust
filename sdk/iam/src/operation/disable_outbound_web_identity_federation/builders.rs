@@ -89,6 +89,7 @@ impl DisableOutboundWebIdentityFederationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::disable_outbound_web_identity_federation::DisableOutboundWebIdentityFederation::orchestrate(&runtime_plugins, input).await
     }
 

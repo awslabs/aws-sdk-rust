@@ -86,6 +86,7 @@ impl GetCoreDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_core_definition::GetCoreDefinition::orchestrate(&runtime_plugins, input).await
     }
 

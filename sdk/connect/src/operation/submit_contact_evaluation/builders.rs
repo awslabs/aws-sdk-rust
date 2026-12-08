@@ -87,6 +87,7 @@ impl SubmitContactEvaluationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::submit_contact_evaluation::SubmitContactEvaluation::orchestrate(&runtime_plugins, input).await
     }
 

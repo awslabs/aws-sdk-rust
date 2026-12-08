@@ -86,6 +86,7 @@ impl GetLeaderboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_leaderboard::GetLeaderboard::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl RemoveStreamGroupLocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_stream_group_locations::RemoveStreamGroupLocations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetRandomPasswordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_random_password::GetRandomPassword::orchestrate(&runtime_plugins, input).await
     }
 

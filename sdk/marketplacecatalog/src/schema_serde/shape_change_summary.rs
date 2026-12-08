@@ -109,7 +109,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ChangeSumm
         if let Some(ref val) = self.details {
             ser.write_string(&CHANGESUMMARY_MEMBER_DETAILS, val)?;
         }
-        if let Some(ref val) = self.details_document {
+        if let Some(val) = self.details_document_v2() {
+            ser.write_document_v2(&CHANGESUMMARY_MEMBER_DETAILS_DOCUMENT, val)?;
+        } else if let Some(ref val) = self.details_document {
             ser.write_document(&CHANGESUMMARY_MEMBER_DETAILS_DOCUMENT, val)?;
         }
         if let Some(ref val) = self.error_detail_list {
@@ -168,7 +170,7 @@ impl crate::types::builders::ChangeSummaryBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.details_document = Some(deser.read_document(member)?);
+                        self.details_document_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(4) => {

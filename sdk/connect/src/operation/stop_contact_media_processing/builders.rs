@@ -86,6 +86,7 @@ impl StopContactMediaProcessingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_contact_media_processing::StopContactMediaProcessing::orchestrate(&runtime_plugins, input).await
     }
 

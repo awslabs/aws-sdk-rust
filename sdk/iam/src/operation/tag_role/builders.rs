@@ -97,6 +97,7 @@ impl TagRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_role::TagRole::orchestrate(&runtime_plugins, input).await
     }
 

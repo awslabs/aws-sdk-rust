@@ -86,6 +86,7 @@ impl GetCustomDomainAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_custom_domain_association::GetCustomDomainAssociation::orchestrate(&runtime_plugins, input).await
     }
 

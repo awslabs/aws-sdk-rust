@@ -88,6 +88,7 @@ impl RegisterSchemaVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_schema_version::RegisterSchemaVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl GetAccessKeyInfoFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_access_key_info::GetAccessKeyInfo::orchestrate(&runtime_plugins, input).await
     }
 

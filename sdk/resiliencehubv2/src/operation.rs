@@ -70,6 +70,12 @@ pub mod get_failure_mode_finding;
 /// Types for the `GetPolicy` operation.
 pub mod get_policy;
 
+/// Types for the `GetResilienceScore` operation.
+pub mod get_resilience_score;
+
+/// Types for the `GetScoringConfiguration` operation.
+pub mod get_scoring_configuration;
+
 /// Types for the `GetService` operation.
 pub mod get_service;
 
@@ -130,6 +136,9 @@ pub mod list_service_events;
 /// Types for the `ListServiceFunctions` operation.
 pub mod list_service_functions;
 
+/// Types for the `ListServiceScoreEvents` operation.
+pub mod list_service_score_events;
+
 /// Types for the `ListServiceTopologyEdges` operation.
 pub mod list_service_topology_edges;
 
@@ -171,6 +180,9 @@ pub mod list_tests;
 
 /// Types for the `ListUserJourneys` operation.
 pub mod list_user_journeys;
+
+/// Types for the `PutScoringConfiguration` operation.
+pub mod put_scoring_configuration;
 
 /// Types for the `PutTestSources` operation.
 pub mod put_test_sources;

@@ -87,6 +87,7 @@ impl ListTopicRuleDestinationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_topic_rule_destinations::ListTopicRuleDestinations::orchestrate(&runtime_plugins, input).await
     }
 

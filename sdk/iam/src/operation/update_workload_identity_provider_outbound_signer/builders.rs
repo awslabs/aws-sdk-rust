@@ -103,6 +103,7 @@ impl UpdateWorkloadIdentityProviderOutboundSignerFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::update_workload_identity_provider_outbound_signer::UpdateWorkloadIdentityProviderOutboundSigner::orchestrate(
             &runtime_plugins,
             input,

@@ -86,6 +86,7 @@ impl DisconnectUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disconnect_user::DisconnectUser::orchestrate(&runtime_plugins, input).await
     }
 

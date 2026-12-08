@@ -86,6 +86,7 @@ impl UpdateJourneyStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_journey_state::UpdateJourneyState::orchestrate(&runtime_plugins, input).await
     }
 

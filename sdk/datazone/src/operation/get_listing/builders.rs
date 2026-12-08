@@ -86,6 +86,7 @@ impl GetListingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_listing::GetListing::orchestrate(&runtime_plugins, input).await
     }
 

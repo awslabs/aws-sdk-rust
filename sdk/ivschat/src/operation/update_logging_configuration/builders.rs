@@ -86,6 +86,7 @@ impl UpdateLoggingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_logging_configuration::UpdateLoggingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

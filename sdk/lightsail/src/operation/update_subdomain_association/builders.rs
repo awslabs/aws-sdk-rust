@@ -90,6 +90,7 @@ impl UpdateSubdomainAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_subdomain_association::UpdateSubdomainAssociation::orchestrate(&runtime_plugins, input).await
     }
 

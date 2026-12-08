@@ -86,6 +86,7 @@ impl DeleteRLSPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_rls_policy::DeleteRLSPolicy::orchestrate(&runtime_plugins, input).await
     }
 

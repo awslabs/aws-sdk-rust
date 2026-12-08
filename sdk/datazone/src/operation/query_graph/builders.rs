@@ -86,6 +86,7 @@ impl QueryGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::query_graph::QueryGraph::orchestrate(&runtime_plugins, input).await
     }
 

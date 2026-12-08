@@ -89,6 +89,7 @@ impl ModifyReplicationGroupShardConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::modify_replication_group_shard_configuration::ModifyReplicationGroupShardConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

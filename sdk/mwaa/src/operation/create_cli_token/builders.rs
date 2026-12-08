@@ -86,6 +86,7 @@ impl CreateCliTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_cli_token::CreateCliToken::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteParameterGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_parameter_group::DeleteParameterGroup::orchestrate(&runtime_plugins, input).await
     }
 

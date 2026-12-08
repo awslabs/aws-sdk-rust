@@ -87,6 +87,7 @@ impl ResumeDurableExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_durable_execution::ResumeDurableExecution::orchestrate(&runtime_plugins, input).await
     }
 

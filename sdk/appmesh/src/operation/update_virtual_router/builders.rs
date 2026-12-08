@@ -86,6 +86,7 @@ impl UpdateVirtualRouterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_virtual_router::UpdateVirtualRouter::orchestrate(&runtime_plugins, input).await
     }
 

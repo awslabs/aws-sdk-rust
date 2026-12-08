@@ -86,6 +86,7 @@ impl GetDomainForOrganizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_for_organization::GetDomainForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

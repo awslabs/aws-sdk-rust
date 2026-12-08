@@ -86,6 +86,7 @@ impl DescribeVerifiedDestinationNumbersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_verified_destination_numbers::DescribeVerifiedDestinationNumbers::orchestrate(&runtime_plugins, input).await
     }
 

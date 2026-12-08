@@ -87,6 +87,7 @@ impl CreatePublicVirtualInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_public_virtual_interface::CreatePublicVirtualInterface::orchestrate(&runtime_plugins, input).await
     }
 

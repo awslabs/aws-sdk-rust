@@ -88,6 +88,7 @@ impl ListDecoderManifestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_decoder_manifests::ListDecoderManifests::orchestrate(&runtime_plugins, input).await
     }
 

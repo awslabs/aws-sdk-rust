@@ -87,6 +87,7 @@ impl DisableImageBlockPublicAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_image_block_public_access::DisableImageBlockPublicAccess::orchestrate(&runtime_plugins, input).await
     }
 

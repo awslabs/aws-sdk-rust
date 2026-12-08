@@ -158,27 +158,3 @@ pub(crate) fn settings_correct_errors(mut builder: crate::types::builders::Setti
     }
     builder
 }
-
-pub(crate) fn instance_summary_correct_errors(
-    mut builder: crate::types::builders::InstanceSummaryBuilder,
-) -> crate::types::builders::InstanceSummaryBuilder {
-    if builder.instance_id.is_none() {
-        builder.instance_id = Some(Default::default())
-    }
-    if builder.status.is_none() {
-        builder.status = Some(Default::default())
-    }
-    if builder.products.is_none() {
-        builder.products = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn domain_network_settings_correct_errors(
-    mut builder: crate::types::builders::DomainNetworkSettingsBuilder,
-) -> crate::types::builders::DomainNetworkSettingsBuilder {
-    if builder.subnets.is_none() {
-        builder.subnets = Some(Default::default())
-    }
-    builder
-}

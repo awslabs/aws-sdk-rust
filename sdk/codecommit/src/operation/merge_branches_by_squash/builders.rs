@@ -86,6 +86,7 @@ impl MergeBranchesBySquashFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::merge_branches_by_squash::MergeBranchesBySquash::orchestrate(&runtime_plugins, input).await
     }
 

@@ -94,6 +94,7 @@ impl UpdateApplicationMaintenanceConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_application_maintenance_configuration::UpdateApplicationMaintenanceConfiguration::orchestrate(
             &runtime_plugins,
             input,

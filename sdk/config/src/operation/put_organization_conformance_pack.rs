@@ -107,78 +107,102 @@ impl PutOrganizationConformancePack {
 pub(crate) mod error_registry {
     pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry::TypeRegistry> = ::std::sync::LazyLock::new(|| {
         ::aws_smithy_schema::registry::TypeRegistry::builder()
-                            .insert_error_shape(
-                        crate::types::error::InsufficientPermissionsException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            .insert(
+                    crate::types::error::InsufficientPermissionsException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InsufficientPermissionsException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InsufficientPermissionsException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InsufficientPermissionsException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::MaxNumberOfOrganizationConformancePacksExceededException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InsufficientPermissionsException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InsufficientPermissionsException>(),
+                )
+.insert(
+                    crate::types::error::MaxNumberOfOrganizationConformancePacksExceededException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::MaxNumberOfOrganizationConformancePacksExceededException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::MaxNumberOfOrganizationConformancePacksExceededException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::MaxNumberOfOrganizationConformancePacksExceededException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::NoAvailableOrganizationException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::MaxNumberOfOrganizationConformancePacksExceededException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::MaxNumberOfOrganizationConformancePacksExceededException>(),
+                )
+.insert(
+                    crate::types::error::NoAvailableOrganizationException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::NoAvailableOrganizationException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::NoAvailableOrganizationException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::NoAvailableOrganizationException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::OrganizationAccessDeniedException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::NoAvailableOrganizationException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::NoAvailableOrganizationException>(),
+                )
+.insert(
+                    crate::types::error::OrganizationAccessDeniedException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::OrganizationAccessDeniedException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::OrganizationAccessDeniedException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::OrganizationAccessDeniedException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::OrganizationAllFeaturesNotEnabledException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::OrganizationAccessDeniedException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::OrganizationAccessDeniedException>(),
+                )
+.insert(
+                    crate::types::error::OrganizationAllFeaturesNotEnabledException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::OrganizationAllFeaturesNotEnabledException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::OrganizationAllFeaturesNotEnabledException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::OrganizationAllFeaturesNotEnabledException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::OrganizationConformancePackTemplateValidationException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::OrganizationAllFeaturesNotEnabledException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::OrganizationAllFeaturesNotEnabledException>(),
+                )
+.insert(
+                    crate::types::error::OrganizationConformancePackTemplateValidationException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::OrganizationConformancePackTemplateValidationException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::OrganizationConformancePackTemplateValidationException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::OrganizationConformancePackTemplateValidationException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::ResourceInUseException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::OrganizationConformancePackTemplateValidationException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::OrganizationConformancePackTemplateValidationException>(),
+                )
+.insert(
+                    crate::types::error::ResourceInUseException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ResourceInUseException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ResourceInUseException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ResourceInUseException::deserialize(d)?))
-                        },
-                    )
-.insert_error_shape(
-                        crate::types::error::ValidationException::SCHEMA,
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ResourceInUseException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ResourceInUseException>(),
+                )
+.insert(
+                    crate::types::error::ValidationException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ValidationException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ValidationException::deserialize(d)?))
                         },
-                        |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
-                            ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ValidationException::deserialize(d)?))
-                        },
-                    )
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ValidationException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ValidationException>(),
+                )
                             .build()
     });
 }
@@ -338,15 +362,19 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for PutOrgani
                 .expect("a SharedClientProtocol is required");
             #[allow(unused_mut)]
             let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
-                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                        crate::operation::put_organization_conformance_pack::PutOrganizationConformancePackError::unhandled(e),
+                    ),
+                )
             })?;
             generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
             let generic = generic_builder.build();
             let error_code = match generic.code() {
                 ::std::option::Option::Some(code) => code,
                 ::std::option::Option::None => {
-                    return ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(
-                        ::aws_smithy_runtime_api::box_error::BoxError::from(
+                    return ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                        ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
                             crate::operation::put_organization_conformance_pack::PutOrganizationConformancePackError::unhandled(generic),
                         ),
                     ))
@@ -462,12 +490,7 @@ _ => {
                         .deserialize_error_response(response, _cfg)
                         .ok()
                         .and_then(|mut deser| {
-                            ::aws_smithy_schema::registry::reify_error(
-                                crate::operation::put_organization_conformance_pack::error_registry::REGISTRY
-                                    .or(&crate::error_type_registry::REGISTRY),
-                                error_code,
-                                &mut *deser,
-                            )
+                            ::aws_smithy_schema::registry::reify_error(crate::operation::put_organization_conformance_pack::error_registry::REGISTRY.or(&crate::error_type_registry::REGISTRY), error_code, &mut *deser)
                         }) {
                         ::std::option::Option::Some(source) => <crate::operation::put_organization_conformance_pack::PutOrganizationConformancePackError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(source, ::std::option::Option::Some(generic)),
                         ::std::option::Option::None => crate::operation::put_organization_conformance_pack::PutOrganizationConformancePackError::generic(generic),

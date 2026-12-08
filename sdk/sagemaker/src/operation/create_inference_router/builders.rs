@@ -88,6 +88,7 @@ impl CreateInferenceRouterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_inference_router::CreateInferenceRouter::orchestrate(&runtime_plugins, input).await
     }
 

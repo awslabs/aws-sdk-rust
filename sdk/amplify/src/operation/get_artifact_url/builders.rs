@@ -86,6 +86,7 @@ impl GetArtifactUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_artifact_url::GetArtifactUrl::orchestrate(&runtime_plugins, input).await
     }
 

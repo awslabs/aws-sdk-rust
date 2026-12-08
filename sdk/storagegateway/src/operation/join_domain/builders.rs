@@ -89,6 +89,7 @@ impl JoinDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::join_domain::JoinDomain::orchestrate(&runtime_plugins, input).await
     }
 

@@ -100,6 +100,7 @@ impl RestoreFromClusterSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_from_cluster_snapshot::RestoreFromClusterSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

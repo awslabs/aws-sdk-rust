@@ -86,6 +86,7 @@ impl DeleteEntitlementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_entitlement::DeleteEntitlement::orchestrate(&runtime_plugins, input).await
     }
 

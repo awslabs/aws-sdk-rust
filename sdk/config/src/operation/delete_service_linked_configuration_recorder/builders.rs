@@ -93,6 +93,7 @@ impl DeleteServiceLinkedConfigurationRecorderFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_service_linked_configuration_recorder::DeleteServiceLinkedConfigurationRecorder::orchestrate(&runtime_plugins, input)
             .await
     }

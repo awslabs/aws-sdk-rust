@@ -86,6 +86,7 @@ impl StartIngestionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_ingestion_job::StartIngestionJob::orchestrate(&runtime_plugins, input).await
     }
 

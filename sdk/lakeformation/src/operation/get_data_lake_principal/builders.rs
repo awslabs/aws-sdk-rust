@@ -86,6 +86,7 @@ impl GetDataLakePrincipalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_lake_principal::GetDataLakePrincipal::orchestrate(&runtime_plugins, input).await
     }
 

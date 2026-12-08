@@ -91,6 +91,7 @@ impl StartPersonTrackingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_person_tracking::StartPersonTracking::orchestrate(&runtime_plugins, input).await
     }
 

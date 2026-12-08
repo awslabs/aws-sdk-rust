@@ -86,6 +86,7 @@ impl UpdateLibraryItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_library_item::UpdateLibraryItem::orchestrate(&runtime_plugins, input).await
     }
 

@@ -93,6 +93,7 @@ impl ApproveTimeOffFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::approve_time_off::ApproveTimeOff::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl IngestDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::ingest_data::IngestData::orchestrate(&runtime_plugins, input).await
     }
 

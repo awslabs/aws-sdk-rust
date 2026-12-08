@@ -87,6 +87,7 @@ impl ExtendTransactionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::extend_transaction::ExtendTransaction::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetVpnConnectionDeviceTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vpn_connection_device_types::GetVpnConnectionDeviceTypes::orchestrate(&runtime_plugins, input).await
     }
 

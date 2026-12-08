@@ -86,6 +86,7 @@ impl DeleteTrainedModelOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_trained_model_output::DeleteTrainedModelOutput::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ResumeClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_cluster::ResumeCluster::orchestrate(&runtime_plugins, input).await
     }
 

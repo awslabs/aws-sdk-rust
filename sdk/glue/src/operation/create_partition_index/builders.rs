@@ -86,6 +86,7 @@ impl CreatePartitionIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_partition_index::CreatePartitionIndex::orchestrate(&runtime_plugins, input).await
     }
 

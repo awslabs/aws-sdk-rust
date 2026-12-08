@@ -90,6 +90,7 @@ impl DeleteSubdomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_subdomain::DeleteSubdomain::orchestrate(&runtime_plugins, input).await
     }
 

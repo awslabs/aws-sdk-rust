@@ -86,6 +86,7 @@ impl DeleteDataAccessorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_accessor::DeleteDataAccessor::orchestrate(&runtime_plugins, input).await
     }
 

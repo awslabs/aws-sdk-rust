@@ -86,6 +86,7 @@ impl CreateSessionLoggerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_session_logger::CreateSessionLogger::orchestrate(&runtime_plugins, input).await
     }
 

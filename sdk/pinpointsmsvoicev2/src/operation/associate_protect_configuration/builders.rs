@@ -86,6 +86,7 @@ impl AssociateProtectConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_protect_configuration::AssociateProtectConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

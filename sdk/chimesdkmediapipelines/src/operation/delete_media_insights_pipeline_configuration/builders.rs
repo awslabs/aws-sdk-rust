@@ -89,6 +89,7 @@ impl DeleteMediaInsightsPipelineConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_media_insights_pipeline_configuration::DeleteMediaInsightsPipelineConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

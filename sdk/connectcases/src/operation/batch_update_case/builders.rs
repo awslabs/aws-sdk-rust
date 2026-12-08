@@ -109,6 +109,7 @@ impl BatchUpdateCaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_case::BatchUpdateCase::orchestrate(&runtime_plugins, input).await
     }
 

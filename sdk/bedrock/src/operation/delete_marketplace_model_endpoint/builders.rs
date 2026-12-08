@@ -86,6 +86,7 @@ impl DeleteMarketplaceModelEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_marketplace_model_endpoint::DeleteMarketplaceModelEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

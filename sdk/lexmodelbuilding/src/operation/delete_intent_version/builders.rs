@@ -88,6 +88,7 @@ impl DeleteIntentVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_intent_version::DeleteIntentVersion::orchestrate(&runtime_plugins, input).await
     }
 

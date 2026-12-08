@@ -86,6 +86,7 @@ impl ResumeResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_resource::ResumeResource::orchestrate(&runtime_plugins, input).await
     }
 

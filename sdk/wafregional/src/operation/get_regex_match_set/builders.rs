@@ -90,6 +90,7 @@ impl GetRegexMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_regex_match_set::GetRegexMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

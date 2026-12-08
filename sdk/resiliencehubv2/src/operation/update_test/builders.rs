@@ -86,6 +86,7 @@ impl UpdateTestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_test::UpdateTest::orchestrate(&runtime_plugins, input).await
     }
 

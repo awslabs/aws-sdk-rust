@@ -86,6 +86,7 @@ impl CreateSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_session::CreateSession::orchestrate(&runtime_plugins, input).await
     }
 

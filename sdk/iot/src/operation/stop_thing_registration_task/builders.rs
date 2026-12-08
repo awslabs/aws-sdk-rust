@@ -87,6 +87,7 @@ impl StopThingRegistrationTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_thing_registration_task::StopThingRegistrationTask::orchestrate(&runtime_plugins, input).await
     }
 

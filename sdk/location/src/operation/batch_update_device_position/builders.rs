@@ -90,6 +90,7 @@ impl BatchUpdateDevicePositionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_device_position::BatchUpdateDevicePosition::orchestrate(&runtime_plugins, input).await
     }
 

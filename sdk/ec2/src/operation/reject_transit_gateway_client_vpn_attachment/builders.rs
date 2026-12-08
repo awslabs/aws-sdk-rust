@@ -89,6 +89,7 @@ impl RejectTransitGatewayClientVpnAttachmentFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::reject_transit_gateway_client_vpn_attachment::RejectTransitGatewayClientVpnAttachment::orchestrate(&runtime_plugins, input)
             .await
     }

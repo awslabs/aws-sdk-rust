@@ -89,6 +89,7 @@ impl ListVariantStoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_variant_stores::ListVariantStores::orchestrate(&runtime_plugins, input).await
     }
 

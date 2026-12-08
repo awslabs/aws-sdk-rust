@@ -94,6 +94,7 @@ impl UpdateTableMetadataLocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_table_metadata_location::UpdateTableMetadataLocation::orchestrate(&runtime_plugins, input).await
     }
 

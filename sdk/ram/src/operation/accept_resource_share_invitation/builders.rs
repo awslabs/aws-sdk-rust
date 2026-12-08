@@ -86,6 +86,7 @@ impl AcceptResourceShareInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_resource_share_invitation::AcceptResourceShareInvitation::orchestrate(&runtime_plugins, input).await
     }
 

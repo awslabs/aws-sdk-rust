@@ -86,6 +86,7 @@ impl GetHubConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_hub_configuration::GetHubConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

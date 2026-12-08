@@ -90,6 +90,7 @@ impl ListDeploymentInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_deployment_instances::ListDeploymentInstances::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeReleaseLabelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_release_label::DescribeReleaseLabel::orchestrate(&runtime_plugins, input).await
     }
 

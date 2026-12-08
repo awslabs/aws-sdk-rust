@@ -86,6 +86,7 @@ impl CreatePersistentContactAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_persistent_contact_association::CreatePersistentContactAssociation::orchestrate(&runtime_plugins, input).await
     }
 

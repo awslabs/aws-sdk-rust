@@ -86,6 +86,7 @@ impl ListApiDestinationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_api_destinations::ListApiDestinations::orchestrate(&runtime_plugins, input).await
     }
 

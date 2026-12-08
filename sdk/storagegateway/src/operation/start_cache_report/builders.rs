@@ -103,6 +103,7 @@ impl StartCacheReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_cache_report::StartCacheReport::orchestrate(&runtime_plugins, input).await
     }
 

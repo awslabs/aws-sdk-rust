@@ -86,6 +86,7 @@ impl UpdateEvidenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_evidence::UpdateEvidence::orchestrate(&runtime_plugins, input).await
     }
 

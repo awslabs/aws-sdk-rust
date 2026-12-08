@@ -86,6 +86,7 @@ impl DeleteSchemaVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_schema_version::DeleteSchemaVersion::orchestrate(&runtime_plugins, input).await
     }
 

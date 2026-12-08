@@ -86,6 +86,7 @@ impl CreatePushNotificationRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_push_notification_registration::CreatePushNotificationRegistration::orchestrate(&runtime_plugins, input).await
     }
 

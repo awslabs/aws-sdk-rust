@@ -86,6 +86,7 @@ impl ListWorkloadsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workloads::ListWorkloads::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeThemePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_theme_permissions::DescribeThemePermissions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl RejectTimeOffFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_time_off::RejectTimeOff::orchestrate(&runtime_plugins, input).await
     }
 

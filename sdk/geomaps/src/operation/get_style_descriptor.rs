@@ -8,6 +8,10 @@ impl GetStyleDescriptor {
     pub fn new() -> Self {
         Self
     }
+    /// The schema for this operation's input shape.
+    pub const INPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> = crate::operation::get_style_descriptor::GetStyleDescriptorInput::SCHEMA;
+    /// The schema for this operation's output shape.
+    pub const OUTPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> = crate::operation::get_style_descriptor::GetStyleDescriptorOutput::SCHEMA;
     pub(crate) async fn orchestrate(
         runtime_plugins: &::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins,
         input: crate::operation::get_style_descriptor::GetStyleDescriptorInput,
@@ -158,17 +162,71 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for GetStyleD
         _cfg: &::aws_smithy_types::config_bag::ConfigBag,
     ) -> ::aws_smithy_runtime_api::client::interceptors::context::OutputOrError {
         let (success, status) = (response.status().is_success(), response.status().as_u16());
-        let headers = response.headers();
+        // Load body and headers BEFORE BeforeParseResponse so customizations
+        // (e.g., S3's `body_is_error` check that detects errors returned with
+        // HTTP 200) can inspect them. The legacy non-streaming path also
+        // loads `body` before firing this hook.
+        #[allow(unused_variables)]
         let body = response.body().bytes().expect("body loaded");
+        let headers = response.headers();
         #[allow(unused_mut)]
         let mut force_error = false;
         ::tracing::debug!(request_id = ?::aws_types::request_id::RequestId::request_id(response));
-        let parse_result = if !success && status != 200 || force_error {
-            crate::protocol_serde::shape_get_style_descriptor::de_get_style_descriptor_http_error(status, headers, body, _cfg)
+        if !success && status != 200 || force_error {
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            #[allow(unused_mut)]
+            let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                        crate::operation::get_style_descriptor::GetStyleDescriptorError::unhandled(e),
+                    ),
+                )
+            })?;
+            generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
+            let generic = generic_builder.build();
+            let source = generic.code().and_then(|error_code| {
+                protocol.deserialize_error_response(response, _cfg).ok().and_then(|mut deser| {
+                    ::aws_smithy_schema::registry::reify_error(
+                        crate::error_type_registry::REGISTRY.or(&::aws_smithy_schema::registry::TypeRegistry::new()),
+                        error_code,
+                        &mut *deser,
+                    )
+                })
+            });
+            let err = match source {
+                    ::std::option::Option::Some(source) => <crate::operation::get_style_descriptor::GetStyleDescriptorError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(source, ::std::option::Option::Some(generic)),
+                    ::std::option::Option::None => crate::operation::get_style_descriptor::GetStyleDescriptorError::generic(generic),
+                };
+            ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(err),
+            ))
         } else {
-            crate::protocol_serde::shape_get_style_descriptor::de_get_style_descriptor_http_response(status, headers, body, _cfg)
-        };
-        crate::protocol_serde::type_erase_result(parse_result)
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            let mut deser = protocol
+                .deserialize_response(response, GetStyleDescriptor::OUTPUT_SCHEMA, _cfg)
+                .map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+            // `headers` is already in scope from the top of the function; alias it as
+            // `_response_headers` so MutateOutput customizations have a stable name to
+            // read from.
+            let _response_headers = headers;
+            // `mut` is required because `deserialize_members` and the `MutateOutput`
+            // builder setters take `&mut self`. Marked `allow(unused_mut)` because an
+            // empty output has no members and no customizations to run.
+            #[allow(unused_mut)]
+            let mut output = <crate::operation::get_style_descriptor::builders::GetStyleDescriptorOutputBuilder>::default();
+            output.deserialize_members(&mut *deser).map_err(|e| {
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+            })?;
+            output._set_request_id(::aws_types::request_id::RequestId::request_id(_response_headers).map(str::to_string));
+            let output = output.build();
+            ::std::result::Result::Ok(::aws_smithy_runtime_api::client::interceptors::context::Output::erase(output))
+        }
     }
 }
 #[derive(Debug)]
@@ -183,108 +241,21 @@ impl ::aws_smithy_runtime_api::client::ser_de::SerializeRequest for GetStyleDesc
         let input = input
             .downcast::<crate::operation::get_style_descriptor::GetStyleDescriptorInput>()
             .expect("correct type");
-        let _header_serialization_settings = _cfg
-            .load::<crate::serialization_settings::HeaderSerializationSettings>()
-            .cloned()
-            .unwrap_or_default();
-        let mut request_builder = {
-            #[allow(clippy::uninlined_format_args)]
-            fn uri_base(
-                _input: &crate::operation::get_style_descriptor::GetStyleDescriptorInput,
-                output: &mut ::std::string::String,
-            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {
-                use ::std::fmt::Write as _;
-                let input_1 = &_input.style;
-                let input_1 = input_1
-                    .as_ref()
-                    .ok_or_else(|| ::aws_smithy_types::error::operation::BuildError::missing_field("style", "cannot be empty or unset"))?;
-                let style = ::aws_smithy_http::label::fmt_string(input_1.as_str(), ::aws_smithy_http::label::EncodingStrategy::Default);
-                if style.is_empty() {
-                    return ::std::result::Result::Err(::aws_smithy_types::error::operation::BuildError::missing_field(
-                        "style",
-                        "cannot be empty or unset",
-                    ));
-                }
-                ::std::write!(output, "/v2/styles/{Style}/descriptor", Style = style).expect("formatting should succeed");
-                ::std::result::Result::Ok(())
-            }
-            fn uri_query(
-                _input: &crate::operation::get_style_descriptor::GetStyleDescriptorInput,
-                mut output: &mut ::std::string::String,
-            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {
-                let mut query = ::aws_smithy_http::query::Writer::new(output);
-                if let ::std::option::Option::Some(inner_2) = &_input.color_scheme {
-                    {
-                        query.push_kv("color-scheme", &::aws_smithy_http::query::fmt_string(inner_2.as_str()));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_3) = &_input.political_view {
-                    {
-                        query.push_kv("political-view", &::aws_smithy_http::query::fmt_string(inner_3));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_4) = &_input.terrain {
-                    {
-                        query.push_kv("terrain", &::aws_smithy_http::query::fmt_string(inner_4.as_str()));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_5) = &_input.contour_density {
-                    {
-                        query.push_kv("contour-density", &::aws_smithy_http::query::fmt_string(inner_5.as_str()));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_6) = &_input.traffic {
-                    {
-                        query.push_kv("traffic", &::aws_smithy_http::query::fmt_string(inner_6.as_str()));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_7) = &_input.travel_modes {
-                    {
-                        for inner_8 in inner_7 {
-                            query.push_kv("travel-modes", &::aws_smithy_http::query::fmt_string(inner_8.as_str()));
-                        }
-                    }
-                }
-                if let ::std::option::Option::Some(inner_9) = &_input.buildings {
-                    {
-                        query.push_kv("buildings", &::aws_smithy_http::query::fmt_string(inner_9.as_str()));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_10) = &_input.poi_density {
-                    {
-                        query.push_kv("poi-density", &::aws_smithy_http::query::fmt_string(inner_10.as_str()));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_11) = &_input.poi_categories {
-                    {
-                        for inner_12 in inner_11 {
-                            query.push_kv("poi-categories", &::aws_smithy_http::query::fmt_string(inner_12.as_str()));
-                        }
-                    }
-                }
-                if let ::std::option::Option::Some(inner_13) = &_input.key {
-                    {
-                        query.push_kv("key", &::aws_smithy_http::query::fmt_string(inner_13));
-                    }
-                }
-                ::std::result::Result::Ok(())
-            }
-            #[allow(clippy::unnecessary_wraps)]
-            fn update_http_builder(
-                input: &crate::operation::get_style_descriptor::GetStyleDescriptorInput,
-                builder: ::http_1x::request::Builder,
-            ) -> ::std::result::Result<::http_1x::request::Builder, ::aws_smithy_types::error::operation::BuildError> {
-                let mut uri = ::std::string::String::new();
-                uri_base(input, &mut uri)?;
-                uri_query(input, &mut uri)?;
-                ::std::result::Result::Ok(builder.method("GET").uri(uri))
-            }
-            let mut builder = update_http_builder(&input, ::http_1x::request::Builder::new())?;
-            builder
-        };
-        let body = ::aws_smithy_types::body::SdkBody::from("");
+        let _required_check = input
+            .style
+            .as_ref()
+            .ok_or_else(|| ::aws_smithy_types::error::operation::BuildError::missing_field("style", "cannot be empty or unset"))?;
+        let protocol = _cfg
+            .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+            .expect("a SharedClientProtocol is required");
+        let mut request = protocol
+            .serialize_request(&input, GetStyleDescriptor::INPUT_SCHEMA, "", _cfg)
+            .map_err(::aws_smithy_runtime_api::box_error::BoxError::from)?;
+        *request.body_mut() = ::aws_smithy_types::body::SdkBody::empty();
+        request.headers_mut().remove("Content-Type");
+        request.headers_mut().remove("Content-Length");
 
-        ::std::result::Result::Ok(request_builder.body(body).expect("valid request").try_into().unwrap())
+        return ::std::result::Result::Ok(request);
     }
 }
 #[derive(Debug)]

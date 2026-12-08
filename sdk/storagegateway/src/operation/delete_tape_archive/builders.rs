@@ -86,6 +86,7 @@ impl DeleteTapeArchiveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_tape_archive::DeleteTapeArchive::orchestrate(&runtime_plugins, input).await
     }
 

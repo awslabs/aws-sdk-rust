@@ -89,6 +89,7 @@ impl DescribeVpcPeeringAuthorizationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_vpc_peering_authorizations::DescribeVpcPeeringAuthorizations::orchestrate(&runtime_plugins, input).await
     }
 

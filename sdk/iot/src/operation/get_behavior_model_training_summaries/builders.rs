@@ -90,6 +90,7 @@ impl GetBehaviorModelTrainingSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_behavior_model_training_summaries::GetBehaviorModelTrainingSummaries::orchestrate(&runtime_plugins, input).await
     }
 

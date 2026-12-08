@@ -87,6 +87,7 @@ impl StartRecommendationReportGenerationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::start_recommendation_report_generation::StartRecommendationReportGeneration::orchestrate(&runtime_plugins, input).await
     }
 

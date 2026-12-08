@@ -86,6 +86,7 @@ impl GetCatalogDiscoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_catalog_discovery::GetCatalogDiscovery::orchestrate(&runtime_plugins, input).await
     }
 

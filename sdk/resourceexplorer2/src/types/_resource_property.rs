@@ -2,7 +2,7 @@
 
 /// <p>A structure that describes a property of a resource.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ResourceProperty {
     /// <p>The name of this property of the resource.</p>
     pub name: ::std::option::Option<::std::string::String>,
@@ -10,6 +10,7 @@ pub struct ResourceProperty {
     pub last_reported_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>Details about this property. The content of this field is a JSON object that varies based on the resource type.</p>
     pub data: ::std::option::Option<::aws_smithy_types::Document>,
+    data_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ResourceProperty {
     /// <p>The name of this property of the resource.</p>
@@ -25,6 +26,31 @@ impl ResourceProperty {
         self.data.as_ref()
     }
 }
+impl ::std::fmt::Debug for ResourceProperty {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ResourceProperty");
+        formatter.field("name", &self.name);
+        formatter.field("last_reported_at", &self.last_reported_at);
+        formatter.field("data", &self.data);
+        formatter.finish()
+    }
+}
+impl ResourceProperty {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `data`, unless `data` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `data` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `data` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `data`.
+    pub fn data_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.data_v2.0.as_ref(), self.data.as_ref())
+    }
+}
 impl ResourceProperty {
     /// Creates a new builder-style object to manufacture [`ResourceProperty`](crate::types::ResourceProperty).
     pub fn builder() -> crate::types::builders::ResourcePropertyBuilder {
@@ -33,12 +59,13 @@ impl ResourceProperty {
 }
 
 /// A builder for [`ResourceProperty`](crate::types::ResourceProperty).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ResourcePropertyBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) last_reported_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) data: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) data_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ResourcePropertyBuilder {
     /// <p>The name of this property of the resource.</p>
@@ -83,12 +110,43 @@ impl ResourcePropertyBuilder {
     pub fn get_data(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.data
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `data`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `data` or [`set_data`](Self::set_data).
+    /// When it is set, the built value's `data` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn data_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.data_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `data`.
+    ///
+    /// Clearing it with `None` lets a value set with `data` or [`set_data`](Self::set_data) take effect again.
+    pub fn set_data_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.data_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `data`, if one was set.
+    pub fn get_data_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.data_v2
+    }
     /// Consumes the builder and constructs a [`ResourceProperty`](crate::types::ResourceProperty).
     pub fn build(self) -> crate::types::ResourceProperty {
         crate::types::ResourceProperty {
             name: self.name,
             last_reported_at: self.last_reported_at,
-            data: self.data,
+            data: crate::document_v2_slot::public_value(self.data_v2.as_ref(), self.data),
+            data_v2: crate::document_v2_slot::DocumentV2Slot(self.data_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ResourcePropertyBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ResourcePropertyBuilder");
+        formatter.field("name", &self.name);
+        formatter.field("last_reported_at", &self.last_reported_at);
+        formatter.field("data", &self.data);
+        formatter.finish()
     }
 }

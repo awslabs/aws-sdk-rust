@@ -86,6 +86,7 @@ impl UpdateOAuthClientApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_o_auth_client_application::UpdateOAuthClientApplication::orchestrate(&runtime_plugins, input).await
     }
 

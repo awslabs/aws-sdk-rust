@@ -86,6 +86,7 @@ impl UpdateBackendConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_backend_config::UpdateBackendConfig::orchestrate(&runtime_plugins, input).await
     }
 

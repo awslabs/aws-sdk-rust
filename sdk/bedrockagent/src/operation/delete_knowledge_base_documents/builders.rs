@@ -86,6 +86,7 @@ impl DeleteKnowledgeBaseDocumentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_knowledge_base_documents::DeleteKnowledgeBaseDocuments::orchestrate(&runtime_plugins, input).await
     }
 

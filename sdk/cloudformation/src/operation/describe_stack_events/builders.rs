@@ -88,6 +88,7 @@ impl DescribeStackEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stack_events::DescribeStackEvents::orchestrate(&runtime_plugins, input).await
     }
 

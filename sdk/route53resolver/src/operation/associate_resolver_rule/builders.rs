@@ -86,6 +86,7 @@ impl AssociateResolverRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_resolver_rule::AssociateResolverRule::orchestrate(&runtime_plugins, input).await
     }
 

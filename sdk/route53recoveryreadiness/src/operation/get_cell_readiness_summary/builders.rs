@@ -86,6 +86,7 @@ impl GetCellReadinessSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cell_readiness_summary::GetCellReadinessSummary::orchestrate(&runtime_plugins, input).await
     }
 

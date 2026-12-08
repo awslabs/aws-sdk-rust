@@ -87,6 +87,7 @@ impl DeleteQueryLoggingConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_query_logging_config::DeleteQueryLoggingConfig::orchestrate(&runtime_plugins, input).await
     }
 

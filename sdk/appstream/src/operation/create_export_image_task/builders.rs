@@ -86,6 +86,7 @@ impl CreateExportImageTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_export_image_task::CreateExportImageTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl AssociateTrackerConsumerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_tracker_consumer::AssociateTrackerConsumer::orchestrate(&runtime_plugins, input).await
     }
 

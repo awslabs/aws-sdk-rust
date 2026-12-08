@@ -86,6 +86,7 @@ impl BatchGetLifecyclePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_lifecycle_policy::BatchGetLifecyclePolicy::orchestrate(&runtime_plugins, input).await
     }
 

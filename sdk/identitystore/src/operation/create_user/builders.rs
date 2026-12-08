@@ -86,6 +86,7 @@ impl CreateUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_user::CreateUser::orchestrate(&runtime_plugins, input).await
     }
 
@@ -409,5 +410,32 @@ impl CreateUserFluentBuilder {
     /// <p>A map with additional attribute extensions for the user. Each map key corresponds to an extension name, while map values represent extension data in <code>Document</code> type (not supported by Java V1, Go V1 and older versions of the CLI). <code>aws:identitystore:enterprise</code> is the only supported extension name.</p>
     pub fn get_extensions(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>> {
         self.inner.get_extensions()
+    }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `extensions`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_extensions_v2`](Self::set_extensions_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `extensions` or [`set_extensions`](Self::set_extensions).
+    /// When it is set, the built value's `extensions` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn extensions_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.extensions_v2(k.into(), v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `extensions`.
+    ///
+    /// Clearing it with `None` lets a value set with `extensions` or [`set_extensions`](Self::set_extensions) take effect again.
+    pub fn set_extensions_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.inner = self.inner.set_extensions_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `extensions`, if one was set.
+    pub fn get_extensions_v2(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        self.inner.get_extensions_v2()
     }
 }

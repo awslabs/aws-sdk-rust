@@ -337,14 +337,14 @@ mod head_bucket_test {
         let expected_output = crate::types::error::NotFound::builder().build();
         let mut http_response = ::aws_smithy_runtime_api::http::Response::try_from(
             ::http_1x::response::Builder::new()
-                .header("content-type", "application/xml")
-                .header("date", "Thu, 03 Jun 2021 04:05:52 GMT")
-                .header("server", "AmazonS3")
+                .header("content-type", "application/xml".as_bytes())
+                .header("date", "Thu, 03 Jun 2021 04:05:52 GMT".as_bytes())
+                .header("server", "AmazonS3".as_bytes())
                 .header(
                     "x-amz-id-2",
-                    "UTniwu6QmCIjVeuK2ZfeWBOnu7SqMQOS3Vac6B/K4H2ZCawYUl+nDbhGTImuyhZ5DFiojR3Kcz4=",
+                    "UTniwu6QmCIjVeuK2ZfeWBOnu7SqMQOS3Vac6B/K4H2ZCawYUl+nDbhGTImuyhZ5DFiojR3Kcz4=".as_bytes(),
                 )
-                .header("x-amz-request-id", "GRZ6BZ468DF52F2E")
+                .header("x-amz-request-id", "GRZ6BZ468DF52F2E".as_bytes())
                 .status(404)
                 .body(::aws_smithy_types::body::SdkBody::from(""))
                 .unwrap(),
@@ -359,7 +359,7 @@ mod head_bucket_test {
             .load::<::aws_smithy_runtime_api::client::ser_de::SharedResponseDeserializer>()
             .expect("the config must have a deserializer");
 
-        // Build a config bag with the protocol for schema-based deserialization
+        // Build a config bag with the settings required for schema-based deserialization
         #[allow(unused_mut)]
         let mut test_cfg = ::aws_smithy_types::config_bag::ConfigBag::base();
 

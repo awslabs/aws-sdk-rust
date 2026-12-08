@@ -86,6 +86,7 @@ impl UpdateCampaignDialerConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_campaign_dialer_config::UpdateCampaignDialerConfig::orchestrate(&runtime_plugins, input).await
     }
 

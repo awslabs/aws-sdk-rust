@@ -86,6 +86,7 @@ impl DeleteControlGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_control_group::DeleteControlGroup::orchestrate(&runtime_plugins, input).await
     }
 

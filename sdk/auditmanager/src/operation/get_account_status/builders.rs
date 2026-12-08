@@ -86,6 +86,7 @@ impl GetAccountStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_account_status::GetAccountStatus::orchestrate(&runtime_plugins, input).await
     }
 

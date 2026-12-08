@@ -87,6 +87,7 @@ impl UpdateBillingPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_billing_preferences::UpdateBillingPreferences::orchestrate(&runtime_plugins, input).await
     }
 

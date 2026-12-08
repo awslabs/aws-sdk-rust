@@ -7,24 +7,3 @@ pub(crate) fn list_slack_channel_configurations_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn slack_channel_configuration_correct_errors(
-    mut builder: crate::types::builders::SlackChannelConfigurationBuilder,
-) -> crate::types::builders::SlackChannelConfigurationBuilder {
-    if builder.team_id.is_none() {
-        builder.team_id = Some(Default::default())
-    }
-    if builder.channel_id.is_none() {
-        builder.channel_id = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn slack_workspace_configuration_correct_errors(
-    mut builder: crate::types::builders::SlackWorkspaceConfigurationBuilder,
-) -> crate::types::builders::SlackWorkspaceConfigurationBuilder {
-    if builder.team_id.is_none() {
-        builder.team_id = Some(Default::default())
-    }
-    builder
-}

@@ -86,6 +86,7 @@ impl CreateImageRecipeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_image_recipe::CreateImageRecipe::orchestrate(&runtime_plugins, input).await
     }
 

@@ -113,6 +113,7 @@ impl CreateCaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_case::CreateCase::orchestrate(&runtime_plugins, input).await
     }
 

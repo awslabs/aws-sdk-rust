@@ -86,6 +86,7 @@ impl ListEvaluatorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_evaluators::ListEvaluators::orchestrate(&runtime_plugins, input).await
     }
 

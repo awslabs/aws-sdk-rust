@@ -86,6 +86,7 @@ impl StopMlflowTrackingServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_mlflow_tracking_server::StopMlflowTrackingServer::orchestrate(&runtime_plugins, input).await
     }
 

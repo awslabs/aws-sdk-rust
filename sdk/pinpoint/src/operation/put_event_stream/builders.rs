@@ -86,6 +86,7 @@ impl PutEventStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_event_stream::PutEventStream::orchestrate(&runtime_plugins, input).await
     }
 

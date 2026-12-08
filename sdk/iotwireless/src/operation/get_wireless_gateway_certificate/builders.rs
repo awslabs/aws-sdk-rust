@@ -86,6 +86,7 @@ impl GetWirelessGatewayCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_wireless_gateway_certificate::GetWirelessGatewayCertificate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteVolumeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_volume::DeleteVolume::orchestrate(&runtime_plugins, input).await
     }
 

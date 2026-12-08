@@ -86,6 +86,7 @@ impl GetConfiguredTableAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_configured_table_association::GetConfiguredTableAssociation::orchestrate(&runtime_plugins, input).await
     }
 

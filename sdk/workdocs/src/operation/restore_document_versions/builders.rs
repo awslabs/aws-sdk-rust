@@ -86,6 +86,7 @@ impl RestoreDocumentVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_document_versions::RestoreDocumentVersions::orchestrate(&runtime_plugins, input).await
     }
 

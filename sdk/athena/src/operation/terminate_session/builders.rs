@@ -86,6 +86,7 @@ impl TerminateSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_session::TerminateSession::orchestrate(&runtime_plugins, input).await
     }
 

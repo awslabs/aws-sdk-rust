@@ -86,6 +86,7 @@ impl UpdatePaymentManagerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_payment_manager::UpdatePaymentManager::orchestrate(&runtime_plugins, input).await
     }
 

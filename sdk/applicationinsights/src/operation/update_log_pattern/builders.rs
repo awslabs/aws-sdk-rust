@@ -86,6 +86,7 @@ impl UpdateLogPatternFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_log_pattern::UpdateLogPattern::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl CancelPointInTimeRecoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_point_in_time_recovery::CancelPointInTimeRecovery::orchestrate(&runtime_plugins, input).await
     }
 

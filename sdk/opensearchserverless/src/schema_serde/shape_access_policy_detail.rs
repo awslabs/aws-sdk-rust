@@ -112,7 +112,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AccessPoli
         if let Some(ref val) = self.description {
             ser.write_string(&ACCESSPOLICYDETAIL_MEMBER_DESCRIPTION, val)?;
         }
-        if let Some(ref val) = self.policy {
+        if let Some(val) = self.policy_v2() {
+            ser.write_document_v2(&ACCESSPOLICYDETAIL_MEMBER_POLICY, val)?;
+        } else if let Some(ref val) = self.policy {
             ser.write_document(&ACCESSPOLICYDETAIL_MEMBER_POLICY, val)?;
         }
         if let Some(ref val) = self.created_date {
@@ -170,7 +172,7 @@ impl crate::types::builders::AccessPolicyDetailBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.policy = Some(deser.read_document(member)?);
+                        self.policy_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(5) => {

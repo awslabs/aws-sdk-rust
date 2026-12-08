@@ -107,6 +107,7 @@ impl ListObjectVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_object_versions::ListObjectVersions::orchestrate(&runtime_plugins, input).await
     }
 

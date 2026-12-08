@@ -88,6 +88,7 @@ impl GetAgreementPaymentRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agreement_payment_request::GetAgreementPaymentRequest::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl StopMatchmakingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_matchmaking::StopMatchmaking::orchestrate(&runtime_plugins, input).await
     }
 

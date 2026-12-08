@@ -95,6 +95,7 @@ impl AdminDisableUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_disable_user::AdminDisableUser::orchestrate(&runtime_plugins, input).await
     }
 

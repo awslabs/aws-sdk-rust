@@ -89,6 +89,7 @@ impl DownloadDBLogFilePortionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::download_db_log_file_portion::DownloadDBLogFilePortion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListAnomaliesForInsightFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_anomalies_for_insight::ListAnomaliesForInsight::orchestrate(&runtime_plugins, input).await
     }
 

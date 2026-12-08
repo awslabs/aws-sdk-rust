@@ -89,6 +89,7 @@ impl GetTrustedAccessProgramAccountEnrollmentFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_trusted_access_program_account_enrollment::GetTrustedAccessProgramAccountEnrollment::orchestrate(
             &runtime_plugins,
             input,

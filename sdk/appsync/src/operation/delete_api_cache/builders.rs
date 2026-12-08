@@ -86,6 +86,7 @@ impl DeleteApiCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_api_cache::DeleteApiCache::orchestrate(&runtime_plugins, input).await
     }
 

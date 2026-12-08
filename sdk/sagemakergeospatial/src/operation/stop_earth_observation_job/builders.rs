@@ -86,6 +86,7 @@ impl StopEarthObservationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_earth_observation_job::StopEarthObservationJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteFunctionEventInvokeConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_function_event_invoke_config::DeleteFunctionEventInvokeConfig::orchestrate(&runtime_plugins, input).await
     }
 

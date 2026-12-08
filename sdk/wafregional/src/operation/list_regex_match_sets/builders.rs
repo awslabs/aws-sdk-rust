@@ -90,6 +90,7 @@ impl ListRegexMatchSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_regex_match_sets::ListRegexMatchSets::orchestrate(&runtime_plugins, input).await
     }
 

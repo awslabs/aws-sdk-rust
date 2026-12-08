@@ -89,6 +89,7 @@ impl SearchImageSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_image_sets::SearchImageSets::orchestrate(&runtime_plugins, input).await
     }
 

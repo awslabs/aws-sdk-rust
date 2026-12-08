@@ -87,6 +87,7 @@ impl ListKeyGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_key_groups::ListKeyGroups::orchestrate(&runtime_plugins, input).await
     }
 

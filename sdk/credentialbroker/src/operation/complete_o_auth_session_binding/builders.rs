@@ -86,6 +86,7 @@ impl CompleteOAuthSessionBindingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_o_auth_session_binding::CompleteOAuthSessionBinding::orchestrate(&runtime_plugins, input).await
     }
 

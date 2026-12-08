@@ -86,6 +86,7 @@ impl UpdatePartitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_partition::UpdatePartition::orchestrate(&runtime_plugins, input).await
     }
 

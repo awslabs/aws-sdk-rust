@@ -90,6 +90,7 @@ impl ResumeGameServerGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_game_server_group::ResumeGameServerGroup::orchestrate(&runtime_plugins, input).await
     }
 

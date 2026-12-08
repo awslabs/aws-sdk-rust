@@ -87,6 +87,7 @@ impl DeleteForecastFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_forecast::DeleteForecast::orchestrate(&runtime_plugins, input).await
     }
 

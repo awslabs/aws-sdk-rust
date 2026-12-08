@@ -86,6 +86,7 @@ impl ListClusterOperationsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cluster_operations_v2::ListClusterOperationsV2::orchestrate(&runtime_plugins, input).await
     }
 

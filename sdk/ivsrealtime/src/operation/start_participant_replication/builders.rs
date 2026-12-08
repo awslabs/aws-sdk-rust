@@ -86,6 +86,7 @@ impl StartParticipantReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_participant_replication::StartParticipantReplication::orchestrate(&runtime_plugins, input).await
     }
 

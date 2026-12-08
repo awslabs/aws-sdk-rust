@@ -86,6 +86,7 @@ impl StopAIRecommendationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_ai_recommendation_job::StopAIRecommendationJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl UpdatePositionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_position::UpdatePosition::orchestrate(&runtime_plugins, input).await
     }
 

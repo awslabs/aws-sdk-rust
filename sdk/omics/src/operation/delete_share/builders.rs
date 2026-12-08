@@ -86,6 +86,7 @@ impl DeleteShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_share::DeleteShare::orchestrate(&runtime_plugins, input).await
     }
 

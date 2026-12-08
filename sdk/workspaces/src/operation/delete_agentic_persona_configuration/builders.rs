@@ -86,6 +86,7 @@ impl DeleteAgenticPersonaConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agentic_persona_configuration::DeleteAgenticPersonaConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

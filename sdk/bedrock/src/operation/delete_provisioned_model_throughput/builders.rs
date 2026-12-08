@@ -86,6 +86,7 @@ impl DeleteProvisionedModelThroughputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_provisioned_model_throughput::DeleteProvisionedModelThroughput::orchestrate(&runtime_plugins, input).await
     }
 

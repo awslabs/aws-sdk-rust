@@ -94,6 +94,7 @@ impl ListIndexesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_indexes::ListIndexes::orchestrate(&runtime_plugins, input).await
     }
 

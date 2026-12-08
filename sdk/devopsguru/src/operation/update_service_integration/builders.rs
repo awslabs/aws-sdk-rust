@@ -86,6 +86,7 @@ impl UpdateServiceIntegrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_integration::UpdateServiceIntegration::orchestrate(&runtime_plugins, input).await
     }
 

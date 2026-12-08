@@ -86,6 +86,7 @@ impl ListResolverEndpointIpAddressesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resolver_endpoint_ip_addresses::ListResolverEndpointIpAddresses::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteMissionProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_mission_profile::DeleteMissionProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetRotationOverrideFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_rotation_override::GetRotationOverride::orchestrate(&runtime_plugins, input).await
     }
 

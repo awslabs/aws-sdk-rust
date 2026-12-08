@@ -86,6 +86,7 @@ impl SearchRasterDataCollectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_raster_data_collection::SearchRasterDataCollection::orchestrate(&runtime_plugins, input).await
     }
 

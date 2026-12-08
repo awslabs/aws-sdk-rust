@@ -92,6 +92,7 @@ impl UpdateGameServerGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_game_server_group::UpdateGameServerGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateCommentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_comment::UpdateComment::orchestrate(&runtime_plugins, input).await
     }
 

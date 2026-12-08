@@ -86,6 +86,7 @@ impl ValidatePublisherFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_publisher::ValidatePublisher::orchestrate(&runtime_plugins, input).await
     }
 

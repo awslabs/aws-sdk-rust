@@ -86,6 +86,7 @@ impl UpdateDeviceDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_device_definition::UpdateDeviceDefinition::orchestrate(&runtime_plugins, input).await
     }
 

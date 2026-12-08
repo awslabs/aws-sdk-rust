@@ -88,6 +88,7 @@ impl DeleteEntityRecognizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_entity_recognizer::DeleteEntityRecognizer::orchestrate(&runtime_plugins, input).await
     }
 

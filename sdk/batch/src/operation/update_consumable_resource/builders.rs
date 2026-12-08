@@ -86,6 +86,7 @@ impl UpdateConsumableResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_consumable_resource::UpdateConsumableResource::orchestrate(&runtime_plugins, input).await
     }
 

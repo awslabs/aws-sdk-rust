@@ -87,6 +87,7 @@ impl UpdateSseConnectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_sse_connect::UpdateSseConnect::orchestrate(&runtime_plugins, input).await
     }
 

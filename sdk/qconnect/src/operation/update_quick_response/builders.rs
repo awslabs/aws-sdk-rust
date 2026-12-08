@@ -86,6 +86,7 @@ impl UpdateQuickResponseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_quick_response::UpdateQuickResponse::orchestrate(&runtime_plugins, input).await
     }
 

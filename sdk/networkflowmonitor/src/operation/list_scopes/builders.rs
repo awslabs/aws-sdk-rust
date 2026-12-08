@@ -86,6 +86,7 @@ impl ListScopesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_scopes::ListScopes::orchestrate(&runtime_plugins, input).await
     }
 

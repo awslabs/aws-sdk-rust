@@ -86,6 +86,7 @@ impl RestartRouterInputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restart_router_input::RestartRouterInput::orchestrate(&runtime_plugins, input).await
     }
 

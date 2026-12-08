@@ -86,6 +86,7 @@ impl GetStorageProfileForQueueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_storage_profile_for_queue::GetStorageProfileForQueue::orchestrate(&runtime_plugins, input).await
     }
 

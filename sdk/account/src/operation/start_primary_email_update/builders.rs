@@ -86,6 +86,7 @@ impl StartPrimaryEmailUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_primary_email_update::StartPrimaryEmailUpdate::orchestrate(&runtime_plugins, input).await
     }
 

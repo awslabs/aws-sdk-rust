@@ -86,6 +86,7 @@ impl DeleteDirectoryConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_directory_config::DeleteDirectoryConfig::orchestrate(&runtime_plugins, input).await
     }
 

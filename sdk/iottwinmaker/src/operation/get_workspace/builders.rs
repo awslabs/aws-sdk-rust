@@ -86,6 +86,7 @@ impl GetWorkspaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workspace::GetWorkspace::orchestrate(&runtime_plugins, input).await
     }
 

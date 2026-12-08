@@ -86,6 +86,7 @@ impl InvokeBlueprintOptimizationAsyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_blueprint_optimization_async::InvokeBlueprintOptimizationAsync::orchestrate(&runtime_plugins, input).await
     }
 

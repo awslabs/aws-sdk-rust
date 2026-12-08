@@ -87,6 +87,7 @@ impl DetachDiskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_disk::DetachDisk::orchestrate(&runtime_plugins, input).await
     }
 

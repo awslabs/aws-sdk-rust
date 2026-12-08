@@ -87,6 +87,7 @@ impl AssociateRouteTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_route_table::AssociateRouteTable::orchestrate(&runtime_plugins, input).await
     }
 

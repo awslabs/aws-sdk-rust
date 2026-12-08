@@ -94,6 +94,7 @@ impl GetTableBucketStorageClassFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_bucket_storage_class::GetTableBucketStorageClass::orchestrate(&runtime_plugins, input).await
     }
 

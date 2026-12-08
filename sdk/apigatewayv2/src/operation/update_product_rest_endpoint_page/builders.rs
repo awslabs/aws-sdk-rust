@@ -86,6 +86,7 @@ impl UpdateProductRestEndpointPageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_product_rest_endpoint_page::UpdateProductRestEndpointPage::orchestrate(&runtime_plugins, input).await
     }
 

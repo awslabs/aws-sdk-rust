@@ -127,6 +127,7 @@ impl GenerateDataKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_data_key::GenerateDataKey::orchestrate(&runtime_plugins, input).await
     }
 

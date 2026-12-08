@@ -86,6 +86,7 @@ impl ListMicrosoftTeamsUserIdentitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_microsoft_teams_user_identities::ListMicrosoftTeamsUserIdentities::orchestrate(&runtime_plugins, input).await
     }
 

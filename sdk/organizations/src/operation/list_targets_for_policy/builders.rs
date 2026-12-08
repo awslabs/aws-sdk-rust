@@ -89,6 +89,7 @@ impl ListTargetsForPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_targets_for_policy::ListTargetsForPolicy::orchestrate(&runtime_plugins, input).await
     }
 

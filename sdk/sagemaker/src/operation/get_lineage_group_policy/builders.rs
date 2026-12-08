@@ -86,6 +86,7 @@ impl GetLineageGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lineage_group_policy::GetLineageGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

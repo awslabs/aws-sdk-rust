@@ -87,6 +87,7 @@ impl ScanProvisionedProductsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::scan_provisioned_products::ScanProvisionedProducts::orchestrate(&runtime_plugins, input).await
     }
 

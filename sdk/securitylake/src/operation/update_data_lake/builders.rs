@@ -88,6 +88,7 @@ impl UpdateDataLakeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_lake::UpdateDataLake::orchestrate(&runtime_plugins, input).await
     }
 

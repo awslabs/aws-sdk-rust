@@ -86,6 +86,7 @@ impl DescribeTransitGatewayAttachmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_transit_gateway_attachments::DescribeTransitGatewayAttachments::orchestrate(&runtime_plugins, input).await
     }
 

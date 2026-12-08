@@ -87,6 +87,7 @@ impl ResumeContactRecordingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_contact_recording::ResumeContactRecording::orchestrate(&runtime_plugins, input).await
     }
 

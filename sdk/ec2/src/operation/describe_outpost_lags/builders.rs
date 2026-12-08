@@ -88,6 +88,7 @@ impl DescribeOutpostLagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_outpost_lags::DescribeOutpostLags::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateBridgeOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_bridge_output::UpdateBridgeOutput::orchestrate(&runtime_plugins, input).await
     }
 

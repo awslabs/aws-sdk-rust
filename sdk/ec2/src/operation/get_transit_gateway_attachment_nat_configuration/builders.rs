@@ -88,6 +88,7 @@ impl GetTransitGatewayAttachmentNatConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_transit_gateway_attachment_nat_configuration::GetTransitGatewayAttachmentNatConfiguration::orchestrate(
             &runtime_plugins,
             input,

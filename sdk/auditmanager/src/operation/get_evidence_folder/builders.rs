@@ -86,6 +86,7 @@ impl GetEvidenceFolderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_evidence_folder::GetEvidenceFolder::orchestrate(&runtime_plugins, input).await
     }
 

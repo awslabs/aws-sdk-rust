@@ -86,6 +86,7 @@ impl UpdateIntegrationResourcePropertyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_integration_resource_property::UpdateIntegrationResourceProperty::orchestrate(&runtime_plugins, input).await
     }
 

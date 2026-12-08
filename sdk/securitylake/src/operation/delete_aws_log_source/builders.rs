@@ -87,6 +87,7 @@ impl DeleteAwsLogSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_aws_log_source::DeleteAwsLogSource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetInstanceOnboardingJobStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_instance_onboarding_job_status::GetInstanceOnboardingJobStatus::orchestrate(&runtime_plugins, input).await
     }
 

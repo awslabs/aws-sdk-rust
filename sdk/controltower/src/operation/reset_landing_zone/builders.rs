@@ -86,6 +86,7 @@ impl ResetLandingZoneFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_landing_zone::ResetLandingZone::orchestrate(&runtime_plugins, input).await
     }
 

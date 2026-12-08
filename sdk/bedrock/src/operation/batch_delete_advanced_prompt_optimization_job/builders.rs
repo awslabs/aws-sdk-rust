@@ -89,6 +89,7 @@ impl BatchDeleteAdvancedPromptOptimizationJobFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_delete_advanced_prompt_optimization_job::BatchDeleteAdvancedPromptOptimizationJob::orchestrate(
             &runtime_plugins,
             input,

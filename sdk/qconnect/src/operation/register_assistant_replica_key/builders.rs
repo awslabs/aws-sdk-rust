@@ -86,6 +86,7 @@ impl RegisterAssistantReplicaKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_assistant_replica_key::RegisterAssistantReplicaKey::orchestrate(&runtime_plugins, input).await
     }
 

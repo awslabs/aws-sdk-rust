@@ -95,6 +95,7 @@ impl AdminAddUserToGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_add_user_to_group::AdminAddUserToGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateThemeForStackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_theme_for_stack::UpdateThemeForStack::orchestrate(&runtime_plugins, input).await
     }
 

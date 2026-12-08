@@ -89,6 +89,7 @@ impl DeregisterDataLakeDelegatedAdministratorFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::deregister_data_lake_delegated_administrator::DeregisterDataLakeDelegatedAdministrator::orchestrate(&runtime_plugins, input)
             .await
     }

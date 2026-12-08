@@ -88,6 +88,7 @@ impl GetTemplateSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_template_summary::GetTemplateSummary::orchestrate(&runtime_plugins, input).await
     }
 

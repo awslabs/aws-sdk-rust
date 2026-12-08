@@ -86,6 +86,7 @@ impl ListBenefitApplicationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_benefit_applications::ListBenefitApplications::orchestrate(&runtime_plugins, input).await
     }
 

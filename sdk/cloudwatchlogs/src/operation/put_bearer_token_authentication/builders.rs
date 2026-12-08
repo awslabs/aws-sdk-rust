@@ -87,6 +87,7 @@ impl PutBearerTokenAuthenticationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_bearer_token_authentication::PutBearerTokenAuthentication::orchestrate(&runtime_plugins, input).await
     }
 

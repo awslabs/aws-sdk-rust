@@ -96,6 +96,7 @@ impl CreateVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_vault::CreateVault::orchestrate(&runtime_plugins, input).await
     }
 

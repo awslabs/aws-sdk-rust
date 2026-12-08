@@ -86,6 +86,7 @@ impl UpdateCloudExadataInfrastructureFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cloud_exadata_infrastructure::UpdateCloudExadataInfrastructure::orchestrate(&runtime_plugins, input).await
     }
 

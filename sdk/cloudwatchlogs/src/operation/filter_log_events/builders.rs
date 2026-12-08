@@ -103,6 +103,7 @@ impl FilterLogEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::filter_log_events::FilterLogEvents::orchestrate(&runtime_plugins, input).await
     }
 

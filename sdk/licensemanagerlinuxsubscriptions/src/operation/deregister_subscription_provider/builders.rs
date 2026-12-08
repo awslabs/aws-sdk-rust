@@ -86,6 +86,7 @@ impl DeregisterSubscriptionProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_subscription_provider::DeregisterSubscriptionProvider::orchestrate(&runtime_plugins, input).await
     }
 

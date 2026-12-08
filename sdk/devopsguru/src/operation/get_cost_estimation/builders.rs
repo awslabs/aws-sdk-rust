@@ -86,6 +86,7 @@ impl GetCostEstimationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cost_estimation::GetCostEstimation::orchestrate(&runtime_plugins, input).await
     }
 

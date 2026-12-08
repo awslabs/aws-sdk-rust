@@ -85,6 +85,7 @@ impl EnableKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_key::EnableKey::orchestrate(&runtime_plugins, input).await
     }
 

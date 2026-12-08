@@ -87,6 +87,7 @@ impl GetCommandInvocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_command_invocation::GetCommandInvocation::orchestrate(&runtime_plugins, input).await
     }
 

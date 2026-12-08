@@ -86,6 +86,7 @@ impl ListTestGridProjectsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_test_grid_projects::ListTestGridProjects::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetIndexRebuildStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_index_rebuild_status::GetIndexRebuildStatus::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DeleteUserPermissionsBoundaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_user_permissions_boundary::DeleteUserPermissionsBoundary::orchestrate(&runtime_plugins, input).await
     }
 

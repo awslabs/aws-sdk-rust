@@ -88,6 +88,7 @@ impl DeleteSequenceStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_sequence_store::DeleteSequenceStore::orchestrate(&runtime_plugins, input).await
     }
 

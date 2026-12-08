@@ -86,6 +86,7 @@ impl GetBatchPredictionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_batch_prediction::GetBatchPrediction::orchestrate(&runtime_plugins, input).await
     }
 

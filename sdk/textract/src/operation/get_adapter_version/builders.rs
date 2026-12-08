@@ -86,6 +86,7 @@ impl GetAdapterVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_adapter_version::GetAdapterVersion::orchestrate(&runtime_plugins, input).await
     }
 

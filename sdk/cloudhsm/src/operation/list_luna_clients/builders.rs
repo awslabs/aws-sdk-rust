@@ -90,6 +90,7 @@ impl ListLunaClientsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_luna_clients::ListLunaClients::orchestrate(&runtime_plugins, input).await
     }
 

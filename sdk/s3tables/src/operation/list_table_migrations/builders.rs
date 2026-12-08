@@ -98,6 +98,7 @@ impl ListTableMigrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_table_migrations::ListTableMigrations::orchestrate(&runtime_plugins, input).await
     }
 

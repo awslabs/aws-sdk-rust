@@ -86,6 +86,7 @@ impl ListImportedModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_imported_models::ListImportedModels::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DecreaseReplicationFactorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::decrease_replication_factor::DecreaseReplicationFactor::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListThingRegistrationTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_thing_registration_tasks::ListThingRegistrationTasks::orchestrate(&runtime_plugins, input).await
     }
 

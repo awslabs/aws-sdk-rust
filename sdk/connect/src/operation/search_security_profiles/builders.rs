@@ -87,6 +87,7 @@ impl SearchSecurityProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_security_profiles::SearchSecurityProfiles::orchestrate(&runtime_plugins, input).await
     }
 

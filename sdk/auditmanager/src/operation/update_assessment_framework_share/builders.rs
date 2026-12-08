@@ -86,6 +86,7 @@ impl UpdateAssessmentFrameworkShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_assessment_framework_share::UpdateAssessmentFrameworkShare::orchestrate(&runtime_plugins, input).await
     }
 

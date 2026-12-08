@@ -88,6 +88,7 @@ impl UpdateSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_schema::UpdateSchema::orchestrate(&runtime_plugins, input).await
     }
 

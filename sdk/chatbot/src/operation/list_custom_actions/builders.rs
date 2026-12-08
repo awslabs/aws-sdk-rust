@@ -86,6 +86,7 @@ impl ListCustomActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_custom_actions::ListCustomActions::orchestrate(&runtime_plugins, input).await
     }
 

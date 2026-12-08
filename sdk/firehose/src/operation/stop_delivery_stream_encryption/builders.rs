@@ -90,6 +90,7 @@ impl StopDeliveryStreamEncryptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_delivery_stream_encryption::StopDeliveryStreamEncryption::orchestrate(&runtime_plugins, input).await
     }
 

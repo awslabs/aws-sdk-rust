@@ -86,6 +86,7 @@ impl CreateProvisionedModelThroughputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_provisioned_model_throughput::CreateProvisionedModelThroughput::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListImpersonationRolesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_impersonation_roles::ListImpersonationRoles::orchestrate(&runtime_plugins, input).await
     }
 

@@ -104,6 +104,7 @@ impl GetBucketReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bucket_replication::GetBucketReplication::orchestrate(&runtime_plugins, input).await
     }
 

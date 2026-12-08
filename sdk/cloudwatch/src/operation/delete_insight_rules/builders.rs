@@ -87,6 +87,7 @@ impl DeleteInsightRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_insight_rules::DeleteInsightRules::orchestrate(&runtime_plugins, input).await
     }
 

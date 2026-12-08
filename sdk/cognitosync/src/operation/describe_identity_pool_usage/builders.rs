@@ -108,6 +108,7 @@ impl DescribeIdentityPoolUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_identity_pool_usage::DescribeIdentityPoolUsage::orchestrate(&runtime_plugins, input).await
     }
 

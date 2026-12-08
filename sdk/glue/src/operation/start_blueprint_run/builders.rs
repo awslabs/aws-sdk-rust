@@ -86,6 +86,7 @@ impl StartBlueprintRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_blueprint_run::StartBlueprintRun::orchestrate(&runtime_plugins, input).await
     }
 

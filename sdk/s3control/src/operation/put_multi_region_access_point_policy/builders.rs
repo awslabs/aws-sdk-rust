@@ -97,6 +97,7 @@ impl PutMultiRegionAccessPointPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_multi_region_access_point_policy::PutMultiRegionAccessPointPolicy::orchestrate(&runtime_plugins, input).await
     }
 

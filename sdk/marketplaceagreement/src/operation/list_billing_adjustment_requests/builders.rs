@@ -86,6 +86,7 @@ impl ListBillingAdjustmentRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_billing_adjustment_requests::ListBillingAdjustmentRequests::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListResourceComplianceSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_compliance_summaries::ListResourceComplianceSummaries::orchestrate(&runtime_plugins, input).await
     }
 

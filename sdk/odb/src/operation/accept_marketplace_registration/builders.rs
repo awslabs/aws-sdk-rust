@@ -86,6 +86,7 @@ impl AcceptMarketplaceRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_marketplace_registration::AcceptMarketplaceRegistration::orchestrate(&runtime_plugins, input).await
     }
 

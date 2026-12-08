@@ -87,6 +87,7 @@ impl DeleteAppBlockBuilderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_app_block_builder::DeleteAppBlockBuilder::orchestrate(&runtime_plugins, input).await
     }
 

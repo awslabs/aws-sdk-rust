@@ -86,6 +86,7 @@ impl PutDomainObjectTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_domain_object_type::PutDomainObjectType::orchestrate(&runtime_plugins, input).await
     }
 

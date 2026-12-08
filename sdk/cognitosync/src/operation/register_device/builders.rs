@@ -111,6 +111,7 @@ impl RegisterDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_device::RegisterDevice::orchestrate(&runtime_plugins, input).await
     }
 

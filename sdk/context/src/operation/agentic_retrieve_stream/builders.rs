@@ -92,6 +92,7 @@ impl AgenticRetrieveStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         let mut output = crate::operation::agentic_retrieve_stream::AgenticRetrieveStream::orchestrate(&runtime_plugins, input).await?;
 
         // Converts any error encountered beyond this point into an `SdkError` response error

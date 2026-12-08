@@ -88,6 +88,7 @@ impl DeleteOriginRequestPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_origin_request_policy::DeleteOriginRequestPolicy::orchestrate(&runtime_plugins, input).await
     }
 

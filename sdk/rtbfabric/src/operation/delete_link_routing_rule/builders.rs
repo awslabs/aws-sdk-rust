@@ -86,6 +86,7 @@ impl DeleteLinkRoutingRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_link_routing_rule::DeleteLinkRoutingRule::orchestrate(&runtime_plugins, input).await
     }
 

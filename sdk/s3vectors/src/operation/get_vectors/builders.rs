@@ -94,6 +94,7 @@ impl GetVectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vectors::GetVectors::orchestrate(&runtime_plugins, input).await
     }
 

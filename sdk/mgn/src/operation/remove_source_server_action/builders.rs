@@ -86,6 +86,7 @@ impl RemoveSourceServerActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_source_server_action::RemoveSourceServerAction::orchestrate(&runtime_plugins, input).await
     }
 

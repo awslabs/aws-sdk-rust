@@ -86,6 +86,7 @@ impl UpdateTrialFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_trial::UpdateTrial::orchestrate(&runtime_plugins, input).await
     }
 

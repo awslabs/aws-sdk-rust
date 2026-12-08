@@ -86,6 +86,7 @@ impl BatchGetPartitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_partition::BatchGetPartition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl DeleteEventDataStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_event_data_store::DeleteEventDataStore::orchestrate(&runtime_plugins, input).await
     }
 

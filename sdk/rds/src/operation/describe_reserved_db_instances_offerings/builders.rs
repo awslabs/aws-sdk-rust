@@ -89,6 +89,7 @@ impl DescribeReservedDBInstancesOfferingsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_reserved_db_instances_offerings::DescribeReservedDBInstancesOfferings::orchestrate(&runtime_plugins, input).await
     }
 

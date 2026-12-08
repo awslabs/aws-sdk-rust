@@ -86,6 +86,7 @@ impl CreateRegexPatternSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_regex_pattern_set::CreateRegexPatternSet::orchestrate(&runtime_plugins, input).await
     }
 

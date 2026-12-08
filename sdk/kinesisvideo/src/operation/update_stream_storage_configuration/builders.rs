@@ -89,6 +89,7 @@ impl UpdateStreamStorageConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_stream_storage_configuration::UpdateStreamStorageConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

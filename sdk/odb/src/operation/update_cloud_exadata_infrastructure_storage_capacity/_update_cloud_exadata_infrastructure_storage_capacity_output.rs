@@ -134,13 +134,17 @@ impl UpdateCloudExadataInfrastructureStorageCapacityOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::update_cloud_exadata_infrastructure_storage_capacity::UpdateCloudExadataInfrastructureStorageCapacityOutput {
-                display_name: self.display_name
+                display_name:
+                    self.display_name
                 ,
-                status: self.status
+                status:
+                    self.status
                 ,
-                status_reason: self.status_reason
+                status_reason:
+                    self.status_reason
                 ,
-                cloud_exadata_infrastructure_id: self.cloud_exadata_infrastructure_id
+                cloud_exadata_infrastructure_id:
+                    self.cloud_exadata_infrastructure_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("cloud_exadata_infrastructure_id", "cloud_exadata_infrastructure_id was not specified but it is required when building UpdateCloudExadataInfrastructureStorageCapacityOutput")
                     )?

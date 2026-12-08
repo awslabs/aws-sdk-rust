@@ -86,6 +86,7 @@ impl UpdateHostFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_host::UpdateHost::orchestrate(&runtime_plugins, input).await
     }
 

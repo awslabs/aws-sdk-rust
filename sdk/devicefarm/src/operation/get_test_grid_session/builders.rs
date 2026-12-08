@@ -93,6 +93,7 @@ impl GetTestGridSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_test_grid_session::GetTestGridSession::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl BatchGetIntentForProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_intent_for_profile::BatchGetIntentForProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListAudienceModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_audience_models::ListAudienceModels::orchestrate(&runtime_plugins, input).await
     }
 

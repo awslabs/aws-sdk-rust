@@ -87,6 +87,7 @@ impl DescribeMappedResourceConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_mapped_resource_configuration::DescribeMappedResourceConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

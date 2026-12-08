@@ -86,6 +86,7 @@ impl BatchRemoveRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_remove_role::BatchRemoveRole::orchestrate(&runtime_plugins, input).await
     }
 

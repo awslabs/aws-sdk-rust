@@ -86,6 +86,7 @@ impl GetBillScenarioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bill_scenario::GetBillScenario::orchestrate(&runtime_plugins, input).await
     }
 

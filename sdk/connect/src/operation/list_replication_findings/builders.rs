@@ -86,6 +86,7 @@ impl ListReplicationFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_replication_findings::ListReplicationFindings::orchestrate(&runtime_plugins, input).await
     }
 

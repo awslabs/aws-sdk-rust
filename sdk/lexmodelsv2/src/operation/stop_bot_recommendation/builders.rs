@@ -86,6 +86,7 @@ impl StopBotRecommendationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_bot_recommendation::StopBotRecommendation::orchestrate(&runtime_plugins, input).await
     }
 

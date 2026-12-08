@@ -87,6 +87,7 @@ impl CreateDataLakeExceptionSubscriptionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_data_lake_exception_subscription::CreateDataLakeExceptionSubscription::orchestrate(&runtime_plugins, input).await
     }
 

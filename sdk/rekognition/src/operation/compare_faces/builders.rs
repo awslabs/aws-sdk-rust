@@ -101,6 +101,7 @@ impl CompareFacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::compare_faces::CompareFaces::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListCostCategoryDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cost_category_definitions::ListCostCategoryDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

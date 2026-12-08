@@ -10,6 +10,8 @@ pub struct BusinessPlanHistoryAttributeChange {
     pub old_value: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>The value after the change. The response doesn't include this field if the change removed the value.</p>
     pub new_value: ::std::option::Option<::aws_smithy_types::Document>,
+    old_value_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    new_value_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl BusinessPlanHistoryAttributeChange {
     /// <p>The name of the attribute that changed. Fields in an item's <code>Detail</code> start with <code>Detail.</code>, for example <code>Detail.Priority</code>.</p>
@@ -36,6 +38,36 @@ impl ::std::fmt::Debug for BusinessPlanHistoryAttributeChange {
     }
 }
 impl BusinessPlanHistoryAttributeChange {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `old_value`, unless `old_value` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `old_value` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `old_value` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `old_value`.
+    pub fn old_value_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.old_value_v2.0.as_ref(), self.old_value.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `new_value`, unless `new_value` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `new_value` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `new_value` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `new_value`.
+    pub fn new_value_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.new_value_v2.0.as_ref(), self.new_value.as_ref())
+    }
+}
+impl BusinessPlanHistoryAttributeChange {
     /// Creates a new builder-style object to manufacture [`BusinessPlanHistoryAttributeChange`](crate::types::BusinessPlanHistoryAttributeChange).
     pub fn builder() -> crate::types::builders::BusinessPlanHistoryAttributeChangeBuilder {
         crate::types::builders::BusinessPlanHistoryAttributeChangeBuilder::default()
@@ -49,6 +81,8 @@ pub struct BusinessPlanHistoryAttributeChangeBuilder {
     pub(crate) attribute_name: ::std::option::Option<::std::string::String>,
     pub(crate) old_value: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) new_value: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) old_value_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) new_value_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl BusinessPlanHistoryAttributeChangeBuilder {
     /// <p>The name of the attribute that changed. Fields in an item's <code>Detail</code> start with <code>Detail.</code>, for example <code>Detail.Priority</code>.</p>
@@ -94,6 +128,48 @@ impl BusinessPlanHistoryAttributeChangeBuilder {
     pub fn get_new_value(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.new_value
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `old_value`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `old_value` or [`set_old_value`](Self::set_old_value).
+    /// When it is set, the built value's `old_value` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn old_value_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.old_value_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `old_value`.
+    ///
+    /// Clearing it with `None` lets a value set with `old_value` or [`set_old_value`](Self::set_old_value) take effect again.
+    pub fn set_old_value_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.old_value_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `old_value`, if one was set.
+    pub fn get_old_value_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.old_value_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `new_value`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `new_value` or [`set_new_value`](Self::set_new_value).
+    /// When it is set, the built value's `new_value` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn new_value_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.new_value_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `new_value`.
+    ///
+    /// Clearing it with `None` lets a value set with `new_value` or [`set_new_value`](Self::set_new_value) take effect again.
+    pub fn set_new_value_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.new_value_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `new_value`, if one was set.
+    pub fn get_new_value_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.new_value_v2
+    }
     /// Consumes the builder and constructs a [`BusinessPlanHistoryAttributeChange`](crate::types::BusinessPlanHistoryAttributeChange).
     /// This method will fail if any of the following fields are not set:
     /// - [`attribute_name`](crate::types::builders::BusinessPlanHistoryAttributeChangeBuilder::attribute_name)
@@ -105,8 +181,10 @@ impl BusinessPlanHistoryAttributeChangeBuilder {
                     "attribute_name was not specified but it is required when building BusinessPlanHistoryAttributeChange",
                 )
             })?,
-            old_value: self.old_value,
-            new_value: self.new_value,
+            old_value: crate::document_v2_slot::public_value(self.old_value_v2.as_ref(), self.old_value),
+            new_value: crate::document_v2_slot::public_value(self.new_value_v2.as_ref(), self.new_value),
+            old_value_v2: crate::document_v2_slot::DocumentV2Slot(self.old_value_v2),
+            new_value_v2: crate::document_v2_slot::DocumentV2Slot(self.new_value_v2),
         })
     }
 }

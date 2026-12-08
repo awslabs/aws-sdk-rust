@@ -83,6 +83,7 @@ impl GetCollaborationConfiguredAudienceModelAssociationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_collaboration_configured_audience_model_association::GetCollaborationConfiguredAudienceModelAssociation::orchestrate(
             &runtime_plugins,
             input,

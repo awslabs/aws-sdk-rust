@@ -86,6 +86,7 @@ impl UpdateEntitlementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_entitlement::UpdateEntitlement::orchestrate(&runtime_plugins, input).await
     }
 

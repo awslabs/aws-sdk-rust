@@ -86,6 +86,7 @@ impl RemoveProfilePermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_profile_permission::RemoveProfilePermission::orchestrate(&runtime_plugins, input).await
     }
 

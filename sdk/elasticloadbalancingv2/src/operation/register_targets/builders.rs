@@ -97,6 +97,7 @@ impl RegisterTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_targets::RegisterTargets::orchestrate(&runtime_plugins, input).await
     }
 

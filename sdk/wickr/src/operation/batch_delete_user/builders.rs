@@ -86,6 +86,7 @@ impl BatchDeleteUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_user::BatchDeleteUser::orchestrate(&runtime_plugins, input).await
     }
 

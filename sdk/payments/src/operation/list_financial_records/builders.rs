@@ -87,6 +87,7 @@ impl ListFinancialRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_financial_records::ListFinancialRecords::orchestrate(&runtime_plugins, input).await
     }
 

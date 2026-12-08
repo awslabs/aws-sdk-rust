@@ -98,6 +98,7 @@ impl CreateGameServerGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_game_server_group::CreateGameServerGroup::orchestrate(&runtime_plugins, input).await
     }
 

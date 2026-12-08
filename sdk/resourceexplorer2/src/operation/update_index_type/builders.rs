@@ -100,6 +100,7 @@ impl UpdateIndexTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_index_type::UpdateIndexType::orchestrate(&runtime_plugins, input).await
     }
 

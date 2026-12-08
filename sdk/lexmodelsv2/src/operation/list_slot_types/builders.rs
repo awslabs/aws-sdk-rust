@@ -86,6 +86,7 @@ impl ListSlotTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_slot_types::ListSlotTypes::orchestrate(&runtime_plugins, input).await
     }
 

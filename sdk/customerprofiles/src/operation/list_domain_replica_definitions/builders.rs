@@ -87,6 +87,7 @@ impl ListDomainReplicaDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_domain_replica_definitions::ListDomainReplicaDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

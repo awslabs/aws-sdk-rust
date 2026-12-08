@@ -100,6 +100,7 @@ impl DeleteRateBasedRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_rate_based_rule::DeleteRateBasedRule::orchestrate(&runtime_plugins, input).await
     }
 

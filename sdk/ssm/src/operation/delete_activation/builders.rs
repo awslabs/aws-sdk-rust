@@ -86,6 +86,7 @@ impl DeleteActivationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_activation::DeleteActivation::orchestrate(&runtime_plugins, input).await
     }
 

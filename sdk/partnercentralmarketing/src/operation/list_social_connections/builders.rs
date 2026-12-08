@@ -86,6 +86,7 @@ impl ListSocialConnectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_social_connections::ListSocialConnections::orchestrate(&runtime_plugins, input).await
     }
 

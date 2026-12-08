@@ -86,6 +86,7 @@ impl ListSupportedInstanceTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_supported_instance_types::ListSupportedInstanceTypes::orchestrate(&runtime_plugins, input).await
     }
 

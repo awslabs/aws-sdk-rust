@@ -86,6 +86,7 @@ impl CreateSubscriberNotificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_subscriber_notification::CreateSubscriberNotification::orchestrate(&runtime_plugins, input).await
     }
 

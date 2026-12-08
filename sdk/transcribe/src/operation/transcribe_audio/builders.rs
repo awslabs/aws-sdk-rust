@@ -98,6 +98,7 @@ impl TranscribeAudioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::transcribe_audio::TranscribeAudio::orchestrate(&runtime_plugins, input).await
     }
 

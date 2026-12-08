@@ -87,6 +87,7 @@ impl GetDataQualityRuleRecommendationRunFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_data_quality_rule_recommendation_run::GetDataQualityRuleRecommendationRun::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl CreateIpamPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_ipam_pool::CreateIpamPool::orchestrate(&runtime_plugins, input).await
     }
 

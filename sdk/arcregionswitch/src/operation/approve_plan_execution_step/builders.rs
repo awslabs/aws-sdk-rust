@@ -87,6 +87,7 @@ impl ApprovePlanExecutionStepFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::approve_plan_execution_step::ApprovePlanExecutionStep::orchestrate(&runtime_plugins, input).await
     }
 

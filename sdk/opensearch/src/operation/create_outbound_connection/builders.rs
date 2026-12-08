@@ -86,6 +86,7 @@ impl CreateOutboundConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_outbound_connection::CreateOutboundConnection::orchestrate(&runtime_plugins, input).await
     }
 

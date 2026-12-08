@@ -86,6 +86,7 @@ impl PutPartnerEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_partner_events::PutPartnerEvents::orchestrate(&runtime_plugins, input).await
     }
 

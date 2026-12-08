@@ -88,6 +88,7 @@ impl GetTemporaryGlueFunctionCredentialsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_temporary_glue_function_credentials::GetTemporaryGlueFunctionCredentials::orchestrate(&runtime_plugins, input).await
     }
 

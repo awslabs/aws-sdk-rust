@@ -86,6 +86,7 @@ impl StartSpeakerEnrollmentJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_speaker_enrollment_job::StartSpeakerEnrollmentJob::orchestrate(&runtime_plugins, input).await
     }
 

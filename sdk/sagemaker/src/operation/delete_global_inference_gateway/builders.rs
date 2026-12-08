@@ -86,6 +86,7 @@ impl DeleteGlobalInferenceGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_global_inference_gateway::DeleteGlobalInferenceGateway::orchestrate(&runtime_plugins, input).await
     }
 

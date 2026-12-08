@@ -86,6 +86,7 @@ impl UpdateSequenceStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_sequence_store::UpdateSequenceStore::orchestrate(&runtime_plugins, input).await
     }
 

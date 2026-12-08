@@ -88,6 +88,7 @@ impl GetScalingPlanResourceForecastDataFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_scaling_plan_resource_forecast_data::GetScalingPlanResourceForecastData::orchestrate(&runtime_plugins, input).await
     }
 

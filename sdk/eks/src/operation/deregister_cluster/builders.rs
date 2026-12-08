@@ -87,6 +87,7 @@ impl DeregisterClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_cluster::DeregisterCluster::orchestrate(&runtime_plugins, input).await
     }
 

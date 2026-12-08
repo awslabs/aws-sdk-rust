@@ -86,6 +86,7 @@ impl UpdatePartnerAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_partner_app::UpdatePartnerApp::orchestrate(&runtime_plugins, input).await
     }
 

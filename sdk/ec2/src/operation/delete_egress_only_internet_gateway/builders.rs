@@ -86,6 +86,7 @@ impl DeleteEgressOnlyInternetGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_egress_only_internet_gateway::DeleteEgressOnlyInternetGateway::orchestrate(&runtime_plugins, input).await
     }
 

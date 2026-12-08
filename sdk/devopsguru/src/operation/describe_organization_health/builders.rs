@@ -86,6 +86,7 @@ impl DescribeOrganizationHealthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_organization_health::DescribeOrganizationHealth::orchestrate(&runtime_plugins, input).await
     }
 

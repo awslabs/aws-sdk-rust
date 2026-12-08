@@ -86,6 +86,7 @@ impl InferICD10CMFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::infer_icd10_cm::InferICD10CM::orchestrate(&runtime_plugins, input).await
     }
 

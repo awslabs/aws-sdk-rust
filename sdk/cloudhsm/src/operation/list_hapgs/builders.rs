@@ -84,6 +84,7 @@ impl ListHapgsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_hapgs::ListHapgs::orchestrate(&runtime_plugins, input).await
     }
 

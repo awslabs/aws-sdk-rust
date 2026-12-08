@@ -86,6 +86,7 @@ impl ListManagedEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_managed_endpoints::ListManagedEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

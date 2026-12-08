@@ -86,6 +86,7 @@ impl GetVerificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_verification::GetVerification::orchestrate(&runtime_plugins, input).await
     }
 

@@ -121,6 +121,7 @@ impl TerminateInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_instances::TerminateInstances::orchestrate(&runtime_plugins, input).await
     }
 

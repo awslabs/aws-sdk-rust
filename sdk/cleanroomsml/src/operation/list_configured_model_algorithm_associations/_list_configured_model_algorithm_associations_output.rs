@@ -102,9 +102,11 @@ impl ListConfiguredModelAlgorithmAssociationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_configured_model_algorithm_associations::ListConfiguredModelAlgorithmAssociationsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                configured_model_algorithm_associations: self.configured_model_algorithm_associations
+                configured_model_algorithm_associations:
+                    self.configured_model_algorithm_associations
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_model_algorithm_associations", "configured_model_algorithm_associations was not specified but it is required when building ListConfiguredModelAlgorithmAssociationsOutput")
                     )?

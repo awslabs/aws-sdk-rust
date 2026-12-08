@@ -100,6 +100,7 @@ impl UpdateGatewayCapabilityConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_gateway_capability_configuration::UpdateGatewayCapabilityConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

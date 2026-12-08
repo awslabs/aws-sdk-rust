@@ -87,6 +87,7 @@ impl DescribeBillingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_billing_group::DescribeBillingGroup::orchestrate(&runtime_plugins, input).await
     }
 

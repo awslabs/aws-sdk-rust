@@ -86,6 +86,7 @@ impl UpdatePerformanceMonitorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_performance_monitor::UpdatePerformanceMonitor::orchestrate(&runtime_plugins, input).await
     }
 

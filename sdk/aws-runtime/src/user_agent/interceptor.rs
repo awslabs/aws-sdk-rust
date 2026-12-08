@@ -112,10 +112,13 @@ impl UserAgentInterceptor {
 fn header_values(
     ua: &AwsUserAgent,
 ) -> Result<(HeaderValue, HeaderValue), UserAgentInterceptorError> {
+    // `AWS_EXECUTION_ENV` isn't validated, so the user agent can contain non-ASCII characters.
+    // `HeaderValue::try_from(String)` rejects them since `http` 1.6.0, so convert the bytes.
+    let header_value = |value: String| HeaderValue::from_maybe_shared(bytes::Bytes::from(value));
     // Pay attention to the extremely subtle difference between ua_header and aws_ua_header below...
     Ok((
-        HeaderValue::try_from(ua.ua_header())?,
-        HeaderValue::try_from(ua.aws_ua_header())?,
+        header_value(ua.ua_header())?,
+        header_value(ua.aws_ua_header())?,
     ))
 }
 
@@ -276,6 +279,30 @@ mod tests {
         let aws_ua_header = expect_header(&context, "x-amz-user-agent");
         assert_eq!(AwsUserAgent::for_tests().ua_header(), aws_ua_header);
         assert!(!aws_ua_header.contains("unused"));
+    }
+
+    #[test]
+    fn test_non_ascii_exec_env() {
+        let rc = RuntimeComponentsBuilder::for_tests().build().unwrap();
+        let mut context = context();
+
+        let ua = AwsUserAgent::new_from_environment(
+            Env::from_slice(&[("AWS_EXECUTION_ENV", "café")]),
+            ApiMetadata::new("some-service", "some-version"),
+        );
+        let mut layer = Layer::new("test");
+        layer.store_put(ua.clone());
+        let mut cfg = ConfigBag::of_layers(vec![layer]);
+
+        let interceptor = UserAgentInterceptor::new();
+        let mut ctx = Into::into(&mut context);
+        interceptor
+            .modify_before_signing(&mut ctx, &rc, &mut cfg)
+            .unwrap();
+
+        let aws_ua_header = expect_header(&context, "x-amz-user-agent");
+        assert!(aws_ua_header.contains("exec-env/café"), "{aws_ua_header}");
+        assert_eq!(ua.ua_header(), expect_header(&context, "user-agent"));
     }
 
     #[test]

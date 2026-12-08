@@ -86,6 +86,7 @@ impl DeleteFoundationModelAgreementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_foundation_model_agreement::DeleteFoundationModelAgreement::orchestrate(&runtime_plugins, input).await
     }
 

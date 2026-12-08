@@ -86,6 +86,7 @@ impl CreateCustomRoutingEndpointGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_custom_routing_endpoint_group::CreateCustomRoutingEndpointGroup::orchestrate(&runtime_plugins, input).await
     }
 

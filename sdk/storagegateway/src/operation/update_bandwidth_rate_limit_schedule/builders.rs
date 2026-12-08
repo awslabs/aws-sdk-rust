@@ -86,6 +86,7 @@ impl UpdateBandwidthRateLimitScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_bandwidth_rate_limit_schedule::UpdateBandwidthRateLimitSchedule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -93,6 +93,7 @@ impl MoveClusterNodesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::move_cluster_nodes::MoveClusterNodes::orchestrate(&runtime_plugins, input).await
     }
 

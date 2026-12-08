@@ -86,6 +86,7 @@ impl CancelGradualRolloutFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_gradual_rollout::CancelGradualRollout::orchestrate(&runtime_plugins, input).await
     }
 

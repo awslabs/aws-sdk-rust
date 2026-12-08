@@ -87,6 +87,7 @@ impl AddThingToBillingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_thing_to_billing_group::AddThingToBillingGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl PutTableBucketEncryptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_table_bucket_encryption::PutTableBucketEncryption::orchestrate(&runtime_plugins, input).await
     }
 

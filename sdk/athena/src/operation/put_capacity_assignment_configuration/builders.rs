@@ -86,6 +86,7 @@ impl PutCapacityAssignmentConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_capacity_assignment_configuration::PutCapacityAssignmentConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

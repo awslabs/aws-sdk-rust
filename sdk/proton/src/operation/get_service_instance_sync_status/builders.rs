@@ -87,6 +87,7 @@ impl GetServiceInstanceSyncStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_service_instance_sync_status::GetServiceInstanceSyncStatus::orchestrate(&runtime_plugins, input).await
     }
 

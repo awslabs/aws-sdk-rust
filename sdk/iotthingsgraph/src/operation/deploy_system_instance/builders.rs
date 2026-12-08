@@ -92,6 +92,7 @@ impl DeploySystemInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deploy_system_instance::DeploySystemInstance::orchestrate(&runtime_plugins, input).await
     }
 

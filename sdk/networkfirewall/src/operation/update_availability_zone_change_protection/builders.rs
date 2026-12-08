@@ -90,6 +90,7 @@ impl UpdateAvailabilityZoneChangeProtectionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_availability_zone_change_protection::UpdateAvailabilityZoneChangeProtection::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -86,6 +86,7 @@ impl GetDelegatedAdminAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_delegated_admin_account::GetDelegatedAdminAccount::orchestrate(&runtime_plugins, input).await
     }
 

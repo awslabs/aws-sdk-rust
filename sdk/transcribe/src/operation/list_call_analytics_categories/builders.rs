@@ -87,6 +87,7 @@ impl ListCallAnalyticsCategoriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_call_analytics_categories::ListCallAnalyticsCategories::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateWorkflowStepFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workflow_step::UpdateWorkflowStep::orchestrate(&runtime_plugins, input).await
     }
 

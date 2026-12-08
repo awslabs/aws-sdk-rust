@@ -86,6 +86,7 @@ impl StartMisconfiguredStateRecoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_misconfigured_state_recovery::StartMisconfiguredStateRecovery::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListDomainObjectTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_domain_object_types::ListDomainObjectTypes::orchestrate(&runtime_plugins, input).await
     }
 

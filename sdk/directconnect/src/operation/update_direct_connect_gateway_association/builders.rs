@@ -90,6 +90,7 @@ impl UpdateDirectConnectGatewayAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_direct_connect_gateway_association::UpdateDirectConnectGatewayAssociation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl CreateWhatIfAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_what_if_analysis::CreateWhatIfAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

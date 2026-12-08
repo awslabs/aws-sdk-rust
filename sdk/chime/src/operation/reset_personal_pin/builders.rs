@@ -86,6 +86,7 @@ impl ResetPersonalPINFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_personal_pin::ResetPersonalPIN::orchestrate(&runtime_plugins, input).await
     }
 

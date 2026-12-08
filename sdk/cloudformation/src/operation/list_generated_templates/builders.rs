@@ -86,6 +86,7 @@ impl ListGeneratedTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_generated_templates::ListGeneratedTemplates::orchestrate(&runtime_plugins, input).await
     }
 

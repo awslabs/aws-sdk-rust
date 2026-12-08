@@ -86,6 +86,7 @@ impl RetryRecoveryPlanExecutionStepFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retry_recovery_plan_execution_step::RetryRecoveryPlanExecutionStep::orchestrate(&runtime_plugins, input).await
     }
 

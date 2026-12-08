@@ -101,6 +101,7 @@ impl SignalWorkflowExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::signal_workflow_execution::SignalWorkflowExecution::orchestrate(&runtime_plugins, input).await
     }
 

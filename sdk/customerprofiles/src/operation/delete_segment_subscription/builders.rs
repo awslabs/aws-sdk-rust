@@ -86,6 +86,7 @@ impl DeleteSegmentSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_segment_subscription::DeleteSegmentSubscription::orchestrate(&runtime_plugins, input).await
     }
 

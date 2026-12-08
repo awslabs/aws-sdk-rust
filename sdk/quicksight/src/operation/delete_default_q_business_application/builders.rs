@@ -86,6 +86,7 @@ impl DeleteDefaultQBusinessApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_default_q_business_application::DeleteDefaultQBusinessApplication::orchestrate(&runtime_plugins, input).await
     }
 

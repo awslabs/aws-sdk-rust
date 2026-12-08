@@ -86,6 +86,7 @@ impl GetRevenueStatisticsTimeSeriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_revenue_statistics_time_series::GetRevenueStatisticsTimeSeries::orchestrate(&runtime_plugins, input).await
     }
 

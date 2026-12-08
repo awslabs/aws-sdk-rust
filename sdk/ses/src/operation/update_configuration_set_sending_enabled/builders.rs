@@ -90,6 +90,7 @@ impl UpdateConfigurationSetSendingEnabledFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_configuration_set_sending_enabled::UpdateConfigurationSetSendingEnabled::orchestrate(&runtime_plugins, input).await
     }
 

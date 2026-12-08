@@ -86,6 +86,7 @@ impl GetConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_connector::GetConnector::orchestrate(&runtime_plugins, input).await
     }
 

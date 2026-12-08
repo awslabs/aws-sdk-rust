@@ -87,6 +87,7 @@ impl UpdateStandardsControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_standards_control::UpdateStandardsControl::orchestrate(&runtime_plugins, input).await
     }
 

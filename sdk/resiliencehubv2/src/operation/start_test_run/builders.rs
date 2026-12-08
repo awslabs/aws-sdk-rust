@@ -86,6 +86,7 @@ impl StartTestRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_test_run::StartTestRun::orchestrate(&runtime_plugins, input).await
     }
 

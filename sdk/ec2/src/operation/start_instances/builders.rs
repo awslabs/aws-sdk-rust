@@ -91,6 +91,7 @@ impl StartInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_instances::StartInstances::orchestrate(&runtime_plugins, input).await
     }
 

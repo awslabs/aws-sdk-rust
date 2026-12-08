@@ -86,6 +86,7 @@ impl RemovePolicyGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_policy_grant::RemovePolicyGrant::orchestrate(&runtime_plugins, input).await
     }
 

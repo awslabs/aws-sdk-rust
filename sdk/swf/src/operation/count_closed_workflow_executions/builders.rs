@@ -107,6 +107,7 @@ impl CountClosedWorkflowExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::count_closed_workflow_executions::CountClosedWorkflowExecutions::orchestrate(&runtime_plugins, input).await
     }
 

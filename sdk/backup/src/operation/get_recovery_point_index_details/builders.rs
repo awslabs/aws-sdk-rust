@@ -86,6 +86,7 @@ impl GetRecoveryPointIndexDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_recovery_point_index_details::GetRecoveryPointIndexDetails::orchestrate(&runtime_plugins, input).await
     }
 

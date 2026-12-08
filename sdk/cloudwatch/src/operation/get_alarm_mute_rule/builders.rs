@@ -98,6 +98,7 @@ impl GetAlarmMuteRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_alarm_mute_rule::GetAlarmMuteRule::orchestrate(&runtime_plugins, input).await
     }
 

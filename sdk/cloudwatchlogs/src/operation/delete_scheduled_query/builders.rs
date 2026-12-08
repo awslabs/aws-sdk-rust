@@ -86,6 +86,7 @@ impl DeleteScheduledQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_scheduled_query::DeleteScheduledQuery::orchestrate(&runtime_plugins, input).await
     }
 

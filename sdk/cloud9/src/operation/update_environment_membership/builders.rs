@@ -88,6 +88,7 @@ impl UpdateEnvironmentMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_environment_membership::UpdateEnvironmentMembership::orchestrate(&runtime_plugins, input).await
     }
 

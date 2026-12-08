@@ -80,6 +80,7 @@ impl GetBudgetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_budget::GetBudget::orchestrate(&runtime_plugins, input).await
     }
 

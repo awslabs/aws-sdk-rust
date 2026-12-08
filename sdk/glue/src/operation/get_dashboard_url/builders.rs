@@ -86,6 +86,7 @@ impl GetDashboardUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dashboard_url::GetDashboardUrl::orchestrate(&runtime_plugins, input).await
     }
 

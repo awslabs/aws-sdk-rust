@@ -87,6 +87,7 @@ impl ListTenantResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tenant_resources::ListTenantResources::orchestrate(&runtime_plugins, input).await
     }
 

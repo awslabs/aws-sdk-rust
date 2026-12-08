@@ -123,6 +123,7 @@ impl DeleteBucketLifecycleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bucket_lifecycle::DeleteBucketLifecycle::orchestrate(&runtime_plugins, input).await
     }
 

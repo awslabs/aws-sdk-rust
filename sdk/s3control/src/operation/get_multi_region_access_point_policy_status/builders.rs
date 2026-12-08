@@ -100,6 +100,7 @@ impl GetMultiRegionAccessPointPolicyStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_multi_region_access_point_policy_status::GetMultiRegionAccessPointPolicyStatus::orchestrate(&runtime_plugins, input)
             .await
     }

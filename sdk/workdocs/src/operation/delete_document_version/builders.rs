@@ -86,6 +86,7 @@ impl DeleteDocumentVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_document_version::DeleteDocumentVersion::orchestrate(&runtime_plugins, input).await
     }
 

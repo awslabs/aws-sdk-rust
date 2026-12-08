@@ -94,6 +94,7 @@ impl GetVectorBucketPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vector_bucket_policy::GetVectorBucketPolicy::orchestrate(&runtime_plugins, input).await
     }
 

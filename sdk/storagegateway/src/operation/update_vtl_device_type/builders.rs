@@ -86,6 +86,7 @@ impl UpdateVTLDeviceTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_vtl_device_type::UpdateVTLDeviceType::orchestrate(&runtime_plugins, input).await
     }
 

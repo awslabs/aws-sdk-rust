@@ -91,6 +91,7 @@ impl SetIdentityHeadersInNotificationsEnabledFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::set_identity_headers_in_notifications_enabled::SetIdentityHeadersInNotificationsEnabled::orchestrate(
             &runtime_plugins,
             input,

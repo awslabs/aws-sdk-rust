@@ -87,6 +87,7 @@ impl GetBackendEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_backend_environment::GetBackendEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

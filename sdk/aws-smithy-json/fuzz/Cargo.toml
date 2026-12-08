@@ -44,15 +44,15 @@ libfuzzer-sys = "=0.4.7"
 
 [dependencies.aws-smithy-json]
 path = ".."
-version = "0.65.1"
+version = "0.65.2"
 
 [dependencies.aws-smithy-schema]
 path = "../../aws-smithy-schema"
-version = "1.2.0"
+version = "1.3.0"
 
 [dependencies.aws-smithy-types]
 path = "../../aws-smithy-types"
-version = "1.9.5"
+version = "1.10.0"
 
 [dependencies.arbitrary]
 version = "1"

@@ -86,6 +86,7 @@ impl DeleteStackSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_stack_set::DeleteStackSet::orchestrate(&runtime_plugins, input).await
     }
 

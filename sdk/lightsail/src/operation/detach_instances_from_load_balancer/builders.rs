@@ -88,6 +88,7 @@ impl DetachInstancesFromLoadBalancerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_instances_from_load_balancer::DetachInstancesFromLoadBalancer::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DeleteSlotTypeVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_slot_type_version::DeleteSlotTypeVersion::orchestrate(&runtime_plugins, input).await
     }
 

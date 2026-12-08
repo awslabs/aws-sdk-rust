@@ -86,6 +86,7 @@ impl InsightFeedbackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::insight_feedback::InsightFeedback::orchestrate(&runtime_plugins, input).await
     }
 

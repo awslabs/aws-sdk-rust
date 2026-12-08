@@ -86,6 +86,7 @@ impl ListRuleSnapshotsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_rule_snapshots::ListRuleSnapshots::orchestrate(&runtime_plugins, input).await
     }
 

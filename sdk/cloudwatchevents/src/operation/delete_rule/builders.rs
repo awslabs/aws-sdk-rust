@@ -90,6 +90,7 @@ impl DeleteRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_rule::DeleteRule::orchestrate(&runtime_plugins, input).await
     }
 

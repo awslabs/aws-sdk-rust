@@ -112,6 +112,7 @@ impl UpdateGuardrailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_guardrail::UpdateGuardrail::orchestrate(&runtime_plugins, input).await
     }
 

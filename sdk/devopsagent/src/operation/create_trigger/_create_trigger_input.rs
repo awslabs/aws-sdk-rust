@@ -2,7 +2,7 @@
 
 /// <p>Request structure for creating a new Trigger</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct CreateTriggerInput {
     /// <p>The unique identifier for the agent space where the Trigger will be created</p>
     pub agent_space_id: ::std::option::Option<::std::string::String>,
@@ -16,6 +16,7 @@ pub struct CreateTriggerInput {
     pub status: ::std::option::Option<::std::string::String>,
     /// <p>A unique, case-sensitive identifier used for idempotent Trigger creation</p>
     pub client_token: ::std::option::Option<::std::string::String>,
+    action_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CreateTriggerInput {
     /// <p>The unique identifier for the agent space where the Trigger will be created</p>
@@ -43,6 +44,34 @@ impl CreateTriggerInput {
         self.client_token.as_deref()
     }
 }
+impl ::std::fmt::Debug for CreateTriggerInput {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("CreateTriggerInput");
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("condition", &self.condition);
+        formatter.field("action", &self.action);
+        formatter.field("status", &self.status);
+        formatter.field("client_token", &self.client_token);
+        formatter.finish()
+    }
+}
+impl CreateTriggerInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `action`, unless `action` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `action` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `action` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `action`.
+    pub fn action_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.action_v2.0.as_ref(), self.action.as_ref())
+    }
+}
 impl CreateTriggerInput {
     /// Creates a new builder-style object to manufacture [`CreateTriggerInput`](crate::operation::create_trigger::CreateTriggerInput).
     pub fn builder() -> crate::operation::create_trigger::builders::CreateTriggerInputBuilder {
@@ -51,7 +80,7 @@ impl CreateTriggerInput {
 }
 
 /// A builder for [`CreateTriggerInput`](crate::operation::create_trigger::CreateTriggerInput).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct CreateTriggerInputBuilder {
     pub(crate) agent_space_id: ::std::option::Option<::std::string::String>,
@@ -60,6 +89,7 @@ pub struct CreateTriggerInputBuilder {
     pub(crate) action: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) status: ::std::option::Option<::std::string::String>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
+    pub(crate) action_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CreateTriggerInputBuilder {
     /// <p>The unique identifier for the agent space where the Trigger will be created</p>
@@ -150,6 +180,29 @@ impl CreateTriggerInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `action`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `action` or [`set_action`](Self::set_action).
+    /// When it is set, the built value's `action` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn action_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.action_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `action`.
+    ///
+    /// Clearing it with `None` lets a value set with `action` or [`set_action`](Self::set_action) take effect again.
+    pub fn set_action_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.action_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `action`, if one was set.
+    pub fn get_action_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.action_v2
+    }
     /// Consumes the builder and constructs a [`CreateTriggerInput`](crate::operation::create_trigger::CreateTriggerInput).
     pub fn build(
         self,
@@ -158,9 +211,22 @@ impl CreateTriggerInputBuilder {
             agent_space_id: self.agent_space_id,
             r#type: self.r#type,
             condition: self.condition,
-            action: self.action,
+            action: crate::document_v2_slot::public_value(self.action_v2.as_ref(), self.action),
             status: self.status,
             client_token: self.client_token,
+            action_v2: crate::document_v2_slot::DocumentV2Slot(self.action_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for CreateTriggerInputBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("CreateTriggerInputBuilder");
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("condition", &self.condition);
+        formatter.field("action", &self.action);
+        formatter.field("status", &self.status);
+        formatter.field("client_token", &self.client_token);
+        formatter.finish()
     }
 }

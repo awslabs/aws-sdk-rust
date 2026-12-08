@@ -87,6 +87,7 @@ impl DescribeDaemonRevisionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_daemon_revisions::DescribeDaemonRevisions::orchestrate(&runtime_plugins, input).await
     }
 

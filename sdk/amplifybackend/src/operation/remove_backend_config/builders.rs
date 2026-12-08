@@ -86,6 +86,7 @@ impl RemoveBackendConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_backend_config::RemoveBackendConfig::orchestrate(&runtime_plugins, input).await
     }
 

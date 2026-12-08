@@ -102,6 +102,7 @@ impl ReplaceImageInstanceTypeSpecificationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::replace_image_instance_type_specification::ReplaceImageInstanceTypeSpecification::orchestrate(&runtime_plugins, input).await
     }
 

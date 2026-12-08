@@ -86,6 +86,7 @@ impl DisassociateFacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_faces::DisassociateFaces::orchestrate(&runtime_plugins, input).await
     }
 

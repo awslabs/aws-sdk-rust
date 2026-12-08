@@ -102,6 +102,7 @@ impl UpdateHubContentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_hub_content::UpdateHubContent::orchestrate(&runtime_plugins, input).await
     }
 

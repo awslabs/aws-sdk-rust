@@ -86,6 +86,7 @@ impl GetEngagementInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_engagement_invitation::GetEngagementInvitation::orchestrate(&runtime_plugins, input).await
     }
 

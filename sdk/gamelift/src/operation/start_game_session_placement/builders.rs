@@ -129,6 +129,7 @@ impl StartGameSessionPlacementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_game_session_placement::StartGameSessionPlacement::orchestrate(&runtime_plugins, input).await
     }
 

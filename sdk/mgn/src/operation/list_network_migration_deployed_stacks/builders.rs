@@ -86,6 +86,7 @@ impl ListNetworkMigrationDeployedStacksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_network_migration_deployed_stacks::ListNetworkMigrationDeployedStacks::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetPermissionSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_permission_set::GetPermissionSet::orchestrate(&runtime_plugins, input).await
     }
 

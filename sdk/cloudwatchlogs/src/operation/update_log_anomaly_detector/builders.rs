@@ -86,6 +86,7 @@ impl UpdateLogAnomalyDetectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_log_anomaly_detector::UpdateLogAnomalyDetector::orchestrate(&runtime_plugins, input).await
     }
 

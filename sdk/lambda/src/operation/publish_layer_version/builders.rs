@@ -87,6 +87,7 @@ impl PublishLayerVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_layer_version::PublishLayerVersion::orchestrate(&runtime_plugins, input).await
     }
 

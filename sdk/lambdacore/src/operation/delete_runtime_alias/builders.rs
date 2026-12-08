@@ -86,6 +86,7 @@ impl DeleteRuntimeAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_runtime_alias::DeleteRuntimeAlias::orchestrate(&runtime_plugins, input).await
     }
 

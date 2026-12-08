@@ -86,6 +86,7 @@ impl ListRoleMembershipsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_role_memberships::ListRoleMemberships::orchestrate(&runtime_plugins, input).await
     }
 

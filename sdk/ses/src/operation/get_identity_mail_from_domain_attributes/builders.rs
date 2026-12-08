@@ -88,6 +88,7 @@ impl GetIdentityMailFromDomainAttributesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_identity_mail_from_domain_attributes::GetIdentityMailFromDomainAttributes::orchestrate(&runtime_plugins, input).await
     }
 

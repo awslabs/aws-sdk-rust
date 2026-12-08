@@ -99,6 +99,7 @@ impl UpdateTableMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_table_migration::UpdateTableMigration::orchestrate(&runtime_plugins, input).await
     }
 

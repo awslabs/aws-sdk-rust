@@ -94,6 +94,7 @@ impl StartOutboundVoiceContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_outbound_voice_contact::StartOutboundVoiceContact::orchestrate(&runtime_plugins, input).await
     }
 

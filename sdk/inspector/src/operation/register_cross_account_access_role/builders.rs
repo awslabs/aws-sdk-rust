@@ -86,6 +86,7 @@ impl RegisterCrossAccountAccessRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_cross_account_access_role::RegisterCrossAccountAccessRole::orchestrate(&runtime_plugins, input).await
     }
 

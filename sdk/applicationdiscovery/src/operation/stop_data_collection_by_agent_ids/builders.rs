@@ -86,6 +86,7 @@ impl StopDataCollectionByAgentIdsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_data_collection_by_agent_ids::StopDataCollectionByAgentIds::orchestrate(&runtime_plugins, input).await
     }
 

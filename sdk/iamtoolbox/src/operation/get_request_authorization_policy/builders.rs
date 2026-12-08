@@ -90,6 +90,7 @@ impl GetRequestAuthorizationPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_request_authorization_policy::GetRequestAuthorizationPolicy::orchestrate(&runtime_plugins, input).await
     }
 

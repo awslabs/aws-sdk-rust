@@ -86,6 +86,7 @@ impl AssumeFleetRoleForWorkerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_fleet_role_for_worker::AssumeFleetRoleForWorker::orchestrate(&runtime_plugins, input).await
     }
 

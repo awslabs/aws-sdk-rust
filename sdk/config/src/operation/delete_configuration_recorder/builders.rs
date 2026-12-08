@@ -87,6 +87,7 @@ impl DeleteConfigurationRecorderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configuration_recorder::DeleteConfigurationRecorder::orchestrate(&runtime_plugins, input).await
     }
 

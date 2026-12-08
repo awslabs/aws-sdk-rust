@@ -87,6 +87,7 @@ impl ListDistributionsByKeyGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_distributions_by_key_group::ListDistributionsByKeyGroup::orchestrate(&runtime_plugins, input).await
     }
 

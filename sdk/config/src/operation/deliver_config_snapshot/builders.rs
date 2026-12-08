@@ -94,6 +94,7 @@ impl DeliverConfigSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deliver_config_snapshot::DeliverConfigSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

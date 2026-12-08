@@ -86,6 +86,7 @@ impl DeleteHostedConfigurationVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hosted_configuration_version::DeleteHostedConfigurationVersion::orchestrate(&runtime_plugins, input).await
     }
 

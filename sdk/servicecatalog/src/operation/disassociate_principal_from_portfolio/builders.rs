@@ -91,6 +91,7 @@ impl DisassociatePrincipalFromPortfolioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_principal_from_portfolio::DisassociatePrincipalFromPortfolio::orchestrate(&runtime_plugins, input).await
     }
 

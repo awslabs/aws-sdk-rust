@@ -87,6 +87,7 @@ impl ListResourcesInContextStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resources_in_context_store::ListResourcesInContextStore::orchestrate(&runtime_plugins, input).await
     }
 

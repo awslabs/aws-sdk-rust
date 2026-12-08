@@ -86,6 +86,7 @@ impl StartOpportunityFromEngagementTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_opportunity_from_engagement_task::StartOpportunityFromEngagementTask::orchestrate(&runtime_plugins, input).await
     }
 

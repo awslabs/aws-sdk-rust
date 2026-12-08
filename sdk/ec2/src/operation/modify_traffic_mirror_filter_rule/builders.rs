@@ -87,6 +87,7 @@ impl ModifyTrafficMirrorFilterRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_traffic_mirror_filter_rule::ModifyTrafficMirrorFilterRule::orchestrate(&runtime_plugins, input).await
     }
 

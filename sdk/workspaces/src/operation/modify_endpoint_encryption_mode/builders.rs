@@ -86,6 +86,7 @@ impl ModifyEndpointEncryptionModeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_endpoint_encryption_mode::ModifyEndpointEncryptionMode::orchestrate(&runtime_plugins, input).await
     }
 

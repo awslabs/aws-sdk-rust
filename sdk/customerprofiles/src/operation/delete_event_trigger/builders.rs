@@ -88,6 +88,7 @@ impl DeleteEventTriggerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_event_trigger::DeleteEventTrigger::orchestrate(&runtime_plugins, input).await
     }
 

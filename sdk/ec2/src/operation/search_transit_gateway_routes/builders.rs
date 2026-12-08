@@ -86,6 +86,7 @@ impl SearchTransitGatewayRoutesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_transit_gateway_routes::SearchTransitGatewayRoutes::orchestrate(&runtime_plugins, input).await
     }
 

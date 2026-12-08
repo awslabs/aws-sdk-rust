@@ -86,6 +86,7 @@ impl UpdateAccountPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_account_pool::UpdateAccountPool::orchestrate(&runtime_plugins, input).await
     }
 

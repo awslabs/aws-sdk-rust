@@ -86,6 +86,7 @@ impl AssociateQAppWithUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_q_app_with_user::AssociateQAppWithUser::orchestrate(&runtime_plugins, input).await
     }
 

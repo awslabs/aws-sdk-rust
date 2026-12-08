@@ -86,6 +86,7 @@ impl DeleteStorageVirtualMachinePeerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_storage_virtual_machine_peer::DeleteStorageVirtualMachinePeer::orchestrate(&runtime_plugins, input).await
     }
 

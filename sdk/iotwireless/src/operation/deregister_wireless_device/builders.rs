@@ -86,6 +86,7 @@ impl DeregisterWirelessDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_wireless_device::DeregisterWirelessDevice::orchestrate(&runtime_plugins, input).await
     }
 

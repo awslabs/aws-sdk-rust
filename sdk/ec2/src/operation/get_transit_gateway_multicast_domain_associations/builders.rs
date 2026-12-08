@@ -89,6 +89,7 @@ impl GetTransitGatewayMulticastDomainAssociationsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_transit_gateway_multicast_domain_associations::GetTransitGatewayMulticastDomainAssociations::orchestrate(
             &runtime_plugins,
             input,

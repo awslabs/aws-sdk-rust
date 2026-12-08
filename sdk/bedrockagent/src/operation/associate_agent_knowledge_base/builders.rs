@@ -86,6 +86,7 @@ impl AssociateAgentKnowledgeBaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_agent_knowledge_base::AssociateAgentKnowledgeBase::orchestrate(&runtime_plugins, input).await
     }
 

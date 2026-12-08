@@ -88,6 +88,7 @@ impl DeleteDistributionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_distribution::DeleteDistribution::orchestrate(&runtime_plugins, input).await
     }
 

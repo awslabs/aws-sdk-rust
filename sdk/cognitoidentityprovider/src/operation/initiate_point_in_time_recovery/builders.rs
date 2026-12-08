@@ -131,6 +131,7 @@ impl InitiatePointInTimeRecoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::initiate_point_in_time_recovery::InitiatePointInTimeRecovery::orchestrate(&runtime_plugins, input).await
     }
 

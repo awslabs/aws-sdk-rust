@@ -88,6 +88,7 @@ impl BatchDeleteImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_image::BatchDeleteImage::orchestrate(&runtime_plugins, input).await
     }
 

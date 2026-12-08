@@ -87,6 +87,7 @@ impl DeleteDataSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_source::DeleteDataSource::orchestrate(&runtime_plugins, input).await
     }
 

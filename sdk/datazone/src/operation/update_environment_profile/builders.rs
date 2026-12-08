@@ -86,6 +86,7 @@ impl UpdateEnvironmentProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_environment_profile::UpdateEnvironmentProfile::orchestrate(&runtime_plugins, input).await
     }
 

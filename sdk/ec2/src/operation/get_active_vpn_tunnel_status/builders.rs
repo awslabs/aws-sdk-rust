@@ -86,6 +86,7 @@ impl GetActiveVpnTunnelStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_active_vpn_tunnel_status::GetActiveVpnTunnelStatus::orchestrate(&runtime_plugins, input).await
     }
 

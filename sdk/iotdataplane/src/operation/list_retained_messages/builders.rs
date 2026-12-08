@@ -90,6 +90,7 @@ impl ListRetainedMessagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_retained_messages::ListRetainedMessages::orchestrate(&runtime_plugins, input).await
     }
 

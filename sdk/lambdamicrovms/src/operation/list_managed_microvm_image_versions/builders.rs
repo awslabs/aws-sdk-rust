@@ -86,6 +86,7 @@ impl ListManagedMicrovmImageVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_managed_microvm_image_versions::ListManagedMicrovmImageVersions::orchestrate(&runtime_plugins, input).await
     }
 

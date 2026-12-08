@@ -86,6 +86,7 @@ impl DisableKinesisStreamingDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_kinesis_streaming_destination::DisableKinesisStreamingDestination::orchestrate(&runtime_plugins, input).await
     }
 

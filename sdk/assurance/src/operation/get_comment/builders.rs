@@ -86,6 +86,7 @@ impl GetCommentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_comment::GetComment::orchestrate(&runtime_plugins, input).await
     }
 

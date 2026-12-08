@@ -86,6 +86,7 @@ impl GenerateDataSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_data_set::GenerateDataSet::orchestrate(&runtime_plugins, input).await
     }
 

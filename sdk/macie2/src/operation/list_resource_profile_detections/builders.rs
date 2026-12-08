@@ -86,6 +86,7 @@ impl ListResourceProfileDetectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_profile_detections::ListResourceProfileDetections::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListNotebookInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_notebook_instances::ListNotebookInstances::orchestrate(&runtime_plugins, input).await
     }
 

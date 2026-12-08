@@ -86,6 +86,7 @@ impl ListContactChannelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_contact_channels::ListContactChannels::orchestrate(&runtime_plugins, input).await
     }
 

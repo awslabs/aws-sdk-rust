@@ -86,6 +86,7 @@ impl ListDiscoveryStatusesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_discovery_statuses::ListDiscoveryStatuses::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetAgentGoalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_goal::GetAgentGoal::orchestrate(&runtime_plugins, input).await
     }
 

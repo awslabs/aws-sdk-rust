@@ -86,6 +86,7 @@ impl DescribeRoleCustomPermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_role_custom_permission::DescribeRoleCustomPermission::orchestrate(&runtime_plugins, input).await
     }
 

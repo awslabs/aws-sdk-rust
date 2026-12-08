@@ -86,6 +86,7 @@ impl DeleteGatewayResponseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_gateway_response::DeleteGatewayResponse::orchestrate(&runtime_plugins, input).await
     }
 

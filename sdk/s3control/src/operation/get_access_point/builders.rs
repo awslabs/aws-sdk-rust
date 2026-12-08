@@ -97,6 +97,7 @@ impl GetAccessPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_access_point::GetAccessPoint::orchestrate(&runtime_plugins, input).await
     }
 

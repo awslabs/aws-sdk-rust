@@ -87,6 +87,7 @@ impl PutOptedOutNumberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_opted_out_number::PutOptedOutNumber::orchestrate(&runtime_plugins, input).await
     }
 

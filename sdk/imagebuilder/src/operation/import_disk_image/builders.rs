@@ -91,6 +91,7 @@ impl ImportDiskImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_disk_image::ImportDiskImage::orchestrate(&runtime_plugins, input).await
     }
 

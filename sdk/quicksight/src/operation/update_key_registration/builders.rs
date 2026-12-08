@@ -86,6 +86,7 @@ impl UpdateKeyRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_key_registration::UpdateKeyRegistration::orchestrate(&runtime_plugins, input).await
     }
 

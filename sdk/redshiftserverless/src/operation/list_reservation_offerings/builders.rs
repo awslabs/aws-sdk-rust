@@ -86,6 +86,7 @@ impl ListReservationOfferingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_reservation_offerings::ListReservationOfferings::orchestrate(&runtime_plugins, input).await
     }
 

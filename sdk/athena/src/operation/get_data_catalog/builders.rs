@@ -86,6 +86,7 @@ impl GetDataCatalogFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_catalog::GetDataCatalog::orchestrate(&runtime_plugins, input).await
     }
 

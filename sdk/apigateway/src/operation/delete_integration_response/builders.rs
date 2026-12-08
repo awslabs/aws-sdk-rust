@@ -86,6 +86,7 @@ impl DeleteIntegrationResponseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_integration_response::DeleteIntegrationResponse::orchestrate(&runtime_plugins, input).await
     }
 

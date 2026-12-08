@@ -86,6 +86,7 @@ impl GetDevicePoolCompatibilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_device_pool_compatibility::GetDevicePoolCompatibility::orchestrate(&runtime_plugins, input).await
     }
 

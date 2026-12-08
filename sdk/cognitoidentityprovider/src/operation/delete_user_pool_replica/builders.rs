@@ -95,6 +95,7 @@ impl DeleteUserPoolReplicaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_user_pool_replica::DeleteUserPoolReplica::orchestrate(&runtime_plugins, input).await
     }
 

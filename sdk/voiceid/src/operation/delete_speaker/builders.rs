@@ -86,6 +86,7 @@ impl DeleteSpeakerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_speaker::DeleteSpeaker::orchestrate(&runtime_plugins, input).await
     }
 

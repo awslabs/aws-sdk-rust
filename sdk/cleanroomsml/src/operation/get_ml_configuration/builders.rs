@@ -86,6 +86,7 @@ impl GetMLConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ml_configuration::GetMLConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

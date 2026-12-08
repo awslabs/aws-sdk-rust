@@ -88,6 +88,7 @@ impl ListPendingInvitationResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_pending_invitation_resources::ListPendingInvitationResources::orchestrate(&runtime_plugins, input).await
     }
 

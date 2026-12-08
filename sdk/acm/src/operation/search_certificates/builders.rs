@@ -86,6 +86,7 @@ impl SearchCertificatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_certificates::SearchCertificates::orchestrate(&runtime_plugins, input).await
     }
 

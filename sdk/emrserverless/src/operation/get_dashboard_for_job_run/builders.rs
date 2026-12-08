@@ -89,6 +89,7 @@ impl GetDashboardForJobRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dashboard_for_job_run::GetDashboardForJobRun::orchestrate(&runtime_plugins, input).await
     }
 

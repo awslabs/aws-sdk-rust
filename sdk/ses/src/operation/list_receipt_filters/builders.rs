@@ -88,6 +88,7 @@ impl ListReceiptFiltersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_receipt_filters::ListReceiptFilters::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateThesaurusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_thesaurus::UpdateThesaurus::orchestrate(&runtime_plugins, input).await
     }
 

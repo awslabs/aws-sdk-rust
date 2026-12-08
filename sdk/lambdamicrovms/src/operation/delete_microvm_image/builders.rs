@@ -86,6 +86,7 @@ impl DeleteMicrovmImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_microvm_image::DeleteMicrovmImage::orchestrate(&runtime_plugins, input).await
     }
 

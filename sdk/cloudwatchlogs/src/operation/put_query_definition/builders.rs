@@ -88,6 +88,7 @@ impl PutQueryDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_query_definition::PutQueryDefinition::orchestrate(&runtime_plugins, input).await
     }
 

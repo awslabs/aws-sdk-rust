@@ -86,6 +86,7 @@ impl DescribeEventsDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_events_detection_job::DescribeEventsDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

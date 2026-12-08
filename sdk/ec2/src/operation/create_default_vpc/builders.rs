@@ -87,6 +87,7 @@ impl CreateDefaultVpcFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_default_vpc::CreateDefaultVpc::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteActivityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_activity::DeleteActivity::orchestrate(&runtime_plugins, input).await
     }
 

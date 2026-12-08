@@ -88,6 +88,7 @@ impl DeleteRepositoryPermissionsPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_repository_permissions_policy::DeleteRepositoryPermissionsPolicy::orchestrate(&runtime_plugins, input).await
     }
 

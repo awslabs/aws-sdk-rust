@@ -103,6 +103,7 @@ impl UpdateAttendeeCapabilitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_attendee_capabilities::UpdateAttendeeCapabilities::orchestrate(&runtime_plugins, input).await
     }
 

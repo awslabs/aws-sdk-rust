@@ -88,6 +88,7 @@ impl GetCalendarStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_calendar_state::GetCalendarState::orchestrate(&runtime_plugins, input).await
     }
 

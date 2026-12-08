@@ -90,6 +90,7 @@ impl GetVpcResourcesBlockingEncryptionEnforcementFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_vpc_resources_blocking_encryption_enforcement::GetVpcResourcesBlockingEncryptionEnforcement::orchestrate(
             &runtime_plugins,
             input,

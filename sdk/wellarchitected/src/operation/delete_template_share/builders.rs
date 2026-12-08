@@ -87,6 +87,7 @@ impl DeleteTemplateShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_template_share::DeleteTemplateShare::orchestrate(&runtime_plugins, input).await
     }
 

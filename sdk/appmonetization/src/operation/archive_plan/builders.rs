@@ -86,6 +86,7 @@ impl ArchivePlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::archive_plan::ArchivePlan::orchestrate(&runtime_plugins, input).await
     }
 

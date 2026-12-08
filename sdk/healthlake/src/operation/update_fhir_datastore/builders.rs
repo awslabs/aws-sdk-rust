@@ -86,6 +86,7 @@ impl UpdateFHIRDatastoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_fhir_datastore::UpdateFHIRDatastore::orchestrate(&runtime_plugins, input).await
     }
 

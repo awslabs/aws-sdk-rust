@@ -93,6 +93,7 @@ impl StartMatchmakingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_matchmaking::StartMatchmaking::orchestrate(&runtime_plugins, input).await
     }
 

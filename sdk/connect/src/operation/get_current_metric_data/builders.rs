@@ -110,6 +110,7 @@ impl GetCurrentMetricDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_current_metric_data::GetCurrentMetricData::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteContentAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_content_association::DeleteContentAssociation::orchestrate(&runtime_plugins, input).await
     }
 

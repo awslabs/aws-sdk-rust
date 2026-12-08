@@ -101,6 +101,7 @@ impl RespondActivityTaskCanceledFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::respond_activity_task_canceled::RespondActivityTaskCanceled::orchestrate(&runtime_plugins, input).await
     }
 

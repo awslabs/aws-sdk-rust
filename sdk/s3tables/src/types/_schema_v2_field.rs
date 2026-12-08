@@ -2,7 +2,7 @@
 
 /// <p>Contains details about a schema field. This field format supports nested and complex data types such as <code>struct</code>, <code>list</code>, and <code>map</code>, in addition to primitive types.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct SchemaV2Field {
     /// <p>The unique identifier for the schema field. Field IDs are used by Apache Iceberg to track schema evolution and maintain compatibility across schema changes.</p>
     pub id: i32,
@@ -14,6 +14,7 @@ pub struct SchemaV2Field {
     pub required: bool,
     /// <p>An optional description of the field.</p>
     pub doc: ::std::option::Option<::std::string::String>,
+    type_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl SchemaV2Field {
     /// <p>The unique identifier for the schema field. Field IDs are used by Apache Iceberg to track schema evolution and maintain compatibility across schema changes.</p>
@@ -38,6 +39,33 @@ impl SchemaV2Field {
         self.doc.as_deref()
     }
 }
+impl ::std::fmt::Debug for SchemaV2Field {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("SchemaV2Field");
+        formatter.field("id", &self.id);
+        formatter.field("name", &self.name);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("required", &self.required);
+        formatter.field("doc", &self.doc);
+        formatter.finish()
+    }
+}
+impl SchemaV2Field {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `type`, unless `type` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `type` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `type` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `type`.
+    pub fn type_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.type_v2.0.as_ref(), ::std::option::Option::Some(&self.r#type))
+    }
+}
 impl SchemaV2Field {
     /// Creates a new builder-style object to manufacture [`SchemaV2Field`](crate::types::SchemaV2Field).
     pub fn builder() -> crate::types::builders::SchemaV2FieldBuilder {
@@ -46,7 +74,7 @@ impl SchemaV2Field {
 }
 
 /// A builder for [`SchemaV2Field`](crate::types::SchemaV2Field).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct SchemaV2FieldBuilder {
     pub(crate) id: ::std::option::Option<i32>,
@@ -54,6 +82,7 @@ pub struct SchemaV2FieldBuilder {
     pub(crate) r#type: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) required: ::std::option::Option<bool>,
     pub(crate) doc: ::std::option::Option<::std::string::String>,
+    pub(crate) type_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl SchemaV2FieldBuilder {
     /// <p>The unique identifier for the schema field. Field IDs are used by Apache Iceberg to track schema evolution and maintain compatibility across schema changes.</p>
@@ -130,6 +159,29 @@ impl SchemaV2FieldBuilder {
     pub fn get_doc(&self) -> &::std::option::Option<::std::string::String> {
         &self.doc
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `type`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `type` or [`set_type`](Self::set_type).
+    /// When it is set, the built value's `type` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn type_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.type_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `type`.
+    ///
+    /// Clearing it with `None` lets a value set with `type` or [`set_type`](Self::set_type) take effect again.
+    pub fn set_type_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.type_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `type`, if one was set.
+    pub fn get_type_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.type_v2
+    }
     /// Consumes the builder and constructs a [`SchemaV2Field`](crate::types::SchemaV2Field).
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](crate::types::builders::SchemaV2FieldBuilder::id)
@@ -150,7 +202,7 @@ impl SchemaV2FieldBuilder {
                     "name was not specified but it is required when building SchemaV2Field",
                 )
             })?,
-            r#type: self.r#type.ok_or_else(|| {
+            r#type: crate::document_v2_slot::public_value(self.type_v2.as_ref(), self.r#type).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "r#type",
                     "r#type was not specified but it is required when building SchemaV2Field",
@@ -163,6 +215,18 @@ impl SchemaV2FieldBuilder {
                 )
             })?,
             doc: self.doc,
+            type_v2: crate::document_v2_slot::DocumentV2Slot(self.type_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for SchemaV2FieldBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("SchemaV2FieldBuilder");
+        formatter.field("id", &self.id);
+        formatter.field("name", &self.name);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("required", &self.required);
+        formatter.field("doc", &self.doc);
+        formatter.finish()
     }
 }

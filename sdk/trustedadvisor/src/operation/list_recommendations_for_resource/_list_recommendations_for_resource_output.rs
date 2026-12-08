@@ -100,9 +100,11 @@ impl ListRecommendationsForResourceOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_recommendations_for_resource::ListRecommendationsForResourceOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                recommendation_for_resource_summaries: self.recommendation_for_resource_summaries
+                recommendation_for_resource_summaries:
+                    self.recommendation_for_resource_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("recommendation_for_resource_summaries", "recommendation_for_resource_summaries was not specified but it is required when building ListRecommendationsForResourceOutput")
                     )?

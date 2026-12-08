@@ -86,6 +86,7 @@ impl ListCoreNetworkRoutingInformationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_core_network_routing_information::ListCoreNetworkRoutingInformation::orchestrate(&runtime_plugins, input).await
     }
 

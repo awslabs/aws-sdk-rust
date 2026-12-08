@@ -86,6 +86,7 @@ impl StopThreatModelJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_threat_model_job::StopThreatModelJob::orchestrate(&runtime_plugins, input).await
     }
 

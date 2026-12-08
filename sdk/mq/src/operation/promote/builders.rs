@@ -80,6 +80,7 @@ impl PromoteFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::promote::Promote::orchestrate(&runtime_plugins, input).await
     }
 

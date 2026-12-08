@@ -87,6 +87,7 @@ impl GetColumnStatisticsForPartitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_column_statistics_for_partition::GetColumnStatisticsForPartition::orchestrate(&runtime_plugins, input).await
     }
 

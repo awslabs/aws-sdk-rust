@@ -86,6 +86,7 @@ impl BatchGetSessionActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_session_action::BatchGetSessionAction::orchestrate(&runtime_plugins, input).await
     }
 

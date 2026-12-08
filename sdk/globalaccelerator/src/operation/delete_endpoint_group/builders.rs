@@ -86,6 +86,7 @@ impl DeleteEndpointGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_endpoint_group::DeleteEndpointGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListModelPackagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_model_packages::ListModelPackages::orchestrate(&runtime_plugins, input).await
     }
 

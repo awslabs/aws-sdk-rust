@@ -89,6 +89,7 @@ impl DeleteTemplateGroupAccessControlEntryFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_template_group_access_control_entry::DeleteTemplateGroupAccessControlEntry::orchestrate(&runtime_plugins, input)
             .await
     }

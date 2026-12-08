@@ -25,19 +25,3 @@ pub(crate) fn get_stream_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn stream_correct_errors(mut builder: crate::types::builders::StreamBuilder) -> crate::types::builders::StreamBuilder {
-    if builder.stream_arn.is_none() {
-        builder.stream_arn = Some(Default::default())
-    }
-    if builder.keyspace_name.is_none() {
-        builder.keyspace_name = Some(Default::default())
-    }
-    if builder.table_name.is_none() {
-        builder.table_name = Some(Default::default())
-    }
-    if builder.stream_label.is_none() {
-        builder.stream_label = Some(Default::default())
-    }
-    builder
-}

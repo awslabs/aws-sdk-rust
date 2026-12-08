@@ -88,6 +88,7 @@ impl GetCrossRegionRoutingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cross_region_routing::GetCrossRegionRouting::orchestrate(&runtime_plugins, input).await
     }
 

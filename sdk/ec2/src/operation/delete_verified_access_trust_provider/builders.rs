@@ -86,6 +86,7 @@ impl DeleteVerifiedAccessTrustProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_verified_access_trust_provider::DeleteVerifiedAccessTrustProvider::orchestrate(&runtime_plugins, input).await
     }
 

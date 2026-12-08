@@ -86,6 +86,7 @@ impl DeregisterEventTopicFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_event_topic::DeregisterEventTopic::orchestrate(&runtime_plugins, input).await
     }
 

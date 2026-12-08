@@ -86,6 +86,7 @@ impl ListParticipantReplicasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_participant_replicas::ListParticipantReplicas::orchestrate(&runtime_plugins, input).await
     }
 

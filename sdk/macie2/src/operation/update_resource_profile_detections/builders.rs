@@ -86,6 +86,7 @@ impl UpdateResourceProfileDetectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_profile_detections::UpdateResourceProfileDetections::orchestrate(&runtime_plugins, input).await
     }
 

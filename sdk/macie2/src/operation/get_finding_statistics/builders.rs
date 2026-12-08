@@ -86,6 +86,7 @@ impl GetFindingStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_finding_statistics::GetFindingStatistics::orchestrate(&runtime_plugins, input).await
     }
 

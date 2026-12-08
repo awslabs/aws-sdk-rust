@@ -86,6 +86,7 @@ impl CreateDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_database::CreateDatabase::orchestrate(&runtime_plugins, input).await
     }
 

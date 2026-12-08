@@ -89,6 +89,7 @@ impl GetWorkloadIdentityProviderDeletionStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatus::orchestrate(
             &runtime_plugins,
             input,

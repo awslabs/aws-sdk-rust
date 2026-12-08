@@ -89,6 +89,7 @@ impl ListLicenseConfigurationsForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_license_configurations_for_organization::ListLicenseConfigurationsForOrganization::orchestrate(&runtime_plugins, input)
             .await
     }

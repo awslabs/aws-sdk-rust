@@ -86,6 +86,7 @@ impl GetPrivateConnectivityConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_private_connectivity_config::GetPrivateConnectivityConfig::orchestrate(&runtime_plugins, input).await
     }
 

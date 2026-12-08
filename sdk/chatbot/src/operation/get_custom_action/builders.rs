@@ -86,6 +86,7 @@ impl GetCustomActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_custom_action::GetCustomAction::orchestrate(&runtime_plugins, input).await
     }
 

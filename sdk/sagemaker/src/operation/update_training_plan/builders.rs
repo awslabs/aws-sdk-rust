@@ -98,6 +98,7 @@ impl UpdateTrainingPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_training_plan::UpdateTrainingPlan::orchestrate(&runtime_plugins, input).await
     }
 

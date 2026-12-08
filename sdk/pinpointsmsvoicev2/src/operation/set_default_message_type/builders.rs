@@ -87,6 +87,7 @@ impl SetDefaultMessageTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_default_message_type::SetDefaultMessageType::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl RejectAgreementPaymentRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_agreement_payment_request::RejectAgreementPaymentRequest::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_findings::UpdateFindings::orchestrate(&runtime_plugins, input).await
     }
 

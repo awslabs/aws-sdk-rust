@@ -86,6 +86,7 @@ impl DescribeFpgaImagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_fpga_images::DescribeFpgaImages::orchestrate(&runtime_plugins, input).await
     }
 

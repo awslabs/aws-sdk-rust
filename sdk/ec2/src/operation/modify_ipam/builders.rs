@@ -86,6 +86,7 @@ impl ModifyIpamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_ipam::ModifyIpam::orchestrate(&runtime_plugins, input).await
     }
 

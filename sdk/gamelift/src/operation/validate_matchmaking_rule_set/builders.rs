@@ -92,6 +92,7 @@ impl ValidateMatchmakingRuleSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_matchmaking_rule_set::ValidateMatchmakingRuleSet::orchestrate(&runtime_plugins, input).await
     }
 

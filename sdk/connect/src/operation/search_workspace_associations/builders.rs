@@ -86,6 +86,7 @@ impl SearchWorkspaceAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_workspace_associations::SearchWorkspaceAssociations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetBackendAPIModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_backend_api_models::GetBackendAPIModels::orchestrate(&runtime_plugins, input).await
     }
 

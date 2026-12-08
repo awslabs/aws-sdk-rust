@@ -89,6 +89,7 @@ impl DeleteWebAuthnCredentialFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_web_authn_credential::DeleteWebAuthnCredential::orchestrate(&runtime_plugins, input).await
     }
 

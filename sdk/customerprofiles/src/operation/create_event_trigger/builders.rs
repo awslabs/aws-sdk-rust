@@ -87,6 +87,7 @@ impl CreateEventTriggerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_event_trigger::CreateEventTrigger::orchestrate(&runtime_plugins, input).await
     }
 

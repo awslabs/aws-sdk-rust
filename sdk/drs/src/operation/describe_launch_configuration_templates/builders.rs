@@ -87,6 +87,7 @@ impl DescribeLaunchConfigurationTemplatesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_launch_configuration_templates::DescribeLaunchConfigurationTemplates::orchestrate(&runtime_plugins, input).await
     }
 

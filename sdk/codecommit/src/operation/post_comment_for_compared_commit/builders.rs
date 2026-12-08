@@ -86,6 +86,7 @@ impl PostCommentForComparedCommitFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::post_comment_for_compared_commit::PostCommentForComparedCommit::orchestrate(&runtime_plugins, input).await
     }
 

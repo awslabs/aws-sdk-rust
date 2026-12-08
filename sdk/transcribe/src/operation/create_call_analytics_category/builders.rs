@@ -91,6 +91,7 @@ impl CreateCallAnalyticsCategoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_call_analytics_category::CreateCallAnalyticsCategory::orchestrate(&runtime_plugins, input).await
     }
 

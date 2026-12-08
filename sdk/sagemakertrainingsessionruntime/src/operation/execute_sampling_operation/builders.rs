@@ -86,6 +86,7 @@ impl ExecuteSamplingOperationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_sampling_operation::ExecuteSamplingOperation::orchestrate(&runtime_plugins, input).await
     }
 

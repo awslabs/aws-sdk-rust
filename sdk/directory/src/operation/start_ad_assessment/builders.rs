@@ -90,6 +90,7 @@ impl StartADAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_ad_assessment::StartADAssessment::orchestrate(&runtime_plugins, input).await
     }
 

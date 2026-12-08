@@ -86,6 +86,7 @@ impl RegisterJobDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_job_definition::RegisterJobDefinition::orchestrate(&runtime_plugins, input).await
     }
 

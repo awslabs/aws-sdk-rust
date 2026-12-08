@@ -86,6 +86,7 @@ impl ComposeEnvironmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::compose_environments::ComposeEnvironments::orchestrate(&runtime_plugins, input).await
     }
 

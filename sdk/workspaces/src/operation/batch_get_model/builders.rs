@@ -86,6 +86,7 @@ impl BatchGetModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_model::BatchGetModel::orchestrate(&runtime_plugins, input).await
     }
 

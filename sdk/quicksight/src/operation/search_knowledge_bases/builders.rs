@@ -86,6 +86,7 @@ impl SearchKnowledgeBasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_knowledge_bases::SearchKnowledgeBases::orchestrate(&runtime_plugins, input).await
     }
 

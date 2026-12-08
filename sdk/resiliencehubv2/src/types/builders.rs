@@ -33,6 +33,14 @@ pub use crate::types::_user_journey::UserJourneyBuilder;
 
 pub use crate::types::_finding::FindingBuilder;
 
+pub use crate::types::_scoring_signals::ScoringSignalsBuilder;
+
+pub use crate::types::_score_thresholds::ScoreThresholdsBuilder;
+
+pub use crate::types::_resilience_score::ResilienceScoreBuilder;
+
+pub use crate::types::_scoring_configuration::ScoringConfigurationBuilder;
+
 pub use crate::types::_test_run::TestRunBuilder;
 
 pub use crate::types::_test_template::TestTemplateBuilder;
@@ -58,6 +66,10 @@ pub use crate::types::_dev_ops_agent_configuration_view::DevOpsAgentConfiguratio
 pub use crate::types::_stop_condition::StopConditionBuilder;
 
 pub use crate::types::_dependency_insight::DependencyInsightBuilder;
+
+pub use crate::types::_failure_mode_assessment_signals::FailureModeAssessmentSignalsBuilder;
+
+pub use crate::types::_resilience_testing_signals::ResilienceTestingSignalsBuilder;
 
 pub use crate::types::_test_run_report_configuration::TestRunReportConfigurationBuilder;
 
@@ -86,6 +98,8 @@ pub use crate::types::_service_resource::ServiceResourceBuilder;
 pub use crate::types::_service_event::ServiceEventBuilder;
 
 pub use crate::types::_service_summary::ServiceSummaryBuilder;
+
+pub use crate::types::_service_score_event::ServiceScoreEventBuilder;
 
 pub use crate::types::_service_topology_edge_summary::ServiceTopologyEdgeSummaryBuilder;
 
@@ -135,6 +149,18 @@ pub use crate::types::_observability_recommendation::ObservabilityRecommendation
 
 pub use crate::types::_testing_recommendation::TestingRecommendationBuilder;
 
+pub use crate::types::_failure_mode_finding_severity_signal::FailureModeFindingSeveritySignalBuilder;
+
+pub use crate::types::_failure_mode_finding_resolution_rate_signal::FailureModeFindingResolutionRateSignalBuilder;
+
+pub use crate::types::_policy_achievability_signal::PolicyAchievabilitySignalBuilder;
+
+pub use crate::types::_failure_mode_assessment_recency_signal::FailureModeAssessmentRecencySignalBuilder;
+
+pub use crate::types::_test_run_success_rate_signal::TestRunSuccessRateSignalBuilder;
+
+pub use crate::types::_score_signal::ScoreSignalBuilder;
+
 pub use crate::types::_experiment_details::ExperimentDetailsBuilder;
 
 pub use crate::types::_test_template_parameter::TestTemplateParameterBuilder;
@@ -150,6 +176,10 @@ pub use crate::types::_input_source::InputSourceBuilder;
 pub use crate::types::_resource::ResourceBuilder;
 
 pub use crate::types::_service_event_details::ServiceEventDetailsBuilder;
+
+pub use crate::types::_resilience_score_summary::ResilienceScoreSummaryBuilder;
+
+pub use crate::types::_service_score_event_details::ServiceScoreEventDetailsBuilder;
 
 pub use crate::types::_system_event_details::SystemEventDetailsBuilder;
 
@@ -170,6 +200,12 @@ pub use crate::types::_alarm_state_change_detail::AlarmStateChangeDetailBuilder;
 pub use crate::types::_test_run_source_event_error::TestRunSourceEventErrorBuilder;
 
 pub use crate::types::_eks_label_selector_requirement::EksLabelSelectorRequirementBuilder;
+
+pub use crate::types::_failure_mode_finding_severity_details::FailureModeFindingSeverityDetailsBuilder;
+
+pub use crate::types::_failure_mode_finding_resolution_rate_details::FailureModeFindingResolutionRateDetailsBuilder;
+
+pub use crate::types::_test_run_success_rate_details::TestRunSuccessRateDetailsBuilder;
 
 pub use crate::types::_query_data_point::QueryDataPointBuilder;
 

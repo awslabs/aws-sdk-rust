@@ -103,6 +103,7 @@ impl GetJobTaggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_job_tagging::GetJobTagging::orchestrate(&runtime_plugins, input).await
     }
 

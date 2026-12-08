@@ -86,6 +86,7 @@ impl DeleteUserGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_user_group::DeleteUserGroup::orchestrate(&runtime_plugins, input).await
     }
 

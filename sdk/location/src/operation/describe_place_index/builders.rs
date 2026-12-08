@@ -101,6 +101,7 @@ impl DescribePlaceIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_place_index::DescribePlaceIndex::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DescribeHostReservationOfferingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_host_reservation_offerings::DescribeHostReservationOfferings::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchGetAgentEnforcedPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_agent_enforced_policy::BatchGetAgentEnforcedPolicy::orchestrate(&runtime_plugins, input).await
     }
 

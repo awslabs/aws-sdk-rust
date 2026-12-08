@@ -97,6 +97,7 @@ impl UpdateResourceServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_server::UpdateResourceServer::orchestrate(&runtime_plugins, input).await
     }
 

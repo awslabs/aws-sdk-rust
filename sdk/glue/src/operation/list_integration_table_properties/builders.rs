@@ -86,6 +86,7 @@ impl ListIntegrationTablePropertiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_integration_table_properties::ListIntegrationTableProperties::orchestrate(&runtime_plugins, input).await
     }
 

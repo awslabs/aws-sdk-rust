@@ -86,6 +86,7 @@ impl DeleteDomainPermissionsPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_domain_permissions_policy::DeleteDomainPermissionsPolicy::orchestrate(&runtime_plugins, input).await
     }
 

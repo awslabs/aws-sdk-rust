@@ -170,6 +170,9 @@ impl<E: Error> Error for EnvConfigError<E> {
 ///
 /// `EnvConfigValue` will first look in the environment, then the AWS profile. They track the
 /// provenance of properties so that unified validation errors can be created.
+///
+/// A source whose value is empty or only whitespace is treated as unset, so the next source is
+/// checked.
 #[derive(Default, Debug)]
 pub struct EnvConfigValue<'a> {
     environment_variable: Option<Cow<'a, str>>,
@@ -243,7 +246,15 @@ impl<'a> EnvConfigValue<'a> {
         }
     }
 
-    /// Load the value from the environment
+    /// Load the value from the environment or the profile.
+    ///
+    /// Sources are checked in this order, and the first one with a non-blank value is returned:
+    /// 1. The service-specific environment variable, when a service ID is set
+    /// 2. The environment variable
+    /// 3. The service-specific key in the profile's `services` section, when a service ID is set
+    /// 4. The profile key
+    ///
+    /// A source whose value is empty or only whitespace is treated as unset.
     pub fn load(
         &self,
         env: &'a Env,
@@ -251,15 +262,18 @@ impl<'a> EnvConfigValue<'a> {
     ) -> Option<(Cow<'a, str>, EnvConfigSource<'a>)> {
         let env_value = self.environment_variable.as_ref().and_then(|env_var| {
             // Check for a service-specific env var first
-            let service_config =
-                get_service_config_from_env(env, self.service_id.clone(), env_var.clone());
+            let service_config = non_empty(get_service_config_from_env(
+                env,
+                self.service_id.clone(),
+                env_var.clone(),
+            ));
             // Then check for a global env var
-            let global_config = env.get(env_var).ok().map(|value| {
+            let global_config = non_empty(env.get(env_var).ok().map(|value| {
                 (
                     Cow::Owned(value),
                     EnvConfigSource::global_from_env(env_var.clone()),
                 )
-            });
+            }));
 
             if let Some(v) = service_config {
                 tracing::trace!("(service env) {env_var} = {v:?}");
@@ -276,12 +290,12 @@ impl<'a> EnvConfigValue<'a> {
         let profile_value = match (profiles, self.profile_key.as_ref()) {
             (Some(profiles), Some(profile_key)) => {
                 // Check for a service-specific profile key first
-                let service_config = get_service_config_from_profile(
+                let service_config = non_empty(get_service_config_from_profile(
                     profiles,
                     self.service_id.clone(),
                     profile_key.clone(),
-                );
-                let global_config = profiles.get(profile_key.as_ref()).map(|value| {
+                ));
+                let global_config = non_empty(profiles.get(profile_key.as_ref()).map(|value| {
                     (
                         Cow::Borrowed(value),
                         EnvConfigSource::global_from_profile(
@@ -289,7 +303,7 @@ impl<'a> EnvConfigValue<'a> {
                             Cow::Owned(profiles.selected_profile().to_owned()),
                         ),
                     )
-                });
+                }));
 
                 if let Some(v) = service_config {
                     tracing::trace!("(service profile) {profile_key} = {v:?}");
@@ -309,6 +323,20 @@ impl<'a> EnvConfigValue<'a> {
     }
 }
 
+/// Returns `value` unless it is empty or only whitespace, which is treated as unset.
+fn non_empty<'a>(
+    value: Option<(Cow<'a, str>, EnvConfigSource<'a>)>,
+) -> Option<(Cow<'a, str>, EnvConfigSource<'a>)> {
+    value.filter(|(value, source)| {
+        if value.trim().is_empty() {
+            tracing::debug!("ignoring empty value for {source}");
+            false
+        } else {
+            true
+        }
+    })
+}
+
 fn get_service_config_from_env<'a>(
     env: &'a Env,
     service_id: Option<Cow<'a, str>>,
@@ -317,11 +345,11 @@ fn get_service_config_from_env<'a>(
     let service_id = service_id?;
     let env_case_service_id = format_service_id_for_env(service_id.clone());
     let service_specific_env_key = format!("{env_var}_{env_case_service_id}");
-    let env_var = env.get(&service_specific_env_key).ok()?;
-    let env_var: Cow<'_, str> = Cow::Owned(env_var);
-    let source = EnvConfigSource::service_from_env(env_var.clone(), service_id);
+    let value = env.get(&service_specific_env_key).ok()?;
+    let source =
+        EnvConfigSource::service_from_env(Cow::Owned(service_specific_env_key), service_id);
 
-    Some((env_var, source))
+    Some((Cow::Owned(value), source))
 }
 
 const SERVICES: &str = "services";
@@ -597,5 +625,80 @@ mod test {
             .validate(&env, profiles, validate_some_key)
             .expect("config resolution succeeds");
         assert_eq!(Some(6), service_from_profile);
+    }
+
+    fn empty_value_profiles(
+        global_profile_value: &str,
+        service_profile_value: &str,
+    ) -> EnvConfigSections {
+        EnvConfigSections::new(
+            HashMap::from([(
+                "default".to_owned(),
+                HashMap::from([
+                    ("some_key".to_owned(), global_profile_value.to_owned()),
+                    ("services".to_owned(), "dev".to_owned()),
+                ]),
+            )]),
+            Cow::Borrowed("default"),
+            HashMap::new(),
+            Properties::new_from_slice(&[(
+                new_prop_key("services", "dev", "service", Some("some_key")),
+                service_profile_value.to_owned(),
+            )]),
+        )
+    }
+
+    fn load_some_key(env: &Env, profiles: &EnvConfigSections) -> Option<String> {
+        EnvConfigValue::new()
+            .env("AWS_SOME_KEY")
+            .profile("some_key")
+            .service_id("service")
+            .load(env, Some(profiles))
+            .map(|(value, _source)| value.into_owned())
+    }
+
+    #[test]
+    fn service_env_var_source_names_the_env_var() {
+        let env = Env::from_slice(&[("AWS_SOME_KEY_SERVICE", "not-a-number")]);
+        let err = EnvConfigValue::new()
+            .env("AWS_SOME_KEY")
+            .service_id("service")
+            .validate(&env, None, validate_some_key)
+            .expect_err("the value is not a number");
+        let message = err.to_string();
+        assert!(message.contains("AWS_SOME_KEY_SERVICE"), "{message}");
+        assert!(!message.contains("not-a-number"), "{message}");
+    }
+
+    // Regression test for https://github.com/awslabs/aws-sdk-rust/issues/1482
+    #[test]
+    fn empty_values_are_treated_as_unset() {
+        let profiles = empty_value_profiles("4", "3");
+
+        // An empty service-specific env var falls through to the global env var
+        let env = Env::from_slice(&[("AWS_SOME_KEY_SERVICE", ""), ("AWS_SOME_KEY", "2")]);
+        assert_eq!(Some("2".to_owned()), load_some_key(&env, &profiles));
+
+        // A whitespace-only env var is treated the same as an empty one
+        let env = Env::from_slice(&[("AWS_SOME_KEY_SERVICE", " \t"), ("AWS_SOME_KEY", "2")]);
+        assert_eq!(Some("2".to_owned()), load_some_key(&env, &profiles));
+
+        // Empty env vars fall through to the services section of the profile
+        let env = Env::from_slice(&[("AWS_SOME_KEY_SERVICE", ""), ("AWS_SOME_KEY", "")]);
+        assert_eq!(Some("3".to_owned()), load_some_key(&env, &profiles));
+
+        // An empty services section value falls through to the global profile value
+        let env = Env::from_slice(&[("AWS_SOME_KEY", "")]);
+        let profiles = empty_value_profiles("4", "");
+        assert_eq!(Some("4".to_owned()), load_some_key(&env, &profiles));
+
+        // When every source is empty, the value is unset
+        let profiles = empty_value_profiles("", "");
+        assert_eq!(None, load_some_key(&env, &profiles));
+        let empty_global_profile = EnvConfigValue::new()
+            .profile("some_key")
+            .validate(&Env::from_slice(&[]), Some(&profiles), validate_some_key)
+            .expect("an empty value is not passed to the validator");
+        assert_eq!(None, empty_global_profile);
     }
 }

@@ -87,6 +87,7 @@ impl DescribeClientVpnAuthorizationRulesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_client_vpn_authorization_rules::DescribeClientVpnAuthorizationRules::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListPaymentInstrumentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_payment_instruments::ListPaymentInstruments::orchestrate(&runtime_plugins, input).await
     }
 

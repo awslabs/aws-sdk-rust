@@ -86,6 +86,7 @@ impl DeleteAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_attachment::DeleteAttachment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -93,6 +93,7 @@ impl SetIdentityFeedbackForwardingEnabledFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::set_identity_feedback_forwarding_enabled::SetIdentityFeedbackForwardingEnabled::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetUnfilteredPartitionsMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_unfiltered_partitions_metadata::GetUnfilteredPartitionsMetadata::orchestrate(&runtime_plugins, input).await
     }
 

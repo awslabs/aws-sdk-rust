@@ -86,6 +86,7 @@ impl DeauthorizeDataShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deauthorize_data_share::DeauthorizeDataShare::orchestrate(&runtime_plugins, input).await
     }
 

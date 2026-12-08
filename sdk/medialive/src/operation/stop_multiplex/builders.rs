@@ -86,6 +86,7 @@ impl StopMultiplexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_multiplex::StopMultiplex::orchestrate(&runtime_plugins, input).await
     }
 

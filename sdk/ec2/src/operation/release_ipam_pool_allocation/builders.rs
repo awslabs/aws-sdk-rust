@@ -88,6 +88,7 @@ impl ReleaseIpamPoolAllocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::release_ipam_pool_allocation::ReleaseIpamPoolAllocation::orchestrate(&runtime_plugins, input).await
     }
 

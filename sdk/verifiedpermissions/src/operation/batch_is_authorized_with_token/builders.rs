@@ -90,6 +90,7 @@ impl BatchIsAuthorizedWithTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_is_authorized_with_token::BatchIsAuthorizedWithToken::orchestrate(&runtime_plugins, input).await
     }
 

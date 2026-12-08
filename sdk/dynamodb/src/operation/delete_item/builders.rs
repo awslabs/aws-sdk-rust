@@ -89,6 +89,7 @@ impl DeleteItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_item::DeleteItem::orchestrate(&runtime_plugins, input).await
     }
 

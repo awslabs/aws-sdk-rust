@@ -88,6 +88,7 @@ impl DeleteCredentialLockerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_credential_locker::DeleteCredentialLocker::orchestrate(&runtime_plugins, input).await
     }
 

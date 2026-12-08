@@ -88,6 +88,7 @@ impl UpdateTrustedTokenIssuerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_trusted_token_issuer::UpdateTrustedTokenIssuer::orchestrate(&runtime_plugins, input).await
     }
 

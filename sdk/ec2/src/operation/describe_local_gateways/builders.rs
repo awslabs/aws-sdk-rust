@@ -86,6 +86,7 @@ impl DescribeLocalGatewaysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_local_gateways::DescribeLocalGateways::orchestrate(&runtime_plugins, input).await
     }
 

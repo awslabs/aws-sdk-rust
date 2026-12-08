@@ -89,6 +89,7 @@ impl UpdateCustomDetectionRuleOrgConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_custom_detection_rule_org_configuration::UpdateCustomDetectionRuleOrgConfiguration::orchestrate(
             &runtime_plugins,
             input,

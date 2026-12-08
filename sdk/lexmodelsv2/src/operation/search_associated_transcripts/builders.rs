@@ -86,6 +86,7 @@ impl SearchAssociatedTranscriptsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_associated_transcripts::SearchAssociatedTranscripts::orchestrate(&runtime_plugins, input).await
     }
 

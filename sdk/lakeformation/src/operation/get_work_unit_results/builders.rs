@@ -86,6 +86,7 @@ impl GetWorkUnitResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_work_unit_results::GetWorkUnitResults::orchestrate(&runtime_plugins, input).await
     }
 

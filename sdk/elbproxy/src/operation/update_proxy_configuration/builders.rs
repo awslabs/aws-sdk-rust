@@ -86,6 +86,7 @@ impl UpdateProxyConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_proxy_configuration::UpdateProxyConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

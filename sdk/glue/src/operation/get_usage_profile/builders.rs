@@ -86,6 +86,7 @@ impl GetUsageProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_usage_profile::GetUsageProfile::orchestrate(&runtime_plugins, input).await
     }
 

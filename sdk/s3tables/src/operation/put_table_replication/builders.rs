@@ -113,6 +113,7 @@ impl PutTableReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_table_replication::PutTableReplication::orchestrate(&runtime_plugins, input).await
     }
 

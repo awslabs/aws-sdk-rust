@@ -86,6 +86,7 @@ impl UpdateAttributeGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_attribute_group::UpdateAttributeGroup::orchestrate(&runtime_plugins, input).await
     }
 

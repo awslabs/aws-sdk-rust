@@ -99,6 +99,7 @@ impl AdminDisableProviderForUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_disable_provider_for_user::AdminDisableProviderForUser::orchestrate(&runtime_plugins, input).await
     }
 

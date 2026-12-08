@@ -89,6 +89,7 @@ impl StartMetadataModelExportAsScriptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_metadata_model_export_as_script::StartMetadataModelExportAsScript::orchestrate(&runtime_plugins, input).await
     }
 

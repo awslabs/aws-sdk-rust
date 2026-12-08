@@ -86,6 +86,7 @@ impl StartDominantLanguageDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_dominant_language_detection_job::StartDominantLanguageDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

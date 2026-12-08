@@ -88,6 +88,7 @@ impl RemoveRegionsFromReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_regions_from_replication::RemoveRegionsFromReplication::orchestrate(&runtime_plugins, input).await
     }
 

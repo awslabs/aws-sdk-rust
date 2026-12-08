@@ -105,6 +105,7 @@ impl UpdateMaintenanceWindowTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_maintenance_window_task::UpdateMaintenanceWindowTask::orchestrate(&runtime_plugins, input).await
     }
 

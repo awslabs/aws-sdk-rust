@@ -86,6 +86,7 @@ impl StartMedicalScribeListeningSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_medical_scribe_listening_session::StartMedicalScribeListeningSession::orchestrate(&runtime_plugins, input).await
     }
 

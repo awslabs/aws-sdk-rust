@@ -86,6 +86,7 @@ impl GetBackupSelectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_backup_selection::GetBackupSelection::orchestrate(&runtime_plugins, input).await
     }
 

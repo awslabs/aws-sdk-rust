@@ -89,6 +89,7 @@ impl StopImportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_import::StopImport::orchestrate(&runtime_plugins, input).await
     }
 

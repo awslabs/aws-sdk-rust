@@ -87,6 +87,7 @@ impl PutConsoleAuthorizationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::put_console_authorization_configuration::PutConsoleAuthorizationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

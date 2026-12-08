@@ -86,6 +86,7 @@ impl ListSessionsForWorkerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sessions_for_worker::ListSessionsForWorker::orchestrate(&runtime_plugins, input).await
     }
 

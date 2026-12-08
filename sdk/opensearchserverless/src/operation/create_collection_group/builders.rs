@@ -87,6 +87,7 @@ impl CreateCollectionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_collection_group::CreateCollectionGroup::orchestrate(&runtime_plugins, input).await
     }
 

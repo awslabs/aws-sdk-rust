@@ -87,6 +87,7 @@ impl GetVocabularyFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vocabulary_filter::GetVocabularyFilter::orchestrate(&runtime_plugins, input).await
     }
 

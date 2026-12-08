@@ -86,6 +86,7 @@ impl DeleteHomeRegionControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_home_region_control::DeleteHomeRegionControl::orchestrate(&runtime_plugins, input).await
     }
 

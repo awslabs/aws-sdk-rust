@@ -86,6 +86,7 @@ impl GetSinkPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sink_policy::GetSinkPolicy::orchestrate(&runtime_plugins, input).await
     }
 

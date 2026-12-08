@@ -88,6 +88,7 @@ impl GetBotAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bot_alias::GetBotAlias::orchestrate(&runtime_plugins, input).await
     }
 

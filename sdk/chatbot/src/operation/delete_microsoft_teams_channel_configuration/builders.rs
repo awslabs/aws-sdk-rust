@@ -89,6 +89,7 @@ impl DeleteMicrosoftTeamsChannelConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_microsoft_teams_channel_configuration::DeleteMicrosoftTeamsChannelConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

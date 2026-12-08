@@ -94,6 +94,7 @@ impl RegisterScalableTargetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_scalable_target::RegisterScalableTarget::orchestrate(&runtime_plugins, input).await
     }
 

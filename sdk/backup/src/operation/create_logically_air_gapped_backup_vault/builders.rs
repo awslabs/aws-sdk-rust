@@ -90,6 +90,7 @@ impl CreateLogicallyAirGappedBackupVaultFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_logically_air_gapped_backup_vault::CreateLogicallyAirGappedBackupVault::orchestrate(&runtime_plugins, input).await
     }
 

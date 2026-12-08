@@ -89,6 +89,7 @@ impl SendDurableExecutionCallbackHeartbeatFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::send_durable_execution_callback_heartbeat::SendDurableExecutionCallbackHeartbeat::orchestrate(&runtime_plugins, input).await
     }
 

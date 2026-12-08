@@ -89,6 +89,7 @@ impl ListLicenseSpecificationsForResourceFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_license_specifications_for_resource::ListLicenseSpecificationsForResource::orchestrate(&runtime_plugins, input).await
     }
 

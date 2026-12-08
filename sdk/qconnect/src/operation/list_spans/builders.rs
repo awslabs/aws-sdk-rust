@@ -80,6 +80,7 @@ impl ListSpansFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_spans::ListSpans::orchestrate(&runtime_plugins, input).await
     }
 

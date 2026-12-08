@@ -86,6 +86,7 @@ impl DeleteInputSecurityGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_input_security_group::DeleteInputSecurityGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateAddonInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_addon_instance::CreateAddonInstance::orchestrate(&runtime_plugins, input).await
     }
 

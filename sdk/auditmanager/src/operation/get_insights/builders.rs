@@ -86,6 +86,7 @@ impl GetInsightsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_insights::GetInsights::orchestrate(&runtime_plugins, input).await
     }
 

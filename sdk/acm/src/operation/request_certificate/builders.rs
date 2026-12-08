@@ -90,6 +90,7 @@ impl RequestCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::request_certificate::RequestCertificate::orchestrate(&runtime_plugins, input).await
     }
 

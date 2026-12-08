@@ -93,6 +93,7 @@ impl CreateMediaPipelineKinesisVideoStreamPoolFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_media_pipeline_kinesis_video_stream_pool::CreateMediaPipelineKinesisVideoStreamPool::orchestrate(
             &runtime_plugins,
             input,

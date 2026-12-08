@@ -88,6 +88,7 @@ impl EnableCAEnrollmentPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_ca_enrollment_policy::EnableCAEnrollmentPolicy::orchestrate(&runtime_plugins, input).await
     }
 

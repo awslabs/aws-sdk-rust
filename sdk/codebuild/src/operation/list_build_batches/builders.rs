@@ -86,6 +86,7 @@ impl ListBuildBatchesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_build_batches::ListBuildBatches::orchestrate(&runtime_plugins, input).await
     }
 

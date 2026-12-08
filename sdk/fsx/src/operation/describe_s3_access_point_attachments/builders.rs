@@ -91,6 +91,7 @@ impl DescribeS3AccessPointAttachmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_s3_access_point_attachments::DescribeS3AccessPointAttachments::orchestrate(&runtime_plugins, input).await
     }
 

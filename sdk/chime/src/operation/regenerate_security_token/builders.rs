@@ -86,6 +86,7 @@ impl RegenerateSecurityTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::regenerate_security_token::RegenerateSecurityToken::orchestrate(&runtime_plugins, input).await
     }
 

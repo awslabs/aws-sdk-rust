@@ -86,6 +86,7 @@ impl DeleteConnectionFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_connection_function::DeleteConnectionFunction::orchestrate(&runtime_plugins, input).await
     }
 

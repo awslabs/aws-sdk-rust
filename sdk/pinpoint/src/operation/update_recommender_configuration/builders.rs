@@ -86,6 +86,7 @@ impl UpdateRecommenderConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_recommender_configuration::UpdateRecommenderConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

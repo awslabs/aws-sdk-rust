@@ -86,6 +86,7 @@ impl GetCampaignVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_campaign_versions::GetCampaignVersions::orchestrate(&runtime_plugins, input).await
     }
 

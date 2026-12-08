@@ -86,6 +86,7 @@ impl PutImageTagMutabilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_image_tag_mutability::PutImageTagMutability::orchestrate(&runtime_plugins, input).await
     }
 

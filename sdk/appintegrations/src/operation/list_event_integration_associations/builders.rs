@@ -86,6 +86,7 @@ impl ListEventIntegrationAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_event_integration_associations::ListEventIntegrationAssociations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateChannelNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_channel_namespace::UpdateChannelNamespace::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateBasePathMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_base_path_mapping::UpdateBasePathMapping::orchestrate(&runtime_plugins, input).await
     }
 

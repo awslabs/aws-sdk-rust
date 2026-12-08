@@ -86,6 +86,7 @@ impl DeleteDomainVerificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_domain_verification::DeleteDomainVerification::orchestrate(&runtime_plugins, input).await
     }
 

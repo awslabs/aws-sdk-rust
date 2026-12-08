@@ -86,6 +86,7 @@ impl UpdateOmniDashboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_omni_dashboard::UpdateOmniDashboard::orchestrate(&runtime_plugins, input).await
     }
 

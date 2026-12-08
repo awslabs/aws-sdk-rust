@@ -86,6 +86,7 @@ impl SetTokenVaultCMKFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_token_vault_cmk::SetTokenVaultCMK::orchestrate(&runtime_plugins, input).await
     }
 

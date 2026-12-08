@@ -86,6 +86,7 @@ impl ConnectEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::connect_endpoints::ConnectEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DeleteModelVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_model_version::DeleteModelVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RotateEncryptionKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rotate_encryption_key::RotateEncryptionKey::orchestrate(&runtime_plugins, input).await
     }
 

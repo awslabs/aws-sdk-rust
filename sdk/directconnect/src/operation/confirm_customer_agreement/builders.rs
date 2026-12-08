@@ -86,6 +86,7 @@ impl ConfirmCustomerAgreementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_customer_agreement::ConfirmCustomerAgreement::orchestrate(&runtime_plugins, input).await
     }
 

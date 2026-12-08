@@ -75,6 +75,7 @@ impl StartBulkDisassociateWirelessDeviceFromMulticastGroupFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::start_bulk_disassociate_wireless_device_from_multicast_group::StartBulkDisassociateWirelessDeviceFromMulticastGroup::orchestrate(&runtime_plugins, input).await
     }
 

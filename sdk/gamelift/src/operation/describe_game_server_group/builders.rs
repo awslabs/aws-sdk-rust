@@ -90,6 +90,7 @@ impl DescribeGameServerGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_game_server_group::DescribeGameServerGroup::orchestrate(&runtime_plugins, input).await
     }
 

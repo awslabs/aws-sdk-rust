@@ -86,6 +86,7 @@ impl UpdatePortalProductFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_portal_product::UpdatePortalProduct::orchestrate(&runtime_plugins, input).await
     }
 

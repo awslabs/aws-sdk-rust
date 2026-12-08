@@ -115,6 +115,7 @@ impl ValidatePipelineDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_pipeline_definition::ValidatePipelineDefinition::orchestrate(&runtime_plugins, input).await
     }
 

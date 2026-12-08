@@ -86,6 +86,7 @@ impl TestHypervisorConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_hypervisor_configuration::TestHypervisorConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

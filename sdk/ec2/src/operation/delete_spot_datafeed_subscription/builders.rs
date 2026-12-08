@@ -86,6 +86,7 @@ impl DeleteSpotDatafeedSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_spot_datafeed_subscription::DeleteSpotDatafeedSubscription::orchestrate(&runtime_plugins, input).await
     }
 

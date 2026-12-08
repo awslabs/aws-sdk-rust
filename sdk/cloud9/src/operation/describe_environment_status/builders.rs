@@ -88,6 +88,7 @@ impl DescribeEnvironmentStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_environment_status::DescribeEnvironmentStatus::orchestrate(&runtime_plugins, input).await
     }
 

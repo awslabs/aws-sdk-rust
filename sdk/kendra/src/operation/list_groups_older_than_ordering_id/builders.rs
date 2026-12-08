@@ -87,6 +87,7 @@ impl ListGroupsOlderThanOrderingIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_groups_older_than_ordering_id::ListGroupsOlderThanOrderingId::orchestrate(&runtime_plugins, input).await
     }
 

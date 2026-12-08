@@ -86,6 +86,7 @@ impl ListFraudsterRegistrationJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fraudster_registration_jobs::ListFraudsterRegistrationJobs::orchestrate(&runtime_plugins, input).await
     }
 

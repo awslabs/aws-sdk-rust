@@ -86,6 +86,7 @@ impl GetImpersonationRoleEffectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_impersonation_role_effect::GetImpersonationRoleEffect::orchestrate(&runtime_plugins, input).await
     }
 

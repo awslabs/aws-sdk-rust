@@ -94,6 +94,7 @@ impl DeleteIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_index::DeleteIndex::orchestrate(&runtime_plugins, input).await
     }
 

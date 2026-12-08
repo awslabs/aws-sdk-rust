@@ -128,6 +128,7 @@ impl UpdateKeyspaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_keyspace::UpdateKeyspace::orchestrate(&runtime_plugins, input).await
     }
 

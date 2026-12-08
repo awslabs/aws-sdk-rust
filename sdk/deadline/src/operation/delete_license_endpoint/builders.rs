@@ -86,6 +86,7 @@ impl DeleteLicenseEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_license_endpoint::DeleteLicenseEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

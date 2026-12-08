@@ -87,6 +87,7 @@ impl DeleteConfigurationProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configuration_profile::DeleteConfigurationProfile::orchestrate(&runtime_plugins, input).await
     }
 

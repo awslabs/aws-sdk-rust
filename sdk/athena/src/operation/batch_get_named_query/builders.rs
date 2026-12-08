@@ -86,6 +86,7 @@ impl BatchGetNamedQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_named_query::BatchGetNamedQuery::orchestrate(&runtime_plugins, input).await
     }
 

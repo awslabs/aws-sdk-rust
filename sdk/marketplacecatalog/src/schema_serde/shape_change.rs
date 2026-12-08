@@ -117,7 +117,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Change {
         if let Some(ref val) = self.details {
             ser.write_string(&CHANGE_MEMBER_DETAILS, val)?;
         }
-        if let Some(ref val) = self.details_document {
+        if let Some(val) = self.details_document_v2() {
+            ser.write_document_v2(&CHANGE_MEMBER_DETAILS_DOCUMENT, val)?;
+        } else if let Some(ref val) = self.details_document {
             ser.write_document(&CHANGE_MEMBER_DETAILS_DOCUMENT, val)?;
         }
         if let Some(ref val) = self.change_name {
@@ -175,7 +177,7 @@ impl crate::types::builders::ChangeBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.details_document = Some(deser.read_document(member)?);
+                        self.details_document_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(5) => {

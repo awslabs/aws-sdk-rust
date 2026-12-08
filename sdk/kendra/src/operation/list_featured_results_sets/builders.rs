@@ -86,6 +86,7 @@ impl ListFeaturedResultsSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_featured_results_sets::ListFeaturedResultsSets::orchestrate(&runtime_plugins, input).await
     }
 

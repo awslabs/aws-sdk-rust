@@ -86,6 +86,7 @@ impl GetProfileRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_profile_recommendations::GetProfileRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

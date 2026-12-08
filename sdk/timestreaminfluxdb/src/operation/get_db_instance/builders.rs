@@ -86,6 +86,7 @@ impl GetDbInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_db_instance::GetDbInstance::orchestrate(&runtime_plugins, input).await
     }
 

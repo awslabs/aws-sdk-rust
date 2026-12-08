@@ -87,6 +87,7 @@ impl CreateIngestionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_ingestion::CreateIngestion::orchestrate(&runtime_plugins, input).await
     }
 

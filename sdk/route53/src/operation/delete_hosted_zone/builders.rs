@@ -100,6 +100,7 @@ impl DeleteHostedZoneFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hosted_zone::DeleteHostedZone::orchestrate(&runtime_plugins, input).await
     }
 

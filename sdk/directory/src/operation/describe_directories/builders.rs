@@ -89,6 +89,7 @@ impl DescribeDirectoriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_directories::DescribeDirectories::orchestrate(&runtime_plugins, input).await
     }
 

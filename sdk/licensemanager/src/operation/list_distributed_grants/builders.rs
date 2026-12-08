@@ -86,6 +86,7 @@ impl ListDistributedGrantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_distributed_grants::ListDistributedGrants::orchestrate(&runtime_plugins, input).await
     }
 

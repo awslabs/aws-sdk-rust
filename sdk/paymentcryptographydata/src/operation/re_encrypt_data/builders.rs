@@ -110,6 +110,7 @@ impl ReEncryptDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::re_encrypt_data::ReEncryptData::orchestrate(&runtime_plugins, input).await
     }
 

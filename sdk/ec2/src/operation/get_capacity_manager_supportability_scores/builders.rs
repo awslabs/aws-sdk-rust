@@ -91,6 +91,7 @@ impl GetCapacityManagerSupportabilityScoresFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_capacity_manager_supportability_scores::GetCapacityManagerSupportabilityScores::orchestrate(&runtime_plugins, input)
             .await
     }

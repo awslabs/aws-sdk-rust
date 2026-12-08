@@ -87,6 +87,7 @@ impl VoteOnProposalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::vote_on_proposal::VoteOnProposal::orchestrate(&runtime_plugins, input).await
     }
 

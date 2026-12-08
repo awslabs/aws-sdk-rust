@@ -88,6 +88,7 @@ impl DeleteStorageLensGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_storage_lens_group::DeleteStorageLensGroup::orchestrate(&runtime_plugins, input).await
     }
 

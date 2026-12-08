@@ -86,6 +86,7 @@ impl GetWorkloadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workload::GetWorkload::orchestrate(&runtime_plugins, input).await
     }
 

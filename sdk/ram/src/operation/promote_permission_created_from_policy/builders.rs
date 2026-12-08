@@ -97,6 +97,7 @@ impl PromotePermissionCreatedFromPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::promote_permission_created_from_policy::PromotePermissionCreatedFromPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteConfigurationBundleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configuration_bundle::DeleteConfigurationBundle::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl AssociateIdentityProviderConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_identity_provider_config::AssociateIdentityProviderConfig::orchestrate(&runtime_plugins, input).await
     }
 

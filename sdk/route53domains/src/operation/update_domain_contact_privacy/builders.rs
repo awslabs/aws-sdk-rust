@@ -93,6 +93,7 @@ impl UpdateDomainContactPrivacyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_domain_contact_privacy::UpdateDomainContactPrivacy::orchestrate(&runtime_plugins, input).await
     }
 

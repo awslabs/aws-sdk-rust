@@ -86,6 +86,7 @@ impl DeleteInfrastructureConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_infrastructure_configuration::DeleteInfrastructureConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

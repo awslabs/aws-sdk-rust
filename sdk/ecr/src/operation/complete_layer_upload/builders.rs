@@ -89,6 +89,7 @@ impl CompleteLayerUploadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_layer_upload::CompleteLayerUpload::orchestrate(&runtime_plugins, input).await
     }
 

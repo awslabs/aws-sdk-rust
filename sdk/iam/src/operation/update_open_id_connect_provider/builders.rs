@@ -91,6 +91,7 @@ impl UpdateOpenIDConnectProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_open_id_connect_provider::UpdateOpenIDConnectProvider::orchestrate(&runtime_plugins, input).await
     }
 

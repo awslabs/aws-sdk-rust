@@ -88,6 +88,7 @@ impl SendOutboundEmailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_outbound_email::SendOutboundEmail::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListOrganizationAdminAccountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_organization_admin_accounts::ListOrganizationAdminAccounts::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ListAgreementCancellationRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agreement_cancellation_requests::ListAgreementCancellationRequests::orchestrate(&runtime_plugins, input).await
     }
 

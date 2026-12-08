@@ -86,6 +86,7 @@ impl UpdateFeatureMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_feature_metadata::UpdateFeatureMetadata::orchestrate(&runtime_plugins, input).await
     }
 

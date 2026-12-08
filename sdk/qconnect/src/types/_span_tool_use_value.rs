@@ -10,6 +10,7 @@ pub struct SpanToolUseValue {
     pub name: ::std::string::String,
     /// <p>The tool input arguments</p>
     pub arguments: ::aws_smithy_types::Document,
+    arguments_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl SpanToolUseValue {
     /// <p>Unique ID for this tool invocation</p>
@@ -37,6 +38,22 @@ impl ::std::fmt::Debug for SpanToolUseValue {
     }
 }
 impl SpanToolUseValue {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `arguments`, unless `arguments` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `arguments` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `arguments` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `arguments`.
+    pub fn arguments_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.arguments_v2.0.as_ref(), ::std::option::Option::Some(&self.arguments))
+    }
+}
+impl SpanToolUseValue {
     /// Creates a new builder-style object to manufacture [`SpanToolUseValue`](crate::types::SpanToolUseValue).
     pub fn builder() -> crate::types::builders::SpanToolUseValueBuilder {
         crate::types::builders::SpanToolUseValueBuilder::default()
@@ -50,6 +67,7 @@ pub struct SpanToolUseValueBuilder {
     pub(crate) tool_use_id: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) arguments: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) arguments_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl SpanToolUseValueBuilder {
     /// <p>Unique ID for this tool invocation</p>
@@ -97,6 +115,29 @@ impl SpanToolUseValueBuilder {
     pub fn get_arguments(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.arguments
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `arguments`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `arguments` or [`set_arguments`](Self::set_arguments).
+    /// When it is set, the built value's `arguments` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn arguments_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.arguments_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `arguments`.
+    ///
+    /// Clearing it with `None` lets a value set with `arguments` or [`set_arguments`](Self::set_arguments) take effect again.
+    pub fn set_arguments_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.arguments_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `arguments`, if one was set.
+    pub fn get_arguments_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.arguments_v2
+    }
     /// Consumes the builder and constructs a [`SpanToolUseValue`](crate::types::SpanToolUseValue).
     /// This method will fail if any of the following fields are not set:
     /// - [`tool_use_id`](crate::types::builders::SpanToolUseValueBuilder::tool_use_id)
@@ -116,12 +157,13 @@ impl SpanToolUseValueBuilder {
                     "name was not specified but it is required when building SpanToolUseValue",
                 )
             })?,
-            arguments: self.arguments.ok_or_else(|| {
+            arguments: crate::document_v2_slot::public_value(self.arguments_v2.as_ref(), self.arguments).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "arguments",
                     "arguments was not specified but it is required when building SpanToolUseValue",
                 )
             })?,
+            arguments_v2: crate::document_v2_slot::DocumentV2Slot(self.arguments_v2),
         })
     }
 }

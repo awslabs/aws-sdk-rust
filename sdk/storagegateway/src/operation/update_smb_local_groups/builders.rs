@@ -86,6 +86,7 @@ impl UpdateSMBLocalGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_smb_local_groups::UpdateSMBLocalGroups::orchestrate(&runtime_plugins, input).await
     }
 

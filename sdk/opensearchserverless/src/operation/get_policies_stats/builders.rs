@@ -86,6 +86,7 @@ impl GetPoliciesStatsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_policies_stats::GetPoliciesStats::orchestrate(&runtime_plugins, input).await
     }
 

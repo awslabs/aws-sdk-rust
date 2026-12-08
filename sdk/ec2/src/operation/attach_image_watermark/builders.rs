@@ -87,6 +87,7 @@ impl AttachImageWatermarkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::attach_image_watermark::AttachImageWatermark::orchestrate(&runtime_plugins, input).await
     }
 

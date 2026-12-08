@@ -87,6 +87,7 @@ impl ListContentAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_content_associations::ListContentAssociations::orchestrate(&runtime_plugins, input).await
     }
 

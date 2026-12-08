@@ -16,7 +16,7 @@ your project, add the following to your **Cargo.toml** file:
 ```toml
 [dependencies]
 aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-aws-sdk-redshiftdata = "1.130.1"
+aws-sdk-redshiftdata = "1.131.0"
 tokio = { version = "1", features = ["full"] }
 ```
 

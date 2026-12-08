@@ -88,6 +88,7 @@ impl GetFirewallRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_firewall_rule::GetFirewallRule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateStorageVirtualMachinePeerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_storage_virtual_machine_peer::UpdateStorageVirtualMachinePeer::orchestrate(&runtime_plugins, input).await
     }
 

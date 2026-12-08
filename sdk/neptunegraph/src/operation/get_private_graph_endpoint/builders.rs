@@ -86,6 +86,7 @@ impl GetPrivateGraphEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_private_graph_endpoint::GetPrivateGraphEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

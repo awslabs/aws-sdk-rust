@@ -86,6 +86,7 @@ impl GetReservationUtilizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_reservation_utilization::GetReservationUtilization::orchestrate(&runtime_plugins, input).await
     }
 

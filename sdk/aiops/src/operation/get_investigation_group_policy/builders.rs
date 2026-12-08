@@ -86,6 +86,7 @@ impl GetInvestigationGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_investigation_group_policy::GetInvestigationGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

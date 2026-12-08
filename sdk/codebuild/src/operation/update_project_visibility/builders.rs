@@ -102,6 +102,7 @@ impl UpdateProjectVisibilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_project_visibility::UpdateProjectVisibility::orchestrate(&runtime_plugins, input).await
     }
 

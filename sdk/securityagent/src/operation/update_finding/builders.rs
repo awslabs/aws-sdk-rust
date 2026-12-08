@@ -86,6 +86,7 @@ impl UpdateFindingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_finding::UpdateFinding::orchestrate(&runtime_plugins, input).await
     }
 

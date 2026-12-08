@@ -86,6 +86,7 @@ impl DeleteConfigurationPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configuration_policy::DeleteConfigurationPolicy::orchestrate(&runtime_plugins, input).await
     }
 

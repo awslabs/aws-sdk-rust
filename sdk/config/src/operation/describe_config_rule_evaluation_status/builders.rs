@@ -86,6 +86,7 @@ impl DescribeConfigRuleEvaluationStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_config_rule_evaluation_status::DescribeConfigRuleEvaluationStatus::orchestrate(&runtime_plugins, input).await
     }
 

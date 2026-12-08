@@ -87,6 +87,7 @@ impl DeleteAddonFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_addon::DeleteAddon::orchestrate(&runtime_plugins, input).await
     }
 

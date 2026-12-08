@@ -86,6 +86,7 @@ impl DeleteFolderContentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_folder_contents::DeleteFolderContents::orchestrate(&runtime_plugins, input).await
     }
 

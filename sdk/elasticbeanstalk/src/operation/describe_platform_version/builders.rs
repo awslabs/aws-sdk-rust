@@ -90,6 +90,7 @@ impl DescribePlatformVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_platform_version::DescribePlatformVersion::orchestrate(&runtime_plugins, input).await
     }
 

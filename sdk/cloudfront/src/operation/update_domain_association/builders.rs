@@ -91,6 +91,7 @@ impl UpdateDomainAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_domain_association::UpdateDomainAssociation::orchestrate(&runtime_plugins, input).await
     }
 

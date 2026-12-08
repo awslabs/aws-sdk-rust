@@ -109,6 +109,7 @@ impl PutBucketVersioningFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_bucket_versioning::PutBucketVersioning::orchestrate(&runtime_plugins, input).await
     }
 

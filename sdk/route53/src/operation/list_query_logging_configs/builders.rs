@@ -87,6 +87,7 @@ impl ListQueryLoggingConfigsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_query_logging_configs::ListQueryLoggingConfigs::orchestrate(&runtime_plugins, input).await
     }
 

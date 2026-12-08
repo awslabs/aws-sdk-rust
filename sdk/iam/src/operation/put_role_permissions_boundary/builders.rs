@@ -89,6 +89,7 @@ impl PutRolePermissionsBoundaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_role_permissions_boundary::PutRolePermissionsBoundary::orchestrate(&runtime_plugins, input).await
     }
 

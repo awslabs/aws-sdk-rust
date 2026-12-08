@@ -86,6 +86,7 @@ impl RegisterUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_user::RegisterUser::orchestrate(&runtime_plugins, input).await
     }
 

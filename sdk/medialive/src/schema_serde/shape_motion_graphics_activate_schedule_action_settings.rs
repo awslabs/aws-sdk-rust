@@ -44,6 +44,29 @@ static MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_USERNAME: ::aws_smith
     3,
 )
 .with_json_name("username");
+static MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_OVERLAYS_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.medialive#__listOfMotionGraphicsOverlayActivateSettings$member",
+            "com.amazonaws.medialive",
+            "__listOfMotionGraphicsOverlayActivateSettings",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "member",
+        0,
+    );
+static MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_OVERLAYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#MotionGraphicsActivateScheduleActionSettings$Overlays",
+        "com.amazonaws.medialive",
+        "MotionGraphicsActivateScheduleActionSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "Overlays",
+    4,
+)
+.with_json_name("overlays")
+.with_list_member(&MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_OVERLAYS_MEMBER);
 static MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medialive#MotionGraphicsActivateScheduleActionSettings",
@@ -56,6 +79,7 @@ static MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_SCHEMA: ::aws_smithy_schema:
         &MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_PASSWORD_PARAM,
         &MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_URL,
         &MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_USERNAME,
+        &MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_OVERLAYS,
     ],
 );
 impl crate::types::MotionGraphicsActivateScheduleActionSettings {
@@ -83,6 +107,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::MotionGrap
         }
         if let Some(ref val) = self.username {
             ser.write_string(&MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_USERNAME, val)?;
+        }
+        if let Some(ref val) = self.overlays {
+            ser.write_list(
+                &MOTIONGRAPHICSACTIVATESCHEDULEACTIONSETTINGS_MEMBER_OVERLAYS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::MotionGraphicsOverlayActivateSettings::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -127,6 +162,20 @@ impl crate::types::builders::MotionGraphicsActivateScheduleActionSettingsBuilder
                         deser.read_null()?;
                     } else {
                         self.username = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.overlays = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::MotionGraphicsOverlayActivateSettings::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

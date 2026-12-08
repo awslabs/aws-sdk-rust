@@ -86,6 +86,7 @@ impl DescribeCodeBindingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_code_binding::DescribeCodeBinding::orchestrate(&runtime_plugins, input).await
     }
 

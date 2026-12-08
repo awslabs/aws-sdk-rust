@@ -86,6 +86,7 @@ impl ListRecommenderRecipesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recommender_recipes::ListRecommenderRecipes::orchestrate(&runtime_plugins, input).await
     }
 

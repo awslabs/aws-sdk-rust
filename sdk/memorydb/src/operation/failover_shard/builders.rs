@@ -86,6 +86,7 @@ impl FailoverShardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::failover_shard::FailoverShard::orchestrate(&runtime_plugins, input).await
     }
 

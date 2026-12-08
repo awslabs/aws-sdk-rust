@@ -86,6 +86,7 @@ impl ListAttributeGroupsForApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_attribute_groups_for_application::ListAttributeGroupsForApplication::orchestrate(&runtime_plugins, input).await
     }
 

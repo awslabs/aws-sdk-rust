@@ -86,6 +86,7 @@ impl DeleteProjectDataRetentionStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_project_data_retention_storage::DeleteProjectDataRetentionStorage::orchestrate(&runtime_plugins, input).await
     }
 

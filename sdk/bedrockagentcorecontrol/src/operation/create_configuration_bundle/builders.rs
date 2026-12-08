@@ -86,6 +86,7 @@ impl CreateConfigurationBundleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_configuration_bundle::CreateConfigurationBundle::orchestrate(&runtime_plugins, input).await
     }
 

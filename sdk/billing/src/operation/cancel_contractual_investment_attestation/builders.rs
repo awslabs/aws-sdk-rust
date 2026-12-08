@@ -89,6 +89,7 @@ impl CancelContractualInvestmentAttestationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::cancel_contractual_investment_attestation::CancelContractualInvestmentAttestation::orchestrate(&runtime_plugins, input)
             .await
     }

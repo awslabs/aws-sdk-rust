@@ -87,6 +87,7 @@ impl ListLambdaFunctionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_lambda_functions::ListLambdaFunctions::orchestrate(&runtime_plugins, input).await
     }
 

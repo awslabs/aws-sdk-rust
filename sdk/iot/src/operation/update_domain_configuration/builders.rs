@@ -87,6 +87,7 @@ impl UpdateDomainConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_domain_configuration::UpdateDomainConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

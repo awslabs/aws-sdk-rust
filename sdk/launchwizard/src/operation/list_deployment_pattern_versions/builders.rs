@@ -86,6 +86,7 @@ impl ListDeploymentPatternVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_deployment_pattern_versions::ListDeploymentPatternVersions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CancelTrainedModelInferenceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_trained_model_inference_job::CancelTrainedModelInferenceJob::orchestrate(&runtime_plugins, input).await
     }
 

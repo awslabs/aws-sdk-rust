@@ -89,6 +89,7 @@ impl CreateMediaInsightsPipelineConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_media_insights_pipeline_configuration::CreateMediaInsightsPipelineConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

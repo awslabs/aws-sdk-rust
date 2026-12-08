@@ -86,6 +86,7 @@ impl SearchAgreementsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_agreements::SearchAgreements::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteCrawlerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_crawler::DeleteCrawler::orchestrate(&runtime_plugins, input).await
     }
 

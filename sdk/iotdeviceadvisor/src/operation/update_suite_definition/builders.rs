@@ -87,6 +87,7 @@ impl UpdateSuiteDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_suite_definition::UpdateSuiteDefinition::orchestrate(&runtime_plugins, input).await
     }
 

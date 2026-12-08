@@ -86,6 +86,7 @@ impl UpdateDictionaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_dictionary::UpdateDictionary::orchestrate(&runtime_plugins, input).await
     }
 

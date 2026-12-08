@@ -92,6 +92,7 @@ impl DescribeInstanceImageMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_instance_image_metadata::DescribeInstanceImageMetadata::orchestrate(&runtime_plugins, input).await
     }
 

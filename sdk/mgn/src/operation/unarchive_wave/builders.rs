@@ -86,6 +86,7 @@ impl UnarchiveWaveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unarchive_wave::UnarchiveWave::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListEnvironmentConnectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_environment_connections::ListEnvironmentConnections::orchestrate(&runtime_plugins, input).await
     }
 

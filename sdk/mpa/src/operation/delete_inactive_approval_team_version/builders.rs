@@ -87,6 +87,7 @@ impl DeleteInactiveApprovalTeamVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_inactive_approval_team_version::DeleteInactiveApprovalTeamVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -99,6 +99,7 @@ impl StartMetadataGenerationRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_metadata_generation_run::StartMetadataGenerationRun::orchestrate(&runtime_plugins, input).await
     }
 

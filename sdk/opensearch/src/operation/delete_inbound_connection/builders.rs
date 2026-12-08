@@ -86,6 +86,7 @@ impl DeleteInboundConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_inbound_connection::DeleteInboundConnection::orchestrate(&runtime_plugins, input).await
     }
 

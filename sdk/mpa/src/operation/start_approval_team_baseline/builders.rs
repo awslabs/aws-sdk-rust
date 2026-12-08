@@ -86,6 +86,7 @@ impl StartApprovalTeamBaselineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_approval_team_baseline::StartApprovalTeamBaseline::orchestrate(&runtime_plugins, input).await
     }
 

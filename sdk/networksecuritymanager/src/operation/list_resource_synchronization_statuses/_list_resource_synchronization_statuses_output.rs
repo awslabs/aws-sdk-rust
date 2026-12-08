@@ -100,9 +100,11 @@ impl ListResourceSynchronizationStatusesOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_resource_synchronization_statuses::ListResourceSynchronizationStatusesOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                resource_synchronization_statuses: self.resource_synchronization_statuses
+                resource_synchronization_statuses:
+                    self.resource_synchronization_statuses
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("resource_synchronization_statuses", "resource_synchronization_statuses was not specified but it is required when building ListResourceSynchronizationStatusesOutput")
                     )?

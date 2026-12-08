@@ -87,6 +87,7 @@ impl SendDurableExecutionCallbackFailureFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::send_durable_execution_callback_failure::SendDurableExecutionCallbackFailure::orchestrate(&runtime_plugins, input).await
     }
 

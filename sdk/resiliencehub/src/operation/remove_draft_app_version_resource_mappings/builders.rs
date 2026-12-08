@@ -89,6 +89,7 @@ impl RemoveDraftAppVersionResourceMappingsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::remove_draft_app_version_resource_mappings::RemoveDraftAppVersionResourceMappings::orchestrate(&runtime_plugins, input)
             .await
     }

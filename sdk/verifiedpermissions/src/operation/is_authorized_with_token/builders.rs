@@ -89,6 +89,7 @@ impl IsAuthorizedWithTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::is_authorized_with_token::IsAuthorizedWithToken::orchestrate(&runtime_plugins, input).await
     }
 

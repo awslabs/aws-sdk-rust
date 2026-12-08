@@ -100,6 +100,7 @@ impl RespondActivityTaskCompletedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::respond_activity_task_completed::RespondActivityTaskCompleted::orchestrate(&runtime_plugins, input).await
     }
 

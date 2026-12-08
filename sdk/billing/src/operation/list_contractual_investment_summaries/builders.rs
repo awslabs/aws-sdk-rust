@@ -86,6 +86,7 @@ impl ListContractualInvestmentSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_contractual_investment_summaries::ListContractualInvestmentSummaries::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl AssociateCurationPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_curation_policy::AssociateCurationPolicy::orchestrate(&runtime_plugins, input).await
     }
 

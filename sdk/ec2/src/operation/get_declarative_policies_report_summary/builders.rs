@@ -89,6 +89,7 @@ impl GetDeclarativePoliciesReportSummaryFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_declarative_policies_report_summary::GetDeclarativePoliciesReportSummary::orchestrate(&runtime_plugins, input).await
     }
 

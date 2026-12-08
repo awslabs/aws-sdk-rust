@@ -86,6 +86,7 @@ impl UpdateGeneratedTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_generated_template::UpdateGeneratedTemplate::orchestrate(&runtime_plugins, input).await
     }
 

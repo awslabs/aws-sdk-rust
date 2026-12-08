@@ -87,6 +87,7 @@ impl AssociateSourceToS3TableIntegrationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::associate_source_to_s3_table_integration::AssociateSourceToS3TableIntegration::orchestrate(&runtime_plugins, input).await
     }
 

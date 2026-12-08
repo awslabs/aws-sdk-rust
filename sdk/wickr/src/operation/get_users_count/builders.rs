@@ -86,6 +86,7 @@ impl GetUsersCountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_users_count::GetUsersCount::orchestrate(&runtime_plugins, input).await
     }
 

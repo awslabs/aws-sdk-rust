@@ -86,6 +86,7 @@ impl GetProtectedJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_protected_job::GetProtectedJob::orchestrate(&runtime_plugins, input).await
     }
 

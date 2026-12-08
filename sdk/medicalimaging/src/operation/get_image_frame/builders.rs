@@ -86,6 +86,7 @@ impl GetImageFrameFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_image_frame::GetImageFrame::orchestrate(&runtime_plugins, input).await
     }
 

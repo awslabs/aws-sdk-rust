@@ -88,6 +88,7 @@ impl ListFleetsForVehicleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fleets_for_vehicle::ListFleetsForVehicle::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateImageSetMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_image_set_metadata::UpdateImageSetMetadata::orchestrate(&runtime_plugins, input).await
     }
 

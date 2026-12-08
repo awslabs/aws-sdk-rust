@@ -86,6 +86,7 @@ impl ListElasticsearchInstanceTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_elasticsearch_instance_types::ListElasticsearchInstanceTypes::orchestrate(&runtime_plugins, input).await
     }
 

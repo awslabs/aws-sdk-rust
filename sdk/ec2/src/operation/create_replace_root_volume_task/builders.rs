@@ -87,6 +87,7 @@ impl CreateReplaceRootVolumeTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_replace_root_volume_task::CreateReplaceRootVolumeTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl GetCustomModelDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_custom_model_deployment::GetCustomModelDeployment::orchestrate(&runtime_plugins, input).await
     }
 

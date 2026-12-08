@@ -88,6 +88,7 @@ impl RegisterConnectionTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_connection_type::RegisterConnectionType::orchestrate(&runtime_plugins, input).await
     }
 

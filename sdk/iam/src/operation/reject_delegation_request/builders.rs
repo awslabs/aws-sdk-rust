@@ -89,6 +89,7 @@ impl RejectDelegationRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_delegation_request::RejectDelegationRequest::orchestrate(&runtime_plugins, input).await
     }
 

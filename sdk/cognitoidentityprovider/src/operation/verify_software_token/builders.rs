@@ -88,6 +88,7 @@ impl VerifySoftwareTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_software_token::VerifySoftwareToken::orchestrate(&runtime_plugins, input).await
     }
 

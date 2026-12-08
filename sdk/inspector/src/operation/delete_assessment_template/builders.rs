@@ -86,6 +86,7 @@ impl DeleteAssessmentTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_assessment_template::DeleteAssessmentTemplate::orchestrate(&runtime_plugins, input).await
     }
 

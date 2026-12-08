@@ -89,6 +89,7 @@ impl GetVariantStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_variant_store::GetVariantStore::orchestrate(&runtime_plugins, input).await
     }
 

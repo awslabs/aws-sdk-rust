@@ -86,6 +86,7 @@ impl GetOfferSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_offer_set::GetOfferSet::orchestrate(&runtime_plugins, input).await
     }
 

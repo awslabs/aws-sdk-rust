@@ -89,6 +89,7 @@ impl CreateBlueGreenDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_blue_green_deployment::CreateBlueGreenDeployment::orchestrate(&runtime_plugins, input).await
     }
 

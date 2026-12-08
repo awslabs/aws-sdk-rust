@@ -90,6 +90,7 @@ impl UploadSigningCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::upload_signing_certificate::UploadSigningCertificate::orchestrate(&runtime_plugins, input).await
     }
 

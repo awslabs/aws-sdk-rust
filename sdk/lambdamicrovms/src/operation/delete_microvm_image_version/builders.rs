@@ -86,6 +86,7 @@ impl DeleteMicrovmImageVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_microvm_image_version::DeleteMicrovmImageVersion::orchestrate(&runtime_plugins, input).await
     }
 

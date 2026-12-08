@@ -86,6 +86,7 @@ impl GetDimensionValuesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dimension_values::GetDimensionValues::orchestrate(&runtime_plugins, input).await
     }
 

@@ -100,9 +100,11 @@ impl ListCollaborationAnalysisTemplatesOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_collaboration_analysis_templates::ListCollaborationAnalysisTemplatesOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                collaboration_analysis_template_summaries: self.collaboration_analysis_template_summaries
+                collaboration_analysis_template_summaries:
+                    self.collaboration_analysis_template_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_analysis_template_summaries", "collaboration_analysis_template_summaries was not specified but it is required when building ListCollaborationAnalysisTemplatesOutput")
                     )?

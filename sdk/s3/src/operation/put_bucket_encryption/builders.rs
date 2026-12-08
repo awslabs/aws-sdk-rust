@@ -146,6 +146,7 @@ impl PutBucketEncryptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_bucket_encryption::PutBucketEncryption::orchestrate(&runtime_plugins, input).await
     }
 

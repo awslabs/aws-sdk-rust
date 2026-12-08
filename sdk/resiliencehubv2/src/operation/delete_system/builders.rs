@@ -86,6 +86,7 @@ impl DeleteSystemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_system::DeleteSystem::orchestrate(&runtime_plugins, input).await
     }
 

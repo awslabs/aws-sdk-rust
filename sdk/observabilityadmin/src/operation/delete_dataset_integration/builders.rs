@@ -86,6 +86,7 @@ impl DeleteDatasetIntegrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_dataset_integration::DeleteDatasetIntegration::orchestrate(&runtime_plugins, input).await
     }
 

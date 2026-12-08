@@ -86,6 +86,7 @@ impl UpdateExascaleDbStorageVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_exascale_db_storage_vault::UpdateExascaleDbStorageVault::orchestrate(&runtime_plugins, input).await
     }
 

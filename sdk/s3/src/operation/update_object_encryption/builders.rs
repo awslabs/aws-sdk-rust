@@ -159,6 +159,7 @@ impl UpdateObjectEncryptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_object_encryption::UpdateObjectEncryption::orchestrate(&runtime_plugins, input).await
     }
 

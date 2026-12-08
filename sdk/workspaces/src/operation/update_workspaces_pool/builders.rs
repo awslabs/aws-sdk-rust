@@ -89,6 +89,7 @@ impl UpdateWorkspacesPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspaces_pool::UpdateWorkspacesPool::orchestrate(&runtime_plugins, input).await
     }
 

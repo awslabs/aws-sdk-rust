@@ -87,6 +87,7 @@ impl CancelPlanExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_plan_execution::CancelPlanExecution::orchestrate(&runtime_plugins, input).await
     }
 

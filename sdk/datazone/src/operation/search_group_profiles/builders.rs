@@ -86,6 +86,7 @@ impl SearchGroupProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_group_profiles::SearchGroupProfiles::orchestrate(&runtime_plugins, input).await
     }
 

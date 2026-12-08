@@ -86,6 +86,7 @@ impl GetProfileResourceAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_profile_resource_association::GetProfileResourceAssociation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DeleteInterconnectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_interconnect::DeleteInterconnect::orchestrate(&runtime_plugins, input).await
     }
 

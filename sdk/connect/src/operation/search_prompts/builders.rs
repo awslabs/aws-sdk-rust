@@ -86,6 +86,7 @@ impl SearchPromptsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_prompts::SearchPrompts::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetCampaignStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_campaign_state::GetCampaignState::orchestrate(&runtime_plugins, input).await
     }
 

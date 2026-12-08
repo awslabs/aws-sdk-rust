@@ -86,6 +86,7 @@ impl DeleteWorkloadEstimateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workload_estimate::DeleteWorkloadEstimate::orchestrate(&runtime_plugins, input).await
     }
 

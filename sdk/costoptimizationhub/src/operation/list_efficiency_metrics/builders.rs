@@ -87,6 +87,7 @@ impl ListEfficiencyMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_efficiency_metrics::ListEfficiencyMetrics::orchestrate(&runtime_plugins, input).await
     }
 

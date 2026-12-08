@@ -87,6 +87,7 @@ impl StartMemoryExtractionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_memory_extraction_job::StartMemoryExtractionJob::orchestrate(&runtime_plugins, input).await
     }
 

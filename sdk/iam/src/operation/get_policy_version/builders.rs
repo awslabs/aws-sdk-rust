@@ -92,6 +92,7 @@ impl GetPolicyVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_policy_version::GetPolicyVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl UpdateReceiptRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_receipt_rule::UpdateReceiptRule::orchestrate(&runtime_plugins, input).await
     }
 

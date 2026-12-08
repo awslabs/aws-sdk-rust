@@ -80,6 +80,7 @@ impl GetSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_schema::GetSchema::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RegisterAppInstanceUserEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_app_instance_user_endpoint::RegisterAppInstanceUserEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

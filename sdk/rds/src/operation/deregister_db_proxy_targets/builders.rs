@@ -86,6 +86,7 @@ impl DeregisterDBProxyTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_db_proxy_targets::DeregisterDBProxyTargets::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetBotsCountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bots_count::GetBotsCount::orchestrate(&runtime_plugins, input).await
     }
 

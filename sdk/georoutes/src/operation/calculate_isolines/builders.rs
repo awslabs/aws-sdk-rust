@@ -98,6 +98,7 @@ impl CalculateIsolinesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::calculate_isolines::CalculateIsolines::orchestrate(&runtime_plugins, input).await
     }
 

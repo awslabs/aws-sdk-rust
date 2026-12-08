@@ -88,6 +88,7 @@ impl UpdateSchemaMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_schema_mapping::UpdateSchemaMapping::orchestrate(&runtime_plugins, input).await
     }
 

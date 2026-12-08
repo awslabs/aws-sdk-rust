@@ -86,6 +86,7 @@ impl GetOntologyInductionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ontology_induction::GetOntologyInduction::orchestrate(&runtime_plugins, input).await
     }
 

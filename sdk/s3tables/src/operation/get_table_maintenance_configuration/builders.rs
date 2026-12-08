@@ -99,6 +99,7 @@ impl GetTableMaintenanceConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_maintenance_configuration::GetTableMaintenanceConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

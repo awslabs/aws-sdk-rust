@@ -86,6 +86,7 @@ impl UpdateTableStorageOptimizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_table_storage_optimizer::UpdateTableStorageOptimizer::orchestrate(&runtime_plugins, input).await
     }
 

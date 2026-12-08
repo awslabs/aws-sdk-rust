@@ -86,6 +86,7 @@ impl GetServicePrincipalNameFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_service_principal_name::GetServicePrincipalName::orchestrate(&runtime_plugins, input).await
     }
 

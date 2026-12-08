@@ -86,6 +86,7 @@ impl RebootReplicationInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_replication_instance::RebootReplicationInstance::orchestrate(&runtime_plugins, input).await
     }
 

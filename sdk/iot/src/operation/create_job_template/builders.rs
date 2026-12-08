@@ -87,6 +87,7 @@ impl CreateJobTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_job_template::CreateJobTemplate::orchestrate(&runtime_plugins, input).await
     }
 

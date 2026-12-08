@@ -86,6 +86,7 @@ impl BatchAssociateResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_associate_resource::BatchAssociateResource::orchestrate(&runtime_plugins, input).await
     }
 

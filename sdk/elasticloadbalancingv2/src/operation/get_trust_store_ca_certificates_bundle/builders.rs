@@ -87,6 +87,7 @@ impl GetTrustStoreCaCertificatesBundleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_trust_store_ca_certificates_bundle::GetTrustStoreCaCertificatesBundle::orchestrate(&runtime_plugins, input).await
     }
 

@@ -140,15 +140,3 @@ pub(crate) fn email_contact_correct_errors(mut builder: crate::types::builders::
     }
     builder
 }
-
-pub(crate) fn validation_exception_field_correct_errors(
-    mut builder: crate::types::builders::ValidationExceptionFieldBuilder,
-) -> crate::types::builders::ValidationExceptionFieldBuilder {
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
-    }
-    builder
-}

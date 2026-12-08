@@ -89,6 +89,7 @@ impl CreateSocialConnectionAuthorizationUrlFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_social_connection_authorization_url::CreateSocialConnectionAuthorizationUrl::orchestrate(&runtime_plugins, input)
             .await
     }

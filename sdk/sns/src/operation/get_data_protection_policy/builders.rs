@@ -89,6 +89,7 @@ impl GetDataProtectionPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_protection_policy::GetDataProtectionPolicy::orchestrate(&runtime_plugins, input).await
     }
 

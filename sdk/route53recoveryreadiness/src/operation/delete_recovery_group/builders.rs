@@ -86,6 +86,7 @@ impl DeleteRecoveryGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_recovery_group::DeleteRecoveryGroup::orchestrate(&runtime_plugins, input).await
     }
 

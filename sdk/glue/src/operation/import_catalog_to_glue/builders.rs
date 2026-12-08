@@ -86,6 +86,7 @@ impl ImportCatalogToGlueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_catalog_to_glue::ImportCatalogToGlue::orchestrate(&runtime_plugins, input).await
     }
 

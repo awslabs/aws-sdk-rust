@@ -97,6 +97,7 @@ impl EnableApplicationStatusCheckSuppressionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::enable_application_status_check_suppression::EnableApplicationStatusCheckSuppression::orchestrate(&runtime_plugins, input)
             .await
     }

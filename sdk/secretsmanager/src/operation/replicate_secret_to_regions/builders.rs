@@ -88,6 +88,7 @@ impl ReplicateSecretToRegionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::replicate_secret_to_regions::ReplicateSecretToRegions::orchestrate(&runtime_plugins, input).await
     }
 

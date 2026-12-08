@@ -94,6 +94,7 @@ impl DeleteTableBucketEncryptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_table_bucket_encryption::DeleteTableBucketEncryption::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteIdentityProviderConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_identity_provider_configuration::DeleteIdentityProviderConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

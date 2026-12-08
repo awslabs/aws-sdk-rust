@@ -95,6 +95,7 @@ impl ChannelFlowCallbackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::channel_flow_callback::ChannelFlowCallback::orchestrate(&runtime_plugins, input).await
     }
 

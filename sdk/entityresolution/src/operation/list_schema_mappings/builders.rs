@@ -86,6 +86,7 @@ impl ListSchemaMappingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_schema_mappings::ListSchemaMappings::orchestrate(&runtime_plugins, input).await
     }
 

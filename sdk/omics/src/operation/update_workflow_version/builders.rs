@@ -86,6 +86,7 @@ impl UpdateWorkflowVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workflow_version::UpdateWorkflowVersion::orchestrate(&runtime_plugins, input).await
     }
 

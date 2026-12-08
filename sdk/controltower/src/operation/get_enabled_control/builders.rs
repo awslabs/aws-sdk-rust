@@ -86,6 +86,7 @@ impl GetEnabledControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_enabled_control::GetEnabledControl::orchestrate(&runtime_plugins, input).await
     }
 

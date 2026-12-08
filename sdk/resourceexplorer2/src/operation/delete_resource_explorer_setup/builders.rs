@@ -86,6 +86,7 @@ impl DeleteResourceExplorerSetupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resource_explorer_setup::DeleteResourceExplorerSetup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RejectPortfolioShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_portfolio_share::RejectPortfolioShare::orchestrate(&runtime_plugins, input).await
     }
 

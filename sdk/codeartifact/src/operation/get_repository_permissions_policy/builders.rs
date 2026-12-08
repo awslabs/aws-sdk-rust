@@ -86,6 +86,7 @@ impl GetRepositoryPermissionsPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_repository_permissions_policy::GetRepositoryPermissionsPolicy::orchestrate(&runtime_plugins, input).await
     }
 

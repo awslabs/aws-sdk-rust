@@ -86,6 +86,7 @@ impl ListAvailableResourceDimensionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_available_resource_dimensions::ListAvailableResourceDimensions::orchestrate(&runtime_plugins, input).await
     }
 

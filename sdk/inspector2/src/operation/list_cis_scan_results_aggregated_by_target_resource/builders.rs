@@ -89,6 +89,7 @@ impl ListCisScanResultsAggregatedByTargetResourceFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::list_cis_scan_results_aggregated_by_target_resource::ListCisScanResultsAggregatedByTargetResource::orchestrate(
             &runtime_plugins,
             input,

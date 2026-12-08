@@ -2,7 +2,7 @@
 
 /// <p>A single file with path and content</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct AssetFileContent {
     /// <p>The path of the file within the asset</p>
     pub path: ::std::string::String,
@@ -10,6 +10,7 @@ pub struct AssetFileContent {
     pub body: ::std::option::Option<crate::types::AssetFileBody>,
     /// <p>Optional metadata for this file</p>
     pub metadata: ::std::option::Option<::aws_smithy_types::Document>,
+    metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl AssetFileContent {
     /// <p>The path of the file within the asset</p>
@@ -26,6 +27,31 @@ impl AssetFileContent {
         self.metadata.as_ref()
     }
 }
+impl ::std::fmt::Debug for AssetFileContent {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("AssetFileContent");
+        formatter.field("path", &self.path);
+        formatter.field("body", &self.body);
+        formatter.field("metadata", &self.metadata);
+        formatter.finish()
+    }
+}
+impl AssetFileContent {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, unless `metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `metadata`.
+    pub fn metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.metadata_v2.0.as_ref(), self.metadata.as_ref())
+    }
+}
 impl AssetFileContent {
     /// Creates a new builder-style object to manufacture [`AssetFileContent`](crate::types::AssetFileContent).
     pub fn builder() -> crate::types::builders::AssetFileContentBuilder {
@@ -34,12 +60,13 @@ impl AssetFileContent {
 }
 
 /// A builder for [`AssetFileContent`](crate::types::AssetFileContent).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct AssetFileContentBuilder {
     pub(crate) path: ::std::option::Option<::std::string::String>,
     pub(crate) body: ::std::option::Option<crate::types::AssetFileBody>,
     pub(crate) metadata: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl AssetFileContentBuilder {
     /// <p>The path of the file within the asset</p>
@@ -86,6 +113,27 @@ impl AssetFileContentBuilder {
     pub fn get_metadata(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.metadata
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `metadata` or [`set_metadata`](Self::set_metadata).
+    /// When it is set, the built value's `metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `metadata` or [`set_metadata`](Self::set_metadata) take effect again.
+    pub fn set_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, if one was set.
+    pub fn get_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.metadata_v2
+    }
     /// Consumes the builder and constructs a [`AssetFileContent`](crate::types::AssetFileContent).
     /// This method will fail if any of the following fields are not set:
     /// - [`path`](crate::types::builders::AssetFileContentBuilder::path)
@@ -98,7 +146,17 @@ impl AssetFileContentBuilder {
                 )
             })?,
             body: self.body,
-            metadata: self.metadata,
+            metadata: crate::document_v2_slot::public_value(self.metadata_v2.as_ref(), self.metadata),
+            metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.metadata_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for AssetFileContentBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("AssetFileContentBuilder");
+        formatter.field("path", &self.path);
+        formatter.field("body", &self.body);
+        formatter.field("metadata", &self.metadata);
+        formatter.finish()
     }
 }

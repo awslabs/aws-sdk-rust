@@ -86,6 +86,7 @@ impl BatchDeleteFeaturedResultsSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_featured_results_set::BatchDeleteFeaturedResultsSet::orchestrate(&runtime_plugins, input).await
     }
 

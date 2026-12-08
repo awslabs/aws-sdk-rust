@@ -86,6 +86,7 @@ impl GetRelationalDatabaseLogStreamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_relational_database_log_streams::GetRelationalDatabaseLogStreams::orchestrate(&runtime_plugins, input).await
     }
 

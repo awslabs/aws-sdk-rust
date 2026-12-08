@@ -88,6 +88,7 @@ impl UpdateResourceDataSyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_data_sync::UpdateResourceDataSync::orchestrate(&runtime_plugins, input).await
     }
 

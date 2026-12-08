@@ -86,6 +86,7 @@ impl ListUserAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_user_associations::ListUserAssociations::orchestrate(&runtime_plugins, input).await
     }
 

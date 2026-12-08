@@ -89,6 +89,7 @@ impl ExportCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_certificate::ExportCertificate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl PutHubConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_hub_configuration::PutHubConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl ListSecretVersionIdsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_secret_version_ids::ListSecretVersionIds::orchestrate(&runtime_plugins, input).await
     }
 

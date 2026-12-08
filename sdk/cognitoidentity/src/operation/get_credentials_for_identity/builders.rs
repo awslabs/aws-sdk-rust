@@ -87,6 +87,7 @@ impl GetCredentialsForIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_credentials_for_identity::GetCredentialsForIdentity::orchestrate(&runtime_plugins, input).await
     }
 

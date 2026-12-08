@@ -86,6 +86,7 @@ impl GetDocumentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_document::GetDocument::orchestrate(&runtime_plugins, input).await
     }
 

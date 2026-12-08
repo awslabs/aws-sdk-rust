@@ -86,6 +86,7 @@ impl StartInstanceOnboardingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_instance_onboarding_job::StartInstanceOnboardingJob::orchestrate(&runtime_plugins, input).await
     }
 

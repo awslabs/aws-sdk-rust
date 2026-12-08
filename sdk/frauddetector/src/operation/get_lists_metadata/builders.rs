@@ -86,6 +86,7 @@ impl GetListsMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lists_metadata::GetListsMetadata::orchestrate(&runtime_plugins, input).await
     }
 

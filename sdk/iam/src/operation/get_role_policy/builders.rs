@@ -91,6 +91,7 @@ impl GetRolePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_role_policy::GetRolePolicy::orchestrate(&runtime_plugins, input).await
     }
 

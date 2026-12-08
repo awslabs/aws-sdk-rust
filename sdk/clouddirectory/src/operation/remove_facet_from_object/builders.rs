@@ -86,6 +86,7 @@ impl RemoveFacetFromObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_facet_from_object::RemoveFacetFromObject::orchestrate(&runtime_plugins, input).await
     }
 

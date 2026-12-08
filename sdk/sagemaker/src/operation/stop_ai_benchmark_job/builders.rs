@@ -86,6 +86,7 @@ impl StopAIBenchmarkJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_ai_benchmark_job::StopAIBenchmarkJob::orchestrate(&runtime_plugins, input).await
     }
 

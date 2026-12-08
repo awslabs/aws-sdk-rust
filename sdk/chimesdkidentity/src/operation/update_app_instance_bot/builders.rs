@@ -86,6 +86,7 @@ impl UpdateAppInstanceBotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_app_instance_bot::UpdateAppInstanceBot::orchestrate(&runtime_plugins, input).await
     }
 

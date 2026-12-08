@@ -86,6 +86,7 @@ impl ListIntentTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_intent_types::ListIntentTypes::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl UpdateScalingPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_scaling_plan::UpdateScalingPlan::orchestrate(&runtime_plugins, input).await
     }
 

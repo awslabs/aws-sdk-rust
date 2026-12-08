@@ -97,6 +97,7 @@ impl UpdateManagedLoginBrandingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_managed_login_branding::UpdateManagedLoginBranding::orchestrate(&runtime_plugins, input).await
     }
 
@@ -210,6 +211,27 @@ impl UpdateManagedLoginBrandingFluentBuilder {
     /// </ul>
     pub fn get_settings(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_settings()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `settings` or [`set_settings`](Self::set_settings).
+    /// When it is set, the built value's `settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn settings_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.settings_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `settings` or [`set_settings`](Self::set_settings) take effect again.
+    pub fn set_settings_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_settings_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, if one was set.
+    pub fn get_settings_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_settings_v2()
     }
     ///
     /// Appends an item to `Assets`.

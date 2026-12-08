@@ -86,6 +86,7 @@ impl ListTypeRegistrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_type_registrations::ListTypeRegistrations::orchestrate(&runtime_plugins, input).await
     }
 

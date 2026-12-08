@@ -83,6 +83,7 @@ impl ListCollaborationConfiguredModelAlgorithmAssociationsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::list_collaboration_configured_model_algorithm_associations::ListCollaborationConfiguredModelAlgorithmAssociations::orchestrate(&runtime_plugins, input).await
     }
 

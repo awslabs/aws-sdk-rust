@@ -89,6 +89,7 @@ impl TerminateWorkspacesPoolSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_workspaces_pool_session::TerminateWorkspacesPoolSession::orchestrate(&runtime_plugins, input).await
     }
 

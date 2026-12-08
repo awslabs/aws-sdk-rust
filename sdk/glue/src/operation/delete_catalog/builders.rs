@@ -88,6 +88,7 @@ impl DeleteCatalogFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_catalog::DeleteCatalog::orchestrate(&runtime_plugins, input).await
     }
 

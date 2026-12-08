@@ -86,6 +86,7 @@ impl DeleteTrialFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_trial::DeleteTrial::orchestrate(&runtime_plugins, input).await
     }
 

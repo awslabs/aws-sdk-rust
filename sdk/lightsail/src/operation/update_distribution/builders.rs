@@ -87,6 +87,7 @@ impl UpdateDistributionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_distribution::UpdateDistribution::orchestrate(&runtime_plugins, input).await
     }
 

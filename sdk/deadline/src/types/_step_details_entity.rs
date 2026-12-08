@@ -18,6 +18,7 @@ pub struct StepDetailsEntity {
     pub extensions: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// The resolved symbol table for the step's expressions, serialized as JSON. This value is used by the worker agent.
     pub resolved_symbol_table: ::std::option::Option<::std::string::String>,
+    template_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl StepDetailsEntity {
     /// The job ID.
@@ -69,6 +70,22 @@ impl ::std::fmt::Debug for StepDetailsEntity {
     }
 }
 impl StepDetailsEntity {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`, unless `template` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `template` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `template` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `template`.
+    pub fn template_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.template_v2.0.as_ref(), ::std::option::Option::Some(&self.template))
+    }
+}
+impl StepDetailsEntity {
     /// Creates a new builder-style object to manufacture [`StepDetailsEntity`](crate::types::StepDetailsEntity).
     pub fn builder() -> crate::types::builders::StepDetailsEntityBuilder {
         crate::types::builders::StepDetailsEntityBuilder::default()
@@ -86,6 +103,7 @@ pub struct StepDetailsEntityBuilder {
     pub(crate) dependencies: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) extensions: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) resolved_symbol_table: ::std::option::Option<::std::string::String>,
+    pub(crate) template_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl StepDetailsEntityBuilder {
     /// The job ID.
@@ -202,6 +220,29 @@ impl StepDetailsEntityBuilder {
     pub fn get_resolved_symbol_table(&self) -> &::std::option::Option<::std::string::String> {
         &self.resolved_symbol_table
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `template` or [`set_template`](Self::set_template).
+    /// When it is set, the built value's `template` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn template_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.template_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`.
+    ///
+    /// Clearing it with `None` lets a value set with `template` or [`set_template`](Self::set_template) take effect again.
+    pub fn set_template_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.template_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`, if one was set.
+    pub fn get_template_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.template_v2
+    }
     /// Consumes the builder and constructs a [`StepDetailsEntity`](crate::types::StepDetailsEntity).
     /// This method will fail if any of the following fields are not set:
     /// - [`job_id`](crate::types::builders::StepDetailsEntityBuilder::job_id)
@@ -229,7 +270,7 @@ impl StepDetailsEntityBuilder {
                     "schema_version was not specified but it is required when building StepDetailsEntity",
                 )
             })?,
-            template: self.template.ok_or_else(|| {
+            template: crate::document_v2_slot::public_value(self.template_v2.as_ref(), self.template).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "template",
                     "template was not specified but it is required when building StepDetailsEntity",
@@ -243,6 +284,7 @@ impl StepDetailsEntityBuilder {
             })?,
             extensions: self.extensions,
             resolved_symbol_table: self.resolved_symbol_table,
+            template_v2: crate::document_v2_slot::DocumentV2Slot(self.template_v2),
         })
     }
 }

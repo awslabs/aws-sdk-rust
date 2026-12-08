@@ -86,6 +86,7 @@ impl StopDataSourceSyncJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_data_source_sync_job::StopDataSourceSyncJob::orchestrate(&runtime_plugins, input).await
     }
 

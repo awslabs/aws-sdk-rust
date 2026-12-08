@@ -86,6 +86,7 @@ impl DeleteInstrumentationConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_instrumentation_configuration::DeleteInstrumentationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

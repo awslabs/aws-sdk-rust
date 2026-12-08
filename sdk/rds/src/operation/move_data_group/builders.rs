@@ -87,6 +87,7 @@ impl MoveDataGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::move_data_group::MoveDataGroup::orchestrate(&runtime_plugins, input).await
     }
 

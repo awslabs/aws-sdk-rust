@@ -100,9 +100,11 @@ impl ListAutonomousDatabaseCharacterSetsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_autonomous_database_character_sets::ListAutonomousDatabaseCharacterSetsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                autonomous_database_character_sets: self.autonomous_database_character_sets
+                autonomous_database_character_sets:
+                    self.autonomous_database_character_sets
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("autonomous_database_character_sets", "autonomous_database_character_sets was not specified but it is required when building ListAutonomousDatabaseCharacterSetsOutput")
                     )?

@@ -86,6 +86,7 @@ impl SendSerialConsoleSSHPublicKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_serial_console_ssh_public_key::SendSerialConsoleSSHPublicKey::orchestrate(&runtime_plugins, input).await
     }
 

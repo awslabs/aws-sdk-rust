@@ -95,6 +95,7 @@ impl UpdateMapFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_map::UpdateMap::orchestrate(&runtime_plugins, input).await
     }
 

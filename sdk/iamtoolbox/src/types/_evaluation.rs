@@ -2,7 +2,7 @@
 
 /// <p>Represents an individual evaluation for a single action and resource pair. This includes the context, the resulting effect, and any policies that matched.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct Evaluation {
     /// <p>The action evaluated for this request (for example, <code>iam:PassRole</code>).</p>
     pub action: ::std::string::String,
@@ -27,6 +27,7 @@ pub struct Evaluation {
     /// <p><code>PRINCIPAL</code>, <code>PERMISSIONS_BOUNDARY</code>, and <code>SESSION</code> checks appear when they apply to the principal that made the request, even if none of their policies matched. A missing allow produces <code>IMPLICIT_DENY</code>, or <code>NO_IMPACT</code> when another path already allowed the request.</p>
     /// <p>Returned when the caller is in the request principal's account or organization. The absence of <code>checks</code> does not mean no authorization checks applied.</p>
     pub checks: ::std::option::Option<::std::vec::Vec<crate::types::Check>>,
+    context_v2: crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl Evaluation {
     /// <p>The action evaluated for this request (for example, <code>iam:PassRole</code>).</p>
@@ -71,6 +72,34 @@ impl Evaluation {
         self.checks.as_deref().unwrap_or_default()
     }
 }
+impl ::std::fmt::Debug for Evaluation {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("Evaluation");
+        formatter.field("action", &self.action);
+        formatter.field("resource", &self.resource);
+        formatter.field("context", &self.context);
+        formatter.field("evaluated_effect", &self.evaluated_effect);
+        formatter.field("matched_policies", &self.matched_policies);
+        formatter.field("checks", &self.checks);
+        formatter.finish()
+    }
+}
+impl Evaluation {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `context`, unless `context` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `context` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `context` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `context`.
+    pub fn context_v2(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(self.context_v2.0.as_ref(), self.context.as_ref())
+    }
+}
 impl Evaluation {
     /// Creates a new builder-style object to manufacture [`Evaluation`](crate::types::Evaluation).
     pub fn builder() -> crate::types::builders::EvaluationBuilder {
@@ -79,7 +108,7 @@ impl Evaluation {
 }
 
 /// A builder for [`Evaluation`](crate::types::Evaluation).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct EvaluationBuilder {
     pub(crate) action: ::std::option::Option<::std::string::String>,
@@ -88,6 +117,7 @@ pub struct EvaluationBuilder {
     pub(crate) evaluated_effect: ::std::option::Option<crate::types::EvaluatedEffect>,
     pub(crate) matched_policies: ::std::option::Option<::std::vec::Vec<crate::types::MatchedPolicy>>,
     pub(crate) checks: ::std::option::Option<::std::vec::Vec<crate::types::Check>>,
+    pub(crate) context_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl EvaluationBuilder {
     /// <p>The action evaluated for this request (for example, <code>iam:PassRole</code>).</p>
@@ -230,6 +260,35 @@ impl EvaluationBuilder {
     pub fn get_checks(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Check>> {
         &self.checks
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `context`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_context_v2`](Self::set_context_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `context` or [`set_context`](Self::set_context).
+    /// When it is set, the built value's `context` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn context_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut hash_map = self.context_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.context_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `context`.
+    ///
+    /// Clearing it with `None` lets a value set with `context` or [`set_context`](Self::set_context) take effect again.
+    pub fn set_context_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.context_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `context`, if one was set.
+    pub fn get_context_v2(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.context_v2
+    }
     /// Consumes the builder and constructs a [`Evaluation`](crate::types::Evaluation).
     /// This method will fail if any of the following fields are not set:
     /// - [`action`](crate::types::builders::EvaluationBuilder::action)
@@ -248,10 +307,23 @@ impl EvaluationBuilder {
                     "resource was not specified but it is required when building Evaluation",
                 )
             })?,
-            context: self.context,
+            context: crate::document_v2_slot::public_value(self.context_v2.as_ref(), self.context),
             evaluated_effect: self.evaluated_effect,
             matched_policies: self.matched_policies,
             checks: self.checks,
+            context_v2: crate::document_v2_slot::DocumentV2Slot(self.context_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for EvaluationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("EvaluationBuilder");
+        formatter.field("action", &self.action);
+        formatter.field("resource", &self.resource);
+        formatter.field("context", &self.context);
+        formatter.field("evaluated_effect", &self.evaluated_effect);
+        formatter.field("matched_policies", &self.matched_policies);
+        formatter.field("checks", &self.checks);
+        formatter.finish()
     }
 }

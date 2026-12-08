@@ -86,6 +86,7 @@ impl RestoreFromDbBackupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_from_db_backup::RestoreFromDbBackup::orchestrate(&runtime_plugins, input).await
     }
 

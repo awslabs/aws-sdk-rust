@@ -86,6 +86,7 @@ impl ListDomainMaintenancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_domain_maintenances::ListDomainMaintenances::orchestrate(&runtime_plugins, input).await
     }
 

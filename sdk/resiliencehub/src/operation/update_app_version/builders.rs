@@ -88,6 +88,7 @@ impl UpdateAppVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_app_version::UpdateAppVersion::orchestrate(&runtime_plugins, input).await
     }
 

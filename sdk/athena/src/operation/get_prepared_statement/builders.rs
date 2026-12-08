@@ -86,6 +86,7 @@ impl GetPreparedStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_prepared_statement::GetPreparedStatement::orchestrate(&runtime_plugins, input).await
     }
 

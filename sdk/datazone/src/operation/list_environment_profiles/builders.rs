@@ -86,6 +86,7 @@ impl ListEnvironmentProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_environment_profiles::ListEnvironmentProfiles::orchestrate(&runtime_plugins, input).await
     }
 

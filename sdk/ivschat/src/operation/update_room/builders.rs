@@ -86,6 +86,7 @@ impl UpdateRoomFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_room::UpdateRoom::orchestrate(&runtime_plugins, input).await
     }
 

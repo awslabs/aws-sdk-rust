@@ -86,6 +86,7 @@ impl DeleteStudioSessionMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_studio_session_mapping::DeleteStudioSessionMapping::orchestrate(&runtime_plugins, input).await
     }
 

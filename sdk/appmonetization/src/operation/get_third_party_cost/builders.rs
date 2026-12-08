@@ -86,6 +86,7 @@ impl GetThirdPartyCostFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_third_party_cost::GetThirdPartyCost::orchestrate(&runtime_plugins, input).await
     }
 

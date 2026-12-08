@@ -107,6 +107,7 @@ impl ListOpenWorkflowExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_open_workflow_executions::ListOpenWorkflowExecutions::orchestrate(&runtime_plugins, input).await
     }
 

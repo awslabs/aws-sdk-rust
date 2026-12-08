@@ -86,6 +86,7 @@ impl CompleteResourceTokenAuthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_resource_token_auth::CompleteResourceTokenAuth::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl ListViolationEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_violation_events::ListViolationEvents::orchestrate(&runtime_plugins, input).await
     }
 

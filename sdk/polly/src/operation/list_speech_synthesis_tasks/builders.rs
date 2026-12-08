@@ -86,6 +86,7 @@ impl ListSpeechSynthesisTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_speech_synthesis_tasks::ListSpeechSynthesisTasks::orchestrate(&runtime_plugins, input).await
     }
 

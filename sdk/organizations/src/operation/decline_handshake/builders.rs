@@ -88,6 +88,7 @@ impl DeclineHandshakeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::decline_handshake::DeclineHandshake::orchestrate(&runtime_plugins, input).await
     }
 

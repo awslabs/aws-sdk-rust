@@ -87,6 +87,7 @@ impl DeleteExternalModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_external_model::DeleteExternalModel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetBulkPublishDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bulk_publish_details::GetBulkPublishDetails::orchestrate(&runtime_plugins, input).await
     }
 

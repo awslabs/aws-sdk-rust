@@ -86,6 +86,7 @@ impl GetCustomerAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_customer_account::GetCustomerAccount::orchestrate(&runtime_plugins, input).await
     }
 

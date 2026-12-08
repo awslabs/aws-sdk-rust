@@ -87,6 +87,7 @@ impl StartReadSetActivationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_read_set_activation_job::StartReadSetActivationJob::orchestrate(&runtime_plugins, input).await
     }
 

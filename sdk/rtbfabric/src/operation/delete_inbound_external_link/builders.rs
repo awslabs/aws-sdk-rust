@@ -86,6 +86,7 @@ impl DeleteInboundExternalLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_inbound_external_link::DeleteInboundExternalLink::orchestrate(&runtime_plugins, input).await
     }
 

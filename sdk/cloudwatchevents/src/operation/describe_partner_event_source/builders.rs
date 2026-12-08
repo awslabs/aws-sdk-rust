@@ -86,6 +86,7 @@ impl DescribePartnerEventSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_partner_event_source::DescribePartnerEventSource::orchestrate(&runtime_plugins, input).await
     }
 

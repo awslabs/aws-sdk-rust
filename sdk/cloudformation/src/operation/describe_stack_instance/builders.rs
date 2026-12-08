@@ -87,6 +87,7 @@ impl DescribeStackInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stack_instance::DescribeStackInstance::orchestrate(&runtime_plugins, input).await
     }
 

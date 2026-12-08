@@ -86,6 +86,7 @@ impl BatchCreateDelegationByAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_create_delegation_by_assessment::BatchCreateDelegationByAssessment::orchestrate(&runtime_plugins, input).await
     }
 

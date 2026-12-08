@@ -86,6 +86,7 @@ impl DeregisterDestinationEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_destination_endpoint::DeregisterDestinationEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

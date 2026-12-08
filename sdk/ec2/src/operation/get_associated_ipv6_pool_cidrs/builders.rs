@@ -86,6 +86,7 @@ impl GetAssociatedIpv6PoolCidrsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_associated_ipv6_pool_cidrs::GetAssociatedIpv6PoolCidrs::orchestrate(&runtime_plugins, input).await
     }
 

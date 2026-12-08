@@ -86,6 +86,7 @@ impl InvokeRestApiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_rest_api::InvokeRestApi::orchestrate(&runtime_plugins, input).await
     }
 
@@ -164,6 +165,27 @@ impl InvokeRestApiFluentBuilder {
     pub fn get_query_parameters(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_query_parameters()
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query_parameters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `query_parameters` or [`set_query_parameters`](Self::set_query_parameters).
+    /// When it is set, the built value's `query_parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn query_parameters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.query_parameters_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query_parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `query_parameters` or [`set_query_parameters`](Self::set_query_parameters) take effect again.
+    pub fn set_query_parameters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_query_parameters_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query_parameters`, if one was set.
+    pub fn get_query_parameters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_query_parameters_v2()
+    }
     /// <p>The request body for the Apache Airflow REST API call, provided as a JSON object.</p>
     pub fn body(mut self, input: ::aws_smithy_types::Document) -> Self {
         self.inner = self.inner.body(input);
@@ -177,5 +199,26 @@ impl InvokeRestApiFluentBuilder {
     /// <p>The request body for the Apache Airflow REST API call, provided as a JSON object.</p>
     pub fn get_body(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_body()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `body`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `body` or [`set_body`](Self::set_body).
+    /// When it is set, the built value's `body` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn body_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.body_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `body`.
+    ///
+    /// Clearing it with `None` lets a value set with `body` or [`set_body`](Self::set_body) take effect again.
+    pub fn set_body_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_body_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `body`, if one was set.
+    pub fn get_body_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_body_v2()
     }
 }

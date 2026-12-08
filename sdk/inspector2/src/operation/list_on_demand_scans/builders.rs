@@ -86,6 +86,7 @@ impl ListOnDemandScansFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_on_demand_scans::ListOnDemandScans::orchestrate(&runtime_plugins, input).await
     }
 

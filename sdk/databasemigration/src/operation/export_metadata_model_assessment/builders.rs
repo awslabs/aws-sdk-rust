@@ -87,6 +87,7 @@ impl ExportMetadataModelAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_metadata_model_assessment::ExportMetadataModelAssessment::orchestrate(&runtime_plugins, input).await
     }
 

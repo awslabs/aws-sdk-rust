@@ -86,6 +86,7 @@ impl DeleteTaskSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_task_set::DeleteTaskSet::orchestrate(&runtime_plugins, input).await
     }
 

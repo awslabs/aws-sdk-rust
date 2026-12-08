@@ -86,6 +86,7 @@ impl UpdateSubnetChangeProtectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_subnet_change_protection::UpdateSubnetChangeProtection::orchestrate(&runtime_plugins, input).await
     }
 

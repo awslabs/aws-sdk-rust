@@ -87,6 +87,7 @@ impl UpdateMitigationActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_mitigation_action::UpdateMitigationAction::orchestrate(&runtime_plugins, input).await
     }
 

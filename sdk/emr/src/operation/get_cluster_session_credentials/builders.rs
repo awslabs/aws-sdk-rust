@@ -86,6 +86,7 @@ impl GetClusterSessionCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cluster_session_credentials::GetClusterSessionCredentials::orchestrate(&runtime_plugins, input).await
     }
 

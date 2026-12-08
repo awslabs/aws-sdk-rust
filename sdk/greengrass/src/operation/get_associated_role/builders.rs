@@ -86,6 +86,7 @@ impl GetAssociatedRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_associated_role::GetAssociatedRole::orchestrate(&runtime_plugins, input).await
     }
 

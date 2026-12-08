@@ -91,6 +91,7 @@ impl DisableKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_key::DisableKey::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl UpdateJobFromSourceControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_job_from_source_control::UpdateJobFromSourceControl::orchestrate(&runtime_plugins, input).await
     }
 

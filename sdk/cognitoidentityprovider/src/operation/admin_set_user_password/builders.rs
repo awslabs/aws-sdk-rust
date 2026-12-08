@@ -99,6 +99,7 @@ impl AdminSetUserPasswordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_set_user_password::AdminSetUserPassword::orchestrate(&runtime_plugins, input).await
     }
 

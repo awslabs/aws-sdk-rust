@@ -86,6 +86,7 @@ impl BatchGetDevEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_dev_endpoints::BatchGetDevEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

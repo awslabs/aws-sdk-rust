@@ -544,73 +544,95 @@ impl GetCollaborationTrainedModelOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_collaboration_trained_model::GetCollaborationTrainedModelOutput {
-                membership_identifier: self.membership_identifier
+                membership_identifier:
+                    self.membership_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("membership_identifier", "membership_identifier was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?
                 ,
-                collaboration_identifier: self.collaboration_identifier
+                collaboration_identifier:
+                    self.collaboration_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_identifier", "collaboration_identifier was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?
                 ,
-                trained_model_arn: self.trained_model_arn
+                trained_model_arn:
+                    self.trained_model_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("trained_model_arn", "trained_model_arn was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?
                 ,
-                version_identifier: self.version_identifier
+                version_identifier:
+                    self.version_identifier
                 ,
-                incremental_training_data_channels: self.incremental_training_data_channels
+                incremental_training_data_channels:
+                    self.incremental_training_data_channels
                 ,
-                name: self.name
+                name:
+                    self.name
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("name", "name was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?
                 ,
-                description: self.description
+                description:
+                    self.description
                 ,
-                status: self.status
+                status:
+                    self.status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("status", "status was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?
                 ,
-                status_details: self.status_details
+                status_details:
+                    self.status_details
                 ,
-                configured_model_algorithm_association_arn: self.configured_model_algorithm_association_arn
+                configured_model_algorithm_association_arn:
+                    self.configured_model_algorithm_association_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_model_algorithm_association_arn", "configured_model_algorithm_association_arn was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?
                 ,
-                resource_config: self.resource_config
+                resource_config:
+                    self.resource_config
                 ,
-                training_input_mode: self.training_input_mode
+                training_input_mode:
+                    self.training_input_mode
                 ,
-                stopping_condition: self.stopping_condition
+                stopping_condition:
+                    self.stopping_condition
                 ,
-                metrics_status: self.metrics_status
+                metrics_status:
+                    self.metrics_status
                 ,
-                metrics_status_details: self.metrics_status_details
+                metrics_status_details:
+                    self.metrics_status_details
                 ,
-                logs_status: self.logs_status
+                logs_status:
+                    self.logs_status
                 ,
-                logs_status_details: self.logs_status_details
+                logs_status_details:
+                    self.logs_status_details
                 ,
-                training_container_image_digest: self.training_container_image_digest
+                training_container_image_digest:
+                    self.training_container_image_digest
                 ,
-                ml_model_training_payer_account_id: self.ml_model_training_payer_account_id
+                ml_model_training_payer_account_id:
+                    self.ml_model_training_payer_account_id
                 ,
-                create_time: self.create_time
+                create_time:
+                    self.create_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("create_time", "create_time was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?
                 ,
-                update_time: self.update_time
+                update_time:
+                    self.update_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("update_time", "update_time was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?
                 ,
-                creator_account_id: self.creator_account_id
+                creator_account_id:
+                    self.creator_account_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("creator_account_id", "creator_account_id was not specified but it is required when building GetCollaborationTrainedModelOutput")
                     )?

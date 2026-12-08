@@ -86,6 +86,7 @@ impl ListPendingMaintenanceActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_pending_maintenance_actions::ListPendingMaintenanceActions::orchestrate(&runtime_plugins, input).await
     }
 

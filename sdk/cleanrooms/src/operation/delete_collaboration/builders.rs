@@ -86,6 +86,7 @@ impl DeleteCollaborationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_collaboration::DeleteCollaboration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl StartAsyncInvokeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_async_invoke::StartAsyncInvoke::orchestrate(&runtime_plugins, input).await
     }
 
@@ -152,6 +153,29 @@ impl StartAsyncInvokeFluentBuilder {
     /// <p>Input to send to the model.</p>
     pub fn get_model_input(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_model_input()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_input`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `model_input` or [`set_model_input`](Self::set_model_input).
+    /// When it is set, the built value's `model_input` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn model_input_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.model_input_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_input`.
+    ///
+    /// Clearing it with `None` lets a value set with `model_input` or [`set_model_input`](Self::set_model_input) take effect again.
+    pub fn set_model_input_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_model_input_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_input`, if one was set.
+    pub fn get_model_input_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_model_input_v2()
     }
     /// <p>Where to store the output.</p>
     pub fn output_data_config(mut self, input: crate::types::AsyncInvokeOutputDataConfig) -> Self {

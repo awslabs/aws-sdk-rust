@@ -86,6 +86,7 @@ impl DeleteThreatEntitySetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_threat_entity_set::DeleteThreatEntitySet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListRestoreAccessBackupVaultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_restore_access_backup_vaults::ListRestoreAccessBackupVaults::orchestrate(&runtime_plugins, input).await
     }
 

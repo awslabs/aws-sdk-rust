@@ -86,6 +86,7 @@ impl UpdateCatalogFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_catalog::UpdateCatalog::orchestrate(&runtime_plugins, input).await
     }
 

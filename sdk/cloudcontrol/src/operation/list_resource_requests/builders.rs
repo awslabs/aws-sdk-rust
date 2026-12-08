@@ -88,6 +88,7 @@ impl ListResourceRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_requests::ListResourceRequests::orchestrate(&runtime_plugins, input).await
     }
 

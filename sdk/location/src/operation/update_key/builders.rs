@@ -80,6 +80,7 @@ impl UpdateKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_key::UpdateKey::orchestrate(&runtime_plugins, input).await
     }
 

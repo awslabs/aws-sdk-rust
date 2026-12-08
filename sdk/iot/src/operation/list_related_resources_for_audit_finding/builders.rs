@@ -109,6 +109,7 @@ impl ListRelatedResourcesForAuditFindingFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_related_resources_for_audit_finding::ListRelatedResourcesForAuditFinding::orchestrate(&runtime_plugins, input).await
     }
 

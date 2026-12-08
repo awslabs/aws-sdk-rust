@@ -94,6 +94,7 @@ impl AddEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_endpoints::AddEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

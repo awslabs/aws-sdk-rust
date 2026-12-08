@@ -86,6 +86,7 @@ impl ListFoldersForResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_folders_for_resource::ListFoldersForResource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteDataQualityEvaluationConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_quality_evaluation_config::DeleteDataQualityEvaluationConfig::orchestrate(&runtime_plugins, input).await
     }
 

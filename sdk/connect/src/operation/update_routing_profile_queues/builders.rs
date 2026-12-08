@@ -86,6 +86,7 @@ impl UpdateRoutingProfileQueuesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_routing_profile_queues::UpdateRoutingProfileQueues::orchestrate(&runtime_plugins, input).await
     }
 

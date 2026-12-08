@@ -86,6 +86,7 @@ impl ListConnectPeersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_connect_peers::ListConnectPeers::orchestrate(&runtime_plugins, input).await
     }
 

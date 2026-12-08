@@ -86,6 +86,7 @@ impl DeleteS3TableIntegrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_s3_table_integration::DeleteS3TableIntegration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteSubscriptionTargetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_subscription_target::DeleteSubscriptionTarget::orchestrate(&runtime_plugins, input).await
     }
 

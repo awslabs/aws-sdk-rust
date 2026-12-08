@@ -80,6 +80,7 @@ impl GetPresetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_preset::GetPreset::orchestrate(&runtime_plugins, input).await
     }
 

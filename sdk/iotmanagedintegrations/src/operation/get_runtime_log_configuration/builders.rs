@@ -86,6 +86,7 @@ impl GetRuntimeLogConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_runtime_log_configuration::GetRuntimeLogConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

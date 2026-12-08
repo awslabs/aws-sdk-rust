@@ -87,6 +87,7 @@ impl GetReputationEntityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_reputation_entity::GetReputationEntity::orchestrate(&runtime_plugins, input).await
     }
 

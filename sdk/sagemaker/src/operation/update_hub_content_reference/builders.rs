@@ -90,6 +90,7 @@ impl UpdateHubContentReferenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_hub_content_reference::UpdateHubContentReference::orchestrate(&runtime_plugins, input).await
     }
 

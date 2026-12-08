@@ -86,6 +86,7 @@ impl GetAgentCollaboratorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_collaborator::GetAgentCollaborator::orchestrate(&runtime_plugins, input).await
     }
 

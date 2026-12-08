@@ -86,6 +86,7 @@ impl DeleteApiKeyCredentialProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_api_key_credential_provider::DeleteApiKeyCredentialProvider::orchestrate(&runtime_plugins, input).await
     }
 

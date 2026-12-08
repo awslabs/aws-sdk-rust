@@ -86,6 +86,7 @@ impl GetDelegatedAccessTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_delegated_access_token::GetDelegatedAccessToken::orchestrate(&runtime_plugins, input).await
     }
 

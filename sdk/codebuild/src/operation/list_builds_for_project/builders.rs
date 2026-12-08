@@ -86,6 +86,7 @@ impl ListBuildsForProjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_builds_for_project::ListBuildsForProject::orchestrate(&runtime_plugins, input).await
     }
 

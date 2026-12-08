@@ -87,6 +87,7 @@ impl UpdateScraperFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_scraper::UpdateScraper::orchestrate(&runtime_plugins, input).await
     }
 

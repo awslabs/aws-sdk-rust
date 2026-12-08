@@ -87,6 +87,7 @@ impl ListOnPremisesInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_on_premises_instances::ListOnPremisesInstances::orchestrate(&runtime_plugins, input).await
     }
 

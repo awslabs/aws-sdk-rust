@@ -95,6 +95,7 @@ impl ListCIMDPoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cimd_policies::ListCIMDPolicies::orchestrate(&runtime_plugins, input).await
     }
 

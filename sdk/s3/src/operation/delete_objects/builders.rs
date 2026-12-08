@@ -151,6 +151,7 @@ impl DeleteObjectsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_objects::DeleteObjects::orchestrate(&runtime_plugins, input).await
     }
 

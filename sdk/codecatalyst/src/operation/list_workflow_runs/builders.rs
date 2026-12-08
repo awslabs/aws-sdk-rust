@@ -86,6 +86,7 @@ impl ListWorkflowRunsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workflow_runs::ListWorkflowRuns::orchestrate(&runtime_plugins, input).await
     }
 

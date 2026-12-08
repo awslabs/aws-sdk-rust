@@ -86,6 +86,7 @@ impl CreateAgenticContextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_agentic_context::CreateAgenticContext::orchestrate(&runtime_plugins, input).await
     }
 

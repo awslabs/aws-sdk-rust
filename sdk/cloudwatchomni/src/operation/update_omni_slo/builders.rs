@@ -86,6 +86,7 @@ impl UpdateOmniSloFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_omni_slo::UpdateOmniSlo::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetSpeakerSearchTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_speaker_search_task::GetSpeakerSearchTask::orchestrate(&runtime_plugins, input).await
     }
 

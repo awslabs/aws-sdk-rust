@@ -87,6 +87,7 @@ impl UpdateEvaluationFormFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_evaluation_form::UpdateEvaluationForm::orchestrate(&runtime_plugins, input).await
     }
 

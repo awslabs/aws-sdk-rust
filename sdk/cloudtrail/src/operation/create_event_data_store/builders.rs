@@ -89,6 +89,7 @@ impl CreateEventDataStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_event_data_store::CreateEventDataStore::orchestrate(&runtime_plugins, input).await
     }
 

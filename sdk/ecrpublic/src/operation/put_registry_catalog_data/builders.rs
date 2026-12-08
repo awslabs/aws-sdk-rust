@@ -86,6 +86,7 @@ impl PutRegistryCatalogDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_registry_catalog_data::PutRegistryCatalogData::orchestrate(&runtime_plugins, input).await
     }
 

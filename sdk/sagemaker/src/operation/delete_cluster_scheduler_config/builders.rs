@@ -86,6 +86,7 @@ impl DeleteClusterSchedulerConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cluster_scheduler_config::DeleteClusterSchedulerConfig::orchestrate(&runtime_plugins, input).await
     }
 

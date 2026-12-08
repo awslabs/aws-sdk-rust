@@ -86,6 +86,7 @@ impl SearchMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_metrics::SearchMetrics::orchestrate(&runtime_plugins, input).await
     }
 

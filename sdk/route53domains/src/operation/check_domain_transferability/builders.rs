@@ -86,6 +86,7 @@ impl CheckDomainTransferabilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::check_domain_transferability::CheckDomainTransferability::orchestrate(&runtime_plugins, input).await
     }
 

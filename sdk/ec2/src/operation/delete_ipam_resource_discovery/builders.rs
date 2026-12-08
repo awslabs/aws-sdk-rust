@@ -86,6 +86,7 @@ impl DeleteIpamResourceDiscoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ipam_resource_discovery::DeleteIpamResourceDiscovery::orchestrate(&runtime_plugins, input).await
     }
 

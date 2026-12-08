@@ -81,6 +81,7 @@ impl TestAlarmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_alarm::TestAlarm::orchestrate(&runtime_plugins, input).await
     }
 

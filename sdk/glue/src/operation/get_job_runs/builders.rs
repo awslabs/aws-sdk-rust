@@ -87,6 +87,7 @@ impl GetJobRunsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_job_runs::GetJobRuns::orchestrate(&runtime_plugins, input).await
     }
 

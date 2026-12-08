@@ -86,6 +86,7 @@ impl StopPiiEntitiesDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_pii_entities_detection_job::StopPiiEntitiesDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

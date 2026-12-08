@@ -86,6 +86,7 @@ impl UpdatePricingRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_pricing_rule::UpdatePricingRule::orchestrate(&runtime_plugins, input).await
     }
 

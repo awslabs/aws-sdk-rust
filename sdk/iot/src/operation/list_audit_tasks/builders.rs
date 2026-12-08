@@ -87,6 +87,7 @@ impl ListAuditTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_audit_tasks::ListAuditTasks::orchestrate(&runtime_plugins, input).await
     }
 

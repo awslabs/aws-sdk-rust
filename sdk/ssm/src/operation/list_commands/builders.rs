@@ -86,6 +86,7 @@ impl ListCommandsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_commands::ListCommands::orchestrate(&runtime_plugins, input).await
     }
 

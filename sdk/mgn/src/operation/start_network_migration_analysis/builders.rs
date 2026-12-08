@@ -86,6 +86,7 @@ impl StartNetworkMigrationAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_network_migration_analysis::StartNetworkMigrationAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

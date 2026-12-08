@@ -86,6 +86,7 @@ impl ListFacetAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_facet_attributes::ListFacetAttributes::orchestrate(&runtime_plugins, input).await
     }
 

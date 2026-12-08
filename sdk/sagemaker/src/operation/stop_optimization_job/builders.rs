@@ -86,6 +86,7 @@ impl StopOptimizationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_optimization_job::StopOptimizationJob::orchestrate(&runtime_plugins, input).await
     }
 

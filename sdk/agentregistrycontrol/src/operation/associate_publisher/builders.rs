@@ -99,6 +99,7 @@ impl AssociatePublisherFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_publisher::AssociatePublisher::orchestrate(&runtime_plugins, input).await
     }
 

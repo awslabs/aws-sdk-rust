@@ -86,6 +86,7 @@ impl GetFieldLevelEncryptionConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_field_level_encryption_config::GetFieldLevelEncryptionConfig::orchestrate(&runtime_plugins, input).await
     }
 

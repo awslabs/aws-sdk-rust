@@ -86,6 +86,7 @@ impl DeleteHsmClientCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hsm_client_certificate::DeleteHsmClientCertificate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteLogPatternFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_log_pattern::DeleteLogPattern::orchestrate(&runtime_plugins, input).await
     }
 

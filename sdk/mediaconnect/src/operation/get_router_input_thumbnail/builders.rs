@@ -86,6 +86,7 @@ impl GetRouterInputThumbnailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_router_input_thumbnail::GetRouterInputThumbnail::orchestrate(&runtime_plugins, input).await
     }
 

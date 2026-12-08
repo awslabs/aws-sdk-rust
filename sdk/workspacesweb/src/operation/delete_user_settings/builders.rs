@@ -86,6 +86,7 @@ impl DeleteUserSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_user_settings::DeleteUserSettings::orchestrate(&runtime_plugins, input).await
     }
 

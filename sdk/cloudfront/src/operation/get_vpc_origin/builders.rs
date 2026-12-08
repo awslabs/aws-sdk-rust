@@ -86,6 +86,7 @@ impl GetVpcOriginFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vpc_origin::GetVpcOrigin::orchestrate(&runtime_plugins, input).await
     }
 

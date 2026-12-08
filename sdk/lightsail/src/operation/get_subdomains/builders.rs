@@ -88,6 +88,7 @@ impl GetSubdomainsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_subdomains::GetSubdomains::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl RedactChannelMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::redact_channel_message::RedactChannelMessage::orchestrate(&runtime_plugins, input).await
     }
 

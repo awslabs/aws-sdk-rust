@@ -95,6 +95,7 @@ impl ListUserPoolsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_user_pools::ListUserPools::orchestrate(&runtime_plugins, input).await
     }
 

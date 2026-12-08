@@ -86,6 +86,7 @@ impl ListDataProtectionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_protection_settings::ListDataProtectionSettings::orchestrate(&runtime_plugins, input).await
     }
 

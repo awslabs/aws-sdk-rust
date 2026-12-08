@@ -89,6 +89,7 @@ impl AcceptResourceGroupingRecommendationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::accept_resource_grouping_recommendations::AcceptResourceGroupingRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -94,6 +94,7 @@ impl StartAnalysisLogExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_analysis_log_export::StartAnalysisLogExport::orchestrate(&runtime_plugins, input).await
     }
 

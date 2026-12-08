@@ -89,6 +89,7 @@ impl StopEventDataStoreIngestionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_event_data_store_ingestion::StopEventDataStoreIngestion::orchestrate(&runtime_plugins, input).await
     }
 

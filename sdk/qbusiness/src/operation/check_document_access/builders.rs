@@ -86,6 +86,7 @@ impl CheckDocumentAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::check_document_access::CheckDocumentAccess::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl StartDatasetGenerationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_dataset_generation::StartDatasetGeneration::orchestrate(&runtime_plugins, input).await
     }
 

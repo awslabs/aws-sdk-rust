@@ -86,6 +86,7 @@ impl CreateCollectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_collector::CreateCollector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -93,6 +93,7 @@ impl GetAssetContractFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_asset_contract::GetAssetContract::orchestrate(&runtime_plugins, input).await
     }
 

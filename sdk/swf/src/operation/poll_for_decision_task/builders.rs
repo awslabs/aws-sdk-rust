@@ -102,6 +102,7 @@ impl PollForDecisionTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::poll_for_decision_task::PollForDecisionTask::orchestrate(&runtime_plugins, input).await
     }
 

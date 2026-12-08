@@ -87,6 +87,7 @@ impl StopSuiteRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_suite_run::StopSuiteRun::orchestrate(&runtime_plugins, input).await
     }
 

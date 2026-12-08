@@ -86,6 +86,7 @@ impl ListVoiceConnectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_voice_connectors::ListVoiceConnectors::orchestrate(&runtime_plugins, input).await
     }
 

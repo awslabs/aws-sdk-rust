@@ -94,6 +94,7 @@ impl StartContactStreamingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_contact_streaming::StartContactStreaming::orchestrate(&runtime_plugins, input).await
     }
 

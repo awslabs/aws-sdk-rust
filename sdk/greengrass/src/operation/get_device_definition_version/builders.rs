@@ -86,6 +86,7 @@ impl GetDeviceDefinitionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_device_definition_version::GetDeviceDefinitionVersion::orchestrate(&runtime_plugins, input).await
     }
 

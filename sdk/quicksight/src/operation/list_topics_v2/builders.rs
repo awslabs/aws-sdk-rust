@@ -86,6 +86,7 @@ impl ListTopicsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_topics_v2::ListTopicsV2::orchestrate(&runtime_plugins, input).await
     }
 

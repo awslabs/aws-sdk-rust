@@ -86,6 +86,7 @@ impl ListGiVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_gi_versions::ListGiVersions::orchestrate(&runtime_plugins, input).await
     }
 

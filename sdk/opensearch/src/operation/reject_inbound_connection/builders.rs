@@ -86,6 +86,7 @@ impl RejectInboundConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_inbound_connection::RejectInboundConnection::orchestrate(&runtime_plugins, input).await
     }
 

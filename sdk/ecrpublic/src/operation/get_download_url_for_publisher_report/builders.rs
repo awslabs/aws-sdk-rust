@@ -86,6 +86,7 @@ impl GetDownloadUrlForPublisherReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_download_url_for_publisher_report::GetDownloadUrlForPublisherReport::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl InvokeBrowserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_browser::InvokeBrowser::orchestrate(&runtime_plugins, input).await
     }
 

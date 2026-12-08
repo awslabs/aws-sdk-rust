@@ -86,6 +86,7 @@ impl ListAutomationEventSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_automation_event_summaries::ListAutomationEventSummaries::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetSuppressedDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_suppressed_destination::GetSuppressedDestination::orchestrate(&runtime_plugins, input).await
     }
 

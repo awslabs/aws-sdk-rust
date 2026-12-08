@@ -89,6 +89,7 @@ impl GetSseConnectTransitGatewayAttachmentFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_sse_connect_transit_gateway_attachment::GetSseConnectTransitGatewayAttachment::orchestrate(&runtime_plugins, input)
             .await
     }

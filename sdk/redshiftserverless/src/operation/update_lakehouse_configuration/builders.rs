@@ -86,6 +86,7 @@ impl UpdateLakehouseConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_lakehouse_configuration::UpdateLakehouseConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

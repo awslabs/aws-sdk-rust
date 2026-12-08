@@ -86,6 +86,7 @@ impl AssociateAssetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_assets::AssociateAssets::orchestrate(&runtime_plugins, input).await
     }
 

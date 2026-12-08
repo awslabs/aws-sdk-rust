@@ -88,6 +88,7 @@ impl ArchiveFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::archive_findings::ArchiveFindings::orchestrate(&runtime_plugins, input).await
     }
 

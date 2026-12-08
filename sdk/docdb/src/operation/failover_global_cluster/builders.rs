@@ -87,6 +87,7 @@ impl FailoverGlobalClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::failover_global_cluster::FailoverGlobalCluster::orchestrate(&runtime_plugins, input).await
     }
 

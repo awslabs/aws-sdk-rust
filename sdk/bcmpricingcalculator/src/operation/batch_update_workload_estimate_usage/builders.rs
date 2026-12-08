@@ -88,6 +88,7 @@ impl BatchUpdateWorkloadEstimateUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_workload_estimate_usage::BatchUpdateWorkloadEstimateUsage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl ListTokenBalancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_token_balances::ListTokenBalances::orchestrate(&runtime_plugins, input).await
     }
 

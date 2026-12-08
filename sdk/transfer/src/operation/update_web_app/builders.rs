@@ -87,6 +87,7 @@ impl UpdateWebAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_web_app::UpdateWebApp::orchestrate(&runtime_plugins, input).await
     }
 

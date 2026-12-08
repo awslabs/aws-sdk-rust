@@ -89,6 +89,7 @@ impl DeregisterAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_account::DeregisterAccount::orchestrate(&runtime_plugins, input).await
     }
 

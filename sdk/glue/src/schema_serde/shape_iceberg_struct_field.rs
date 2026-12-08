@@ -88,7 +88,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::IcebergStr
             let val = &self.name;
             ser.write_string(&ICEBERGSTRUCTFIELD_MEMBER_NAME, val)?;
         }
-        {
+        if let Some(val) = self.type_v2() {
+            ser.write_document_v2(&ICEBERGSTRUCTFIELD_MEMBER_TYPE, val)?;
+        } else {
             let val = &self.r#type;
             ser.write_document(&ICEBERGSTRUCTFIELD_MEMBER_TYPE, val)?;
         }
@@ -99,10 +101,14 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::IcebergStr
         if let Some(ref val) = self.doc {
             ser.write_string(&ICEBERGSTRUCTFIELD_MEMBER_DOC, val)?;
         }
-        if let Some(ref val) = self.initial_default {
+        if let Some(val) = self.initial_default_v2() {
+            ser.write_document_v2(&ICEBERGSTRUCTFIELD_MEMBER_INITIAL_DEFAULT, val)?;
+        } else if let Some(ref val) = self.initial_default {
             ser.write_document(&ICEBERGSTRUCTFIELD_MEMBER_INITIAL_DEFAULT, val)?;
         }
-        if let Some(ref val) = self.write_default {
+        if let Some(val) = self.write_default_v2() {
+            ser.write_document_v2(&ICEBERGSTRUCTFIELD_MEMBER_WRITE_DEFAULT, val)?;
+        } else if let Some(ref val) = self.write_default {
             ser.write_document(&ICEBERGSTRUCTFIELD_MEMBER_WRITE_DEFAULT, val)?;
         }
         Ok(())
@@ -129,7 +135,7 @@ impl crate::types::builders::IcebergStructFieldBuilder {
                     self.name = Some(deser.read_string(member)?);
                 }
                 Some(2) => {
-                    self.r#type = Some(deser.read_document(member)?);
+                    self.type_v2 = Some(deser.read_document_v2(member)?);
                 }
                 Some(3) => {
                     self.required = Some(deser.read_boolean(member)?);
@@ -145,14 +151,14 @@ impl crate::types::builders::IcebergStructFieldBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.initial_default = Some(deser.read_document(member)?);
+                        self.initial_default_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.write_default = Some(deser.read_document(member)?);
+                        self.write_default_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

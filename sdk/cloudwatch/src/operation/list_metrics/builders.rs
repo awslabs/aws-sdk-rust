@@ -90,6 +90,7 @@ impl ListMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_metrics::ListMetrics::orchestrate(&runtime_plugins, input).await
     }
 

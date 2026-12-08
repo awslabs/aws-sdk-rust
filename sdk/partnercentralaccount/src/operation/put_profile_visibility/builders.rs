@@ -86,6 +86,7 @@ impl PutProfileVisibilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_profile_visibility::PutProfileVisibility::orchestrate(&runtime_plugins, input).await
     }
 

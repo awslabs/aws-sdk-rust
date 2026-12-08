@@ -88,6 +88,7 @@ impl BatchDeleteDocumentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_document::BatchDeleteDocument::orchestrate(&runtime_plugins, input).await
     }
 

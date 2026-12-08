@@ -86,6 +86,7 @@ impl AddDirectQueryDataSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_direct_query_data_source::AddDirectQueryDataSource::orchestrate(&runtime_plugins, input).await
     }
 

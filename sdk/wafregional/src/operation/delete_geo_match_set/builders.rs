@@ -100,6 +100,7 @@ impl DeleteGeoMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_geo_match_set::DeleteGeoMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

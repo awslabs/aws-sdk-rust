@@ -86,6 +86,7 @@ impl ListReportVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_report_versions::ListReportVersions::orchestrate(&runtime_plugins, input).await
     }
 

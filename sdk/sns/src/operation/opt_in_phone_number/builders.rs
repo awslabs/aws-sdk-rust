@@ -87,6 +87,7 @@ impl OptInPhoneNumberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::opt_in_phone_number::OptInPhoneNumber::orchestrate(&runtime_plugins, input).await
     }
 

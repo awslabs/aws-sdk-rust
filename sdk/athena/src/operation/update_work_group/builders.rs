@@ -86,6 +86,7 @@ impl UpdateWorkGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_work_group::UpdateWorkGroup::orchestrate(&runtime_plugins, input).await
     }
 

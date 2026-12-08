@@ -88,6 +88,7 @@ impl StartMetadataModelImportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_metadata_model_import::StartMetadataModelImport::orchestrate(&runtime_plugins, input).await
     }
 

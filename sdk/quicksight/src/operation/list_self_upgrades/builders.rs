@@ -86,6 +86,7 @@ impl ListSelfUpgradesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_self_upgrades::ListSelfUpgrades::orchestrate(&runtime_plugins, input).await
     }
 

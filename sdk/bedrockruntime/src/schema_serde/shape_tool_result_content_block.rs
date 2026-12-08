@@ -93,6 +93,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ToolResult
             Self::Json(val) => {
                 ser.write_document(&TOOLRESULTCONTENTBLOCK_MEMBER_JSON, val)?;
             }
+            Self::JsonV2(val) => {
+                ser.write_document_v2(&TOOLRESULTCONTENTBLOCK_MEMBER_JSON, val)?;
+            }
             Self::Text(val) => {
                 ser.write_string(&TOOLRESULTCONTENTBLOCK_MEMBER_TEXT, val)?;
             }
@@ -129,7 +132,13 @@ impl crate::types::ToolResultContentBlock {
                 ));
             }
             result = ::std::option::Option::Some(match member.member_index() {
-                Some(0) => Self::Json(deser.read_document(member)?),
+                Some(0) => {
+                    if deser.document_union_decode_mode() == ::aws_smithy_schema::serde::DocumentUnionDecodeMode::V2 {
+                        Self::JsonV2(deser.read_document_v2(member)?)
+                    } else {
+                        Self::Json(deser.read_document(member)?)
+                    }
+                }
                 Some(1) => Self::Text(deser.read_string(member)?),
                 Some(2) => Self::Image(crate::types::ImageBlock::deserialize(deser)?),
                 Some(3) => Self::Document(crate::types::DocumentBlock::deserialize(deser)?),

@@ -90,6 +90,7 @@ impl CreateFeatureGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_feature_group::CreateFeatureGroup::orchestrate(&runtime_plugins, input).await
     }
 

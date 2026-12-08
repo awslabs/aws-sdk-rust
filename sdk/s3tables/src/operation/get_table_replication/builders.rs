@@ -94,6 +94,7 @@ impl GetTableReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_replication::GetTableReplication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -100,6 +100,7 @@ impl DescribeInstanceStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_instance_status::DescribeInstanceStatus::orchestrate(&runtime_plugins, input).await
     }
 

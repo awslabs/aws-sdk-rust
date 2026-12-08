@@ -86,6 +86,7 @@ impl CreateSbomExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_sbom_export::CreateSbomExport::orchestrate(&runtime_plugins, input).await
     }
 

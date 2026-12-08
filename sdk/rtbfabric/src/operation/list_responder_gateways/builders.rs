@@ -86,6 +86,7 @@ impl ListResponderGatewaysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_responder_gateways::ListResponderGateways::orchestrate(&runtime_plugins, input).await
     }
 

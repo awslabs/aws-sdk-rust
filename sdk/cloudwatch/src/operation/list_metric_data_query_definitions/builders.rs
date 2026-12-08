@@ -90,6 +90,7 @@ impl ListMetricDataQueryDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_metric_data_query_definitions::ListMetricDataQueryDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

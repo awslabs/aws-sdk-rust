@@ -92,6 +92,7 @@ impl DeleteKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_key::DeleteKey::orchestrate(&runtime_plugins, input).await
     }
 

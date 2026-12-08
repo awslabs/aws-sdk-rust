@@ -87,6 +87,7 @@ impl GetAnalysisReportResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_analysis_report_results::GetAnalysisReportResults::orchestrate(&runtime_plugins, input).await
     }
 

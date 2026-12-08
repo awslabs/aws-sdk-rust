@@ -86,6 +86,7 @@ impl ListTableMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_table_metadata::ListTableMetadata::orchestrate(&runtime_plugins, input).await
     }
 

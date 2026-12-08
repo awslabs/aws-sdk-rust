@@ -86,6 +86,7 @@ impl StartAutomationExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_automation_execution::StartAutomationExecution::orchestrate(&runtime_plugins, input).await
     }
 

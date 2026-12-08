@@ -86,6 +86,7 @@ impl UpdateClusterKafkaVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cluster_kafka_version::UpdateClusterKafkaVersion::orchestrate(&runtime_plugins, input).await
     }
 

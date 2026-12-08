@@ -93,6 +93,7 @@ impl EnableOrganizationsRootSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_organizations_root_sessions::EnableOrganizationsRootSessions::orchestrate(&runtime_plugins, input).await
     }
 

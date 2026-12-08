@@ -87,6 +87,7 @@ impl RemoveTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_tags::RemoveTags::orchestrate(&runtime_plugins, input).await
     }
 

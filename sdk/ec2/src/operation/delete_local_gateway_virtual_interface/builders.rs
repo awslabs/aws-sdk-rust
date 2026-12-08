@@ -86,6 +86,7 @@ impl DeleteLocalGatewayVirtualInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_local_gateway_virtual_interface::DeleteLocalGatewayVirtualInterface::orchestrate(&runtime_plugins, input).await
     }
 

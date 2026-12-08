@@ -87,6 +87,7 @@ impl InitializeClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::initialize_cluster::InitializeCluster::orchestrate(&runtime_plugins, input).await
     }
 

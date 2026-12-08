@@ -86,6 +86,7 @@ impl ListPermissionSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_permission_sets::ListPermissionSets::orchestrate(&runtime_plugins, input).await
     }
 

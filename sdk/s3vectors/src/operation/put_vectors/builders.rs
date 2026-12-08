@@ -97,6 +97,7 @@ impl PutVectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_vectors::PutVectors::orchestrate(&runtime_plugins, input).await
     }
 

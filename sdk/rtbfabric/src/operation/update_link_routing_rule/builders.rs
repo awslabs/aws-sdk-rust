@@ -86,6 +86,7 @@ impl UpdateLinkRoutingRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_link_routing_rule::UpdateLinkRoutingRule::orchestrate(&runtime_plugins, input).await
     }
 

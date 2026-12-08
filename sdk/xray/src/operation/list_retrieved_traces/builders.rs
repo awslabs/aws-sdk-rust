@@ -90,6 +90,7 @@ impl ListRetrievedTracesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_retrieved_traces::ListRetrievedTraces::orchestrate(&runtime_plugins, input).await
     }
 

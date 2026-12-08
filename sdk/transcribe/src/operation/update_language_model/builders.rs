@@ -88,6 +88,7 @@ impl UpdateLanguageModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_language_model::UpdateLanguageModel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetNetworkAnalyzerConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_network_analyzer_configuration::GetNetworkAnalyzerConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

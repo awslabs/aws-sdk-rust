@@ -110,6 +110,7 @@ impl GetMetricStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_metric_statistics::GetMetricStatistics::orchestrate(&runtime_plugins, input).await
     }
 

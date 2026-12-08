@@ -86,6 +86,7 @@ impl DeleteIncidentRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_incident_record::DeleteIncidentRecord::orchestrate(&runtime_plugins, input).await
     }
 

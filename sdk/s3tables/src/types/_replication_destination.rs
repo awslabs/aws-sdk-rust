@@ -6,12 +6,18 @@
 pub struct ReplicationDestination {
     /// <p>The Amazon Resource Name (ARN) of the destination table bucket where tables will be replicated.</p>
     pub destination_table_bucket_arn: ::std::string::String,
+    /// <p>The replication metrics configuration for a destination. If you don't specify <code>metrics</code>, Amazon S3 Tables doesn't publish replication metrics for the destination.</p>
+    pub metrics: ::std::option::Option<crate::types::ReplicationMetrics>,
 }
 impl ReplicationDestination {
     /// <p>The Amazon Resource Name (ARN) of the destination table bucket where tables will be replicated.</p>
     pub fn destination_table_bucket_arn(&self) -> &str {
         use std::ops::Deref;
         self.destination_table_bucket_arn.deref()
+    }
+    /// <p>The replication metrics configuration for a destination. If you don't specify <code>metrics</code>, Amazon S3 Tables doesn't publish replication metrics for the destination.</p>
+    pub fn metrics(&self) -> ::std::option::Option<&crate::types::ReplicationMetrics> {
+        self.metrics.as_ref()
     }
 }
 impl ReplicationDestination {
@@ -26,6 +32,7 @@ impl ReplicationDestination {
 #[non_exhaustive]
 pub struct ReplicationDestinationBuilder {
     pub(crate) destination_table_bucket_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) metrics: ::std::option::Option<crate::types::ReplicationMetrics>,
 }
 impl ReplicationDestinationBuilder {
     /// <p>The Amazon Resource Name (ARN) of the destination table bucket where tables will be replicated.</p>
@@ -43,6 +50,20 @@ impl ReplicationDestinationBuilder {
     pub fn get_destination_table_bucket_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.destination_table_bucket_arn
     }
+    /// <p>The replication metrics configuration for a destination. If you don't specify <code>metrics</code>, Amazon S3 Tables doesn't publish replication metrics for the destination.</p>
+    pub fn metrics(mut self, input: crate::types::ReplicationMetrics) -> Self {
+        self.metrics = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The replication metrics configuration for a destination. If you don't specify <code>metrics</code>, Amazon S3 Tables doesn't publish replication metrics for the destination.</p>
+    pub fn set_metrics(mut self, input: ::std::option::Option<crate::types::ReplicationMetrics>) -> Self {
+        self.metrics = input;
+        self
+    }
+    /// <p>The replication metrics configuration for a destination. If you don't specify <code>metrics</code>, Amazon S3 Tables doesn't publish replication metrics for the destination.</p>
+    pub fn get_metrics(&self) -> &::std::option::Option<crate::types::ReplicationMetrics> {
+        &self.metrics
+    }
     /// Consumes the builder and constructs a [`ReplicationDestination`](crate::types::ReplicationDestination).
     /// This method will fail if any of the following fields are not set:
     /// - [`destination_table_bucket_arn`](crate::types::builders::ReplicationDestinationBuilder::destination_table_bucket_arn)
@@ -54,6 +75,7 @@ impl ReplicationDestinationBuilder {
                     "destination_table_bucket_arn was not specified but it is required when building ReplicationDestination",
                 )
             })?,
+            metrics: self.metrics,
         })
     }
 }

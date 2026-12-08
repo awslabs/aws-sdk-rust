@@ -97,6 +97,7 @@ impl RestoreKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_key::RestoreKey::orchestrate(&runtime_plugins, input).await
     }
 

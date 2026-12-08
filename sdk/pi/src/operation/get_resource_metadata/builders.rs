@@ -86,6 +86,7 @@ impl GetResourceMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_metadata::GetResourceMetadata::orchestrate(&runtime_plugins, input).await
     }
 

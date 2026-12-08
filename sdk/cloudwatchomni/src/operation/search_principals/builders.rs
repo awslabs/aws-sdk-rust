@@ -86,6 +86,7 @@ impl SearchPrincipalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_principals::SearchPrincipals::orchestrate(&runtime_plugins, input).await
     }
 

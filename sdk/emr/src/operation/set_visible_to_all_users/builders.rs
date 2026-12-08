@@ -91,6 +91,7 @@ impl SetVisibleToAllUsersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_visible_to_all_users::SetVisibleToAllUsers::orchestrate(&runtime_plugins, input).await
     }
 

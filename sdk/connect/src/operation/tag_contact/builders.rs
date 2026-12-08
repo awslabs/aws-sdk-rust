@@ -86,6 +86,7 @@ impl TagContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_contact::TagContact::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteConfiguredTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configured_table::DeleteConfiguredTable::orchestrate(&runtime_plugins, input).await
     }
 

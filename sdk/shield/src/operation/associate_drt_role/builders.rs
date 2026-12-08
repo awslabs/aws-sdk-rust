@@ -91,6 +91,7 @@ impl AssociateDRTRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_drt_role::AssociateDRTRole::orchestrate(&runtime_plugins, input).await
     }
 

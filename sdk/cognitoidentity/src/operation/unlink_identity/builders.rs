@@ -87,6 +87,7 @@ impl UnlinkIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unlink_identity::UnlinkIdentity::orchestrate(&runtime_plugins, input).await
     }
 

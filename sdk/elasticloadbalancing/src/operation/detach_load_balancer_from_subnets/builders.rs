@@ -87,6 +87,7 @@ impl DetachLoadBalancerFromSubnetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_load_balancer_from_subnets::DetachLoadBalancerFromSubnets::orchestrate(&runtime_plugins, input).await
     }
 

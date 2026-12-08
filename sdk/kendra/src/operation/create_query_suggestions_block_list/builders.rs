@@ -91,6 +91,7 @@ impl CreateQuerySuggestionsBlockListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_query_suggestions_block_list::CreateQuerySuggestionsBlockList::orchestrate(&runtime_plugins, input).await
     }
 

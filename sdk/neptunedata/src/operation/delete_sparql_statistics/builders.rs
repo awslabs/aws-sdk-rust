@@ -87,6 +87,7 @@ impl DeleteSparqlStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_sparql_statistics::DeleteSparqlStatistics::orchestrate(&runtime_plugins, input).await
     }
 

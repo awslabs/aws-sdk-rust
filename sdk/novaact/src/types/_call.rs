@@ -10,6 +10,7 @@ pub struct Call {
     pub input: ::aws_smithy_types::Document,
     /// <p>The name of the tool to invoke, following the pattern 'tool.{toolName}' or 'browser.{browserAction}'.</p>
     pub name: ::std::string::String,
+    input_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl Call {
     /// <p>A unique identifier for this tool call, used to match results back to requests.</p>
@@ -37,6 +38,22 @@ impl ::std::fmt::Debug for Call {
     }
 }
 impl Call {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`, unless `input` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `input` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `input` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `input`.
+    pub fn input_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.input_v2.0.as_ref(), ::std::option::Option::Some(&self.input))
+    }
+}
+impl Call {
     /// Creates a new builder-style object to manufacture [`Call`](crate::types::Call).
     pub fn builder() -> crate::types::builders::CallBuilder {
         crate::types::builders::CallBuilder::default()
@@ -50,6 +67,7 @@ pub struct CallBuilder {
     pub(crate) call_id: ::std::option::Option<::std::string::String>,
     pub(crate) input: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
+    pub(crate) input_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CallBuilder {
     /// <p>A unique identifier for this tool call, used to match results back to requests.</p>
@@ -97,6 +115,29 @@ impl CallBuilder {
     pub fn get_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.name
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `input` or [`set_input`](Self::set_input).
+    /// When it is set, the built value's `input` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn input_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.input_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`.
+    ///
+    /// Clearing it with `None` lets a value set with `input` or [`set_input`](Self::set_input) take effect again.
+    pub fn set_input_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.input_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`, if one was set.
+    pub fn get_input_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.input_v2
+    }
     /// Consumes the builder and constructs a [`Call`](crate::types::Call).
     /// This method will fail if any of the following fields are not set:
     /// - [`call_id`](crate::types::builders::CallBuilder::call_id)
@@ -110,7 +151,7 @@ impl CallBuilder {
                     "call_id was not specified but it is required when building Call",
                 )
             })?,
-            input: self.input.ok_or_else(|| {
+            input: crate::document_v2_slot::public_value(self.input_v2.as_ref(), self.input).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "input",
                     "input was not specified but it is required when building Call",
@@ -122,6 +163,7 @@ impl CallBuilder {
                     "name was not specified but it is required when building Call",
                 )
             })?,
+            input_v2: crate::document_v2_slot::DocumentV2Slot(self.input_v2),
         })
     }
 }

@@ -86,6 +86,7 @@ impl ListTokensFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tokens::ListTokens::orchestrate(&runtime_plugins, input).await
     }
 

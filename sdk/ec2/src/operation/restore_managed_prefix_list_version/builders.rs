@@ -86,6 +86,7 @@ impl RestoreManagedPrefixListVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_managed_prefix_list_version::RestoreManagedPrefixListVersion::orchestrate(&runtime_plugins, input).await
     }
 

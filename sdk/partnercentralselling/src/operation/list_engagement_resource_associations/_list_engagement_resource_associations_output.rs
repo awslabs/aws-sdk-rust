@@ -101,12 +101,14 @@ impl ListEngagementResourceAssociationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_engagement_resource_associations::ListEngagementResourceAssociationsOutput {
-                engagement_resource_association_summaries: self.engagement_resource_association_summaries
+                engagement_resource_association_summaries:
+                    self.engagement_resource_association_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("engagement_resource_association_summaries", "engagement_resource_association_summaries was not specified but it is required when building ListEngagementResourceAssociationsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

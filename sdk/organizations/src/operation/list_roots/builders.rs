@@ -85,6 +85,7 @@ impl ListRootsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_roots::ListRoots::orchestrate(&runtime_plugins, input).await
     }
 

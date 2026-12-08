@@ -100,6 +100,7 @@ impl GetBucketAclFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bucket_acl::GetBucketAcl::orchestrate(&runtime_plugins, input).await
     }
 

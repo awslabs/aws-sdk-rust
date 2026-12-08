@@ -86,6 +86,7 @@ impl DescribeAnomalyDetectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_anomaly_detector::DescribeAnomalyDetector::orchestrate(&runtime_plugins, input).await
     }
 

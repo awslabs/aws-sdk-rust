@@ -86,6 +86,7 @@ impl UpdateTemplateAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_template_alias::UpdateTemplateAlias::orchestrate(&runtime_plugins, input).await
     }
 

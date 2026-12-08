@@ -86,6 +86,7 @@ impl GetBootstrapBrokersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bootstrap_brokers::GetBootstrapBrokers::orchestrate(&runtime_plugins, input).await
     }
 

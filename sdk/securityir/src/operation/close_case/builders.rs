@@ -80,6 +80,7 @@ impl CloseCaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::close_case::CloseCase::orchestrate(&runtime_plugins, input).await
     }
 

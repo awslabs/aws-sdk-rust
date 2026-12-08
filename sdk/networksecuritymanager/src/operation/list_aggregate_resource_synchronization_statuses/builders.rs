@@ -88,6 +88,7 @@ impl ListAggregateResourceSynchronizationStatusesFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::list_aggregate_resource_synchronization_statuses::ListAggregateResourceSynchronizationStatuses::orchestrate(
             &runtime_plugins,
             input,

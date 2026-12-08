@@ -88,6 +88,7 @@ impl DeleteUtterancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_utterances::DeleteUtterances::orchestrate(&runtime_plugins, input).await
     }
 

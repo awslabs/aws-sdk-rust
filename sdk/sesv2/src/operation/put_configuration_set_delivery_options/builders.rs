@@ -86,6 +86,7 @@ impl PutConfigurationSetDeliveryOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_configuration_set_delivery_options::PutConfigurationSetDeliveryOptions::orchestrate(&runtime_plugins, input).await
     }
 

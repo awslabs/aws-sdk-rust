@@ -2,7 +2,7 @@
 
 /// <p>An operation that updates a construct using native property value types and construct-type-specific behavioral configuration.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct UpdateOperationV2 {
     /// <p>The updated name for the construct.</p>
     pub name: ::std::option::Option<::std::string::String>,
@@ -14,6 +14,7 @@ pub struct UpdateOperationV2 {
     pub properties_to_delete: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>Construct-type-specific behavioral configuration to apply, such as security group associations or security group rule referencing.</p>
     pub configuration: ::std::option::Option<crate::types::OperationConfigurationUnion>,
+    properties_v2: crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl UpdateOperationV2 {
     /// <p>The updated name for the construct.</p>
@@ -39,6 +40,33 @@ impl UpdateOperationV2 {
         self.configuration.as_ref()
     }
 }
+impl ::std::fmt::Debug for UpdateOperationV2 {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("UpdateOperationV2");
+        formatter.field("name", &self.name);
+        formatter.field("excluded", &self.excluded);
+        formatter.field("properties", &self.properties);
+        formatter.field("properties_to_delete", &self.properties_to_delete);
+        formatter.field("configuration", &self.configuration);
+        formatter.finish()
+    }
+}
+impl UpdateOperationV2 {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `properties`, unless `properties` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `properties` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `properties` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `properties`.
+    pub fn properties_v2(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(self.properties_v2.0.as_ref(), self.properties.as_ref())
+    }
+}
 impl UpdateOperationV2 {
     /// Creates a new builder-style object to manufacture [`UpdateOperationV2`](crate::types::UpdateOperationV2).
     pub fn builder() -> crate::types::builders::UpdateOperationV2Builder {
@@ -47,7 +75,7 @@ impl UpdateOperationV2 {
 }
 
 /// A builder for [`UpdateOperationV2`](crate::types::UpdateOperationV2).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct UpdateOperationV2Builder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
@@ -55,6 +83,7 @@ pub struct UpdateOperationV2Builder {
     pub(crate) properties: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) properties_to_delete: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) configuration: ::std::option::Option<crate::types::OperationConfigurationUnion>,
+    pub(crate) properties_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl UpdateOperationV2Builder {
     /// <p>The updated name for the construct.</p>
@@ -142,14 +171,55 @@ impl UpdateOperationV2Builder {
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::OperationConfigurationUnion> {
         &self.configuration
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `properties`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_properties_v2`](Self::set_properties_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `properties` or [`set_properties`](Self::set_properties).
+    /// When it is set, the built value's `properties` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn properties_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut hash_map = self.properties_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.properties_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `properties`.
+    ///
+    /// Clearing it with `None` lets a value set with `properties` or [`set_properties`](Self::set_properties) take effect again.
+    pub fn set_properties_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.properties_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `properties`, if one was set.
+    pub fn get_properties_v2(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.properties_v2
+    }
     /// Consumes the builder and constructs a [`UpdateOperationV2`](crate::types::UpdateOperationV2).
     pub fn build(self) -> crate::types::UpdateOperationV2 {
         crate::types::UpdateOperationV2 {
             name: self.name,
             excluded: self.excluded,
-            properties: self.properties,
+            properties: crate::document_v2_slot::public_value(self.properties_v2.as_ref(), self.properties),
             properties_to_delete: self.properties_to_delete,
             configuration: self.configuration,
+            properties_v2: crate::document_v2_slot::DocumentV2Slot(self.properties_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for UpdateOperationV2Builder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("UpdateOperationV2Builder");
+        formatter.field("name", &self.name);
+        formatter.field("excluded", &self.excluded);
+        formatter.field("properties", &self.properties);
+        formatter.field("properties_to_delete", &self.properties_to_delete);
+        formatter.field("configuration", &self.configuration);
+        formatter.finish()
     }
 }

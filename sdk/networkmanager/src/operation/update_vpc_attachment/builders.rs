@@ -86,6 +86,7 @@ impl UpdateVpcAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_vpc_attachment::UpdateVpcAttachment::orchestrate(&runtime_plugins, input).await
     }
 

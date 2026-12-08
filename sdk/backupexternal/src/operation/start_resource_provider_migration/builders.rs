@@ -86,6 +86,7 @@ impl StartResourceProviderMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_resource_provider_migration::StartResourceProviderMigration::orchestrate(&runtime_plugins, input).await
     }
 

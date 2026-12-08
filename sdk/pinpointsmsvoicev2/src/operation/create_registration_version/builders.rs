@@ -86,6 +86,7 @@ impl CreateRegistrationVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_registration_version::CreateRegistrationVersion::orchestrate(&runtime_plugins, input).await
     }
 

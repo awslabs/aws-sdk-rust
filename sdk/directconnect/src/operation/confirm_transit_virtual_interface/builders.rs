@@ -87,6 +87,7 @@ impl ConfirmTransitVirtualInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_transit_virtual_interface::ConfirmTransitVirtualInterface::orchestrate(&runtime_plugins, input).await
     }
 

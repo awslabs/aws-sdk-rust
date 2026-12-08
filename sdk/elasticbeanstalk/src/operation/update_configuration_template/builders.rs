@@ -93,6 +93,7 @@ impl UpdateConfigurationTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_configuration_template::UpdateConfigurationTemplate::orchestrate(&runtime_plugins, input).await
     }
 

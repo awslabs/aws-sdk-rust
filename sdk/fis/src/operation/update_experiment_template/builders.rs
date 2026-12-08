@@ -86,6 +86,7 @@ impl UpdateExperimentTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_experiment_template::UpdateExperimentTemplate::orchestrate(&runtime_plugins, input).await
     }
 

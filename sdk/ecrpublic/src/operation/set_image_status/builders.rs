@@ -86,6 +86,7 @@ impl SetImageStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_image_status::SetImageStatus::orchestrate(&runtime_plugins, input).await
     }
 

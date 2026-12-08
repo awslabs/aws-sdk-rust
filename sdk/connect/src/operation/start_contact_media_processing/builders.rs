@@ -86,6 +86,7 @@ impl StartContactMediaProcessingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_contact_media_processing::StartContactMediaProcessing::orchestrate(&runtime_plugins, input).await
     }
 

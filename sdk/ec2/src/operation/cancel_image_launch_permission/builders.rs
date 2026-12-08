@@ -86,6 +86,7 @@ impl CancelImageLaunchPermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_image_launch_permission::CancelImageLaunchPermission::orchestrate(&runtime_plugins, input).await
     }
 

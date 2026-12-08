@@ -87,6 +87,7 @@ impl StopSearchJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_search_job::StopSearchJob::orchestrate(&runtime_plugins, input).await
     }
 

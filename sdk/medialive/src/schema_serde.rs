@@ -799,6 +799,10 @@ pub(crate) mod shape_motion_graphics_configuration;
 
 pub(crate) mod shape_motion_graphics_deactivate_schedule_action_settings;
 
+pub(crate) mod shape_motion_graphics_overlay;
+
+pub(crate) mod shape_motion_graphics_overlay_activate_settings;
+
 pub(crate) mod shape_motion_graphics_settings;
 
 pub(crate) mod shape_mp2_settings;

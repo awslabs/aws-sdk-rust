@@ -86,6 +86,7 @@ impl UnlockRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unlock_rule::UnlockRule::orchestrate(&runtime_plugins, input).await
     }
 

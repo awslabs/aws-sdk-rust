@@ -87,6 +87,7 @@ impl DeleteLookupTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_lookup_table::DeleteLookupTable::orchestrate(&runtime_plugins, input).await
     }
 

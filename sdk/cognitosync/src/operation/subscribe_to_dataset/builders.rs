@@ -111,6 +111,7 @@ impl SubscribeToDatasetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::subscribe_to_dataset::SubscribeToDataset::orchestrate(&runtime_plugins, input).await
     }
 

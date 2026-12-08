@@ -88,6 +88,7 @@ impl PutSegmentSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_segment_subscription::PutSegmentSubscription::orchestrate(&runtime_plugins, input).await
     }
 

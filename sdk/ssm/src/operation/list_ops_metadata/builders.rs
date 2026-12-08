@@ -86,6 +86,7 @@ impl ListOpsMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ops_metadata::ListOpsMetadata::orchestrate(&runtime_plugins, input).await
     }
 

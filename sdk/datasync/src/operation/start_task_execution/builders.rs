@@ -89,6 +89,7 @@ impl StartTaskExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_task_execution::StartTaskExecution::orchestrate(&runtime_plugins, input).await
     }
 

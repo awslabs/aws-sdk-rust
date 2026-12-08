@@ -86,6 +86,7 @@ impl ListClusterEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cluster_events::ListClusterEvents::orchestrate(&runtime_plugins, input).await
     }
 

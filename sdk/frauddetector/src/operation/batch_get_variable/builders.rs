@@ -86,6 +86,7 @@ impl BatchGetVariableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_variable::BatchGetVariable::orchestrate(&runtime_plugins, input).await
     }
 

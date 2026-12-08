@@ -87,6 +87,7 @@ impl GetTagValuesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_tag_values::GetTagValues::orchestrate(&runtime_plugins, input).await
     }
 

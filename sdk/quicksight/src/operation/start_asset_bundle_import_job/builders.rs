@@ -88,6 +88,7 @@ impl StartAssetBundleImportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_asset_bundle_import_job::StartAssetBundleImportJob::orchestrate(&runtime_plugins, input).await
     }
 

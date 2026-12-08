@@ -91,6 +91,7 @@ impl ResendConfirmationCodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resend_confirmation_code::ResendConfirmationCode::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl UpdateDashboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_dashboard::UpdateDashboard::orchestrate(&runtime_plugins, input).await
     }
 

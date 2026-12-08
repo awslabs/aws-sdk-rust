@@ -92,6 +92,7 @@ impl GetAccessPointPolicyStatusForObjectLambdaFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_access_point_policy_status_for_object_lambda::GetAccessPointPolicyStatusForObjectLambda::orchestrate(
             &runtime_plugins,
             input,

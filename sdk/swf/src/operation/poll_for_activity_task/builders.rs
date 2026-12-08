@@ -99,6 +99,7 @@ impl PollForActivityTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::poll_for_activity_task::PollForActivityTask::orchestrate(&runtime_plugins, input).await
     }
 

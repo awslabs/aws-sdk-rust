@@ -86,6 +86,7 @@ impl ExportImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_image::ExportImage::orchestrate(&runtime_plugins, input).await
     }
 

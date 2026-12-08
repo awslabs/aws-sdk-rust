@@ -95,6 +95,7 @@ impl UpdateUserPoolReplicaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_pool_replica::UpdateUserPoolReplica::orchestrate(&runtime_plugins, input).await
     }
 

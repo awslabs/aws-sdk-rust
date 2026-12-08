@@ -86,6 +86,7 @@ impl UpdateRepositoryLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_repository_link::UpdateRepositoryLink::orchestrate(&runtime_plugins, input).await
     }
 

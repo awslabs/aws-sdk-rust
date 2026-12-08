@@ -89,6 +89,7 @@ impl StartSoftwareDeploymentToImageBuilderFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::start_software_deployment_to_image_builder::StartSoftwareDeploymentToImageBuilder::orchestrate(&runtime_plugins, input)
             .await
     }

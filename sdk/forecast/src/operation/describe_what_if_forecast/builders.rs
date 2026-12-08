@@ -97,6 +97,7 @@ impl DescribeWhatIfForecastFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_what_if_forecast::DescribeWhatIfForecast::orchestrate(&runtime_plugins, input).await
     }
 

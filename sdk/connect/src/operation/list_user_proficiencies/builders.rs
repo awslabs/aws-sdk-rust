@@ -86,6 +86,7 @@ impl ListUserProficienciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_user_proficiencies::ListUserProficiencies::orchestrate(&runtime_plugins, input).await
     }
 

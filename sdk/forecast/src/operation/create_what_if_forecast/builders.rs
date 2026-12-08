@@ -86,6 +86,7 @@ impl CreateWhatIfForecastFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_what_if_forecast::CreateWhatIfForecast::orchestrate(&runtime_plugins, input).await
     }
 

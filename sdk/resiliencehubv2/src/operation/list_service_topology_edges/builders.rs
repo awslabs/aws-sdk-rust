@@ -86,6 +86,7 @@ impl ListServiceTopologyEdgesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_service_topology_edges::ListServiceTopologyEdges::orchestrate(&runtime_plugins, input).await
     }
 

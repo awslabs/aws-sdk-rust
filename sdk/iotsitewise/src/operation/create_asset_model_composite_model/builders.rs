@@ -90,6 +90,7 @@ impl CreateAssetModelCompositeModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_asset_model_composite_model::CreateAssetModelCompositeModel::orchestrate(&runtime_plugins, input).await
     }
 

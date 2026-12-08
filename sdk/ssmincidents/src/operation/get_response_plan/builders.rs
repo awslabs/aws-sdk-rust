@@ -86,6 +86,7 @@ impl GetResponsePlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_response_plan::GetResponsePlan::orchestrate(&runtime_plugins, input).await
     }
 

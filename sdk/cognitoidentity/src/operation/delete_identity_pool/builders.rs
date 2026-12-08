@@ -87,6 +87,7 @@ impl DeleteIdentityPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_identity_pool::DeleteIdentityPool::orchestrate(&runtime_plugins, input).await
     }
 

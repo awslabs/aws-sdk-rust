@@ -86,6 +86,7 @@ impl EnableDirectoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_directory::EnableDirectory::orchestrate(&runtime_plugins, input).await
     }
 

@@ -102,6 +102,7 @@ impl DeleteMultiRegionAccessPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_multi_region_access_point::DeleteMultiRegionAccessPoint::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListAnomalousLogGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_anomalous_log_groups::ListAnomalousLogGroups::orchestrate(&runtime_plugins, input).await
     }
 

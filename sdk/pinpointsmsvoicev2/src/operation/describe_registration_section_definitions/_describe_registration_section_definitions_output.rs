@@ -122,17 +122,20 @@ impl DescribeRegistrationSectionDefinitionsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::describe_registration_section_definitions::DescribeRegistrationSectionDefinitionsOutput {
-                registration_type: self.registration_type
+                registration_type:
+                    self.registration_type
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("registration_type", "registration_type was not specified but it is required when building DescribeRegistrationSectionDefinitionsOutput")
                     )?
                 ,
-                registration_section_definitions: self.registration_section_definitions
+                registration_section_definitions:
+                    self.registration_section_definitions
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("registration_section_definitions", "registration_section_definitions was not specified but it is required when building DescribeRegistrationSectionDefinitionsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

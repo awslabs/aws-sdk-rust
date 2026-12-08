@@ -93,6 +93,7 @@ impl ListTrainingSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_training_sessions::ListTrainingSessions::orchestrate(&runtime_plugins, input).await
     }
 

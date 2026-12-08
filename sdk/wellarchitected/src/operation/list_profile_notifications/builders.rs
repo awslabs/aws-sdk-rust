@@ -86,6 +86,7 @@ impl ListProfileNotificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_profile_notifications::ListProfileNotifications::orchestrate(&runtime_plugins, input).await
     }
 

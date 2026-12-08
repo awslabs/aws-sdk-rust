@@ -87,6 +87,7 @@ impl GetEngineStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_engine_status::GetEngineStatus::orchestrate(&runtime_plugins, input).await
     }
 

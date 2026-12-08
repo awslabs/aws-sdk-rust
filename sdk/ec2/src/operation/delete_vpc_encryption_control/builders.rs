@@ -87,6 +87,7 @@ impl DeleteVpcEncryptionControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vpc_encryption_control::DeleteVpcEncryptionControl::orchestrate(&runtime_plugins, input).await
     }
 

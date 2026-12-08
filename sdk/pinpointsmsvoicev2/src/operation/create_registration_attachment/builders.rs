@@ -87,6 +87,7 @@ impl CreateRegistrationAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_registration_attachment::CreateRegistrationAttachment::orchestrate(&runtime_plugins, input).await
     }
 

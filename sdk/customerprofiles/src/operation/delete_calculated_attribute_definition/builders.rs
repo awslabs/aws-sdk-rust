@@ -87,6 +87,7 @@ impl DeleteCalculatedAttributeDefinitionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_calculated_attribute_definition::DeleteCalculatedAttributeDefinition::orchestrate(&runtime_plugins, input).await
     }
 

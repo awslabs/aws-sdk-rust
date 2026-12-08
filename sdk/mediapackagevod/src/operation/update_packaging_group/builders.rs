@@ -86,6 +86,7 @@ impl UpdatePackagingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_packaging_group::UpdatePackagingGroup::orchestrate(&runtime_plugins, input).await
     }
 

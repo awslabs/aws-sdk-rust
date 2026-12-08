@@ -86,6 +86,7 @@ impl UpdateWorkloadIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workload_identity::UpdateWorkloadIdentity::orchestrate(&runtime_plugins, input).await
     }
 

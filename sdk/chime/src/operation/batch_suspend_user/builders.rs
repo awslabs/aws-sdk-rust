@@ -89,6 +89,7 @@ impl BatchSuspendUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_suspend_user::BatchSuspendUser::orchestrate(&runtime_plugins, input).await
     }
 

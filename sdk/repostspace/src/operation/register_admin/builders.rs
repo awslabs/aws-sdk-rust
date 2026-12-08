@@ -86,6 +86,7 @@ impl RegisterAdminFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_admin::RegisterAdmin::orchestrate(&runtime_plugins, input).await
     }
 

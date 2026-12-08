@@ -99,6 +99,7 @@ impl DeleteCanaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_canary::DeleteCanary::orchestrate(&runtime_plugins, input).await
     }
 

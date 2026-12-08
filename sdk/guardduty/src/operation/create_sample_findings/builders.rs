@@ -86,6 +86,7 @@ impl CreateSampleFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_sample_findings::CreateSampleFindings::orchestrate(&runtime_plugins, input).await
     }
 

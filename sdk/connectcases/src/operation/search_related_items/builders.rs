@@ -88,6 +88,7 @@ impl SearchRelatedItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_related_items::SearchRelatedItems::orchestrate(&runtime_plugins, input).await
     }
 

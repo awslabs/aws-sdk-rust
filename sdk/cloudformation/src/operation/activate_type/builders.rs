@@ -89,6 +89,7 @@ impl ActivateTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::activate_type::ActivateType::orchestrate(&runtime_plugins, input).await
     }
 

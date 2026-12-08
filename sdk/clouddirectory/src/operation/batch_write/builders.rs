@@ -86,6 +86,7 @@ impl BatchWriteFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_write::BatchWrite::orchestrate(&runtime_plugins, input).await
     }
 

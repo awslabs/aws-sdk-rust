@@ -87,6 +87,7 @@ impl SetDefaultSenderIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_default_sender_id::SetDefaultSenderId::orchestrate(&runtime_plugins, input).await
     }
 

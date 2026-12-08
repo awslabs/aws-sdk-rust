@@ -87,6 +87,7 @@ impl ListServicePipelineOutputsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_service_pipeline_outputs::ListServicePipelineOutputs::orchestrate(&runtime_plugins, input).await
     }
 

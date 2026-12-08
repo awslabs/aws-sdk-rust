@@ -103,6 +103,7 @@ impl StartChatContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_chat_contact::StartChatContact::orchestrate(&runtime_plugins, input).await
     }
 

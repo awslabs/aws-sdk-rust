@@ -86,6 +86,7 @@ impl CreateExtendedSourceServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_extended_source_server::CreateExtendedSourceServer::orchestrate(&runtime_plugins, input).await
     }
 

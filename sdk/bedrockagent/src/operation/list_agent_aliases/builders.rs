@@ -86,6 +86,7 @@ impl ListAgentAliasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agent_aliases::ListAgentAliases::orchestrate(&runtime_plugins, input).await
     }
 

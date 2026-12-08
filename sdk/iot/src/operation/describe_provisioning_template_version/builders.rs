@@ -88,6 +88,7 @@ impl DescribeProvisioningTemplateVersionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_provisioning_template_version::DescribeProvisioningTemplateVersion::orchestrate(&runtime_plugins, input).await
     }
 

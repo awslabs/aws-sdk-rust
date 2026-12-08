@@ -86,6 +86,7 @@ impl AmendBenefitApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::amend_benefit_application::AmendBenefitApplication::orchestrate(&runtime_plugins, input).await
     }
 

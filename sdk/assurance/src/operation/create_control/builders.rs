@@ -86,6 +86,7 @@ impl CreateControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_control::CreateControl::orchestrate(&runtime_plugins, input).await
     }
 

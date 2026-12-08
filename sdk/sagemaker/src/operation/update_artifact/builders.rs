@@ -86,6 +86,7 @@ impl UpdateArtifactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_artifact::UpdateArtifact::orchestrate(&runtime_plugins, input).await
     }
 

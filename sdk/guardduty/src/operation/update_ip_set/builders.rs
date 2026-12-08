@@ -86,6 +86,7 @@ impl UpdateIPSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ip_set::UpdateIPSet::orchestrate(&runtime_plugins, input).await
     }
 

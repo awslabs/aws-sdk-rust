@@ -199,12 +199,14 @@ impl RejectNetworkFirewallTransitGatewayAttachmentOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::reject_network_firewall_transit_gateway_attachment::RejectNetworkFirewallTransitGatewayAttachmentOutput {
-                transit_gateway_attachment_id: self.transit_gateway_attachment_id
+                transit_gateway_attachment_id:
+                    self.transit_gateway_attachment_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("transit_gateway_attachment_id", "transit_gateway_attachment_id was not specified but it is required when building RejectNetworkFirewallTransitGatewayAttachmentOutput")
                     )?
                 ,
-                transit_gateway_attachment_status: self.transit_gateway_attachment_status
+                transit_gateway_attachment_status:
+                    self.transit_gateway_attachment_status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("transit_gateway_attachment_status", "transit_gateway_attachment_status was not specified but it is required when building RejectNetworkFirewallTransitGatewayAttachmentOutput")
                     )?

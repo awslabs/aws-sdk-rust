@@ -86,6 +86,7 @@ impl DeleteEmailIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_email_identity::DeleteEmailIdentity::orchestrate(&runtime_plugins, input).await
     }
 

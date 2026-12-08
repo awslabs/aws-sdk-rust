@@ -92,6 +92,7 @@ impl AddApplicationReferenceDataSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_application_reference_data_source::AddApplicationReferenceDataSource::orchestrate(&runtime_plugins, input).await
     }
 

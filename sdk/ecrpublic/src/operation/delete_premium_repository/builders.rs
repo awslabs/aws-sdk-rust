@@ -86,6 +86,7 @@ impl DeletePremiumRepositoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_premium_repository::DeletePremiumRepository::orchestrate(&runtime_plugins, input).await
     }
 

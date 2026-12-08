@@ -86,6 +86,7 @@ impl GetProtectedQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_protected_query::GetProtectedQuery::orchestrate(&runtime_plugins, input).await
     }
 

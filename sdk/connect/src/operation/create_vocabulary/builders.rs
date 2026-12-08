@@ -86,6 +86,7 @@ impl CreateVocabularyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_vocabulary::CreateVocabulary::orchestrate(&runtime_plugins, input).await
     }
 

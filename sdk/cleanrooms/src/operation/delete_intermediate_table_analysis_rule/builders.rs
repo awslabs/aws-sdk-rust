@@ -87,6 +87,7 @@ impl DeleteIntermediateTableAnalysisRuleFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_intermediate_table_analysis_rule::DeleteIntermediateTableAnalysisRule::orchestrate(&runtime_plugins, input).await
     }
 

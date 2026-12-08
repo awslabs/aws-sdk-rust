@@ -86,6 +86,7 @@ impl GetUsageStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_usage_statistics::GetUsageStatistics::orchestrate(&runtime_plugins, input).await
     }
 

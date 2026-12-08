@@ -89,6 +89,7 @@ impl PutImageScanningConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_image_scanning_configuration::PutImageScanningConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListOdbNetworksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_odb_networks::ListOdbNetworks::orchestrate(&runtime_plugins, input).await
     }
 

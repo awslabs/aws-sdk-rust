@@ -200,13 +200,17 @@ impl DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::describe_virtual_edge_network_gateway_allowed_advertisements::DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput {
-                dry_run: self.dry_run
+                dry_run:
+                    self.dry_run
                 ,
-                filters: self.filters
+                filters:
+                    self.filters
                 ,
-                max_results: self.max_results
+                max_results:
+                    self.max_results
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
             }
         )

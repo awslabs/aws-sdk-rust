@@ -100,6 +100,7 @@ impl TransferCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::transfer_certificate::TransferCertificate::orchestrate(&runtime_plugins, input).await
     }
 

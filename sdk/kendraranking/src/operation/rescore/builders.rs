@@ -80,6 +80,7 @@ impl RescoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rescore::Rescore::orchestrate(&runtime_plugins, input).await
     }
 

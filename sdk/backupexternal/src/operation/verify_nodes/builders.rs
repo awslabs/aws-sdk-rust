@@ -86,6 +86,7 @@ impl VerifyNodesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_nodes::VerifyNodes::orchestrate(&runtime_plugins, input).await
     }
 

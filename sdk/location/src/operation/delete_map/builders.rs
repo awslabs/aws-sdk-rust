@@ -97,6 +97,7 @@ impl DeleteMapFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_map::DeleteMap::orchestrate(&runtime_plugins, input).await
     }
 

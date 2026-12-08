@@ -86,6 +86,7 @@ impl ListAgentGoalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agent_goals::ListAgentGoals::orchestrate(&runtime_plugins, input).await
     }
 

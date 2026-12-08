@@ -86,6 +86,7 @@ impl RevokeApiKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_api_key::RevokeApiKey::orchestrate(&runtime_plugins, input).await
     }
 

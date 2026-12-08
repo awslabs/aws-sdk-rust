@@ -86,6 +86,7 @@ impl GetBackupPlanFromJSONFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_backup_plan_from_json::GetBackupPlanFromJSON::orchestrate(&runtime_plugins, input).await
     }
 

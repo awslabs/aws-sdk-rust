@@ -86,6 +86,7 @@ impl GetCapacityAssignmentConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_capacity_assignment_configuration::GetCapacityAssignmentConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

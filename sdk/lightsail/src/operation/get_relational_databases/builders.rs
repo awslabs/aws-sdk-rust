@@ -86,6 +86,7 @@ impl GetRelationalDatabasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_relational_databases::GetRelationalDatabases::orchestrate(&runtime_plugins, input).await
     }
 

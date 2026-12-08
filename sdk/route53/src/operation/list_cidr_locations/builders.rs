@@ -86,6 +86,7 @@ impl ListCidrLocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cidr_locations::ListCidrLocations::orchestrate(&runtime_plugins, input).await
     }
 

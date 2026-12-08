@@ -86,6 +86,7 @@ impl GetSessionsStatisticsAggregationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sessions_statistics_aggregation::GetSessionsStatisticsAggregation::orchestrate(&runtime_plugins, input).await
     }
 

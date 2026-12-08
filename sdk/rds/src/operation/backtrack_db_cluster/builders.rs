@@ -89,6 +89,7 @@ impl BacktrackDBClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::backtrack_db_cluster::BacktrackDBCluster::orchestrate(&runtime_plugins, input).await
     }
 

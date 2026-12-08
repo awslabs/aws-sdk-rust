@@ -77,6 +77,7 @@ impl SampleFluentBuilder {
             .map_err(::aws_smithy_runtime_api::client::result::SdkError::construction_failure)?;
         let runtime_plugins =
             crate::operation::sample::Sample::operation_runtime_plugins(self.handle.runtime_plugins.clone(), &self.handle.conf, self.config_override);
+
         crate::operation::sample::Sample::orchestrate(&runtime_plugins, input).await
     }
 

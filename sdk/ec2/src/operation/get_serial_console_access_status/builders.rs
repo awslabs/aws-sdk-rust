@@ -86,6 +86,7 @@ impl GetSerialConsoleAccessStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_serial_console_access_status::GetSerialConsoleAccessStatus::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListDirectQueryDataSourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_direct_query_data_sources::ListDirectQueryDataSources::orchestrate(&runtime_plugins, input).await
     }
 

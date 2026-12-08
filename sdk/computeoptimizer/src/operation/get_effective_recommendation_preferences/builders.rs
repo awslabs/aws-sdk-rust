@@ -90,6 +90,7 @@ impl GetEffectiveRecommendationPreferencesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_effective_recommendation_preferences::GetEffectiveRecommendationPreferences::orchestrate(&runtime_plugins, input).await
     }
 

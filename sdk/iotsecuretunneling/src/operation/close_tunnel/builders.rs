@@ -87,6 +87,7 @@ impl CloseTunnelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::close_tunnel::CloseTunnel::orchestrate(&runtime_plugins, input).await
     }
 

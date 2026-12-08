@@ -86,6 +86,7 @@ impl StartTestSetGenerationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_test_set_generation::StartTestSetGeneration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl PutScalingPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_scaling_policy::PutScalingPolicy::orchestrate(&runtime_plugins, input).await
     }
 

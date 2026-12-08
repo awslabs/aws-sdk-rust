@@ -86,6 +86,7 @@ impl UpdateOriginAccessControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_origin_access_control::UpdateOriginAccessControl::orchestrate(&runtime_plugins, input).await
     }
 

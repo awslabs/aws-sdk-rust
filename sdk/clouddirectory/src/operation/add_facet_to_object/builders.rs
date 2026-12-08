@@ -86,6 +86,7 @@ impl AddFacetToObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_facet_to_object::AddFacetToObject::orchestrate(&runtime_plugins, input).await
     }
 

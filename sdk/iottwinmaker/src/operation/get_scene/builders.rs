@@ -80,6 +80,7 @@ impl GetSceneFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_scene::GetScene::orchestrate(&runtime_plugins, input).await
     }
 

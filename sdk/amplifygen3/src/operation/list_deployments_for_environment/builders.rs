@@ -86,6 +86,7 @@ impl ListDeploymentsForEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_deployments_for_environment::ListDeploymentsForEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

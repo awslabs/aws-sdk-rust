@@ -86,6 +86,7 @@ impl DeleteFieldLevelEncryptionConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_field_level_encryption_config::DeleteFieldLevelEncryptionConfig::orchestrate(&runtime_plugins, input).await
     }
 

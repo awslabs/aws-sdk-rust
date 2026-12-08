@@ -86,6 +86,7 @@ impl SendDataIntegrationEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_data_integration_event::SendDataIntegrationEvent::orchestrate(&runtime_plugins, input).await
     }
 

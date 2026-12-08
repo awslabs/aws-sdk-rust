@@ -86,6 +86,7 @@ impl RefreshSchemasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::refresh_schemas::RefreshSchemas::orchestrate(&runtime_plugins, input).await
     }
 

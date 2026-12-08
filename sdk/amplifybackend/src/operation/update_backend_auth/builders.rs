@@ -86,6 +86,7 @@ impl UpdateBackendAuthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_backend_auth::UpdateBackendAuth::orchestrate(&runtime_plugins, input).await
     }
 

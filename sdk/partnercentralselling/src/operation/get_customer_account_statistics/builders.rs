@@ -86,6 +86,7 @@ impl GetCustomerAccountStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_customer_account_statistics::GetCustomerAccountStatistics::orchestrate(&runtime_plugins, input).await
     }
 

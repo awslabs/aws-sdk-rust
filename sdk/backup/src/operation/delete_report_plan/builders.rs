@@ -86,6 +86,7 @@ impl DeleteReportPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_report_plan::DeleteReportPlan::orchestrate(&runtime_plugins, input).await
     }
 

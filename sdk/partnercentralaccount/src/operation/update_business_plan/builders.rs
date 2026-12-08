@@ -86,6 +86,7 @@ impl UpdateBusinessPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_business_plan::UpdateBusinessPlan::orchestrate(&runtime_plugins, input).await
     }
 

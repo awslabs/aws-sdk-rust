@@ -86,6 +86,7 @@ impl ListEndpointGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_endpoint_groups::ListEndpointGroups::orchestrate(&runtime_plugins, input).await
     }
 

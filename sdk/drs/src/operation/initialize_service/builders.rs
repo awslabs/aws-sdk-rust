@@ -86,6 +86,7 @@ impl InitializeServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::initialize_service::InitializeService::orchestrate(&runtime_plugins, input).await
     }
 

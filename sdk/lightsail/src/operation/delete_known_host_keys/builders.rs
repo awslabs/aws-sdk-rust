@@ -88,6 +88,7 @@ impl DeleteKnownHostKeysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_known_host_keys::DeleteKnownHostKeys::orchestrate(&runtime_plugins, input).await
     }
 

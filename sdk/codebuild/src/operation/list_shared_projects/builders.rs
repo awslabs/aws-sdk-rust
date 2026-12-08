@@ -86,6 +86,7 @@ impl ListSharedProjectsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_shared_projects::ListSharedProjects::orchestrate(&runtime_plugins, input).await
     }
 

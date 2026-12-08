@@ -89,6 +89,7 @@ impl DescribeSpotInstanceRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_spot_instance_requests::DescribeSpotInstanceRequests::orchestrate(&runtime_plugins, input).await
     }
 

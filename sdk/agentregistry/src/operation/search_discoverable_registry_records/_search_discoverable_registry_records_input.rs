@@ -25,6 +25,7 @@ pub struct SearchDiscoverableRegistryRecordsInput {
     pub search_type: ::std::option::Option<crate::types::SearchType>,
     /// <p>The pagination token from a previous response. Use it to retrieve the next page of results, and send the same <code>searchQuery</code>, <code>registryIds</code>, <code>filters</code>, and <code>searchType</code> that you used for the first page. If any of them differ, the request fails with a <code>ValidationException</code>. A pagination token expires 15 minutes after the service returns the first page.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
+    filters_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl SearchDiscoverableRegistryRecordsInput {
     /// <p>The natural language query to search for matching registry records. If you specify an empty string, the operation returns the records that match the <code>filters</code>, most recently updated first, up to the result limit for the <code>searchType</code>.</p>
@@ -77,6 +78,22 @@ impl ::std::fmt::Debug for SearchDiscoverableRegistryRecordsInput {
     }
 }
 impl SearchDiscoverableRegistryRecordsInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`, unless `filters` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `filters` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `filters` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `filters`.
+    pub fn filters_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.filters_v2.0.as_ref(), self.filters.as_ref())
+    }
+}
+impl SearchDiscoverableRegistryRecordsInput {
     /// Creates a new builder-style object to manufacture [`SearchDiscoverableRegistryRecordsInput`](crate::operation::search_discoverable_registry_records::SearchDiscoverableRegistryRecordsInput).
     pub fn builder() -> crate::operation::search_discoverable_registry_records::builders::SearchDiscoverableRegistryRecordsInputBuilder {
         crate::operation::search_discoverable_registry_records::builders::SearchDiscoverableRegistryRecordsInputBuilder::default()
@@ -93,6 +110,7 @@ pub struct SearchDiscoverableRegistryRecordsInputBuilder {
     pub(crate) filters: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) search_type: ::std::option::Option<crate::types::SearchType>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
+    pub(crate) filters_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl SearchDiscoverableRegistryRecordsInputBuilder {
     /// <p>The natural language query to search for matching registry records. If you specify an empty string, the operation returns the records that match the <code>filters</code>, most recently updated first, up to the result limit for the <code>searchType</code>.</p>
@@ -216,6 +234,27 @@ impl SearchDiscoverableRegistryRecordsInputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `filters` or [`set_filters`](Self::set_filters).
+    /// When it is set, the built value's `filters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn filters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.filters_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`.
+    ///
+    /// Clearing it with `None` lets a value set with `filters` or [`set_filters`](Self::set_filters) take effect again.
+    pub fn set_filters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.filters_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`, if one was set.
+    pub fn get_filters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.filters_v2
+    }
     /// Consumes the builder and constructs a [`SearchDiscoverableRegistryRecordsInput`](crate::operation::search_discoverable_registry_records::SearchDiscoverableRegistryRecordsInput).
     pub fn build(
         self,
@@ -228,9 +267,10 @@ impl SearchDiscoverableRegistryRecordsInputBuilder {
                 search_query: self.search_query,
                 registry_ids: self.registry_ids,
                 max_results: self.max_results,
-                filters: self.filters,
+                filters: crate::document_v2_slot::public_value(self.filters_v2.as_ref(), self.filters),
                 search_type: self.search_type,
                 next_token: self.next_token,
+                filters_v2: crate::document_v2_slot::DocumentV2Slot(self.filters_v2),
             },
         )
     }

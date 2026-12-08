@@ -80,6 +80,7 @@ impl DisableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable::Disable::orchestrate(&runtime_plugins, input).await
     }
 

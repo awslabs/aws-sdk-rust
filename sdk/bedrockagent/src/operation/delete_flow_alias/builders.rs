@@ -86,6 +86,7 @@ impl DeleteFlowAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_flow_alias::DeleteFlowAlias::orchestrate(&runtime_plugins, input).await
     }
 

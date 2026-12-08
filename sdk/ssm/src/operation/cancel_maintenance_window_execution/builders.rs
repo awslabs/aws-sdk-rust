@@ -86,6 +86,7 @@ impl CancelMaintenanceWindowExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_maintenance_window_execution::CancelMaintenanceWindowExecution::orchestrate(&runtime_plugins, input).await
     }
 

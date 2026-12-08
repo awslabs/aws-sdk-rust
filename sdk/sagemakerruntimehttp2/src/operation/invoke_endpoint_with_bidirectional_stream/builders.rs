@@ -96,6 +96,7 @@ impl InvokeEndpointWithBidirectionalStreamFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::invoke_endpoint_with_bidirectional_stream::InvokeEndpointWithBidirectionalStream::orchestrate(&runtime_plugins, input).await
     }
 

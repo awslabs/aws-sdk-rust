@@ -92,6 +92,7 @@ impl DescribeCapacityReservationTopologyFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_capacity_reservation_topology::DescribeCapacityReservationTopology::orchestrate(&runtime_plugins, input).await
     }
 

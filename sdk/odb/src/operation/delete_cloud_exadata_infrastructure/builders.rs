@@ -86,6 +86,7 @@ impl DeleteCloudExadataInfrastructureFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cloud_exadata_infrastructure::DeleteCloudExadataInfrastructure::orchestrate(&runtime_plugins, input).await
     }
 

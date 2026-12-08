@@ -103,6 +103,7 @@ impl CreateDeliveryStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_delivery_stream::CreateDeliveryStream::orchestrate(&runtime_plugins, input).await
     }
 

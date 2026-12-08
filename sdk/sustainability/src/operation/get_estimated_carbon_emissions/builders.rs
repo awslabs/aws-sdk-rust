@@ -86,6 +86,7 @@ impl GetEstimatedCarbonEmissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_estimated_carbon_emissions::GetEstimatedCarbonEmissions::orchestrate(&runtime_plugins, input).await
     }
 

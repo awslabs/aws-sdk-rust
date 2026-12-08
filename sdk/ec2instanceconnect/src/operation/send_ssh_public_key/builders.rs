@@ -86,6 +86,7 @@ impl SendSSHPublicKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_ssh_public_key::SendSSHPublicKey::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl GetMediaPipelineKinesisVideoStreamPoolFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_media_pipeline_kinesis_video_stream_pool::GetMediaPipelineKinesisVideoStreamPool::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -90,6 +90,7 @@ impl SendBounceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_bounce::SendBounce::orchestrate(&runtime_plugins, input).await
     }
 

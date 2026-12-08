@@ -87,6 +87,7 @@ impl AssociateBotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_bot::AssociateBot::orchestrate(&runtime_plugins, input).await
     }
 

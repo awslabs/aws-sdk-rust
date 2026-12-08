@@ -86,6 +86,7 @@ impl CancelSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_session::CancelSession::orchestrate(&runtime_plugins, input).await
     }
 

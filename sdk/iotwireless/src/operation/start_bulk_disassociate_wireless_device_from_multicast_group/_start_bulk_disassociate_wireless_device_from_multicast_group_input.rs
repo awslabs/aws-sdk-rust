@@ -100,11 +100,14 @@ impl StartBulkDisassociateWirelessDeviceFromMulticastGroupInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::start_bulk_disassociate_wireless_device_from_multicast_group::StartBulkDisassociateWirelessDeviceFromMulticastGroupInput {
-                id: self.id
+                id:
+                    self.id
                 ,
-                query_string: self.query_string
+                query_string:
+                    self.query_string
                 ,
-                tags: self.tags
+                tags:
+                    self.tags
                 ,
             }
         )

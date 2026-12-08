@@ -86,6 +86,7 @@ impl StopRxNormInferenceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_rx_norm_inference_job::StopRxNormInferenceJob::orchestrate(&runtime_plugins, input).await
     }
 

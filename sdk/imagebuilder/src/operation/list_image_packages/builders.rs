@@ -86,6 +86,7 @@ impl ListImagePackagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_image_packages::ListImagePackages::orchestrate(&runtime_plugins, input).await
     }
 

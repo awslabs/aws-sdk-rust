@@ -86,6 +86,7 @@ impl DescribeNatGatewaysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_nat_gateways::DescribeNatGateways::orchestrate(&runtime_plugins, input).await
     }
 

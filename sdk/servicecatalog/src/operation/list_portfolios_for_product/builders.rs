@@ -86,6 +86,7 @@ impl ListPortfoliosForProductFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_portfolios_for_product::ListPortfoliosForProduct::orchestrate(&runtime_plugins, input).await
     }
 

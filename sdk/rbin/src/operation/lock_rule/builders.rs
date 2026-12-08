@@ -82,6 +82,7 @@ impl LockRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::lock_rule::LockRule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteFlowLogsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_flow_logs::DeleteFlowLogs::orchestrate(&runtime_plugins, input).await
     }
 

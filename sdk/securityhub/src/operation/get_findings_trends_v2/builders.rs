@@ -86,6 +86,7 @@ impl GetFindingsTrendsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_findings_trends_v2::GetFindingsTrendsV2::orchestrate(&runtime_plugins, input).await
     }
 

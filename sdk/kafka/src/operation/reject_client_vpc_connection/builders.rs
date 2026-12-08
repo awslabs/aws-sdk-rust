@@ -86,6 +86,7 @@ impl RejectClientVpcConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_client_vpc_connection::RejectClientVpcConnection::orchestrate(&runtime_plugins, input).await
     }
 

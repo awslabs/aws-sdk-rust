@@ -86,6 +86,7 @@ impl UpdateGlobalSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_global_settings::UpdateGlobalSettings::orchestrate(&runtime_plugins, input).await
     }
 

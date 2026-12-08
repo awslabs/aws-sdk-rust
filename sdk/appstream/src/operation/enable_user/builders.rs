@@ -86,6 +86,7 @@ impl EnableUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_user::EnableUser::orchestrate(&runtime_plugins, input).await
     }
 

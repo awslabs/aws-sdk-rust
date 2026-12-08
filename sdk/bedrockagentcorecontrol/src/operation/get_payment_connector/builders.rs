@@ -86,6 +86,7 @@ impl GetPaymentConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_payment_connector::GetPaymentConnector::orchestrate(&runtime_plugins, input).await
     }
 

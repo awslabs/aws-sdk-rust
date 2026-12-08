@@ -86,6 +86,7 @@ impl ListWirelessDevicesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_wireless_devices::ListWirelessDevices::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl DeleteProxySessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_proxy_session::DeleteProxySession::orchestrate(&runtime_plugins, input).await
     }
 

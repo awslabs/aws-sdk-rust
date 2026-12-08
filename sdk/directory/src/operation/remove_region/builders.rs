@@ -86,6 +86,7 @@ impl RemoveRegionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_region::RemoveRegion::orchestrate(&runtime_plugins, input).await
     }
 

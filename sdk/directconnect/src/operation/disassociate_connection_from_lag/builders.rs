@@ -87,6 +87,7 @@ impl DisassociateConnectionFromLagFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_connection_from_lag::DisassociateConnectionFromLag::orchestrate(&runtime_plugins, input).await
     }
 

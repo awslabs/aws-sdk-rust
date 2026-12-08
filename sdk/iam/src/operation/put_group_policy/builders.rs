@@ -90,6 +90,7 @@ impl PutGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_group_policy::PutGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

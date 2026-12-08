@@ -86,6 +86,7 @@ impl DeleteAppMonitorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_app_monitor::DeleteAppMonitor::orchestrate(&runtime_plugins, input).await
     }
 

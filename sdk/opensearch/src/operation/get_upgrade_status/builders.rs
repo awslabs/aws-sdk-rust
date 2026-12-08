@@ -86,6 +86,7 @@ impl GetUpgradeStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_upgrade_status::GetUpgradeStatus::orchestrate(&runtime_plugins, input).await
     }
 

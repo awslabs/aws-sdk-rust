@@ -87,6 +87,7 @@ impl ListJobsByPipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_jobs_by_pipeline::ListJobsByPipeline::orchestrate(&runtime_plugins, input).await
     }
 

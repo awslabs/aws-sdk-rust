@@ -185,32 +185,38 @@ impl StartRevenueAttributionAllocationsTaskOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::start_revenue_attribution_allocations_task::StartRevenueAttributionAllocationsTaskOutput {
-                task_id: self.task_id
+                task_id:
+                    self.task_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("task_id", "task_id was not specified but it is required when building StartRevenueAttributionAllocationsTaskOutput")
                     )?
                 ,
-                status: self.status
+                status:
+                    self.status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("status", "status was not specified but it is required when building StartRevenueAttributionAllocationsTaskOutput")
                     )?
                 ,
-                catalog: self.catalog
+                catalog:
+                    self.catalog
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("catalog", "catalog was not specified but it is required when building StartRevenueAttributionAllocationsTaskOutput")
                     )?
                 ,
-                revenue_attribution_arn: self.revenue_attribution_arn
+                revenue_attribution_arn:
+                    self.revenue_attribution_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("revenue_attribution_arn", "revenue_attribution_arn was not specified but it is required when building StartRevenueAttributionAllocationsTaskOutput")
                     )?
                 ,
-                started_at: self.started_at
+                started_at:
+                    self.started_at
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("started_at", "started_at was not specified but it is required when building StartRevenueAttributionAllocationsTaskOutput")
                     )?
                 ,
-                total_revenue_attribution_allocation_records: self.total_revenue_attribution_allocation_records
+                total_revenue_attribution_allocation_records:
+                    self.total_revenue_attribution_allocation_records
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("total_revenue_attribution_allocation_records", "total_revenue_attribution_allocation_records was not specified but it is required when building StartRevenueAttributionAllocationsTaskOutput")
                     )?

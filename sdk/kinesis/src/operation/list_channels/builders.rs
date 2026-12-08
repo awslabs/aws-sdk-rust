@@ -88,6 +88,7 @@ impl ListChannelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_channels::ListChannels::orchestrate(&runtime_plugins, input).await
     }
 

@@ -234,15 +234,20 @@ impl DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInputBuilder
     pub fn build(self) -> ::std::result::Result<crate::operation::describe_local_gateway_route_table_virtual_interface_group_associations::DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInput, ::aws_smithy_types::error::operation::BuildError>{
         ::std::result::Result::Ok(
             crate::operation::describe_local_gateway_route_table_virtual_interface_group_associations::DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsInput {
-                local_gateway_route_table_virtual_interface_group_association_ids: self.local_gateway_route_table_virtual_interface_group_association_ids
+                local_gateway_route_table_virtual_interface_group_association_ids:
+                    self.local_gateway_route_table_virtual_interface_group_association_ids
                 ,
-                filters: self.filters
+                filters:
+                    self.filters
                 ,
-                max_results: self.max_results
+                max_results:
+                    self.max_results
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                dry_run: self.dry_run
+                dry_run:
+                    self.dry_run
                 ,
             }
         )

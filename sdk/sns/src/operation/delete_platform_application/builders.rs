@@ -86,6 +86,7 @@ impl DeletePlatformApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_platform_application::DeletePlatformApplication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ModifyInstanceMetadataDefaultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_instance_metadata_defaults::ModifyInstanceMetadataDefaults::orchestrate(&runtime_plugins, input).await
     }
 

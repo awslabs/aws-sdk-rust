@@ -87,6 +87,7 @@ impl GetComplianceSummaryByResourceTypeFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_compliance_summary_by_resource_type::GetComplianceSummaryByResourceType::orchestrate(&runtime_plugins, input).await
     }
 

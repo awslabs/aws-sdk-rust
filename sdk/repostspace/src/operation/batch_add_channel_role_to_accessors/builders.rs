@@ -86,6 +86,7 @@ impl BatchAddChannelRoleToAccessorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_add_channel_role_to_accessors::BatchAddChannelRoleToAccessors::orchestrate(&runtime_plugins, input).await
     }
 

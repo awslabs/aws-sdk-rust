@@ -86,6 +86,7 @@ impl CreateControlGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_control_group::CreateControlGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteEncoderConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_encoder_configuration::DeleteEncoderConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl BatchAssociateProjectAssetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_associate_project_assets::BatchAssociateProjectAssets::orchestrate(&runtime_plugins, input).await
     }
 

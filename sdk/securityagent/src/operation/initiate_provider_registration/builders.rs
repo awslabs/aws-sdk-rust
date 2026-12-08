@@ -86,6 +86,7 @@ impl InitiateProviderRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::initiate_provider_registration::InitiateProviderRegistration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -101,6 +101,7 @@ impl DescribeFleetUtilizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_fleet_utilization::DescribeFleetUtilization::orchestrate(&runtime_plugins, input).await
     }
 

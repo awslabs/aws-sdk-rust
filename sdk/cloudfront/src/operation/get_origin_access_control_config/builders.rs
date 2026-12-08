@@ -86,6 +86,7 @@ impl GetOriginAccessControlConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_origin_access_control_config::GetOriginAccessControlConfig::orchestrate(&runtime_plugins, input).await
     }
 

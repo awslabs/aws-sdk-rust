@@ -86,6 +86,7 @@ impl RestoreAutonomousDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_autonomous_database::RestoreAutonomousDatabase::orchestrate(&runtime_plugins, input).await
     }
 

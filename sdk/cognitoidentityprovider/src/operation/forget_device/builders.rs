@@ -89,6 +89,7 @@ impl ForgetDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::forget_device::ForgetDevice::orchestrate(&runtime_plugins, input).await
     }
 

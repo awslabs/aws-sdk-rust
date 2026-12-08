@@ -89,6 +89,7 @@ impl DescribeReplicationConfigurationTemplatesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_replication_configuration_templates::DescribeReplicationConfigurationTemplates::orchestrate(
             &runtime_plugins,
             input,

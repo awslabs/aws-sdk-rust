@@ -10,6 +10,7 @@ pub struct RerankDocument {
     pub text_document: ::std::option::Option<crate::types::RerankTextDocument>,
     /// <p>Contains a JSON document to rerank.</p>
     pub json_document: ::std::option::Option<::aws_smithy_types::Document>,
+    json_document_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl RerankDocument {
     /// <p>The type of document to rerank.</p>
@@ -35,6 +36,22 @@ impl ::std::fmt::Debug for RerankDocument {
     }
 }
 impl RerankDocument {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `json_document`, unless `json_document` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `json_document` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `json_document` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `json_document`.
+    pub fn json_document_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.json_document_v2.0.as_ref(), self.json_document.as_ref())
+    }
+}
+impl RerankDocument {
     /// Creates a new builder-style object to manufacture [`RerankDocument`](crate::types::RerankDocument).
     pub fn builder() -> crate::types::builders::RerankDocumentBuilder {
         crate::types::builders::RerankDocumentBuilder::default()
@@ -48,6 +65,7 @@ pub struct RerankDocumentBuilder {
     pub(crate) r#type: ::std::option::Option<crate::types::RerankDocumentType>,
     pub(crate) text_document: ::std::option::Option<crate::types::RerankTextDocument>,
     pub(crate) json_document: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) json_document_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl RerankDocumentBuilder {
     /// <p>The type of document to rerank.</p>
@@ -93,6 +111,27 @@ impl RerankDocumentBuilder {
     pub fn get_json_document(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.json_document
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `json_document`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `json_document` or [`set_json_document`](Self::set_json_document).
+    /// When it is set, the built value's `json_document` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn json_document_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.json_document_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `json_document`.
+    ///
+    /// Clearing it with `None` lets a value set with `json_document` or [`set_json_document`](Self::set_json_document) take effect again.
+    pub fn set_json_document_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.json_document_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `json_document`, if one was set.
+    pub fn get_json_document_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.json_document_v2
+    }
     /// Consumes the builder and constructs a [`RerankDocument`](crate::types::RerankDocument).
     /// This method will fail if any of the following fields are not set:
     /// - [`r#type`](crate::types::builders::RerankDocumentBuilder::type)
@@ -105,7 +144,8 @@ impl RerankDocumentBuilder {
                 )
             })?,
             text_document: self.text_document,
-            json_document: self.json_document,
+            json_document: crate::document_v2_slot::public_value(self.json_document_v2.as_ref(), self.json_document),
+            json_document_v2: crate::document_v2_slot::DocumentV2Slot(self.json_document_v2),
         })
     }
 }

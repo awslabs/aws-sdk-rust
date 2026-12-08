@@ -86,6 +86,7 @@ impl BatchGetThreatModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_threat_models::BatchGetThreatModels::orchestrate(&runtime_plugins, input).await
     }
 

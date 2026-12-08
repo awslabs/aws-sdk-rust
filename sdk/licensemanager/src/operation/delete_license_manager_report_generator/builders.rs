@@ -88,6 +88,7 @@ impl DeleteLicenseManagerReportGeneratorFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_license_manager_report_generator::DeleteLicenseManagerReportGenerator::orchestrate(&runtime_plugins, input).await
     }
 

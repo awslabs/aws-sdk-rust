@@ -80,6 +80,7 @@ impl GetTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_token::GetToken::orchestrate(&runtime_plugins, input).await
     }
 

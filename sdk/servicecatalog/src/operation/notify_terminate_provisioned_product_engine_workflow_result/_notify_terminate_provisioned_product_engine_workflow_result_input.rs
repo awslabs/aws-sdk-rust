@@ -137,15 +137,20 @@ impl NotifyTerminateProvisionedProductEngineWorkflowResultInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::notify_terminate_provisioned_product_engine_workflow_result::NotifyTerminateProvisionedProductEngineWorkflowResultInput {
-                workflow_token: self.workflow_token
+                workflow_token:
+                    self.workflow_token
                 ,
-                record_id: self.record_id
+                record_id:
+                    self.record_id
                 ,
-                status: self.status
+                status:
+                    self.status
                 ,
-                failure_reason: self.failure_reason
+                failure_reason:
+                    self.failure_reason
                 ,
-                idempotency_token: self.idempotency_token
+                idempotency_token:
+                    self.idempotency_token
                 ,
             }
         )

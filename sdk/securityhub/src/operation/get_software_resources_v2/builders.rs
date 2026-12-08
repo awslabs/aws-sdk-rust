@@ -89,6 +89,7 @@ impl GetSoftwareResourcesV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_software_resources_v2::GetSoftwareResourcesV2::orchestrate(&runtime_plugins, input).await
     }
 

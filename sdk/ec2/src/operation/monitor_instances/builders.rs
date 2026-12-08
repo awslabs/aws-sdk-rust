@@ -87,6 +87,7 @@ impl MonitorInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::monitor_instances::MonitorInstances::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetSubscriptionHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_subscription_history::GetSubscriptionHistory::orchestrate(&runtime_plugins, input).await
     }
 

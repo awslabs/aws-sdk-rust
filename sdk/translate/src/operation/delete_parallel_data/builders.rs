@@ -86,6 +86,7 @@ impl DeleteParallelDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_parallel_data::DeleteParallelData::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DescribeStackDriftDetectionStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stack_drift_detection_status::DescribeStackDriftDetectionStatus::orchestrate(&runtime_plugins, input).await
     }
 

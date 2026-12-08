@@ -104,6 +104,7 @@ impl RegisterSlackWorkspaceForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::register_slack_workspace_for_organization::RegisterSlackWorkspaceForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

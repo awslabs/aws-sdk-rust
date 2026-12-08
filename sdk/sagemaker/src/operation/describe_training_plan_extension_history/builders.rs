@@ -89,6 +89,7 @@ impl DescribeTrainingPlanExtensionHistoryFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_training_plan_extension_history::DescribeTrainingPlanExtensionHistory::orchestrate(&runtime_plugins, input).await
     }
 

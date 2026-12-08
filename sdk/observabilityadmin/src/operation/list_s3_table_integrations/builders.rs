@@ -86,6 +86,7 @@ impl ListS3TableIntegrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_s3_table_integrations::ListS3TableIntegrations::orchestrate(&runtime_plugins, input).await
     }
 

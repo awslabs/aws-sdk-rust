@@ -89,6 +89,7 @@ impl GetVaultNotificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vault_notifications::GetVaultNotifications::orchestrate(&runtime_plugins, input).await
     }
 

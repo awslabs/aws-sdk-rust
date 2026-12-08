@@ -86,6 +86,7 @@ impl SearchActionConnectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_action_connectors::SearchActionConnectors::orchestrate(&runtime_plugins, input).await
     }
 

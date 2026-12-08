@@ -86,6 +86,7 @@ impl RemoveInferenceGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_inference_gateway::RemoveInferenceGateway::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ListGroupPoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_group_policies::ListGroupPolicies::orchestrate(&runtime_plugins, input).await
     }
 

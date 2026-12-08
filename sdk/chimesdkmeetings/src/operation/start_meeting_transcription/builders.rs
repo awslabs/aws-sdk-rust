@@ -89,6 +89,7 @@ impl StartMeetingTranscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_meeting_transcription::StartMeetingTranscription::orchestrate(&runtime_plugins, input).await
     }
 

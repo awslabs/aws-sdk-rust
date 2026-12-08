@@ -89,6 +89,7 @@ impl ListAssessmentFrameworkShareRequestsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_assessment_framework_share_requests::ListAssessmentFrameworkShareRequests::orchestrate(&runtime_plugins, input).await
     }
 

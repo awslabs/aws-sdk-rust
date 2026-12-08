@@ -86,6 +86,7 @@ impl ListBotReplicasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bot_replicas::ListBotReplicas::orchestrate(&runtime_plugins, input).await
     }
 

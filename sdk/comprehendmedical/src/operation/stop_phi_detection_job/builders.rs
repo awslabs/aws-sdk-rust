@@ -86,6 +86,7 @@ impl StopPHIDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_phi_detection_job::StopPHIDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

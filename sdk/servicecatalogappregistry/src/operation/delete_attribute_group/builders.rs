@@ -86,6 +86,7 @@ impl DeleteAttributeGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_attribute_group::DeleteAttributeGroup::orchestrate(&runtime_plugins, input).await
     }
 

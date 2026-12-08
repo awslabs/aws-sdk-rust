@@ -86,6 +86,7 @@ impl LogoutUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::logout_user::LogoutUser::orchestrate(&runtime_plugins, input).await
     }
 

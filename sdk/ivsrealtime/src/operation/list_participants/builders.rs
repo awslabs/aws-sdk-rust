@@ -86,6 +86,7 @@ impl ListParticipantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_participants::ListParticipants::orchestrate(&runtime_plugins, input).await
     }
 

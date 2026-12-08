@@ -86,6 +86,7 @@ impl ListMultiplexProgramsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_multiplex_programs::ListMultiplexPrograms::orchestrate(&runtime_plugins, input).await
     }
 

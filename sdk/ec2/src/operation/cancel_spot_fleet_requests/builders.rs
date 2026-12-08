@@ -97,6 +97,7 @@ impl CancelSpotFleetRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_spot_fleet_requests::CancelSpotFleetRequests::orchestrate(&runtime_plugins, input).await
     }
 

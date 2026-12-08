@@ -86,6 +86,7 @@ impl DeleteOnlineEvaluationConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_online_evaluation_config::DeleteOnlineEvaluationConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchGetAgenticContextMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_agentic_context_metadata::BatchGetAgenticContextMetadata::orchestrate(&runtime_plugins, input).await
     }
 

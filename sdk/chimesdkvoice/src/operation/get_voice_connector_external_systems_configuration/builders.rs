@@ -89,6 +89,7 @@ impl GetVoiceConnectorExternalSystemsConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_voice_connector_external_systems_configuration::GetVoiceConnectorExternalSystemsConfiguration::orchestrate(
             &runtime_plugins,
             input,

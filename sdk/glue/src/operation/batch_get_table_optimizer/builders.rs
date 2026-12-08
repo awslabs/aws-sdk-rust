@@ -86,6 +86,7 @@ impl BatchGetTableOptimizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_table_optimizer::BatchGetTableOptimizer::orchestrate(&runtime_plugins, input).await
     }
 

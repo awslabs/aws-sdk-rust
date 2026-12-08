@@ -86,6 +86,7 @@ impl ListServiceVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_service_versions::ListServiceVersions::orchestrate(&runtime_plugins, input).await
     }
 

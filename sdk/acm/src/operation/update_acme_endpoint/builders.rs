@@ -86,6 +86,7 @@ impl UpdateAcmeEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_acme_endpoint::UpdateAcmeEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

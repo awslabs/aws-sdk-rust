@@ -86,6 +86,7 @@ impl DeleteMedicalScribeJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_medical_scribe_job::DeleteMedicalScribeJob::orchestrate(&runtime_plugins, input).await
     }
 

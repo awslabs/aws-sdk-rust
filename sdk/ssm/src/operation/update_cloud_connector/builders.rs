@@ -86,6 +86,7 @@ impl UpdateCloudConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cloud_connector::UpdateCloudConnector::orchestrate(&runtime_plugins, input).await
     }
 

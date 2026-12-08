@@ -86,6 +86,7 @@ impl OptOutSpeakerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::opt_out_speaker::OptOutSpeaker::orchestrate(&runtime_plugins, input).await
     }
 

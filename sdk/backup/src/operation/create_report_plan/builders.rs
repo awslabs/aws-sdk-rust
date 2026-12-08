@@ -87,6 +87,7 @@ impl CreateReportPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_report_plan::CreateReportPlan::orchestrate(&runtime_plugins, input).await
     }
 

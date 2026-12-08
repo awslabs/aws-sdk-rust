@@ -86,6 +86,7 @@ impl BatchRevokePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_revoke_permissions::BatchRevokePermissions::orchestrate(&runtime_plugins, input).await
     }
 

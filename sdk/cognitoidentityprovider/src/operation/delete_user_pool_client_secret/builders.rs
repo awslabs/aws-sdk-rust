@@ -86,6 +86,7 @@ impl DeleteUserPoolClientSecretFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_user_pool_client_secret::DeleteUserPoolClientSecret::orchestrate(&runtime_plugins, input).await
     }
 

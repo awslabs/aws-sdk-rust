@@ -87,6 +87,7 @@ impl RebootInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_instance::RebootInstance::orchestrate(&runtime_plugins, input).await
     }
 

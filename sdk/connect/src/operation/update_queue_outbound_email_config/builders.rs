@@ -86,6 +86,7 @@ impl UpdateQueueOutboundEmailConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_queue_outbound_email_config::UpdateQueueOutboundEmailConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetServiceSyncBlockerSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_service_sync_blocker_summary::GetServiceSyncBlockerSummary::orchestrate(&runtime_plugins, input).await
     }
 

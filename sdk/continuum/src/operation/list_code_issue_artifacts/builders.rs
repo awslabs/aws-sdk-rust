@@ -86,6 +86,7 @@ impl ListCodeIssueArtifactsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_code_issue_artifacts::ListCodeIssueArtifacts::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchDeleteReadSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_read_set::BatchDeleteReadSet::orchestrate(&runtime_plugins, input).await
     }
 

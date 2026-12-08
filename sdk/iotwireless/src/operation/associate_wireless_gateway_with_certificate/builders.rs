@@ -89,6 +89,7 @@ impl AssociateWirelessGatewayWithCertificateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::associate_wireless_gateway_with_certificate::AssociateWirelessGatewayWithCertificate::orchestrate(&runtime_plugins, input)
             .await
     }

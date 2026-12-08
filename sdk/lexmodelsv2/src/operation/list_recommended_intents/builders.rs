@@ -86,6 +86,7 @@ impl ListRecommendedIntentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recommended_intents::ListRecommendedIntents::orchestrate(&runtime_plugins, input).await
     }
 

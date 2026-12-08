@@ -86,6 +86,7 @@ impl GetTransitGatewayRegistrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_transit_gateway_registrations::GetTransitGatewayRegistrations::orchestrate(&runtime_plugins, input).await
     }
 

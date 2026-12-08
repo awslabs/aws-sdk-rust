@@ -86,6 +86,7 @@ impl ListImagesInRecycleBinFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_images_in_recycle_bin::ListImagesInRecycleBin::orchestrate(&runtime_plugins, input).await
     }
 

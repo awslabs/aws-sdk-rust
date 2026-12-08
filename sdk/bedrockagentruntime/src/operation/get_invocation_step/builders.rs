@@ -86,6 +86,7 @@ impl GetInvocationStepFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_invocation_step::GetInvocationStep::orchestrate(&runtime_plugins, input).await
     }
 

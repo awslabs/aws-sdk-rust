@@ -86,6 +86,7 @@ impl RegisterWorkspaceDirectoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_workspace_directory::RegisterWorkspaceDirectory::orchestrate(&runtime_plugins, input).await
     }
 

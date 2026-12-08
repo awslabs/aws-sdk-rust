@@ -86,6 +86,7 @@ impl GetBackendFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_backend::GetBackend::orchestrate(&runtime_plugins, input).await
     }
 

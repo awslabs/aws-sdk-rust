@@ -86,6 +86,7 @@ impl PrepareQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::prepare_query::PrepareQuery::orchestrate(&runtime_plugins, input).await
     }
 

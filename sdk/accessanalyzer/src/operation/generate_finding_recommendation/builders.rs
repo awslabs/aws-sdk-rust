@@ -86,6 +86,7 @@ impl GenerateFindingRecommendationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_finding_recommendation::GenerateFindingRecommendation::orchestrate(&runtime_plugins, input).await
     }
 

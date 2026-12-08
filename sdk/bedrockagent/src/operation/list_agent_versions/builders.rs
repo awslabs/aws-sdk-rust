@@ -86,6 +86,7 @@ impl ListAgentVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agent_versions::ListAgentVersions::orchestrate(&runtime_plugins, input).await
     }
 

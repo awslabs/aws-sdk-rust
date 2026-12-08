@@ -86,6 +86,7 @@ impl ListKnowledgeBaseDocumentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_knowledge_base_documents::ListKnowledgeBaseDocuments::orchestrate(&runtime_plugins, input).await
     }
 

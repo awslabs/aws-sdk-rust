@@ -88,6 +88,7 @@ impl ExitStandbyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::exit_standby::ExitStandby::orchestrate(&runtime_plugins, input).await
     }
 

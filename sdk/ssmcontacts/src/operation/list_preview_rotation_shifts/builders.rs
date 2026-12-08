@@ -88,6 +88,7 @@ impl ListPreviewRotationShiftsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_preview_rotation_shifts::ListPreviewRotationShifts::orchestrate(&runtime_plugins, input).await
     }
 

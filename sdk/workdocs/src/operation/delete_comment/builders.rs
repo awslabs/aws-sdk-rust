@@ -86,6 +86,7 @@ impl DeleteCommentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_comment::DeleteComment::orchestrate(&runtime_plugins, input).await
     }
 

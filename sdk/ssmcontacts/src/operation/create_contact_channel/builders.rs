@@ -86,6 +86,7 @@ impl CreateContactChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_contact_channel::CreateContactChannel::orchestrate(&runtime_plugins, input).await
     }
 

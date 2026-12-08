@@ -86,6 +86,7 @@ impl ListIngestionStreamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ingestion_streams::ListIngestionStreams::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl AdminRemoveUserFromGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_remove_user_from_group::AdminRemoveUserFromGroup::orchestrate(&runtime_plugins, input).await
     }
 

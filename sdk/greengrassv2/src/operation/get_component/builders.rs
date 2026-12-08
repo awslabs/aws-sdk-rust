@@ -86,6 +86,7 @@ impl GetComponentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_component::GetComponent::orchestrate(&runtime_plugins, input).await
     }
 

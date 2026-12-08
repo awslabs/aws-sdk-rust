@@ -88,6 +88,7 @@ impl NotifyWhenUploadedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::notify_when_uploaded::NotifyWhenUploaded::orchestrate(&runtime_plugins, input).await
     }
 

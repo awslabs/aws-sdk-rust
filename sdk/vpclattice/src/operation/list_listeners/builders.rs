@@ -86,6 +86,7 @@ impl ListListenersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_listeners::ListListeners::orchestrate(&runtime_plugins, input).await
     }
 

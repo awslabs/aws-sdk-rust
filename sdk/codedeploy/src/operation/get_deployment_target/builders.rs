@@ -86,6 +86,7 @@ impl GetDeploymentTargetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_deployment_target::GetDeploymentTarget::orchestrate(&runtime_plugins, input).await
     }
 

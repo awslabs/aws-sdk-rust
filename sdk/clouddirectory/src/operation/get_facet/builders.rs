@@ -80,6 +80,7 @@ impl GetFacetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_facet::GetFacet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl DescribeDefaultEncryptionConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_default_encryption_configuration::DescribeDefaultEncryptionConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

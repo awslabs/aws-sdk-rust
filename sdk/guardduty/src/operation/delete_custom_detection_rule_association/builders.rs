@@ -89,6 +89,7 @@ impl DeleteCustomDetectionRuleAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_custom_detection_rule_association::DeleteCustomDetectionRuleAssociation::orchestrate(&runtime_plugins, input).await
     }
 

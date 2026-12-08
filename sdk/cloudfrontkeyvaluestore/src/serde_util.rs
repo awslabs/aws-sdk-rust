@@ -82,15 +82,3 @@ pub(crate) fn update_keys_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn list_keys_response_list_item_correct_errors(
-    mut builder: crate::types::builders::ListKeysResponseListItemBuilder,
-) -> crate::types::builders::ListKeysResponseListItemBuilder {
-    if builder.key.is_none() {
-        builder.key = Some(Default::default())
-    }
-    if builder.value.is_none() {
-        builder.value = Some(Default::default())
-    }
-    builder
-}

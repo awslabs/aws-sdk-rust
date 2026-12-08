@@ -89,6 +89,7 @@ impl RestoreAddressToClassicFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_address_to_classic::RestoreAddressToClassic::orchestrate(&runtime_plugins, input).await
     }
 

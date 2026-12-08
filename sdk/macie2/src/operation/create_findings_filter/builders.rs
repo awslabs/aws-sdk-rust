@@ -86,6 +86,7 @@ impl CreateFindingsFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_findings_filter::CreateFindingsFilter::orchestrate(&runtime_plugins, input).await
     }
 

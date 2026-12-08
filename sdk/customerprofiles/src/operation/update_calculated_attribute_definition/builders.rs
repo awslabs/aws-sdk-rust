@@ -87,6 +87,7 @@ impl UpdateCalculatedAttributeDefinitionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_calculated_attribute_definition::UpdateCalculatedAttributeDefinition::orchestrate(&runtime_plugins, input).await
     }
 

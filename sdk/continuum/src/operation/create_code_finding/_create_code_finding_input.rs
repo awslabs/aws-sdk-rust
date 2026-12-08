@@ -2,7 +2,7 @@
 
 /// Specifies the environment and the finding document to ingest.
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct CreateCodeFindingInput {
     /// The environment to ingest the finding into.
     pub environment_id: ::std::option::Option<::std::string::String>,
@@ -10,6 +10,7 @@ pub struct CreateCodeFindingInput {
     pub ocsf_document: ::std::option::Option<::aws_smithy_types::Document>,
     /// Caller-provided idempotency token. A retry with the same token and an identical finding document replays the original result; the same token with different content is rejected.
     pub client_token: ::std::option::Option<::std::string::String>,
+    ocsf_document_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CreateCodeFindingInput {
     /// The environment to ingest the finding into.
@@ -25,6 +26,31 @@ impl CreateCodeFindingInput {
         self.client_token.as_deref()
     }
 }
+impl ::std::fmt::Debug for CreateCodeFindingInput {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("CreateCodeFindingInput");
+        formatter.field("environment_id", &self.environment_id);
+        formatter.field("ocsf_document", &self.ocsf_document);
+        formatter.field("client_token", &self.client_token);
+        formatter.finish()
+    }
+}
+impl CreateCodeFindingInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `ocsf_document`, unless `ocsf_document` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `ocsf_document` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `ocsf_document` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `ocsf_document`.
+    pub fn ocsf_document_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.ocsf_document_v2.0.as_ref(), self.ocsf_document.as_ref())
+    }
+}
 impl CreateCodeFindingInput {
     /// Creates a new builder-style object to manufacture [`CreateCodeFindingInput`](crate::operation::create_code_finding::CreateCodeFindingInput).
     pub fn builder() -> crate::operation::create_code_finding::builders::CreateCodeFindingInputBuilder {
@@ -33,12 +59,13 @@ impl CreateCodeFindingInput {
 }
 
 /// A builder for [`CreateCodeFindingInput`](crate::operation::create_code_finding::CreateCodeFindingInput).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct CreateCodeFindingInputBuilder {
     pub(crate) environment_id: ::std::option::Option<::std::string::String>,
     pub(crate) ocsf_document: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
+    pub(crate) ocsf_document_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CreateCodeFindingInputBuilder {
     /// The environment to ingest the finding into.
@@ -85,14 +112,47 @@ impl CreateCodeFindingInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `ocsf_document`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `ocsf_document` or [`set_ocsf_document`](Self::set_ocsf_document).
+    /// When it is set, the built value's `ocsf_document` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn ocsf_document_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.ocsf_document_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `ocsf_document`.
+    ///
+    /// Clearing it with `None` lets a value set with `ocsf_document` or [`set_ocsf_document`](Self::set_ocsf_document) take effect again.
+    pub fn set_ocsf_document_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.ocsf_document_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `ocsf_document`, if one was set.
+    pub fn get_ocsf_document_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.ocsf_document_v2
+    }
     /// Consumes the builder and constructs a [`CreateCodeFindingInput`](crate::operation::create_code_finding::CreateCodeFindingInput).
     pub fn build(
         self,
     ) -> ::std::result::Result<crate::operation::create_code_finding::CreateCodeFindingInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::create_code_finding::CreateCodeFindingInput {
             environment_id: self.environment_id,
-            ocsf_document: self.ocsf_document,
+            ocsf_document: crate::document_v2_slot::public_value(self.ocsf_document_v2.as_ref(), self.ocsf_document),
             client_token: self.client_token,
+            ocsf_document_v2: crate::document_v2_slot::DocumentV2Slot(self.ocsf_document_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for CreateCodeFindingInputBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("CreateCodeFindingInputBuilder");
+        formatter.field("environment_id", &self.environment_id);
+        formatter.field("ocsf_document", &self.ocsf_document);
+        formatter.field("client_token", &self.client_token);
+        formatter.finish()
     }
 }

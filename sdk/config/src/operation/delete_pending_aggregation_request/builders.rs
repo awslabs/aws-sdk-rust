@@ -86,6 +86,7 @@ impl DeletePendingAggregationRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_pending_aggregation_request::DeletePendingAggregationRequest::orchestrate(&runtime_plugins, input).await
     }
 

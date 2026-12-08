@@ -86,6 +86,7 @@ impl BatchGetSchemaAnalysisRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_schema_analysis_rule::BatchGetSchemaAnalysisRule::orchestrate(&runtime_plugins, input).await
     }
 

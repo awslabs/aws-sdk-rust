@@ -86,6 +86,7 @@ impl RunMicrovmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::run_microvm::RunMicrovm::orchestrate(&runtime_plugins, input).await
     }
 

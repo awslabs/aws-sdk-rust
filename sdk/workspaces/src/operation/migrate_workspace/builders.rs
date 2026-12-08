@@ -90,6 +90,7 @@ impl MigrateWorkspaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::migrate_workspace::MigrateWorkspace::orchestrate(&runtime_plugins, input).await
     }
 

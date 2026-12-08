@@ -90,6 +90,7 @@ impl UpdateLicenseSpecificationsForResourceFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_license_specifications_for_resource::UpdateLicenseSpecificationsForResource::orchestrate(&runtime_plugins, input)
             .await
     }

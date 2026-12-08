@@ -86,6 +86,7 @@ impl DescribeAggregationAuthorizationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_aggregation_authorizations::DescribeAggregationAuthorizations::orchestrate(&runtime_plugins, input).await
     }
 

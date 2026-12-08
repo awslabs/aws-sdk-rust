@@ -86,6 +86,7 @@ impl AssociateApplicationToEntitlementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_application_to_entitlement::AssociateApplicationToEntitlement::orchestrate(&runtime_plugins, input).await
     }
 

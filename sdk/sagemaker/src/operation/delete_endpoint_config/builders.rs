@@ -87,6 +87,7 @@ impl DeleteEndpointConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_endpoint_config::DeleteEndpointConfig::orchestrate(&runtime_plugins, input).await
     }
 

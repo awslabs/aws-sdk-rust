@@ -86,6 +86,7 @@ impl ListCredentialLockersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_credential_lockers::ListCredentialLockers::orchestrate(&runtime_plugins, input).await
     }
 

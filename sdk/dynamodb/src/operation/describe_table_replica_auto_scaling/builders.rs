@@ -86,6 +86,7 @@ impl DescribeTableReplicaAutoScalingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_table_replica_auto_scaling::DescribeTableReplicaAutoScaling::orchestrate(&runtime_plugins, input).await
     }
 

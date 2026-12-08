@@ -86,6 +86,7 @@ impl DescribeRegistryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_registry::DescribeRegistry::orchestrate(&runtime_plugins, input).await
     }
 

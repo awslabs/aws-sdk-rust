@@ -86,6 +86,7 @@ impl CreateNotebookFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_notebook::CreateNotebook::orchestrate(&runtime_plugins, input).await
     }
 

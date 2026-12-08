@@ -86,6 +86,7 @@ impl UpdateFieldLevelEncryptionProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_field_level_encryption_profile::UpdateFieldLevelEncryptionProfile::orchestrate(&runtime_plugins, input).await
     }
 

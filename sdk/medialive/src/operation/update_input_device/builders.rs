@@ -86,6 +86,7 @@ impl UpdateInputDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_input_device::UpdateInputDevice::orchestrate(&runtime_plugins, input).await
     }
 

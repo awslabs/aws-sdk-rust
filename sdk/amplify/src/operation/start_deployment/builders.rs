@@ -87,6 +87,7 @@ impl StartDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_deployment::StartDeployment::orchestrate(&runtime_plugins, input).await
     }
 

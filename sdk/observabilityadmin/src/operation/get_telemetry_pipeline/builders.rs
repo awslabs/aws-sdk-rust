@@ -86,6 +86,7 @@ impl GetTelemetryPipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_telemetry_pipeline::GetTelemetryPipeline::orchestrate(&runtime_plugins, input).await
     }
 

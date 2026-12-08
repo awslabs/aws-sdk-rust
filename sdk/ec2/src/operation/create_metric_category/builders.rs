@@ -87,6 +87,7 @@ impl CreateMetricCategoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_metric_category::CreateMetricCategory::orchestrate(&runtime_plugins, input).await
     }
 

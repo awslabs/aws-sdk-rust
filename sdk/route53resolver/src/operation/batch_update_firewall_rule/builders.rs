@@ -86,6 +86,7 @@ impl BatchUpdateFirewallRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_firewall_rule::BatchUpdateFirewallRule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListWorkloadEstimatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workload_estimates::ListWorkloadEstimates::orchestrate(&runtime_plugins, input).await
     }
 

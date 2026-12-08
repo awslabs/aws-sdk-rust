@@ -88,6 +88,7 @@ impl EvaluateMappingTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::evaluate_mapping_template::EvaluateMappingTemplate::orchestrate(&runtime_plugins, input).await
     }
 

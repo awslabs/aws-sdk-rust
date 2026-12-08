@@ -87,6 +87,7 @@ impl ListEnvironmentOutputsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_environment_outputs::ListEnvironmentOutputs::orchestrate(&runtime_plugins, input).await
     }
 

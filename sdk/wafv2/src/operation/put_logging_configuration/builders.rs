@@ -111,6 +111,7 @@ impl PutLoggingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_logging_configuration::PutLoggingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

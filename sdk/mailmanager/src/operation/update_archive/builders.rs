@@ -86,6 +86,7 @@ impl UpdateArchiveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_archive::UpdateArchive::orchestrate(&runtime_plugins, input).await
     }
 

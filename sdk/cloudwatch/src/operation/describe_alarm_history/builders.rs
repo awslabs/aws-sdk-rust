@@ -88,6 +88,7 @@ impl DescribeAlarmHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_alarm_history::DescribeAlarmHistory::orchestrate(&runtime_plugins, input).await
     }
 

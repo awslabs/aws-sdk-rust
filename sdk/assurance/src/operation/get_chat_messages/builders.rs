@@ -86,6 +86,7 @@ impl GetChatMessagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_chat_messages::GetChatMessages::orchestrate(&runtime_plugins, input).await
     }
 

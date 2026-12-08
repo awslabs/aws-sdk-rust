@@ -86,6 +86,7 @@ impl ListCalculationExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_calculation_executions::ListCalculationExecutions::orchestrate(&runtime_plugins, input).await
     }
 

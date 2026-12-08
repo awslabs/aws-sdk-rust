@@ -86,6 +86,7 @@ impl ResendValidationEmailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resend_validation_email::ResendValidationEmail::orchestrate(&runtime_plugins, input).await
     }
 

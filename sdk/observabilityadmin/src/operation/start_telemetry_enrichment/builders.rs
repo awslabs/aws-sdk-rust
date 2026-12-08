@@ -86,6 +86,7 @@ impl StartTelemetryEnrichmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_telemetry_enrichment::StartTelemetryEnrichment::orchestrate(&runtime_plugins, input).await
     }
 

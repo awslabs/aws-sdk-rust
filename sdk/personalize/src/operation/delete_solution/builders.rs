@@ -86,6 +86,7 @@ impl DeleteSolutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_solution::DeleteSolution::orchestrate(&runtime_plugins, input).await
     }
 

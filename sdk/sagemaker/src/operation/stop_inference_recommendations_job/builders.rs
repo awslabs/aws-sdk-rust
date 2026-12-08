@@ -86,6 +86,7 @@ impl StopInferenceRecommendationsJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_inference_recommendations_job::StopInferenceRecommendationsJob::orchestrate(&runtime_plugins, input).await
     }
 

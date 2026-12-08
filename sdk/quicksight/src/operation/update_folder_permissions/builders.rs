@@ -86,6 +86,7 @@ impl UpdateFolderPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_folder_permissions::UpdateFolderPermissions::orchestrate(&runtime_plugins, input).await
     }
 

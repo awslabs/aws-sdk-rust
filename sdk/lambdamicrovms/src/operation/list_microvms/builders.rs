@@ -86,6 +86,7 @@ impl ListMicrovmsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_microvms::ListMicrovms::orchestrate(&runtime_plugins, input).await
     }
 

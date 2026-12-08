@@ -86,6 +86,7 @@ impl DescribeKeyRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_key_registration::DescribeKeyRegistration::orchestrate(&runtime_plugins, input).await
     }
 

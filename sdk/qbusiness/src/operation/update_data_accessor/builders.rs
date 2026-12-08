@@ -86,6 +86,7 @@ impl UpdateDataAccessorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_accessor::UpdateDataAccessor::orchestrate(&runtime_plugins, input).await
     }
 

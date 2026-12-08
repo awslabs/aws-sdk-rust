@@ -86,6 +86,7 @@ impl TagGlobalResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_global_resource::TagGlobalResource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl DescribeStoreImageTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_store_image_tasks::DescribeStoreImageTasks::orchestrate(&runtime_plugins, input).await
     }
 

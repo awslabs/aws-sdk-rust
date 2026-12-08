@@ -86,6 +86,7 @@ impl GetApproximateUsageRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_approximate_usage_records::GetApproximateUsageRecords::orchestrate(&runtime_plugins, input).await
     }
 

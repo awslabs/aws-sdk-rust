@@ -88,6 +88,7 @@ impl ListTagsForCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tags_for_certificate::ListTagsForCertificate::orchestrate(&runtime_plugins, input).await
     }
 

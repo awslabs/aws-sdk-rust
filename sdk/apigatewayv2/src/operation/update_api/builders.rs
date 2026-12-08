@@ -80,6 +80,7 @@ impl UpdateApiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_api::UpdateApi::orchestrate(&runtime_plugins, input).await
     }
 

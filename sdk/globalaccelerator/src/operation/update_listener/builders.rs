@@ -86,6 +86,7 @@ impl UpdateListenerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_listener::UpdateListener::orchestrate(&runtime_plugins, input).await
     }
 

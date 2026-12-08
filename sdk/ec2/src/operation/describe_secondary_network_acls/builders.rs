@@ -86,6 +86,7 @@ impl DescribeSecondaryNetworkAclsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_secondary_network_acls::DescribeSecondaryNetworkAcls::orchestrate(&runtime_plugins, input).await
     }
 

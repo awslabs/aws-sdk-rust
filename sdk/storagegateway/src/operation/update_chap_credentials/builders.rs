@@ -88,6 +88,7 @@ impl UpdateChapCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_chap_credentials::UpdateChapCredentials::orchestrate(&runtime_plugins, input).await
     }
 

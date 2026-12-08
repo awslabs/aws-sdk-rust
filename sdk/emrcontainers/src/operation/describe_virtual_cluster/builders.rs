@@ -86,6 +86,7 @@ impl DescribeVirtualClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_virtual_cluster::DescribeVirtualCluster::orchestrate(&runtime_plugins, input).await
     }
 

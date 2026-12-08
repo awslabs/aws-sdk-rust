@@ -87,6 +87,7 @@ impl AssociateProductWithPortfolioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_product_with_portfolio::AssociateProductWithPortfolio::orchestrate(&runtime_plugins, input).await
     }
 

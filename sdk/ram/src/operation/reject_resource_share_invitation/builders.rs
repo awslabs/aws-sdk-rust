@@ -86,6 +86,7 @@ impl RejectResourceShareInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_resource_share_invitation::RejectResourceShareInvitation::orchestrate(&runtime_plugins, input).await
     }
 

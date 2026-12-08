@@ -86,6 +86,7 @@ impl CancelCapacityTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_capacity_task::CancelCapacityTask::orchestrate(&runtime_plugins, input).await
     }
 

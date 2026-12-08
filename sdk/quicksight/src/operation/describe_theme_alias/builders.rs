@@ -86,6 +86,7 @@ impl DescribeThemeAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_theme_alias::DescribeThemeAlias::orchestrate(&runtime_plugins, input).await
     }
 

@@ -94,6 +94,7 @@ impl DeletePipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_pipeline::DeletePipeline::orchestrate(&runtime_plugins, input).await
     }
 

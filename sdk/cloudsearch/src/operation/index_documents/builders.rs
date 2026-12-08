@@ -86,6 +86,7 @@ impl IndexDocumentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::index_documents::IndexDocuments::orchestrate(&runtime_plugins, input).await
     }
 

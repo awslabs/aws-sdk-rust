@@ -86,6 +86,7 @@ impl StartTopicReassignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_topic_reassignment::StartTopicReassignment::orchestrate(&runtime_plugins, input).await
     }
 

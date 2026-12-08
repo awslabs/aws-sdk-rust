@@ -86,6 +86,7 @@ impl StopRecommenderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_recommender::StopRecommender::orchestrate(&runtime_plugins, input).await
     }
 

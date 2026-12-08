@@ -87,6 +87,7 @@ impl CreateOptimizationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_optimization_job::CreateOptimizationJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl GetFaceDetectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_face_detection::GetFaceDetection::orchestrate(&runtime_plugins, input).await
     }
 

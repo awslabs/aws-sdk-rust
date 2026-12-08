@@ -86,6 +86,7 @@ impl UpdateSlackChannelConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_slack_channel_configuration::UpdateSlackChannelConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

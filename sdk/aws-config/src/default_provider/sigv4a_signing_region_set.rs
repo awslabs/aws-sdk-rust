@@ -158,9 +158,44 @@ mod test {
 
     #[tokio::test]
     #[traced_test]
-    async fn log_error_on_empty_value() {
+    async fn empty_value_is_treated_as_unset() {
         let conf = ProviderConfig::empty()
             .with_env(Env::from_slice(&[(env::SIGV4A_SIGNING_REGION_SET, "")]));
+        let result = sigv4a_signing_region_set_provider(&conf).await;
+        assert_eq!(result, None);
+        assert!(!logs_contain("invalid value for sigv4a signing region set"));
+    }
+
+    #[tokio::test]
+    async fn empty_env_var_falls_back_to_profile() {
+        let conf = ProviderConfig::empty()
+            .with_env(Env::from_slice(&[(env::SIGV4A_SIGNING_REGION_SET, "")]))
+            .with_profile_config(
+                Some(
+                    #[allow(deprecated)]
+                    crate::profile::profile_file::ProfileFiles::builder()
+                        .with_file(
+                            #[allow(deprecated)]
+                            crate::profile::profile_file::ProfileFileKind::Config,
+                            "conf",
+                        )
+                        .build(),
+                ),
+                None,
+            )
+            .with_fs(Fs::from_slice(&[(
+                "conf",
+                "[default]\nsigv4a_signing_region_set = *",
+            )]));
+        let result = sigv4a_signing_region_set_provider(&conf).await;
+        assert_eq!(result, Some(SigningRegionSet::from("*")));
+    }
+
+    #[tokio::test]
+    #[traced_test]
+    async fn log_error_on_value_without_region_names() {
+        let conf = ProviderConfig::empty()
+            .with_env(Env::from_slice(&[(env::SIGV4A_SIGNING_REGION_SET, " , ")]));
         let result = sigv4a_signing_region_set_provider(&conf).await;
         assert_eq!(result, None);
         assert!(logs_contain("invalid value for sigv4a signing region set"));

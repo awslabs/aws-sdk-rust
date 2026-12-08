@@ -86,6 +86,7 @@ impl PutRecommendationFeedbackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_recommendation_feedback::PutRecommendationFeedback::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl StartAvailabilityMonitorTestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_availability_monitor_test::StartAvailabilityMonitorTest::orchestrate(&runtime_plugins, input).await
     }
 

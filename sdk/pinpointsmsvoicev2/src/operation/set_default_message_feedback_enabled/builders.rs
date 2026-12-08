@@ -86,6 +86,7 @@ impl SetDefaultMessageFeedbackEnabledFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_default_message_feedback_enabled::SetDefaultMessageFeedbackEnabled::orchestrate(&runtime_plugins, input).await
     }
 

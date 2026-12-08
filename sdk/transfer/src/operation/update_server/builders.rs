@@ -87,6 +87,7 @@ impl UpdateServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_server::UpdateServer::orchestrate(&runtime_plugins, input).await
     }
 

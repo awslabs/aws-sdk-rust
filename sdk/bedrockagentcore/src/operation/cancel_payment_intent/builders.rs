@@ -86,6 +86,7 @@ impl CancelPaymentIntentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_payment_intent::CancelPaymentIntent::orchestrate(&runtime_plugins, input).await
     }
 

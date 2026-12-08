@@ -86,6 +86,7 @@ impl AssociateDiscoveredResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_discovered_resource::AssociateDiscoveredResource::orchestrate(&runtime_plugins, input).await
     }
 

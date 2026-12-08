@@ -87,6 +87,7 @@ impl ListTagsForDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tags_for_domain::ListTagsForDomain::orchestrate(&runtime_plugins, input).await
     }
 

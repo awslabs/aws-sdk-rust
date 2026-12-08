@@ -97,6 +97,7 @@ impl DescribeTrainingSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_training_session::DescribeTrainingSession::orchestrate(&runtime_plugins, input).await
     }
 

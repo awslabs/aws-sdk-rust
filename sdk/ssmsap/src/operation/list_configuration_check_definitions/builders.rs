@@ -86,6 +86,7 @@ impl ListConfigurationCheckDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_configuration_check_definitions::ListConfigurationCheckDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

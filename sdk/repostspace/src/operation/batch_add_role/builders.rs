@@ -86,6 +86,7 @@ impl BatchAddRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_add_role::BatchAddRole::orchestrate(&runtime_plugins, input).await
     }
 

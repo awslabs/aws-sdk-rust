@@ -86,6 +86,7 @@ impl GetThingRuntimeConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_thing_runtime_configuration::GetThingRuntimeConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

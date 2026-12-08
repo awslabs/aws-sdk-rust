@@ -86,6 +86,7 @@ impl ListManagedNotificationEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_managed_notification_events::ListManagedNotificationEvents::orchestrate(&runtime_plugins, input).await
     }
 

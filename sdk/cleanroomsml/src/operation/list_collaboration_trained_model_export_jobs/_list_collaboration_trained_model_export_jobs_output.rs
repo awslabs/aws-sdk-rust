@@ -102,9 +102,11 @@ impl ListCollaborationTrainedModelExportJobsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_collaboration_trained_model_export_jobs::ListCollaborationTrainedModelExportJobsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                collaboration_trained_model_export_jobs: self.collaboration_trained_model_export_jobs
+                collaboration_trained_model_export_jobs:
+                    self.collaboration_trained_model_export_jobs
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_trained_model_export_jobs", "collaboration_trained_model_export_jobs was not specified but it is required when building ListCollaborationTrainedModelExportJobsOutput")
                     )?

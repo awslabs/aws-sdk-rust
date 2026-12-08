@@ -86,6 +86,7 @@ impl UpdateNotebookFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_notebook::UpdateNotebook::orchestrate(&runtime_plugins, input).await
     }
 

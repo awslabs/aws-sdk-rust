@@ -86,6 +86,7 @@ impl PutMailboxPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_mailbox_permissions::PutMailboxPermissions::orchestrate(&runtime_plugins, input).await
     }
 

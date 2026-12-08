@@ -86,6 +86,7 @@ impl DeleteContactListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_contact_list::DeleteContactList::orchestrate(&runtime_plugins, input).await
     }
 

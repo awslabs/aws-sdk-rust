@@ -88,6 +88,7 @@ impl UpdateCoreNetworkEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_core_network_endpoint::UpdateCoreNetworkEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

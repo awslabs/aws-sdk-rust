@@ -88,6 +88,7 @@ impl CloneReceiptRuleSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::clone_receipt_rule_set::CloneReceiptRuleSet::orchestrate(&runtime_plugins, input).await
     }
 

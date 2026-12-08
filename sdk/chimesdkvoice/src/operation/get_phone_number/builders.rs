@@ -86,6 +86,7 @@ impl GetPhoneNumberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_phone_number::GetPhoneNumber::orchestrate(&runtime_plugins, input).await
     }
 

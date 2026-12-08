@@ -86,6 +86,7 @@ impl DeleteReportDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_report_definition::DeleteReportDefinition::orchestrate(&runtime_plugins, input).await
     }
 

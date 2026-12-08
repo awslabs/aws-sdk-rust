@@ -87,6 +87,7 @@ impl VerifyDomainIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_domain_identity::VerifyDomainIdentity::orchestrate(&runtime_plugins, input).await
     }
 

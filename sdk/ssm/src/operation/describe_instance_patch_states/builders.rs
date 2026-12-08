@@ -86,6 +86,7 @@ impl DescribeInstancePatchStatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_instance_patch_states::DescribeInstancePatchStates::orchestrate(&runtime_plugins, input).await
     }
 

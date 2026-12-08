@@ -77,7 +77,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::VectorSear
             let val = &self.model_arn;
             ser.write_string(&VECTORSEARCHBEDROCKRERANKINGMODELCONFIGURATION_MEMBER_MODEL_ARN, val)?;
         }
-        if let Some(ref val) = self.additional_model_request_fields {
+        if let Some(val) = self.additional_model_request_fields_v2() {
+            ser.write_map(
+                &VECTORSEARCHBEDROCKRERANKINGMODELCONFIGURATION_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_document_v2(&::aws_smithy_schema::prelude::DOCUMENT, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        } else if let Some(ref val) = self.additional_model_request_fields {
             ser.write_map(
                 &VECTORSEARCHBEDROCKRERANKINGMODELCONFIGURATION_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS,
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
@@ -113,10 +124,10 @@ impl crate::types::builders::VectorSearchBedrockRerankingModelConfigurationBuild
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.additional_model_request_fields = Some({
+                        self.additional_model_request_fields_v2 = Some({
                             let mut container = std::collections::HashMap::new();
                             deser.read_map(member, &mut |key, deser| {
-                                container.insert(key, deser.read_document(&::aws_smithy_schema::prelude::DOCUMENT)?);
+                                container.insert(key, deser.read_document_v2(&::aws_smithy_schema::prelude::DOCUMENT)?);
                                 Ok(())
                             })?;
                             container

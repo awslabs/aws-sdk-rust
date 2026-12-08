@@ -87,6 +87,7 @@ impl DeleteRolePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_role_policy::DeleteRolePolicy::orchestrate(&runtime_plugins, input).await
     }
 

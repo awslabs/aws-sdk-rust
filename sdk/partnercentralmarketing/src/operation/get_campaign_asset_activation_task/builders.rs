@@ -86,6 +86,7 @@ impl GetCampaignAssetActivationTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_campaign_asset_activation_task::GetCampaignAssetActivationTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl BatchStartRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_start_recommendations::BatchStartRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

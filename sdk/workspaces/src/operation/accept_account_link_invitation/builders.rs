@@ -88,6 +88,7 @@ impl AcceptAccountLinkInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_account_link_invitation::AcceptAccountLinkInvitation::orchestrate(&runtime_plugins, input).await
     }
 

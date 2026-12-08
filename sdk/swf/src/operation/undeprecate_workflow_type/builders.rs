@@ -105,6 +105,7 @@ impl UndeprecateWorkflowTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::undeprecate_workflow_type::UndeprecateWorkflowType::orchestrate(&runtime_plugins, input).await
     }
 

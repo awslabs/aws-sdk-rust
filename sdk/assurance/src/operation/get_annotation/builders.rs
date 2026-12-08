@@ -86,6 +86,7 @@ impl GetAnnotationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_annotation::GetAnnotation::orchestrate(&runtime_plugins, input).await
     }
 

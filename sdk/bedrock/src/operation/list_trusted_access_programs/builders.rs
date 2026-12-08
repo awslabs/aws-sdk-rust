@@ -86,6 +86,7 @@ impl ListTrustedAccessProgramsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_trusted_access_programs::ListTrustedAccessPrograms::orchestrate(&runtime_plugins, input).await
     }
 

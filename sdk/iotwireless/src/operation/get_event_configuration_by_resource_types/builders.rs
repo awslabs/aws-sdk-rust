@@ -89,6 +89,7 @@ impl GetEventConfigurationByResourceTypesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_event_configuration_by_resource_types::GetEventConfigurationByResourceTypes::orchestrate(&runtime_plugins, input).await
     }
 

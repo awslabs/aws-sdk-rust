@@ -86,6 +86,7 @@ impl CreateBatchPredictionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_batch_prediction_job::CreateBatchPredictionJob::orchestrate(&runtime_plugins, input).await
     }
 

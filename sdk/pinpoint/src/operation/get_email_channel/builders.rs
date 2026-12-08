@@ -86,6 +86,7 @@ impl GetEmailChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_email_channel::GetEmailChannel::orchestrate(&runtime_plugins, input).await
     }
 

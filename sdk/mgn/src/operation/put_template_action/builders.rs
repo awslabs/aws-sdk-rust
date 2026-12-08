@@ -86,6 +86,7 @@ impl PutTemplateActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_template_action::PutTemplateAction::orchestrate(&runtime_plugins, input).await
     }
 

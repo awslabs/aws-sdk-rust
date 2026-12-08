@@ -86,6 +86,7 @@ impl DeleteRecoveryInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_recovery_instance::DeleteRecoveryInstance::orchestrate(&runtime_plugins, input).await
     }
 

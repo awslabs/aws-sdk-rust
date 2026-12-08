@@ -86,6 +86,7 @@ impl SearchRegistryRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_registry_records::SearchRegistryRecords::orchestrate(&runtime_plugins, input).await
     }
 
@@ -168,5 +169,26 @@ impl SearchRegistryRecordsFluentBuilder {
     /// <p>A metadata filter expression to narrow search results. Uses structured JSON operators including field-level operators (<code>$eq</code>, <code>$ne</code>, <code>$in</code>) and logical operators (<code>$and</code>, <code>$or</code>) on filterable fields (<code>name</code>, <code>descriptorType</code>, <code>version</code>). For example, to filter by descriptor type: <code>{"descriptorType": {"$eq": "MCP"}}</code>. To combine filters: <code>{"$and": \[{"descriptorType": {"$eq": "MCP"}}, {"name": {"$eq": "my-tool"}}\]}</code>.</p>
     pub fn get_filters(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_filters()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `filters` or [`set_filters`](Self::set_filters).
+    /// When it is set, the built value's `filters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn filters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.filters_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`.
+    ///
+    /// Clearing it with `None` lets a value set with `filters` or [`set_filters`](Self::set_filters) take effect again.
+    pub fn set_filters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_filters_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`, if one was set.
+    pub fn get_filters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_filters_v2()
     }
 }

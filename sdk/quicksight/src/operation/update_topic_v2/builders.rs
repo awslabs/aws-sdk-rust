@@ -86,6 +86,7 @@ impl UpdateTopicV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_topic_v2::UpdateTopicV2::orchestrate(&runtime_plugins, input).await
     }
 

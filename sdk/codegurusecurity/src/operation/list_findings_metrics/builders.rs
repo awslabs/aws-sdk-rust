@@ -86,6 +86,7 @@ impl ListFindingsMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_findings_metrics::ListFindingsMetrics::orchestrate(&runtime_plugins, input).await
     }
 

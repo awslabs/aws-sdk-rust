@@ -86,6 +86,7 @@ impl UpdateScheduledActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_scheduled_action::UpdateScheduledAction::orchestrate(&runtime_plugins, input).await
     }
 

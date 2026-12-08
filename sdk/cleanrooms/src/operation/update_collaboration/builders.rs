@@ -86,6 +86,7 @@ impl UpdateCollaborationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_collaboration::UpdateCollaboration::orchestrate(&runtime_plugins, input).await
     }
 

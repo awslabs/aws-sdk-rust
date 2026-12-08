@@ -90,6 +90,7 @@ impl DeleteConnectionAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_connection_alias::DeleteConnectionAlias::orchestrate(&runtime_plugins, input).await
     }
 

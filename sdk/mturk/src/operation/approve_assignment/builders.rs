@@ -95,6 +95,7 @@ impl ApproveAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::approve_assignment::ApproveAssignment::orchestrate(&runtime_plugins, input).await
     }
 

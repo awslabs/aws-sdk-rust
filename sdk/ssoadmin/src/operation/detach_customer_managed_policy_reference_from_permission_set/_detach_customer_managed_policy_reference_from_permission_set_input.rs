@@ -94,11 +94,14 @@ impl DetachCustomerManagedPolicyReferenceFromPermissionSetInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::detach_customer_managed_policy_reference_from_permission_set::DetachCustomerManagedPolicyReferenceFromPermissionSetInput {
-                instance_arn: self.instance_arn
+                instance_arn:
+                    self.instance_arn
                 ,
-                permission_set_arn: self.permission_set_arn
+                permission_set_arn:
+                    self.permission_set_arn
                 ,
-                customer_managed_policy_reference: self.customer_managed_policy_reference
+                customer_managed_policy_reference:
+                    self.customer_managed_policy_reference
                 ,
             }
         )

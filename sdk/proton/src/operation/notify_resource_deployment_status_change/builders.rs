@@ -91,6 +91,7 @@ impl NotifyResourceDeploymentStatusChangeFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::notify_resource_deployment_status_change::NotifyResourceDeploymentStatusChange::orchestrate(&runtime_plugins, input).await
     }
 

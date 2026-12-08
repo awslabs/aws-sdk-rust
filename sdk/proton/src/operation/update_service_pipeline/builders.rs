@@ -110,6 +110,7 @@ impl UpdateServicePipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_pipeline::UpdateServicePipeline::orchestrate(&runtime_plugins, input).await
     }
 

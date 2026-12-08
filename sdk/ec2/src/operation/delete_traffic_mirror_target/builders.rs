@@ -87,6 +87,7 @@ impl DeleteTrafficMirrorTargetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_traffic_mirror_target::DeleteTrafficMirrorTarget::orchestrate(&runtime_plugins, input).await
     }
 

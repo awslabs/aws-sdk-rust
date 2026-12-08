@@ -86,6 +86,7 @@ impl ListNotificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_notifications::ListNotifications::orchestrate(&runtime_plugins, input).await
     }
 

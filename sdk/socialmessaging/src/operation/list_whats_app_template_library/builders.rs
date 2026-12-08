@@ -86,6 +86,7 @@ impl ListWhatsAppTemplateLibraryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_whats_app_template_library::ListWhatsAppTemplateLibrary::orchestrate(&runtime_plugins, input).await
     }
 

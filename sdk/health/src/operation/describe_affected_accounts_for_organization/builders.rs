@@ -92,6 +92,7 @@ impl DescribeAffectedAccountsForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_affected_accounts_for_organization::DescribeAffectedAccountsForOrganization::orchestrate(&runtime_plugins, input)
             .await
     }

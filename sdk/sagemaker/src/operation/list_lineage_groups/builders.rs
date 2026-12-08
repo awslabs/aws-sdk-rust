@@ -86,6 +86,7 @@ impl ListLineageGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_lineage_groups::ListLineageGroups::orchestrate(&runtime_plugins, input).await
     }
 

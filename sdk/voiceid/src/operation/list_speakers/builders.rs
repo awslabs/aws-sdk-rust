@@ -86,6 +86,7 @@ impl ListSpeakersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_speakers::ListSpeakers::orchestrate(&runtime_plugins, input).await
     }
 

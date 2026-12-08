@@ -87,6 +87,7 @@ impl RetrieveTapeArchiveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retrieve_tape_archive::RetrieveTapeArchive::orchestrate(&runtime_plugins, input).await
     }
 

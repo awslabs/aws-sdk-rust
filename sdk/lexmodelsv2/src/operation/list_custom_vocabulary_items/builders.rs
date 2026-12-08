@@ -86,6 +86,7 @@ impl ListCustomVocabularyItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_custom_vocabulary_items::ListCustomVocabularyItems::orchestrate(&runtime_plugins, input).await
     }
 

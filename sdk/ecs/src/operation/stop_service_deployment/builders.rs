@@ -93,6 +93,7 @@ impl StopServiceDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_service_deployment::StopServiceDeployment::orchestrate(&runtime_plugins, input).await
     }
 

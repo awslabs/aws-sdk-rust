@@ -86,6 +86,7 @@ impl ListMonitorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_monitors::ListMonitors::orchestrate(&runtime_plugins, input).await
     }
 

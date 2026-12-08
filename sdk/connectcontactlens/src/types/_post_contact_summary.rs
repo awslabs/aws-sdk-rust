@@ -20,6 +20,8 @@ pub struct PostContactSummary {
     /// <p><code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for example, you're using a <a href="https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens">language</a> that isn't supported by generative AI-powered post-contact summaries.</p></li>
     /// <li>
     /// <p><code>INTERNAL_ERROR</code>: Internal system error.</p></li>
+    /// <li>
+    /// <p><code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region inference, which is not enabled for your instance.</p></li>
     /// </ul>
     pub failure_code: ::std::option::Option<crate::types::PostContactSummaryFailureCode>,
 }
@@ -44,6 +46,8 @@ impl PostContactSummary {
     /// <p><code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for example, you're using a <a href="https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens">language</a> that isn't supported by generative AI-powered post-contact summaries.</p></li>
     /// <li>
     /// <p><code>INTERNAL_ERROR</code>: Internal system error.</p></li>
+    /// <li>
+    /// <p><code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region inference, which is not enabled for your instance.</p></li>
     /// </ul>
     pub fn failure_code(&self) -> ::std::option::Option<&crate::types::PostContactSummaryFailureCode> {
         self.failure_code.as_ref()
@@ -106,6 +110,8 @@ impl PostContactSummaryBuilder {
     /// <p><code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for example, you're using a <a href="https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens">language</a> that isn't supported by generative AI-powered post-contact summaries.</p></li>
     /// <li>
     /// <p><code>INTERNAL_ERROR</code>: Internal system error.</p></li>
+    /// <li>
+    /// <p><code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region inference, which is not enabled for your instance.</p></li>
     /// </ul>
     pub fn failure_code(mut self, input: crate::types::PostContactSummaryFailureCode) -> Self {
         self.failure_code = ::std::option::Option::Some(input);
@@ -123,6 +129,8 @@ impl PostContactSummaryBuilder {
     /// <p><code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for example, you're using a <a href="https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens">language</a> that isn't supported by generative AI-powered post-contact summaries.</p></li>
     /// <li>
     /// <p><code>INTERNAL_ERROR</code>: Internal system error.</p></li>
+    /// <li>
+    /// <p><code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region inference, which is not enabled for your instance.</p></li>
     /// </ul>
     pub fn set_failure_code(mut self, input: ::std::option::Option<crate::types::PostContactSummaryFailureCode>) -> Self {
         self.failure_code = input;
@@ -140,6 +148,8 @@ impl PostContactSummaryBuilder {
     /// <p><code>INVALID_ANALYSIS_CONFIGURATION</code>: This code occurs when, for example, you're using a <a href="https://docs.aws.amazon.com/connect/latest/adminguide/supported-languages.html#supported-languages-contact-lens">language</a> that isn't supported by generative AI-powered post-contact summaries.</p></li>
     /// <li>
     /// <p><code>INTERNAL_ERROR</code>: Internal system error.</p></li>
+    /// <li>
+    /// <p><code>CRIS_ONLY_FEATURE</code>: The summary requires cross-Region inference, which is not enabled for your instance.</p></li>
     /// </ul>
     pub fn get_failure_code(&self) -> &::std::option::Option<crate::types::PostContactSummaryFailureCode> {
         &self.failure_code

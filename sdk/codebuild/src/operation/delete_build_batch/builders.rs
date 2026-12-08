@@ -86,6 +86,7 @@ impl DeleteBuildBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_build_batch::DeleteBuildBatch::orchestrate(&runtime_plugins, input).await
     }
 

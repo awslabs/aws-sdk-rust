@@ -86,6 +86,7 @@ impl UpdateNumberOfDomainControllersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_number_of_domain_controllers::UpdateNumberOfDomainControllers::orchestrate(&runtime_plugins, input).await
     }
 

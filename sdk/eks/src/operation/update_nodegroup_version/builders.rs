@@ -91,6 +91,7 @@ impl UpdateNodegroupVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_nodegroup_version::UpdateNodegroupVersion::orchestrate(&runtime_plugins, input).await
     }
 

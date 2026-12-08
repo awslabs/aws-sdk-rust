@@ -94,6 +94,7 @@ impl UpdateVpcIngressConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_vpc_ingress_connection::UpdateVpcIngressConnection::orchestrate(&runtime_plugins, input).await
     }
 

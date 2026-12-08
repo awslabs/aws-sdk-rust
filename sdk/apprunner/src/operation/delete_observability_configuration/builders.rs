@@ -86,6 +86,7 @@ impl DeleteObservabilityConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_observability_configuration::DeleteObservabilityConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

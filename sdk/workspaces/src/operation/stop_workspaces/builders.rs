@@ -87,6 +87,7 @@ impl StopWorkspacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_workspaces::StopWorkspaces::orchestrate(&runtime_plugins, input).await
     }
 

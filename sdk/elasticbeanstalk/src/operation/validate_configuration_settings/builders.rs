@@ -87,6 +87,7 @@ impl ValidateConfigurationSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_configuration_settings::ValidateConfigurationSettings::orchestrate(&runtime_plugins, input).await
     }
 

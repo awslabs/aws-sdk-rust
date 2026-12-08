@@ -86,6 +86,7 @@ impl ListSupportedPhoneNumberCountriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_supported_phone_number_countries::ListSupportedPhoneNumberCountries::orchestrate(&runtime_plugins, input).await
     }
 

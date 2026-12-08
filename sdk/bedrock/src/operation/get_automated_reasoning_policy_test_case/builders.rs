@@ -87,6 +87,7 @@ impl GetAutomatedReasoningPolicyTestCaseFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_automated_reasoning_policy_test_case::GetAutomatedReasoningPolicyTestCase::orchestrate(&runtime_plugins, input).await
     }
 

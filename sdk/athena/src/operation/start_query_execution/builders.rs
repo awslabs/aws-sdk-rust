@@ -86,6 +86,7 @@ impl StartQueryExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_query_execution::StartQueryExecution::orchestrate(&runtime_plugins, input).await
     }
 

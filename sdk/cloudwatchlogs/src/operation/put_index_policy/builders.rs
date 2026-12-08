@@ -113,6 +113,7 @@ impl PutIndexPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_index_policy::PutIndexPolicy::orchestrate(&runtime_plugins, input).await
     }
 

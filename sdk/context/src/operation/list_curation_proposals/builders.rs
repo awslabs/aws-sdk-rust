@@ -86,6 +86,7 @@ impl ListCurationProposalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_curation_proposals::ListCurationProposals::orchestrate(&runtime_plugins, input).await
     }
 

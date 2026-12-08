@@ -86,6 +86,7 @@ impl UpdateCloudAutonomousVmClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cloud_autonomous_vm_cluster::UpdateCloudAutonomousVmCluster::orchestrate(&runtime_plugins, input).await
     }
 

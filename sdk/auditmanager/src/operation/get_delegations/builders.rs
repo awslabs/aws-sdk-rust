@@ -86,6 +86,7 @@ impl GetDelegationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_delegations::GetDelegations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeEmergencyContactSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_emergency_contact_settings::DescribeEmergencyContactSettings::orchestrate(&runtime_plugins, input).await
     }
 

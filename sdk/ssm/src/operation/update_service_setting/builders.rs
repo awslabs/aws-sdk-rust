@@ -88,6 +88,7 @@ impl UpdateServiceSettingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_setting::UpdateServiceSetting::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_group_policy::DeleteGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

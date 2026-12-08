@@ -86,6 +86,7 @@ impl DetectSentimentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_sentiment::DetectSentiment::orchestrate(&runtime_plugins, input).await
     }
 

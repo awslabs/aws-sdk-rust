@@ -86,6 +86,7 @@ impl DeprovisionIpamPoolCidrFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deprovision_ipam_pool_cidr::DeprovisionIpamPoolCidr::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListWebAppsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_web_apps::ListWebApps::orchestrate(&runtime_plugins, input).await
     }
 

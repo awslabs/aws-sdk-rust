@@ -86,6 +86,7 @@ impl ListTrustStoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_trust_stores::ListTrustStores::orchestrate(&runtime_plugins, input).await
     }
 

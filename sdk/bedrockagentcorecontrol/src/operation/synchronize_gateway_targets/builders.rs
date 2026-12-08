@@ -88,6 +88,7 @@ impl SynchronizeGatewayTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::synchronize_gateway_targets::SynchronizeGatewayTargets::orchestrate(&runtime_plugins, input).await
     }
 

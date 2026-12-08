@@ -88,6 +88,7 @@ impl GetHealthCheckStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_health_check_status::GetHealthCheckStatus::orchestrate(&runtime_plugins, input).await
     }
 

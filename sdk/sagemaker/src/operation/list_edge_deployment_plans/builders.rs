@@ -86,6 +86,7 @@ impl ListEdgeDeploymentPlansFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_edge_deployment_plans::ListEdgeDeploymentPlans::orchestrate(&runtime_plugins, input).await
     }
 

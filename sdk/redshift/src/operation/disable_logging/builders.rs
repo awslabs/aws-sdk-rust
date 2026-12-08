@@ -86,6 +86,7 @@ impl DisableLoggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_logging::DisableLogging::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ModifyActivityStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_activity_stream::ModifyActivityStream::orchestrate(&runtime_plugins, input).await
     }
 

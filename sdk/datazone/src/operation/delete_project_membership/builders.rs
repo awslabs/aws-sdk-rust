@@ -86,6 +86,7 @@ impl DeleteProjectMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_project_membership::DeleteProjectMembership::orchestrate(&runtime_plugins, input).await
     }
 

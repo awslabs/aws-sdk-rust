@@ -86,6 +86,7 @@ impl GetTrafficDistributionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_traffic_distribution::GetTrafficDistribution::orchestrate(&runtime_plugins, input).await
     }
 

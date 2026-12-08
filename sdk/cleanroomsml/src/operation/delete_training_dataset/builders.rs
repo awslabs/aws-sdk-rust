@@ -86,6 +86,7 @@ impl DeleteTrainingDatasetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_training_dataset::DeleteTrainingDataset::orchestrate(&runtime_plugins, input).await
     }
 

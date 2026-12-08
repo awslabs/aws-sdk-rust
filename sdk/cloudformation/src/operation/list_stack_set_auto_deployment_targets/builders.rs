@@ -86,6 +86,7 @@ impl ListStackSetAutoDeploymentTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stack_set_auto_deployment_targets::ListStackSetAutoDeploymentTargets::orchestrate(&runtime_plugins, input).await
     }
 

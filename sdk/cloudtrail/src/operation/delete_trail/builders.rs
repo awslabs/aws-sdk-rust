@@ -89,6 +89,7 @@ impl DeleteTrailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_trail::DeleteTrail::orchestrate(&runtime_plugins, input).await
     }
 

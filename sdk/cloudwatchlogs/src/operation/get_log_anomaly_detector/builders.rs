@@ -86,6 +86,7 @@ impl GetLogAnomalyDetectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_log_anomaly_detector::GetLogAnomalyDetector::orchestrate(&runtime_plugins, input).await
     }
 

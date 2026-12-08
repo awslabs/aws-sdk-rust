@@ -86,6 +86,7 @@ impl GetAgentSpaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_space::GetAgentSpace::orchestrate(&runtime_plugins, input).await
     }
 

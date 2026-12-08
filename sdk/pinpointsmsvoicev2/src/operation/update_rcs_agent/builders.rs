@@ -86,6 +86,7 @@ impl UpdateRcsAgentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rcs_agent::UpdateRcsAgent::orchestrate(&runtime_plugins, input).await
     }
 

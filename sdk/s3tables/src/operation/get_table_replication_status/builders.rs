@@ -94,6 +94,7 @@ impl GetTableReplicationStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_replication_status::GetTableReplicationStatus::orchestrate(&runtime_plugins, input).await
     }
 

@@ -2,7 +2,7 @@
 
 /// <p>Configuration for managed knowledge base connector data sources.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ManagedKnowledgeBaseConnectorConfiguration {
     /// <p>A safeguard against accidental bulk deletion of indexed content.</p>
     pub deletion_protection_configuration: ::std::option::Option<crate::types::DeletionProtectionConfiguration>,
@@ -12,6 +12,7 @@ pub struct ManagedKnowledgeBaseConnectorConfiguration {
     pub connector_parameters: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>The recurring schedule on which the connector automatically syncs this data source. If not specified, the data source is not synced automatically and you start each sync yourself. Not supported for the Custom connector.</p>
     pub sync_schedule: ::std::option::Option<crate::types::SyncSchedule>,
+    connector_parameters_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ManagedKnowledgeBaseConnectorConfiguration {
     /// <p>A safeguard against accidental bulk deletion of indexed content.</p>
@@ -31,6 +32,32 @@ impl ManagedKnowledgeBaseConnectorConfiguration {
         self.sync_schedule.as_ref()
     }
 }
+impl ::std::fmt::Debug for ManagedKnowledgeBaseConnectorConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ManagedKnowledgeBaseConnectorConfiguration");
+        formatter.field("deletion_protection_configuration", &self.deletion_protection_configuration);
+        formatter.field("media_extraction_configuration", &self.media_extraction_configuration);
+        formatter.field("connector_parameters", &self.connector_parameters);
+        formatter.field("sync_schedule", &self.sync_schedule);
+        formatter.finish()
+    }
+}
+impl ManagedKnowledgeBaseConnectorConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `connector_parameters`, unless `connector_parameters` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `connector_parameters` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `connector_parameters` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `connector_parameters`.
+    pub fn connector_parameters_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.connector_parameters_v2.0.as_ref(), self.connector_parameters.as_ref())
+    }
+}
 impl ManagedKnowledgeBaseConnectorConfiguration {
     /// Creates a new builder-style object to manufacture [`ManagedKnowledgeBaseConnectorConfiguration`](crate::types::ManagedKnowledgeBaseConnectorConfiguration).
     pub fn builder() -> crate::types::builders::ManagedKnowledgeBaseConnectorConfigurationBuilder {
@@ -39,13 +66,14 @@ impl ManagedKnowledgeBaseConnectorConfiguration {
 }
 
 /// A builder for [`ManagedKnowledgeBaseConnectorConfiguration`](crate::types::ManagedKnowledgeBaseConnectorConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ManagedKnowledgeBaseConnectorConfigurationBuilder {
     pub(crate) deletion_protection_configuration: ::std::option::Option<crate::types::DeletionProtectionConfiguration>,
     pub(crate) media_extraction_configuration: ::std::option::Option<crate::types::MediaExtractionConfiguration>,
     pub(crate) connector_parameters: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) sync_schedule: ::std::option::Option<crate::types::SyncSchedule>,
+    pub(crate) connector_parameters_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ManagedKnowledgeBaseConnectorConfigurationBuilder {
     /// <p>A safeguard against accidental bulk deletion of indexed content.</p>
@@ -104,13 +132,45 @@ impl ManagedKnowledgeBaseConnectorConfigurationBuilder {
     pub fn get_sync_schedule(&self) -> &::std::option::Option<crate::types::SyncSchedule> {
         &self.sync_schedule
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `connector_parameters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `connector_parameters` or [`set_connector_parameters`](Self::set_connector_parameters).
+    /// When it is set, the built value's `connector_parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn connector_parameters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.connector_parameters_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `connector_parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `connector_parameters` or [`set_connector_parameters`](Self::set_connector_parameters) take effect again.
+    pub fn set_connector_parameters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.connector_parameters_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `connector_parameters`, if one was set.
+    pub fn get_connector_parameters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.connector_parameters_v2
+    }
     /// Consumes the builder and constructs a [`ManagedKnowledgeBaseConnectorConfiguration`](crate::types::ManagedKnowledgeBaseConnectorConfiguration).
     pub fn build(self) -> crate::types::ManagedKnowledgeBaseConnectorConfiguration {
         crate::types::ManagedKnowledgeBaseConnectorConfiguration {
             deletion_protection_configuration: self.deletion_protection_configuration,
             media_extraction_configuration: self.media_extraction_configuration,
-            connector_parameters: self.connector_parameters,
+            connector_parameters: crate::document_v2_slot::public_value(self.connector_parameters_v2.as_ref(), self.connector_parameters),
             sync_schedule: self.sync_schedule,
+            connector_parameters_v2: crate::document_v2_slot::DocumentV2Slot(self.connector_parameters_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ManagedKnowledgeBaseConnectorConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ManagedKnowledgeBaseConnectorConfigurationBuilder");
+        formatter.field("deletion_protection_configuration", &self.deletion_protection_configuration);
+        formatter.field("media_extraction_configuration", &self.media_extraction_configuration);
+        formatter.field("connector_parameters", &self.connector_parameters);
+        formatter.field("sync_schedule", &self.sync_schedule);
+        formatter.finish()
     }
 }

@@ -86,6 +86,7 @@ impl UpdateContainerAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_container_association::UpdateContainerAssociation::orchestrate(&runtime_plugins, input).await
     }
 

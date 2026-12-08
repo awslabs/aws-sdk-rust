@@ -100,6 +100,7 @@ impl PutMetricDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_metric_data::PutMetricData::orchestrate(&runtime_plugins, input).await
     }
 

@@ -45,7 +45,7 @@ pub fn ser_put_bucket_notification_configuration_headers(
     if let ::std::option::Option::Some(inner_1) = &input.expected_bucket_owner {
         let formatted_2 = inner_1.as_str();
         let header_value = formatted_2;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "expected_bucket_owner",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -57,7 +57,7 @@ pub fn ser_put_bucket_notification_configuration_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_3);
         let formatted_4 = encoder.encode();
         let header_value = formatted_4;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "skip_destination_validation",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),

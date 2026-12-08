@@ -86,6 +86,7 @@ impl GetStaticIpsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_static_ips::GetStaticIps::orchestrate(&runtime_plugins, input).await
     }
 

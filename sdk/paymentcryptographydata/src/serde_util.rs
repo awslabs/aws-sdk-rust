@@ -274,27 +274,3 @@ pub(crate) fn wrapped_working_key_correct_errors(
     }
     builder
 }
-
-pub(crate) fn visa_amex_derivation_outputs_correct_errors(
-    mut builder: crate::types::builders::VisaAmexDerivationOutputsBuilder,
-) -> crate::types::builders::VisaAmexDerivationOutputsBuilder {
-    if builder.authorization_request_key_arn.is_none() {
-        builder.authorization_request_key_arn = Some(Default::default())
-    }
-    if builder.authorization_request_key_check_value.is_none() {
-        builder.authorization_request_key_check_value = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn validation_exception_field_correct_errors(
-    mut builder: crate::types::builders::ValidationExceptionFieldBuilder,
-) -> crate::types::builders::ValidationExceptionFieldBuilder {
-    if builder.path.is_none() {
-        builder.path = Some(Default::default())
-    }
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
-    }
-    builder
-}

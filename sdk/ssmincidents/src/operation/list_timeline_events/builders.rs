@@ -86,6 +86,7 @@ impl ListTimelineEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_timeline_events::ListTimelineEvents::orchestrate(&runtime_plugins, input).await
     }
 

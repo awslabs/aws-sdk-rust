@@ -86,6 +86,7 @@ impl ListEvidenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_evidence::ListEvidence::orchestrate(&runtime_plugins, input).await
     }
 

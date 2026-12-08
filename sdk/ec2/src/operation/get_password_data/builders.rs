@@ -90,6 +90,7 @@ impl GetPasswordDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_password_data::GetPasswordData::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateFailureModeFindingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_failure_mode_finding::UpdateFailureModeFinding::orchestrate(&runtime_plugins, input).await
     }
 

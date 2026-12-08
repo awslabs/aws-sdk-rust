@@ -86,6 +86,7 @@ impl ListFreeTrialStatusesV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_free_trial_statuses_v2::ListFreeTrialStatusesV2::orchestrate(&runtime_plugins, input).await
     }
 

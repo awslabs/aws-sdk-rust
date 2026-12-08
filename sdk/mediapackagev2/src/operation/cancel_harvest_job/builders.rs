@@ -86,6 +86,7 @@ impl CancelHarvestJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_harvest_job::CancelHarvestJob::orchestrate(&runtime_plugins, input).await
     }
 

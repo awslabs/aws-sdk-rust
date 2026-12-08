@@ -86,6 +86,7 @@ impl TerminateTargetInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_target_instances::TerminateTargetInstances::orchestrate(&runtime_plugins, input).await
     }
 

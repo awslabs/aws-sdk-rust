@@ -86,6 +86,7 @@ impl ListNodesSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_nodes_summary::ListNodesSummary::orchestrate(&runtime_plugins, input).await
     }
 

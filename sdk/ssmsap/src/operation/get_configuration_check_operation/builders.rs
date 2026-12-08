@@ -86,6 +86,7 @@ impl GetConfigurationCheckOperationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_configuration_check_operation::GetConfigurationCheckOperation::orchestrate(&runtime_plugins, input).await
     }
 

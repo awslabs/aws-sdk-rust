@@ -86,6 +86,7 @@ impl StartScanJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_scan_job::StartScanJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DescribeNetworkInterfacePermissionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_network_interface_permissions::DescribeNetworkInterfacePermissions::orchestrate(&runtime_plugins, input).await
     }
 

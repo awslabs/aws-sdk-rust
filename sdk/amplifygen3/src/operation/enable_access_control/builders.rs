@@ -86,6 +86,7 @@ impl EnableAccessControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_access_control::EnableAccessControl::orchestrate(&runtime_plugins, input).await
     }
 

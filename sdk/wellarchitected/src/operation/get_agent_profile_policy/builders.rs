@@ -86,6 +86,7 @@ impl GetAgentProfilePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_profile_policy::GetAgentProfilePolicy::orchestrate(&runtime_plugins, input).await
     }
 

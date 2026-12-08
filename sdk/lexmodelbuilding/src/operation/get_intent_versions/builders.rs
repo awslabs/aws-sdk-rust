@@ -90,6 +90,7 @@ impl GetIntentVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_intent_versions::GetIntentVersions::orchestrate(&runtime_plugins, input).await
     }
 

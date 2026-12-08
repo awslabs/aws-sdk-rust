@@ -87,6 +87,7 @@ impl StartFaceSearchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_face_search::StartFaceSearch::orchestrate(&runtime_plugins, input).await
     }
 

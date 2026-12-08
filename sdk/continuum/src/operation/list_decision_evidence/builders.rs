@@ -86,6 +86,7 @@ impl ListDecisionEvidenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_decision_evidence::ListDecisionEvidence::orchestrate(&runtime_plugins, input).await
     }
 

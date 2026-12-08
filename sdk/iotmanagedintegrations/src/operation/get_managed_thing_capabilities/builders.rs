@@ -86,6 +86,7 @@ impl GetManagedThingCapabilitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_managed_thing_capabilities::GetManagedThingCapabilities::orchestrate(&runtime_plugins, input).await
     }
 

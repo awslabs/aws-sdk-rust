@@ -96,6 +96,7 @@ impl AddCandidateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_candidate::AddCandidate::orchestrate(&runtime_plugins, input).await
     }
 

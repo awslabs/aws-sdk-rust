@@ -92,6 +92,7 @@ impl DeleteApplicationInputProcessingConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::delete_application_input_processing_configuration::DeleteApplicationInputProcessingConfiguration::orchestrate(
             &runtime_plugins,
             input,

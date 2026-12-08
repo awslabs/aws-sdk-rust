@@ -90,6 +90,7 @@ impl PutWorkloadIdentityProviderResourcePolicyFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::put_workload_identity_provider_resource_policy::PutWorkloadIdentityProviderResourcePolicy::orchestrate(
             &runtime_plugins,
             input,

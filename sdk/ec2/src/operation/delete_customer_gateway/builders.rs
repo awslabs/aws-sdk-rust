@@ -86,6 +86,7 @@ impl DeleteCustomerGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_customer_gateway::DeleteCustomerGateway::orchestrate(&runtime_plugins, input).await
     }
 

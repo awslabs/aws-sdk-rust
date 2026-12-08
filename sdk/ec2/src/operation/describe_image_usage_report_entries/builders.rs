@@ -87,6 +87,7 @@ impl DescribeImageUsageReportEntriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_image_usage_report_entries::DescribeImageUsageReportEntries::orchestrate(&runtime_plugins, input).await
     }
 

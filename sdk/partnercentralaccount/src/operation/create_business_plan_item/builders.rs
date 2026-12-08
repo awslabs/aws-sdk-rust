@@ -87,6 +87,7 @@ impl CreateBusinessPlanItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_business_plan_item::CreateBusinessPlanItem::orchestrate(&runtime_plugins, input).await
     }
 
@@ -420,6 +421,29 @@ impl CreateBusinessPlanItemFluentBuilder {
     /// <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>.</p>
     pub fn get_detail(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_detail()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `detail` or [`set_detail`](Self::set_detail).
+    /// When it is set, the built value's `detail` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn detail_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.detail_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`.
+    ///
+    /// Clearing it with `None` lets a value set with `detail` or [`set_detail`](Self::set_detail) take effect again.
+    pub fn set_detail_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_detail_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`, if one was set.
+    pub fn get_detail_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_detail_v2()
     }
     /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {

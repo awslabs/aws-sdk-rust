@@ -89,6 +89,7 @@ impl GetSagemakerServicecatalogPortfolioStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_sagemaker_servicecatalog_portfolio_status::GetSagemakerServicecatalogPortfolioStatus::orchestrate(
             &runtime_plugins,
             input,

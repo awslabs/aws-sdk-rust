@@ -86,6 +86,7 @@ impl DecreaseReplicaCountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::decrease_replica_count::DecreaseReplicaCount::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteProductSharingPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_product_sharing_policy::DeleteProductSharingPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetOpenIdTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_open_id_token::GetOpenIdToken::orchestrate(&runtime_plugins, input).await
     }
 

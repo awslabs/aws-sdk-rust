@@ -86,6 +86,7 @@ impl ListDiscoveredEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_discovered_endpoints::ListDiscoveredEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

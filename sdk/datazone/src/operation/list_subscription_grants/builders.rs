@@ -86,6 +86,7 @@ impl ListSubscriptionGrantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_subscription_grants::ListSubscriptionGrants::orchestrate(&runtime_plugins, input).await
     }
 

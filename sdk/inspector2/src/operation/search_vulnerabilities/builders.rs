@@ -86,6 +86,7 @@ impl SearchVulnerabilitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_vulnerabilities::SearchVulnerabilities::orchestrate(&runtime_plugins, input).await
     }
 

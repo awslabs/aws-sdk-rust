@@ -87,6 +87,7 @@ impl GetActionRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_action_recommendations::GetActionRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

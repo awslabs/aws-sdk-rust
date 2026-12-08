@@ -91,6 +91,7 @@ impl DeclineInvitationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::decline_invitations::DeclineInvitations::orchestrate(&runtime_plugins, input).await
     }
 

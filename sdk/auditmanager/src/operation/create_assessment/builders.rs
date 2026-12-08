@@ -86,6 +86,7 @@ impl CreateAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_assessment::CreateAssessment::orchestrate(&runtime_plugins, input).await
     }
 

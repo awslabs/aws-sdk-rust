@@ -89,6 +89,7 @@ impl ListRepositoriesForApprovalRuleTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_repositories_for_approval_rule_template::ListRepositoriesForApprovalRuleTemplate::orchestrate(&runtime_plugins, input)
             .await
     }

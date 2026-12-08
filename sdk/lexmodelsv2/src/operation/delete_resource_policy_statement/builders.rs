@@ -87,6 +87,7 @@ impl DeleteResourcePolicyStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resource_policy_statement::DeleteResourcePolicyStatement::orchestrate(&runtime_plugins, input).await
     }
 

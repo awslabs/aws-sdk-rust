@@ -86,6 +86,7 @@ impl ListSafetyRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_safety_rules::ListSafetyRules::orchestrate(&runtime_plugins, input).await
     }
 

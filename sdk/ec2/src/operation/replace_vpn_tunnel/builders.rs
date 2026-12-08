@@ -86,6 +86,7 @@ impl ReplaceVpnTunnelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::replace_vpn_tunnel::ReplaceVpnTunnel::orchestrate(&runtime_plugins, input).await
     }
 

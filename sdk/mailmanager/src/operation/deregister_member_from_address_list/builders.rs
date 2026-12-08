@@ -86,6 +86,7 @@ impl DeregisterMemberFromAddressListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_member_from_address_list::DeregisterMemberFromAddressList::orchestrate(&runtime_plugins, input).await
     }
 

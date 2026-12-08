@@ -87,6 +87,7 @@ impl DetachTrafficSourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_traffic_sources::DetachTrafficSources::orchestrate(&runtime_plugins, input).await
     }
 

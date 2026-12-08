@@ -86,6 +86,7 @@ impl GetDataQualityResultV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_quality_result_v2::GetDataQualityResultV2::orchestrate(&runtime_plugins, input).await
     }
 

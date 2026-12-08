@@ -87,6 +87,7 @@ impl GetSuiteRunReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_suite_run_report::GetSuiteRunReport::orchestrate(&runtime_plugins, input).await
     }
 

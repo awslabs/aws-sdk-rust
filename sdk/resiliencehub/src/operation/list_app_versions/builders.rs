@@ -86,6 +86,7 @@ impl ListAppVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_app_versions::ListAppVersions::orchestrate(&runtime_plugins, input).await
     }
 

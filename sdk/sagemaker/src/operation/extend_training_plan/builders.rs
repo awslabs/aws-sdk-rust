@@ -88,6 +88,7 @@ impl ExtendTrainingPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::extend_training_plan::ExtendTrainingPlan::orchestrate(&runtime_plugins, input).await
     }
 

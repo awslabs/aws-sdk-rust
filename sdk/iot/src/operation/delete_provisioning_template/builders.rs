@@ -87,6 +87,7 @@ impl DeleteProvisioningTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_provisioning_template::DeleteProvisioningTemplate::orchestrate(&runtime_plugins, input).await
     }
 

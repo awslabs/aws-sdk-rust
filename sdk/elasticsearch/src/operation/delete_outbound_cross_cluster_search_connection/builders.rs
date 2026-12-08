@@ -89,6 +89,7 @@ impl DeleteOutboundCrossClusterSearchConnectionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_outbound_cross_cluster_search_connection::DeleteOutboundCrossClusterSearchConnection::orchestrate(
             &runtime_plugins,
             input,

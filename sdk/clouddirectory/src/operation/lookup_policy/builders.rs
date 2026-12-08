@@ -86,6 +86,7 @@ impl LookupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::lookup_policy::LookupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

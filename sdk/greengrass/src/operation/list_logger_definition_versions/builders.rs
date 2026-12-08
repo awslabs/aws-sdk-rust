@@ -86,6 +86,7 @@ impl ListLoggerDefinitionVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_logger_definition_versions::ListLoggerDefinitionVersions::orchestrate(&runtime_plugins, input).await
     }
 

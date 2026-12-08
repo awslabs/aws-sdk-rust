@@ -86,6 +86,7 @@ impl RetryImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retry_image::RetryImage::orchestrate(&runtime_plugins, input).await
     }
 

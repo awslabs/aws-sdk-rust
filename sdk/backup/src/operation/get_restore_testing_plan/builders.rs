@@ -86,6 +86,7 @@ impl GetRestoreTestingPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_restore_testing_plan::GetRestoreTestingPlan::orchestrate(&runtime_plugins, input).await
     }
 

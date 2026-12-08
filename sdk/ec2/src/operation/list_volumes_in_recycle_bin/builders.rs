@@ -86,6 +86,7 @@ impl ListVolumesInRecycleBinFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_volumes_in_recycle_bin::ListVolumesInRecycleBin::orchestrate(&runtime_plugins, input).await
     }
 

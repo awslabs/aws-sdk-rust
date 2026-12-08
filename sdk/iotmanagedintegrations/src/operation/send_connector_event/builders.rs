@@ -86,6 +86,7 @@ impl SendConnectorEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_connector_event::SendConnectorEvent::orchestrate(&runtime_plugins, input).await
     }
 

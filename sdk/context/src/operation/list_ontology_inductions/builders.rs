@@ -86,6 +86,7 @@ impl ListOntologyInductionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ontology_inductions::ListOntologyInductions::orchestrate(&runtime_plugins, input).await
     }
 

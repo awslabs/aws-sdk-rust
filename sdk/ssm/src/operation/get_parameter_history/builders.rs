@@ -91,6 +91,7 @@ impl GetParameterHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_parameter_history::GetParameterHistory::orchestrate(&runtime_plugins, input).await
     }
 

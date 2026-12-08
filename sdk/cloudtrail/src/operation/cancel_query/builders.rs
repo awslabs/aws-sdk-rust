@@ -89,6 +89,7 @@ impl CancelQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_query::CancelQuery::orchestrate(&runtime_plugins, input).await
     }
 

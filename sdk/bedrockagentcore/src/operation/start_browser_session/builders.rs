@@ -100,6 +100,7 @@ impl StartBrowserSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_browser_session::StartBrowserSession::orchestrate(&runtime_plugins, input).await
     }
 

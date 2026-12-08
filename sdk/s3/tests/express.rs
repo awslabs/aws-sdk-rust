@@ -483,7 +483,7 @@ async fn s3_express_request_contains_metric_j() {
         .await
         .expect("Request should succeed");
 
-    let requests = http_client.take_requests().await;
+    let requests = http_client.take_requests_http_1x().await;
 
     let s3_express_request = requests
         .iter()

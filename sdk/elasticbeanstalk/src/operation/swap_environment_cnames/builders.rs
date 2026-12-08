@@ -86,6 +86,7 @@ impl SwapEnvironmentCNAMEsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::swap_environment_cnames::SwapEnvironmentCNAMEs::orchestrate(&runtime_plugins, input).await
     }
 

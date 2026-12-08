@@ -86,6 +86,7 @@ impl UpdateServicePrimaryTaskSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_primary_task_set::UpdateServicePrimaryTaskSet::orchestrate(&runtime_plugins, input).await
     }
 

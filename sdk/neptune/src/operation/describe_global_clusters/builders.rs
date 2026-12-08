@@ -86,6 +86,7 @@ impl DescribeGlobalClustersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_global_clusters::DescribeGlobalClusters::orchestrate(&runtime_plugins, input).await
     }
 

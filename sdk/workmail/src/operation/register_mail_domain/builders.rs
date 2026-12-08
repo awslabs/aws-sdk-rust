@@ -86,6 +86,7 @@ impl RegisterMailDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_mail_domain::RegisterMailDomain::orchestrate(&runtime_plugins, input).await
     }
 

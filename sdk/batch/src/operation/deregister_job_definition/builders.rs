@@ -86,6 +86,7 @@ impl DeregisterJobDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_job_definition::DeregisterJobDefinition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl PutConfigurationRecorderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_configuration_recorder::PutConfigurationRecorder::orchestrate(&runtime_plugins, input).await
     }
 

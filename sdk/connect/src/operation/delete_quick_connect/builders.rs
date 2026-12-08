@@ -96,6 +96,7 @@ impl DeleteQuickConnectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_quick_connect::DeleteQuickConnect::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateIdentityProviderSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_identity_provider_settings::UpdateIdentityProviderSettings::orchestrate(&runtime_plugins, input).await
     }
 

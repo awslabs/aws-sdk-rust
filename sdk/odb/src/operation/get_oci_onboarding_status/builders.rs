@@ -86,6 +86,7 @@ impl GetOciOnboardingStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_oci_onboarding_status::GetOciOnboardingStatus::orchestrate(&runtime_plugins, input).await
     }
 

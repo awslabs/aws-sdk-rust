@@ -86,6 +86,7 @@ impl DeleteIndexFieldFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_index_field::DeleteIndexField::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopVectorEnrichmentJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_vector_enrichment_job::StopVectorEnrichmentJob::orchestrate(&runtime_plugins, input).await
     }
 

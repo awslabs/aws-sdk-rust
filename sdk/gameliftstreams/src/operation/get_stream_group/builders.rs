@@ -86,6 +86,7 @@ impl GetStreamGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_stream_group::GetStreamGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetMetricPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_metric_policy::GetMetricPolicy::orchestrate(&runtime_plugins, input).await
     }
 

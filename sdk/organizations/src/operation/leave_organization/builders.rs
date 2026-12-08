@@ -112,6 +112,7 @@ impl LeaveOrganizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::leave_organization::LeaveOrganization::orchestrate(&runtime_plugins, input).await
     }
 

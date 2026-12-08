@@ -87,6 +87,7 @@ impl SetIdentityPoolRolesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_identity_pool_roles::SetIdentityPoolRoles::orchestrate(&runtime_plugins, input).await
     }
 

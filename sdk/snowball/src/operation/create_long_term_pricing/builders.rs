@@ -86,6 +86,7 @@ impl CreateLongTermPricingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_long_term_pricing::CreateLongTermPricing::orchestrate(&runtime_plugins, input).await
     }
 

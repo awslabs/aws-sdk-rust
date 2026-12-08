@@ -103,6 +103,7 @@ impl ListCoreDevicesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_core_devices::ListCoreDevices::orchestrate(&runtime_plugins, input).await
     }
 

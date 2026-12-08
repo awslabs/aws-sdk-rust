@@ -87,6 +87,7 @@ impl UpdateVirtualInterfaceAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_virtual_interface_attributes::UpdateVirtualInterfaceAttributes::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl BatchPutContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_put_contact::BatchPutContact::orchestrate(&runtime_plugins, input).await
     }
 

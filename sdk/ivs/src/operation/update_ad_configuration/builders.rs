@@ -86,6 +86,7 @@ impl UpdateAdConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ad_configuration::UpdateAdConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

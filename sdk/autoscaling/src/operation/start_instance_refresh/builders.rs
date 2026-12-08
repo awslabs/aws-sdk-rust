@@ -90,6 +90,7 @@ impl StartInstanceRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_instance_refresh::StartInstanceRefresh::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetTaxRegistrationDocumentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_tax_registration_document::GetTaxRegistrationDocument::orchestrate(&runtime_plugins, input).await
     }
 

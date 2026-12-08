@@ -86,6 +86,7 @@ impl StopStackSetOperationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_stack_set_operation::StopStackSetOperation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopProductSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_product_subscription::StopProductSubscription::orchestrate(&runtime_plugins, input).await
     }
 

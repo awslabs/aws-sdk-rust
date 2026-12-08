@@ -86,6 +86,7 @@ impl GetAttachedFileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_attached_file::GetAttachedFile::orchestrate(&runtime_plugins, input).await
     }
 

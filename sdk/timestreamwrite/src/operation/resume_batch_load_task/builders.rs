@@ -86,6 +86,7 @@ impl ResumeBatchLoadTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_batch_load_task::ResumeBatchLoadTask::orchestrate(&runtime_plugins, input).await
     }
 

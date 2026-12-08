@@ -95,6 +95,7 @@ impl GetUserAuthFactorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_user_auth_factors::GetUserAuthFactors::orchestrate(&runtime_plugins, input).await
     }
 

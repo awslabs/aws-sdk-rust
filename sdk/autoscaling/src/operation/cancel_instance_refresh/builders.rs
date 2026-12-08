@@ -88,6 +88,7 @@ impl CancelInstanceRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_instance_refresh::CancelInstanceRefresh::orchestrate(&runtime_plugins, input).await
     }
 

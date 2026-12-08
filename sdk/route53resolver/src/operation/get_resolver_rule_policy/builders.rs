@@ -86,6 +86,7 @@ impl GetResolverRulePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resolver_rule_policy::GetResolverRulePolicy::orchestrate(&runtime_plugins, input).await
     }
 

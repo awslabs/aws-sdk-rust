@@ -87,6 +87,7 @@ impl GetEnvironmentTemplateVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_environment_template_version::GetEnvironmentTemplateVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -14,39 +14,3 @@ where
         .map_err(|error| ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(error))
         .map_err(::std::convert::Into::into)
 }
-
-pub(crate) mod shape_get_raw_message_content;
-
-pub fn parse_http_error_metadata(
-    _response_status: u16,
-    response_headers: &::aws_smithy_runtime_api::http::Headers,
-    response_body: &[u8],
-) -> ::std::result::Result<::aws_smithy_types::error::metadata::Builder, ::aws_smithy_json::deserialize::error::DeserializeError> {
-    crate::json_errors::parse_error_metadata(response_body, response_headers)
-}
-
-pub(crate) mod shape_put_raw_message_content;
-
-pub(crate) mod shape_get_raw_message_content_output;
-
-pub(crate) fn or_empty_doc(data: &[u8]) -> &[u8] {
-    if data.is_empty() {
-        b"{}"
-    } else {
-        data
-    }
-}
-
-pub(crate) mod shape_invalid_content_location;
-
-pub(crate) mod shape_message_frozen;
-
-pub(crate) mod shape_message_rejected;
-
-pub(crate) mod shape_put_raw_message_content_input;
-
-pub(crate) mod shape_resource_not_found_exception;
-
-pub(crate) mod shape_raw_message_content;
-
-pub(crate) mod shape_s3_reference;

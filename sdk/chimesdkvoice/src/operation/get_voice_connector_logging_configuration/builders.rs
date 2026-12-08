@@ -89,6 +89,7 @@ impl GetVoiceConnectorLoggingConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_voice_connector_logging_configuration::GetVoiceConnectorLoggingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

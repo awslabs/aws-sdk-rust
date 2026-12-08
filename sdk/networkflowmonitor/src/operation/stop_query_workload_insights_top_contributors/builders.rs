@@ -90,6 +90,7 @@ impl StopQueryWorkloadInsightsTopContributorsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::stop_query_workload_insights_top_contributors::StopQueryWorkloadInsightsTopContributors::orchestrate(
             &runtime_plugins,
             input,

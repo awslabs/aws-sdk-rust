@@ -94,12 +94,14 @@ impl DeleteAccountDefaultProtectConfigurationOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::delete_account_default_protect_configuration::DeleteAccountDefaultProtectConfigurationOutput {
-                default_protect_configuration_arn: self.default_protect_configuration_arn
+                default_protect_configuration_arn:
+                    self.default_protect_configuration_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("default_protect_configuration_arn", "default_protect_configuration_arn was not specified but it is required when building DeleteAccountDefaultProtectConfigurationOutput")
                     )?
                 ,
-                default_protect_configuration_id: self.default_protect_configuration_id
+                default_protect_configuration_id:
+                    self.default_protect_configuration_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("default_protect_configuration_id", "default_protect_configuration_id was not specified but it is required when building DeleteAccountDefaultProtectConfigurationOutput")
                     )?

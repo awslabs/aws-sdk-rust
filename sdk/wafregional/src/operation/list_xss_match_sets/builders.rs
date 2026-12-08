@@ -90,6 +90,7 @@ impl ListXssMatchSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_xss_match_sets::ListXssMatchSets::orchestrate(&runtime_plugins, input).await
     }
 

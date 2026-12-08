@@ -87,6 +87,7 @@ impl StartAssessmentReportExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_assessment_report_export::StartAssessmentReportExport::orchestrate(&runtime_plugins, input).await
     }
 

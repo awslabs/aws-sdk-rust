@@ -86,6 +86,7 @@ impl AssociateIpamResourceDiscoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_ipam_resource_discovery::AssociateIpamResourceDiscovery::orchestrate(&runtime_plugins, input).await
     }
 

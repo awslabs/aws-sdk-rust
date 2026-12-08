@@ -86,6 +86,7 @@ impl DeleteAggregatorV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_aggregator_v2::DeleteAggregatorV2::orchestrate(&runtime_plugins, input).await
     }
 

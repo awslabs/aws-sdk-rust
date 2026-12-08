@@ -97,6 +97,7 @@ impl PutTableRecordExpirationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::put_table_record_expiration_configuration::PutTableRecordExpirationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

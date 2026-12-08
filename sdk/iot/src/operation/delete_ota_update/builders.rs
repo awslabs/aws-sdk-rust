@@ -87,6 +87,7 @@ impl DeleteOTAUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ota_update::DeleteOTAUpdate::orchestrate(&runtime_plugins, input).await
     }
 

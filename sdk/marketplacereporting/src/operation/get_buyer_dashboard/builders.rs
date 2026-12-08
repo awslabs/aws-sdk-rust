@@ -95,6 +95,7 @@ impl GetBuyerDashboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_buyer_dashboard::GetBuyerDashboard::orchestrate(&runtime_plugins, input).await
     }
 

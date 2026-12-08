@@ -86,6 +86,7 @@ impl DeleteMultiRegionClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_multi_region_cluster::DeleteMultiRegionCluster::orchestrate(&runtime_plugins, input).await
     }
 

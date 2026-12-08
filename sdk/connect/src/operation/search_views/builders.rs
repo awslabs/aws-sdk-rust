@@ -86,6 +86,7 @@ impl SearchViewsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_views::SearchViews::orchestrate(&runtime_plugins, input).await
     }
 

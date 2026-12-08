@@ -99,6 +99,7 @@ impl UpdateAcceleratorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_accelerator::UpdateAccelerator::orchestrate(&runtime_plugins, input).await
     }
 

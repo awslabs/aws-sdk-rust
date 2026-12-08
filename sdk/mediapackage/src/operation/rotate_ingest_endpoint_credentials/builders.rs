@@ -86,6 +86,7 @@ impl RotateIngestEndpointCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rotate_ingest_endpoint_credentials::RotateIngestEndpointCredentials::orchestrate(&runtime_plugins, input).await
     }
 

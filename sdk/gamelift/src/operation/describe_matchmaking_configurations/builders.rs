@@ -91,6 +91,7 @@ impl DescribeMatchmakingConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_matchmaking_configurations::DescribeMatchmakingConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

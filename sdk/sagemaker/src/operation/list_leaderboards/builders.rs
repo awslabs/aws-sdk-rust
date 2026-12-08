@@ -86,6 +86,7 @@ impl ListLeaderboardsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_leaderboards::ListLeaderboards::orchestrate(&runtime_plugins, input).await
     }
 

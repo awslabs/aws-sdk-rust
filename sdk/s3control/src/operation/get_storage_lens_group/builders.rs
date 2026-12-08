@@ -88,6 +88,7 @@ impl GetStorageLensGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_storage_lens_group::GetStorageLensGroup::orchestrate(&runtime_plugins, input).await
     }
 

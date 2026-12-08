@@ -87,6 +87,7 @@ impl DescribeFleetMetricFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_fleet_metric::DescribeFleetMetric::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetPrimaryEmailUpdateStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_primary_email_update_status::GetPrimaryEmailUpdateStatus::orchestrate(&runtime_plugins, input).await
     }
 

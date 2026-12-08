@@ -86,6 +86,7 @@ impl ListTypesByAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_types_by_association::ListTypesByAssociation::orchestrate(&runtime_plugins, input).await
     }
 

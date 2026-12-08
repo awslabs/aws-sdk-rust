@@ -86,6 +86,7 @@ impl ListLicenseAssetGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_license_asset_groups::ListLicenseAssetGroups::orchestrate(&runtime_plugins, input).await
     }
 

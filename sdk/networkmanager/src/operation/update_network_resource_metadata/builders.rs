@@ -86,6 +86,7 @@ impl UpdateNetworkResourceMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_network_resource_metadata::UpdateNetworkResourceMetadata::orchestrate(&runtime_plugins, input).await
     }
 

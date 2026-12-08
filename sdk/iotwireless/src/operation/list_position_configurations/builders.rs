@@ -89,6 +89,7 @@ impl ListPositionConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_position_configurations::ListPositionConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

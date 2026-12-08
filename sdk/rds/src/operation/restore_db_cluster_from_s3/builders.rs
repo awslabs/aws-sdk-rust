@@ -92,6 +92,7 @@ impl RestoreDBClusterFromS3FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_db_cluster_from_s3::RestoreDBClusterFromS3::orchestrate(&runtime_plugins, input).await
     }
 

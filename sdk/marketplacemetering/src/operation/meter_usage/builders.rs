@@ -107,6 +107,7 @@ impl MeterUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::meter_usage::MeterUsage::orchestrate(&runtime_plugins, input).await
     }
 

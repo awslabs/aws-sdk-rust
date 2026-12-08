@@ -86,6 +86,7 @@ impl StopBatchEvaluationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_batch_evaluation::StopBatchEvaluation::orchestrate(&runtime_plugins, input).await
     }
 

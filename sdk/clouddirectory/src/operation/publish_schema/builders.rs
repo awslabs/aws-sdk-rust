@@ -86,6 +86,7 @@ impl PublishSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_schema::PublishSchema::orchestrate(&runtime_plugins, input).await
     }
 

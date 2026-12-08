@@ -89,6 +89,7 @@ impl DescribeConfigurationRecordersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_configuration_recorders::DescribeConfigurationRecorders::orchestrate(&runtime_plugins, input).await
     }
 

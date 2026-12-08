@@ -87,6 +87,7 @@ impl GetHostedZoneChangeBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_hosted_zone_change_batch::GetHostedZoneChangeBatch::orchestrate(&runtime_plugins, input).await
     }
 

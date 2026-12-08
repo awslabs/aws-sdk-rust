@@ -86,6 +86,7 @@ impl GetVPCEConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vpce_configuration::GetVPCEConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

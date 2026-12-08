@@ -86,6 +86,7 @@ impl ListBrokersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_brokers::ListBrokers::orchestrate(&runtime_plugins, input).await
     }
 

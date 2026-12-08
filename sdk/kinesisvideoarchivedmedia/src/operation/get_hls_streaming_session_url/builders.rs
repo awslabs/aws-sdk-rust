@@ -145,6 +145,7 @@ impl GetHLSStreamingSessionURLFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_hls_streaming_session_url::GetHLSStreamingSessionURL::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl UpdatePipelineNotificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_pipeline_notifications::UpdatePipelineNotifications::orchestrate(&runtime_plugins, input).await
     }
 

@@ -101,6 +101,7 @@ impl InvokeInlineAgentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_inline_agent::InvokeInlineAgent::orchestrate(&runtime_plugins, input).await
     }
 

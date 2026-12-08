@@ -92,6 +92,7 @@ impl DeleteNetworkFirewallTransitGatewayAttachmentFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::delete_network_firewall_transit_gateway_attachment::DeleteNetworkFirewallTransitGatewayAttachment::orchestrate(
             &runtime_plugins,
             input,

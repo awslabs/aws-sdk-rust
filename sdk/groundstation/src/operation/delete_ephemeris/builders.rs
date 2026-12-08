@@ -86,6 +86,7 @@ impl DeleteEphemerisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ephemeris::DeleteEphemeris::orchestrate(&runtime_plugins, input).await
     }
 

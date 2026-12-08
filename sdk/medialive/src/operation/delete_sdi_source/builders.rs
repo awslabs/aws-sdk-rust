@@ -86,6 +86,7 @@ impl DeleteSdiSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_sdi_source::DeleteSdiSource::orchestrate(&runtime_plugins, input).await
     }
 

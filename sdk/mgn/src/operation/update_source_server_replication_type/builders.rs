@@ -87,6 +87,7 @@ impl UpdateSourceServerReplicationTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_source_server_replication_type::UpdateSourceServerReplicationType::orchestrate(&runtime_plugins, input).await
     }
 

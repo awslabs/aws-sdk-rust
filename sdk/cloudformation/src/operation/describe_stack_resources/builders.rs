@@ -92,6 +92,7 @@ impl DescribeStackResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stack_resources::DescribeStackResources::orchestrate(&runtime_plugins, input).await
     }
 

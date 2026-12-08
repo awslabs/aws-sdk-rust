@@ -86,6 +86,7 @@ impl TestTransformerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_transformer::TestTransformer::orchestrate(&runtime_plugins, input).await
     }
 

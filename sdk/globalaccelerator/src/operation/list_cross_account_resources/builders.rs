@@ -86,6 +86,7 @@ impl ListCrossAccountResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cross_account_resources::ListCrossAccountResources::orchestrate(&runtime_plugins, input).await
     }
 

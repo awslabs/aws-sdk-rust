@@ -86,6 +86,7 @@ impl UpdateImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_image::UpdateImage::orchestrate(&runtime_plugins, input).await
     }
 

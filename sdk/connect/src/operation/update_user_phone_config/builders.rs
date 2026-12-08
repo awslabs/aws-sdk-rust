@@ -88,6 +88,7 @@ impl UpdateUserPhoneConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_phone_config::UpdateUserPhoneConfig::orchestrate(&runtime_plugins, input).await
     }
 

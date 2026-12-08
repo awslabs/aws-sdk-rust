@@ -90,6 +90,7 @@ impl RemoveClientIDFromOpenIDConnectProviderFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::remove_client_id_from_open_id_connect_provider::RemoveClientIDFromOpenIDConnectProvider::orchestrate(
             &runtime_plugins,
             input,

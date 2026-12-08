@@ -106,6 +106,7 @@ impl DeleteBucketIntelligentTieringConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_bucket_intelligent_tiering_configuration::DeleteBucketIntelligentTieringConfiguration::orchestrate(
             &runtime_plugins,
             input,

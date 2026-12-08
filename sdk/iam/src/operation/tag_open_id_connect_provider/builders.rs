@@ -100,6 +100,7 @@ impl TagOpenIDConnectProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_open_id_connect_provider::TagOpenIDConnectProvider::orchestrate(&runtime_plugins, input).await
     }
 

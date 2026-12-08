@@ -86,6 +86,7 @@ impl RegisterMarketplaceModelEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_marketplace_model_endpoint::RegisterMarketplaceModelEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

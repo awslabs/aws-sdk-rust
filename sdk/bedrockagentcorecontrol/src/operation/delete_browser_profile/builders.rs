@@ -86,6 +86,7 @@ impl DeleteBrowserProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_browser_profile::DeleteBrowserProfile::orchestrate(&runtime_plugins, input).await
     }
 

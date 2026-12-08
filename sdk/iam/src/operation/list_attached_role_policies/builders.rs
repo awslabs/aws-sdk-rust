@@ -88,6 +88,7 @@ impl ListAttachedRolePoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_attached_role_policies::ListAttachedRolePolicies::orchestrate(&runtime_plugins, input).await
     }
 

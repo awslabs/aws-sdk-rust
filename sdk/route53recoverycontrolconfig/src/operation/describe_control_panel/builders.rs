@@ -86,6 +86,7 @@ impl DescribeControlPanelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_control_panel::DescribeControlPanel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl TestRenderTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_render_template::TestRenderTemplate::orchestrate(&runtime_plugins, input).await
     }
 

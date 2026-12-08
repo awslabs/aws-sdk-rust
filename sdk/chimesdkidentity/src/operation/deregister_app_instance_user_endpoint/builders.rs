@@ -86,6 +86,7 @@ impl DeregisterAppInstanceUserEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_app_instance_user_endpoint::DeregisterAppInstanceUserEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

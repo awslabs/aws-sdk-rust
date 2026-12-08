@@ -86,6 +86,7 @@ impl GetAwsNetworkPerformanceDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_aws_network_performance_data::GetAwsNetworkPerformanceData::orchestrate(&runtime_plugins, input).await
     }
 

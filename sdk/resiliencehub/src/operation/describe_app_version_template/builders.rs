@@ -86,6 +86,7 @@ impl DescribeAppVersionTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_app_version_template::DescribeAppVersionTemplate::orchestrate(&runtime_plugins, input).await
     }
 

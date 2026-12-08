@@ -86,6 +86,7 @@ impl ListControlPanelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_control_panels::ListControlPanels::orchestrate(&runtime_plugins, input).await
     }
 

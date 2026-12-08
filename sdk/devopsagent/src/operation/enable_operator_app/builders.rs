@@ -86,6 +86,7 @@ impl EnableOperatorAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_operator_app::EnableOperatorApp::orchestrate(&runtime_plugins, input).await
     }
 

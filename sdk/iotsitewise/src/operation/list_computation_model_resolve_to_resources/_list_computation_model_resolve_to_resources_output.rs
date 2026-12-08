@@ -101,12 +101,14 @@ impl ListComputationModelResolveToResourcesOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_computation_model_resolve_to_resources::ListComputationModelResolveToResourcesOutput {
-                computation_model_resolve_to_resource_summaries: self.computation_model_resolve_to_resource_summaries
+                computation_model_resolve_to_resource_summaries:
+                    self.computation_model_resolve_to_resource_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("computation_model_resolve_to_resource_summaries", "computation_model_resolve_to_resource_summaries was not specified but it is required when building ListComputationModelResolveToResourcesOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

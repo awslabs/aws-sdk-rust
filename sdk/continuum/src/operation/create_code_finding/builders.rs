@@ -86,6 +86,7 @@ impl CreateCodeFindingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_code_finding::CreateCodeFinding::orchestrate(&runtime_plugins, input).await
     }
 
@@ -135,6 +136,29 @@ impl CreateCodeFindingFluentBuilder {
     /// The OCSF finding document to ingest, verbatim. Must declare a class_uid Continuum supports (2002 Vulnerability Finding, or 2007 Application Security Posture Finding) and validate against the vendored OCSF JSON Schema for that class, including the Continuum overlay requirements that finding_info.uid be present and that vulnerabilities\[0\].affected_code\[0\].file identify the code location. With several repositories in the environment, the file path must begin with the repository name. Maximum size 256 KB. Stored verbatim and normalized into the typed Finding members returned by GetCodeFinding. GetCodeFinding does not return the document itself.
     pub fn get_ocsf_document(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_ocsf_document()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `ocsf_document`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `ocsf_document` or [`set_ocsf_document`](Self::set_ocsf_document).
+    /// When it is set, the built value's `ocsf_document` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn ocsf_document_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.ocsf_document_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `ocsf_document`.
+    ///
+    /// Clearing it with `None` lets a value set with `ocsf_document` or [`set_ocsf_document`](Self::set_ocsf_document) take effect again.
+    pub fn set_ocsf_document_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_ocsf_document_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `ocsf_document`, if one was set.
+    pub fn get_ocsf_document_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_ocsf_document_v2()
     }
     /// Caller-provided idempotency token. A retry with the same token and an identical finding document replays the original result; the same token with different content is rejected.
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {

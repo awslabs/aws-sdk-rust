@@ -86,6 +86,7 @@ impl DeleteRuntimeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_runtime::DeleteRuntime::orchestrate(&runtime_plugins, input).await
     }
 

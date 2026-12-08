@@ -98,9 +98,11 @@ impl ListConformancePackComplianceScoresOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_conformance_pack_compliance_scores::ListConformancePackComplianceScoresOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                conformance_pack_compliance_scores: self.conformance_pack_compliance_scores
+                conformance_pack_compliance_scores:
+                    self.conformance_pack_compliance_scores
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("conformance_pack_compliance_scores", "conformance_pack_compliance_scores was not specified but it is required when building ListConformancePackComplianceScoresOutput")
                     )?

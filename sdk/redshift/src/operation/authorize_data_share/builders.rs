@@ -86,6 +86,7 @@ impl AuthorizeDataShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::authorize_data_share::AuthorizeDataShare::orchestrate(&runtime_plugins, input).await
     }
 

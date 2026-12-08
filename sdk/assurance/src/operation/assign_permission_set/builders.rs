@@ -86,6 +86,7 @@ impl AssignPermissionSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assign_permission_set::AssignPermissionSet::orchestrate(&runtime_plugins, input).await
     }
 

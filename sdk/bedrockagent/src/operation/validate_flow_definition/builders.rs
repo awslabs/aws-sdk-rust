@@ -86,6 +86,7 @@ impl ValidateFlowDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_flow_definition::ValidateFlowDefinition::orchestrate(&runtime_plugins, input).await
     }
 

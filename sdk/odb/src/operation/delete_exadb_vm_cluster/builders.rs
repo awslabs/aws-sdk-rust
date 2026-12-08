@@ -86,6 +86,7 @@ impl DeleteExadbVmClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_exadb_vm_cluster::DeleteExadbVmCluster::orchestrate(&runtime_plugins, input).await
     }
 

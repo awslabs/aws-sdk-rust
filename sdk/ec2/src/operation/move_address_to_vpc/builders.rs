@@ -89,6 +89,7 @@ impl MoveAddressToVpcFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::move_address_to_vpc::MoveAddressToVpc::orchestrate(&runtime_plugins, input).await
     }
 

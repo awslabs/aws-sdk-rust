@@ -86,6 +86,7 @@ impl DeletePlaybackRestrictionPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_playback_restriction_policy::DeletePlaybackRestrictionPolicy::orchestrate(&runtime_plugins, input).await
     }
 

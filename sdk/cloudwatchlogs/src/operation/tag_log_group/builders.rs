@@ -93,6 +93,7 @@ impl TagLogGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_log_group::TagLogGroup::orchestrate(&runtime_plugins, input).await
     }
 

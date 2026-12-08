@@ -97,6 +97,7 @@ impl DescribeUserPoolDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_user_pool_domain::DescribeUserPoolDomain::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl PutLogGroupDeletionProtectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_log_group_deletion_protection::PutLogGroupDeletionProtection::orchestrate(&runtime_plugins, input).await
     }
 

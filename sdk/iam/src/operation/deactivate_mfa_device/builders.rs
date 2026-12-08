@@ -87,6 +87,7 @@ impl DeactivateMFADeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deactivate_mfa_device::DeactivateMFADevice::orchestrate(&runtime_plugins, input).await
     }
 

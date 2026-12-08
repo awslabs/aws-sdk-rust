@@ -87,6 +87,7 @@ impl ListEnvironmentTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_environment_templates::ListEnvironmentTemplates::orchestrate(&runtime_plugins, input).await
     }
 

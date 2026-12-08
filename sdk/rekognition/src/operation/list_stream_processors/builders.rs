@@ -90,6 +90,7 @@ impl ListStreamProcessorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stream_processors::ListStreamProcessors::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DescribeCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_certificate::DescribeCertificate::orchestrate(&runtime_plugins, input).await
     }
 

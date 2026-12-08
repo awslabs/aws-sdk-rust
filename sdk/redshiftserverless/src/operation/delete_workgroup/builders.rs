@@ -86,6 +86,7 @@ impl DeleteWorkgroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workgroup::DeleteWorkgroup::orchestrate(&runtime_plugins, input).await
     }
 

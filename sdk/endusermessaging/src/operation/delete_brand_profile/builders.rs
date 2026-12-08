@@ -86,6 +86,7 @@ impl DeleteBrandProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_brand_profile::DeleteBrandProfile::orchestrate(&runtime_plugins, input).await
     }
 

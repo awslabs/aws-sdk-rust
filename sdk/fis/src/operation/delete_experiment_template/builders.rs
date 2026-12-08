@@ -86,6 +86,7 @@ impl DeleteExperimentTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_experiment_template::DeleteExperimentTemplate::orchestrate(&runtime_plugins, input).await
     }
 

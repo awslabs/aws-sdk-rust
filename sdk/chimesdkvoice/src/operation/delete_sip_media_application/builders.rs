@@ -86,6 +86,7 @@ impl DeleteSipMediaApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_sip_media_application::DeleteSipMediaApplication::orchestrate(&runtime_plugins, input).await
     }
 

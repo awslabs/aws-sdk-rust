@@ -86,6 +86,7 @@ impl StopRuntimeSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_runtime_session::StopRuntimeSession::orchestrate(&runtime_plugins, input).await
     }
 

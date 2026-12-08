@@ -86,6 +86,7 @@ impl BatchDetectKeyPhrasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_detect_key_phrases::BatchDetectKeyPhrases::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl RejectDomainTransferFromAnotherAwsAccountFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::reject_domain_transfer_from_another_aws_account::RejectDomainTransferFromAnotherAwsAccount::orchestrate(
             &runtime_plugins,
             input,

@@ -96,6 +96,7 @@ impl GetTableAutoScalingSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_auto_scaling_settings::GetTableAutoScalingSettings::orchestrate(&runtime_plugins, input).await
     }
 

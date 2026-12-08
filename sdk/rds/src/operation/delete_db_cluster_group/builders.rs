@@ -87,6 +87,7 @@ impl DeleteDBClusterGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_db_cluster_group::DeleteDBClusterGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -99,6 +99,7 @@ impl InitiateVaultLockFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::initiate_vault_lock::InitiateVaultLock::orchestrate(&runtime_plugins, input).await
     }
 

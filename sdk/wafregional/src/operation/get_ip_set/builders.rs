@@ -84,6 +84,7 @@ impl GetIPSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ip_set::GetIPSet::orchestrate(&runtime_plugins, input).await
     }
 

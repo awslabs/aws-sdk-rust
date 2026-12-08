@@ -92,6 +92,7 @@ impl UpdateQualificationTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_qualification_type::UpdateQualificationType::orchestrate(&runtime_plugins, input).await
     }
 

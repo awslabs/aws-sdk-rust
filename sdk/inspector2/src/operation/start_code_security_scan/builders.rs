@@ -86,6 +86,7 @@ impl StartCodeSecurityScanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_code_security_scan::StartCodeSecurityScan::orchestrate(&runtime_plugins, input).await
     }
 

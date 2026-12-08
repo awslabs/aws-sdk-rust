@@ -86,6 +86,7 @@ impl GetMediaPipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_media_pipeline::GetMediaPipeline::orchestrate(&runtime_plugins, input).await
     }
 

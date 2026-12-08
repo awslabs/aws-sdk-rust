@@ -86,6 +86,7 @@ impl GetCapacityTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_capacity_task::GetCapacityTask::orchestrate(&runtime_plugins, input).await
     }
 

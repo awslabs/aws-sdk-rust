@@ -86,6 +86,7 @@ impl DeleteRuntimeVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_runtime_version::DeleteRuntimeVersion::orchestrate(&runtime_plugins, input).await
     }
 

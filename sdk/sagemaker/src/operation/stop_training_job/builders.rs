@@ -87,6 +87,7 @@ impl StopTrainingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_training_job::StopTrainingJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cluster::DeleteCluster::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ResetEncryptionKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_encryption_key::ResetEncryptionKey::orchestrate(&runtime_plugins, input).await
     }
 

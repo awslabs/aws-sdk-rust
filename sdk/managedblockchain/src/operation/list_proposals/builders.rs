@@ -87,6 +87,7 @@ impl ListProposalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_proposals::ListProposals::orchestrate(&runtime_plugins, input).await
     }
 

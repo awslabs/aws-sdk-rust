@@ -86,6 +86,7 @@ impl GetCustomRulePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_custom_rule_policy::GetCustomRulePolicy::orchestrate(&runtime_plugins, input).await
     }
 

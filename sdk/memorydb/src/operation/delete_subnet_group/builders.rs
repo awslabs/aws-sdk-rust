@@ -86,6 +86,7 @@ impl DeleteSubnetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_subnet_group::DeleteSubnetGroup::orchestrate(&runtime_plugins, input).await
     }
 

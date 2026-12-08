@@ -89,6 +89,7 @@ impl DeleteHealthCheckFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_health_check::DeleteHealthCheck::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartAutoManagementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_auto_management::StartAutoManagement::orchestrate(&runtime_plugins, input).await
     }
 

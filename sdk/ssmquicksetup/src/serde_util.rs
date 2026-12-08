@@ -25,36 +25,3 @@ pub(crate) fn get_configuration_manager_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn configuration_definition_correct_errors(
-    mut builder: crate::types::builders::ConfigurationDefinitionBuilder,
-) -> crate::types::builders::ConfigurationDefinitionBuilder {
-    if builder.r#type.is_none() {
-        builder.r#type = Some(Default::default())
-    }
-    if builder.parameters.is_none() {
-        builder.parameters = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn configuration_manager_summary_correct_errors(
-    mut builder: crate::types::builders::ConfigurationManagerSummaryBuilder,
-) -> crate::types::builders::ConfigurationManagerSummaryBuilder {
-    if builder.manager_arn.is_none() {
-        builder.manager_arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn status_summary_correct_errors(
-    mut builder: crate::types::builders::StatusSummaryBuilder,
-) -> crate::types::builders::StatusSummaryBuilder {
-    if builder.status_type.is_none() {
-        builder.status_type = "no value was set".parse::<crate::types::StatusType>().ok()
-    }
-    if builder.last_updated_at.is_none() {
-        builder.last_updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    builder
-}

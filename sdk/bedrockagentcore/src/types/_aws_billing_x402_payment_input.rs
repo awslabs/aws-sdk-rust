@@ -10,6 +10,7 @@ pub struct AwsBillingX402PaymentInput {
     pub payload: ::aws_smithy_types::Document,
     /// <p>Optional settings for the Amazon Web Services Billing payment.</p>
     pub options: ::std::option::Option<crate::types::AwsBillingPaymentOptions>,
+    payload_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl AwsBillingX402PaymentInput {
     /// <p>The x402 protocol version of the seller's HTTP 402 response, from its <code>x402Version</code> field. For example, <code>2</code>.</p>
@@ -36,6 +37,22 @@ impl ::std::fmt::Debug for AwsBillingX402PaymentInput {
     }
 }
 impl AwsBillingX402PaymentInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `payload`, unless `payload` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `payload` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `payload` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `payload`.
+    pub fn payload_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.payload_v2.0.as_ref(), ::std::option::Option::Some(&self.payload))
+    }
+}
+impl AwsBillingX402PaymentInput {
     /// Creates a new builder-style object to manufacture [`AwsBillingX402PaymentInput`](crate::types::AwsBillingX402PaymentInput).
     pub fn builder() -> crate::types::builders::AwsBillingX402PaymentInputBuilder {
         crate::types::builders::AwsBillingX402PaymentInputBuilder::default()
@@ -49,6 +66,7 @@ pub struct AwsBillingX402PaymentInputBuilder {
     pub(crate) version: ::std::option::Option<::std::string::String>,
     pub(crate) payload: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) options: ::std::option::Option<crate::types::AwsBillingPaymentOptions>,
+    pub(crate) payload_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl AwsBillingX402PaymentInputBuilder {
     /// <p>The x402 protocol version of the seller's HTTP 402 response, from its <code>x402Version</code> field. For example, <code>2</code>.</p>
@@ -95,6 +113,29 @@ impl AwsBillingX402PaymentInputBuilder {
     pub fn get_options(&self) -> &::std::option::Option<crate::types::AwsBillingPaymentOptions> {
         &self.options
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `payload`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `payload` or [`set_payload`](Self::set_payload).
+    /// When it is set, the built value's `payload` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn payload_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.payload_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `payload`.
+    ///
+    /// Clearing it with `None` lets a value set with `payload` or [`set_payload`](Self::set_payload) take effect again.
+    pub fn set_payload_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.payload_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `payload`, if one was set.
+    pub fn get_payload_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.payload_v2
+    }
     /// Consumes the builder and constructs a [`AwsBillingX402PaymentInput`](crate::types::AwsBillingX402PaymentInput).
     /// This method will fail if any of the following fields are not set:
     /// - [`version`](crate::types::builders::AwsBillingX402PaymentInputBuilder::version)
@@ -107,13 +148,14 @@ impl AwsBillingX402PaymentInputBuilder {
                     "version was not specified but it is required when building AwsBillingX402PaymentInput",
                 )
             })?,
-            payload: self.payload.ok_or_else(|| {
+            payload: crate::document_v2_slot::public_value(self.payload_v2.as_ref(), self.payload).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "payload",
                     "payload was not specified but it is required when building AwsBillingX402PaymentInput",
                 )
             })?,
             options: self.options,
+            payload_v2: crate::document_v2_slot::DocumentV2Slot(self.payload_v2),
         })
     }
 }

@@ -87,6 +87,7 @@ impl GetConnectionGroupByRoutingEndpointFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_connection_group_by_routing_endpoint::GetConnectionGroupByRoutingEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

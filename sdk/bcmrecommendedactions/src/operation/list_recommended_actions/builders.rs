@@ -86,6 +86,7 @@ impl ListRecommendedActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recommended_actions::ListRecommendedActions::orchestrate(&runtime_plugins, input).await
     }
 

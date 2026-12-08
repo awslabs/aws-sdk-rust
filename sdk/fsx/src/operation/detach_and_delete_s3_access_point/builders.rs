@@ -93,6 +93,7 @@ impl DetachAndDeleteS3AccessPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_and_delete_s3_access_point::DetachAndDeleteS3AccessPoint::orchestrate(&runtime_plugins, input).await
     }
 

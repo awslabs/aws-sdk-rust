@@ -96,6 +96,7 @@ impl StartMedicalStreamTranscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_medical_stream_transcription::StartMedicalStreamTranscription::orchestrate(&runtime_plugins, input).await
     }
 

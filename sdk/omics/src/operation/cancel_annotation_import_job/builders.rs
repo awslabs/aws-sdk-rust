@@ -89,6 +89,7 @@ impl CancelAnnotationImportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_annotation_import_job::CancelAnnotationImportJob::orchestrate(&runtime_plugins, input).await
     }
 

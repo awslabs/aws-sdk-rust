@@ -86,6 +86,7 @@ impl StopBuildBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_build_batch::StopBuildBatch::orchestrate(&runtime_plugins, input).await
     }
 

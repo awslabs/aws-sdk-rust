@@ -86,6 +86,7 @@ impl DeregisterFromWorkMailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_from_work_mail::DeregisterFromWorkMail::orchestrate(&runtime_plugins, input).await
     }
 

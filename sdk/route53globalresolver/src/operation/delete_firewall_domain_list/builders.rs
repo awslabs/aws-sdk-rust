@@ -88,6 +88,7 @@ impl DeleteFirewallDomainListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_firewall_domain_list::DeleteFirewallDomainList::orchestrate(&runtime_plugins, input).await
     }
 

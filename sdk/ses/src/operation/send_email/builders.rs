@@ -94,6 +94,7 @@ impl SendEmailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_email::SendEmail::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteWorkerConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_worker_configuration::DeleteWorkerConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

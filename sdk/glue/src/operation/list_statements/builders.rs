@@ -86,6 +86,7 @@ impl ListStatementsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_statements::ListStatements::orchestrate(&runtime_plugins, input).await
     }
 

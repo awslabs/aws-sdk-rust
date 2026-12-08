@@ -88,6 +88,7 @@ impl DeleteRealtimeLogConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_realtime_log_config::DeleteRealtimeLogConfig::orchestrate(&runtime_plugins, input).await
     }
 

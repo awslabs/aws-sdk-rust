@@ -86,6 +86,7 @@ impl ListDeviceProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_device_profiles::ListDeviceProfiles::orchestrate(&runtime_plugins, input).await
     }
 

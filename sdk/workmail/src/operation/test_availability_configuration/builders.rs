@@ -88,6 +88,7 @@ impl TestAvailabilityConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_availability_configuration::TestAvailabilityConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

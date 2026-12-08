@@ -2,7 +2,7 @@
 
 /// <p>Settings for how the model processes the prompt prior to retrieval and generation.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct OrchestrationConfiguration {
     /// <p>Contains the template for the prompt that's sent to the model. Orchestration prompts must include the <code>$conversation_history$</code> and <code>$output_format_instructions$</code> variables. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-placeholders.html">Use placeholder variables</a> in the user guide.</p>
     pub prompt_template: ::std::option::Option<crate::types::PromptTemplate>,
@@ -14,6 +14,8 @@ pub struct OrchestrationConfiguration {
     pub query_transformation_configuration: ::std::option::Option<crate::types::QueryTransformationConfiguration>,
     /// <p>The latency configuration for the model.</p>
     pub performance_config: ::std::option::Option<crate::types::PerformanceConfiguration>,
+    additional_model_request_fields_v2:
+        crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl OrchestrationConfiguration {
     /// <p>Contains the template for the prompt that's sent to the model. Orchestration prompts must include the <code>$conversation_history$</code> and <code>$output_format_instructions$</code> variables. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-placeholders.html">Use placeholder variables</a> in the user guide.</p>
@@ -39,6 +41,38 @@ impl OrchestrationConfiguration {
         self.performance_config.as_ref()
     }
 }
+impl ::std::fmt::Debug for OrchestrationConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("OrchestrationConfiguration");
+        formatter.field("prompt_template", &self.prompt_template);
+        formatter.field("inference_config", &self.inference_config);
+        formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.field("query_transformation_configuration", &self.query_transformation_configuration);
+        formatter.field("performance_config", &self.performance_config);
+        formatter.finish()
+    }
+}
+impl OrchestrationConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, unless `additional_model_request_fields` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `additional_model_request_fields` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `additional_model_request_fields` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `additional_model_request_fields`.
+    pub fn additional_model_request_fields_v2(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(
+            self.additional_model_request_fields_v2.0.as_ref(),
+            self.additional_model_request_fields.as_ref(),
+        )
+    }
+}
 impl OrchestrationConfiguration {
     /// Creates a new builder-style object to manufacture [`OrchestrationConfiguration`](crate::types::OrchestrationConfiguration).
     pub fn builder() -> crate::types::builders::OrchestrationConfigurationBuilder {
@@ -47,7 +81,7 @@ impl OrchestrationConfiguration {
 }
 
 /// A builder for [`OrchestrationConfiguration`](crate::types::OrchestrationConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct OrchestrationConfigurationBuilder {
     pub(crate) prompt_template: ::std::option::Option<crate::types::PromptTemplate>,
@@ -56,6 +90,8 @@ pub struct OrchestrationConfigurationBuilder {
         ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) query_transformation_configuration: ::std::option::Option<crate::types::QueryTransformationConfiguration>,
     pub(crate) performance_config: ::std::option::Option<crate::types::PerformanceConfiguration>,
+    pub(crate) additional_model_request_fields_v2:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl OrchestrationConfigurationBuilder {
     /// <p>Contains the template for the prompt that's sent to the model. Orchestration prompts must include the <code>$conversation_history$</code> and <code>$output_format_instructions$</code> variables. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-placeholders.html">Use placeholder variables</a> in the user guide.</p>
@@ -139,14 +175,64 @@ impl OrchestrationConfigurationBuilder {
     pub fn get_performance_config(&self) -> &::std::option::Option<crate::types::PerformanceConfiguration> {
         &self.performance_config
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_additional_model_request_fields_v2`](Self::set_additional_model_request_fields_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields).
+    /// When it is set, the built value's `additional_model_request_fields` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_model_request_fields_v2(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: ::aws_smithy_types::DocumentV2,
+    ) -> Self {
+        let mut hash_map = self.additional_model_request_fields_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.additional_model_request_fields_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields) take effect again.
+    pub fn set_additional_model_request_fields_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.additional_model_request_fields_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, if one was set.
+    pub fn get_additional_model_request_fields_v2(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.additional_model_request_fields_v2
+    }
     /// Consumes the builder and constructs a [`OrchestrationConfiguration`](crate::types::OrchestrationConfiguration).
     pub fn build(self) -> crate::types::OrchestrationConfiguration {
         crate::types::OrchestrationConfiguration {
             prompt_template: self.prompt_template,
             inference_config: self.inference_config,
-            additional_model_request_fields: self.additional_model_request_fields,
+            additional_model_request_fields: crate::document_v2_slot::public_value(
+                self.additional_model_request_fields_v2.as_ref(),
+                self.additional_model_request_fields,
+            ),
             query_transformation_configuration: self.query_transformation_configuration,
             performance_config: self.performance_config,
+            additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_model_request_fields_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for OrchestrationConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("OrchestrationConfigurationBuilder");
+        formatter.field("prompt_template", &self.prompt_template);
+        formatter.field("inference_config", &self.inference_config);
+        formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.field("query_transformation_configuration", &self.query_transformation_configuration);
+        formatter.field("performance_config", &self.performance_config);
+        formatter.finish()
     }
 }

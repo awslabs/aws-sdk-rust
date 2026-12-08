@@ -87,6 +87,7 @@ impl DeprecateFlowTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deprecate_flow_template::DeprecateFlowTemplate::orchestrate(&runtime_plugins, input).await
     }
 

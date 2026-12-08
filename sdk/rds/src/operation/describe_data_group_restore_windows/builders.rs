@@ -87,6 +87,7 @@ impl DescribeDataGroupRestoreWindowsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_data_group_restore_windows::DescribeDataGroupRestoreWindows::orchestrate(&runtime_plugins, input).await
     }
 

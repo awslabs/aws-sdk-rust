@@ -92,6 +92,7 @@ impl DeleteCustomMetricFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_custom_metric::DeleteCustomMetric::orchestrate(&runtime_plugins, input).await
     }
 

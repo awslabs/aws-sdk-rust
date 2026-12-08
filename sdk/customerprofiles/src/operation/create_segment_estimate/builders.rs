@@ -86,6 +86,7 @@ impl CreateSegmentEstimateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_segment_estimate::CreateSegmentEstimate::orchestrate(&runtime_plugins, input).await
     }
 

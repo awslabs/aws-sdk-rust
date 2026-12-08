@@ -89,6 +89,7 @@ impl DeleteFleetAdvisorCollectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_fleet_advisor_collector::DeleteFleetAdvisorCollector::orchestrate(&runtime_plugins, input).await
     }
 

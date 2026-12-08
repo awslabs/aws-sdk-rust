@@ -86,6 +86,7 @@ impl ListAccountPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_account_permissions::ListAccountPermissions::orchestrate(&runtime_plugins, input).await
     }
 

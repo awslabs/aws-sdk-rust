@@ -86,6 +86,7 @@ impl GetMarketplaceResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_marketplace_resource::GetMarketplaceResource::orchestrate(&runtime_plugins, input).await
     }
 

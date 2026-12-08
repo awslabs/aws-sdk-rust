@@ -86,6 +86,7 @@ impl DeleteSegmentDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_segment_definition::DeleteSegmentDefinition::orchestrate(&runtime_plugins, input).await
     }
 

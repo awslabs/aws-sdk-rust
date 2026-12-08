@@ -86,6 +86,7 @@ impl GetDataGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_grant::GetDataGrant::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl SetIpAddressTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_ip_address_type::SetIpAddressType::orchestrate(&runtime_plugins, input).await
     }
 

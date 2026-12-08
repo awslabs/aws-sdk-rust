@@ -86,6 +86,7 @@ impl GetApplicationRevisionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_application_revision::GetApplicationRevision::orchestrate(&runtime_plugins, input).await
     }
 

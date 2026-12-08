@@ -86,6 +86,7 @@ impl DeleteConnectorV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_connector_v2::DeleteConnectorV2::orchestrate(&runtime_plugins, input).await
     }
 

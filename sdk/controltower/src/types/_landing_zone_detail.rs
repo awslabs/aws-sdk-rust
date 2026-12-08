@@ -2,7 +2,7 @@
 
 /// <p>Information about the landing zone.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct LandingZoneDetail {
     /// <p>The landing zone's current deployed version.</p>
     pub version: ::std::string::String,
@@ -18,6 +18,7 @@ pub struct LandingZoneDetail {
     pub drift_status: ::std::option::Option<crate::types::LandingZoneDriftStatusSummary>,
     /// <p>The landing zone manifest JSON text file that specifies the landing zone configurations.</p>
     pub manifest: ::aws_smithy_types::Document,
+    manifest_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl LandingZoneDetail {
     /// <p>The landing zone's current deployed version.</p>
@@ -52,6 +53,35 @@ impl LandingZoneDetail {
         &self.manifest
     }
 }
+impl ::std::fmt::Debug for LandingZoneDetail {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("LandingZoneDetail");
+        formatter.field("version", &self.version);
+        formatter.field("remediation_types", &self.remediation_types);
+        formatter.field("arn", &self.arn);
+        formatter.field("status", &self.status);
+        formatter.field("latest_available_version", &self.latest_available_version);
+        formatter.field("drift_status", &self.drift_status);
+        formatter.field("manifest", &self.manifest);
+        formatter.finish()
+    }
+}
+impl LandingZoneDetail {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `manifest`, unless `manifest` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `manifest` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `manifest` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `manifest`.
+    pub fn manifest_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.manifest_v2.0.as_ref(), ::std::option::Option::Some(&self.manifest))
+    }
+}
 impl LandingZoneDetail {
     /// Creates a new builder-style object to manufacture [`LandingZoneDetail`](crate::types::LandingZoneDetail).
     pub fn builder() -> crate::types::builders::LandingZoneDetailBuilder {
@@ -60,7 +90,7 @@ impl LandingZoneDetail {
 }
 
 /// A builder for [`LandingZoneDetail`](crate::types::LandingZoneDetail).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct LandingZoneDetailBuilder {
     pub(crate) version: ::std::option::Option<::std::string::String>,
@@ -70,6 +100,7 @@ pub struct LandingZoneDetailBuilder {
     pub(crate) latest_available_version: ::std::option::Option<::std::string::String>,
     pub(crate) drift_status: ::std::option::Option<crate::types::LandingZoneDriftStatusSummary>,
     pub(crate) manifest: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) manifest_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl LandingZoneDetailBuilder {
     /// <p>The landing zone's current deployed version.</p>
@@ -178,6 +209,29 @@ impl LandingZoneDetailBuilder {
     pub fn get_manifest(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.manifest
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `manifest`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `manifest` or [`set_manifest`](Self::set_manifest).
+    /// When it is set, the built value's `manifest` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn manifest_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.manifest_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `manifest`.
+    ///
+    /// Clearing it with `None` lets a value set with `manifest` or [`set_manifest`](Self::set_manifest) take effect again.
+    pub fn set_manifest_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.manifest_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `manifest`, if one was set.
+    pub fn get_manifest_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.manifest_v2
+    }
     /// Consumes the builder and constructs a [`LandingZoneDetail`](crate::types::LandingZoneDetail).
     /// This method will fail if any of the following fields are not set:
     /// - [`version`](crate::types::builders::LandingZoneDetailBuilder::version)
@@ -195,12 +249,26 @@ impl LandingZoneDetailBuilder {
             status: self.status,
             latest_available_version: self.latest_available_version,
             drift_status: self.drift_status,
-            manifest: self.manifest.ok_or_else(|| {
+            manifest: crate::document_v2_slot::public_value(self.manifest_v2.as_ref(), self.manifest).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "manifest",
                     "manifest was not specified but it is required when building LandingZoneDetail",
                 )
             })?,
+            manifest_v2: crate::document_v2_slot::DocumentV2Slot(self.manifest_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for LandingZoneDetailBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("LandingZoneDetailBuilder");
+        formatter.field("version", &self.version);
+        formatter.field("remediation_types", &self.remediation_types);
+        formatter.field("arn", &self.arn);
+        formatter.field("status", &self.status);
+        formatter.field("latest_available_version", &self.latest_available_version);
+        formatter.field("drift_status", &self.drift_status);
+        formatter.field("manifest", &self.manifest);
+        formatter.finish()
     }
 }

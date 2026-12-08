@@ -86,6 +86,7 @@ impl ListThreatEntitySetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_threat_entity_sets::ListThreatEntitySets::orchestrate(&runtime_plugins, input).await
     }
 

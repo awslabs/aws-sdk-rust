@@ -86,6 +86,7 @@ impl ViewBillingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::view_billing::ViewBilling::orchestrate(&runtime_plugins, input).await
     }
 

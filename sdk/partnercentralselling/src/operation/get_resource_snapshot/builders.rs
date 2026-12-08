@@ -86,6 +86,7 @@ impl GetResourceSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_snapshot::GetResourceSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

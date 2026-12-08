@@ -86,6 +86,7 @@ impl UpdateDataSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_source::UpdateDataSource::orchestrate(&runtime_plugins, input).await
     }
 
@@ -177,6 +178,27 @@ impl UpdateDataSourceFluentBuilder {
     /// <p>Provides the configuration information for an Amazon Q Business data source.</p>
     pub fn get_configuration(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_configuration()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `configuration` or [`set_configuration`](Self::set_configuration).
+    /// When it is set, the built value's `configuration` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn configuration_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.configuration_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`.
+    ///
+    /// Clearing it with `None` lets a value set with `configuration` or [`set_configuration`](Self::set_configuration) take effect again.
+    pub fn set_configuration_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_configuration_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`, if one was set.
+    pub fn get_configuration_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_configuration_v2()
     }
     /// <p>Provides configuration information needed to connect to an Amazon VPC (Virtual Private Cloud).</p>
     pub fn vpc_configuration(mut self, input: crate::types::DataSourceVpcConfiguration) -> Self {

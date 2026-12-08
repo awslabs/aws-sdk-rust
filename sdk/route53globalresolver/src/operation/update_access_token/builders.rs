@@ -88,6 +88,7 @@ impl UpdateAccessTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_access_token::UpdateAccessToken::orchestrate(&runtime_plugins, input).await
     }
 

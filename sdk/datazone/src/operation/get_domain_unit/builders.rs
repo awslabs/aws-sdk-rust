@@ -86,6 +86,7 @@ impl GetDomainUnitFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_unit::GetDomainUnit::orchestrate(&runtime_plugins, input).await
     }
 

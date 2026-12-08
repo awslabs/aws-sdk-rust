@@ -5,7 +5,7 @@
 /// <p>If the type-specific object does not contain all of the fields you want to populate, then you use the <code>Other</code> object to populate those additional fields.</p>
 /// <p>You also use the <code>Other</code> object to populate the details when the selected type does not have a corresponding object.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ResourceDetails {
     /// <p>Details for an autoscaling group.</p>
     pub aws_auto_scaling_auto_scaling_group: ::std::option::Option<crate::types::AwsAutoScalingAutoScalingGroupDetails>,
@@ -217,6 +217,8 @@ pub struct ResourceDetails {
     pub azure_resource: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Details about a GCP resource that is related to a finding.</p>
     pub gcp_resource: ::std::option::Option<::aws_smithy_types::Document>,
+    azure_resource_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    gcp_resource_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ResourceDetails {
     /// <p>Details for an autoscaling group.</p>
@@ -634,6 +636,144 @@ impl ResourceDetails {
         self.gcp_resource.as_ref()
     }
 }
+impl ::std::fmt::Debug for ResourceDetails {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ResourceDetails");
+        formatter.field("aws_auto_scaling_auto_scaling_group", &self.aws_auto_scaling_auto_scaling_group);
+        formatter.field("aws_code_build_project", &self.aws_code_build_project);
+        formatter.field("aws_cloud_front_distribution", &self.aws_cloud_front_distribution);
+        formatter.field("aws_ec2_instance", &self.aws_ec2_instance);
+        formatter.field("aws_ec2_network_interface", &self.aws_ec2_network_interface);
+        formatter.field("aws_ec2_security_group", &self.aws_ec2_security_group);
+        formatter.field("aws_ec2_volume", &self.aws_ec2_volume);
+        formatter.field("aws_ec2_vpc", &self.aws_ec2_vpc);
+        formatter.field("aws_ec2_eip", &self.aws_ec2_eip);
+        formatter.field("aws_ec2_subnet", &self.aws_ec2_subnet);
+        formatter.field("aws_ec2_network_acl", &self.aws_ec2_network_acl);
+        formatter.field("aws_elbv2_load_balancer", &self.aws_elbv2_load_balancer);
+        formatter.field("aws_elastic_beanstalk_environment", &self.aws_elastic_beanstalk_environment);
+        formatter.field("aws_elasticsearch_domain", &self.aws_elasticsearch_domain);
+        formatter.field("aws_s3_bucket", &self.aws_s3_bucket);
+        formatter.field("aws_s3_account_public_access_block", &self.aws_s3_account_public_access_block);
+        formatter.field("aws_s3_object", &self.aws_s3_object);
+        formatter.field("aws_secrets_manager_secret", &self.aws_secrets_manager_secret);
+        formatter.field("aws_iam_access_key", &self.aws_iam_access_key);
+        formatter.field("aws_iam_user", &self.aws_iam_user);
+        formatter.field("aws_iam_policy", &self.aws_iam_policy);
+        formatter.field("aws_api_gateway_v2_stage", &self.aws_api_gateway_v2_stage);
+        formatter.field("aws_api_gateway_v2_api", &self.aws_api_gateway_v2_api);
+        formatter.field("aws_dynamo_db_table", &self.aws_dynamo_db_table);
+        formatter.field("aws_api_gateway_stage", &self.aws_api_gateway_stage);
+        formatter.field("aws_api_gateway_rest_api", &self.aws_api_gateway_rest_api);
+        formatter.field("aws_cloud_trail_trail", &self.aws_cloud_trail_trail);
+        formatter.field("aws_ssm_patch_compliance", &self.aws_ssm_patch_compliance);
+        formatter.field("aws_certificate_manager_certificate", &self.aws_certificate_manager_certificate);
+        formatter.field("aws_redshift_cluster", &self.aws_redshift_cluster);
+        formatter.field("aws_elb_load_balancer", &self.aws_elb_load_balancer);
+        formatter.field("aws_iam_group", &self.aws_iam_group);
+        formatter.field("aws_iam_role", &self.aws_iam_role);
+        formatter.field("aws_kms_key", &self.aws_kms_key);
+        formatter.field("aws_lambda_function", &self.aws_lambda_function);
+        formatter.field("aws_lambda_layer_version", &self.aws_lambda_layer_version);
+        formatter.field("aws_rds_db_instance", &self.aws_rds_db_instance);
+        formatter.field("aws_sns_topic", &self.aws_sns_topic);
+        formatter.field("aws_sqs_queue", &self.aws_sqs_queue);
+        formatter.field("aws_waf_web_acl", &self.aws_waf_web_acl);
+        formatter.field("aws_rds_db_snapshot", &self.aws_rds_db_snapshot);
+        formatter.field("aws_rds_db_cluster_snapshot", &self.aws_rds_db_cluster_snapshot);
+        formatter.field("aws_rds_db_cluster", &self.aws_rds_db_cluster);
+        formatter.field("aws_ecs_cluster", &self.aws_ecs_cluster);
+        formatter.field("aws_ecs_container", &self.aws_ecs_container);
+        formatter.field("aws_ecs_task_definition", &self.aws_ecs_task_definition);
+        formatter.field("container", &self.container);
+        formatter.field("other", &self.other);
+        formatter.field("aws_rds_event_subscription", &self.aws_rds_event_subscription);
+        formatter.field("aws_ecs_service", &self.aws_ecs_service);
+        formatter.field("aws_auto_scaling_launch_configuration", &self.aws_auto_scaling_launch_configuration);
+        formatter.field("aws_ec2_vpn_connection", &self.aws_ec2_vpn_connection);
+        formatter.field("aws_ecr_container_image", &self.aws_ecr_container_image);
+        formatter.field("aws_open_search_service_domain", &self.aws_open_search_service_domain);
+        formatter.field("aws_ec2_vpc_endpoint_service", &self.aws_ec2_vpc_endpoint_service);
+        formatter.field("aws_xray_encryption_config", &self.aws_xray_encryption_config);
+        formatter.field("aws_waf_rate_based_rule", &self.aws_waf_rate_based_rule);
+        formatter.field("aws_waf_regional_rate_based_rule", &self.aws_waf_regional_rate_based_rule);
+        formatter.field("aws_ecr_repository", &self.aws_ecr_repository);
+        formatter.field("aws_eks_cluster", &self.aws_eks_cluster);
+        formatter.field("aws_network_firewall_firewall_policy", &self.aws_network_firewall_firewall_policy);
+        formatter.field("aws_network_firewall_firewall", &self.aws_network_firewall_firewall);
+        formatter.field("aws_network_firewall_rule_group", &self.aws_network_firewall_rule_group);
+        formatter.field("aws_rds_db_security_group", &self.aws_rds_db_security_group);
+        formatter.field("aws_kinesis_stream", &self.aws_kinesis_stream);
+        formatter.field("aws_ec2_transit_gateway", &self.aws_ec2_transit_gateway);
+        formatter.field("aws_efs_access_point", &self.aws_efs_access_point);
+        formatter.field("aws_cloud_formation_stack", &self.aws_cloud_formation_stack);
+        formatter.field("aws_cloud_watch_alarm", &self.aws_cloud_watch_alarm);
+        formatter.field("aws_ec2_vpc_peering_connection", &self.aws_ec2_vpc_peering_connection);
+        formatter.field("aws_waf_regional_rule_group", &self.aws_waf_regional_rule_group);
+        formatter.field("aws_waf_regional_rule", &self.aws_waf_regional_rule);
+        formatter.field("aws_waf_regional_web_acl", &self.aws_waf_regional_web_acl);
+        formatter.field("aws_waf_rule", &self.aws_waf_rule);
+        formatter.field("aws_waf_rule_group", &self.aws_waf_rule_group);
+        formatter.field("aws_ecs_task", &self.aws_ecs_task);
+        formatter.field("aws_backup_backup_vault", &self.aws_backup_backup_vault);
+        formatter.field("aws_backup_backup_plan", &self.aws_backup_backup_plan);
+        formatter.field("aws_backup_recovery_point", &self.aws_backup_recovery_point);
+        formatter.field("aws_ec2_launch_template", &self.aws_ec2_launch_template);
+        formatter.field("aws_sage_maker_notebook_instance", &self.aws_sage_maker_notebook_instance);
+        formatter.field("aws_wafv2_web_acl", &self.aws_wafv2_web_acl);
+        formatter.field("aws_wafv2_rule_group", &self.aws_wafv2_rule_group);
+        formatter.field("aws_ec2_route_table", &self.aws_ec2_route_table);
+        formatter.field("aws_amazon_mq_broker", &self.aws_amazon_mq_broker);
+        formatter.field("aws_app_sync_graph_ql_api", &self.aws_app_sync_graph_ql_api);
+        formatter.field("aws_event_schemas_registry", &self.aws_event_schemas_registry);
+        formatter.field("aws_guard_duty_detector", &self.aws_guard_duty_detector);
+        formatter.field("aws_step_function_state_machine", &self.aws_step_function_state_machine);
+        formatter.field("aws_athena_work_group", &self.aws_athena_work_group);
+        formatter.field("aws_events_eventbus", &self.aws_events_eventbus);
+        formatter.field("aws_dms_endpoint", &self.aws_dms_endpoint);
+        formatter.field("aws_events_endpoint", &self.aws_events_endpoint);
+        formatter.field("aws_dms_replication_task", &self.aws_dms_replication_task);
+        formatter.field("aws_dms_replication_instance", &self.aws_dms_replication_instance);
+        formatter.field("aws_route53_hosted_zone", &self.aws_route53_hosted_zone);
+        formatter.field("aws_msk_cluster", &self.aws_msk_cluster);
+        formatter.field("aws_s3_access_point", &self.aws_s3_access_point);
+        formatter.field("aws_ec2_client_vpn_endpoint", &self.aws_ec2_client_vpn_endpoint);
+        formatter.field("code_repository", &self.code_repository);
+        formatter.field("azure_resource", &self.azure_resource);
+        formatter.field("gcp_resource", &self.gcp_resource);
+        formatter.finish()
+    }
+}
+impl ResourceDetails {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `azure_resource`, unless `azure_resource` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `azure_resource` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `azure_resource` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `azure_resource`.
+    pub fn azure_resource_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.azure_resource_v2.0.as_ref(), self.azure_resource.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `gcp_resource`, unless `gcp_resource` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `gcp_resource` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `gcp_resource` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `gcp_resource`.
+    pub fn gcp_resource_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.gcp_resource_v2.0.as_ref(), self.gcp_resource.as_ref())
+    }
+}
 impl ResourceDetails {
     /// Creates a new builder-style object to manufacture [`ResourceDetails`](crate::types::ResourceDetails).
     pub fn builder() -> crate::types::builders::ResourceDetailsBuilder {
@@ -642,7 +782,7 @@ impl ResourceDetails {
 }
 
 /// A builder for [`ResourceDetails`](crate::types::ResourceDetails).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ResourceDetailsBuilder {
     pub(crate) aws_auto_scaling_auto_scaling_group: ::std::option::Option<crate::types::AwsAutoScalingAutoScalingGroupDetails>,
@@ -747,6 +887,8 @@ pub struct ResourceDetailsBuilder {
     pub(crate) code_repository: ::std::option::Option<crate::types::CodeRepositoryDetails>,
     pub(crate) azure_resource: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) gcp_resource: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) azure_resource_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) gcp_resource_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ResourceDetailsBuilder {
     /// <p>Details for an autoscaling group.</p>
@@ -2219,6 +2361,48 @@ impl ResourceDetailsBuilder {
     pub fn get_gcp_resource(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.gcp_resource
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `azure_resource`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `azure_resource` or [`set_azure_resource`](Self::set_azure_resource).
+    /// When it is set, the built value's `azure_resource` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn azure_resource_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.azure_resource_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `azure_resource`.
+    ///
+    /// Clearing it with `None` lets a value set with `azure_resource` or [`set_azure_resource`](Self::set_azure_resource) take effect again.
+    pub fn set_azure_resource_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.azure_resource_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `azure_resource`, if one was set.
+    pub fn get_azure_resource_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.azure_resource_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `gcp_resource`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `gcp_resource` or [`set_gcp_resource`](Self::set_gcp_resource).
+    /// When it is set, the built value's `gcp_resource` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn gcp_resource_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.gcp_resource_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `gcp_resource`.
+    ///
+    /// Clearing it with `None` lets a value set with `gcp_resource` or [`set_gcp_resource`](Self::set_gcp_resource) take effect again.
+    pub fn set_gcp_resource_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.gcp_resource_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `gcp_resource`, if one was set.
+    pub fn get_gcp_resource_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.gcp_resource_v2
+    }
     /// Consumes the builder and constructs a [`ResourceDetails`](crate::types::ResourceDetails).
     pub fn build(self) -> crate::types::ResourceDetails {
         crate::types::ResourceDetails {
@@ -2322,8 +2506,118 @@ impl ResourceDetailsBuilder {
             aws_s3_access_point: self.aws_s3_access_point,
             aws_ec2_client_vpn_endpoint: self.aws_ec2_client_vpn_endpoint,
             code_repository: self.code_repository,
-            azure_resource: self.azure_resource,
-            gcp_resource: self.gcp_resource,
+            azure_resource: crate::document_v2_slot::public_value(self.azure_resource_v2.as_ref(), self.azure_resource),
+            gcp_resource: crate::document_v2_slot::public_value(self.gcp_resource_v2.as_ref(), self.gcp_resource),
+            azure_resource_v2: crate::document_v2_slot::DocumentV2Slot(self.azure_resource_v2),
+            gcp_resource_v2: crate::document_v2_slot::DocumentV2Slot(self.gcp_resource_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ResourceDetailsBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ResourceDetailsBuilder");
+        formatter.field("aws_auto_scaling_auto_scaling_group", &self.aws_auto_scaling_auto_scaling_group);
+        formatter.field("aws_code_build_project", &self.aws_code_build_project);
+        formatter.field("aws_cloud_front_distribution", &self.aws_cloud_front_distribution);
+        formatter.field("aws_ec2_instance", &self.aws_ec2_instance);
+        formatter.field("aws_ec2_network_interface", &self.aws_ec2_network_interface);
+        formatter.field("aws_ec2_security_group", &self.aws_ec2_security_group);
+        formatter.field("aws_ec2_volume", &self.aws_ec2_volume);
+        formatter.field("aws_ec2_vpc", &self.aws_ec2_vpc);
+        formatter.field("aws_ec2_eip", &self.aws_ec2_eip);
+        formatter.field("aws_ec2_subnet", &self.aws_ec2_subnet);
+        formatter.field("aws_ec2_network_acl", &self.aws_ec2_network_acl);
+        formatter.field("aws_elbv2_load_balancer", &self.aws_elbv2_load_balancer);
+        formatter.field("aws_elastic_beanstalk_environment", &self.aws_elastic_beanstalk_environment);
+        formatter.field("aws_elasticsearch_domain", &self.aws_elasticsearch_domain);
+        formatter.field("aws_s3_bucket", &self.aws_s3_bucket);
+        formatter.field("aws_s3_account_public_access_block", &self.aws_s3_account_public_access_block);
+        formatter.field("aws_s3_object", &self.aws_s3_object);
+        formatter.field("aws_secrets_manager_secret", &self.aws_secrets_manager_secret);
+        formatter.field("aws_iam_access_key", &self.aws_iam_access_key);
+        formatter.field("aws_iam_user", &self.aws_iam_user);
+        formatter.field("aws_iam_policy", &self.aws_iam_policy);
+        formatter.field("aws_api_gateway_v2_stage", &self.aws_api_gateway_v2_stage);
+        formatter.field("aws_api_gateway_v2_api", &self.aws_api_gateway_v2_api);
+        formatter.field("aws_dynamo_db_table", &self.aws_dynamo_db_table);
+        formatter.field("aws_api_gateway_stage", &self.aws_api_gateway_stage);
+        formatter.field("aws_api_gateway_rest_api", &self.aws_api_gateway_rest_api);
+        formatter.field("aws_cloud_trail_trail", &self.aws_cloud_trail_trail);
+        formatter.field("aws_ssm_patch_compliance", &self.aws_ssm_patch_compliance);
+        formatter.field("aws_certificate_manager_certificate", &self.aws_certificate_manager_certificate);
+        formatter.field("aws_redshift_cluster", &self.aws_redshift_cluster);
+        formatter.field("aws_elb_load_balancer", &self.aws_elb_load_balancer);
+        formatter.field("aws_iam_group", &self.aws_iam_group);
+        formatter.field("aws_iam_role", &self.aws_iam_role);
+        formatter.field("aws_kms_key", &self.aws_kms_key);
+        formatter.field("aws_lambda_function", &self.aws_lambda_function);
+        formatter.field("aws_lambda_layer_version", &self.aws_lambda_layer_version);
+        formatter.field("aws_rds_db_instance", &self.aws_rds_db_instance);
+        formatter.field("aws_sns_topic", &self.aws_sns_topic);
+        formatter.field("aws_sqs_queue", &self.aws_sqs_queue);
+        formatter.field("aws_waf_web_acl", &self.aws_waf_web_acl);
+        formatter.field("aws_rds_db_snapshot", &self.aws_rds_db_snapshot);
+        formatter.field("aws_rds_db_cluster_snapshot", &self.aws_rds_db_cluster_snapshot);
+        formatter.field("aws_rds_db_cluster", &self.aws_rds_db_cluster);
+        formatter.field("aws_ecs_cluster", &self.aws_ecs_cluster);
+        formatter.field("aws_ecs_container", &self.aws_ecs_container);
+        formatter.field("aws_ecs_task_definition", &self.aws_ecs_task_definition);
+        formatter.field("container", &self.container);
+        formatter.field("other", &self.other);
+        formatter.field("aws_rds_event_subscription", &self.aws_rds_event_subscription);
+        formatter.field("aws_ecs_service", &self.aws_ecs_service);
+        formatter.field("aws_auto_scaling_launch_configuration", &self.aws_auto_scaling_launch_configuration);
+        formatter.field("aws_ec2_vpn_connection", &self.aws_ec2_vpn_connection);
+        formatter.field("aws_ecr_container_image", &self.aws_ecr_container_image);
+        formatter.field("aws_open_search_service_domain", &self.aws_open_search_service_domain);
+        formatter.field("aws_ec2_vpc_endpoint_service", &self.aws_ec2_vpc_endpoint_service);
+        formatter.field("aws_xray_encryption_config", &self.aws_xray_encryption_config);
+        formatter.field("aws_waf_rate_based_rule", &self.aws_waf_rate_based_rule);
+        formatter.field("aws_waf_regional_rate_based_rule", &self.aws_waf_regional_rate_based_rule);
+        formatter.field("aws_ecr_repository", &self.aws_ecr_repository);
+        formatter.field("aws_eks_cluster", &self.aws_eks_cluster);
+        formatter.field("aws_network_firewall_firewall_policy", &self.aws_network_firewall_firewall_policy);
+        formatter.field("aws_network_firewall_firewall", &self.aws_network_firewall_firewall);
+        formatter.field("aws_network_firewall_rule_group", &self.aws_network_firewall_rule_group);
+        formatter.field("aws_rds_db_security_group", &self.aws_rds_db_security_group);
+        formatter.field("aws_kinesis_stream", &self.aws_kinesis_stream);
+        formatter.field("aws_ec2_transit_gateway", &self.aws_ec2_transit_gateway);
+        formatter.field("aws_efs_access_point", &self.aws_efs_access_point);
+        formatter.field("aws_cloud_formation_stack", &self.aws_cloud_formation_stack);
+        formatter.field("aws_cloud_watch_alarm", &self.aws_cloud_watch_alarm);
+        formatter.field("aws_ec2_vpc_peering_connection", &self.aws_ec2_vpc_peering_connection);
+        formatter.field("aws_waf_regional_rule_group", &self.aws_waf_regional_rule_group);
+        formatter.field("aws_waf_regional_rule", &self.aws_waf_regional_rule);
+        formatter.field("aws_waf_regional_web_acl", &self.aws_waf_regional_web_acl);
+        formatter.field("aws_waf_rule", &self.aws_waf_rule);
+        formatter.field("aws_waf_rule_group", &self.aws_waf_rule_group);
+        formatter.field("aws_ecs_task", &self.aws_ecs_task);
+        formatter.field("aws_backup_backup_vault", &self.aws_backup_backup_vault);
+        formatter.field("aws_backup_backup_plan", &self.aws_backup_backup_plan);
+        formatter.field("aws_backup_recovery_point", &self.aws_backup_recovery_point);
+        formatter.field("aws_ec2_launch_template", &self.aws_ec2_launch_template);
+        formatter.field("aws_sage_maker_notebook_instance", &self.aws_sage_maker_notebook_instance);
+        formatter.field("aws_wafv2_web_acl", &self.aws_wafv2_web_acl);
+        formatter.field("aws_wafv2_rule_group", &self.aws_wafv2_rule_group);
+        formatter.field("aws_ec2_route_table", &self.aws_ec2_route_table);
+        formatter.field("aws_amazon_mq_broker", &self.aws_amazon_mq_broker);
+        formatter.field("aws_app_sync_graph_ql_api", &self.aws_app_sync_graph_ql_api);
+        formatter.field("aws_event_schemas_registry", &self.aws_event_schemas_registry);
+        formatter.field("aws_guard_duty_detector", &self.aws_guard_duty_detector);
+        formatter.field("aws_step_function_state_machine", &self.aws_step_function_state_machine);
+        formatter.field("aws_athena_work_group", &self.aws_athena_work_group);
+        formatter.field("aws_events_eventbus", &self.aws_events_eventbus);
+        formatter.field("aws_dms_endpoint", &self.aws_dms_endpoint);
+        formatter.field("aws_events_endpoint", &self.aws_events_endpoint);
+        formatter.field("aws_dms_replication_task", &self.aws_dms_replication_task);
+        formatter.field("aws_dms_replication_instance", &self.aws_dms_replication_instance);
+        formatter.field("aws_route53_hosted_zone", &self.aws_route53_hosted_zone);
+        formatter.field("aws_msk_cluster", &self.aws_msk_cluster);
+        formatter.field("aws_s3_access_point", &self.aws_s3_access_point);
+        formatter.field("aws_ec2_client_vpn_endpoint", &self.aws_ec2_client_vpn_endpoint);
+        formatter.field("code_repository", &self.code_repository);
+        formatter.field("azure_resource", &self.azure_resource);
+        formatter.field("gcp_resource", &self.gcp_resource);
+        formatter.finish()
     }
 }

@@ -46,7 +46,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::UniqueAttr
             let val = &self.attribute_path;
             ser.write_string(&UNIQUEATTRIBUTE_MEMBER_ATTRIBUTE_PATH, val)?;
         }
-        {
+        if let Some(val) = self.attribute_value_v2() {
+            ser.write_document_v2(&UNIQUEATTRIBUTE_MEMBER_ATTRIBUTE_VALUE, val)?;
+        } else {
             let val = &self.attribute_value;
             ser.write_document(&UNIQUEATTRIBUTE_MEMBER_ATTRIBUTE_VALUE, val)?;
         }
@@ -71,7 +73,7 @@ impl crate::types::builders::UniqueAttributeBuilder {
                     self.attribute_path = Some(deser.read_string(member)?);
                 }
                 Some(1) => {
-                    self.attribute_value = Some(deser.read_document(member)?);
+                    self.attribute_value_v2 = Some(deser.read_document_v2(member)?);
                 }
                 _ => {}
             }

@@ -86,6 +86,7 @@ impl ListConsumableResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_consumable_resources::ListConsumableResources::orchestrate(&runtime_plugins, input).await
     }
 

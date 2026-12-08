@@ -87,6 +87,7 @@ impl CreatePortfolioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_portfolio::CreatePortfolio::orchestrate(&runtime_plugins, input).await
     }
 

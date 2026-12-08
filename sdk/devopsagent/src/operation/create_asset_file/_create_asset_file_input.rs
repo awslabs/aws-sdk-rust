@@ -2,7 +2,7 @@
 
 /// <p>Request structure for creating an asset file</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct CreateAssetFileInput {
     /// <p>The unique identifier for the agent space containing the asset</p>
     pub agent_space_id: ::std::option::Option<::std::string::String>,
@@ -16,6 +16,7 @@ pub struct CreateAssetFileInput {
     pub metadata: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>A unique, case-sensitive identifier used for idempotent asset file creation</p>
     pub client_token: ::std::option::Option<::std::string::String>,
+    metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CreateAssetFileInput {
     /// <p>The unique identifier for the agent space containing the asset</p>
@@ -43,6 +44,34 @@ impl CreateAssetFileInput {
         self.client_token.as_deref()
     }
 }
+impl ::std::fmt::Debug for CreateAssetFileInput {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("CreateAssetFileInput");
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("asset_id", &self.asset_id);
+        formatter.field("path", &self.path);
+        formatter.field("content", &self.content);
+        formatter.field("metadata", &self.metadata);
+        formatter.field("client_token", &self.client_token);
+        formatter.finish()
+    }
+}
+impl CreateAssetFileInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, unless `metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `metadata`.
+    pub fn metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.metadata_v2.0.as_ref(), self.metadata.as_ref())
+    }
+}
 impl CreateAssetFileInput {
     /// Creates a new builder-style object to manufacture [`CreateAssetFileInput`](crate::operation::create_asset_file::CreateAssetFileInput).
     pub fn builder() -> crate::operation::create_asset_file::builders::CreateAssetFileInputBuilder {
@@ -51,7 +80,7 @@ impl CreateAssetFileInput {
 }
 
 /// A builder for [`CreateAssetFileInput`](crate::operation::create_asset_file::CreateAssetFileInput).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct CreateAssetFileInputBuilder {
     pub(crate) agent_space_id: ::std::option::Option<::std::string::String>,
@@ -60,6 +89,7 @@ pub struct CreateAssetFileInputBuilder {
     pub(crate) content: ::std::option::Option<crate::types::AssetFileBody>,
     pub(crate) metadata: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
+    pub(crate) metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CreateAssetFileInputBuilder {
     /// <p>The unique identifier for the agent space containing the asset</p>
@@ -150,6 +180,27 @@ impl CreateAssetFileInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `metadata` or [`set_metadata`](Self::set_metadata).
+    /// When it is set, the built value's `metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `metadata` or [`set_metadata`](Self::set_metadata) take effect again.
+    pub fn set_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, if one was set.
+    pub fn get_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.metadata_v2
+    }
     /// Consumes the builder and constructs a [`CreateAssetFileInput`](crate::operation::create_asset_file::CreateAssetFileInput).
     pub fn build(
         self,
@@ -159,8 +210,21 @@ impl CreateAssetFileInputBuilder {
             asset_id: self.asset_id,
             path: self.path,
             content: self.content,
-            metadata: self.metadata,
+            metadata: crate::document_v2_slot::public_value(self.metadata_v2.as_ref(), self.metadata),
             client_token: self.client_token,
+            metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.metadata_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for CreateAssetFileInputBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("CreateAssetFileInputBuilder");
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("asset_id", &self.asset_id);
+        formatter.field("path", &self.path);
+        formatter.field("content", &self.content);
+        formatter.field("metadata", &self.metadata);
+        formatter.field("client_token", &self.client_token);
+        formatter.finish()
     }
 }

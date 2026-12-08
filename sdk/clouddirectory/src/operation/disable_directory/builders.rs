@@ -86,6 +86,7 @@ impl DisableDirectoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_directory::DisableDirectory::orchestrate(&runtime_plugins, input).await
     }
 

@@ -64,7 +64,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::RerankDocu
         if let Some(ref val) = self.text_document {
             ser.write_struct(&RERANKDOCUMENT_MEMBER_TEXT_DOCUMENT, val)?;
         }
-        if let Some(ref val) = self.json_document {
+        if let Some(val) = self.json_document_v2() {
+            ser.write_document_v2(&RERANKDOCUMENT_MEMBER_JSON_DOCUMENT, val)?;
+        } else if let Some(ref val) = self.json_document {
             ser.write_document(&RERANKDOCUMENT_MEMBER_JSON_DOCUMENT, val)?;
         }
         Ok(())
@@ -98,7 +100,7 @@ impl crate::types::builders::RerankDocumentBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.json_document = Some(deser.read_document(member)?);
+                        self.json_document_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

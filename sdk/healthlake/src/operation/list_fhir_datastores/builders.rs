@@ -86,6 +86,7 @@ impl ListFHIRDatastoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fhir_datastores::ListFHIRDatastores::orchestrate(&runtime_plugins, input).await
     }
 

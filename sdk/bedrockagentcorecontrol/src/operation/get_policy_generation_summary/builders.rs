@@ -86,6 +86,7 @@ impl GetPolicyGenerationSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_policy_generation_summary::GetPolicyGenerationSummary::orchestrate(&runtime_plugins, input).await
     }
 

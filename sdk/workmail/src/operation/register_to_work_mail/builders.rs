@@ -87,6 +87,7 @@ impl RegisterToWorkMailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_to_work_mail::RegisterToWorkMail::orchestrate(&runtime_plugins, input).await
     }
 

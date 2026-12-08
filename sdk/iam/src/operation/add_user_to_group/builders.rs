@@ -86,6 +86,7 @@ impl AddUserToGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_user_to_group::AddUserToGroup::orchestrate(&runtime_plugins, input).await
     }
 

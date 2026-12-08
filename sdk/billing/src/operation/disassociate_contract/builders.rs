@@ -86,6 +86,7 @@ impl DisassociateContractFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_contract::DisassociateContract::orchestrate(&runtime_plugins, input).await
     }
 

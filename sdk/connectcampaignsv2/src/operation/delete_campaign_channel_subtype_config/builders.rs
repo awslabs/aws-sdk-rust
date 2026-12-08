@@ -86,6 +86,7 @@ impl DeleteCampaignChannelSubtypeConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_campaign_channel_subtype_config::DeleteCampaignChannelSubtypeConfig::orchestrate(&runtime_plugins, input).await
     }
 

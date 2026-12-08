@@ -86,6 +86,7 @@ impl SendVoiceMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_voice_message::SendVoiceMessage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ListPurchaseOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_purchase_options::ListPurchaseOptions::orchestrate(&runtime_plugins, input).await
     }
 

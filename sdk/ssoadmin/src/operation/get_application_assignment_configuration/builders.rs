@@ -89,6 +89,7 @@ impl GetApplicationAssignmentConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_application_assignment_configuration::GetApplicationAssignmentConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

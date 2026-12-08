@@ -89,6 +89,7 @@ impl GetTranscriptionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_transcription_job::GetTranscriptionJob::orchestrate(&runtime_plugins, input).await
     }
 

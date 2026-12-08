@@ -89,6 +89,7 @@ impl DescribeStackSetOperationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stack_set_operation::DescribeStackSetOperation::orchestrate(&runtime_plugins, input).await
     }
 

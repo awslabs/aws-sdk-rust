@@ -86,6 +86,7 @@ impl GetClassifierFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_classifier::GetClassifier::orchestrate(&runtime_plugins, input).await
     }
 

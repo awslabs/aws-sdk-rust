@@ -109,6 +109,7 @@ impl UpdateShardCountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_shard_count::UpdateShardCount::orchestrate(&runtime_plugins, input).await
     }
 

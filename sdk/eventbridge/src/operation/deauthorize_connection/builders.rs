@@ -86,6 +86,7 @@ impl DeauthorizeConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deauthorize_connection::DeauthorizeConnection::orchestrate(&runtime_plugins, input).await
     }
 

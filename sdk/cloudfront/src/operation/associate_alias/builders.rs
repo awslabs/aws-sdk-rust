@@ -92,6 +92,7 @@ impl AssociateAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_alias::AssociateAlias::orchestrate(&runtime_plugins, input).await
     }
 

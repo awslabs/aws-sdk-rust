@@ -86,6 +86,7 @@ impl DeleteCloudAutonomousVmClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cloud_autonomous_vm_cluster::DeleteCloudAutonomousVmCluster::orchestrate(&runtime_plugins, input).await
     }
 

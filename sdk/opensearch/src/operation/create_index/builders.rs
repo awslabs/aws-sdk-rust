@@ -86,6 +86,7 @@ impl CreateIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_index::CreateIndex::orchestrate(&runtime_plugins, input).await
     }
 
@@ -149,5 +150,28 @@ impl CreateIndexFluentBuilder {
     /// <p>The JSON schema defining index mappings, settings, and semantic enrichment configuration. The schema specifies which text fields should be automatically enriched for semantic search capabilities and includes OpenSearch index configuration parameters.</p>
     pub fn get_index_schema(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_index_schema()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `index_schema`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `index_schema` or [`set_index_schema`](Self::set_index_schema).
+    /// When it is set, the built value's `index_schema` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn index_schema_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.index_schema_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `index_schema`.
+    ///
+    /// Clearing it with `None` lets a value set with `index_schema` or [`set_index_schema`](Self::set_index_schema) take effect again.
+    pub fn set_index_schema_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_index_schema_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `index_schema`, if one was set.
+    pub fn get_index_schema_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_index_schema_v2()
     }
 }

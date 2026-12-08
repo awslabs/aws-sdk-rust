@@ -86,6 +86,7 @@ impl UpdateResolverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resolver::UpdateResolver::orchestrate(&runtime_plugins, input).await
     }
 

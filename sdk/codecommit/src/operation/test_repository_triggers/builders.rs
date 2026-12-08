@@ -86,6 +86,7 @@ impl TestRepositoryTriggersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_repository_triggers::TestRepositoryTriggers::orchestrate(&runtime_plugins, input).await
     }
 

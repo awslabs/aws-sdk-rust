@@ -86,6 +86,7 @@ impl RejectChannelHandshakeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_channel_handshake::RejectChannelHandshake::orchestrate(&runtime_plugins, input).await
     }
 

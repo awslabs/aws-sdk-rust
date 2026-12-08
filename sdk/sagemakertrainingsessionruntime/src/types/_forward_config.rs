@@ -10,6 +10,7 @@ pub struct ForwardConfig {
     pub datum_list: ::std::vec::Vec<crate::types::Datum>,
     /// <p>Additional loss function configuration passed to the engine. Supported keys are <code>clip_low_threshold</code> (valid range: 0 to 1) and <code>clip_high_threshold</code> (valid range: 1 to 10). Unsupported keys are rejected.</p>
     pub loss_fn_config: ::std::option::Option<::aws_smithy_types::Document>,
+    loss_fn_config_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ForwardConfig {
     /// <p>The name of the loss function to evaluate during the forward pass.</p>
@@ -36,6 +37,22 @@ impl ::std::fmt::Debug for ForwardConfig {
     }
 }
 impl ForwardConfig {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `loss_fn_config`, unless `loss_fn_config` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `loss_fn_config` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `loss_fn_config` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `loss_fn_config`.
+    pub fn loss_fn_config_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.loss_fn_config_v2.0.as_ref(), self.loss_fn_config.as_ref())
+    }
+}
+impl ForwardConfig {
     /// Creates a new builder-style object to manufacture [`ForwardConfig`](crate::types::ForwardConfig).
     pub fn builder() -> crate::types::builders::ForwardConfigBuilder {
         crate::types::builders::ForwardConfigBuilder::default()
@@ -49,6 +66,7 @@ pub struct ForwardConfigBuilder {
     pub(crate) loss_fn_name: ::std::option::Option<crate::types::LossFnName>,
     pub(crate) datum_list: ::std::option::Option<::std::vec::Vec<crate::types::Datum>>,
     pub(crate) loss_fn_config: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) loss_fn_config_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ForwardConfigBuilder {
     /// <p>The name of the loss function to evaluate during the forward pass.</p>
@@ -100,6 +118,27 @@ impl ForwardConfigBuilder {
     pub fn get_loss_fn_config(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.loss_fn_config
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `loss_fn_config`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `loss_fn_config` or [`set_loss_fn_config`](Self::set_loss_fn_config).
+    /// When it is set, the built value's `loss_fn_config` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn loss_fn_config_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.loss_fn_config_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `loss_fn_config`.
+    ///
+    /// Clearing it with `None` lets a value set with `loss_fn_config` or [`set_loss_fn_config`](Self::set_loss_fn_config) take effect again.
+    pub fn set_loss_fn_config_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.loss_fn_config_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `loss_fn_config`, if one was set.
+    pub fn get_loss_fn_config_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.loss_fn_config_v2
+    }
     /// Consumes the builder and constructs a [`ForwardConfig`](crate::types::ForwardConfig).
     /// This method will fail if any of the following fields are not set:
     /// - [`loss_fn_name`](crate::types::builders::ForwardConfigBuilder::loss_fn_name)
@@ -118,7 +157,8 @@ impl ForwardConfigBuilder {
                     "datum_list was not specified but it is required when building ForwardConfig",
                 )
             })?,
-            loss_fn_config: self.loss_fn_config,
+            loss_fn_config: crate::document_v2_slot::public_value(self.loss_fn_config_v2.as_ref(), self.loss_fn_config),
+            loss_fn_config_v2: crate::document_v2_slot::DocumentV2Slot(self.loss_fn_config_v2),
         })
     }
 }

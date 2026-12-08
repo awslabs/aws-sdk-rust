@@ -86,6 +86,7 @@ impl ListRunGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_run_groups::ListRunGroups::orchestrate(&runtime_plugins, input).await
     }
 

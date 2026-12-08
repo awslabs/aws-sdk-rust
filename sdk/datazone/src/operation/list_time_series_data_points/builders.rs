@@ -86,6 +86,7 @@ impl ListTimeSeriesDataPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_time_series_data_points::ListTimeSeriesDataPoints::orchestrate(&runtime_plugins, input).await
     }
 

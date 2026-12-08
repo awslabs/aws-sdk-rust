@@ -81,6 +81,7 @@ impl PredictFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::predict::Predict::orchestrate(&runtime_plugins, input).await
     }
 

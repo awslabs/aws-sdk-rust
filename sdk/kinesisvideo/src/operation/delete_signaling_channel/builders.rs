@@ -86,6 +86,7 @@ impl DeleteSignalingChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_signaling_channel::DeleteSignalingChannel::orchestrate(&runtime_plugins, input).await
     }
 

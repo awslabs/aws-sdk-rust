@@ -87,6 +87,7 @@ impl DescribeInstanceSqlHaHistoryStatesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_instance_sql_ha_history_states::DescribeInstanceSqlHaHistoryStates::orchestrate(&runtime_plugins, input).await
     }
 

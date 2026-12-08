@@ -86,6 +86,7 @@ impl DescribeBudgetPerformanceHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_budget_performance_history::DescribeBudgetPerformanceHistory::orchestrate(&runtime_plugins, input).await
     }
 

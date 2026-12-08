@@ -87,6 +87,7 @@ impl DeletePodIdentityAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_pod_identity_association::DeletePodIdentityAssociation::orchestrate(&runtime_plugins, input).await
     }
 

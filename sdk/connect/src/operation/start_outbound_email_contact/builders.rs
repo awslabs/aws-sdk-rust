@@ -86,6 +86,7 @@ impl StartOutboundEmailContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_outbound_email_contact::StartOutboundEmailContact::orchestrate(&runtime_plugins, input).await
     }
 

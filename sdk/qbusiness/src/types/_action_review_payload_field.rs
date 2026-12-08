@@ -2,7 +2,7 @@
 
 /// <p>A user input field in an plugin action review payload.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ActionReviewPayloadField {
     /// <p>The name of the field.</p>
     pub display_name: ::std::option::Option<::std::string::String>,
@@ -22,6 +22,8 @@ pub struct ActionReviewPayloadField {
     pub array_item_json_schema: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Information about whether the field is required.</p>
     pub required: ::std::option::Option<bool>,
+    value_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    array_item_json_schema_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ActionReviewPayloadField {
     /// <p>The name of the field.</p>
@@ -63,6 +65,51 @@ impl ActionReviewPayloadField {
         self.required
     }
 }
+impl ::std::fmt::Debug for ActionReviewPayloadField {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ActionReviewPayloadField");
+        formatter.field("display_name", &self.display_name);
+        formatter.field("display_order", &self.display_order);
+        formatter.field("display_description", &self.display_description);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("value", &self.value);
+        formatter.field("allowed_values", &self.allowed_values);
+        formatter.field("allowed_format", &self.allowed_format);
+        formatter.field("array_item_json_schema", &self.array_item_json_schema);
+        formatter.field("required", &self.required);
+        formatter.finish()
+    }
+}
+impl ActionReviewPayloadField {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`, unless `value` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `value` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `value` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `value`.
+    pub fn value_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.value_v2.0.as_ref(), self.value.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `array_item_json_schema`, unless `array_item_json_schema` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `array_item_json_schema` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `array_item_json_schema` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `array_item_json_schema`.
+    pub fn array_item_json_schema_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.array_item_json_schema_v2.0.as_ref(), self.array_item_json_schema.as_ref())
+    }
+}
 impl ActionReviewPayloadField {
     /// Creates a new builder-style object to manufacture [`ActionReviewPayloadField`](crate::types::ActionReviewPayloadField).
     pub fn builder() -> crate::types::builders::ActionReviewPayloadFieldBuilder {
@@ -71,7 +118,7 @@ impl ActionReviewPayloadField {
 }
 
 /// A builder for [`ActionReviewPayloadField`](crate::types::ActionReviewPayloadField).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ActionReviewPayloadFieldBuilder {
     pub(crate) display_name: ::std::option::Option<::std::string::String>,
@@ -83,6 +130,8 @@ pub struct ActionReviewPayloadFieldBuilder {
     pub(crate) allowed_format: ::std::option::Option<::std::string::String>,
     pub(crate) array_item_json_schema: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) required: ::std::option::Option<bool>,
+    pub(crate) value_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) array_item_json_schema_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ActionReviewPayloadFieldBuilder {
     /// <p>The name of the field.</p>
@@ -217,6 +266,48 @@ impl ActionReviewPayloadFieldBuilder {
     pub fn get_required(&self) -> &::std::option::Option<bool> {
         &self.required
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `value` or [`set_value`](Self::set_value).
+    /// When it is set, the built value's `value` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn value_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.value_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`.
+    ///
+    /// Clearing it with `None` lets a value set with `value` or [`set_value`](Self::set_value) take effect again.
+    pub fn set_value_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.value_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`, if one was set.
+    pub fn get_value_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.value_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `array_item_json_schema`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `array_item_json_schema` or [`set_array_item_json_schema`](Self::set_array_item_json_schema).
+    /// When it is set, the built value's `array_item_json_schema` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn array_item_json_schema_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.array_item_json_schema_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `array_item_json_schema`.
+    ///
+    /// Clearing it with `None` lets a value set with `array_item_json_schema` or [`set_array_item_json_schema`](Self::set_array_item_json_schema) take effect again.
+    pub fn set_array_item_json_schema_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.array_item_json_schema_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `array_item_json_schema`, if one was set.
+    pub fn get_array_item_json_schema_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.array_item_json_schema_v2
+    }
     /// Consumes the builder and constructs a [`ActionReviewPayloadField`](crate::types::ActionReviewPayloadField).
     pub fn build(self) -> crate::types::ActionReviewPayloadField {
         crate::types::ActionReviewPayloadField {
@@ -224,11 +315,28 @@ impl ActionReviewPayloadFieldBuilder {
             display_order: self.display_order,
             display_description: self.display_description,
             r#type: self.r#type,
-            value: self.value,
+            value: crate::document_v2_slot::public_value(self.value_v2.as_ref(), self.value),
             allowed_values: self.allowed_values,
             allowed_format: self.allowed_format,
-            array_item_json_schema: self.array_item_json_schema,
+            array_item_json_schema: crate::document_v2_slot::public_value(self.array_item_json_schema_v2.as_ref(), self.array_item_json_schema),
             required: self.required,
+            value_v2: crate::document_v2_slot::DocumentV2Slot(self.value_v2),
+            array_item_json_schema_v2: crate::document_v2_slot::DocumentV2Slot(self.array_item_json_schema_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ActionReviewPayloadFieldBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ActionReviewPayloadFieldBuilder");
+        formatter.field("display_name", &self.display_name);
+        formatter.field("display_order", &self.display_order);
+        formatter.field("display_description", &self.display_description);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("value", &self.value);
+        formatter.field("allowed_values", &self.allowed_values);
+        formatter.field("allowed_format", &self.allowed_format);
+        formatter.field("array_item_json_schema", &self.array_item_json_schema);
+        formatter.field("required", &self.required);
+        formatter.finish()
     }
 }

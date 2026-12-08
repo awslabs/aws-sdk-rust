@@ -87,6 +87,7 @@ impl UpdateLocationObjectStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_location_object_storage::UpdateLocationObjectStorage::orchestrate(&runtime_plugins, input).await
     }
 

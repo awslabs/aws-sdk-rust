@@ -86,6 +86,7 @@ impl UpdateNamedQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_named_query::UpdateNamedQuery::orchestrate(&runtime_plugins, input).await
     }
 

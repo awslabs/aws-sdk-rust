@@ -91,33 +91,3 @@ pub(crate) fn invalid_resource_policy_exception_correct_errors(
     }
     builder
 }
-
-pub(crate) fn lambda_endpoint_input_correct_errors(
-    mut builder: crate::types::builders::LambdaEndpointInputBuilder,
-) -> crate::types::builders::LambdaEndpointInputBuilder {
-    if builder.arn.is_none() {
-        builder.arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn uri_path_route_input_correct_errors(
-    mut builder: crate::types::builders::UriPathRouteInputBuilder,
-) -> crate::types::builders::UriPathRouteInputBuilder {
-    if builder.source_path.is_none() {
-        builder.source_path = Some(Default::default())
-    }
-    if builder.activation_state.is_none() {
-        builder.activation_state = "no value was set".parse::<crate::types::RouteActivationState>().ok()
-    }
-    builder
-}
-
-pub(crate) fn url_endpoint_input_correct_errors(
-    mut builder: crate::types::builders::UrlEndpointInputBuilder,
-) -> crate::types::builders::UrlEndpointInputBuilder {
-    if builder.url.is_none() {
-        builder.url = Some(Default::default())
-    }
-    builder
-}

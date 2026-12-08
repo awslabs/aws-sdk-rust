@@ -86,6 +86,7 @@ impl CreateGlossaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_glossary::CreateGlossary::orchestrate(&runtime_plugins, input).await
     }
 

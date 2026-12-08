@@ -88,6 +88,7 @@ impl RollbackAutomationEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rollback_automation_event::RollbackAutomationEvent::orchestrate(&runtime_plugins, input).await
     }
 

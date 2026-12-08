@@ -86,6 +86,7 @@ impl RestartAppServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restart_app_server::RestartAppServer::orchestrate(&runtime_plugins, input).await
     }
 

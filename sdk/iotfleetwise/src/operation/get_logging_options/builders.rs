@@ -86,6 +86,7 @@ impl GetLoggingOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_logging_options::GetLoggingOptions::orchestrate(&runtime_plugins, input).await
     }
 

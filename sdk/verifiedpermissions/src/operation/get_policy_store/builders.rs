@@ -86,6 +86,7 @@ impl GetPolicyStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_policy_store::GetPolicyStore::orchestrate(&runtime_plugins, input).await
     }
 

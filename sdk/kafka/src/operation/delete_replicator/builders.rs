@@ -86,6 +86,7 @@ impl DeleteReplicatorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_replicator::DeleteReplicator::orchestrate(&runtime_plugins, input).await
     }
 

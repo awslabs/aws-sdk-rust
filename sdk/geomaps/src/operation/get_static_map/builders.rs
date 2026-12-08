@@ -95,6 +95,7 @@ impl GetStaticMapFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_static_map::GetStaticMap::orchestrate(&runtime_plugins, input).await
     }
 

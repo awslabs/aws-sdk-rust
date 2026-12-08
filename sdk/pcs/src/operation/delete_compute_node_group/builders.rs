@@ -86,6 +86,7 @@ impl DeleteComputeNodeGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_compute_node_group::DeleteComputeNodeGroup::orchestrate(&runtime_plugins, input).await
     }
 

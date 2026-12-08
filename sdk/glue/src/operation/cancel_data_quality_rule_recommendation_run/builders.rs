@@ -89,6 +89,7 @@ impl CancelDataQualityRuleRecommendationRunFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::cancel_data_quality_rule_recommendation_run::CancelDataQualityRuleRecommendationRun::orchestrate(&runtime_plugins, input)
             .await
     }

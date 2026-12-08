@@ -86,6 +86,7 @@ impl GetTrustStoreCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_trust_store_certificate::GetTrustStoreCertificate::orchestrate(&runtime_plugins, input).await
     }
 

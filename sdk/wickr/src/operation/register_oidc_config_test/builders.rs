@@ -86,6 +86,7 @@ impl RegisterOidcConfigTestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_oidc_config_test::RegisterOidcConfigTest::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateMarketplaceModelEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_marketplace_model_endpoint::UpdateMarketplaceModelEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

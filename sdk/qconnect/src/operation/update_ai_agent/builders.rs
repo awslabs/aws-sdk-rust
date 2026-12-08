@@ -86,6 +86,7 @@ impl UpdateAIAgentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ai_agent::UpdateAIAgent::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateUserAccessLoggingSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_access_logging_settings::UpdateUserAccessLoggingSettings::orchestrate(&runtime_plugins, input).await
     }
 

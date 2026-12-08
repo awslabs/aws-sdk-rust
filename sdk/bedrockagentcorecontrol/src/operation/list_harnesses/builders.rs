@@ -86,6 +86,7 @@ impl ListHarnessesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_harnesses::ListHarnesses::orchestrate(&runtime_plugins, input).await
     }
 

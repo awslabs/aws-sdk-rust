@@ -89,6 +89,7 @@ impl GetOrganizationConfigRuleDetailedStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_organization_config_rule_detailed_status::GetOrganizationConfigRuleDetailedStatus::orchestrate(&runtime_plugins, input)
             .await
     }

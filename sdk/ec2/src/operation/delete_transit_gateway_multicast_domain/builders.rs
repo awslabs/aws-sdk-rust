@@ -87,6 +87,7 @@ impl DeleteTransitGatewayMulticastDomainFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_transit_gateway_multicast_domain::DeleteTransitGatewayMulticastDomain::orchestrate(&runtime_plugins, input).await
     }
 

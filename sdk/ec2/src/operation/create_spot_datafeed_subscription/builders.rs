@@ -86,6 +86,7 @@ impl CreateSpotDatafeedSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_spot_datafeed_subscription::CreateSpotDatafeedSubscription::orchestrate(&runtime_plugins, input).await
     }
 

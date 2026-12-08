@@ -87,6 +87,7 @@ impl AddThingToThingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_thing_to_thing_group::AddThingToThingGroup::orchestrate(&runtime_plugins, input).await
     }
 

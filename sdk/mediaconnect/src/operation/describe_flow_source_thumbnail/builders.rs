@@ -86,6 +86,7 @@ impl DescribeFlowSourceThumbnailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_flow_source_thumbnail::DescribeFlowSourceThumbnail::orchestrate(&runtime_plugins, input).await
     }
 

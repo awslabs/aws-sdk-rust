@@ -86,6 +86,7 @@ impl SignUpFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::sign_up::SignUp::orchestrate(&runtime_plugins, input).await
     }
 

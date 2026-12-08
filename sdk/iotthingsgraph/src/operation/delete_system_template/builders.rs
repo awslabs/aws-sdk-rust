@@ -87,6 +87,7 @@ impl DeleteSystemTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_system_template::DeleteSystemTemplate::orchestrate(&runtime_plugins, input).await
     }
 

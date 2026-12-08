@@ -129,6 +129,7 @@ impl IndexFacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::index_faces::IndexFaces::orchestrate(&runtime_plugins, input).await
     }
 

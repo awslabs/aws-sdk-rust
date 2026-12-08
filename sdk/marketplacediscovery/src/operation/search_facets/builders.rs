@@ -86,6 +86,7 @@ impl SearchFacetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_facets::SearchFacets::orchestrate(&runtime_plugins, input).await
     }
 

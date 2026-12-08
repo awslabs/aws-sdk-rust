@@ -103,6 +103,7 @@ impl GroupResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::group_resources::GroupResources::orchestrate(&runtime_plugins, input).await
     }
 

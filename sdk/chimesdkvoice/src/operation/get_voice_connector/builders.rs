@@ -86,6 +86,7 @@ impl GetVoiceConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_voice_connector::GetVoiceConnector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteVoiceConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_voice_connector::DeleteVoiceConnector::orchestrate(&runtime_plugins, input).await
     }
 

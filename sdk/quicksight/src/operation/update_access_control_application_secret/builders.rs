@@ -89,6 +89,7 @@ impl UpdateAccessControlApplicationSecretFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_access_control_application_secret::UpdateAccessControlApplicationSecret::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListStacksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stacks::ListStacks::orchestrate(&runtime_plugins, input).await
     }
 

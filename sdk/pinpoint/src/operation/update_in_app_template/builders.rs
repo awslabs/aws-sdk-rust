@@ -86,6 +86,7 @@ impl UpdateInAppTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_in_app_template::UpdateInAppTemplate::orchestrate(&runtime_plugins, input).await
     }
 

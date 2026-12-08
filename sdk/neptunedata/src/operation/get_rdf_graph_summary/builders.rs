@@ -87,6 +87,7 @@ impl GetRDFGraphSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_rdf_graph_summary::GetRDFGraphSummary::orchestrate(&runtime_plugins, input).await
     }
 

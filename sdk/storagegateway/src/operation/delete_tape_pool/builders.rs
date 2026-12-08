@@ -86,6 +86,7 @@ impl DeleteTapePoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_tape_pool::DeleteTapePool::orchestrate(&runtime_plugins, input).await
     }
 

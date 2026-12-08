@@ -86,6 +86,7 @@ impl StartBulkDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_bulk_deployment::StartBulkDeployment::orchestrate(&runtime_plugins, input).await
     }
 

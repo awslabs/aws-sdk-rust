@@ -86,6 +86,7 @@ impl GetCustomEntityTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_custom_entity_type::GetCustomEntityType::orchestrate(&runtime_plugins, input).await
     }
 

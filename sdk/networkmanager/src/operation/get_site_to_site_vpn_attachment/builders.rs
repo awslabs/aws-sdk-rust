@@ -86,6 +86,7 @@ impl GetSiteToSiteVpnAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_site_to_site_vpn_attachment::GetSiteToSiteVpnAttachment::orchestrate(&runtime_plugins, input).await
     }
 

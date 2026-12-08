@@ -89,6 +89,7 @@ impl PutStoredQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_stored_query::PutStoredQuery::orchestrate(&runtime_plugins, input).await
     }
 

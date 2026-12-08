@@ -96,6 +96,7 @@ impl SubscribeToShardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         let mut output = crate::operation::subscribe_to_shard::SubscribeToShard::orchestrate(&runtime_plugins, input).await?;
 
         // Converts any error encountered beyond this point into an `SdkError` response error

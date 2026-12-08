@@ -86,6 +86,7 @@ impl DeleteDirectQueryDataSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_direct_query_data_source::DeleteDirectQueryDataSource::orchestrate(&runtime_plugins, input).await
     }
 

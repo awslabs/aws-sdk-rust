@@ -97,6 +97,7 @@ impl StartLendingAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_lending_analysis::StartLendingAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

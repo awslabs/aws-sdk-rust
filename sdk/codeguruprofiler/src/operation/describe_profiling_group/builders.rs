@@ -86,6 +86,7 @@ impl DescribeProfilingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_profiling_group::DescribeProfilingGroup::orchestrate(&runtime_plugins, input).await
     }
 

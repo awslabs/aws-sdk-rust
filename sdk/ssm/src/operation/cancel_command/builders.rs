@@ -86,6 +86,7 @@ impl CancelCommandFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_command::CancelCommand::orchestrate(&runtime_plugins, input).await
     }
 

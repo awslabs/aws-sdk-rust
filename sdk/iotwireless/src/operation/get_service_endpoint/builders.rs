@@ -86,6 +86,7 @@ impl GetServiceEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_service_endpoint::GetServiceEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

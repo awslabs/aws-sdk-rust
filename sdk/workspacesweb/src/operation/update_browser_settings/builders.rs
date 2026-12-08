@@ -86,6 +86,7 @@ impl UpdateBrowserSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_browser_settings::UpdateBrowserSettings::orchestrate(&runtime_plugins, input).await
     }
 

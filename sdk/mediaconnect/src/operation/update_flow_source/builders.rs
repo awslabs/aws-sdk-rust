@@ -106,6 +106,7 @@ impl UpdateFlowSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_flow_source::UpdateFlowSource::orchestrate(&runtime_plugins, input).await
     }
 

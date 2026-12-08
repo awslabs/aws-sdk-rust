@@ -86,6 +86,7 @@ impl DeleteOmniSloFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_omni_slo::DeleteOmniSlo::orchestrate(&runtime_plugins, input).await
     }
 

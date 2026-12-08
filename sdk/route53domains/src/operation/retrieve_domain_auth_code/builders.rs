@@ -86,6 +86,7 @@ impl RetrieveDomainAuthCodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retrieve_domain_auth_code::RetrieveDomainAuthCode::orchestrate(&runtime_plugins, input).await
     }
 

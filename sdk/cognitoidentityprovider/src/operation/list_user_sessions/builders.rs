@@ -86,6 +86,7 @@ impl ListUserSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_user_sessions::ListUserSessions::orchestrate(&runtime_plugins, input).await
     }
 

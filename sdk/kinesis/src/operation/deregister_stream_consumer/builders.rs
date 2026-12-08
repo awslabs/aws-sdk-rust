@@ -87,6 +87,7 @@ impl DeregisterStreamConsumerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_stream_consumer::DeregisterStreamConsumer::orchestrate(&runtime_plugins, input).await
     }
 

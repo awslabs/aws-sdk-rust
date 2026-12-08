@@ -86,6 +86,7 @@ impl UpdateRequesterGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_requester_gateway::UpdateRequesterGateway::orchestrate(&runtime_plugins, input).await
     }
 

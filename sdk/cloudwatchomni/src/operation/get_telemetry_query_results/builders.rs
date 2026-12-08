@@ -86,6 +86,7 @@ impl GetTelemetryQueryResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_telemetry_query_results::GetTelemetryQueryResults::orchestrate(&runtime_plugins, input).await
     }
 

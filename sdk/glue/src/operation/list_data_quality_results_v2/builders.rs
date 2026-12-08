@@ -86,6 +86,7 @@ impl ListDataQualityResultsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_quality_results_v2::ListDataQualityResultsV2::orchestrate(&runtime_plugins, input).await
     }
 

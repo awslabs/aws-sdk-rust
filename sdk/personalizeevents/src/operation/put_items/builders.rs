@@ -80,6 +80,7 @@ impl PutItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_items::PutItems::orchestrate(&runtime_plugins, input).await
     }
 

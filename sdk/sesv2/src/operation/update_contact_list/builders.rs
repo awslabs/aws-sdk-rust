@@ -86,6 +86,7 @@ impl UpdateContactListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_contact_list::UpdateContactList::orchestrate(&runtime_plugins, input).await
     }
 

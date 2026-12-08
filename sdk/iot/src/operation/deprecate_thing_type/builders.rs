@@ -87,6 +87,7 @@ impl DeprecateThingTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deprecate_thing_type::DeprecateThingType::orchestrate(&runtime_plugins, input).await
     }
 

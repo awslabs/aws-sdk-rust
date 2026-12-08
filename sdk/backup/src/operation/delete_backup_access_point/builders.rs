@@ -87,6 +87,7 @@ impl DeleteBackupAccessPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_backup_access_point::DeleteBackupAccessPoint::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl LockSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::lock_snapshot::LockSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

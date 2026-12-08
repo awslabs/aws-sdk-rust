@@ -86,6 +86,7 @@ impl DeleteJobTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_job_template::DeleteJobTemplate::orchestrate(&runtime_plugins, input).await
     }
 

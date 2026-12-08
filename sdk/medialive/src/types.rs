@@ -529,6 +529,8 @@ pub use crate::types::_disabled_locking_settings::DisabledLockingSettings;
 
 pub use crate::types::_html_motion_graphics_settings::HtmlMotionGraphicsSettings;
 
+pub use crate::types::_motion_graphics_overlay::MotionGraphicsOverlay;
+
 pub use crate::types::_output_group_settings::OutputGroupSettings;
 
 pub use crate::types::_video_codec_settings::VideoCodecSettings;
@@ -1136,6 +1138,8 @@ pub use crate::types::_input_timecode_source::InputTimecodeSource;
 pub use crate::types::_start_timecode::StartTimecode;
 
 pub use crate::types::_stop_timecode::StopTimecode;
+
+pub use crate::types::_motion_graphics_overlay_activate_settings::MotionGraphicsOverlayActivateSettings;
 
 pub use crate::types::_pipeline_pause_state_settings::PipelinePauseStateSettings;
 
@@ -2412,6 +2416,10 @@ mod _motion_graphics_configuration;
 mod _motion_graphics_deactivate_schedule_action_settings;
 
 mod _motion_graphics_insertion;
+
+mod _motion_graphics_overlay;
+
+mod _motion_graphics_overlay_activate_settings;
 
 mod _motion_graphics_settings;
 

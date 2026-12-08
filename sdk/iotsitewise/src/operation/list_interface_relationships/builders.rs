@@ -86,6 +86,7 @@ impl ListInterfaceRelationshipsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_interface_relationships::ListInterfaceRelationships::orchestrate(&runtime_plugins, input).await
     }
 

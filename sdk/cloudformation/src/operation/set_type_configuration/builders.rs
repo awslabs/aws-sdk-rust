@@ -91,6 +91,7 @@ impl SetTypeConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_type_configuration::SetTypeConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

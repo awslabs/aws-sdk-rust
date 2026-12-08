@@ -87,6 +87,7 @@ impl DescribeOrganizationConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_organization_configuration::DescribeOrganizationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

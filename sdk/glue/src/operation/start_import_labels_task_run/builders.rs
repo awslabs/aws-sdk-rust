@@ -89,6 +89,7 @@ impl StartImportLabelsTaskRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_import_labels_task_run::StartImportLabelsTaskRun::orchestrate(&runtime_plugins, input).await
     }
 

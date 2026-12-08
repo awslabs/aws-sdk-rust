@@ -87,6 +87,7 @@ impl DeleteTrafficDistributionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_traffic_distribution_group::DeleteTrafficDistributionGroup::orchestrate(&runtime_plugins, input).await
     }
 

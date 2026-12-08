@@ -97,6 +97,7 @@ impl PutTableBucketMaintenanceConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::put_table_bucket_maintenance_configuration::PutTableBucketMaintenanceConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -86,6 +86,7 @@ impl UpdatePartnerAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_partner_account::UpdatePartnerAccount::orchestrate(&runtime_plugins, input).await
     }
 

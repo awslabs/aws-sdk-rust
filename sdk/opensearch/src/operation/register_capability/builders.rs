@@ -86,6 +86,7 @@ impl RegisterCapabilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_capability::RegisterCapability::orchestrate(&runtime_plugins, input).await
     }
 

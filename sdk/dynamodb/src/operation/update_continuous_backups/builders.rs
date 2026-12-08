@@ -88,6 +88,7 @@ impl UpdateContinuousBackupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_continuous_backups::UpdateContinuousBackups::orchestrate(&runtime_plugins, input).await
     }
 

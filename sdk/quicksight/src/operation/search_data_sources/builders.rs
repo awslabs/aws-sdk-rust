@@ -86,6 +86,7 @@ impl SearchDataSourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_data_sources::SearchDataSources::orchestrate(&runtime_plugins, input).await
     }
 

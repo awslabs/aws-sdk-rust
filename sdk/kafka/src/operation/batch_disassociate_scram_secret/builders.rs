@@ -86,6 +86,7 @@ impl BatchDisassociateScramSecretFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_disassociate_scram_secret::BatchDisassociateScramSecret::orchestrate(&runtime_plugins, input).await
     }
 

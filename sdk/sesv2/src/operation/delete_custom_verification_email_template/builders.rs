@@ -91,6 +91,7 @@ impl DeleteCustomVerificationEmailTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_custom_verification_email_template::DeleteCustomVerificationEmailTemplate::orchestrate(&runtime_plugins, input).await
     }
 

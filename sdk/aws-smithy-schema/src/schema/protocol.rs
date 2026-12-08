@@ -198,7 +198,8 @@ pub trait ClientProtocolInner: Send + Sync + std::fmt::Debug {
     /// - restJson1: same as awsJson.
     /// - restXml (wrapped): `<ErrorResponse><Error><Code>` etc.
     /// - restXml (`@restXml(noErrorWrapping: true)`): `<Error><Code>` etc.
-    /// - awsQuery / ec2Query: `<ErrorResponse><Error><Code>` etc.
+    /// - awsQuery: `<ErrorResponse><Error><Code>` etc.
+    /// - ec2Query: `<Response><Errors><Error><Code>` etc.
     /// - rpcv2Cbor: `__type` from the CBOR map.
     ///
     /// The default implementation returns an empty
@@ -223,15 +224,16 @@ pub trait ClientProtocolInner: Send + Sync + std::fmt::Debug {
     /// [`deserialize_response`](Self::deserialize_response), the protocol decides which members
     /// come from the transport and which from the body.
     ///
-    /// For **body-only** protocols (awsJson1.0/1.1, awsQuery, ec2Query, rpcv2Cbor) the default
-    /// implementation suffices: the body root *is* the error body, so it forwards to
+    /// For **body-only** protocols (awsJson1.0/1.1, rpcv2Cbor) the default implementation
+    /// suffices: the body root *is* the error body, so it forwards to
     /// [`deserialize_response`](Self::deserialize_response) against
     /// [`prelude::DOCUMENT`](crate::prelude::DOCUMENT), and HTTP response bindings are correctly
     /// ignored.
     ///
     /// Envelope-bearing protocols (restXml wrapped / unwrapped, awsQuery, ec2Query) MUST
-    /// override to strip the outer `<ErrorResponse>` / `<Error>` wrapper before returning the
-    /// deserializer.
+    /// override to return a deserializer positioned on the `<Error>` element: the root for
+    /// unwrapped restXml, inside `<ErrorResponse>` for wrapped restXml and awsQuery, and inside
+    /// `<Response><Errors>` for ec2Query.
     ///
     /// # Protocols that use HTTP bindings must override this
     ///

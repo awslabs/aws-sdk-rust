@@ -89,6 +89,7 @@ impl UpdateRoleAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_role_alias::UpdateRoleAlias::orchestrate(&runtime_plugins, input).await
     }
 

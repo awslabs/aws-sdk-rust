@@ -86,6 +86,7 @@ impl GetModelCustomizationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_model_customization_job::GetModelCustomizationJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl ListStateMachineVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_state_machine_versions::ListStateMachineVersions::orchestrate(&runtime_plugins, input).await
     }
 

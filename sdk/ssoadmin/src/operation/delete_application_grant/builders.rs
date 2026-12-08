@@ -86,6 +86,7 @@ impl DeleteApplicationGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_application_grant::DeleteApplicationGrant::orchestrate(&runtime_plugins, input).await
     }
 

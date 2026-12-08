@@ -104,6 +104,7 @@ impl GetChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_channel::GetChannel::orchestrate(&runtime_plugins, input).await
     }
 

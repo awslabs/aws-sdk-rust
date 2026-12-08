@@ -88,6 +88,7 @@ impl InvokeInferenceRouterAsyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_inference_router_async::InvokeInferenceRouterAsync::orchestrate(&runtime_plugins, input).await
     }
 

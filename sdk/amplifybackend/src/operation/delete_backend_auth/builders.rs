@@ -86,6 +86,7 @@ impl DeleteBackendAuthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_backend_auth::DeleteBackendAuth::orchestrate(&runtime_plugins, input).await
     }
 

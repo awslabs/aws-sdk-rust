@@ -93,6 +93,7 @@ impl GetPipelineDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_pipeline_definition::GetPipelineDefinition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateDashboardLinksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_dashboard_links::UpdateDashboardLinks::orchestrate(&runtime_plugins, input).await
     }
 

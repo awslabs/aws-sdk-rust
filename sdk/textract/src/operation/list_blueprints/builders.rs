@@ -86,6 +86,7 @@ impl ListBlueprintsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_blueprints::ListBlueprints::orchestrate(&runtime_plugins, input).await
     }
 

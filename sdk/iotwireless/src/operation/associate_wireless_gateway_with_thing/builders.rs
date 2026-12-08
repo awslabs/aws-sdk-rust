@@ -86,6 +86,7 @@ impl AssociateWirelessGatewayWithThingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_wireless_gateway_with_thing::AssociateWirelessGatewayWithThing::orchestrate(&runtime_plugins, input).await
     }
 

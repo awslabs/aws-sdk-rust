@@ -86,6 +86,7 @@ impl SendOTPMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_otp_message::SendOTPMessage::orchestrate(&runtime_plugins, input).await
     }
 

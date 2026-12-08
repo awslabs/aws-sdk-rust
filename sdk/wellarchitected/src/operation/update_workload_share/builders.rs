@@ -86,6 +86,7 @@ impl UpdateWorkloadShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workload_share::UpdateWorkloadShare::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListPromptRoutersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_prompt_routers::ListPromptRouters::orchestrate(&runtime_plugins, input).await
     }
 

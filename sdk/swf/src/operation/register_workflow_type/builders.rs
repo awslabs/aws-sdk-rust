@@ -108,6 +108,7 @@ impl RegisterWorkflowTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_workflow_type::RegisterWorkflowType::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteCorsPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cors_policy::DeleteCorsPolicy::orchestrate(&runtime_plugins, input).await
     }
 

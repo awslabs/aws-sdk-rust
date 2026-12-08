@@ -86,6 +86,7 @@ impl UpdateAssessmentControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_assessment_control::UpdateAssessmentControl::orchestrate(&runtime_plugins, input).await
     }
 

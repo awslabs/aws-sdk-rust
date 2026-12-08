@@ -86,6 +86,7 @@ impl ListSubCheckResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sub_check_results::ListSubCheckResults::orchestrate(&runtime_plugins, input).await
     }
 

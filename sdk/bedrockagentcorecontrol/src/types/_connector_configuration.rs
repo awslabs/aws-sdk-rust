@@ -2,7 +2,7 @@
 
 /// <p>Configuration for a single tool within a connector.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ConnectorConfiguration {
     /// <p>The tool or operation name (for example, <code>retrieve</code> or <code>webSearch</code>).</p>
     pub name: ::std::string::String,
@@ -12,6 +12,7 @@ pub struct ConnectorConfiguration {
     pub parameter_values: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Parameters to expose to the agent at runtime, with optional description overrides.</p>
     pub parameter_overrides: ::std::option::Option<::std::vec::Vec<crate::types::ConnectorParameterOverride>>,
+    parameter_values_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ConnectorConfiguration {
     /// <p>The tool or operation name (for example, <code>retrieve</code> or <code>webSearch</code>).</p>
@@ -34,6 +35,32 @@ impl ConnectorConfiguration {
         self.parameter_overrides.as_deref().unwrap_or_default()
     }
 }
+impl ::std::fmt::Debug for ConnectorConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ConnectorConfiguration");
+        formatter.field("name", &self.name);
+        formatter.field("description", &self.description);
+        formatter.field("parameter_values", &self.parameter_values);
+        formatter.field("parameter_overrides", &self.parameter_overrides);
+        formatter.finish()
+    }
+}
+impl ConnectorConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameter_values`, unless `parameter_values` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `parameter_values` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `parameter_values` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `parameter_values`.
+    pub fn parameter_values_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.parameter_values_v2.0.as_ref(), self.parameter_values.as_ref())
+    }
+}
 impl ConnectorConfiguration {
     /// Creates a new builder-style object to manufacture [`ConnectorConfiguration`](crate::types::ConnectorConfiguration).
     pub fn builder() -> crate::types::builders::ConnectorConfigurationBuilder {
@@ -42,13 +69,14 @@ impl ConnectorConfiguration {
 }
 
 /// A builder for [`ConnectorConfiguration`](crate::types::ConnectorConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ConnectorConfigurationBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) parameter_values: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) parameter_overrides: ::std::option::Option<::std::vec::Vec<crate::types::ConnectorParameterOverride>>,
+    pub(crate) parameter_values_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ConnectorConfigurationBuilder {
     /// <p>The tool or operation name (for example, <code>retrieve</code> or <code>webSearch</code>).</p>
@@ -114,6 +142,27 @@ impl ConnectorConfigurationBuilder {
     pub fn get_parameter_overrides(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ConnectorParameterOverride>> {
         &self.parameter_overrides
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameter_values`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `parameter_values` or [`set_parameter_values`](Self::set_parameter_values).
+    /// When it is set, the built value's `parameter_values` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn parameter_values_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.parameter_values_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameter_values`.
+    ///
+    /// Clearing it with `None` lets a value set with `parameter_values` or [`set_parameter_values`](Self::set_parameter_values) take effect again.
+    pub fn set_parameter_values_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.parameter_values_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameter_values`, if one was set.
+    pub fn get_parameter_values_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.parameter_values_v2
+    }
     /// Consumes the builder and constructs a [`ConnectorConfiguration`](crate::types::ConnectorConfiguration).
     /// This method will fail if any of the following fields are not set:
     /// - [`name`](crate::types::builders::ConnectorConfigurationBuilder::name)
@@ -126,8 +175,19 @@ impl ConnectorConfigurationBuilder {
                 )
             })?,
             description: self.description,
-            parameter_values: self.parameter_values,
+            parameter_values: crate::document_v2_slot::public_value(self.parameter_values_v2.as_ref(), self.parameter_values),
             parameter_overrides: self.parameter_overrides,
+            parameter_values_v2: crate::document_v2_slot::DocumentV2Slot(self.parameter_values_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for ConnectorConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ConnectorConfigurationBuilder");
+        formatter.field("name", &self.name);
+        formatter.field("description", &self.description);
+        formatter.field("parameter_values", &self.parameter_values);
+        formatter.field("parameter_overrides", &self.parameter_overrides);
+        formatter.finish()
     }
 }

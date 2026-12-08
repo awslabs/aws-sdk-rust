@@ -88,6 +88,7 @@ impl DeregisterComputeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_compute::DeregisterCompute::orchestrate(&runtime_plugins, input).await
     }
 

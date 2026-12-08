@@ -86,6 +86,7 @@ impl GetDefaultScraperConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_default_scraper_configuration::GetDefaultScraperConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

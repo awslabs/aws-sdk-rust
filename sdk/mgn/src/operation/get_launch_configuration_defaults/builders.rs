@@ -86,6 +86,7 @@ impl GetLaunchConfigurationDefaultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_launch_configuration_defaults::GetLaunchConfigurationDefaults::orchestrate(&runtime_plugins, input).await
     }
 

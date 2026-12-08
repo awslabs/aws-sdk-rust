@@ -86,6 +86,7 @@ impl ListAppComponentCompliancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_app_component_compliances::ListAppComponentCompliances::orchestrate(&runtime_plugins, input).await
     }
 

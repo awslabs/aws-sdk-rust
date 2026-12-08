@@ -86,6 +86,7 @@ impl ListRoutingRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_routing_rules::ListRoutingRules::orchestrate(&runtime_plugins, input).await
     }
 

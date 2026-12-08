@@ -86,6 +86,7 @@ impl DeleteRotationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_rotation::DeleteRotation::orchestrate(&runtime_plugins, input).await
     }
 

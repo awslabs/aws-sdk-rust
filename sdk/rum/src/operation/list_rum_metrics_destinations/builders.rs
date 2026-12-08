@@ -87,6 +87,7 @@ impl ListRumMetricsDestinationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_rum_metrics_destinations::ListRumMetricsDestinations::orchestrate(&runtime_plugins, input).await
     }
 

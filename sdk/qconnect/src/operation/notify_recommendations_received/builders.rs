@@ -86,6 +86,7 @@ impl NotifyRecommendationsReceivedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::notify_recommendations_received::NotifyRecommendationsReceived::orchestrate(&runtime_plugins, input).await
     }
 

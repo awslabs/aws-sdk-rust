@@ -86,6 +86,7 @@ impl RegisterEventTopicFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_event_topic::RegisterEventTopic::orchestrate(&runtime_plugins, input).await
     }
 

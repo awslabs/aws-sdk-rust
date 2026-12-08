@@ -100,6 +100,7 @@ impl AllocateAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::allocate_address::AllocateAddress::orchestrate(&runtime_plugins, input).await
     }
 

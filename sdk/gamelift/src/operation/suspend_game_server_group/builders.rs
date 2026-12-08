@@ -94,6 +94,7 @@ impl SuspendGameServerGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::suspend_game_server_group::SuspendGameServerGroup::orchestrate(&runtime_plugins, input).await
     }
 

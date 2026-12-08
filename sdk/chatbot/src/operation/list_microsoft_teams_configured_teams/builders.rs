@@ -86,6 +86,7 @@ impl ListMicrosoftTeamsConfiguredTeamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_microsoft_teams_configured_teams::ListMicrosoftTeamsConfiguredTeams::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl UpdateDocumentMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_document_metadata::UpdateDocumentMetadata::orchestrate(&runtime_plugins, input).await
     }
 

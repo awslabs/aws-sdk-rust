@@ -127,6 +127,7 @@ impl SearchGameSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_game_sessions::SearchGameSessions::orchestrate(&runtime_plugins, input).await
     }
 

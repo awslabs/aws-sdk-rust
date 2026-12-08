@@ -86,6 +86,7 @@ impl UpdateRefreshScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_refresh_schedule::UpdateRefreshSchedule::orchestrate(&runtime_plugins, input).await
     }
 

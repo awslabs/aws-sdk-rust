@@ -87,6 +87,7 @@ impl GetBucketsAggregationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_buckets_aggregation::GetBucketsAggregation::orchestrate(&runtime_plugins, input).await
     }
 

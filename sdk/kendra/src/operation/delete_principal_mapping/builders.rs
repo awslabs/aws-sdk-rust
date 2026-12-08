@@ -89,6 +89,7 @@ impl DeletePrincipalMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_principal_mapping::DeletePrincipalMapping::orchestrate(&runtime_plugins, input).await
     }
 

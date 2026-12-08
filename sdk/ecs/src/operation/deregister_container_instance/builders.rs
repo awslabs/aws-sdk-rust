@@ -90,6 +90,7 @@ impl DeregisterContainerInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_container_instance::DeregisterContainerInstance::orchestrate(&runtime_plugins, input).await
     }
 

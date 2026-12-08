@@ -91,6 +91,7 @@ impl GetPlayerConnectionDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_player_connection_details::GetPlayerConnectionDetails::orchestrate(&runtime_plugins, input).await
     }
 

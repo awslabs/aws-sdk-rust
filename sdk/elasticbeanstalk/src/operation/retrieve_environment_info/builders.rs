@@ -91,6 +91,7 @@ impl RetrieveEnvironmentInfoFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retrieve_environment_info::RetrieveEnvironmentInfo::orchestrate(&runtime_plugins, input).await
     }
 

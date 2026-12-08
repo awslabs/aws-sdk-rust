@@ -86,6 +86,7 @@ impl UpdateQueueMaxContactsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_queue_max_contacts::UpdateQueueMaxContacts::orchestrate(&runtime_plugins, input).await
     }
 

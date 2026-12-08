@@ -86,6 +86,7 @@ impl ListDomainUnitsForParentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_domain_units_for_parent::ListDomainUnitsForParent::orchestrate(&runtime_plugins, input).await
     }
 

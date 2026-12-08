@@ -86,6 +86,7 @@ impl DeleteNetworkInterfacePermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_network_interface_permission::DeleteNetworkInterfacePermission::orchestrate(&runtime_plugins, input).await
     }
 

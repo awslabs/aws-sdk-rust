@@ -86,6 +86,7 @@ impl DeleteDbBackupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_db_backup::DeleteDbBackup::orchestrate(&runtime_plugins, input).await
     }
 

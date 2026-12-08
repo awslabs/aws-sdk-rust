@@ -88,6 +88,7 @@ impl ListSignalCatalogNodesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_signal_catalog_nodes::ListSignalCatalogNodes::orchestrate(&runtime_plugins, input).await
     }
 

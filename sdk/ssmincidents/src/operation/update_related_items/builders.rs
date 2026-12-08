@@ -86,6 +86,7 @@ impl UpdateRelatedItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_related_items::UpdateRelatedItems::orchestrate(&runtime_plugins, input).await
     }
 

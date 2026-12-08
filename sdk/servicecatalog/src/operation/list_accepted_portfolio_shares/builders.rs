@@ -86,6 +86,7 @@ impl ListAcceptedPortfolioSharesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_accepted_portfolio_shares::ListAcceptedPortfolioShares::orchestrate(&runtime_plugins, input).await
     }
 

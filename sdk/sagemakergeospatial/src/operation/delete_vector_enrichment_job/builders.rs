@@ -86,6 +86,7 @@ impl DeleteVectorEnrichmentJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vector_enrichment_job::DeleteVectorEnrichmentJob::orchestrate(&runtime_plugins, input).await
     }
 

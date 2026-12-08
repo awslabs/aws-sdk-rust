@@ -88,6 +88,7 @@ impl SendOutboundWebNotificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_outbound_web_notification::SendOutboundWebNotification::orchestrate(&runtime_plugins, input).await
     }
 

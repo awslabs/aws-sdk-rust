@@ -89,6 +89,7 @@ impl GetPermissionsBoundaryForPermissionSetFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_permissions_boundary_for_permission_set::GetPermissionsBoundaryForPermissionSet::orchestrate(&runtime_plugins, input)
             .await
     }

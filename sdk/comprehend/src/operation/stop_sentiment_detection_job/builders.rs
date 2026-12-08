@@ -89,6 +89,7 @@ impl StopSentimentDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_sentiment_detection_job::StopSentimentDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

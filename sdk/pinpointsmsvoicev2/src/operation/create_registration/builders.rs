@@ -86,6 +86,7 @@ impl CreateRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_registration::CreateRegistration::orchestrate(&runtime_plugins, input).await
     }
 

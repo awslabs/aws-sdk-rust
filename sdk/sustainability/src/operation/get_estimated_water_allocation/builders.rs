@@ -86,6 +86,7 @@ impl GetEstimatedWaterAllocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_estimated_water_allocation::GetEstimatedWaterAllocation::orchestrate(&runtime_plugins, input).await
     }
 

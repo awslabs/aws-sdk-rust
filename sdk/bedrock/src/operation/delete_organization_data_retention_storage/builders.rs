@@ -89,6 +89,7 @@ impl DeleteOrganizationDataRetentionStorageFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_organization_data_retention_storage::DeleteOrganizationDataRetentionStorage::orchestrate(&runtime_plugins, input)
             .await
     }

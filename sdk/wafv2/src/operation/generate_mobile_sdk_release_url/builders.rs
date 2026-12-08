@@ -87,6 +87,7 @@ impl GenerateMobileSdkReleaseUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_mobile_sdk_release_url::GenerateMobileSdkReleaseUrl::orchestrate(&runtime_plugins, input).await
     }
 

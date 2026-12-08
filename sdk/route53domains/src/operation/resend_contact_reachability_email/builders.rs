@@ -86,6 +86,7 @@ impl ResendContactReachabilityEmailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resend_contact_reachability_email::ResendContactReachabilityEmail::orchestrate(&runtime_plugins, input).await
     }
 

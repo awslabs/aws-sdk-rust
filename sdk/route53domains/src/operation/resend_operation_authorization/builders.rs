@@ -86,6 +86,7 @@ impl ResendOperationAuthorizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resend_operation_authorization::ResendOperationAuthorization::orchestrate(&runtime_plugins, input).await
     }
 

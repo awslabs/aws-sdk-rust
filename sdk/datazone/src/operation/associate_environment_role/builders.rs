@@ -86,6 +86,7 @@ impl AssociateEnvironmentRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_environment_role::AssociateEnvironmentRole::orchestrate(&runtime_plugins, input).await
     }
 

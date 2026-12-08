@@ -86,6 +86,7 @@ impl DeleteRecommenderConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_recommender_configuration::DeleteRecommenderConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

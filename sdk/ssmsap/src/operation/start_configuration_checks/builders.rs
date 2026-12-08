@@ -86,6 +86,7 @@ impl StartConfigurationChecksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_configuration_checks::StartConfigurationChecks::orchestrate(&runtime_plugins, input).await
     }
 

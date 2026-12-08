@@ -86,6 +86,7 @@ impl AssociateSessionLoggerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_session_logger::AssociateSessionLogger::orchestrate(&runtime_plugins, input).await
     }
 

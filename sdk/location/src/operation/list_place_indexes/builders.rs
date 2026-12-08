@@ -101,6 +101,7 @@ impl ListPlaceIndexesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_place_indexes::ListPlaceIndexes::orchestrate(&runtime_plugins, input).await
     }
 

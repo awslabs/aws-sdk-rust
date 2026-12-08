@@ -86,6 +86,7 @@ impl ListResourceInventoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_inventory::ListResourceInventory::orchestrate(&runtime_plugins, input).await
     }
 

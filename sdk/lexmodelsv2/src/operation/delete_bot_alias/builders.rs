@@ -86,6 +86,7 @@ impl DeleteBotAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bot_alias::DeleteBotAlias::orchestrate(&runtime_plugins, input).await
     }
 

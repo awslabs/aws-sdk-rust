@@ -87,6 +87,7 @@ impl DescribeRoleAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_role_alias::DescribeRoleAlias::orchestrate(&runtime_plugins, input).await
     }
 

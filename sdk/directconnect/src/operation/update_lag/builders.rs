@@ -94,6 +94,7 @@ impl UpdateLagFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_lag::UpdateLag::orchestrate(&runtime_plugins, input).await
     }
 

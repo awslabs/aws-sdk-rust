@@ -71,6 +71,7 @@ pub struct CreateBusinessPlanItemInput {
     pub detail: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a <code>ConflictException</code>. If you use an AWS SDK and don't provide a token, the SDK generates one.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
+    detail_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CreateBusinessPlanItemInput {
     /// <p>The catalog of the business plan. Use one of the following values:</p>
@@ -195,6 +196,22 @@ impl ::std::fmt::Debug for CreateBusinessPlanItemInput {
     }
 }
 impl CreateBusinessPlanItemInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`, unless `detail` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `detail` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `detail` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `detail`.
+    pub fn detail_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.detail_v2.0.as_ref(), self.detail.as_ref())
+    }
+}
+impl CreateBusinessPlanItemInput {
     /// Creates a new builder-style object to manufacture [`CreateBusinessPlanItemInput`](crate::operation::create_business_plan_item::CreateBusinessPlanItemInput).
     pub fn builder() -> crate::operation::create_business_plan_item::builders::CreateBusinessPlanItemInputBuilder {
         crate::operation::create_business_plan_item::builders::CreateBusinessPlanItemInputBuilder::default()
@@ -219,6 +236,7 @@ pub struct CreateBusinessPlanItemInputBuilder {
     pub(crate) keywords: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) detail: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
+    pub(crate) detail_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CreateBusinessPlanItemInputBuilder {
     /// <p>The catalog of the business plan. Use one of the following values:</p>
@@ -554,6 +572,29 @@ impl CreateBusinessPlanItemInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `detail` or [`set_detail`](Self::set_detail).
+    /// When it is set, the built value's `detail` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn detail_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.detail_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`.
+    ///
+    /// Clearing it with `None` lets a value set with `detail` or [`set_detail`](Self::set_detail) take effect again.
+    pub fn set_detail_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.detail_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`, if one was set.
+    pub fn get_detail_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.detail_v2
+    }
     /// Consumes the builder and constructs a [`CreateBusinessPlanItemInput`](crate::operation::create_business_plan_item::CreateBusinessPlanItemInput).
     pub fn build(
         self,
@@ -574,8 +615,9 @@ impl CreateBusinessPlanItemInputBuilder {
             parent_item_id: self.parent_item_id,
             contributes_to_item_ids: self.contributes_to_item_ids,
             keywords: self.keywords,
-            detail: self.detail,
+            detail: crate::document_v2_slot::public_value(self.detail_v2.as_ref(), self.detail),
             client_token: self.client_token,
+            detail_v2: crate::document_v2_slot::DocumentV2Slot(self.detail_v2),
         })
     }
 }

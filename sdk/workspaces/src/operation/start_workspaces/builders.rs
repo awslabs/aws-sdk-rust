@@ -87,6 +87,7 @@ impl StartWorkspacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_workspaces::StartWorkspaces::orchestrate(&runtime_plugins, input).await
     }
 

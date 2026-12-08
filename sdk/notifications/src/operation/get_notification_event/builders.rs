@@ -88,6 +88,7 @@ impl GetNotificationEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_notification_event::GetNotificationEvent::orchestrate(&runtime_plugins, input).await
     }
 

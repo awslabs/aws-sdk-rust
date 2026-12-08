@@ -88,6 +88,7 @@ impl ClearQuerySuggestionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::clear_query_suggestions::ClearQuerySuggestions::orchestrate(&runtime_plugins, input).await
     }
 

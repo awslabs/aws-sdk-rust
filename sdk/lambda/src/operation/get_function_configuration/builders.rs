@@ -87,6 +87,7 @@ impl GetFunctionConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_function_configuration::GetFunctionConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

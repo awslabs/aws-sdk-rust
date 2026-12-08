@@ -207,34 +207,41 @@ impl PutProtectConfigurationRuleSetNumberOverrideOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::put_protect_configuration_rule_set_number_override::PutProtectConfigurationRuleSetNumberOverrideOutput {
-                protect_configuration_arn: self.protect_configuration_arn
+                protect_configuration_arn:
+                    self.protect_configuration_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("protect_configuration_arn", "protect_configuration_arn was not specified but it is required when building PutProtectConfigurationRuleSetNumberOverrideOutput")
                     )?
                 ,
-                protect_configuration_id: self.protect_configuration_id
+                protect_configuration_id:
+                    self.protect_configuration_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("protect_configuration_id", "protect_configuration_id was not specified but it is required when building PutProtectConfigurationRuleSetNumberOverrideOutput")
                     )?
                 ,
-                destination_phone_number: self.destination_phone_number
+                destination_phone_number:
+                    self.destination_phone_number
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("destination_phone_number", "destination_phone_number was not specified but it is required when building PutProtectConfigurationRuleSetNumberOverrideOutput")
                     )?
                 ,
-                created_timestamp: self.created_timestamp
+                created_timestamp:
+                    self.created_timestamp
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("created_timestamp", "created_timestamp was not specified but it is required when building PutProtectConfigurationRuleSetNumberOverrideOutput")
                     )?
                 ,
-                action: self.action
+                action:
+                    self.action
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("action", "action was not specified but it is required when building PutProtectConfigurationRuleSetNumberOverrideOutput")
                     )?
                 ,
-                iso_country_code: self.iso_country_code
+                iso_country_code:
+                    self.iso_country_code
                 ,
-                expiration_timestamp: self.expiration_timestamp
+                expiration_timestamp:
+                    self.expiration_timestamp
                 ,
                 _request_id: self._request_id,
             }

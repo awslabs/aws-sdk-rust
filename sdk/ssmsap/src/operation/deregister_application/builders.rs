@@ -86,6 +86,7 @@ impl DeregisterApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_application::DeregisterApplication::orchestrate(&runtime_plugins, input).await
     }
 

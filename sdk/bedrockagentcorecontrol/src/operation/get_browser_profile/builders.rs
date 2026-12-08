@@ -86,6 +86,7 @@ impl GetBrowserProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_browser_profile::GetBrowserProfile::orchestrate(&runtime_plugins, input).await
     }
 

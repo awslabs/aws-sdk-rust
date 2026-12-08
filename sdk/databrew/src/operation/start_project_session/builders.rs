@@ -86,6 +86,7 @@ impl StartProjectSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_project_session::StartProjectSession::orchestrate(&runtime_plugins, input).await
     }
 

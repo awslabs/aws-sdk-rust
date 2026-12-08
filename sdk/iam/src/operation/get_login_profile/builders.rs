@@ -88,6 +88,7 @@ impl GetLoginProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_login_profile::GetLoginProfile::orchestrate(&runtime_plugins, input).await
     }
 

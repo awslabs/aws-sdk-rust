@@ -86,6 +86,7 @@ impl DeleteChannelPlacementGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_channel_placement_group::DeleteChannelPlacementGroup::orchestrate(&runtime_plugins, input).await
     }
 

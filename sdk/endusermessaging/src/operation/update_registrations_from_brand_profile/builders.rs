@@ -87,6 +87,7 @@ impl UpdateRegistrationsFromBrandProfileFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_registrations_from_brand_profile::UpdateRegistrationsFromBrandProfile::orchestrate(&runtime_plugins, input).await
     }
 

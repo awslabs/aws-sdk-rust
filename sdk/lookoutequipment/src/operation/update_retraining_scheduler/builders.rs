@@ -90,6 +90,7 @@ impl UpdateRetrainingSchedulerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_retraining_scheduler::UpdateRetrainingScheduler::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl StopHyperParameterTuningJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_hyper_parameter_tuning_job::StopHyperParameterTuningJob::orchestrate(&runtime_plugins, input).await
     }
 

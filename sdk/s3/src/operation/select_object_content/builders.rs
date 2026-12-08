@@ -153,6 +153,7 @@ impl SelectObjectContentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::select_object_content::SelectObjectContent::orchestrate(&runtime_plugins, input).await
     }
 

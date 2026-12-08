@@ -86,6 +86,7 @@ impl UpdateBrandProfileAttributeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_brand_profile_attribute::UpdateBrandProfileAttribute::orchestrate(&runtime_plugins, input).await
     }
 

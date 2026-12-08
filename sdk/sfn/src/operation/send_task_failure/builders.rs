@@ -88,6 +88,7 @@ impl SendTaskFailureFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_task_failure::SendTaskFailure::orchestrate(&runtime_plugins, input).await
     }
 

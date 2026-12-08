@@ -87,6 +87,7 @@ impl GetFailbackReplicationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_failback_replication_configuration::GetFailbackReplicationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

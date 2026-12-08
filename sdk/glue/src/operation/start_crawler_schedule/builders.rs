@@ -86,6 +86,7 @@ impl StartCrawlerScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_crawler_schedule::StartCrawlerSchedule::orchestrate(&runtime_plugins, input).await
     }
 

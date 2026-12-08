@@ -87,6 +87,7 @@ impl RevokeStreamUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_stream_url::RevokeStreamUrl::orchestrate(&runtime_plugins, input).await
     }
 

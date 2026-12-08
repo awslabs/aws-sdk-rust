@@ -86,6 +86,7 @@ impl BatchDeleteAgentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_agents::BatchDeleteAgents::orchestrate(&runtime_plugins, input).await
     }
 

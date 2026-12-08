@@ -86,6 +86,7 @@ impl ListResourceScanResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_scan_resources::ListResourceScanResources::orchestrate(&runtime_plugins, input).await
     }
 

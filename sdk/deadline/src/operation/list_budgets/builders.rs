@@ -86,6 +86,7 @@ impl ListBudgetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_budgets::ListBudgets::orchestrate(&runtime_plugins, input).await
     }
 

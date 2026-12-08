@@ -86,6 +86,7 @@ impl DeleteLogStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_log_stream::DeleteLogStream::orchestrate(&runtime_plugins, input).await
     }
 

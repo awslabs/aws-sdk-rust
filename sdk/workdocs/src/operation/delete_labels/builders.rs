@@ -86,6 +86,7 @@ impl DeleteLabelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_labels::DeleteLabels::orchestrate(&runtime_plugins, input).await
     }
 

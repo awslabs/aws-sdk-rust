@@ -93,6 +93,7 @@ impl ListPipelinesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_pipelines::ListPipelines::orchestrate(&runtime_plugins, input).await
     }
 

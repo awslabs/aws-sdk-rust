@@ -86,6 +86,7 @@ impl ListChallengeMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_challenge_metadata::ListChallengeMetadata::orchestrate(&runtime_plugins, input).await
     }
 

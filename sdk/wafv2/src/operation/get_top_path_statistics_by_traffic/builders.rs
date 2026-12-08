@@ -86,6 +86,7 @@ impl GetTopPathStatisticsByTrafficFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_top_path_statistics_by_traffic::GetTopPathStatisticsByTraffic::orchestrate(&runtime_plugins, input).await
     }
 

@@ -125,6 +125,7 @@ impl PutJobTaggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_job_tagging::PutJobTagging::orchestrate(&runtime_plugins, input).await
     }
 

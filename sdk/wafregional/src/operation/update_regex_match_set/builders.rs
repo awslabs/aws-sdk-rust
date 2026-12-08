@@ -111,6 +111,7 @@ impl UpdateRegexMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_regex_match_set::UpdateRegexMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

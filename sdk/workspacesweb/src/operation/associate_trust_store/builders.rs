@@ -86,6 +86,7 @@ impl AssociateTrustStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_trust_store::AssociateTrustStore::orchestrate(&runtime_plugins, input).await
     }
 

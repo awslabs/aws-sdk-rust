@@ -87,6 +87,7 @@ impl PutPolicyAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_policy_assignment::PutPolicyAssignment::orchestrate(&runtime_plugins, input).await
     }
 

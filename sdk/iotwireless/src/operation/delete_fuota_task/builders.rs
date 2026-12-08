@@ -86,6 +86,7 @@ impl DeleteFuotaTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_fuota_task::DeleteFuotaTask::orchestrate(&runtime_plugins, input).await
     }
 

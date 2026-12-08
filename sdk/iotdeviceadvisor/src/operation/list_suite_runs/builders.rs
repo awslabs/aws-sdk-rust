@@ -87,6 +87,7 @@ impl ListSuiteRunsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_suite_runs::ListSuiteRuns::orchestrate(&runtime_plugins, input).await
     }
 

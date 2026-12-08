@@ -86,6 +86,7 @@ impl UpdateRuntimeAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_runtime_alias::UpdateRuntimeAlias::orchestrate(&runtime_plugins, input).await
     }
 

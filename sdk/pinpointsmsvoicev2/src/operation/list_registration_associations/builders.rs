@@ -86,6 +86,7 @@ impl ListRegistrationAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_registration_associations::ListRegistrationAssociations::orchestrate(&runtime_plugins, input).await
     }
 

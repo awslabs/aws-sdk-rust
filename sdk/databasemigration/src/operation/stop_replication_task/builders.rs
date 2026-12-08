@@ -86,6 +86,7 @@ impl StopReplicationTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_replication_task::StopReplicationTask::orchestrate(&runtime_plugins, input).await
     }
 

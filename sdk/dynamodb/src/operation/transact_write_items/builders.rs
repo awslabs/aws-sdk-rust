@@ -112,6 +112,7 @@ impl TransactWriteItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::transact_write_items::TransactWriteItems::orchestrate(&runtime_plugins, input).await
     }
 

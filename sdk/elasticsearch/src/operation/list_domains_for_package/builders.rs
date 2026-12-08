@@ -86,6 +86,7 @@ impl ListDomainsForPackageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_domains_for_package::ListDomainsForPackage::orchestrate(&runtime_plugins, input).await
     }
 

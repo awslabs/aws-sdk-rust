@@ -100,12 +100,14 @@ impl ListCollaborationPrivacyBudgetsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_collaboration_privacy_budgets::ListCollaborationPrivacyBudgetsOutput {
-                collaboration_privacy_budget_summaries: self.collaboration_privacy_budget_summaries
+                collaboration_privacy_budget_summaries:
+                    self.collaboration_privacy_budget_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_privacy_budget_summaries", "collaboration_privacy_budget_summaries was not specified but it is required when building ListCollaborationPrivacyBudgetsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

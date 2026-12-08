@@ -88,6 +88,7 @@ impl DeleteNotebookInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_notebook_instance::DeleteNotebookInstance::orchestrate(&runtime_plugins, input).await
     }
 

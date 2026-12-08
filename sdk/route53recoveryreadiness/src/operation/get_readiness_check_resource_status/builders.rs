@@ -86,6 +86,7 @@ impl GetReadinessCheckResourceStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_readiness_check_resource_status::GetReadinessCheckResourceStatus::orchestrate(&runtime_plugins, input).await
     }
 

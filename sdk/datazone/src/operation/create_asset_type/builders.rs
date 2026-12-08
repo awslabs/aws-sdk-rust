@@ -99,6 +99,7 @@ impl CreateAssetTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_asset_type::CreateAssetType::orchestrate(&runtime_plugins, input).await
     }
 

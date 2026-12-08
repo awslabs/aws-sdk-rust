@@ -77,7 +77,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ManagedKno
         if let Some(ref val) = self.media_extraction_configuration {
             ser.write_struct(&MANAGEDKNOWLEDGEBASECONNECTORCONFIGURATION_MEMBER_MEDIA_EXTRACTION_CONFIGURATION, val)?;
         }
-        if let Some(ref val) = self.connector_parameters {
+        if let Some(val) = self.connector_parameters_v2() {
+            ser.write_document_v2(&MANAGEDKNOWLEDGEBASECONNECTORCONFIGURATION_MEMBER_CONNECTOR_PARAMETERS, val)?;
+        } else if let Some(ref val) = self.connector_parameters {
             ser.write_document(&MANAGEDKNOWLEDGEBASECONNECTORCONFIGURATION_MEMBER_CONNECTOR_PARAMETERS, val)?;
         }
         if let Some(ref val) = self.sync_schedule {
@@ -118,7 +120,7 @@ impl crate::types::builders::ManagedKnowledgeBaseConnectorConfigurationBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.connector_parameters = Some(deser.read_document(member)?);
+                        self.connector_parameters_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(3) => {

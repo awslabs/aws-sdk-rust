@@ -89,6 +89,7 @@ impl GetAutoMergingPreviewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_auto_merging_preview::GetAutoMergingPreview::orchestrate(&runtime_plugins, input).await
     }
 

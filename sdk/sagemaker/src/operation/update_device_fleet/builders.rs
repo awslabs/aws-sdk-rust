@@ -86,6 +86,7 @@ impl UpdateDeviceFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_device_fleet::UpdateDeviceFleet::orchestrate(&runtime_plugins, input).await
     }
 

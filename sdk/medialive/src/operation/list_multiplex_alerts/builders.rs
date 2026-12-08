@@ -86,6 +86,7 @@ impl ListMultiplexAlertsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_multiplex_alerts::ListMultiplexAlerts::orchestrate(&runtime_plugins, input).await
     }
 

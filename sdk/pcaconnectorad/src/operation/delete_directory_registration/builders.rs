@@ -86,6 +86,7 @@ impl DeleteDirectoryRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_directory_registration::DeleteDirectoryRegistration::orchestrate(&runtime_plugins, input).await
     }
 

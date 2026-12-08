@@ -86,6 +86,7 @@ impl GetServiceGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_service_graph::GetServiceGraph::orchestrate(&runtime_plugins, input).await
     }
 

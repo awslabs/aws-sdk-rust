@@ -89,6 +89,7 @@ impl GetEstimatedCarbonEmissionsDimensionValuesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_estimated_carbon_emissions_dimension_values::GetEstimatedCarbonEmissionsDimensionValues::orchestrate(
             &runtime_plugins,
             input,

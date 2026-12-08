@@ -86,6 +86,7 @@ impl ListChannelHandshakesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_channel_handshakes::ListChannelHandshakes::orchestrate(&runtime_plugins, input).await
     }
 

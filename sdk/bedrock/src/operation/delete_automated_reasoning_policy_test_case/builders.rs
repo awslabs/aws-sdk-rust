@@ -89,6 +89,7 @@ impl DeleteAutomatedReasoningPolicyTestCaseFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_automated_reasoning_policy_test_case::DeleteAutomatedReasoningPolicyTestCase::orchestrate(&runtime_plugins, input)
             .await
     }

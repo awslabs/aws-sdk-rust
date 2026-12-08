@@ -90,6 +90,7 @@ impl StartRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_recommendations::StartRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

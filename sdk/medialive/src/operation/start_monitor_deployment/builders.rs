@@ -86,6 +86,7 @@ impl StartMonitorDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_monitor_deployment::StartMonitorDeployment::orchestrate(&runtime_plugins, input).await
     }
 

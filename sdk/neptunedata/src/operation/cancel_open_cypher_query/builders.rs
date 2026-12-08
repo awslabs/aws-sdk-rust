@@ -87,6 +87,7 @@ impl CancelOpenCypherQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_open_cypher_query::CancelOpenCypherQuery::orchestrate(&runtime_plugins, input).await
     }
 

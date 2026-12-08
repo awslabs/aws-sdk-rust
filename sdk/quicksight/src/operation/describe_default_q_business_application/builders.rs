@@ -87,6 +87,7 @@ impl DescribeDefaultQBusinessApplicationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_default_q_business_application::DescribeDefaultQBusinessApplication::orchestrate(&runtime_plugins, input).await
     }
 

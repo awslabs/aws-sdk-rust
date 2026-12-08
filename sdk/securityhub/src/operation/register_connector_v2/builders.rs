@@ -86,6 +86,7 @@ impl RegisterConnectorV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_connector_v2::RegisterConnectorV2::orchestrate(&runtime_plugins, input).await
     }
 

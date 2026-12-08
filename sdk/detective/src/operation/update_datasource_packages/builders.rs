@@ -86,6 +86,7 @@ impl UpdateDatasourcePackagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_datasource_packages::UpdateDatasourcePackages::orchestrate(&runtime_plugins, input).await
     }
 

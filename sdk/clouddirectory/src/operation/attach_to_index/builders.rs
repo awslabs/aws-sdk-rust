@@ -86,6 +86,7 @@ impl AttachToIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::attach_to_index::AttachToIndex::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListAgenticPersonaConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agentic_persona_configurations::ListAgenticPersonaConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

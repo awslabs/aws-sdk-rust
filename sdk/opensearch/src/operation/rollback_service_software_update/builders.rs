@@ -86,6 +86,7 @@ impl RollbackServiceSoftwareUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rollback_service_software_update::RollbackServiceSoftwareUpdate::orchestrate(&runtime_plugins, input).await
     }
 

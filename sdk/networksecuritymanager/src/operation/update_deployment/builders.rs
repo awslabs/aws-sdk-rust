@@ -86,6 +86,7 @@ impl UpdateDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_deployment::UpdateDeployment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListDataGrantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_grants::ListDataGrants::orchestrate(&runtime_plugins, input).await
     }
 

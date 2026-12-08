@@ -94,6 +94,7 @@ impl StopBrowserSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_browser_session::StopBrowserSession::orchestrate(&runtime_plugins, input).await
     }
 

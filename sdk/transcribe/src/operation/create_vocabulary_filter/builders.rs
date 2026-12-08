@@ -89,6 +89,7 @@ impl CreateVocabularyFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_vocabulary_filter::CreateVocabularyFilter::orchestrate(&runtime_plugins, input).await
     }
 

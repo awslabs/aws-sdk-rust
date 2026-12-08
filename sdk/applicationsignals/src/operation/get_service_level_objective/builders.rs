@@ -86,6 +86,7 @@ impl GetServiceLevelObjectiveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_service_level_objective::GetServiceLevelObjective::orchestrate(&runtime_plugins, input).await
     }
 

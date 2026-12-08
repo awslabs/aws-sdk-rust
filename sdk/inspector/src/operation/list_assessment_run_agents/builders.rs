@@ -86,6 +86,7 @@ impl ListAssessmentRunAgentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_assessment_run_agents::ListAssessmentRunAgents::orchestrate(&runtime_plugins, input).await
     }
 

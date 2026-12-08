@@ -91,6 +91,7 @@ impl BatchUpdateBillScenarioCommitmentModificationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::batch_update_bill_scenario_commitment_modification::BatchUpdateBillScenarioCommitmentModification::orchestrate(
             &runtime_plugins,
             input,

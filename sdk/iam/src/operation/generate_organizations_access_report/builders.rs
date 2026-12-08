@@ -118,6 +118,7 @@ impl GenerateOrganizationsAccessReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_organizations_access_report::GenerateOrganizationsAccessReport::orchestrate(&runtime_plugins, input).await
     }
 

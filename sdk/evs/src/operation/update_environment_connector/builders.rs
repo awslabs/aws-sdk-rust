@@ -88,6 +88,7 @@ impl UpdateEnvironmentConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_environment_connector::UpdateEnvironmentConnector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteConnectClientAddInFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_connect_client_add_in::DeleteConnectClientAddIn::orchestrate(&runtime_plugins, input).await
     }
 

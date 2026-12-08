@@ -86,6 +86,7 @@ impl DescribeThumbnailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_thumbnails::DescribeThumbnails::orchestrate(&runtime_plugins, input).await
     }
 

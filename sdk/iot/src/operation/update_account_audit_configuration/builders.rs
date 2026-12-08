@@ -87,6 +87,7 @@ impl UpdateAccountAuditConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_account_audit_configuration::UpdateAccountAuditConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

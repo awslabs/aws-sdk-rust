@@ -86,6 +86,7 @@ impl DescribeFirewallFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_firewall::DescribeFirewall::orchestrate(&runtime_plugins, input).await
     }
 

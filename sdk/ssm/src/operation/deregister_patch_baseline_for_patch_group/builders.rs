@@ -89,6 +89,7 @@ impl DeregisterPatchBaselineForPatchGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::deregister_patch_baseline_for_patch_group::DeregisterPatchBaselineForPatchGroup::orchestrate(&runtime_plugins, input).await
     }
 

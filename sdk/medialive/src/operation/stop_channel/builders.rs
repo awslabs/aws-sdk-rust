@@ -86,6 +86,7 @@ impl StopChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_channel::StopChannel::orchestrate(&runtime_plugins, input).await
     }
 

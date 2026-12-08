@@ -86,6 +86,7 @@ impl BatchGetFieldFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_field::BatchGetField::orchestrate(&runtime_plugins, input).await
     }
 

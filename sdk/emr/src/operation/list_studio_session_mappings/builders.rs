@@ -86,6 +86,7 @@ impl ListStudioSessionMappingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_studio_session_mappings::ListStudioSessionMappings::orchestrate(&runtime_plugins, input).await
     }
 

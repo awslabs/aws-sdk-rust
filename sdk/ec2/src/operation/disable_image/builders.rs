@@ -91,6 +91,7 @@ impl DisableImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_image::DisableImage::orchestrate(&runtime_plugins, input).await
     }
 

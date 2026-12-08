@@ -129,6 +129,7 @@ impl TestFailoverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_failover::TestFailover::orchestrate(&runtime_plugins, input).await
     }
 

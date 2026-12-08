@@ -86,6 +86,7 @@ impl ListEmailIdentitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_email_identities::ListEmailIdentities::orchestrate(&runtime_plugins, input).await
     }
 

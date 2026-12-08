@@ -86,6 +86,7 @@ impl DescribeTrustedTokenIssuerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_trusted_token_issuer::DescribeTrustedTokenIssuer::orchestrate(&runtime_plugins, input).await
     }
 

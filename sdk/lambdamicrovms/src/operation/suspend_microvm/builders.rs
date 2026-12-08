@@ -86,6 +86,7 @@ impl SuspendMicrovmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::suspend_microvm::SuspendMicrovm::orchestrate(&runtime_plugins, input).await
     }
 

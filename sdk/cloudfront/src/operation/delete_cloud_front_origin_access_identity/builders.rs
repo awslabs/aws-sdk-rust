@@ -89,6 +89,7 @@ impl DeleteCloudFrontOriginAccessIdentityFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_cloud_front_origin_access_identity::DeleteCloudFrontOriginAccessIdentity::orchestrate(&runtime_plugins, input).await
     }
 

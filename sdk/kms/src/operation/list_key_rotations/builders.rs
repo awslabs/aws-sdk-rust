@@ -106,6 +106,7 @@ impl ListKeyRotationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_key_rotations::ListKeyRotations::orchestrate(&runtime_plugins, input).await
     }
 

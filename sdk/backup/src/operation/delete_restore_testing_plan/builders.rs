@@ -87,6 +87,7 @@ impl DeleteRestoreTestingPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_restore_testing_plan::DeleteRestoreTestingPlan::orchestrate(&runtime_plugins, input).await
     }
 

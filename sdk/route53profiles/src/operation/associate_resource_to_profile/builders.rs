@@ -86,6 +86,7 @@ impl AssociateResourceToProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_resource_to_profile::AssociateResourceToProfile::orchestrate(&runtime_plugins, input).await
     }
 

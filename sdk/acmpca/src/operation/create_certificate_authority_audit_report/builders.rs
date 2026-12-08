@@ -93,6 +93,7 @@ impl CreateCertificateAuthorityAuditReportFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_certificate_authority_audit_report::CreateCertificateAuthorityAuditReport::orchestrate(&runtime_plugins, input).await
     }
 

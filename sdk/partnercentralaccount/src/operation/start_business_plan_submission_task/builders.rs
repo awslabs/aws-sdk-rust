@@ -87,6 +87,7 @@ impl StartBusinessPlanSubmissionTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_business_plan_submission_task::StartBusinessPlanSubmissionTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateThingRuntimeConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_thing_runtime_configuration::UpdateThingRuntimeConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

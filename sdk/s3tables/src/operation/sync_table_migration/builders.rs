@@ -101,6 +101,7 @@ impl SyncTableMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::sync_table_migration::SyncTableMigration::orchestrate(&runtime_plugins, input).await
     }
 

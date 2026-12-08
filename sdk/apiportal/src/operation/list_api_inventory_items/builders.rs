@@ -86,6 +86,7 @@ impl ListApiInventoryItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_api_inventory_items::ListApiInventoryItems::orchestrate(&runtime_plugins, input).await
     }
 

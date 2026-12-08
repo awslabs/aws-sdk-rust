@@ -89,6 +89,7 @@ impl AcknowledgeQueueRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::acknowledge_queue_records::AcknowledgeQueueRecords::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteFirewallManagerRuleGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_firewall_manager_rule_groups::DeleteFirewallManagerRuleGroups::orchestrate(&runtime_plugins, input).await
     }
 

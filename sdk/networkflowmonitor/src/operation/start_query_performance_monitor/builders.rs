@@ -88,6 +88,7 @@ impl StartQueryPerformanceMonitorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_query_performance_monitor::StartQueryPerformanceMonitor::orchestrate(&runtime_plugins, input).await
     }
 

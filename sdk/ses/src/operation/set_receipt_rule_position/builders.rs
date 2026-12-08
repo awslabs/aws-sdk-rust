@@ -88,6 +88,7 @@ impl SetReceiptRulePositionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_receipt_rule_position::SetReceiptRulePosition::orchestrate(&runtime_plugins, input).await
     }
 

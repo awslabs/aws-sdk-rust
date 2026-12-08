@@ -87,6 +87,7 @@ impl GetLambdaFunctionRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lambda_function_recommendations::GetLambdaFunctionRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl PutRumMetricsDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_rum_metrics_destination::PutRumMetricsDestination::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateTaskTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_task_template::CreateTaskTemplate::orchestrate(&runtime_plugins, input).await
     }
 

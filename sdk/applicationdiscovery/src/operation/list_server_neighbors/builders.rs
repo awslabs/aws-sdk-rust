@@ -86,6 +86,7 @@ impl ListServerNeighborsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_server_neighbors::ListServerNeighbors::orchestrate(&runtime_plugins, input).await
     }
 

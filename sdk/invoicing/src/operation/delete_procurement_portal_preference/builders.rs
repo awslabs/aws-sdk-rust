@@ -87,6 +87,7 @@ impl DeleteProcurementPortalPreferenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_procurement_portal_preference::DeleteProcurementPortalPreference::orchestrate(&runtime_plugins, input).await
     }
 

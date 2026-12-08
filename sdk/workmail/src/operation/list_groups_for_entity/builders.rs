@@ -86,6 +86,7 @@ impl ListGroupsForEntityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_groups_for_entity::ListGroupsForEntity::orchestrate(&runtime_plugins, input).await
     }
 

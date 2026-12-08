@@ -89,6 +89,7 @@ impl DeleteConfiguredTableAssociationAnalysisRuleFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::delete_configured_table_association_analysis_rule::DeleteConfiguredTableAssociationAnalysisRule::orchestrate(
             &runtime_plugins,
             input,

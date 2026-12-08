@@ -86,6 +86,7 @@ impl UnmonitorInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unmonitor_instances::UnmonitorInstances::orchestrate(&runtime_plugins, input).await
     }
 

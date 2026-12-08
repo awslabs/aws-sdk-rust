@@ -88,6 +88,7 @@ impl UpdateStreamModeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_stream_mode::UpdateStreamMode::orchestrate(&runtime_plugins, input).await
     }
 

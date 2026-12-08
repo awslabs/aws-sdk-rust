@@ -87,6 +87,7 @@ impl DeregisterTaskFromMaintenanceWindowFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::deregister_task_from_maintenance_window::DeregisterTaskFromMaintenanceWindow::orchestrate(&runtime_plugins, input).await
     }
 

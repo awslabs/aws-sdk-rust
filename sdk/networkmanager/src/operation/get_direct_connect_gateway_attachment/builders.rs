@@ -86,6 +86,7 @@ impl GetDirectConnectGatewayAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_direct_connect_gateway_attachment::GetDirectConnectGatewayAttachment::orchestrate(&runtime_plugins, input).await
     }
 

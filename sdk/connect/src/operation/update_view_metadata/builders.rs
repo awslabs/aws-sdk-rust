@@ -86,6 +86,7 @@ impl UpdateViewMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_view_metadata::UpdateViewMetadata::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListWebFunctionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_web_functions::ListWebFunctions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl GetVoiceConnectorProxyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_voice_connector_proxy::GetVoiceConnectorProxy::orchestrate(&runtime_plugins, input).await
     }
 

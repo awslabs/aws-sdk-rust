@@ -86,6 +86,7 @@ impl StopTelemetryQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_telemetry_query::StopTelemetryQuery::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl DeleteRetrainingSchedulerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_retraining_scheduler::DeleteRetrainingScheduler::orchestrate(&runtime_plugins, input).await
     }
 

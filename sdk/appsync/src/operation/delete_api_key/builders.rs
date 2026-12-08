@@ -86,6 +86,7 @@ impl DeleteApiKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_api_key::DeleteApiKey::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListOfferingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_offerings::ListOfferings::orchestrate(&runtime_plugins, input).await
     }
 

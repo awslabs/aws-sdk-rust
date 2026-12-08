@@ -86,6 +86,7 @@ impl UpdateParallelDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_parallel_data::UpdateParallelData::orchestrate(&runtime_plugins, input).await
     }
 

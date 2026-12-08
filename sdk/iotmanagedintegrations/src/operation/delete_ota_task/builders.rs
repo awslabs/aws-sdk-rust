@@ -86,6 +86,7 @@ impl DeleteOtaTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ota_task::DeleteOtaTask::orchestrate(&runtime_plugins, input).await
     }
 

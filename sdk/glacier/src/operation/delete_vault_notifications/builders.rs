@@ -88,6 +88,7 @@ impl DeleteVaultNotificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vault_notifications::DeleteVaultNotifications::orchestrate(&runtime_plugins, input).await
     }
 

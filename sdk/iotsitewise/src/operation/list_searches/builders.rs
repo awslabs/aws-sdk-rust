@@ -86,6 +86,7 @@ impl ListSearchesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_searches::ListSearches::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetWirelessDeviceStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_wireless_device_statistics::GetWirelessDeviceStatistics::orchestrate(&runtime_plugins, input).await
     }
 

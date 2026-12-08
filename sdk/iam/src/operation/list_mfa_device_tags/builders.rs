@@ -86,6 +86,7 @@ impl ListMFADeviceTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_mfa_device_tags::ListMFADeviceTags::orchestrate(&runtime_plugins, input).await
     }
 

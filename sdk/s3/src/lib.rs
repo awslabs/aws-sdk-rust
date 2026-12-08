@@ -45,7 +45,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-s3 = "1.163.0"
+//! aws-sdk-s3 = "1.164.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -230,6 +230,8 @@ mod observability_feature;
 pub mod presigning;
 
 pub(crate) mod presigning_interceptors;
+
+pub(crate) mod presigning_marker;
 
 pub(crate) mod protocol_serde;
 

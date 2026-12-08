@@ -89,6 +89,7 @@ impl BatchPutProfileObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_put_profile_object::BatchPutProfileObject::orchestrate(&runtime_plugins, input).await
     }
 

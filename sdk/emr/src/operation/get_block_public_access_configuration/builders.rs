@@ -86,6 +86,7 @@ impl GetBlockPublicAccessConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_block_public_access_configuration::GetBlockPublicAccessConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteBGPPeerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bgp_peer::DeleteBGPPeer::orchestrate(&runtime_plugins, input).await
     }
 

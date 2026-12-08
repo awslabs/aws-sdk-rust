@@ -87,6 +87,7 @@ impl UpdateHostKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_host_key::UpdateHostKey::orchestrate(&runtime_plugins, input).await
     }
 

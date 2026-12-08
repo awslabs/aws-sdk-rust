@@ -87,6 +87,7 @@ impl UpdateBucketFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_bucket::UpdateBucket::orchestrate(&runtime_plugins, input).await
     }
 

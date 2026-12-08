@@ -86,6 +86,7 @@ impl UpdateDomainLayoutFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_domain_layout::UpdateDomainLayout::orchestrate(&runtime_plugins, input).await
     }
 

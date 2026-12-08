@@ -86,6 +86,7 @@ impl ListAutomationRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_automation_rules::ListAutomationRules::orchestrate(&runtime_plugins, input).await
     }
 

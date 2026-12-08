@@ -91,6 +91,7 @@ impl EnableFederationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_federation::EnableFederation::orchestrate(&runtime_plugins, input).await
     }
 

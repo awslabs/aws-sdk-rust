@@ -90,6 +90,7 @@ impl GetSoftwareV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_software_v2::GetSoftwareV2::orchestrate(&runtime_plugins, input).await
     }
 

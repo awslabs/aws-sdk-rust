@@ -86,6 +86,7 @@ impl StartAssociationsOnceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_associations_once::StartAssociationsOnce::orchestrate(&runtime_plugins, input).await
     }
 

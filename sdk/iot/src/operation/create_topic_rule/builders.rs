@@ -87,6 +87,7 @@ impl CreateTopicRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_topic_rule::CreateTopicRule::orchestrate(&runtime_plugins, input).await
     }
 

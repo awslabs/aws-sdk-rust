@@ -99,6 +99,7 @@ impl DeleteFormTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_form_type::DeleteFormType::orchestrate(&runtime_plugins, input).await
     }
 

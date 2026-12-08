@@ -86,6 +86,7 @@ impl UpdateAnalysisPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_analysis_permissions::UpdateAnalysisPermissions::orchestrate(&runtime_plugins, input).await
     }
 

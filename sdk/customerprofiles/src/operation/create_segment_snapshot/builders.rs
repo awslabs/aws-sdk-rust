@@ -86,6 +86,7 @@ impl CreateSegmentSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_segment_snapshot::CreateSegmentSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

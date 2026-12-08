@@ -90,6 +90,7 @@ impl DescribeRetrainingSchedulerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_retraining_scheduler::DescribeRetrainingScheduler::orchestrate(&runtime_plugins, input).await
     }
 

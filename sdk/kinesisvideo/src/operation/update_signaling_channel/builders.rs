@@ -87,6 +87,7 @@ impl UpdateSignalingChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_signaling_channel::UpdateSignalingChannel::orchestrate(&runtime_plugins, input).await
     }
 

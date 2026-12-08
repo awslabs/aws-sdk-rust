@@ -90,6 +90,7 @@ impl UpdateQuerySuggestionsBlockListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_query_suggestions_block_list::UpdateQuerySuggestionsBlockList::orchestrate(&runtime_plugins, input).await
     }
 

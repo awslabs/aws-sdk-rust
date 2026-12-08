@@ -86,6 +86,7 @@ impl DeleteRemoteSourceActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_remote_source_action::DeleteRemoteSourceAction::orchestrate(&runtime_plugins, input).await
     }
 

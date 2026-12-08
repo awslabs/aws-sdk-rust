@@ -86,6 +86,7 @@ impl PutApplicationPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_application_policy::PutApplicationPolicy::orchestrate(&runtime_plugins, input).await
     }
 

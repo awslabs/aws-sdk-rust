@@ -86,6 +86,7 @@ impl GetResourceLFTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_lf_tags::GetResourceLFTags::orchestrate(&runtime_plugins, input).await
     }
 

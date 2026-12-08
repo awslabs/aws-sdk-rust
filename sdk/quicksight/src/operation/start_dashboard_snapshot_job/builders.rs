@@ -167,6 +167,7 @@ impl StartDashboardSnapshotJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_dashboard_snapshot_job::StartDashboardSnapshotJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RollbackStageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rollback_stage::RollbackStage::orchestrate(&runtime_plugins, input).await
     }
 

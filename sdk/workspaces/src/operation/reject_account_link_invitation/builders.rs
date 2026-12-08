@@ -86,6 +86,7 @@ impl RejectAccountLinkInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_account_link_invitation::RejectAccountLinkInvitation::orchestrate(&runtime_plugins, input).await
     }
 

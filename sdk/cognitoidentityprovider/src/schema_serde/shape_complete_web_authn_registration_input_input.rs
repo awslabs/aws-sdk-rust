@@ -50,7 +50,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::comple
         if let Some(ref val) = self.access_token {
             ser.write_string(&COMPLETEWEBAUTHNREGISTRATIONINPUT_MEMBER_ACCESS_TOKEN, val)?;
         }
-        if let Some(ref val) = self.credential {
+        if let Some(val) = self.credential_v2() {
+            ser.write_document_v2(&COMPLETEWEBAUTHNREGISTRATIONINPUT_MEMBER_CREDENTIAL, val)?;
+        } else if let Some(ref val) = self.credential {
             ser.write_document(&COMPLETEWEBAUTHNREGISTRATIONINPUT_MEMBER_CREDENTIAL, val)?;
         }
         Ok(())
@@ -81,7 +83,7 @@ impl crate::operation::complete_web_authn_registration::builders::CompleteWebAut
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.credential = Some(deser.read_document(member)?);
+                        self.credential_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

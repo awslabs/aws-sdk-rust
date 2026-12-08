@@ -87,6 +87,7 @@ impl UpdateSensitivityInspectionTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_sensitivity_inspection_template::UpdateSensitivityInspectionTemplate::orchestrate(&runtime_plugins, input).await
     }
 

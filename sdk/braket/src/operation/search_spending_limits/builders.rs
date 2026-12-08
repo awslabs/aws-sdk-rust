@@ -86,6 +86,7 @@ impl SearchSpendingLimitsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_spending_limits::SearchSpendingLimits::orchestrate(&runtime_plugins, input).await
     }
 

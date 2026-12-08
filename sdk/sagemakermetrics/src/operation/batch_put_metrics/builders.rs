@@ -86,6 +86,7 @@ impl BatchPutMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_put_metrics::BatchPutMetrics::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl CancelKeyDeletionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_key_deletion::CancelKeyDeletion::orchestrate(&runtime_plugins, input).await
     }
 

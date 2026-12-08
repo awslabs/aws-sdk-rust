@@ -86,6 +86,7 @@ impl EnableTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_tags::EnableTags::orchestrate(&runtime_plugins, input).await
     }
 

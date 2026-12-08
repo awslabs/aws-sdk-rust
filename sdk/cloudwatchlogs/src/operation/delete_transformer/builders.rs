@@ -87,6 +87,7 @@ impl DeleteTransformerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_transformer::DeleteTransformer::orchestrate(&runtime_plugins, input).await
     }
 

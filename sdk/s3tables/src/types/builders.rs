@@ -120,3 +120,5 @@ pub use crate::types::_replication_destination::ReplicationDestinationBuilder;
 pub use crate::types::_schema_field::SchemaFieldBuilder;
 
 pub use crate::types::_iceberg_partition_field::IcebergPartitionFieldBuilder;
+
+pub use crate::types::_replication_metrics::ReplicationMetricsBuilder;

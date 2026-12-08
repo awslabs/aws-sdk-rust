@@ -86,6 +86,7 @@ impl CreateEntityRecognizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_entity_recognizer::CreateEntityRecognizer::orchestrate(&runtime_plugins, input).await
     }
 

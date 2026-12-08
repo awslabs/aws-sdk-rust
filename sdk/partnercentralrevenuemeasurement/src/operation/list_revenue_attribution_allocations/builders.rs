@@ -86,6 +86,7 @@ impl ListRevenueAttributionAllocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_revenue_attribution_allocations::ListRevenueAttributionAllocations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeEndpointAuthorizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_endpoint_authorization::DescribeEndpointAuthorization::orchestrate(&runtime_plugins, input).await
     }
 

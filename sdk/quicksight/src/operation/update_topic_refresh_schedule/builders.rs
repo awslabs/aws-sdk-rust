@@ -86,6 +86,7 @@ impl UpdateTopicRefreshScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_topic_refresh_schedule::UpdateTopicRefreshSchedule::orchestrate(&runtime_plugins, input).await
     }
 

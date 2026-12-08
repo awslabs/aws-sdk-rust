@@ -86,6 +86,7 @@ impl PutExternalModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_external_model::PutExternalModel::orchestrate(&runtime_plugins, input).await
     }
 

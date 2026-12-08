@@ -89,6 +89,7 @@ impl StopDominantLanguageDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_dominant_language_detection_job::StopDominantLanguageDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

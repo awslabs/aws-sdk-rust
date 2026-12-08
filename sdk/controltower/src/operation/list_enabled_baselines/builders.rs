@@ -86,6 +86,7 @@ impl ListEnabledBaselinesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_enabled_baselines::ListEnabledBaselines::orchestrate(&runtime_plugins, input).await
     }
 

@@ -161,7 +161,7 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for GetPart
                                 .load::<::aws_smithy_types::checksum_config::ResponseChecksumValidation>()
                                 .unwrap_or(&::aws_smithy_types::checksum_config::ResponseChecksumValidation::WhenSupported);
 
-                            let is_presigned_req = cfg.load::<crate::presigning::PresigningMarker>().is_some();
+                            let is_presigned_req = cfg.load::<crate::presigning_marker::PresigningMarker>().is_some();
 
                             // For presigned requests we do not enable the checksum-mode header.
                             if is_presigned_req {

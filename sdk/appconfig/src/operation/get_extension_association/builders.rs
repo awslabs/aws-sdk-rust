@@ -86,6 +86,7 @@ impl GetExtensionAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_extension_association::GetExtensionAssociation::orchestrate(&runtime_plugins, input).await
     }
 

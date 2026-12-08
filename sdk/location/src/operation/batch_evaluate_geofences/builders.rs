@@ -99,6 +99,7 @@ impl BatchEvaluateGeofencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_evaluate_geofences::BatchEvaluateGeofences::orchestrate(&runtime_plugins, input).await
     }
 

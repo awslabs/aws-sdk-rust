@@ -87,6 +87,7 @@ impl DeleteColumnStatisticsForTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_column_statistics_for_table::DeleteColumnStatisticsForTable::orchestrate(&runtime_plugins, input).await
     }
 

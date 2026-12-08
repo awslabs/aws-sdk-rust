@@ -86,6 +86,7 @@ impl StartResourceProviderAgentUpgradeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_resource_provider_agent_upgrade::StartResourceProviderAgentUpgrade::orchestrate(&runtime_plugins, input).await
     }
 

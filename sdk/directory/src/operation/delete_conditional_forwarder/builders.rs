@@ -86,6 +86,7 @@ impl DeleteConditionalForwarderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_conditional_forwarder::DeleteConditionalForwarder::orchestrate(&runtime_plugins, input).await
     }
 

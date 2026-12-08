@@ -88,6 +88,7 @@ impl DeleteTrustedTokenIssuerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_trusted_token_issuer::DeleteTrustedTokenIssuer::orchestrate(&runtime_plugins, input).await
     }
 

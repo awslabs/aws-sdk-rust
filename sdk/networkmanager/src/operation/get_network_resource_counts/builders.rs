@@ -86,6 +86,7 @@ impl GetNetworkResourceCountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_network_resource_counts::GetNetworkResourceCounts::orchestrate(&runtime_plugins, input).await
     }
 

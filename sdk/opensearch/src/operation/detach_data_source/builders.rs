@@ -86,6 +86,7 @@ impl DetachDataSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_data_source::DetachDataSource::orchestrate(&runtime_plugins, input).await
     }
 

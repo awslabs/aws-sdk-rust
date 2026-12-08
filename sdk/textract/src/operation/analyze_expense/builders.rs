@@ -93,6 +93,7 @@ impl AnalyzeExpenseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::analyze_expense::AnalyzeExpense::orchestrate(&runtime_plugins, input).await
     }
 

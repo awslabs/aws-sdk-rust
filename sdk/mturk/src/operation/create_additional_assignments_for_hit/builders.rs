@@ -94,6 +94,7 @@ impl CreateAdditionalAssignmentsForHITFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_additional_assignments_for_hit::CreateAdditionalAssignmentsForHIT::orchestrate(&runtime_plugins, input).await
     }
 

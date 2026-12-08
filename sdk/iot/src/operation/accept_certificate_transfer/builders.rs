@@ -88,6 +88,7 @@ impl AcceptCertificateTransferFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_certificate_transfer::AcceptCertificateTransfer::orchestrate(&runtime_plugins, input).await
     }
 

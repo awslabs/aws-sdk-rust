@@ -87,6 +87,7 @@ impl UntagStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::untag_stream::UntagStream::orchestrate(&runtime_plugins, input).await
     }
 

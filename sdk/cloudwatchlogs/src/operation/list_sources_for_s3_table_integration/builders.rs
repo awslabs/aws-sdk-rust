@@ -86,6 +86,7 @@ impl ListSourcesForS3TableIntegrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sources_for_s3_table_integration::ListSourcesForS3TableIntegration::orchestrate(&runtime_plugins, input).await
     }
 

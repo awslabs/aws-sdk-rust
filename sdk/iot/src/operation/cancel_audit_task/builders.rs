@@ -87,6 +87,7 @@ impl CancelAuditTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_audit_task::CancelAuditTask::orchestrate(&runtime_plugins, input).await
     }
 

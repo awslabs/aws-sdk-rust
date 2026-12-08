@@ -86,6 +86,7 @@ impl GetTokenVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_token_vault::GetTokenVault::orchestrate(&runtime_plugins, input).await
     }
 

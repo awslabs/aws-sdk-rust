@@ -86,6 +86,7 @@ impl UpdateAgentRecommendationStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_recommendation_status::UpdateAgentRecommendationStatus::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ArchiveMetricFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::archive_metric::ArchiveMetric::orchestrate(&runtime_plugins, input).await
     }
 

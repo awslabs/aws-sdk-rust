@@ -86,6 +86,7 @@ impl UpdateDbInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_db_instance::UpdateDbInstance::orchestrate(&runtime_plugins, input).await
     }
 

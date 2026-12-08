@@ -86,6 +86,7 @@ impl UpdateResolverDnssecConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resolver_dnssec_config::UpdateResolverDnssecConfig::orchestrate(&runtime_plugins, input).await
     }
 

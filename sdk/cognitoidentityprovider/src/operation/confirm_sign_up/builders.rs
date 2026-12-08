@@ -89,6 +89,7 @@ impl ConfirmSignUpFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_sign_up::ConfirmSignUp::orchestrate(&runtime_plugins, input).await
     }
 

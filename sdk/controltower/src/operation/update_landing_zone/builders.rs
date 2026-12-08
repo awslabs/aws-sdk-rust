@@ -86,6 +86,7 @@ impl UpdateLandingZoneFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_landing_zone::UpdateLandingZone::orchestrate(&runtime_plugins, input).await
     }
 
@@ -168,5 +169,26 @@ impl UpdateLandingZoneFluentBuilder {
     /// <p>The manifest file (JSON) is a text file that describes your Amazon Web Services resources. For an example, review <a href="https://docs.aws.amazon.com/controltower/latest/userguide/lz-api-launch">Launch your landing zone</a>. The example manifest file contains each of the available parameters. The schema for the landing zone's JSON manifest file is not published, by design.</p>
     pub fn get_manifest(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_manifest()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `manifest`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `manifest` or [`set_manifest`](Self::set_manifest).
+    /// When it is set, the built value's `manifest` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn manifest_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.manifest_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `manifest`.
+    ///
+    /// Clearing it with `None` lets a value set with `manifest` or [`set_manifest`](Self::set_manifest) take effect again.
+    pub fn set_manifest_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_manifest_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `manifest`, if one was set.
+    pub fn get_manifest_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_manifest_v2()
     }
 }

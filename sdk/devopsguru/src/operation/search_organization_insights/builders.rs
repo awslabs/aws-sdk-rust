@@ -87,6 +87,7 @@ impl SearchOrganizationInsightsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_organization_insights::SearchOrganizationInsights::orchestrate(&runtime_plugins, input).await
     }
 

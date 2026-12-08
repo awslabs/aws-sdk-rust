@@ -88,6 +88,7 @@ impl DescribeSpotFleetRequestHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_spot_fleet_request_history::DescribeSpotFleetRequestHistory::orchestrate(&runtime_plugins, input).await
     }
 

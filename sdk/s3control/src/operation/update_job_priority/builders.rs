@@ -105,6 +105,7 @@ impl UpdateJobPriorityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_job_priority::UpdateJobPriority::orchestrate(&runtime_plugins, input).await
     }
 

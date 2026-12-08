@@ -86,6 +86,7 @@ impl StopGUISessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_gui_session::StopGUISession::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetDataLakeNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_lake_namespace::GetDataLakeNamespace::orchestrate(&runtime_plugins, input).await
     }
 

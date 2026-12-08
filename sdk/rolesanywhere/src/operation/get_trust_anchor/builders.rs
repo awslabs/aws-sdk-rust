@@ -87,6 +87,7 @@ impl GetTrustAnchorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_trust_anchor::GetTrustAnchor::orchestrate(&runtime_plugins, input).await
     }
 

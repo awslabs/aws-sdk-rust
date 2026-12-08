@@ -86,6 +86,7 @@ impl GetSetupHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_setup_history::GetSetupHistory::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetCertificateAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_certificate_association::GetCertificateAssociation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetJourneyExecutionActivityMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_journey_execution_activity_metrics::GetJourneyExecutionActivityMetrics::orchestrate(&runtime_plugins, input).await
     }
 

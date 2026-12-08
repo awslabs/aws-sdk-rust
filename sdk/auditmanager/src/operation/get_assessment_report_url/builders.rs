@@ -86,6 +86,7 @@ impl GetAssessmentReportUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_assessment_report_url::GetAssessmentReportUrl::orchestrate(&runtime_plugins, input).await
     }
 

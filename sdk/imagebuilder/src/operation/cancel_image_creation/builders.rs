@@ -86,6 +86,7 @@ impl CancelImageCreationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_image_creation::CancelImageCreation::orchestrate(&runtime_plugins, input).await
     }
 

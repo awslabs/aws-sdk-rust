@@ -86,6 +86,7 @@ impl MergePullRequestByThreeWayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::merge_pull_request_by_three_way::MergePullRequestByThreeWay::orchestrate(&runtime_plugins, input).await
     }
 

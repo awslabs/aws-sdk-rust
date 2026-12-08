@@ -95,6 +95,7 @@ impl UpdateAssetModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_asset_model::UpdateAssetModel::orchestrate(&runtime_plugins, input).await
     }
 

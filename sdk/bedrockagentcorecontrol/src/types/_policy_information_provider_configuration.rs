@@ -2,7 +2,7 @@
 
 /// <p>Describes a guardrail provider registered on a policy engine. It includes the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct PolicyInformationProviderConfiguration {
     /// <p>The credential provider that the policy engine uses to call the provider. It is one of the following:</p>
     /// <ul>
@@ -18,6 +18,7 @@ pub struct PolicyInformationProviderConfiguration {
     pub settings: ::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>,
     /// <p>The checks that the provider offers, keyed by check name, such as <code>CheckPoint::PromptAttack</code>. Policies call these checks in a guardrails condition block.</p>
     pub provider_capabilities: ::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderCapability>,
+    settings_v2: crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl PolicyInformationProviderConfiguration {
     /// <p>The credential provider that the policy engine uses to call the provider. It is one of the following:</p>
@@ -44,6 +45,32 @@ impl PolicyInformationProviderConfiguration {
         &self.provider_capabilities
     }
 }
+impl ::std::fmt::Debug for PolicyInformationProviderConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("PolicyInformationProviderConfiguration");
+        formatter.field("credential_provider", &self.credential_provider);
+        formatter.field("url", &self.url);
+        formatter.field("settings", &self.settings);
+        formatter.field("provider_capabilities", &self.provider_capabilities);
+        formatter.finish()
+    }
+}
+impl PolicyInformationProviderConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, unless `settings` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `settings` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `settings` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `settings`.
+    pub fn settings_v2(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(self.settings_v2.0.as_ref(), ::std::option::Option::Some(&self.settings))
+    }
+}
 impl PolicyInformationProviderConfiguration {
     /// Creates a new builder-style object to manufacture [`PolicyInformationProviderConfiguration`](crate::types::PolicyInformationProviderConfiguration).
     pub fn builder() -> crate::types::builders::PolicyInformationProviderConfigurationBuilder {
@@ -52,7 +79,7 @@ impl PolicyInformationProviderConfiguration {
 }
 
 /// A builder for [`PolicyInformationProviderConfiguration`](crate::types::PolicyInformationProviderConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct PolicyInformationProviderConfigurationBuilder {
     pub(crate) credential_provider: ::std::option::Option<crate::types::PolicyInformationProviderCredentialProvider>,
@@ -60,6 +87,7 @@ pub struct PolicyInformationProviderConfigurationBuilder {
     pub(crate) settings: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) provider_capabilities:
         ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderCapability>>,
+    pub(crate) settings_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl PolicyInformationProviderConfigurationBuilder {
     /// <p>The credential provider that the policy engine uses to call the provider. It is one of the following:</p>
@@ -162,6 +190,37 @@ impl PolicyInformationProviderConfigurationBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::PolicyInformationProviderCapability>> {
         &self.provider_capabilities
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_settings_v2`](Self::set_settings_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `settings` or [`set_settings`](Self::set_settings).
+    /// When it is set, the built value's `settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn settings_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut hash_map = self.settings_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.settings_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `settings` or [`set_settings`](Self::set_settings) take effect again.
+    pub fn set_settings_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.settings_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, if one was set.
+    pub fn get_settings_v2(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.settings_v2
+    }
     /// Consumes the builder and constructs a [`PolicyInformationProviderConfiguration`](crate::types::PolicyInformationProviderConfiguration).
     /// This method will fail if any of the following fields are not set:
     /// - [`url`](crate::types::builders::PolicyInformationProviderConfigurationBuilder::url)
@@ -178,7 +237,7 @@ impl PolicyInformationProviderConfigurationBuilder {
                     "url was not specified but it is required when building PolicyInformationProviderConfiguration",
                 )
             })?,
-            settings: self.settings.ok_or_else(|| {
+            settings: crate::document_v2_slot::public_value(self.settings_v2.as_ref(), self.settings).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "settings",
                     "settings was not specified but it is required when building PolicyInformationProviderConfiguration",
@@ -190,6 +249,17 @@ impl PolicyInformationProviderConfigurationBuilder {
                     "provider_capabilities was not specified but it is required when building PolicyInformationProviderConfiguration",
                 )
             })?,
+            settings_v2: crate::document_v2_slot::DocumentV2Slot(self.settings_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for PolicyInformationProviderConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("PolicyInformationProviderConfigurationBuilder");
+        formatter.field("credential_provider", &self.credential_provider);
+        formatter.field("url", &self.url);
+        formatter.field("settings", &self.settings);
+        formatter.field("provider_capabilities", &self.provider_capabilities);
+        formatter.finish()
     }
 }

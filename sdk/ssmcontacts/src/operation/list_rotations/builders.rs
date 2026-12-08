@@ -86,6 +86,7 @@ impl ListRotationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_rotations::ListRotations::orchestrate(&runtime_plugins, input).await
     }
 

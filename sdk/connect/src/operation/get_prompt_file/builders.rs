@@ -86,6 +86,7 @@ impl GetPromptFileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_prompt_file::GetPromptFile::orchestrate(&runtime_plugins, input).await
     }
 

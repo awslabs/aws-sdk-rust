@@ -86,6 +86,7 @@ impl SearchJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_jobs::SearchJobs::orchestrate(&runtime_plugins, input).await
     }
 

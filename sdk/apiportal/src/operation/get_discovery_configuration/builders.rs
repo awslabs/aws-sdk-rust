@@ -86,6 +86,7 @@ impl GetDiscoveryConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_discovery_configuration::GetDiscoveryConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

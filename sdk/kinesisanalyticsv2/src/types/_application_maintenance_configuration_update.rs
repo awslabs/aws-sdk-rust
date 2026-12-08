@@ -51,7 +51,8 @@ impl ApplicationMaintenanceConfigurationUpdateBuilder {
     ) -> ::std::result::Result<crate::types::ApplicationMaintenanceConfigurationUpdate, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::ApplicationMaintenanceConfigurationUpdate {
-                application_maintenance_window_start_time_update: self.application_maintenance_window_start_time_update
+                application_maintenance_window_start_time_update:
+                    self.application_maintenance_window_start_time_update
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("application_maintenance_window_start_time_update", "application_maintenance_window_start_time_update was not specified but it is required when building ApplicationMaintenanceConfigurationUpdate")
                     )?

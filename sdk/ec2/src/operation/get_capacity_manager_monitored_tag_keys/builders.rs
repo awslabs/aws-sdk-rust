@@ -87,6 +87,7 @@ impl GetCapacityManagerMonitoredTagKeysFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_capacity_manager_monitored_tag_keys::GetCapacityManagerMonitoredTagKeys::orchestrate(&runtime_plugins, input).await
     }
 

@@ -412,64 +412,80 @@ impl GetCollaborationMlInputChannelOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_collaboration_ml_input_channel::GetCollaborationMlInputChannelOutput {
-                membership_identifier: self.membership_identifier
+                membership_identifier:
+                    self.membership_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("membership_identifier", "membership_identifier was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                collaboration_identifier: self.collaboration_identifier
+                collaboration_identifier:
+                    self.collaboration_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_identifier", "collaboration_identifier was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                ml_input_channel_arn: self.ml_input_channel_arn
+                ml_input_channel_arn:
+                    self.ml_input_channel_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("ml_input_channel_arn", "ml_input_channel_arn was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                name: self.name
+                name:
+                    self.name
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("name", "name was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                configured_model_algorithm_associations: self.configured_model_algorithm_associations
+                configured_model_algorithm_associations:
+                    self.configured_model_algorithm_associations
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_model_algorithm_associations", "configured_model_algorithm_associations was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                status: self.status
+                status:
+                    self.status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("status", "status was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                status_details: self.status_details
+                status_details:
+                    self.status_details
                 ,
-                retention_in_days: self.retention_in_days
+                retention_in_days:
+                    self.retention_in_days
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("retention_in_days", "retention_in_days was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                number_of_records: self.number_of_records
+                number_of_records:
+                    self.number_of_records
                 ,
-                privacy_budgets: self.privacy_budgets
+                privacy_budgets:
+                    self.privacy_budgets
                 ,
-                description: self.description
+                description:
+                    self.description
                 ,
-                synthetic_data_configuration: self.synthetic_data_configuration
+                synthetic_data_configuration:
+                    self.synthetic_data_configuration
                 ,
-                payer_configuration: self.payer_configuration
+                payer_configuration:
+                    self.payer_configuration
                 ,
-                create_time: self.create_time
+                create_time:
+                    self.create_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("create_time", "create_time was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                update_time: self.update_time
+                update_time:
+                    self.update_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("update_time", "update_time was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?
                 ,
-                creator_account_id: self.creator_account_id
+                creator_account_id:
+                    self.creator_account_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("creator_account_id", "creator_account_id was not specified but it is required when building GetCollaborationMlInputChannelOutput")
                     )?

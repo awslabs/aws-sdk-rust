@@ -87,6 +87,7 @@ impl UpdatePortfolioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_portfolio::UpdatePortfolio::orchestrate(&runtime_plugins, input).await
     }
 

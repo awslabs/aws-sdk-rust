@@ -89,6 +89,7 @@ impl UpdateAgenticConnectorActivationStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_agentic_connector_activation_status::UpdateAgenticConnectorActivationStatus::orchestrate(&runtime_plugins, input)
             .await
     }

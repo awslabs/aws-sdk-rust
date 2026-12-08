@@ -86,6 +86,7 @@ impl GetBenefitAllocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_benefit_allocation::GetBenefitAllocation::orchestrate(&runtime_plugins, input).await
     }
 

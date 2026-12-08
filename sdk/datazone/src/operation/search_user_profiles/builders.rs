@@ -86,6 +86,7 @@ impl SearchUserProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_user_profiles::SearchUserProfiles::orchestrate(&runtime_plugins, input).await
     }
 

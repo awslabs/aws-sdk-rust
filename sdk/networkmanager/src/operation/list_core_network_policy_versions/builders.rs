@@ -86,6 +86,7 @@ impl ListCoreNetworkPolicyVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_core_network_policy_versions::ListCoreNetworkPolicyVersions::orchestrate(&runtime_plugins, input).await
     }
 

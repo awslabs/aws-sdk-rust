@@ -86,6 +86,7 @@ impl AssociateFraudsterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_fraudster::AssociateFraudster::orchestrate(&runtime_plugins, input).await
     }
 

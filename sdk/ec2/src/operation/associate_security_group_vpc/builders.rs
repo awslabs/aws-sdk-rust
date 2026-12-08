@@ -99,6 +99,7 @@ impl AssociateSecurityGroupVpcFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_security_group_vpc::AssociateSecurityGroupVpc::orchestrate(&runtime_plugins, input).await
     }
 

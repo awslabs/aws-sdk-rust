@@ -86,6 +86,7 @@ impl ListQuotesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_quotes::ListQuotes::orchestrate(&runtime_plugins, input).await
     }
 

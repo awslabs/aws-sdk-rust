@@ -86,6 +86,7 @@ impl DeleteCapabilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_capability::DeleteCapability::orchestrate(&runtime_plugins, input).await
     }
 

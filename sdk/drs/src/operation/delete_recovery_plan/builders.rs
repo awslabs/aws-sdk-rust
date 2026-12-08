@@ -86,6 +86,7 @@ impl DeleteRecoveryPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_recovery_plan::DeleteRecoveryPlan::orchestrate(&runtime_plugins, input).await
     }
 

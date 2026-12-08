@@ -89,6 +89,7 @@ impl GetDataEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_endpoint::GetDataEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

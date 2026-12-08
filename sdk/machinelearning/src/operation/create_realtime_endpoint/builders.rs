@@ -86,6 +86,7 @@ impl CreateRealtimeEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_realtime_endpoint::CreateRealtimeEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

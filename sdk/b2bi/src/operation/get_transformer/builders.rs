@@ -86,6 +86,7 @@ impl GetTransformerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_transformer::GetTransformer::orchestrate(&runtime_plugins, input).await
     }
 

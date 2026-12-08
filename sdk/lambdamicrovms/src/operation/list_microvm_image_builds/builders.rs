@@ -86,6 +86,7 @@ impl ListMicrovmImageBuildsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_microvm_image_builds::ListMicrovmImageBuilds::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl DescribeHealthServiceStatusForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_health_service_status_for_organization::DescribeHealthServiceStatusForOrganization::orchestrate(
             &runtime_plugins,
             input,

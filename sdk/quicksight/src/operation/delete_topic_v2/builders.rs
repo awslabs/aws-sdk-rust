@@ -86,6 +86,7 @@ impl DeleteTopicV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_topic_v2::DeleteTopicV2::orchestrate(&runtime_plugins, input).await
     }
 

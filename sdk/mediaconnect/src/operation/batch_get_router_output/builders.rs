@@ -86,6 +86,7 @@ impl BatchGetRouterOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_router_output::BatchGetRouterOutput::orchestrate(&runtime_plugins, input).await
     }
 

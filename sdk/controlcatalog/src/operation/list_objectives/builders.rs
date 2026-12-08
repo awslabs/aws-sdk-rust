@@ -87,6 +87,7 @@ impl ListObjectivesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_objectives::ListObjectives::orchestrate(&runtime_plugins, input).await
     }
 

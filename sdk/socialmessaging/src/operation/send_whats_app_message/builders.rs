@@ -86,6 +86,7 @@ impl SendWhatsAppMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_whats_app_message::SendWhatsAppMessage::orchestrate(&runtime_plugins, input).await
     }
 

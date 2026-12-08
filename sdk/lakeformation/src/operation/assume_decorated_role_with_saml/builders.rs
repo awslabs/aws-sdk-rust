@@ -99,6 +99,7 @@ impl AssumeDecoratedRoleWithSAMLFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_decorated_role_with_saml::AssumeDecoratedRoleWithSAML::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribePatchGroupStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_patch_group_state::DescribePatchGroupState::orchestrate(&runtime_plugins, input).await
     }
 

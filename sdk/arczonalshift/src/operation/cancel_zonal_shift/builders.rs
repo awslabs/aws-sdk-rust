@@ -87,6 +87,7 @@ impl CancelZonalShiftFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_zonal_shift::CancelZonalShift::orchestrate(&runtime_plugins, input).await
     }
 

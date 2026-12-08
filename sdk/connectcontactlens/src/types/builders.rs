@@ -17,6 +17,8 @@ pub use crate::types::_post_contact_summary::PostContactSummaryBuilder;
 
 pub use crate::types::_extracted_information::ExtractedInformationBuilder;
 
+pub use crate::types::_automated_interaction_summary::AutomatedInteractionSummaryBuilder;
+
 pub use crate::types::_issue_detected::IssueDetectedBuilder;
 
 pub use crate::types::_category_details::CategoryDetailsBuilder;

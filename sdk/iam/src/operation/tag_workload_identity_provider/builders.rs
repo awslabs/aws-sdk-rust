@@ -86,6 +86,7 @@ impl TagWorkloadIdentityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_workload_identity_provider::TagWorkloadIdentityProvider::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListStorageProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_storage_profiles::ListStorageProfiles::orchestrate(&runtime_plugins, input).await
     }
 

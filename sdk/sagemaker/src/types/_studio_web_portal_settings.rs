@@ -14,6 +14,17 @@ pub struct StudioWebPortalSettings {
     pub hidden_sage_maker_image_version_aliases: ::std::option::Option<::std::vec::Vec<crate::types::HiddenSageMakerImage>>,
     /// <p>The execution role session name mode. If this value is set to <code>USER_IDENTITY</code>, the session name of the execution role corresponds to the user's identity. For IAM domains, the session name is the IAM session name used to generate the presigned URL. For IAM Identity Center domains, the session name is the username of the associated IAM Identity Center user. If this value is set to <code>STATIC</code> or is not set, the session name defaults to <code>SageMaker</code>.</p>
     pub execution_role_session_name_mode: ::std::option::Option<crate::types::ExecutionRoleSessionNameMode>,
+    /// <p>The space features that are hidden from the Studio user interface. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>RemoteAccess</code> - Hides the remote access option for a space.</p></li>
+    /// <li>
+    /// <p><code>QuickStartTemplates</code> - Hides the space templates.</p></li>
+    /// <li>
+    /// <p><code>SharedSpaceCreation</code> - Hides the option to create shared spaces.</p></li>
+    /// </ul>
+    /// <p>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.</p>
+    pub hidden_space_features: ::std::option::Option<::std::vec::Vec<crate::types::SpaceFeature>>,
 }
 impl StudioWebPortalSettings {
     /// <p>The machine learning tools that are hidden from the Studio left navigation pane.</p>
@@ -44,6 +55,21 @@ impl StudioWebPortalSettings {
     pub fn execution_role_session_name_mode(&self) -> ::std::option::Option<&crate::types::ExecutionRoleSessionNameMode> {
         self.execution_role_session_name_mode.as_ref()
     }
+    /// <p>The space features that are hidden from the Studio user interface. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>RemoteAccess</code> - Hides the remote access option for a space.</p></li>
+    /// <li>
+    /// <p><code>QuickStartTemplates</code> - Hides the space templates.</p></li>
+    /// <li>
+    /// <p><code>SharedSpaceCreation</code> - Hides the option to create shared spaces.</p></li>
+    /// </ul>
+    /// <p>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.hidden_space_features.is_none()`.
+    pub fn hidden_space_features(&self) -> &[crate::types::SpaceFeature] {
+        self.hidden_space_features.as_deref().unwrap_or_default()
+    }
 }
 impl StudioWebPortalSettings {
     /// Creates a new builder-style object to manufacture [`StudioWebPortalSettings`](crate::types::StudioWebPortalSettings).
@@ -61,6 +87,7 @@ pub struct StudioWebPortalSettingsBuilder {
     pub(crate) hidden_instance_types: ::std::option::Option<::std::vec::Vec<crate::types::AppInstanceType>>,
     pub(crate) hidden_sage_maker_image_version_aliases: ::std::option::Option<::std::vec::Vec<crate::types::HiddenSageMakerImage>>,
     pub(crate) execution_role_session_name_mode: ::std::option::Option<crate::types::ExecutionRoleSessionNameMode>,
+    pub(crate) hidden_space_features: ::std::option::Option<::std::vec::Vec<crate::types::SpaceFeature>>,
 }
 impl StudioWebPortalSettingsBuilder {
     /// Appends an item to `hidden_ml_tools`.
@@ -160,6 +187,53 @@ impl StudioWebPortalSettingsBuilder {
     pub fn get_execution_role_session_name_mode(&self) -> &::std::option::Option<crate::types::ExecutionRoleSessionNameMode> {
         &self.execution_role_session_name_mode
     }
+    /// Appends an item to `hidden_space_features`.
+    ///
+    /// To override the contents of this collection use [`set_hidden_space_features`](Self::set_hidden_space_features).
+    ///
+    /// <p>The space features that are hidden from the Studio user interface. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>RemoteAccess</code> - Hides the remote access option for a space.</p></li>
+    /// <li>
+    /// <p><code>QuickStartTemplates</code> - Hides the space templates.</p></li>
+    /// <li>
+    /// <p><code>SharedSpaceCreation</code> - Hides the option to create shared spaces.</p></li>
+    /// </ul>
+    /// <p>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.</p>
+    pub fn hidden_space_features(mut self, input: crate::types::SpaceFeature) -> Self {
+        let mut v = self.hidden_space_features.unwrap_or_default();
+        v.push(input);
+        self.hidden_space_features = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The space features that are hidden from the Studio user interface. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>RemoteAccess</code> - Hides the remote access option for a space.</p></li>
+    /// <li>
+    /// <p><code>QuickStartTemplates</code> - Hides the space templates.</p></li>
+    /// <li>
+    /// <p><code>SharedSpaceCreation</code> - Hides the option to create shared spaces.</p></li>
+    /// </ul>
+    /// <p>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.</p>
+    pub fn set_hidden_space_features(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::SpaceFeature>>) -> Self {
+        self.hidden_space_features = input;
+        self
+    }
+    /// <p>The space features that are hidden from the Studio user interface. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>RemoteAccess</code> - Hides the remote access option for a space.</p></li>
+    /// <li>
+    /// <p><code>QuickStartTemplates</code> - Hides the space templates.</p></li>
+    /// <li>
+    /// <p><code>SharedSpaceCreation</code> - Hides the option to create shared spaces.</p></li>
+    /// </ul>
+    /// <p>Hiding a feature changes only what Studio displays. It does not restrict the corresponding API operations.</p>
+    pub fn get_hidden_space_features(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SpaceFeature>> {
+        &self.hidden_space_features
+    }
     /// Consumes the builder and constructs a [`StudioWebPortalSettings`](crate::types::StudioWebPortalSettings).
     pub fn build(self) -> crate::types::StudioWebPortalSettings {
         crate::types::StudioWebPortalSettings {
@@ -168,6 +242,7 @@ impl StudioWebPortalSettingsBuilder {
             hidden_instance_types: self.hidden_instance_types,
             hidden_sage_maker_image_version_aliases: self.hidden_sage_maker_image_version_aliases,
             execution_role_session_name_mode: self.execution_role_session_name_mode,
+            hidden_space_features: self.hidden_space_features,
         }
     }
 }

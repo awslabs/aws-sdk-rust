@@ -89,6 +89,7 @@ impl CreateReplicationConfigurationTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_replication_configuration_template::CreateReplicationConfigurationTemplate::orchestrate(&runtime_plugins, input)
             .await
     }

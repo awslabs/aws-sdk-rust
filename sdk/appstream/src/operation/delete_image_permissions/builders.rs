@@ -86,6 +86,7 @@ impl DeleteImagePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_image_permissions::DeleteImagePermissions::orchestrate(&runtime_plugins, input).await
     }
 

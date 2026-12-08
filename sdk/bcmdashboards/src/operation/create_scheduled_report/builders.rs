@@ -86,6 +86,7 @@ impl CreateScheduledReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_scheduled_report::CreateScheduledReport::orchestrate(&runtime_plugins, input).await
     }
 

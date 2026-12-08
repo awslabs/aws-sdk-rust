@@ -86,6 +86,7 @@ impl StartSourceNetworkRecoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_source_network_recovery::StartSourceNetworkRecovery::orchestrate(&runtime_plugins, input).await
     }
 

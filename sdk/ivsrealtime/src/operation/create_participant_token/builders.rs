@@ -87,6 +87,7 @@ impl CreateParticipantTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_participant_token::CreateParticipantToken::orchestrate(&runtime_plugins, input).await
     }
 

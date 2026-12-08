@@ -90,6 +90,7 @@ impl ListMediaAnalysisJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_media_analysis_jobs::ListMediaAnalysisJobs::orchestrate(&runtime_plugins, input).await
     }
 

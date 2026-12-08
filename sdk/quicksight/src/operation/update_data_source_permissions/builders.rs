@@ -86,6 +86,7 @@ impl UpdateDataSourcePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_source_permissions::UpdateDataSourcePermissions::orchestrate(&runtime_plugins, input).await
     }
 

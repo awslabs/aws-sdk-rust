@@ -86,6 +86,7 @@ impl GetAvailableModuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_available_module::GetAvailableModule::orchestrate(&runtime_plugins, input).await
     }
 

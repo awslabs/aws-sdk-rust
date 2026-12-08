@@ -86,6 +86,7 @@ impl UpdateRegistryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_registry::UpdateRegistry::orchestrate(&runtime_plugins, input).await
     }
 

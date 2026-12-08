@@ -86,6 +86,7 @@ impl UpdateHarnessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_harness::UpdateHarness::orchestrate(&runtime_plugins, input).await
     }
 

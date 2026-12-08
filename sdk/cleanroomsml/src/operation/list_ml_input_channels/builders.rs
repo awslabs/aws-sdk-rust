@@ -86,6 +86,7 @@ impl ListMLInputChannelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ml_input_channels::ListMLInputChannels::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CancelSbomExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_sbom_export::CancelSbomExport::orchestrate(&runtime_plugins, input).await
     }
 

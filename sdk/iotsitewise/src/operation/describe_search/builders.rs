@@ -86,6 +86,7 @@ impl DescribeSearchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_search::DescribeSearch::orchestrate(&runtime_plugins, input).await
     }
 

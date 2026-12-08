@@ -88,6 +88,7 @@ impl ListEventLogsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_event_logs::ListEventLogs::orchestrate(&runtime_plugins, input).await
     }
 

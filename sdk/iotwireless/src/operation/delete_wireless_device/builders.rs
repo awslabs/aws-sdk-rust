@@ -86,6 +86,7 @@ impl DeleteWirelessDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_wireless_device::DeleteWirelessDevice::orchestrate(&runtime_plugins, input).await
     }
 

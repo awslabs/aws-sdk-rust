@@ -87,6 +87,7 @@ impl StartRemediationExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_remediation_execution::StartRemediationExecution::orchestrate(&runtime_plugins, input).await
     }
 

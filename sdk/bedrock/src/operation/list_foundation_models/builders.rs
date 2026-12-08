@@ -86,6 +86,7 @@ impl ListFoundationModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_foundation_models::ListFoundationModels::orchestrate(&runtime_plugins, input).await
     }
 

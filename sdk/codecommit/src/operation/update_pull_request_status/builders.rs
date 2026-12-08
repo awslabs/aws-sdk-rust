@@ -86,6 +86,7 @@ impl UpdatePullRequestStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_pull_request_status::UpdatePullRequestStatus::orchestrate(&runtime_plugins, input).await
     }
 

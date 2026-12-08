@@ -86,6 +86,7 @@ impl RestoreFromRecoveryPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_from_recovery_point::RestoreFromRecoveryPoint::orchestrate(&runtime_plugins, input).await
     }
 

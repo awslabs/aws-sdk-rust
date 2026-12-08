@@ -90,6 +90,7 @@ impl StartDetectMitigationActionsTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_detect_mitigation_actions_task::StartDetectMitigationActionsTask::orchestrate(&runtime_plugins, input).await
     }
 

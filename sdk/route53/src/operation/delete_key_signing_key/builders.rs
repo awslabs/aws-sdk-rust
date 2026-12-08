@@ -88,6 +88,7 @@ impl DeleteKeySigningKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_key_signing_key::DeleteKeySigningKey::orchestrate(&runtime_plugins, input).await
     }
 

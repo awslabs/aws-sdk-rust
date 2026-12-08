@@ -86,6 +86,7 @@ impl DescribeCapacityBlockStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_capacity_block_status::DescribeCapacityBlockStatus::orchestrate(&runtime_plugins, input).await
     }
 

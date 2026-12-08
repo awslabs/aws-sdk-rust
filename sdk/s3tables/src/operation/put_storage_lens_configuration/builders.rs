@@ -112,6 +112,7 @@ impl PutStorageLensConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_storage_lens_configuration::PutStorageLensConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

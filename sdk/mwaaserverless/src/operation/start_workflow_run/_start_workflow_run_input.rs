@@ -11,6 +11,8 @@ pub struct StartWorkflowRunInput {
     pub override_parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     /// <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
     pub workflow_version: ::std::option::Option<::std::string::String>,
+    override_parameters_v2:
+        crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl StartWorkflowRunInput {
     /// <p>The Amazon Resource Name (ARN) of the workflow you want to run.</p>
@@ -41,6 +43,24 @@ impl ::std::fmt::Debug for StartWorkflowRunInput {
     }
 }
 impl StartWorkflowRunInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `override_parameters`, unless `override_parameters` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `override_parameters` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `override_parameters` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `override_parameters`.
+    pub fn override_parameters_v2(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(self.override_parameters_v2.0.as_ref(), self.override_parameters.as_ref())
+    }
+}
+impl StartWorkflowRunInput {
     /// Creates a new builder-style object to manufacture [`StartWorkflowRunInput`](crate::operation::start_workflow_run::StartWorkflowRunInput).
     pub fn builder() -> crate::operation::start_workflow_run::builders::StartWorkflowRunInputBuilder {
         crate::operation::start_workflow_run::builders::StartWorkflowRunInputBuilder::default()
@@ -55,6 +75,7 @@ pub struct StartWorkflowRunInputBuilder {
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
     pub(crate) override_parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) workflow_version: ::std::option::Option<::std::string::String>,
+    pub(crate) override_parameters_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl StartWorkflowRunInputBuilder {
     /// <p>The Amazon Resource Name (ARN) of the workflow you want to run.</p>
@@ -125,6 +146,37 @@ impl StartWorkflowRunInputBuilder {
     pub fn get_workflow_version(&self) -> &::std::option::Option<::std::string::String> {
         &self.workflow_version
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `override_parameters`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_override_parameters_v2`](Self::set_override_parameters_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `override_parameters` or [`set_override_parameters`](Self::set_override_parameters).
+    /// When it is set, the built value's `override_parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn override_parameters_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut hash_map = self.override_parameters_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.override_parameters_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `override_parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `override_parameters` or [`set_override_parameters`](Self::set_override_parameters) take effect again.
+    pub fn set_override_parameters_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.override_parameters_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `override_parameters`, if one was set.
+    pub fn get_override_parameters_v2(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.override_parameters_v2
+    }
     /// Consumes the builder and constructs a [`StartWorkflowRunInput`](crate::operation::start_workflow_run::StartWorkflowRunInput).
     pub fn build(
         self,
@@ -132,8 +184,9 @@ impl StartWorkflowRunInputBuilder {
         ::std::result::Result::Ok(crate::operation::start_workflow_run::StartWorkflowRunInput {
             workflow_arn: self.workflow_arn,
             client_token: self.client_token,
-            override_parameters: self.override_parameters,
+            override_parameters: crate::document_v2_slot::public_value(self.override_parameters_v2.as_ref(), self.override_parameters),
             workflow_version: self.workflow_version,
+            override_parameters_v2: crate::document_v2_slot::DocumentV2Slot(self.override_parameters_v2),
         })
     }
 }

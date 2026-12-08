@@ -86,6 +86,7 @@ impl DeleteAccountDataRetentionStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_account_data_retention_storage::DeleteAccountDataRetentionStorage::orchestrate(&runtime_plugins, input).await
     }
 

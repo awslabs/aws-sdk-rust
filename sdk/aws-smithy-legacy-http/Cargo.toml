@@ -39,12 +39,12 @@ version = "0.64.3"
 [dependencies.aws-smithy-runtime-api]
 path = "../aws-smithy-runtime-api"
 features = ["client", "http-02x"]
-version = "1.22.1"
+version = "1.22.2"
 
 [dependencies.aws-smithy-types]
 path = "../aws-smithy-types"
 features = ["byte-stream-poll-next", "http-body-0-4-x"]
-version = "1.9.5"
+version = "1.10.0"
 
 [dependencies.http-02x]
 package = "http"

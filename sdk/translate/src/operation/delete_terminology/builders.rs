@@ -86,6 +86,7 @@ impl DeleteTerminologyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_terminology::DeleteTerminology::orchestrate(&runtime_plugins, input).await
     }
 

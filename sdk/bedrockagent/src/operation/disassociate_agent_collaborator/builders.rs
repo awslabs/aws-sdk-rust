@@ -86,6 +86,7 @@ impl DisassociateAgentCollaboratorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_agent_collaborator::DisassociateAgentCollaborator::orchestrate(&runtime_plugins, input).await
     }
 

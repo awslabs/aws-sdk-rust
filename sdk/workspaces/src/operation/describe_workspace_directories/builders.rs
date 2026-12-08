@@ -86,6 +86,7 @@ impl DescribeWorkspaceDirectoriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_workspace_directories::DescribeWorkspaceDirectories::orchestrate(&runtime_plugins, input).await
     }
 

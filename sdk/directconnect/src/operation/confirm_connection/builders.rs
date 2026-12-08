@@ -87,6 +87,7 @@ impl ConfirmConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_connection::ConfirmConnection::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl EnableAllFeaturesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_all_features::EnableAllFeatures::orchestrate(&runtime_plugins, input).await
     }
 

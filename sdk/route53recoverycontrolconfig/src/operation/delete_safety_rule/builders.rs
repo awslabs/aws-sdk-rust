@@ -86,6 +86,7 @@ impl DeleteSafetyRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_safety_rule::DeleteSafetyRule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ListSAMLProvidersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_saml_providers::ListSAMLProviders::orchestrate(&runtime_plugins, input).await
     }
 

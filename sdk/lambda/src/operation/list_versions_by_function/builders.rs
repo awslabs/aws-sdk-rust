@@ -86,6 +86,7 @@ impl ListVersionsByFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_versions_by_function::ListVersionsByFunction::orchestrate(&runtime_plugins, input).await
     }
 

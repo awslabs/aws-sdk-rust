@@ -37,15 +37,3 @@ pub(crate) fn resource_not_found_exception_correct_errors(
     }
     builder
 }
-
-pub(crate) fn validation_exception_detail_correct_errors(
-    mut builder: crate::types::builders::ValidationExceptionDetailBuilder,
-) -> crate::types::builders::ValidationExceptionDetailBuilder {
-    if builder.field_name.is_none() {
-        builder.field_name = Some(Default::default())
-    }
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
-    }
-    builder
-}

@@ -86,6 +86,7 @@ impl ListWorkloadSharesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workload_shares::ListWorkloadShares::orchestrate(&runtime_plugins, input).await
     }
 

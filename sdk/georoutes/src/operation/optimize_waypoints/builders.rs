@@ -87,6 +87,7 @@ impl OptimizeWaypointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::optimize_waypoints::OptimizeWaypoints::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListCisScanConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cis_scan_configurations::ListCisScanConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

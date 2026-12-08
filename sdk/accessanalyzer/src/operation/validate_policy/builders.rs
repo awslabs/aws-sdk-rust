@@ -86,6 +86,7 @@ impl ValidatePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_policy::ValidatePolicy::orchestrate(&runtime_plugins, input).await
     }
 

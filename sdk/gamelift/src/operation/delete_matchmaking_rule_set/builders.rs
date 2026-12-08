@@ -92,6 +92,7 @@ impl DeleteMatchmakingRuleSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_matchmaking_rule_set::DeleteMatchmakingRuleSet::orchestrate(&runtime_plugins, input).await
     }
 

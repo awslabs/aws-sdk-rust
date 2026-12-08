@@ -90,6 +90,7 @@ impl StopRetrainingSchedulerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_retraining_scheduler::StopRetrainingScheduler::orchestrate(&runtime_plugins, input).await
     }
 

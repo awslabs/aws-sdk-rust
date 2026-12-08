@@ -86,6 +86,7 @@ impl GetCustomModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_custom_model::GetCustomModel::orchestrate(&runtime_plugins, input).await
     }
 

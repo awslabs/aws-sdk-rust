@@ -86,6 +86,7 @@ impl ListReplicationSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_replication_sets::ListReplicationSets::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ListInternetEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_internet_events::ListInternetEvents::orchestrate(&runtime_plugins, input).await
     }
 

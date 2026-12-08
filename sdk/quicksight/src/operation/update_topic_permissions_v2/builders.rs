@@ -86,6 +86,7 @@ impl UpdateTopicPermissionsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_topic_permissions_v2::UpdateTopicPermissionsV2::orchestrate(&runtime_plugins, input).await
     }
 

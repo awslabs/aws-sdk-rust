@@ -86,6 +86,7 @@ impl RegisterServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_service::RegisterService::orchestrate(&runtime_plugins, input).await
     }
 

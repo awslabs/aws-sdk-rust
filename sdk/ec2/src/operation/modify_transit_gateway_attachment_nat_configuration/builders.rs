@@ -101,6 +101,7 @@ impl ModifyTransitGatewayAttachmentNatConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::modify_transit_gateway_attachment_nat_configuration::ModifyTransitGatewayAttachmentNatConfiguration::orchestrate(
             &runtime_plugins,
             input,

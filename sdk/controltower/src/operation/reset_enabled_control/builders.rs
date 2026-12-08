@@ -86,6 +86,7 @@ impl ResetEnabledControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_enabled_control::ResetEnabledControl::orchestrate(&runtime_plugins, input).await
     }
 

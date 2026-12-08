@@ -86,6 +86,7 @@ impl ListSubscribedWorkteamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_subscribed_workteams::ListSubscribedWorkteams::orchestrate(&runtime_plugins, input).await
     }
 

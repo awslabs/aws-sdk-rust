@@ -86,6 +86,7 @@ impl DeleteUploadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_upload::DeleteUpload::orchestrate(&runtime_plugins, input).await
     }
 

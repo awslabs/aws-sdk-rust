@@ -86,6 +86,7 @@ impl ExportThemesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_themes::ExportThemes::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteMLConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ml_configuration::DeleteMLConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

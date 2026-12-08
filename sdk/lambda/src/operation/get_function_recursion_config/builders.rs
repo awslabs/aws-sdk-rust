@@ -86,6 +86,7 @@ impl GetFunctionRecursionConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_function_recursion_config::GetFunctionRecursionConfig::orchestrate(&runtime_plugins, input).await
     }
 

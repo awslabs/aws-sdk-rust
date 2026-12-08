@@ -89,6 +89,7 @@ impl DeregisterWorkspaceDirectoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_workspace_directory::DeregisterWorkspaceDirectory::orchestrate(&runtime_plugins, input).await
     }
 

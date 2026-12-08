@@ -103,6 +103,7 @@ impl DeprecateActivityTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deprecate_activity_type::DeprecateActivityType::orchestrate(&runtime_plugins, input).await
     }
 

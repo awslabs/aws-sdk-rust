@@ -148,19 +148,23 @@ impl ListProtectConfigurationRuleSetNumberOverridesOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_protect_configuration_rule_set_number_overrides::ListProtectConfigurationRuleSetNumberOverridesOutput {
-                protect_configuration_arn: self.protect_configuration_arn
+                protect_configuration_arn:
+                    self.protect_configuration_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("protect_configuration_arn", "protect_configuration_arn was not specified but it is required when building ListProtectConfigurationRuleSetNumberOverridesOutput")
                     )?
                 ,
-                protect_configuration_id: self.protect_configuration_id
+                protect_configuration_id:
+                    self.protect_configuration_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("protect_configuration_id", "protect_configuration_id was not specified but it is required when building ListProtectConfigurationRuleSetNumberOverridesOutput")
                     )?
                 ,
-                rule_set_number_overrides: self.rule_set_number_overrides
+                rule_set_number_overrides:
+                    self.rule_set_number_overrides
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

@@ -97,6 +97,7 @@ impl GetAuthenticationUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_authentication_url::GetAuthenticationUrl::orchestrate(&runtime_plugins, input).await
     }
 

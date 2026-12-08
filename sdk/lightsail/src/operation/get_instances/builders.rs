@@ -86,6 +86,7 @@ impl GetInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_instances::GetInstances::orchestrate(&runtime_plugins, input).await
     }
 

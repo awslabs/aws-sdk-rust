@@ -80,6 +80,7 @@ impl GetProbeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_probe::GetProbe::orchestrate(&runtime_plugins, input).await
     }
 

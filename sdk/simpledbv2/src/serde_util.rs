@@ -109,21 +109,3 @@ pub(crate) fn start_domain_export_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn export_summary_correct_errors(
-    mut builder: crate::types::builders::ExportSummaryBuilder,
-) -> crate::types::builders::ExportSummaryBuilder {
-    if builder.export_arn.is_none() {
-        builder.export_arn = Some(Default::default())
-    }
-    if builder.export_status.is_none() {
-        builder.export_status = "no value was set".parse::<crate::types::ExportStatus>().ok()
-    }
-    if builder.requested_at.is_none() {
-        builder.requested_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.domain_name.is_none() {
-        builder.domain_name = Some(Default::default())
-    }
-    builder
-}

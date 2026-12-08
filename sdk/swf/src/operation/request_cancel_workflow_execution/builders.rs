@@ -101,6 +101,7 @@ impl RequestCancelWorkflowExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::request_cancel_workflow_execution::RequestCancelWorkflowExecution::orchestrate(&runtime_plugins, input).await
     }
 

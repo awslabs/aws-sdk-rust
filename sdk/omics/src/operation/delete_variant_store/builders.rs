@@ -89,6 +89,7 @@ impl DeleteVariantStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_variant_store::DeleteVariantStore::orchestrate(&runtime_plugins, input).await
     }
 

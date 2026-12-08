@@ -86,6 +86,7 @@ impl ListSlackWorkspaceConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_slack_workspace_configurations::ListSlackWorkspaceConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

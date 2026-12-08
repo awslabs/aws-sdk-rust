@@ -86,6 +86,7 @@ impl GetTrainingOperationResultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_training_operation_result::GetTrainingOperationResult::orchestrate(&runtime_plugins, input).await
     }
 

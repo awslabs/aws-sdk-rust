@@ -6,6 +6,7 @@
 pub struct UpdatedCustomMetadataMap {
     /// <p>The value to set for this field. Omit the wrapper to leave the field unchanged.</p>
     pub optional_value: ::std::option::Option<::aws_smithy_types::Document>,
+    optional_value_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl UpdatedCustomMetadataMap {
     /// <p>The value to set for this field. Omit the wrapper to leave the field unchanged.</p>
@@ -21,6 +22,22 @@ impl ::std::fmt::Debug for UpdatedCustomMetadataMap {
     }
 }
 impl UpdatedCustomMetadataMap {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `optional_value`, unless `optional_value` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `optional_value` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `optional_value` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `optional_value`.
+    pub fn optional_value_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.optional_value_v2.0.as_ref(), self.optional_value.as_ref())
+    }
+}
+impl UpdatedCustomMetadataMap {
     /// Creates a new builder-style object to manufacture [`UpdatedCustomMetadataMap`](crate::types::UpdatedCustomMetadataMap).
     pub fn builder() -> crate::types::builders::UpdatedCustomMetadataMapBuilder {
         crate::types::builders::UpdatedCustomMetadataMapBuilder::default()
@@ -32,6 +49,7 @@ impl UpdatedCustomMetadataMap {
 #[non_exhaustive]
 pub struct UpdatedCustomMetadataMapBuilder {
     pub(crate) optional_value: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) optional_value_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl UpdatedCustomMetadataMapBuilder {
     /// <p>The value to set for this field. Omit the wrapper to leave the field unchanged.</p>
@@ -48,10 +66,32 @@ impl UpdatedCustomMetadataMapBuilder {
     pub fn get_optional_value(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.optional_value
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `optional_value`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `optional_value` or [`set_optional_value`](Self::set_optional_value).
+    /// When it is set, the built value's `optional_value` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn optional_value_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.optional_value_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `optional_value`.
+    ///
+    /// Clearing it with `None` lets a value set with `optional_value` or [`set_optional_value`](Self::set_optional_value) take effect again.
+    pub fn set_optional_value_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.optional_value_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `optional_value`, if one was set.
+    pub fn get_optional_value_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.optional_value_v2
+    }
     /// Consumes the builder and constructs a [`UpdatedCustomMetadataMap`](crate::types::UpdatedCustomMetadataMap).
     pub fn build(self) -> crate::types::UpdatedCustomMetadataMap {
         crate::types::UpdatedCustomMetadataMap {
-            optional_value: self.optional_value,
+            optional_value: crate::document_v2_slot::public_value(self.optional_value_v2.as_ref(), self.optional_value),
+            optional_value_v2: crate::document_v2_slot::DocumentV2Slot(self.optional_value_v2),
         }
     }
 }

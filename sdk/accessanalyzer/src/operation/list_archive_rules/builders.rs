@@ -86,6 +86,7 @@ impl ListArchiveRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_archive_rules::ListArchiveRules::orchestrate(&runtime_plugins, input).await
     }
 

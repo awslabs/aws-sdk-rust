@@ -86,6 +86,7 @@ impl StopDiscoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_discovery::StopDiscovery::orchestrate(&runtime_plugins, input).await
     }
 

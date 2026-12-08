@@ -86,6 +86,7 @@ impl DeleteAppInstanceAdminFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_app_instance_admin::DeleteAppInstanceAdmin::orchestrate(&runtime_plugins, input).await
     }
 

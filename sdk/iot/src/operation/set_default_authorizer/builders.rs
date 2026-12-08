@@ -87,6 +87,7 @@ impl SetDefaultAuthorizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_default_authorizer::SetDefaultAuthorizer::orchestrate(&runtime_plugins, input).await
     }
 

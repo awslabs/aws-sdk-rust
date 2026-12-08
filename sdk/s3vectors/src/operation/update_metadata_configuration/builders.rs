@@ -94,6 +94,7 @@ impl UpdateMetadataConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_metadata_configuration::UpdateMetadataConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

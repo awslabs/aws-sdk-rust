@@ -87,6 +87,7 @@ impl AssociateDelegationSignerToDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_delegation_signer_to_domain::AssociateDelegationSignerToDomain::orchestrate(&runtime_plugins, input).await
     }
 

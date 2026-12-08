@@ -87,6 +87,7 @@ impl GetIdentityResolutionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_identity_resolution_job::GetIdentityResolutionJob::orchestrate(&runtime_plugins, input).await
     }
 

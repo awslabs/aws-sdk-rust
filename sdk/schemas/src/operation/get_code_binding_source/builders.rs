@@ -86,6 +86,7 @@ impl GetCodeBindingSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_code_binding_source::GetCodeBindingSource::orchestrate(&runtime_plugins, input).await
     }
 

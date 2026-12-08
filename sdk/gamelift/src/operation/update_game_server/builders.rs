@@ -99,6 +99,7 @@ impl UpdateGameServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_game_server::UpdateGameServer::orchestrate(&runtime_plugins, input).await
     }
 

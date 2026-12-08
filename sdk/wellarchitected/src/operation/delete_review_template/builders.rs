@@ -88,6 +88,7 @@ impl DeleteReviewTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_review_template::DeleteReviewTemplate::orchestrate(&runtime_plugins, input).await
     }
 

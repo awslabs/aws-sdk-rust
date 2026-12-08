@@ -86,6 +86,7 @@ impl RestoreFromSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_from_snapshot::RestoreFromSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

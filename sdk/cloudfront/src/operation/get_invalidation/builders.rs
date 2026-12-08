@@ -86,6 +86,7 @@ impl GetInvalidationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_invalidation::GetInvalidation::orchestrate(&runtime_plugins, input).await
     }
 

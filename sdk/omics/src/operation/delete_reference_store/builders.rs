@@ -87,6 +87,7 @@ impl DeleteReferenceStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_reference_store::DeleteReferenceStore::orchestrate(&runtime_plugins, input).await
     }
 

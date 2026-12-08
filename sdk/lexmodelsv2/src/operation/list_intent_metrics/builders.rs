@@ -100,6 +100,7 @@ impl ListIntentMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_intent_metrics::ListIntentMetrics::orchestrate(&runtime_plugins, input).await
     }
 

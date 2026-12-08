@@ -86,6 +86,7 @@ impl RegisterApplicationRevisionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_application_revision::RegisterApplicationRevision::orchestrate(&runtime_plugins, input).await
     }
 

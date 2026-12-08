@@ -86,6 +86,7 @@ impl PutTelemetryRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_telemetry_records::PutTelemetryRecords::orchestrate(&runtime_plugins, input).await
     }
 

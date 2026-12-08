@@ -87,6 +87,7 @@ impl AcquireRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::acquire_role::AcquireRole::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListConnectorDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_connector_definitions::ListConnectorDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

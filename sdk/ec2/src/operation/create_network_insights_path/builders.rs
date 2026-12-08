@@ -87,6 +87,7 @@ impl CreateNetworkInsightsPathFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_network_insights_path::CreateNetworkInsightsPath::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteAgentRuntimeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agent_runtime::DeleteAgentRuntime::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateAgentOrganizationalProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_agent_organizational_profile::CreateAgentOrganizationalProfile::orchestrate(&runtime_plugins, input).await
     }
 

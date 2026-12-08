@@ -86,6 +86,7 @@ impl DescribeMetricCollectionTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_metric_collection_types::DescribeMetricCollectionTypes::orchestrate(&runtime_plugins, input).await
     }
 

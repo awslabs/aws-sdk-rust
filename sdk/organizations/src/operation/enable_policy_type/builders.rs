@@ -89,6 +89,7 @@ impl EnablePolicyTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_policy_type::EnablePolicyType::orchestrate(&runtime_plugins, input).await
     }
 

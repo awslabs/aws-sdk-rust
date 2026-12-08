@@ -86,6 +86,7 @@ impl GetOdbNetworkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_odb_network::GetOdbNetwork::orchestrate(&runtime_plugins, input).await
     }
 

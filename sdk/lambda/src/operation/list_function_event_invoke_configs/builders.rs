@@ -87,6 +87,7 @@ impl ListFunctionEventInvokeConfigsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_function_event_invoke_configs::ListFunctionEventInvokeConfigs::orchestrate(&runtime_plugins, input).await
     }
 

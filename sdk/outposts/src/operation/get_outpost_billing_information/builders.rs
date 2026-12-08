@@ -86,6 +86,7 @@ impl GetOutpostBillingInformationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_outpost_billing_information::GetOutpostBillingInformation::orchestrate(&runtime_plugins, input).await
     }
 

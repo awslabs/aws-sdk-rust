@@ -88,6 +88,7 @@ impl MergeDeveloperIdentitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::merge_developer_identities::MergeDeveloperIdentities::orchestrate(&runtime_plugins, input).await
     }
 

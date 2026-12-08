@@ -101,6 +101,7 @@ impl GetDashboardEmbedUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dashboard_embed_url::GetDashboardEmbedUrl::orchestrate(&runtime_plugins, input).await
     }
 

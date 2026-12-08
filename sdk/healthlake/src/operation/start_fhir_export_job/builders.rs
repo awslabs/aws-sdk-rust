@@ -86,6 +86,7 @@ impl StartFHIRExportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_fhir_export_job::StartFHIRExportJob::orchestrate(&runtime_plugins, input).await
     }
 

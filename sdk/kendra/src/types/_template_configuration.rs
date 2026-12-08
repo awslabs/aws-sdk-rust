@@ -2,17 +2,41 @@
 
 /// <p>Provides a template for the configuration information to connect to your data source.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct TemplateConfiguration {
     /// <p>The template schema used for the data source, where templates schemas are supported.</p>
     /// <p>See <a href="https://docs.aws.amazon.com/kendra/latest/dg/ds-schemas.html">Data source template schemas</a>.</p>
     pub template: ::std::option::Option<::aws_smithy_types::Document>,
+    template_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl TemplateConfiguration {
     /// <p>The template schema used for the data source, where templates schemas are supported.</p>
     /// <p>See <a href="https://docs.aws.amazon.com/kendra/latest/dg/ds-schemas.html">Data source template schemas</a>.</p>
     pub fn template(&self) -> ::std::option::Option<&::aws_smithy_types::Document> {
         self.template.as_ref()
+    }
+}
+impl ::std::fmt::Debug for TemplateConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TemplateConfiguration");
+        formatter.field("template", &self.template);
+        formatter.finish()
+    }
+}
+impl TemplateConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`, unless `template` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `template` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `template` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `template`.
+    pub fn template_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.template_v2.0.as_ref(), self.template.as_ref())
     }
 }
 impl TemplateConfiguration {
@@ -23,10 +47,11 @@ impl TemplateConfiguration {
 }
 
 /// A builder for [`TemplateConfiguration`](crate::types::TemplateConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct TemplateConfigurationBuilder {
     pub(crate) template: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) template_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl TemplateConfigurationBuilder {
     /// <p>The template schema used for the data source, where templates schemas are supported.</p>
@@ -46,8 +71,39 @@ impl TemplateConfigurationBuilder {
     pub fn get_template(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.template
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `template` or [`set_template`](Self::set_template).
+    /// When it is set, the built value's `template` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn template_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.template_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`.
+    ///
+    /// Clearing it with `None` lets a value set with `template` or [`set_template`](Self::set_template) take effect again.
+    pub fn set_template_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.template_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`, if one was set.
+    pub fn get_template_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.template_v2
+    }
     /// Consumes the builder and constructs a [`TemplateConfiguration`](crate::types::TemplateConfiguration).
     pub fn build(self) -> crate::types::TemplateConfiguration {
-        crate::types::TemplateConfiguration { template: self.template }
+        crate::types::TemplateConfiguration {
+            template: crate::document_v2_slot::public_value(self.template_v2.as_ref(), self.template),
+            template_v2: crate::document_v2_slot::DocumentV2Slot(self.template_v2),
+        }
+    }
+}
+impl ::std::fmt::Debug for TemplateConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TemplateConfigurationBuilder");
+        formatter.field("template", &self.template);
+        formatter.finish()
     }
 }

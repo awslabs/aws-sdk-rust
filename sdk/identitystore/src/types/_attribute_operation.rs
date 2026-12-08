@@ -2,12 +2,13 @@
 
 /// <p>An operation that applies to the requested group. This operation might add, replace, or remove an attribute.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct AttributeOperation {
     /// <p>A string representation of the path to a given attribute or sub-attribute. Supports JMESPath.</p>
     pub attribute_path: ::std::string::String,
     /// <p>The value of the attribute. This is a <code>Document</code> type. This type is not supported by Java V1, Go V1, and older versions of the CLI.</p>
     pub attribute_value: ::std::option::Option<::aws_smithy_types::Document>,
+    attribute_value_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl AttributeOperation {
     /// <p>A string representation of the path to a given attribute or sub-attribute. Supports JMESPath.</p>
@@ -20,6 +21,30 @@ impl AttributeOperation {
         self.attribute_value.as_ref()
     }
 }
+impl ::std::fmt::Debug for AttributeOperation {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("AttributeOperation");
+        formatter.field("attribute_path", &self.attribute_path);
+        formatter.field("attribute_value", &self.attribute_value);
+        formatter.finish()
+    }
+}
+impl AttributeOperation {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attribute_value`, unless `attribute_value` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `attribute_value` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `attribute_value` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `attribute_value`.
+    pub fn attribute_value_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.attribute_value_v2.0.as_ref(), self.attribute_value.as_ref())
+    }
+}
 impl AttributeOperation {
     /// Creates a new builder-style object to manufacture [`AttributeOperation`](crate::types::AttributeOperation).
     pub fn builder() -> crate::types::builders::AttributeOperationBuilder {
@@ -28,11 +53,12 @@ impl AttributeOperation {
 }
 
 /// A builder for [`AttributeOperation`](crate::types::AttributeOperation).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct AttributeOperationBuilder {
     pub(crate) attribute_path: ::std::option::Option<::std::string::String>,
     pub(crate) attribute_value: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) attribute_value_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl AttributeOperationBuilder {
     /// <p>A string representation of the path to a given attribute or sub-attribute. Supports JMESPath.</p>
@@ -64,6 +90,27 @@ impl AttributeOperationBuilder {
     pub fn get_attribute_value(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.attribute_value
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attribute_value`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `attribute_value` or [`set_attribute_value`](Self::set_attribute_value).
+    /// When it is set, the built value's `attribute_value` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn attribute_value_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.attribute_value_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attribute_value`.
+    ///
+    /// Clearing it with `None` lets a value set with `attribute_value` or [`set_attribute_value`](Self::set_attribute_value) take effect again.
+    pub fn set_attribute_value_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.attribute_value_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attribute_value`, if one was set.
+    pub fn get_attribute_value_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.attribute_value_v2
+    }
     /// Consumes the builder and constructs a [`AttributeOperation`](crate::types::AttributeOperation).
     /// This method will fail if any of the following fields are not set:
     /// - [`attribute_path`](crate::types::builders::AttributeOperationBuilder::attribute_path)
@@ -75,7 +122,16 @@ impl AttributeOperationBuilder {
                     "attribute_path was not specified but it is required when building AttributeOperation",
                 )
             })?,
-            attribute_value: self.attribute_value,
+            attribute_value: crate::document_v2_slot::public_value(self.attribute_value_v2.as_ref(), self.attribute_value),
+            attribute_value_v2: crate::document_v2_slot::DocumentV2Slot(self.attribute_value_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for AttributeOperationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("AttributeOperationBuilder");
+        formatter.field("attribute_path", &self.attribute_path);
+        formatter.field("attribute_value", &self.attribute_value);
+        formatter.finish()
     }
 }

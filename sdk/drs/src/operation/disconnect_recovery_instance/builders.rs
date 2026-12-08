@@ -86,6 +86,7 @@ impl DisconnectRecoveryInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disconnect_recovery_instance::DisconnectRecoveryInstance::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdatePromptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_prompt::UpdatePrompt::orchestrate(&runtime_plugins, input).await
     }
 

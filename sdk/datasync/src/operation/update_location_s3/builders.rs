@@ -94,6 +94,7 @@ impl UpdateLocationS3FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_location_s3::UpdateLocationS3::orchestrate(&runtime_plugins, input).await
     }
 

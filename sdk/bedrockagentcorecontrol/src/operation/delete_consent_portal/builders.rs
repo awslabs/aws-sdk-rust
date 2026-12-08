@@ -86,6 +86,7 @@ impl DeleteConsentPortalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_consent_portal::DeleteConsentPortal::orchestrate(&runtime_plugins, input).await
     }
 

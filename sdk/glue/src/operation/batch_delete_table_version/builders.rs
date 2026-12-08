@@ -86,6 +86,7 @@ impl BatchDeleteTableVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_table_version::BatchDeleteTableVersion::orchestrate(&runtime_plugins, input).await
     }
 

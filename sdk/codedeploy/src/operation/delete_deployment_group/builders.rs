@@ -86,6 +86,7 @@ impl DeleteDeploymentGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_deployment_group::DeleteDeploymentGroup::orchestrate(&runtime_plugins, input).await
     }
 

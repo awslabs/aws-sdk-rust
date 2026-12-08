@@ -88,6 +88,7 @@ impl StopTextTranslationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_text_translation_job::StopTextTranslationJob::orchestrate(&runtime_plugins, input).await
     }
 

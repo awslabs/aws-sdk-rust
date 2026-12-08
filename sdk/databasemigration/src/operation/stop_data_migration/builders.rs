@@ -86,6 +86,7 @@ impl StopDataMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_data_migration::StopDataMigration::orchestrate(&runtime_plugins, input).await
     }
 

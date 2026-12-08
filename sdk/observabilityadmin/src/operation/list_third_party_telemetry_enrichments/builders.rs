@@ -86,6 +86,7 @@ impl ListThirdPartyTelemetryEnrichmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_third_party_telemetry_enrichments::ListThirdPartyTelemetryEnrichments::orchestrate(&runtime_plugins, input).await
     }
 

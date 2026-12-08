@@ -86,6 +86,7 @@ impl DeleteAgentOrganizationalReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agent_organizational_report::DeleteAgentOrganizationalReport::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl SendTaskSuccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_task_success::SendTaskSuccess::orchestrate(&runtime_plugins, input).await
     }
 

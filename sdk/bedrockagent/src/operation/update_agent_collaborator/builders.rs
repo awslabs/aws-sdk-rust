@@ -86,6 +86,7 @@ impl UpdateAgentCollaboratorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_collaborator::UpdateAgentCollaborator::orchestrate(&runtime_plugins, input).await
     }
 

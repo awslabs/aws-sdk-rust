@@ -86,6 +86,7 @@ impl GetAssociatedResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_associated_resource::GetAssociatedResource::orchestrate(&runtime_plugins, input).await
     }
 

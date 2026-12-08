@@ -86,6 +86,7 @@ impl ListGiMinorVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_gi_minor_versions::ListGiMinorVersions::orchestrate(&runtime_plugins, input).await
     }
 

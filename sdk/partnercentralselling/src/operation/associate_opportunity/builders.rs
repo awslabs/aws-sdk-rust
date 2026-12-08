@@ -103,6 +103,7 @@ impl AssociateOpportunityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_opportunity::AssociateOpportunity::orchestrate(&runtime_plugins, input).await
     }
 

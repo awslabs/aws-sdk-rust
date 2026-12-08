@@ -86,6 +86,7 @@ impl ListIngestionDestinationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ingestion_destinations::ListIngestionDestinations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpgradeAccountPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::upgrade_account_plan::UpgradeAccountPlan::orchestrate(&runtime_plugins, input).await
     }
 

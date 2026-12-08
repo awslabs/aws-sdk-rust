@@ -248,6 +248,27 @@ pub(crate) fn get_policy_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_resilience_score_output_output_correct_errors(
+    mut builder: crate::operation::get_resilience_score::builders::GetResilienceScoreOutputBuilder,
+) -> crate::operation::get_resilience_score::builders::GetResilienceScoreOutputBuilder {
+    if builder.service_arn.is_none() {
+        builder.service_arn = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn get_scoring_configuration_output_output_correct_errors(
+    mut builder: crate::operation::get_scoring_configuration::builders::GetScoringConfigurationOutputBuilder,
+) -> crate::operation::get_scoring_configuration::builders::GetScoringConfigurationOutputBuilder {
+    if builder.scoring_configuration.is_none() {
+        builder.scoring_configuration = {
+            let builder = crate::types::builders::ScoringConfigurationBuilder::default();
+            crate::serde_util::scoring_configuration_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn get_service_output_output_correct_errors(
     mut builder: crate::operation::get_service::builders::GetServiceOutputBuilder,
 ) -> crate::operation::get_service::builders::GetServiceOutputBuilder {
@@ -443,6 +464,15 @@ pub(crate) fn list_service_functions_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_service_score_events_output_output_correct_errors(
+    mut builder: crate::operation::list_service_score_events::builders::ListServiceScoreEventsOutputBuilder,
+) -> crate::operation::list_service_score_events::builders::ListServiceScoreEventsOutputBuilder {
+    if builder.events.is_none() {
+        builder.events = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_services_output_output_correct_errors(
     mut builder: crate::operation::list_services::builders::ListServicesOutputBuilder,
 ) -> crate::operation::list_services::builders::ListServicesOutputBuilder {
@@ -547,6 +577,18 @@ pub(crate) fn list_user_journeys_output_output_correct_errors(
 ) -> crate::operation::list_user_journeys::builders::ListUserJourneysOutputBuilder {
     if builder.user_journey_summaries.is_none() {
         builder.user_journey_summaries = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn put_scoring_configuration_output_output_correct_errors(
+    mut builder: crate::operation::put_scoring_configuration::builders::PutScoringConfigurationOutputBuilder,
+) -> crate::operation::put_scoring_configuration::builders::PutScoringConfigurationOutputBuilder {
+    if builder.scoring_configuration.is_none() {
+        builder.scoring_configuration = {
+            let builder = crate::types::builders::ScoringConfigurationBuilder::default();
+            crate::serde_util::scoring_configuration_correct_errors(builder).build().ok()
+        }
     }
     builder
 }
@@ -806,6 +848,15 @@ pub(crate) fn user_journey_correct_errors(mut builder: crate::types::builders::U
     builder
 }
 
+pub(crate) fn scoring_configuration_correct_errors(
+    mut builder: crate::types::builders::ScoringConfigurationBuilder,
+) -> crate::types::builders::ScoringConfigurationBuilder {
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::EnablementStatus>().ok()
+    }
+    builder
+}
+
 pub(crate) fn test_run_correct_errors(mut builder: crate::types::builders::TestRunBuilder) -> crate::types::builders::TestRunBuilder {
     if builder.test_run_id.is_none() {
         builder.test_run_id = Some(Default::default())
@@ -831,714 +882,6 @@ pub(crate) fn test_template_correct_errors(mut builder: crate::types::builders::
     }
     if builder.name.is_none() {
         builder.name = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn assessment_summary_correct_errors(
-    mut builder: crate::types::builders::AssessmentSummaryBuilder,
-) -> crate::types::builders::AssessmentSummaryBuilder {
-    if builder.assessment_id.is_none() {
-        builder.assessment_id = Some(Default::default())
-    }
-    if builder.service_arn.is_none() {
-        builder.service_arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn dependency_discovery_config_correct_errors(
-    mut builder: crate::types::builders::DependencyDiscoveryConfigBuilder,
-) -> crate::types::builders::DependencyDiscoveryConfigBuilder {
-    if builder.status.is_none() {
-        builder.status = "no value was set".parse::<crate::types::DependencyDiscoveryStatus>().ok()
-    }
-    builder
-}
-
-pub(crate) fn dependency_insight_correct_errors(
-    mut builder: crate::types::builders::DependencyInsightBuilder,
-) -> crate::types::builders::DependencyInsightBuilder {
-    if builder.category.is_none() {
-        builder.category = "no value was set".parse::<crate::types::InsightsCategory>().ok()
-    }
-    if builder.description.is_none() {
-        builder.description = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn dependency_summary_correct_errors(
-    mut builder: crate::types::builders::DependencySummaryBuilder,
-) -> crate::types::builders::DependencySummaryBuilder {
-    if builder.dependency_id.is_none() {
-        builder.dependency_id = Some(Default::default())
-    }
-    if builder.service_arn.is_none() {
-        builder.service_arn = Some(Default::default())
-    }
-    if builder.dependency_name.is_none() {
-        builder.dependency_name = Some(Default::default())
-    }
-    if builder.dns_name.is_none() {
-        builder.dns_name = Some(Default::default())
-    }
-    if builder.location.is_none() {
-        builder.location = Some(Default::default())
-    }
-    if builder.last_detected_time.is_none() {
-        builder.last_detected_time = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.source_regions.is_none() {
-        builder.source_regions = Some(Default::default())
-    }
-    if builder.query_range.is_none() {
-        builder.query_range = {
-            let builder = crate::types::builders::QueryRangeBuilder::default();
-            crate::serde_util::query_range_correct_errors(builder).build().ok()
-        }
-    }
-    if builder.criticality.is_none() {
-        builder.criticality = "no value was set".parse::<crate::types::DependencyCriticality>().ok()
-    }
-    builder
-}
-
-pub(crate) fn input_source_summary_correct_errors(
-    mut builder: crate::types::builders::InputSourceSummaryBuilder,
-) -> crate::types::builders::InputSourceSummaryBuilder {
-    if builder.input_source_id.is_none() {
-        builder.input_source_id = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn permission_model_correct_errors(
-    mut builder: crate::types::builders::PermissionModelBuilder,
-) -> crate::types::builders::PermissionModelBuilder {
-    if builder.invoker_role_name.is_none() {
-        builder.invoker_role_name = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn policy_event_correct_errors(mut builder: crate::types::builders::PolicyEventBuilder) -> crate::types::builders::PolicyEventBuilder {
-    if builder.event_id.is_none() {
-        builder.event_id = Some(Default::default())
-    }
-    if builder.timestamp.is_none() {
-        builder.timestamp = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.event_type.is_none() {
-        builder.event_type = "no value was set".parse::<crate::types::PolicyEventType>().ok()
-    }
-    if builder.policy_arn.is_none() {
-        builder.policy_arn = Some(Default::default())
-    }
-    if builder.actor.is_none() {
-        builder.actor = {
-            let builder = crate::types::builders::EventActorBuilder::default();
-            crate::serde_util::event_actor_correct_errors(builder).build().ok()
-        }
-    }
-    if builder.event_details.is_none() {
-        builder.event_details = {
-            let builder = crate::types::builders::PolicyEventDetailsBuilder::default();
-            crate::serde_util::policy_event_details_correct_errors(builder).build().ok()
-        }
-    }
-    builder
-}
-
-pub(crate) fn policy_summary_correct_errors(
-    mut builder: crate::types::builders::PolicySummaryBuilder,
-) -> crate::types::builders::PolicySummaryBuilder {
-    if builder.policy_arn.is_none() {
-        builder.policy_arn = Some(Default::default())
-    }
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn resolved_target_resource_correct_errors(
-    mut builder: crate::types::builders::ResolvedTargetResourceBuilder,
-) -> crate::types::builders::ResolvedTargetResourceBuilder {
-    if builder.resource_type.is_none() {
-        builder.resource_type = Some(Default::default())
-    }
-    if builder.target_name.is_none() {
-        builder.target_name = Some(Default::default())
-    }
-    if builder.target_information.is_none() {
-        builder.target_information = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn service_event_correct_errors(mut builder: crate::types::builders::ServiceEventBuilder) -> crate::types::builders::ServiceEventBuilder {
-    if builder.event_id.is_none() {
-        builder.event_id = Some(Default::default())
-    }
-    if builder.timestamp.is_none() {
-        builder.timestamp = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.event_type.is_none() {
-        builder.event_type = "no value was set".parse::<crate::types::ServiceEventType>().ok()
-    }
-    if builder.service_arn.is_none() {
-        builder.service_arn = Some(Default::default())
-    }
-    if builder.actor.is_none() {
-        builder.actor = {
-            let builder = crate::types::builders::EventActorBuilder::default();
-            crate::serde_util::event_actor_correct_errors(builder).build().ok()
-        }
-    }
-    if builder.event_details.is_none() {
-        builder.event_details = {
-            let builder = crate::types::builders::ServiceEventDetailsBuilder::default();
-            crate::serde_util::service_event_details_correct_errors(builder).build().ok()
-        }
-    }
-    builder
-}
-
-pub(crate) fn service_report_configuration_correct_errors(
-    mut builder: crate::types::builders::ServiceReportConfigurationBuilder,
-) -> crate::types::builders::ServiceReportConfigurationBuilder {
-    if builder.report_outputs.is_none() {
-        builder.report_outputs = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn service_resource_correct_errors(
-    mut builder: crate::types::builders::ServiceResourceBuilder,
-) -> crate::types::builders::ServiceResourceBuilder {
-    if builder.resource_identifier.is_none() {
-        builder.resource_identifier = Some(Default::default())
-    }
-    if builder.resource.is_none() {
-        builder.resource = {
-            let builder = crate::types::builders::ResourceBuilder::default();
-            crate::serde_util::resource_correct_errors(builder).build().ok()
-        }
-    }
-    builder
-}
-
-pub(crate) fn service_summary_correct_errors(
-    mut builder: crate::types::builders::ServiceSummaryBuilder,
-) -> crate::types::builders::ServiceSummaryBuilder {
-    if builder.service_arn.is_none() {
-        builder.service_arn = Some(Default::default())
-    }
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn service_topology_edge_summary_correct_errors(
-    mut builder: crate::types::builders::ServiceTopologyEdgeSummaryBuilder,
-) -> crate::types::builders::ServiceTopologyEdgeSummaryBuilder {
-    if builder.source_resource_identifier.is_none() {
-        builder.source_resource_identifier = Some(Default::default())
-    }
-    if builder.destination_resource_identifier.is_none() {
-        builder.destination_resource_identifier = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn system_event_correct_errors(mut builder: crate::types::builders::SystemEventBuilder) -> crate::types::builders::SystemEventBuilder {
-    if builder.event_id.is_none() {
-        builder.event_id = Some(Default::default())
-    }
-    if builder.timestamp.is_none() {
-        builder.timestamp = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.event_type.is_none() {
-        builder.event_type = "no value was set".parse::<crate::types::SystemEventType>().ok()
-    }
-    if builder.system_arn.is_none() {
-        builder.system_arn = Some(Default::default())
-    }
-    if builder.actor.is_none() {
-        builder.actor = {
-            let builder = crate::types::builders::EventActorBuilder::default();
-            crate::serde_util::event_actor_correct_errors(builder).build().ok()
-        }
-    }
-    if builder.event_details.is_none() {
-        builder.event_details = {
-            let builder = crate::types::builders::SystemEventDetailsBuilder::default();
-            crate::serde_util::system_event_details_correct_errors(builder).build().ok()
-        }
-    }
-    builder
-}
-
-pub(crate) fn system_summary_correct_errors(
-    mut builder: crate::types::builders::SystemSummaryBuilder,
-) -> crate::types::builders::SystemSummaryBuilder {
-    if builder.system_id.is_none() {
-        builder.system_id = Some(Default::default())
-    }
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_run_dependency_summary_correct_errors(
-    mut builder: crate::types::builders::TestRunDependencySummaryBuilder,
-) -> crate::types::builders::TestRunDependencySummaryBuilder {
-    if builder.dependency_name.is_none() {
-        builder.dependency_name = Some(Default::default())
-    }
-    if builder.dns_name.is_none() {
-        builder.dns_name = Some(Default::default())
-    }
-    if builder.criticality.is_none() {
-        builder.criticality = "no value was set".parse::<crate::types::DependencyCriticality>().ok()
-    }
-    if builder.source.is_none() {
-        builder.source = "no value was set".parse::<crate::types::TestRunDependencySource>().ok()
-    }
-    builder
-}
-
-pub(crate) fn test_run_event_correct_errors(mut builder: crate::types::builders::TestRunEventBuilder) -> crate::types::builders::TestRunEventBuilder {
-    if builder.event_id.is_none() {
-        builder.event_id = Some(Default::default())
-    }
-    if builder.event_type.is_none() {
-        builder.event_type = Some(Default::default())
-    }
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
-    }
-    if builder.timestamp.is_none() {
-        builder.timestamp = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    builder
-}
-
-pub(crate) fn test_run_report_configuration_correct_errors(
-    mut builder: crate::types::builders::TestRunReportConfigurationBuilder,
-) -> crate::types::builders::TestRunReportConfigurationBuilder {
-    if builder.report_output.is_none() {
-        builder.report_output = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_run_source_event_correct_errors(
-    mut builder: crate::types::builders::TestRunSourceEventBuilder,
-) -> crate::types::builders::TestRunSourceEventBuilder {
-    if builder.timestamp.is_none() {
-        builder.timestamp = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.source_arn.is_none() {
-        builder.source_arn = Some(Default::default())
-    }
-    if builder.event_type.is_none() {
-        builder.event_type = "no value was set".parse::<crate::types::TestRunSourceEventType>().ok()
-    }
-    if builder.detail.is_none() {
-        builder.detail = Some(crate::types::TestRunSourceEventDetail::Unknown)
-    }
-    builder
-}
-
-pub(crate) fn test_run_summary_correct_errors(
-    mut builder: crate::types::builders::TestRunSummaryBuilder,
-) -> crate::types::builders::TestRunSummaryBuilder {
-    if builder.test_run_id.is_none() {
-        builder.test_run_id = Some(Default::default())
-    }
-    if builder.status.is_none() {
-        builder.status = "no value was set".parse::<crate::types::TestRunStatus>().ok()
-    }
-    if builder.started_at.is_none() {
-        builder.started_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.test_template_arn.is_none() {
-        builder.test_template_arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_summary_correct_errors(mut builder: crate::types::builders::TestSummaryBuilder) -> crate::types::builders::TestSummaryBuilder {
-    if builder.test_id.is_none() {
-        builder.test_id = Some(Default::default())
-    }
-    if builder.test_template_arn.is_none() {
-        builder.test_template_arn = Some(Default::default())
-    }
-    if builder.service_arn.is_none() {
-        builder.service_arn = Some(Default::default())
-    }
-    if builder.total_test_runs.is_none() {
-        builder.total_test_runs = Some(Default::default())
-    }
-    if builder.successful_test_runs.is_none() {
-        builder.successful_test_runs = Some(Default::default())
-    }
-    if builder.creation_time.is_none() {
-        builder.creation_time = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    builder
-}
-
-pub(crate) fn test_template_summary_correct_errors(
-    mut builder: crate::types::builders::TestTemplateSummaryBuilder,
-) -> crate::types::builders::TestTemplateSummaryBuilder {
-    if builder.test_template_arn.is_none() {
-        builder.test_template_arn = Some(Default::default())
-    }
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    if builder.description.is_none() {
-        builder.description = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn user_journey_summary_correct_errors(
-    mut builder: crate::types::builders::UserJourneySummaryBuilder,
-) -> crate::types::builders::UserJourneySummaryBuilder {
-    if builder.user_journey_id.is_none() {
-        builder.user_journey_id = Some(Default::default())
-    }
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn validation_exception_field_correct_errors(
-    mut builder: crate::types::builders::ValidationExceptionFieldBuilder,
-) -> crate::types::builders::ValidationExceptionFieldBuilder {
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn associated_system_correct_errors(
-    mut builder: crate::types::builders::AssociatedSystemBuilder,
-) -> crate::types::builders::AssociatedSystemBuilder {
-    if builder.system_arn.is_none() {
-        builder.system_arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn eks_source_correct_errors(mut builder: crate::types::builders::EksSourceBuilder) -> crate::types::builders::EksSourceBuilder {
-    if builder.cluster_arn.is_none() {
-        builder.cluster_arn = Some(Default::default())
-    }
-    if builder.namespaces.is_none() {
-        builder.namespaces = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn event_actor_correct_errors(mut builder: crate::types::builders::EventActorBuilder) -> crate::types::builders::EventActorBuilder {
-    if builder.r#type.is_none() {
-        builder.r#type = "no value was set".parse::<crate::types::ActorType>().ok()
-    }
-    if builder.principal_id.is_none() {
-        builder.principal_id = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn experiment_details_correct_errors(
-    mut builder: crate::types::builders::ExperimentDetailsBuilder,
-) -> crate::types::builders::ExperimentDetailsBuilder {
-    if builder.experiment_arn.is_none() {
-        builder.experiment_arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn failed_report_output_correct_errors(
-    mut builder: crate::types::builders::FailedReportOutputBuilder,
-) -> crate::types::builders::FailedReportOutputBuilder {
-    if builder.error_code.is_none() {
-        builder.error_code = "no value was set".parse::<crate::types::ReportGenerationErrorCode>().ok()
-    }
-    builder
-}
-
-pub(crate) fn input_source_correct_errors(mut builder: crate::types::builders::InputSourceBuilder) -> crate::types::builders::InputSourceBuilder {
-    if builder.identifier.is_none() {
-        builder.identifier = Some(Default::default())
-    }
-    if builder.r#type.is_none() {
-        builder.r#type = "no value was set".parse::<crate::types::InputSourceType>().ok()
-    }
-    builder
-}
-
-pub(crate) fn observability_alarm_summary_correct_errors(
-    mut builder: crate::types::builders::ObservabilityAlarmSummaryBuilder,
-) -> crate::types::builders::ObservabilityAlarmSummaryBuilder {
-    if builder.alarm_arn.is_none() {
-        builder.alarm_arn = Some(Default::default())
-    }
-    if builder.alarm_name.is_none() {
-        builder.alarm_name = Some(Default::default())
-    }
-    if builder.region.is_none() {
-        builder.region = Some(Default::default())
-    }
-    if builder.account_id.is_none() {
-        builder.account_id = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn policy_event_details_correct_errors(
-    mut builder: crate::types::builders::PolicyEventDetailsBuilder,
-) -> crate::types::builders::PolicyEventDetailsBuilder {
-    if builder.title.is_none() {
-        builder.title = Some(Default::default())
-    }
-    if builder.description.is_none() {
-        builder.description = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn query_range_correct_errors(mut builder: crate::types::builders::QueryRangeBuilder) -> crate::types::builders::QueryRangeBuilder {
-    if builder.start_time.is_none() {
-        builder.start_time = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.end_time.is_none() {
-        builder.end_time = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.granularity.is_none() {
-        builder.granularity = "no value was set".parse::<crate::types::QueryGranularity>().ok()
-    }
-    if builder.data_points.is_none() {
-        builder.data_points = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn resource_correct_errors(mut builder: crate::types::builders::ResourceBuilder) -> crate::types::builders::ResourceBuilder {
-    if builder.identifier.is_none() {
-        builder.identifier = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn s3_report_output_correct_errors(
-    mut builder: crate::types::builders::S3ReportOutputBuilder,
-) -> crate::types::builders::S3ReportOutputBuilder {
-    if builder.s3_object_key.is_none() {
-        builder.s3_object_key = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn service_event_details_correct_errors(
-    mut builder: crate::types::builders::ServiceEventDetailsBuilder,
-) -> crate::types::builders::ServiceEventDetailsBuilder {
-    if builder.title.is_none() {
-        builder.title = Some(Default::default())
-    }
-    if builder.description.is_none() {
-        builder.description = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn stop_condition_correct_errors(
-    mut builder: crate::types::builders::StopConditionBuilder,
-) -> crate::types::builders::StopConditionBuilder {
-    if builder.source.is_none() {
-        builder.source = "no value was set".parse::<crate::types::StopConditionSource>().ok()
-    }
-    if builder.value.is_none() {
-        builder.value = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn success_criteria_alarm_summary_correct_errors(
-    mut builder: crate::types::builders::SuccessCriteriaAlarmSummaryBuilder,
-) -> crate::types::builders::SuccessCriteriaAlarmSummaryBuilder {
-    if builder.alarm_arn.is_none() {
-        builder.alarm_arn = Some(Default::default())
-    }
-    if builder.alarm_name.is_none() {
-        builder.alarm_name = Some(Default::default())
-    }
-    if builder.region.is_none() {
-        builder.region = Some(Default::default())
-    }
-    if builder.account_id.is_none() {
-        builder.account_id = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn system_event_details_correct_errors(
-    mut builder: crate::types::builders::SystemEventDetailsBuilder,
-) -> crate::types::builders::SystemEventDetailsBuilder {
-    if builder.title.is_none() {
-        builder.title = Some(Default::default())
-    }
-    if builder.description.is_none() {
-        builder.description = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_action_correct_errors(mut builder: crate::types::builders::TestActionBuilder) -> crate::types::builders::TestActionBuilder {
-    if builder.action_id.is_none() {
-        builder.action_id = Some(Default::default())
-    }
-    if builder.resource_type.is_none() {
-        builder.resource_type = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_run_observability_alarm_summary_correct_errors(
-    mut builder: crate::types::builders::TestRunObservabilityAlarmSummaryBuilder,
-) -> crate::types::builders::TestRunObservabilityAlarmSummaryBuilder {
-    if builder.alarm_arn.is_none() {
-        builder.alarm_arn = Some(Default::default())
-    }
-    if builder.alarm_name.is_none() {
-        builder.alarm_name = Some(Default::default())
-    }
-    if builder.region.is_none() {
-        builder.region = Some(Default::default())
-    }
-    if builder.account_id.is_none() {
-        builder.account_id = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_run_success_criteria_alarm_summary_correct_errors(
-    mut builder: crate::types::builders::TestRunSuccessCriteriaAlarmSummaryBuilder,
-) -> crate::types::builders::TestRunSuccessCriteriaAlarmSummaryBuilder {
-    if builder.alarm_arn.is_none() {
-        builder.alarm_arn = Some(Default::default())
-    }
-    if builder.alarm_name.is_none() {
-        builder.alarm_name = Some(Default::default())
-    }
-    if builder.region.is_none() {
-        builder.region = Some(Default::default())
-    }
-    if builder.account_id.is_none() {
-        builder.account_id = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_template_parameter_correct_errors(
-    mut builder: crate::types::builders::TestTemplateParameterBuilder,
-) -> crate::types::builders::TestTemplateParameterBuilder {
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    if builder.r#type.is_none() {
-        builder.r#type = "no value was set".parse::<crate::types::ParameterType>().ok()
-    }
-    if builder.required.is_none() {
-        builder.required = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn alarm_state_change_detail_correct_errors(
-    mut builder: crate::types::builders::AlarmStateChangeDetailBuilder,
-) -> crate::types::builders::AlarmStateChangeDetailBuilder {
-    if builder.state.is_none() {
-        builder.state = "no value was set".parse::<crate::types::AlarmState>().ok()
-    }
-    builder
-}
-
-pub(crate) fn cross_account_role_correct_errors(
-    mut builder: crate::types::builders::CrossAccountRoleBuilder,
-) -> crate::types::builders::CrossAccountRoleBuilder {
-    if builder.cross_account_role_arn.is_none() {
-        builder.cross_account_role_arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn resource_tag_correct_errors(mut builder: crate::types::builders::ResourceTagBuilder) -> crate::types::builders::ResourceTagBuilder {
-    if builder.key.is_none() {
-        builder.key = Some(Default::default())
-    }
-    if builder.values.is_none() {
-        builder.values = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_run_source_event_error_correct_errors(
-    mut builder: crate::types::builders::TestRunSourceEventErrorBuilder,
-) -> crate::types::builders::TestRunSourceEventErrorBuilder {
-    if builder.error_code.is_none() {
-        builder.error_code = "no value was set".parse::<crate::types::TestRunSourceEventErrorCode>().ok()
-    }
-    if builder.error_message.is_none() {
-        builder.error_message = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn query_data_point_correct_errors(
-    mut builder: crate::types::builders::QueryDataPointBuilder,
-) -> crate::types::builders::QueryDataPointBuilder {
-    if builder.timestamp.is_none() {
-        builder.timestamp = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.query_count.is_none() {
-        builder.query_count = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn s3_report_output_configuration_correct_errors(
-    mut builder: crate::types::builders::S3ReportOutputConfigurationBuilder,
-) -> crate::types::builders::S3ReportOutputConfigurationBuilder {
-    if builder.bucket_path.is_none() {
-        builder.bucket_path = Some(Default::default())
-    }
-    if builder.bucket_owner.is_none() {
-        builder.bucket_owner = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn eks_label_selector_requirement_correct_errors(
-    mut builder: crate::types::builders::EksLabelSelectorRequirementBuilder,
-) -> crate::types::builders::EksLabelSelectorRequirementBuilder {
-    if builder.key.is_none() {
-        builder.key = Some(Default::default())
-    }
-    if builder.operator.is_none() {
-        builder.operator = "no value was set".parse::<crate::types::EksLabelSelectorOperator>().ok()
     }
     builder
 }

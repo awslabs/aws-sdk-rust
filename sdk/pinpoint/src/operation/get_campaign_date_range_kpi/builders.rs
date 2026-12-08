@@ -86,6 +86,7 @@ impl GetCampaignDateRangeKpiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_campaign_date_range_kpi::GetCampaignDateRangeKpi::orchestrate(&runtime_plugins, input).await
     }
 

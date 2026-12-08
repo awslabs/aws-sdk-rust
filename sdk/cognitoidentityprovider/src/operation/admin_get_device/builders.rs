@@ -95,6 +95,7 @@ impl AdminGetDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_get_device::AdminGetDevice::orchestrate(&runtime_plugins, input).await
     }
 

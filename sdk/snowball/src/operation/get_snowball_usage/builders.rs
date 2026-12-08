@@ -87,6 +87,7 @@ impl GetSnowballUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_snowball_usage::GetSnowballUsage::orchestrate(&runtime_plugins, input).await
     }
 

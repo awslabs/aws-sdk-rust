@@ -86,6 +86,7 @@ impl ConfigureTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::configure_tags::ConfigureTags::orchestrate(&runtime_plugins, input).await
     }
 

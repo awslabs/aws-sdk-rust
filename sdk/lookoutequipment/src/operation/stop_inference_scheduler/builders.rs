@@ -90,6 +90,7 @@ impl StopInferenceSchedulerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_inference_scheduler::StopInferenceScheduler::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl BatchDisableStandardsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_disable_standards::BatchDisableStandards::orchestrate(&runtime_plugins, input).await
     }
 

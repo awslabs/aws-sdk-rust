@@ -86,6 +86,7 @@ impl UpdateApplicationResourceLifecycleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_application_resource_lifecycle::UpdateApplicationResourceLifecycle::orchestrate(&runtime_plugins, input).await
     }
 

@@ -222,9 +222,11 @@ impl Sign for BearerAuthSigner {
             .ok_or("HTTP bearer auth requires a `Token` identity")?;
         request.headers_mut().insert(
             http_1x::header::AUTHORIZATION,
-            http_1x::HeaderValue::from_str(&format!("Bearer {}", token.token())).map_err(|_| {
-                "Bearer token contains characters that can't be included in a HTTP header"
-            })?,
+            // Not `HeaderValue::from_str`, which rejects non-ASCII characters since `http` 1.6.0.
+            http_1x::HeaderValue::from_bytes(format!("Bearer {}", token.token()).as_bytes())
+                .map_err(|_| {
+                    "Bearer token contains characters that can't be included in a HTTP header"
+                })?,
         );
         Ok(())
     }
@@ -403,6 +405,38 @@ mod tests {
             "Bearer some-token",
             request.headers().get("Authorization").unwrap()
         );
+    }
+
+    #[test]
+    fn test_bearer_auth_non_ascii_token() {
+        let signer = BearerAuthSigner;
+
+        let config_bag = ConfigBag::base();
+        let runtime_components = RuntimeComponentsBuilder::for_tests().build().unwrap();
+        let sign = |token: &'static str| {
+            let identity = Identity::new(Token::new(token, None), None);
+            let mut request: HttpRequest = http_1x::Request::builder()
+                .body(SdkBody::empty())
+                .unwrap()
+                .try_into()
+                .unwrap();
+            signer
+                .sign_http_request(
+                    &mut request,
+                    &identity,
+                    AuthSchemeEndpointConfig::empty(),
+                    &runtime_components,
+                    &config_bag,
+                )
+                .map(|_| request)
+        };
+
+        let request = sign("tökén").expect("success");
+        assert_eq!(
+            "Bearer tökén",
+            request.headers().get("Authorization").unwrap()
+        );
+        sign("a\nb").expect_err("control characters are still rejected");
     }
 
     #[test]

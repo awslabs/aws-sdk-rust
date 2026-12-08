@@ -88,6 +88,7 @@ impl DeleteEntityTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_entity_type::DeleteEntityType::orchestrate(&runtime_plugins, input).await
     }
 

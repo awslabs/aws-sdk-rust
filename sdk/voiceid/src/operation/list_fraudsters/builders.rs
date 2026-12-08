@@ -86,6 +86,7 @@ impl ListFraudstersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fraudsters::ListFraudsters::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl SendDataToMulticastGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_data_to_multicast_group::SendDataToMulticastGroup::orchestrate(&runtime_plugins, input).await
     }
 

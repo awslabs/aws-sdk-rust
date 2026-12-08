@@ -86,6 +86,7 @@ impl GetCoverageStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_coverage_statistics::GetCoverageStatistics::orchestrate(&runtime_plugins, input).await
     }
 

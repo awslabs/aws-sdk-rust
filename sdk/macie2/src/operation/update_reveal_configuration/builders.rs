@@ -86,6 +86,7 @@ impl UpdateRevealConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_reveal_configuration::UpdateRevealConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteQueueFleetAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_queue_fleet_association::DeleteQueueFleetAssociation::orchestrate(&runtime_plugins, input).await
     }
 

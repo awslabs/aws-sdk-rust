@@ -106,6 +106,7 @@ impl UpdateContainerGroupDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_container_group_definition::UpdateContainerGroupDefinition::orchestrate(&runtime_plugins, input).await
     }
 

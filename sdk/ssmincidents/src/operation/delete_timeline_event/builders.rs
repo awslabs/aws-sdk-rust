@@ -86,6 +86,7 @@ impl DeleteTimelineEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_timeline_event::DeleteTimelineEvent::orchestrate(&runtime_plugins, input).await
     }
 

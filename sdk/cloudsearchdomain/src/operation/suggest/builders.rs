@@ -82,6 +82,7 @@ impl SuggestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::suggest::Suggest::orchestrate(&runtime_plugins, input).await
     }
 

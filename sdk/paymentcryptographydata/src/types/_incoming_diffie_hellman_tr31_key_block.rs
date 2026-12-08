@@ -229,39 +229,47 @@ impl IncomingDiffieHellmanTr31KeyBlockBuilder {
     pub fn build(self) -> ::std::result::Result<crate::types::IncomingDiffieHellmanTr31KeyBlock, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::IncomingDiffieHellmanTr31KeyBlock {
-                private_key_identifier: self.private_key_identifier
+                private_key_identifier:
+                    self.private_key_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("private_key_identifier", "private_key_identifier was not specified but it is required when building IncomingDiffieHellmanTr31KeyBlock")
                     )?
                 ,
-                certificate_authority_public_key_identifier: self.certificate_authority_public_key_identifier
+                certificate_authority_public_key_identifier:
+                    self.certificate_authority_public_key_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("certificate_authority_public_key_identifier", "certificate_authority_public_key_identifier was not specified but it is required when building IncomingDiffieHellmanTr31KeyBlock")
                     )?
                 ,
-                public_key_certificate: self.public_key_certificate
+                public_key_certificate:
+                    self.public_key_certificate
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("public_key_certificate", "public_key_certificate was not specified but it is required when building IncomingDiffieHellmanTr31KeyBlock")
                     )?
                 ,
-                derive_key_algorithm: self.derive_key_algorithm
+                derive_key_algorithm:
+                    self.derive_key_algorithm
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("derive_key_algorithm", "derive_key_algorithm was not specified but it is required when building IncomingDiffieHellmanTr31KeyBlock")
                     )?
                 ,
-                key_derivation_function: self.key_derivation_function
+                key_derivation_function:
+                    self.key_derivation_function
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("key_derivation_function", "key_derivation_function was not specified but it is required when building IncomingDiffieHellmanTr31KeyBlock")
                     )?
                 ,
-                key_derivation_hash_algorithm: self.key_derivation_hash_algorithm
+                key_derivation_hash_algorithm:
+                    self.key_derivation_hash_algorithm
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("key_derivation_hash_algorithm", "key_derivation_hash_algorithm was not specified but it is required when building IncomingDiffieHellmanTr31KeyBlock")
                     )?
                 ,
-                derivation_data: self.derivation_data
+                derivation_data:
+                    self.derivation_data
                 ,
-                wrapped_key_block: self.wrapped_key_block
+                wrapped_key_block:
+                    self.wrapped_key_block
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("wrapped_key_block", "wrapped_key_block was not specified but it is required when building IncomingDiffieHellmanTr31KeyBlock")
                     )?

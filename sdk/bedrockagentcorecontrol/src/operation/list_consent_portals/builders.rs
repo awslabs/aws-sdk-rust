@@ -86,6 +86,7 @@ impl ListConsentPortalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_consent_portals::ListConsentPortals::orchestrate(&runtime_plugins, input).await
     }
 

@@ -101,6 +101,7 @@ impl UpdateProbeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_probe::UpdateProbe::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListAnomaliesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_anomalies::ListAnomalies::orchestrate(&runtime_plugins, input).await
     }
 

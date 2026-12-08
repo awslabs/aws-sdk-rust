@@ -80,6 +80,7 @@ impl UntagUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::untag_user::UntagUser::orchestrate(&runtime_plugins, input).await
     }
 

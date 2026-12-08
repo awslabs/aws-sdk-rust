@@ -37,7 +37,7 @@
 //! #   }
 //! # }
 //! # async fn docs() {
-//! let config = aws_config::load_defaults(BehaviorVersion::v2023_11_09()).await;
+//! let config = aws_config::load_defaults(BehaviorVersion::latest()).await;
 //! let client = aws_sdk_dynamodb::Client::new(&config);
 //! # }
 //! ```
@@ -119,6 +119,8 @@ pub mod identity {
 #[allow(dead_code)]
 const PKG_VERSION: &str = env!("CARGO_PKG_VERSION");
 
+#[cfg(any(feature = "sso", feature = "credentials-login"))]
+mod cache_file_permissions;
 mod http_credential_provider;
 mod json_credentials;
 #[cfg(test)]
@@ -197,7 +199,7 @@ pub async fn load_from_env() -> SdkConfig {
 /// ```no_run
 /// # async fn create_config() {
 /// use aws_config::BehaviorVersion;
-/// let config = aws_config::defaults(BehaviorVersion::v2023_11_09())
+/// let config = aws_config::defaults(BehaviorVersion::latest())
 ///     .region("us-east-1")
 ///     .load()
 ///     .await;
@@ -1151,7 +1153,9 @@ mod loader {
         use aws_credential_types::provider::ProvideCredentials;
         use aws_smithy_async::rt::sleep::TokioSleep;
         use aws_smithy_async::test_util::tick_advance_sleep::tick_advance_time_and_sleep;
-        use aws_smithy_http_client::test_util::{infallible_client_fn, NeverClient};
+        use aws_smithy_http_client::test_util::{
+            capture_request, infallible_client_fn, NeverClient,
+        };
         use aws_smithy_runtime::test_util::capture_test_logs::capture_test_logs;
         use aws_smithy_runtime_api::client::identity::{
             ResolveCachedIdentity, SharedIdentityResolver,
@@ -1556,6 +1560,96 @@ mod loader {
                 .load()
                 .await;
             assert_eq!(Some("http://localhost"), config.endpoint_url());
+        }
+
+        /// Load config the way an application does, build an STS client from it, and return the
+        /// URI of the request that client sends.
+        async fn sts_request_uri(env: &[(&str, &str)], config_file: &str) -> String {
+            let (http_client, request) = capture_request(None);
+            let mut env_vars = vec![
+                ("AWS_REGION", "us-east-1"),
+                ("AWS_ACCESS_KEY_ID", "AKIDEXAMPLE"),
+                ("AWS_SECRET_ACCESS_KEY", "secret"),
+            ];
+            env_vars.extend_from_slice(env);
+            let config = defaults(BehaviorVersion::latest())
+                .sleep_impl(InstantSleep)
+                .http_client(http_client)
+                .env(Env::from_slice(&env_vars))
+                .fs(Fs::from_slice(&[("test_config", config_file)]))
+                .profile_name("custom")
+                .profile_files(
+                    #[allow(deprecated)]
+                    ProfileFiles::builder()
+                        .with_file(
+                            #[allow(deprecated)]
+                            ProfileFileKind::Config,
+                            "test_config",
+                        )
+                        .build(),
+                )
+                .load()
+                .await;
+            let client = aws_sdk_sts::Client::new(&config);
+            // Only the request matters here; the captured response is not a valid STS response.
+            let _ = client.get_caller_identity().send().await;
+            request.expect_request().uri().to_owned()
+        }
+
+        const DEFAULT_STS_ENDPOINT: &str = "https://sts.us-east-1.amazonaws.com/";
+
+        // Regression tests for https://github.com/awslabs/aws-sdk-rust/issues/1482: an empty
+        // configured endpoint URL is treated as unset instead of panicking during endpoint
+        // resolution.
+        #[tokio::test]
+        async fn empty_global_endpoint_url_env_var_is_ignored() {
+            let uri = sts_request_uri(&[("AWS_ENDPOINT_URL", "")], "[profile custom]\n").await;
+            assert_eq!(DEFAULT_STS_ENDPOINT, uri);
+        }
+
+        #[tokio::test]
+        async fn empty_service_endpoint_url_env_var_is_ignored() {
+            let uri = sts_request_uri(&[("AWS_ENDPOINT_URL_STS", "")], "[profile custom]\n").await;
+            assert_eq!(DEFAULT_STS_ENDPOINT, uri);
+        }
+
+        #[tokio::test]
+        async fn empty_profile_endpoint_url_is_ignored() {
+            let uri = sts_request_uri(&[], "[profile custom]\nendpoint_url =\n").await;
+            assert_eq!(DEFAULT_STS_ENDPOINT, uri);
+        }
+
+        #[tokio::test]
+        async fn empty_services_section_endpoint_url_is_ignored() {
+            let uri = sts_request_uri(
+                &[],
+                "[profile custom]\nservices = empty-urls\n\n[services empty-urls]\nsts =\n  endpoint_url =\n",
+            )
+            .await;
+            assert_eq!(DEFAULT_STS_ENDPOINT, uri);
+        }
+
+        #[tokio::test]
+        async fn empty_service_endpoint_url_env_var_falls_back_to_global() {
+            let uri = sts_request_uri(
+                &[
+                    ("AWS_ENDPOINT_URL_STS", ""),
+                    ("AWS_ENDPOINT_URL", "http://global-env"),
+                ],
+                "[profile custom]\n",
+            )
+            .await;
+            assert_eq!("http://global-env/", uri);
+        }
+
+        #[tokio::test]
+        async fn empty_global_endpoint_url_env_var_falls_back_to_services_section() {
+            let uri = sts_request_uri(
+                &[("AWS_ENDPOINT_URL", "")],
+                "[profile custom]\nendpoint_url = http://global-profile\nservices = urls\n\n[services urls]\nsts =\n  endpoint_url = http://service-profile\n",
+            )
+            .await;
+            assert_eq!("http://service-profile/", uri);
         }
 
         #[tokio::test]

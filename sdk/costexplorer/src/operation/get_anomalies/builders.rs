@@ -86,6 +86,7 @@ impl GetAnomaliesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_anomalies::GetAnomalies::orchestrate(&runtime_plugins, input).await
     }
 

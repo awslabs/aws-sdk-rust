@@ -111,6 +111,7 @@ impl CreatePredictorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_predictor::CreatePredictor::orchestrate(&runtime_plugins, input).await
     }
 

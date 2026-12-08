@@ -87,6 +87,7 @@ impl StartAnalysisReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_analysis_report::StartAnalysisReport::orchestrate(&runtime_plugins, input).await
     }
 

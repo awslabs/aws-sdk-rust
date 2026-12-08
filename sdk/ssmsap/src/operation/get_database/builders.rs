@@ -86,6 +86,7 @@ impl GetDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_database::GetDatabase::orchestrate(&runtime_plugins, input).await
     }
 

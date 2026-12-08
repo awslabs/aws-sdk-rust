@@ -86,6 +86,7 @@ impl UpdateEventBusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_event_bus::UpdateEventBus::orchestrate(&runtime_plugins, input).await
     }
 

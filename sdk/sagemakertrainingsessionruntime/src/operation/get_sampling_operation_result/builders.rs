@@ -86,6 +86,7 @@ impl GetSamplingOperationResultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sampling_operation_result::GetSamplingOperationResult::orchestrate(&runtime_plugins, input).await
     }
 

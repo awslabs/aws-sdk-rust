@@ -97,6 +97,7 @@ impl GetTableMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_migration::GetTableMigration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl RestoreSnapshotTierFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_snapshot_tier::RestoreSnapshotTier::orchestrate(&runtime_plugins, input).await
     }
 

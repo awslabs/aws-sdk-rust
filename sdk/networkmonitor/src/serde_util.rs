@@ -106,31 +106,3 @@ pub(crate) fn update_probe_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn monitor_summary_correct_errors(
-    mut builder: crate::types::builders::MonitorSummaryBuilder,
-) -> crate::types::builders::MonitorSummaryBuilder {
-    if builder.monitor_arn.is_none() {
-        builder.monitor_arn = Some(Default::default())
-    }
-    if builder.monitor_name.is_none() {
-        builder.monitor_name = Some(Default::default())
-    }
-    if builder.state.is_none() {
-        builder.state = "no value was set".parse::<crate::types::MonitorState>().ok()
-    }
-    builder
-}
-
-pub(crate) fn probe_correct_errors(mut builder: crate::types::builders::ProbeBuilder) -> crate::types::builders::ProbeBuilder {
-    if builder.source_arn.is_none() {
-        builder.source_arn = Some(Default::default())
-    }
-    if builder.destination.is_none() {
-        builder.destination = Some(Default::default())
-    }
-    if builder.protocol.is_none() {
-        builder.protocol = "no value was set".parse::<crate::types::Protocol>().ok()
-    }
-    builder
-}

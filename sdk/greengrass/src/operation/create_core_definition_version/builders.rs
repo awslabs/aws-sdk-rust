@@ -86,6 +86,7 @@ impl CreateCoreDefinitionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_core_definition_version::CreateCoreDefinitionVersion::orchestrate(&runtime_plugins, input).await
     }
 

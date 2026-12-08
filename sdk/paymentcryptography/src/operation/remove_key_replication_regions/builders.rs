@@ -97,6 +97,7 @@ impl RemoveKeyReplicationRegionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_key_replication_regions::RemoveKeyReplicationRegions::orchestrate(&runtime_plugins, input).await
     }
 

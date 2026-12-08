@@ -122,10 +122,14 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::NodeAction
             let val = &self.operation_name;
             ser.write_string(&NODEACTIONEVENT_MEMBER_OPERATION_NAME, val)?;
         }
-        if let Some(ref val) = self.operation_request {
+        if let Some(val) = self.operation_request_v2() {
+            ser.write_document_v2(&NODEACTIONEVENT_MEMBER_OPERATION_REQUEST, val)?;
+        } else if let Some(ref val) = self.operation_request {
             ser.write_document(&NODEACTIONEVENT_MEMBER_OPERATION_REQUEST, val)?;
         }
-        if let Some(ref val) = self.operation_response {
+        if let Some(val) = self.operation_response_v2() {
+            ser.write_document_v2(&NODEACTIONEVENT_MEMBER_OPERATION_RESPONSE, val)?;
+        } else if let Some(ref val) = self.operation_response {
             ser.write_document(&NODEACTIONEVENT_MEMBER_OPERATION_RESPONSE, val)?;
         }
         Ok(())
@@ -164,14 +168,14 @@ impl crate::types::builders::NodeActionEventBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.operation_request = Some(deser.read_document(member)?);
+                        self.operation_request_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.operation_response = Some(deser.read_document(member)?);
+                        self.operation_response_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

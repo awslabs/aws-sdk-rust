@@ -89,6 +89,7 @@ impl UpdateGameSessionQueueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_game_session_queue::UpdateGameSessionQueue::orchestrate(&runtime_plugins, input).await
     }
 

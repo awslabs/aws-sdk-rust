@@ -89,6 +89,7 @@ impl DeleteReplicationConfigurationTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_replication_configuration_template::DeleteReplicationConfigurationTemplate::orchestrate(&runtime_plugins, input)
             .await
     }

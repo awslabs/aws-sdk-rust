@@ -86,6 +86,7 @@ impl DeleteVpnConcentratorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vpn_concentrator::DeleteVpnConcentrator::orchestrate(&runtime_plugins, input).await
     }
 

@@ -19,14 +19,14 @@
 //! # Member-name resolution
 //!
 //! For struct reads, member dispatch uses the document's keys (not the
-//! schema's member list) so that documents created from a typed shape
-//! by [`DocumentShapeSerializer`] round-trip — those use Smithy member
-//! names. Wire-name resolution for `@jsonName` / `@xmlName`-style
-//! renames is the responsibility of the protocol's deserializer
-//! (`JsonDeserializer`, etc.) — not this generic Document walker. The
-//! `JsonFieldMapper` machinery in `aws-smithy-json` performs that
-//! mapping during the codec stage; this deserializer simply matches
-//! Smithy member names against document keys.
+//! schema's member list). A key matches a member's Smithy member name,
+//! which is how documents created from a typed shape by
+//! [`DocumentShapeSerializer`] are keyed. A document read from a JSON
+//! protocol that honors `@jsonName` keeps the wire names instead, and
+//! its settings say so through [`DocumentSettings::use_json_name`]. For
+//! such a document, a member with `@jsonName` matches only that name,
+//! and other members match their member names, as in the JSON codec.
+//! Keys that match no member are skipped.
 //!
 //! Members present in the schema but absent from the document are not
 //! reported: generated builders default unset optional members to
@@ -120,7 +120,9 @@ impl<'a> DocumentShapeDeserializer<'a> {
     /// base64 strings and may encode timestamps as strings or
     /// numbers, so a document parsed from JSON via
     /// [`crate::codec::Codec::create_deserializer`] needs settings
-    /// for those round-trips to succeed.
+    /// for those round-trips to succeed. [`Self::read_struct`] matches
+    /// members by `@jsonName` when
+    /// [`DocumentSettings::use_json_name`] returns `true`.
     pub fn new_with_settings(
         document: &'a Document,
         settings: Option<Arc<dyn DocumentSettings>>,
@@ -139,7 +141,7 @@ impl<'a> DocumentShapeDeserializer<'a> {
 /// when no protocol settings are attached; the inverse of what
 /// [`DocumentShapeSerializer`](super::DocumentShapeSerializer) writes
 /// for a `timestamp` shape.
-fn number_to_timestamp(n: &Number) -> Result<DateTime, SerdeError> {
+pub(super) fn number_to_timestamp(n: &Number) -> Result<DateTime, SerdeError> {
     match n {
         Number::PosInt(v) => i64::try_from(*v)
             .map(DateTime::from_secs)
@@ -178,20 +180,35 @@ fn kind_name(d: &Document) -> &'static str {
     }
 }
 
-/// Resolves a wire-level map key to a member of `schema`, matching
-/// against [`Schema::member_name`] directly.
+/// Resolves a document key to a member of `schema`.
 ///
-/// Wire-name resolution for `@jsonName` / `@xmlName`-style renames is
-/// the responsibility of the protocol's deserializer (which has access
-/// to the codec settings); this generic Document walker matches Smithy
-/// member names only. Documents produced by [`DocumentShapeSerializer`](super::DocumentShapeSerializer)
-/// always use Smithy member names, so the round-trip is exact.
-fn resolve_member<'s>(schema: &'s Schema<'s>, wire_name: &str) -> Option<&'s Schema<'s>> {
-    let idx = schema
-        .members()
-        .iter()
-        .position(|m| m.member_name() == Some(wire_name))?;
+/// With `use_json_name` false, the key matches a member whose
+/// [`Schema::member_name`] equals it. With `use_json_name` true, a member
+/// with `@jsonName` matches only its `@jsonName` value and any other member
+/// matches its member name, the rule of the JSON codec's field mapper. In
+/// both modes the first matching member in schema order wins, and each
+/// member has exactly one name that matches it, so two keys never resolve to
+/// the same member. That keeps a struct read deterministic for an unordered
+/// [`Document::Object`].
+pub(super) fn resolve_member<'s>(
+    schema: &'s Schema<'s>,
+    key: &str,
+    use_json_name: bool,
+) -> Option<&'s Schema<'s>> {
+    let idx = schema.members().iter().position(|m| {
+        let name = match m.json_name() {
+            Some(json_name) if use_json_name => Some(json_name.value()),
+            _ => m.member_name(),
+        };
+        name == Some(key)
+    })?;
     schema.member_schema_by_index(idx)
+}
+
+/// Whether `settings` key structure members by `@jsonName`. A document
+/// without settings uses member names.
+pub(super) fn uses_json_name(settings: Option<&dyn DocumentSettings>) -> bool {
+    settings.is_some_and(|settings| settings.use_json_name())
 }
 
 // -- Numeric coercion ------------------------------------------------
@@ -305,7 +322,9 @@ fn coerce_float(doc: &Document) -> Result<f32, SerdeError> {
 /// legacy representation of an arbitrary-precision shape is its numeric
 /// text. A string holding a decimal point or exponent is truncated
 /// toward zero, expanding scientific notation so the integer magnitude
-/// is preserved.
+/// is preserved. The exponent may add at most [`MAX_EXPONENT_ZEROS`] zeros
+/// past the written digits, so `"1e400"` converts and `"1e401"` is an
+/// error.
 fn coerce_big_integer(doc: &Document) -> Result<BigInteger, SerdeError> {
     match doc {
         Document::Number(Number::PosInt(v)) => parse_big_integer(&v.to_string()),
@@ -444,17 +463,19 @@ fn is_unambiguous_decimal(text: &str) -> bool {
     mantissa_ok && exponent_ok
 }
 
-/// Upper bound on the length of the integer string
-/// [`big_decimal_to_integer_string`] will materialize. A
-/// scientific-notation exponent can request an arbitrarily long run of
-/// trailing zeros; this cap stops a pathological exponent (e.g.
-/// `1e1000000000`) from triggering a huge allocation. ~1M digits is far
-/// beyond any practical value.
-const MAX_INTEGER_DIGITS: usize = 1 << 20;
+/// How many zeros a scientific-notation exponent may add past a number's
+/// written digits when [`big_decimal_to_integer_string`] writes out its
+/// integer part.
+///
+/// This ties the output's size to the input's. Without it, a short string
+/// such as `1e1000000000` would describe an integer with a billion digits.
+/// 400 is past the `f64` range (below about `1.8e308`), so a decimal
+/// holding any magnitude an `f64` can hold converts, at any precision.
+const MAX_EXPONENT_ZEROS: usize = 400;
 
 /// Returns `bd` truncated toward zero as a plain integer string
-/// (`-?[0-9]+`), or `None` if the integer magnitude is too large to
-/// materialize (see [`MAX_INTEGER_DIGITS`]).
+/// (`-?[0-9]+`), or `None` if its exponent adds more than
+/// [`MAX_EXPONENT_ZEROS`] zeros past its written digits.
 ///
 /// Fractional digits are dropped — per the SEP, numeric coercion ignores
 /// loss of precision — and any scientific-notation exponent is expanded
@@ -519,8 +540,12 @@ fn big_decimal_to_integer_string(bd: &BigDecimal) -> Option<String> {
         digits.push_str(frac_digits);
 
         if point >= digits.len() {
-            // Decimal point at or beyond the last digit: pad with zeros.
-            if point > MAX_INTEGER_DIGITS {
+            // Decimal point at or beyond the last digit: pad with zeros, unless
+            // the value is zero.
+            if digits.bytes().all(|b| b == b'0') {
+                return Some("0".to_string());
+            }
+            if point - digits.len() > MAX_EXPONENT_ZEROS {
                 return None;
             }
             digits.push_str(&"0".repeat(point - digits.len()));
@@ -555,8 +580,9 @@ impl<'a> ShapeDeserializer for DocumentShapeDeserializer<'a> {
             .cursor
             .as_object()
             .ok_or_else(|| type_mismatch("struct (map)", self.cursor))?;
+        let use_json_name = uses_json_name(self.settings.as_deref());
         for (key, value) in map {
-            let Some(member_schema) = resolve_member(schema, key) else {
+            let Some(member_schema) = resolve_member(schema, key, use_json_name) else {
                 // Unknown member — silently ignore. Matches the
                 // tolerant "ignore unknown fields" behavior of the
                 // JSON deserializer.
@@ -1052,6 +1078,201 @@ mod tests {
         assert!(matches!(err, SerdeError::TypeMismatch { .. }));
     }
 
+    // -- `@jsonName` keys --------------------------------------------------
+
+    static RENAMED_MEMBER: Schema<'static> = Schema::new_member(
+        shape_id!("smithy.example", "Renames", "renamed"),
+        ShapeType::String,
+        "renamed",
+        0,
+    )
+    .with_json_name("Renamed");
+    static PLAIN_MEMBER: Schema<'static> = Schema::new_member(
+        shape_id!("smithy.example", "Renames", "plain"),
+        ShapeType::String,
+        "plain",
+        1,
+    );
+    // `first` and `second` swap names on the wire, which Smithy allows.
+    static FIRST_MEMBER: Schema<'static> = Schema::new_member(
+        shape_id!("smithy.example", "Renames", "first"),
+        ShapeType::String,
+        "first",
+        2,
+    )
+    .with_json_name("second");
+    static SECOND_MEMBER: Schema<'static> = Schema::new_member(
+        shape_id!("smithy.example", "Renames", "second"),
+        ShapeType::String,
+        "second",
+        3,
+    )
+    .with_json_name("first");
+    static NESTED_MEMBER: Schema<'static> = Schema::new_member(
+        shape_id!("smithy.example", "Renames", "nested"),
+        ShapeType::Structure,
+        "nested",
+        4,
+    );
+    static RENAMES_SCHEMA: Schema<'static> = Schema::new_struct(
+        shape_id!("smithy.example", "Renames"),
+        ShapeType::Structure,
+        &[
+            &RENAMED_MEMBER,
+            &PLAIN_MEMBER,
+            &FIRST_MEMBER,
+            &SECOND_MEMBER,
+            &NESTED_MEMBER,
+        ],
+    );
+    static INNER_MEMBER: Schema<'static> = Schema::new_member(
+        shape_id!("smithy.example", "Inner", "inner"),
+        ShapeType::String,
+        "inner",
+        0,
+    )
+    .with_json_name("Inner");
+    static INNER_SCHEMA: Schema<'static> = Schema::new_struct(
+        shape_id!("smithy.example", "Inner"),
+        ShapeType::Structure,
+        &[&INNER_MEMBER],
+    );
+
+    /// Settings whose only purpose is to choose the member naming.
+    #[derive(Debug)]
+    struct Naming {
+        use_json_name: bool,
+    }
+
+    impl DocumentSettings for Naming {
+        fn protocol_id(&self) -> &str {
+            "smithy.example#Naming"
+        }
+
+        fn use_json_name(&self) -> bool {
+            self.use_json_name
+        }
+    }
+
+    fn naming(use_json_name: bool) -> Option<Arc<dyn DocumentSettings>> {
+        Some(Arc::new(Naming { use_json_name }))
+    }
+
+    /// Reads a `Renames` structure and returns each member it was given, as
+    /// `(member name, value)` pairs in sorted order.
+    fn read_renames(deser: &mut dyn ShapeDeserializer) -> Vec<(String, String)> {
+        let mut seen = Vec::new();
+        deser
+            .read_struct(&RENAMES_SCHEMA, &mut |member, sub| {
+                let name = member.member_name().unwrap().to_string();
+                if member.member_index() == Some(4) {
+                    sub.read_struct(&INNER_SCHEMA, &mut |inner, value| {
+                        let name = format!("{name}.{}", inner.member_name().unwrap());
+                        seen.push((name, value.read_string(inner)?));
+                        Ok(())
+                    })?;
+                } else {
+                    seen.push((name, sub.read_string(member)?));
+                }
+                Ok(())
+            })
+            .unwrap();
+        seen.sort();
+        seen
+    }
+
+    fn pairs(expected: &[(&str, &str)]) -> Vec<(String, String)> {
+        expected
+            .iter()
+            .map(|(name, value)| (name.to_string(), value.to_string()))
+            .collect()
+    }
+
+    /// A document with both the member name and the `@jsonName` of each
+    /// renamed member. The value says which key it came from.
+    fn renames_document() -> Document {
+        let string = |s: &str| Document::String(s.to_string());
+        Document::Object(HashMap::from([
+            ("renamed".to_string(), string("member name")),
+            ("Renamed".to_string(), string("json name")),
+            ("plain".to_string(), string("plain")),
+            ("first".to_string(), string("key first")),
+            ("second".to_string(), string("key second")),
+            (
+                "nested".to_string(),
+                Document::Object(HashMap::from([
+                    ("inner".to_string(), string("member name")),
+                    ("Inner".to_string(), string("json name")),
+                ])),
+            ),
+        ]))
+    }
+
+    #[test]
+    fn read_struct_matches_member_names_without_json_name_settings() {
+        let document = renames_document();
+        let expected = pairs(&[
+            ("first", "key first"),
+            ("nested.inner", "member name"),
+            ("plain", "plain"),
+            ("renamed", "member name"),
+            ("second", "key second"),
+        ]);
+        for settings in [None, naming(false)] {
+            let mut deser = DocumentShapeDeserializer::new_with_settings(&document, settings);
+            assert_eq!(read_renames(&mut deser), expected);
+        }
+    }
+
+    #[test]
+    fn read_struct_matches_json_names_when_settings_use_them() {
+        let document = renames_document();
+        let mut deser = DocumentShapeDeserializer::new_with_settings(&document, naming(true));
+        // The `renamed` and `inner` keys match nothing, `plain` has no
+        // `@jsonName`, and the `first` key belongs to the `second` member.
+        assert_eq!(
+            read_renames(&mut deser),
+            pairs(&[
+                ("first", "key second"),
+                ("nested.inner", "json name"),
+                ("plain", "plain"),
+                ("renamed", "json name"),
+                ("second", "key first"),
+            ])
+        );
+    }
+
+    #[test]
+    fn resolve_member_prefers_the_first_member_with_the_name() {
+        // Smithy rejects a model whose members share a JSON name, but a
+        // schema built at runtime can have them.
+        static CLAIMS_X: Schema<'static> = Schema::new_member(
+            shape_id!("smithy.example", "Clash", "claims_x"),
+            ShapeType::String,
+            "claims_x",
+            0,
+        )
+        .with_json_name("x");
+        static X: Schema<'static> = Schema::new_member(
+            shape_id!("smithy.example", "Clash", "x"),
+            ShapeType::String,
+            "x",
+            1,
+        );
+        static CLASH: Schema<'static> = Schema::new_struct(
+            shape_id!("smithy.example", "Clash"),
+            ShapeType::Structure,
+            &[&CLAIMS_X, &X],
+        );
+        let resolve = |key: &str, use_json_name: bool| {
+            resolve_member(&CLASH, key, use_json_name).and_then(|m| m.member_name())
+        };
+        assert_eq!(resolve("x", true), Some("claims_x"));
+        assert_eq!(resolve("claims_x", true), None);
+        assert_eq!(resolve("x", false), Some("x"));
+        assert_eq!(resolve("claims_x", false), Some("claims_x"));
+    }
+
     // -- Round-trip with the serializer ---------------------------------
 
     #[test]
@@ -1349,14 +1570,25 @@ mod tests {
     #[test]
     fn read_big_integer_errors_on_unmaterializable_exponent() {
         // A pathological exponent must error, not allocate gigabytes or
-        // return a wrong value.
-        let doc = Document::String("1e1000000000".to_owned());
-        let err = DocumentShapeDeserializer::new(&doc)
-            .read_big_integer(&prelude::BIG_INTEGER)
-            .unwrap_err();
-        assert!(
-            err.to_string().contains("too large"),
-            "expected a 'too large' error, got: {err}"
+        // return a wrong value. Each of the last two would write out a
+        // million digits under the old 2^20-digit cap.
+        for text in ["1e1000000000", "1e1048575", "1e401"] {
+            let doc = Document::String(text.to_owned());
+            let err = DocumentShapeDeserializer::new(&doc)
+                .read_big_integer(&prelude::BIG_INTEGER)
+                .unwrap_err();
+            assert!(
+                err.to_string().contains("too large"),
+                "{text}: expected a 'too large' error, got: {err}"
+            );
+        }
+        let doc = Document::String("1e400".to_owned());
+        assert_eq!(
+            DocumentShapeDeserializer::new(&doc)
+                .read_big_integer(&prelude::BIG_INTEGER)
+                .unwrap()
+                .as_ref(),
+            format!("1{}", "0".repeat(400))
         );
     }
 
@@ -1496,6 +1728,11 @@ mod tests {
             big_decimal_to_integer_string(&BigDecimal::from_str("1e1000000000").unwrap()),
             None
         );
+        // A short exponent within the old 2^20-digit cap is refused too.
+        assert_eq!(
+            big_decimal_to_integer_string(&BigDecimal::from_str("1e1048575").unwrap()),
+            None
+        );
         // The exponent overflows i64, while the fraction-adjusted scale is
         // still within the range accepted by BigDecimal.
         assert_eq!(
@@ -1506,6 +1743,30 @@ mod tests {
         );
         // An i64-underflowing negative exponent cannot reach this helper:
         // BigDecimal rejects it because its resulting scale is out of range.
+    }
+
+    #[test]
+    fn big_decimal_to_integer_string_bounds_zeros_past_the_written_digits() {
+        let convert =
+            |text: &str| big_decimal_to_integer_string(&BigDecimal::from_str(text).unwrap());
+        assert_eq!(MAX_EXPONENT_ZEROS, 400);
+        assert_eq!(convert("1e400"), Some(format!("1{}", "0".repeat(400))));
+        assert_eq!(
+            convert("-12345e400"),
+            Some(format!("-12345{}", "0".repeat(400)))
+        );
+        assert_eq!(convert("1.5e401").map(|s| s.len()), Some(402));
+        assert_eq!(convert("1e401"), None);
+        assert_eq!(convert("12345e401"), None);
+        assert_eq!(convert("1.5e402"), None);
+        // Written digits count toward the bound.
+        let long = format!("1{}", "0".repeat(5000));
+        assert_eq!(convert(&long), Some(long.clone()));
+        assert_eq!(convert(&format!("{long}e400")).map(|s| s.len()), Some(5401));
+        // Zero is zero whatever the exponent.
+        for text in ["0e1000000000", "-0.000e9000000000000000000", "00.0e500"] {
+            assert_eq!(convert(text).as_deref(), Some("0"), "{text}");
+        }
     }
 }
 

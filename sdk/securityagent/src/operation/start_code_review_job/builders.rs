@@ -86,6 +86,7 @@ impl StartCodeReviewJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_code_review_job::StartCodeReviewJob::orchestrate(&runtime_plugins, input).await
     }
 

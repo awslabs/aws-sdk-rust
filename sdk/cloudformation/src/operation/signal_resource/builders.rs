@@ -86,6 +86,7 @@ impl SignalResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::signal_resource::SignalResource::orchestrate(&runtime_plugins, input).await
     }
 

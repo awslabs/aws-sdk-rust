@@ -86,6 +86,7 @@ impl ValidateAssessmentReportIntegrityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_assessment_report_integrity::ValidateAssessmentReportIntegrity::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetStoredQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_stored_query::GetStoredQuery::orchestrate(&runtime_plugins, input).await
     }
 

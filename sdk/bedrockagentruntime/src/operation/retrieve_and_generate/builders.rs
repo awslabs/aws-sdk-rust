@@ -88,6 +88,7 @@ impl RetrieveAndGenerateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retrieve_and_generate::RetrieveAndGenerate::orchestrate(&runtime_plugins, input).await
     }
 

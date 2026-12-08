@@ -88,6 +88,7 @@ impl DeleteConfigurationTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configuration_template::DeleteConfigurationTemplate::orchestrate(&runtime_plugins, input).await
     }
 

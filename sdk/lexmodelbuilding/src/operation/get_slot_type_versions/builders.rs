@@ -90,6 +90,7 @@ impl GetSlotTypeVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_slot_type_versions::GetSlotTypeVersions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl GetFindingsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_findings_v2::GetFindingsV2::orchestrate(&runtime_plugins, input).await
     }
 

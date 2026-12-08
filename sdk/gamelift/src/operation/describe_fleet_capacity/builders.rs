@@ -102,6 +102,7 @@ impl DescribeFleetCapacityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_fleet_capacity::DescribeFleetCapacity::orchestrate(&runtime_plugins, input).await
     }
 

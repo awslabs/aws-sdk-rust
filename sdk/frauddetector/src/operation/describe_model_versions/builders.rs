@@ -86,6 +86,7 @@ impl DescribeModelVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_model_versions::DescribeModelVersions::orchestrate(&runtime_plugins, input).await
     }
 

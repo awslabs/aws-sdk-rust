@@ -86,6 +86,7 @@ impl DeleteMonitoringSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_monitoring_subscription::DeleteMonitoringSubscription::orchestrate(&runtime_plugins, input).await
     }
 

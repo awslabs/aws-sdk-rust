@@ -87,6 +87,7 @@ impl GetNamespaceDeletionStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_namespace_deletion_status::GetNamespaceDeletionStatus::orchestrate(&runtime_plugins, input).await
     }
 

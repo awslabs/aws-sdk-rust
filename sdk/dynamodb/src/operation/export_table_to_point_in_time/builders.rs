@@ -86,6 +86,7 @@ impl ExportTableToPointInTimeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_table_to_point_in_time::ExportTableToPointInTime::orchestrate(&runtime_plugins, input).await
     }
 

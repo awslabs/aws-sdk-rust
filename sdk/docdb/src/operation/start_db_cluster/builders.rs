@@ -86,6 +86,7 @@ impl StartDBClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_db_cluster::StartDBCluster::orchestrate(&runtime_plugins, input).await
     }
 

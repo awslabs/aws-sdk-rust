@@ -87,6 +87,7 @@ impl UpdateGroupCertificateConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_group_certificate_configuration::UpdateGroupCertificateConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

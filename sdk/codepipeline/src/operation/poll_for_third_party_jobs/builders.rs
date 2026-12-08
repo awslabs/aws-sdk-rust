@@ -88,6 +88,7 @@ impl PollForThirdPartyJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::poll_for_third_party_jobs::PollForThirdPartyJobs::orchestrate(&runtime_plugins, input).await
     }
 

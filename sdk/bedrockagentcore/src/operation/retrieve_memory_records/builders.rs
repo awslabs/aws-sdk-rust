@@ -87,6 +87,7 @@ impl RetrieveMemoryRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retrieve_memory_records::RetrieveMemoryRecords::orchestrate(&runtime_plugins, input).await
     }
 

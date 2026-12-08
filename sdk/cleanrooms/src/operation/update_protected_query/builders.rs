@@ -86,6 +86,7 @@ impl UpdateProtectedQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_protected_query::UpdateProtectedQuery::orchestrate(&runtime_plugins, input).await
     }
 

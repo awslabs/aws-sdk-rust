@@ -86,6 +86,7 @@ impl AcknowledgeThirdPartyJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::acknowledge_third_party_job::AcknowledgeThirdPartyJob::orchestrate(&runtime_plugins, input).await
     }
 

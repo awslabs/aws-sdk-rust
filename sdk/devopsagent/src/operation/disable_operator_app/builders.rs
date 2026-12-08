@@ -86,6 +86,7 @@ impl DisableOperatorAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_operator_app::DisableOperatorApp::orchestrate(&runtime_plugins, input).await
     }
 

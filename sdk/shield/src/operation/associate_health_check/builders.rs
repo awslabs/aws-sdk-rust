@@ -87,6 +87,7 @@ impl AssociateHealthCheckFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_health_check::AssociateHealthCheck::orchestrate(&runtime_plugins, input).await
     }
 

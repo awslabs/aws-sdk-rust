@@ -86,6 +86,7 @@ impl CreatePaymentInstrumentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_payment_instrument::CreatePaymentInstrument::orchestrate(&runtime_plugins, input).await
     }
 

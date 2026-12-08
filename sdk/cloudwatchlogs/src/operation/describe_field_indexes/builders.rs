@@ -87,6 +87,7 @@ impl DescribeFieldIndexesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_field_indexes::DescribeFieldIndexes::orchestrate(&runtime_plugins, input).await
     }
 

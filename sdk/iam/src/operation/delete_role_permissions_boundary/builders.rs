@@ -89,6 +89,7 @@ impl DeleteRolePermissionsBoundaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_role_permissions_boundary::DeleteRolePermissionsBoundary::orchestrate(&runtime_plugins, input).await
     }
 

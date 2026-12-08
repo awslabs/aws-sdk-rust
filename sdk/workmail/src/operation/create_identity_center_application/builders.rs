@@ -86,6 +86,7 @@ impl CreateIdentityCenterApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_identity_center_application::CreateIdentityCenterApplication::orchestrate(&runtime_plugins, input).await
     }
 

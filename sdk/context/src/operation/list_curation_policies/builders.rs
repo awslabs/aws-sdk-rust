@@ -86,6 +86,7 @@ impl ListCurationPoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_curation_policies::ListCurationPolicies::orchestrate(&runtime_plugins, input).await
     }
 

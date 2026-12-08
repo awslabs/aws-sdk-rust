@@ -86,6 +86,7 @@ impl GetCapacityManagerAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_capacity_manager_attributes::GetCapacityManagerAttributes::orchestrate(&runtime_plugins, input).await
     }
 

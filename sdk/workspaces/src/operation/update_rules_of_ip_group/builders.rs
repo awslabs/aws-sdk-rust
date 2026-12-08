@@ -86,6 +86,7 @@ impl UpdateRulesOfIpGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rules_of_ip_group::UpdateRulesOfIpGroup::orchestrate(&runtime_plugins, input).await
     }
 

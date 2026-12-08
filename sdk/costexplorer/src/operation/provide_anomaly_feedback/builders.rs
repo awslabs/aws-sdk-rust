@@ -86,6 +86,7 @@ impl ProvideAnomalyFeedbackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::provide_anomaly_feedback::ProvideAnomalyFeedback::orchestrate(&runtime_plugins, input).await
     }
 

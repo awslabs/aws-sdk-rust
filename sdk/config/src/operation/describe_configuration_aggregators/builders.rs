@@ -86,6 +86,7 @@ impl DescribeConfigurationAggregatorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_configuration_aggregators::DescribeConfigurationAggregators::orchestrate(&runtime_plugins, input).await
     }
 

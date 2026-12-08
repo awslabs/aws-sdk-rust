@@ -104,6 +104,7 @@ impl RunTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::run_task::RunTask::orchestrate(&runtime_plugins, input).await
     }
 

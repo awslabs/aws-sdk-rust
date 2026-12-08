@@ -86,6 +86,7 @@ impl CancelDomainConfigChangeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_domain_config_change::CancelDomainConfigChange::orchestrate(&runtime_plugins, input).await
     }
 

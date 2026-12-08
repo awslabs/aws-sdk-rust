@@ -89,6 +89,7 @@ impl DescribeWorkspacesPoolsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_workspaces_pools::DescribeWorkspacesPools::orchestrate(&runtime_plugins, input).await
     }
 

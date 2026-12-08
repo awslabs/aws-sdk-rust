@@ -88,6 +88,7 @@ impl EnableFastLaunchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_fast_launch::EnableFastLaunch::orchestrate(&runtime_plugins, input).await
     }
 

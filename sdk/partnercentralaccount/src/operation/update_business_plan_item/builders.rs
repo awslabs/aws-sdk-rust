@@ -87,6 +87,7 @@ impl UpdateBusinessPlanItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_business_plan_item::UpdateBusinessPlanItem::orchestrate(&runtime_plugins, input).await
     }
 
@@ -387,6 +388,27 @@ impl UpdateBusinessPlanItemFluentBuilder {
     /// <p>The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's <code>Type</code> and, for an activity, its <code>Stage</code>. To get the schema, call <code>GetBusinessPlanItemSchema</code>. Required when you create an item.</p>
     pub fn get_detail(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_detail()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `detail` or [`set_detail`](Self::set_detail).
+    /// When it is set, the built value's `detail` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn detail_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.detail_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`.
+    ///
+    /// Clearing it with `None` lets a value set with `detail` or [`set_detail`](Self::set_detail) take effect again.
+    pub fn set_detail_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_detail_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`, if one was set.
+    pub fn get_detail_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_detail_v2()
     }
     /// <p>The ID of the item to update.</p>
     pub fn plan_item_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {

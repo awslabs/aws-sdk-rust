@@ -86,6 +86,7 @@ impl UpdateConfigurationPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_configuration_policy::UpdateConfigurationPolicy::orchestrate(&runtime_plugins, input).await
     }
 

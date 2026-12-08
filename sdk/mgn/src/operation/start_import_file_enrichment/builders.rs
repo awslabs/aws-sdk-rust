@@ -86,6 +86,7 @@ impl StartImportFileEnrichmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_import_file_enrichment::StartImportFileEnrichment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetFlowTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_flow_template::GetFlowTemplate::orchestrate(&runtime_plugins, input).await
     }
 

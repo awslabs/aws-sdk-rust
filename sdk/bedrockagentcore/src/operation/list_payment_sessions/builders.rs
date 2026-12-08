@@ -86,6 +86,7 @@ impl ListPaymentSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_payment_sessions::ListPaymentSessions::orchestrate(&runtime_plugins, input).await
     }
 

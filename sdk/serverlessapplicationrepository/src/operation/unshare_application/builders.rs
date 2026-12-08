@@ -87,6 +87,7 @@ impl UnshareApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unshare_application::UnshareApplication::orchestrate(&runtime_plugins, input).await
     }
 

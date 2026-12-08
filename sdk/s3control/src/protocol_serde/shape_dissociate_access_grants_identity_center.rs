@@ -43,7 +43,7 @@ pub fn ser_dissociate_access_grants_identity_center_headers(
     if let ::std::option::Option::Some(inner_1) = &input.account_id {
         let formatted_2 = inner_1.as_str();
         let header_value = formatted_2;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "account_id",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),

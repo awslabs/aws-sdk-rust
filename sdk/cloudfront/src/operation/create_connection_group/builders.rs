@@ -86,6 +86,7 @@ impl CreateConnectionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_connection_group::CreateConnectionGroup::orchestrate(&runtime_plugins, input).await
     }
 

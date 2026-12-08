@@ -88,6 +88,7 @@ impl ListBillingViewSegmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_billing_view_segments::ListBillingViewSegments::orchestrate(&runtime_plugins, input).await
     }
 

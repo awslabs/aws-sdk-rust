@@ -88,6 +88,7 @@ impl ListStreamSessionsByAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stream_sessions_by_account::ListStreamSessionsByAccount::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdatePermissionSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_permission_set::UpdatePermissionSet::orchestrate(&runtime_plugins, input).await
     }
 

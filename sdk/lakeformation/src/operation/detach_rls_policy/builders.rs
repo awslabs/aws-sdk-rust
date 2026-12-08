@@ -86,6 +86,7 @@ impl DetachRLSPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_rls_policy::DetachRLSPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -100,6 +100,7 @@ impl UpdateStreamRecordDistributionStrategyFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_stream_record_distribution_strategy::UpdateStreamRecordDistributionStrategy::orchestrate(&runtime_plugins, input)
             .await
     }

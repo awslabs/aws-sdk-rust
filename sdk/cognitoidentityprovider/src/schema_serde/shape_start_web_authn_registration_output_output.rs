@@ -34,7 +34,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::start_
         &self,
         ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer,
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
-        {
+        if let Some(val) = self.credential_creation_options_v2() {
+            ser.write_document_v2(&STARTWEBAUTHNREGISTRATIONOUTPUT_MEMBER_CREDENTIAL_CREATION_OPTIONS, val)?;
+        } else {
             let val = &self.credential_creation_options;
             ser.write_document(&STARTWEBAUTHNREGISTRATIONOUTPUT_MEMBER_CREDENTIAL_CREATION_OPTIONS, val)?;
         }
@@ -56,7 +58,7 @@ impl crate::operation::start_web_authn_registration::builders::StartWebAuthnRegi
         deserializer.read_struct(&STARTWEBAUTHNREGISTRATIONOUTPUT_SCHEMA, &mut |member, deser| {
             match member.member_index() {
                 Some(0) => {
-                    self.credential_creation_options = Some(deser.read_document(member)?);
+                    self.credential_creation_options_v2 = Some(deser.read_document_v2(member)?);
                 }
                 _ => {}
             }

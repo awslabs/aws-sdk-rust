@@ -89,6 +89,7 @@ impl BatchGetCollaborationAnalysisTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_get_collaboration_analysis_template::BatchGetCollaborationAnalysisTemplate::orchestrate(&runtime_plugins, input).await
     }
 

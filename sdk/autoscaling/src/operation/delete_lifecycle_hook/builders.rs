@@ -87,6 +87,7 @@ impl DeleteLifecycleHookFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_lifecycle_hook::DeleteLifecycleHook::orchestrate(&runtime_plugins, input).await
     }
 

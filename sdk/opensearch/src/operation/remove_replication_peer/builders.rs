@@ -86,6 +86,7 @@ impl RemoveReplicationPeerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_replication_peer::RemoveReplicationPeer::orchestrate(&runtime_plugins, input).await
     }
 

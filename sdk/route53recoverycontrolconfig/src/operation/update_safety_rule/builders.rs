@@ -86,6 +86,7 @@ impl UpdateSafetyRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_safety_rule::UpdateSafetyRule::orchestrate(&runtime_plugins, input).await
     }
 

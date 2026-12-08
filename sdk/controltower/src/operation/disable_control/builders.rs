@@ -86,6 +86,7 @@ impl DisableControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_control::DisableControl::orchestrate(&runtime_plugins, input).await
     }
 

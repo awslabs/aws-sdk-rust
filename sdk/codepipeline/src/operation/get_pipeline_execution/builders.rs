@@ -86,6 +86,7 @@ impl GetPipelineExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_pipeline_execution::GetPipelineExecution::orchestrate(&runtime_plugins, input).await
     }
 

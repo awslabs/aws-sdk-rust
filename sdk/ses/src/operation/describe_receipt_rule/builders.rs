@@ -88,6 +88,7 @@ impl DescribeReceiptRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_receipt_rule::DescribeReceiptRule::orchestrate(&runtime_plugins, input).await
     }
 

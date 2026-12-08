@@ -86,6 +86,7 @@ impl StartOnDemandScanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_on_demand_scan::StartOnDemandScan::orchestrate(&runtime_plugins, input).await
     }
 

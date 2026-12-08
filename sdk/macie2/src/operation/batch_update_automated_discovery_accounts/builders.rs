@@ -89,6 +89,7 @@ impl BatchUpdateAutomatedDiscoveryAccountsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_update_automated_discovery_accounts::BatchUpdateAutomatedDiscoveryAccounts::orchestrate(&runtime_plugins, input).await
     }
 

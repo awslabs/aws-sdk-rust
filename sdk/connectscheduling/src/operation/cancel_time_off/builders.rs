@@ -87,6 +87,7 @@ impl CancelTimeOffFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_time_off::CancelTimeOff::orchestrate(&runtime_plugins, input).await
     }
 

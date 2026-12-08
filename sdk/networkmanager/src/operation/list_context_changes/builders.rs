@@ -86,6 +86,7 @@ impl ListContextChangesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_context_changes::ListContextChanges::orchestrate(&runtime_plugins, input).await
     }
 

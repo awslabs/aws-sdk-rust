@@ -27,6 +27,9 @@
     rust_2018_idioms
 )]
 
+#[cfg(any(feature = "default-client", feature = "hyper-014"))]
+mod connector_cache;
+
 // ideally hyper_014 would just be exposed as is but due to
 // https://github.com/rust-lang/rust/issues/47238 we get clippy warnings we can't suppress
 #[cfg(feature = "hyper-014")]

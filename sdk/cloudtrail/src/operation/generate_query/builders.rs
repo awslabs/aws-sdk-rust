@@ -94,6 +94,7 @@ impl GenerateQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_query::GenerateQuery::orchestrate(&runtime_plugins, input).await
     }
 

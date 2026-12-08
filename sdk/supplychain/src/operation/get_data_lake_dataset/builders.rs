@@ -86,6 +86,7 @@ impl GetDataLakeDatasetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_lake_dataset::GetDataLakeDataset::orchestrate(&runtime_plugins, input).await
     }
 

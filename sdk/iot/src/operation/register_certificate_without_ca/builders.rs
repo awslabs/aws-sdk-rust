@@ -86,6 +86,7 @@ impl RegisterCertificateWithoutCAFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_certificate_without_ca::RegisterCertificateWithoutCA::orchestrate(&runtime_plugins, input).await
     }
 

@@ -2,15 +2,39 @@
 
 /// <p>A structure that describes details for authentication that uses IAM.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct IamAuthenticationMethod {
     /// <p>An IAM policy document in JSON.</p>
     pub actor_policy: ::aws_smithy_types::Document,
+    actor_policy_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl IamAuthenticationMethod {
     /// <p>An IAM policy document in JSON.</p>
     pub fn actor_policy(&self) -> &::aws_smithy_types::Document {
         &self.actor_policy
+    }
+}
+impl ::std::fmt::Debug for IamAuthenticationMethod {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("IamAuthenticationMethod");
+        formatter.field("actor_policy", &self.actor_policy);
+        formatter.finish()
+    }
+}
+impl IamAuthenticationMethod {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `actor_policy`, unless `actor_policy` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `actor_policy` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `actor_policy` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `actor_policy`.
+    pub fn actor_policy_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.actor_policy_v2.0.as_ref(), ::std::option::Option::Some(&self.actor_policy))
     }
 }
 impl IamAuthenticationMethod {
@@ -21,10 +45,11 @@ impl IamAuthenticationMethod {
 }
 
 /// A builder for [`IamAuthenticationMethod`](crate::types::IamAuthenticationMethod).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct IamAuthenticationMethodBuilder {
     pub(crate) actor_policy: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) actor_policy_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl IamAuthenticationMethodBuilder {
     /// <p>An IAM policy document in JSON.</p>
@@ -42,17 +67,48 @@ impl IamAuthenticationMethodBuilder {
     pub fn get_actor_policy(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.actor_policy
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `actor_policy`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `actor_policy` or [`set_actor_policy`](Self::set_actor_policy).
+    /// When it is set, the built value's `actor_policy` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn actor_policy_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.actor_policy_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `actor_policy`.
+    ///
+    /// Clearing it with `None` lets a value set with `actor_policy` or [`set_actor_policy`](Self::set_actor_policy) take effect again.
+    pub fn set_actor_policy_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.actor_policy_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `actor_policy`, if one was set.
+    pub fn get_actor_policy_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.actor_policy_v2
+    }
     /// Consumes the builder and constructs a [`IamAuthenticationMethod`](crate::types::IamAuthenticationMethod).
     /// This method will fail if any of the following fields are not set:
     /// - [`actor_policy`](crate::types::builders::IamAuthenticationMethodBuilder::actor_policy)
     pub fn build(self) -> ::std::result::Result<crate::types::IamAuthenticationMethod, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::types::IamAuthenticationMethod {
-            actor_policy: self.actor_policy.ok_or_else(|| {
+            actor_policy: crate::document_v2_slot::public_value(self.actor_policy_v2.as_ref(), self.actor_policy).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "actor_policy",
                     "actor_policy was not specified but it is required when building IamAuthenticationMethod",
                 )
             })?,
+            actor_policy_v2: crate::document_v2_slot::DocumentV2Slot(self.actor_policy_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for IamAuthenticationMethodBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("IamAuthenticationMethodBuilder");
+        formatter.field("actor_policy", &self.actor_policy);
+        formatter.finish()
     }
 }

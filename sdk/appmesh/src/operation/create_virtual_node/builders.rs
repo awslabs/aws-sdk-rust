@@ -92,6 +92,7 @@ impl CreateVirtualNodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_virtual_node::CreateVirtualNode::orchestrate(&runtime_plugins, input).await
     }
 

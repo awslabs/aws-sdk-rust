@@ -86,6 +86,7 @@ impl RebootAutonomousDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_autonomous_database::RebootAutonomousDatabase::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl ListChannelMembershipsForAppInstanceUserFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_channel_memberships_for_app_instance_user::ListChannelMembershipsForAppInstanceUser::orchestrate(
             &runtime_plugins,
             input,

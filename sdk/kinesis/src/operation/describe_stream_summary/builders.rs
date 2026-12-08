@@ -90,6 +90,7 @@ impl DescribeStreamSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stream_summary::DescribeStreamSummary::orchestrate(&runtime_plugins, input).await
     }
 

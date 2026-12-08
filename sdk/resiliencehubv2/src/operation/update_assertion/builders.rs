@@ -86,6 +86,7 @@ impl UpdateAssertionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_assertion::UpdateAssertion::orchestrate(&runtime_plugins, input).await
     }
 

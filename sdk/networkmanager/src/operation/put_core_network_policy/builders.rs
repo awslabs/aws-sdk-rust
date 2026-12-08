@@ -86,6 +86,7 @@ impl PutCoreNetworkPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_core_network_policy::PutCoreNetworkPolicy::orchestrate(&runtime_plugins, input).await
     }
 

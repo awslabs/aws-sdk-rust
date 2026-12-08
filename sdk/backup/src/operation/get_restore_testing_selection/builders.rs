@@ -86,6 +86,7 @@ impl GetRestoreTestingSelectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_restore_testing_selection::GetRestoreTestingSelection::orchestrate(&runtime_plugins, input).await
     }
 

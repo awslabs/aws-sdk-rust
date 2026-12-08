@@ -86,6 +86,7 @@ impl DeleteAgentSpaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agent_space::DeleteAgentSpace::orchestrate(&runtime_plugins, input).await
     }
 

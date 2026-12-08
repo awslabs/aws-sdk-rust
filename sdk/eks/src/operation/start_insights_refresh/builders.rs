@@ -86,6 +86,7 @@ impl StartInsightsRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_insights_refresh::StartInsightsRefresh::orchestrate(&runtime_plugins, input).await
     }
 

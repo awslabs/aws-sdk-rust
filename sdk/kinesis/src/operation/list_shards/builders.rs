@@ -91,6 +91,7 @@ impl ListShardsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_shards::ListShards::orchestrate(&runtime_plugins, input).await
     }
 

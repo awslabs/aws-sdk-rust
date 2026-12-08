@@ -86,6 +86,7 @@ impl ListRecoveryPointsByLegalHoldFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recovery_points_by_legal_hold::ListRecoveryPointsByLegalHold::orchestrate(&runtime_plugins, input).await
     }
 

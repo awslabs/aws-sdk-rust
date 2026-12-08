@@ -86,6 +86,7 @@ impl UpdateWorkspaceVisibilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspace_visibility::UpdateWorkspaceVisibility::orchestrate(&runtime_plugins, input).await
     }
 

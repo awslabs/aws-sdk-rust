@@ -89,6 +89,7 @@ impl UpdateAutomatedReasoningPolicyAnnotationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_automated_reasoning_policy_annotations::UpdateAutomatedReasoningPolicyAnnotations::orchestrate(
             &runtime_plugins,
             input,

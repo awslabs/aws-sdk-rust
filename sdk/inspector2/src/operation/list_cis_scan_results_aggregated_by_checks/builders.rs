@@ -89,6 +89,7 @@ impl ListCisScanResultsAggregatedByChecksFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_cis_scan_results_aggregated_by_checks::ListCisScanResultsAggregatedByChecks::orchestrate(&runtime_plugins, input).await
     }
 

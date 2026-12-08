@@ -86,6 +86,7 @@ impl GetCatalogItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_catalog_item::GetCatalogItem::orchestrate(&runtime_plugins, input).await
     }
 

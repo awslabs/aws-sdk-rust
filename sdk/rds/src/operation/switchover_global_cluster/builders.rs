@@ -89,6 +89,7 @@ impl SwitchoverGlobalClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::switchover_global_cluster::SwitchoverGlobalCluster::orchestrate(&runtime_plugins, input).await
     }
 

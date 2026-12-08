@@ -89,6 +89,7 @@ impl AssociateMulticastGroupWithFuotaTaskFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::associate_multicast_group_with_fuota_task::AssociateMulticastGroupWithFuotaTask::orchestrate(&runtime_plugins, input).await
     }
 

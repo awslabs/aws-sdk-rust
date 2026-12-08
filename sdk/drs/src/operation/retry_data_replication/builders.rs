@@ -87,6 +87,7 @@ impl RetryDataReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retry_data_replication::RetryDataReplication::orchestrate(&runtime_plugins, input).await
     }
 

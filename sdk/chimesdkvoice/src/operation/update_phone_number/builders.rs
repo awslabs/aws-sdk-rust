@@ -88,6 +88,7 @@ impl UpdatePhoneNumberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_phone_number::UpdatePhoneNumber::orchestrate(&runtime_plugins, input).await
     }
 

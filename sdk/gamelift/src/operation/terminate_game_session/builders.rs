@@ -100,6 +100,7 @@ impl TerminateGameSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_game_session::TerminateGameSession::orchestrate(&runtime_plugins, input).await
     }
 

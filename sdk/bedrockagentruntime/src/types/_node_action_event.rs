@@ -18,6 +18,8 @@ pub struct NodeActionEvent {
     pub operation_request: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>The response payload received from the downstream service.</p>
     pub operation_response: ::std::option::Option<::aws_smithy_types::Document>,
+    operation_request_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    operation_response_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl NodeActionEvent {
     /// <p>The name of the node that called the operation.</p>
@@ -67,6 +69,36 @@ impl ::std::fmt::Debug for NodeActionEvent {
     }
 }
 impl NodeActionEvent {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `operation_request`, unless `operation_request` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `operation_request` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `operation_request` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `operation_request`.
+    pub fn operation_request_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.operation_request_v2.0.as_ref(), self.operation_request.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `operation_response`, unless `operation_response` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `operation_response` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `operation_response` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `operation_response`.
+    pub fn operation_response_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.operation_response_v2.0.as_ref(), self.operation_response.as_ref())
+    }
+}
+impl NodeActionEvent {
     /// Creates a new builder-style object to manufacture [`NodeActionEvent`](crate::types::NodeActionEvent).
     pub fn builder() -> crate::types::builders::NodeActionEventBuilder {
         crate::types::builders::NodeActionEventBuilder::default()
@@ -84,6 +116,8 @@ pub struct NodeActionEventBuilder {
     pub(crate) operation_name: ::std::option::Option<::std::string::String>,
     pub(crate) operation_request: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) operation_response: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) operation_request_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) operation_response_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl NodeActionEventBuilder {
     /// <p>The name of the node that called the operation.</p>
@@ -189,6 +223,48 @@ impl NodeActionEventBuilder {
     pub fn get_operation_response(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.operation_response
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `operation_request`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `operation_request` or [`set_operation_request`](Self::set_operation_request).
+    /// When it is set, the built value's `operation_request` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn operation_request_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.operation_request_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `operation_request`.
+    ///
+    /// Clearing it with `None` lets a value set with `operation_request` or [`set_operation_request`](Self::set_operation_request) take effect again.
+    pub fn set_operation_request_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.operation_request_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `operation_request`, if one was set.
+    pub fn get_operation_request_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.operation_request_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `operation_response`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `operation_response` or [`set_operation_response`](Self::set_operation_response).
+    /// When it is set, the built value's `operation_response` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn operation_response_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.operation_response_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `operation_response`.
+    ///
+    /// Clearing it with `None` lets a value set with `operation_response` or [`set_operation_response`](Self::set_operation_response) take effect again.
+    pub fn set_operation_response_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.operation_response_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `operation_response`, if one was set.
+    pub fn get_operation_response_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.operation_response_v2
+    }
     /// Consumes the builder and constructs a [`NodeActionEvent`](crate::types::NodeActionEvent).
     /// This method will fail if any of the following fields are not set:
     /// - [`node_name`](crate::types::builders::NodeActionEventBuilder::node_name)
@@ -228,8 +304,10 @@ impl NodeActionEventBuilder {
                     "operation_name was not specified but it is required when building NodeActionEvent",
                 )
             })?,
-            operation_request: self.operation_request,
-            operation_response: self.operation_response,
+            operation_request: crate::document_v2_slot::public_value(self.operation_request_v2.as_ref(), self.operation_request),
+            operation_response: crate::document_v2_slot::public_value(self.operation_response_v2.as_ref(), self.operation_response),
+            operation_request_v2: crate::document_v2_slot::DocumentV2Slot(self.operation_request_v2),
+            operation_response_v2: crate::document_v2_slot::DocumentV2Slot(self.operation_response_v2),
         })
     }
 }

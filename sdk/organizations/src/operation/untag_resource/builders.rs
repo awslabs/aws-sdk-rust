@@ -98,6 +98,7 @@ impl UntagResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::untag_resource::UntagResource::orchestrate(&runtime_plugins, input).await
     }
 

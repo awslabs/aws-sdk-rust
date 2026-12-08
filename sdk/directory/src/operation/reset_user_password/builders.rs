@@ -93,6 +93,7 @@ impl ResetUserPasswordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_user_password::ResetUserPassword::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl SkipWaitTimeForInstanceTerminationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::skip_wait_time_for_instance_termination::SkipWaitTimeForInstanceTermination::orchestrate(&runtime_plugins, input).await
     }
 

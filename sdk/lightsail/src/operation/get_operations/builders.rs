@@ -87,6 +87,7 @@ impl GetOperationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_operations::GetOperations::orchestrate(&runtime_plugins, input).await
     }
 

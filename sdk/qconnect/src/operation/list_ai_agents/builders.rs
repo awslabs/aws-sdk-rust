@@ -86,6 +86,7 @@ impl ListAIAgentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ai_agents::ListAIAgents::orchestrate(&runtime_plugins, input).await
     }
 

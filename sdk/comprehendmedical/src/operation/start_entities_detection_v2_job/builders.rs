@@ -86,6 +86,7 @@ impl StartEntitiesDetectionV2JobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_entities_detection_v2_job::StartEntitiesDetectionV2Job::orchestrate(&runtime_plugins, input).await
     }
 

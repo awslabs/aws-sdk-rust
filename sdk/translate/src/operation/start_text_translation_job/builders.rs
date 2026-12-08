@@ -87,6 +87,7 @@ impl StartTextTranslationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_text_translation_job::StartTextTranslationJob::orchestrate(&runtime_plugins, input).await
     }
 

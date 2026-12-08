@@ -100,6 +100,7 @@ impl PutDeliveryDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_delivery_destination::PutDeliveryDestination::orchestrate(&runtime_plugins, input).await
     }
 

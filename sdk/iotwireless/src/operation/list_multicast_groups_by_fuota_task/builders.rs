@@ -86,6 +86,7 @@ impl ListMulticastGroupsByFuotaTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_multicast_groups_by_fuota_task::ListMulticastGroupsByFuotaTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetPackageVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_package_version::GetPackageVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetCardinalityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cardinality::GetCardinality::orchestrate(&runtime_plugins, input).await
     }
 

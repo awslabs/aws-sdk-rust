@@ -87,6 +87,7 @@ impl StopCanaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_canary::StopCanary::orchestrate(&runtime_plugins, input).await
     }
 

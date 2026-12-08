@@ -86,6 +86,7 @@ impl BatchGetDataQualityResultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_data_quality_result::BatchGetDataQualityResult::orchestrate(&runtime_plugins, input).await
     }
 

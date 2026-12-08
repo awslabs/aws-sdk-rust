@@ -87,6 +87,7 @@ impl ConfirmTopicRuleDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_topic_rule_destination::ConfirmTopicRuleDestination::orchestrate(&runtime_plugins, input).await
     }
 

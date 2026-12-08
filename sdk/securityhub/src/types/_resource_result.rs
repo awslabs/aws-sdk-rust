@@ -2,7 +2,7 @@
 
 /// <p>Provides comprehensive details about an Amazon Web Services resource and its associated security findings.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ResourceResult {
     /// <p>The global identifier used to identify a resource.</p>
     pub resource_guid: ::std::option::Option<::std::string::String>,
@@ -50,6 +50,7 @@ pub struct ResourceResult {
     pub resource_criticality: ::std::option::Option<crate::types::ResourceCriticality>,
     /// <p>The sources of criticalities determined from a resource.</p>
     pub criticality_sources: ::std::option::Option<::std::vec::Vec<crate::types::CriticalitySource>>,
+    resource_config_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ResourceResult {
     /// <p>The global identifier used to identify a resource.</p>
@@ -151,6 +152,51 @@ impl ResourceResult {
         self.criticality_sources.as_deref().unwrap_or_default()
     }
 }
+impl ::std::fmt::Debug for ResourceResult {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ResourceResult");
+        formatter.field("resource_guid", &self.resource_guid);
+        formatter.field("resource_id", &self.resource_id);
+        formatter.field("account_id", &self.account_id);
+        formatter.field("account_name", &self.account_name);
+        formatter.field("region", &self.region);
+        formatter.field("resource_provider", &self.resource_provider);
+        formatter.field("resource_owner_account_id", &self.resource_owner_account_id);
+        formatter.field("resource_owner_org_id", &self.resource_owner_org_id);
+        formatter.field("resource_cloud_partition", &self.resource_cloud_partition);
+        formatter.field("resource_region", &self.resource_region);
+        formatter.field("resource_category", &self.resource_category);
+        formatter.field("resource_type", &self.resource_type);
+        formatter.field("resource_name", &self.resource_name);
+        formatter.field("resource_creation_time_dt", &self.resource_creation_time_dt);
+        formatter.field("resource_detail_capture_time_dt", &self.resource_detail_capture_time_dt);
+        formatter.field("findings_summary", &self.findings_summary);
+        formatter.field("resource_tags", &self.resource_tags);
+        formatter.field("resource_config", &self.resource_config);
+        formatter.field("resource_sub_category", &self.resource_sub_category);
+        formatter.field("discovery_type", &self.discovery_type);
+        formatter.field("resource_info", &self.resource_info);
+        formatter.field("resource_criticality", &self.resource_criticality);
+        formatter.field("criticality_sources", &self.criticality_sources);
+        formatter.finish()
+    }
+}
+impl ResourceResult {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `resource_config`, unless `resource_config` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `resource_config` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `resource_config` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `resource_config`.
+    pub fn resource_config_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.resource_config_v2.0.as_ref(), self.resource_config.as_ref())
+    }
+}
 impl ResourceResult {
     /// Creates a new builder-style object to manufacture [`ResourceResult`](crate::types::ResourceResult).
     pub fn builder() -> crate::types::builders::ResourceResultBuilder {
@@ -159,7 +205,7 @@ impl ResourceResult {
 }
 
 /// A builder for [`ResourceResult`](crate::types::ResourceResult).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ResourceResultBuilder {
     pub(crate) resource_guid: ::std::option::Option<::std::string::String>,
@@ -185,6 +231,7 @@ pub struct ResourceResultBuilder {
     pub(crate) resource_info: ::std::option::Option<crate::types::ResourceInfo>,
     pub(crate) resource_criticality: ::std::option::Option<crate::types::ResourceCriticality>,
     pub(crate) criticality_sources: ::std::option::Option<::std::vec::Vec<crate::types::CriticalitySource>>,
+    pub(crate) resource_config_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ResourceResultBuilder {
     /// <p>The global identifier used to identify a resource.</p>
@@ -533,6 +580,29 @@ impl ResourceResultBuilder {
     pub fn get_criticality_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CriticalitySource>> {
         &self.criticality_sources
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `resource_config`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `resource_config` or [`set_resource_config`](Self::set_resource_config).
+    /// When it is set, the built value's `resource_config` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn resource_config_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.resource_config_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `resource_config`.
+    ///
+    /// Clearing it with `None` lets a value set with `resource_config` or [`set_resource_config`](Self::set_resource_config) take effect again.
+    pub fn set_resource_config_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.resource_config_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `resource_config`, if one was set.
+    pub fn get_resource_config_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.resource_config_v2
+    }
     /// Consumes the builder and constructs a [`ResourceResult`](crate::types::ResourceResult).
     pub fn build(self) -> crate::types::ResourceResult {
         crate::types::ResourceResult {
@@ -553,12 +623,42 @@ impl ResourceResultBuilder {
             resource_detail_capture_time_dt: self.resource_detail_capture_time_dt,
             findings_summary: self.findings_summary,
             resource_tags: self.resource_tags,
-            resource_config: self.resource_config,
+            resource_config: crate::document_v2_slot::public_value(self.resource_config_v2.as_ref(), self.resource_config),
             resource_sub_category: self.resource_sub_category,
             discovery_type: self.discovery_type,
             resource_info: self.resource_info,
             resource_criticality: self.resource_criticality,
             criticality_sources: self.criticality_sources,
+            resource_config_v2: crate::document_v2_slot::DocumentV2Slot(self.resource_config_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ResourceResultBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ResourceResultBuilder");
+        formatter.field("resource_guid", &self.resource_guid);
+        formatter.field("resource_id", &self.resource_id);
+        formatter.field("account_id", &self.account_id);
+        formatter.field("account_name", &self.account_name);
+        formatter.field("region", &self.region);
+        formatter.field("resource_provider", &self.resource_provider);
+        formatter.field("resource_owner_account_id", &self.resource_owner_account_id);
+        formatter.field("resource_owner_org_id", &self.resource_owner_org_id);
+        formatter.field("resource_cloud_partition", &self.resource_cloud_partition);
+        formatter.field("resource_region", &self.resource_region);
+        formatter.field("resource_category", &self.resource_category);
+        formatter.field("resource_type", &self.resource_type);
+        formatter.field("resource_name", &self.resource_name);
+        formatter.field("resource_creation_time_dt", &self.resource_creation_time_dt);
+        formatter.field("resource_detail_capture_time_dt", &self.resource_detail_capture_time_dt);
+        formatter.field("findings_summary", &self.findings_summary);
+        formatter.field("resource_tags", &self.resource_tags);
+        formatter.field("resource_config", &self.resource_config);
+        formatter.field("resource_sub_category", &self.resource_sub_category);
+        formatter.field("discovery_type", &self.discovery_type);
+        formatter.field("resource_info", &self.resource_info);
+        formatter.field("resource_criticality", &self.resource_criticality);
+        formatter.field("criticality_sources", &self.criticality_sources);
+        formatter.finish()
     }
 }

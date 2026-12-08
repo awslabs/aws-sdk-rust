@@ -86,6 +86,7 @@ impl ListAlarmRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_alarm_recommendations::ListAlarmRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

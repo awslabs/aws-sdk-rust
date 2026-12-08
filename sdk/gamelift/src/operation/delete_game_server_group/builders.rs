@@ -100,6 +100,7 @@ impl DeleteGameServerGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_game_server_group::DeleteGameServerGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetIdentityNotificationAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_identity_notification_attributes::GetIdentityNotificationAttributes::orchestrate(&runtime_plugins, input).await
     }
 

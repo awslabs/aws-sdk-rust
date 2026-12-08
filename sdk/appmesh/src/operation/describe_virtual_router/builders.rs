@@ -86,6 +86,7 @@ impl DescribeVirtualRouterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_virtual_router::DescribeVirtualRouter::orchestrate(&runtime_plugins, input).await
     }
 

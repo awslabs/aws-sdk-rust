@@ -86,6 +86,7 @@ impl ListBackupPlanTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_backup_plan_templates::ListBackupPlanTemplates::orchestrate(&runtime_plugins, input).await
     }
 

@@ -94,6 +94,7 @@ impl DeleteGlobalReplicationGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_global_replication_group::DeleteGlobalReplicationGroup::orchestrate(&runtime_plugins, input).await
     }
 

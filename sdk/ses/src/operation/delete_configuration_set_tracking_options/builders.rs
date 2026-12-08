@@ -92,6 +92,7 @@ impl DeleteConfigurationSetTrackingOptionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_configuration_set_tracking_options::DeleteConfigurationSetTrackingOptions::orchestrate(&runtime_plugins, input).await
     }
 

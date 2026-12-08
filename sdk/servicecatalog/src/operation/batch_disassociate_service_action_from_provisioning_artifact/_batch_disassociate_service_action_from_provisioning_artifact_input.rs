@@ -108,9 +108,11 @@ impl BatchDisassociateServiceActionFromProvisioningArtifactInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::batch_disassociate_service_action_from_provisioning_artifact::BatchDisassociateServiceActionFromProvisioningArtifactInput {
-                service_action_associations: self.service_action_associations
+                service_action_associations:
+                    self.service_action_associations
                 ,
-                accept_language: self.accept_language
+                accept_language:
+                    self.accept_language
                 ,
             }
         )

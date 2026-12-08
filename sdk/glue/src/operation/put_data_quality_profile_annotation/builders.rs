@@ -86,6 +86,7 @@ impl PutDataQualityProfileAnnotationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_data_quality_profile_annotation::PutDataQualityProfileAnnotation::orchestrate(&runtime_plugins, input).await
     }
 

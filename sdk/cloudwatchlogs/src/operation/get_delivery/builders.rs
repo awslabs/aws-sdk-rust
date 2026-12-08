@@ -88,6 +88,7 @@ impl GetDeliveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_delivery::GetDelivery::orchestrate(&runtime_plugins, input).await
     }
 

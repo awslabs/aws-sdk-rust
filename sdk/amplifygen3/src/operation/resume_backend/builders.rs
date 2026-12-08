@@ -86,6 +86,7 @@ impl ResumeBackendFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_backend::ResumeBackend::orchestrate(&runtime_plugins, input).await
     }
 

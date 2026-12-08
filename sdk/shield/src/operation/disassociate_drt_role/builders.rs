@@ -86,6 +86,7 @@ impl DisassociateDRTRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_drt_role::DisassociateDRTRole::orchestrate(&runtime_plugins, input).await
     }
 

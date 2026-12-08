@@ -99,6 +99,7 @@ impl GetPropertygraphStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_propertygraph_stream::GetPropertygraphStream::orchestrate(&runtime_plugins, input).await
     }
 

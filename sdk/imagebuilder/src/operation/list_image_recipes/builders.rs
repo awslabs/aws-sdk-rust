@@ -86,6 +86,7 @@ impl ListImageRecipesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_image_recipes::ListImageRecipes::orchestrate(&runtime_plugins, input).await
     }
 

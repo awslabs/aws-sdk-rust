@@ -86,6 +86,7 @@ impl CancelBatchPredictionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_batch_prediction_job::CancelBatchPredictionJob::orchestrate(&runtime_plugins, input).await
     }
 

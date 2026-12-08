@@ -86,6 +86,7 @@ impl DetectProfileObjectTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_profile_object_type::DetectProfileObjectType::orchestrate(&runtime_plugins, input).await
     }
 

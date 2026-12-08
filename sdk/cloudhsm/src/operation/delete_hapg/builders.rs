@@ -89,6 +89,7 @@ impl DeleteHapgFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hapg::DeleteHapg::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl LookupDeveloperIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::lookup_developer_identity::LookupDeveloperIdentity::orchestrate(&runtime_plugins, input).await
     }
 

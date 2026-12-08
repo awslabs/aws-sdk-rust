@@ -86,6 +86,7 @@ impl GetPortfolioPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_portfolio_preferences::GetPortfolioPreferences::orchestrate(&runtime_plugins, input).await
     }
 

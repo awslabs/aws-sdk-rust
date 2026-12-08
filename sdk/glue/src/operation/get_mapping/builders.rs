@@ -86,6 +86,7 @@ impl GetMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_mapping::GetMapping::orchestrate(&runtime_plugins, input).await
     }
 

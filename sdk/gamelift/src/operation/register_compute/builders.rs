@@ -100,6 +100,7 @@ impl RegisterComputeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_compute::RegisterCompute::orchestrate(&runtime_plugins, input).await
     }
 

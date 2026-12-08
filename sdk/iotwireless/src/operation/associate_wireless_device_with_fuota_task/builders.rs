@@ -89,6 +89,7 @@ impl AssociateWirelessDeviceWithFuotaTaskFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::associate_wireless_device_with_fuota_task::AssociateWirelessDeviceWithFuotaTask::orchestrate(&runtime_plugins, input).await
     }
 

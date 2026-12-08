@@ -88,6 +88,7 @@ impl GetModelMonitorConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_model_monitor_config::GetModelMonitorConfig::orchestrate(&runtime_plugins, input).await
     }
 

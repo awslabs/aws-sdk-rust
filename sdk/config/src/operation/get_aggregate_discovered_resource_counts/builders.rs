@@ -90,6 +90,7 @@ impl GetAggregateDiscoveredResourceCountsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_aggregate_discovered_resource_counts::GetAggregateDiscoveredResourceCounts::orchestrate(&runtime_plugins, input).await
     }
 

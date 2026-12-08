@@ -89,6 +89,7 @@ impl DeleteMediaPipelineKinesisVideoStreamPoolFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_media_pipeline_kinesis_video_stream_pool::DeleteMediaPipelineKinesisVideoStreamPool::orchestrate(
             &runtime_plugins,
             input,

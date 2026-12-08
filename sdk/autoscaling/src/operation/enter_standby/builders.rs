@@ -89,6 +89,7 @@ impl EnterStandbyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enter_standby::EnterStandby::orchestrate(&runtime_plugins, input).await
     }
 

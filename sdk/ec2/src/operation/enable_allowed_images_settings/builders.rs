@@ -96,6 +96,7 @@ impl EnableAllowedImagesSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_allowed_images_settings::EnableAllowedImagesSettings::orchestrate(&runtime_plugins, input).await
     }
 

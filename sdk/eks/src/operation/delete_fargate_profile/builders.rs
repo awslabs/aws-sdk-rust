@@ -88,6 +88,7 @@ impl DeleteFargateProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_fargate_profile::DeleteFargateProfile::orchestrate(&runtime_plugins, input).await
     }
 

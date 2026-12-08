@@ -86,6 +86,7 @@ impl ListServiceEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_service_events::ListServiceEvents::orchestrate(&runtime_plugins, input).await
     }
 

@@ -78,6 +78,7 @@ impl GetIdFluentBuilder {
             .map_err(::aws_smithy_runtime_api::client::result::SdkError::construction_failure)?;
         let runtime_plugins =
             crate::operation::get_id::GetId::operation_runtime_plugins(self.handle.runtime_plugins.clone(), &self.handle.conf, self.config_override);
+
         crate::operation::get_id::GetId::orchestrate(&runtime_plugins, input).await
     }
 

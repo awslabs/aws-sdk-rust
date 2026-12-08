@@ -89,6 +89,7 @@ impl GetTransitGatewayPrefixListReferencesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_transit_gateway_prefix_list_references::GetTransitGatewayPrefixListReferences::orchestrate(&runtime_plugins, input)
             .await
     }

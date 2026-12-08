@@ -86,6 +86,7 @@ impl DeleteRegexPatternSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_regex_pattern_set::DeleteRegexPatternSet::orchestrate(&runtime_plugins, input).await
     }
 

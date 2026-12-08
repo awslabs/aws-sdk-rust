@@ -455,6 +455,7 @@ The AWS SDK for Rust contains one crate for each AWS service, as well as [aws-co
 | Schemas | [aws-sdk-schemas](https://crates.io/crates/aws-sdk-schemas) ([docs](https://docs.rs/aws-sdk-schemas)) |
 | Security Incident Response | [aws-sdk-securityir](https://crates.io/crates/aws-sdk-securityir) ([docs](https://docs.rs/aws-sdk-securityir)) |
 | Service Quotas | [aws-sdk-servicequotas](https://crates.io/crates/aws-sdk-servicequotas) ([docs](https://docs.rs/aws-sdk-servicequotas)) |
+| Startups | [aws-sdk-startups](https://crates.io/crates/aws-sdk-startups) ([docs](https://docs.rs/aws-sdk-startups)) |
 | SupportAuthZ | [aws-sdk-supportauthz](https://crates.io/crates/aws-sdk-supportauthz) ([docs](https://docs.rs/aws-sdk-supportauthz)) |
 | Synthetics | [aws-sdk-synthetics](https://crates.io/crates/aws-sdk-synthetics) ([docs](https://docs.rs/aws-sdk-synthetics)) |
 | Tax Settings | [aws-sdk-taxsettings](https://crates.io/crates/aws-sdk-taxsettings) ([docs](https://docs.rs/aws-sdk-taxsettings)) |

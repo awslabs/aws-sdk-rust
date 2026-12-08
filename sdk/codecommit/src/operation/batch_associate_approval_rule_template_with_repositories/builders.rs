@@ -83,6 +83,7 @@ impl BatchAssociateApprovalRuleTemplateWithRepositoriesFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::batch_associate_approval_rule_template_with_repositories::BatchAssociateApprovalRuleTemplateWithRepositories::orchestrate(
             &runtime_plugins,
             input,

@@ -90,6 +90,7 @@ impl UpdateEmailIdentityPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_email_identity_policy::UpdateEmailIdentityPolicy::orchestrate(&runtime_plugins, input).await
     }
 

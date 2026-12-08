@@ -94,6 +94,7 @@ impl ListConfigurationHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_configuration_history::ListConfigurationHistory::orchestrate(&runtime_plugins, input).await
     }
 

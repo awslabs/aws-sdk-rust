@@ -86,6 +86,7 @@ impl GetAdminAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_admin_account::GetAdminAccount::orchestrate(&runtime_plugins, input).await
     }
 

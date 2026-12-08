@@ -86,6 +86,7 @@ impl CreateVoiceTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_voice_template::CreateVoiceTemplate::orchestrate(&runtime_plugins, input).await
     }
 

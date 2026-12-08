@@ -91,6 +91,7 @@ impl CancelParticipantAuthenticationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_participant_authentication::CancelParticipantAuthentication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetAggregateResourceConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_aggregate_resource_config::GetAggregateResourceConfig::orchestrate(&runtime_plugins, input).await
     }
 

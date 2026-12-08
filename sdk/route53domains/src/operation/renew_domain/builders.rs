@@ -87,6 +87,7 @@ impl RenewDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::renew_domain::RenewDomain::orchestrate(&runtime_plugins, input).await
     }
 

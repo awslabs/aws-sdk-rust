@@ -86,6 +86,7 @@ impl DeleteServiceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_service_profile::DeleteServiceProfile::orchestrate(&runtime_plugins, input).await
     }
 

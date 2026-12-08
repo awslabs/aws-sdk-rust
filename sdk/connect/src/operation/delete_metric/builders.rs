@@ -86,6 +86,7 @@ impl DeleteMetricFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_metric::DeleteMetric::orchestrate(&runtime_plugins, input).await
     }
 

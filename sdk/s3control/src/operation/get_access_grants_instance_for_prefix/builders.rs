@@ -100,6 +100,7 @@ impl GetAccessGrantsInstanceForPrefixFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_access_grants_instance_for_prefix::GetAccessGrantsInstanceForPrefix::orchestrate(&runtime_plugins, input).await
     }
 

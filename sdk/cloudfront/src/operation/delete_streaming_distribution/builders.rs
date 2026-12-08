@@ -106,6 +106,7 @@ impl DeleteStreamingDistributionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_streaming_distribution::DeleteStreamingDistribution::orchestrate(&runtime_plugins, input).await
     }
 

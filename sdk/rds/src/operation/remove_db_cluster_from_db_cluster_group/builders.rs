@@ -86,6 +86,7 @@ impl RemoveDBClusterFromDBClusterGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_db_cluster_from_db_cluster_group::RemoveDBClusterFromDBClusterGroup::orchestrate(&runtime_plugins, input).await
     }
 

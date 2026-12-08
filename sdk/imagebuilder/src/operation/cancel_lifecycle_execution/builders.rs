@@ -86,6 +86,7 @@ impl CancelLifecycleExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_lifecycle_execution::CancelLifecycleExecution::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RegisterCustomEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_custom_endpoint::RegisterCustomEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

@@ -81,6 +81,7 @@ impl GetSinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sink::GetSink::orchestrate(&runtime_plugins, input).await
     }
 

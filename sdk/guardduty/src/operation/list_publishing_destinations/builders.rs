@@ -86,6 +86,7 @@ impl ListPublishingDestinationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_publishing_destinations::ListPublishingDestinations::orchestrate(&runtime_plugins, input).await
     }
 

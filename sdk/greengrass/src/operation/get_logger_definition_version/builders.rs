@@ -86,6 +86,7 @@ impl GetLoggerDefinitionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_logger_definition_version::GetLoggerDefinitionVersion::orchestrate(&runtime_plugins, input).await
     }
 

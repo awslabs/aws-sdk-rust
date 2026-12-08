@@ -86,6 +86,7 @@ impl DeleteBatchEvaluationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_batch_evaluation::DeleteBatchEvaluation::orchestrate(&runtime_plugins, input).await
     }
 

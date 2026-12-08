@@ -92,6 +92,7 @@ impl ListExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_executions::ListExecutions::orchestrate(&runtime_plugins, input).await
     }
 

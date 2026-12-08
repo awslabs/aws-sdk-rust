@@ -86,6 +86,7 @@ impl GetResourcePaymentTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_payment_token::GetResourcePaymentToken::orchestrate(&runtime_plugins, input).await
     }
 

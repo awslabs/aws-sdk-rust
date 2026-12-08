@@ -49,7 +49,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::MessageSto
             let val = &self.stop_reason;
             ser.write_string(&MESSAGESTOPEVENT_MEMBER_STOP_REASON, val.as_str())?;
         }
-        if let Some(ref val) = self.additional_model_response_fields {
+        if let Some(val) = self.additional_model_response_fields_v2() {
+            ser.write_document_v2(&MESSAGESTOPEVENT_MEMBER_ADDITIONAL_MODEL_RESPONSE_FIELDS, val)?;
+        } else if let Some(ref val) = self.additional_model_response_fields {
             ser.write_document(&MESSAGESTOPEVENT_MEMBER_ADDITIONAL_MODEL_RESPONSE_FIELDS, val)?;
         }
         Ok(())
@@ -76,7 +78,7 @@ impl crate::types::builders::MessageStopEventBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.additional_model_response_fields = Some(deser.read_document(member)?);
+                        self.additional_model_response_fields_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

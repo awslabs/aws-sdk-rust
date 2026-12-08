@@ -86,6 +86,7 @@ impl GetSystemLogsForSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_system_logs_for_session::GetSystemLogsForSession::orchestrate(&runtime_plugins, input).await
     }
 

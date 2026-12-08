@@ -86,6 +86,7 @@ impl DeregisterMailDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_mail_domain::DeregisterMailDomain::orchestrate(&runtime_plugins, input).await
     }
 

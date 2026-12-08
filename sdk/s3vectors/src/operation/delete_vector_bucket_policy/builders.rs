@@ -94,6 +94,7 @@ impl DeleteVectorBucketPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vector_bucket_policy::DeleteVectorBucketPolicy::orchestrate(&runtime_plugins, input).await
     }
 

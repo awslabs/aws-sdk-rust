@@ -92,6 +92,7 @@ impl UpdateGroupQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_group_query::UpdateGroupQuery::orchestrate(&runtime_plugins, input).await
     }
 

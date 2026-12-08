@@ -90,6 +90,7 @@ impl CreatePresignedNotebookInstanceUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_presigned_notebook_instance_url::CreatePresignedNotebookInstanceUrl::orchestrate(&runtime_plugins, input).await
     }
 

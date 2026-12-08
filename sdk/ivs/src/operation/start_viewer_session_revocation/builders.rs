@@ -86,6 +86,7 @@ impl StartViewerSessionRevocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_viewer_session_revocation::StartViewerSessionRevocation::orchestrate(&runtime_plugins, input).await
     }
 

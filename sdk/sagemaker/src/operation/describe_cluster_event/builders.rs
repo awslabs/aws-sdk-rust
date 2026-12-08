@@ -86,6 +86,7 @@ impl DescribeClusterEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_cluster_event::DescribeClusterEvent::orchestrate(&runtime_plugins, input).await
     }
 

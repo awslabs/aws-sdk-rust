@@ -86,6 +86,7 @@ impl ListSupplementalTaxRegistrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_supplemental_tax_registrations::ListSupplementalTaxRegistrations::orchestrate(&runtime_plugins, input).await
     }
 

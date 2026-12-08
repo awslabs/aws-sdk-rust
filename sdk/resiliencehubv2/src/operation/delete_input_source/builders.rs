@@ -86,6 +86,7 @@ impl DeleteInputSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_input_source::DeleteInputSource::orchestrate(&runtime_plugins, input).await
     }
 

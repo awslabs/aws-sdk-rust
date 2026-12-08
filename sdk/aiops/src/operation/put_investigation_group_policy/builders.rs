@@ -88,6 +88,7 @@ impl PutInvestigationGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_investigation_group_policy::PutInvestigationGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

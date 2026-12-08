@@ -86,6 +86,7 @@ impl ListIndicesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_indices::ListIndices::orchestrate(&runtime_plugins, input).await
     }
 

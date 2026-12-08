@@ -86,6 +86,7 @@ impl UpdateConsentPortalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_consent_portal::UpdateConsentPortal::orchestrate(&runtime_plugins, input).await
     }
 

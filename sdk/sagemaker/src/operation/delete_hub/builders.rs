@@ -80,6 +80,7 @@ impl DeleteHubFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hub::DeleteHub::orchestrate(&runtime_plugins, input).await
     }
 

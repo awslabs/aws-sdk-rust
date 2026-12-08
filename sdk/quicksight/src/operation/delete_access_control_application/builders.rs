@@ -87,6 +87,7 @@ impl DeleteAccessControlApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_access_control_application::DeleteAccessControlApplication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteExpressionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_expression::DeleteExpression::orchestrate(&runtime_plugins, input).await
     }
 

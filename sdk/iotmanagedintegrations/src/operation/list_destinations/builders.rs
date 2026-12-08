@@ -86,6 +86,7 @@ impl ListDestinationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_destinations::ListDestinations::orchestrate(&runtime_plugins, input).await
     }
 

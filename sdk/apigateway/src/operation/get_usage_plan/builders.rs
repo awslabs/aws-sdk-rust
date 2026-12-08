@@ -86,6 +86,7 @@ impl GetUsagePlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_usage_plan::GetUsagePlan::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchGetFindingDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_finding_details::BatchGetFindingDetails::orchestrate(&runtime_plugins, input).await
     }
 

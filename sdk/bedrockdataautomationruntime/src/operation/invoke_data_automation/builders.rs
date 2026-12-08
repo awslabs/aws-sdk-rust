@@ -86,6 +86,7 @@ impl InvokeDataAutomationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_data_automation::InvokeDataAutomation::orchestrate(&runtime_plugins, input).await
     }
 

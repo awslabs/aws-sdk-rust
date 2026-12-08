@@ -86,6 +86,7 @@ impl StartInputDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_input_device::StartInputDevice::orchestrate(&runtime_plugins, input).await
     }
 

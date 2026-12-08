@@ -89,6 +89,7 @@ impl DescribeElasticGpusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_elastic_gpus::DescribeElasticGpus::orchestrate(&runtime_plugins, input).await
     }
 

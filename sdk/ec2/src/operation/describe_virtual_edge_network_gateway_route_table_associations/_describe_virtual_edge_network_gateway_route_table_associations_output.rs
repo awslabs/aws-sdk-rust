@@ -101,9 +101,11 @@ impl DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutputBuilder {
     ) -> crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput
     {
         crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput {
-            virtual_edge_network_gateway_route_table_associations: self.virtual_edge_network_gateway_route_table_associations
+            virtual_edge_network_gateway_route_table_associations:
+                self.virtual_edge_network_gateway_route_table_associations
             ,
-            next_token: self.next_token
+            next_token:
+                self.next_token
             ,
             _request_id: self._request_id,
         }

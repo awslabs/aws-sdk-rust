@@ -16,6 +16,7 @@ pub struct Device {
     pub capability_schemas: ::std::option::Option<::std::vec::Vec<crate::types::CapabilitySchemaItem>>,
     /// <p>The metadata attributes for a device.</p>
     pub device_metadata: ::std::option::Option<::aws_smithy_types::Document>,
+    device_metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl Device {
     /// <p>The device id as defined by the connector.</p><note>
@@ -56,6 +57,22 @@ impl ::std::fmt::Debug for Device {
     }
 }
 impl Device {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `device_metadata`, unless `device_metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `device_metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `device_metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `device_metadata`.
+    pub fn device_metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.device_metadata_v2.0.as_ref(), self.device_metadata.as_ref())
+    }
+}
+impl Device {
     /// Creates a new builder-style object to manufacture [`Device`](crate::types::Device).
     pub fn builder() -> crate::types::builders::DeviceBuilder {
         crate::types::builders::DeviceBuilder::default()
@@ -71,6 +88,7 @@ pub struct DeviceBuilder {
     pub(crate) capability_report: ::std::option::Option<crate::types::MatterCapabilityReport>,
     pub(crate) capability_schemas: ::std::option::Option<::std::vec::Vec<crate::types::CapabilitySchemaItem>>,
     pub(crate) device_metadata: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) device_metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl DeviceBuilder {
     /// <p>The device id as defined by the connector.</p><note>
@@ -157,6 +175,27 @@ impl DeviceBuilder {
     pub fn get_device_metadata(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.device_metadata
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `device_metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `device_metadata` or [`set_device_metadata`](Self::set_device_metadata).
+    /// When it is set, the built value's `device_metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn device_metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.device_metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `device_metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `device_metadata` or [`set_device_metadata`](Self::set_device_metadata) take effect again.
+    pub fn set_device_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.device_metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `device_metadata`, if one was set.
+    pub fn get_device_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.device_metadata_v2
+    }
     /// Consumes the builder and constructs a [`Device`](crate::types::Device).
     /// This method will fail if any of the following fields are not set:
     /// - [`connector_device_id`](crate::types::builders::DeviceBuilder::connector_device_id)
@@ -171,7 +210,8 @@ impl DeviceBuilder {
             connector_device_name: self.connector_device_name,
             capability_report: self.capability_report,
             capability_schemas: self.capability_schemas,
-            device_metadata: self.device_metadata,
+            device_metadata: crate::document_v2_slot::public_value(self.device_metadata_v2.as_ref(), self.device_metadata),
+            device_metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.device_metadata_v2),
         })
     }
 }

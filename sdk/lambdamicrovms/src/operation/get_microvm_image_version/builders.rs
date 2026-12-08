@@ -86,6 +86,7 @@ impl GetMicrovmImageVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_microvm_image_version::GetMicrovmImageVersion::orchestrate(&runtime_plugins, input).await
     }
 

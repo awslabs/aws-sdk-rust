@@ -86,6 +86,7 @@ impl CreateEventBridgeRuleTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_event_bridge_rule_template::CreateEventBridgeRuleTemplate::orchestrate(&runtime_plugins, input).await
     }
 

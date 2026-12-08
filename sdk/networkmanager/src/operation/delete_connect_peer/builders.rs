@@ -86,6 +86,7 @@ impl DeleteConnectPeerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_connect_peer::DeleteConnectPeer::orchestrate(&runtime_plugins, input).await
     }
 

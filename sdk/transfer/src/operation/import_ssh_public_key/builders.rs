@@ -87,6 +87,7 @@ impl ImportSshPublicKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_ssh_public_key::ImportSshPublicKey::orchestrate(&runtime_plugins, input).await
     }
 

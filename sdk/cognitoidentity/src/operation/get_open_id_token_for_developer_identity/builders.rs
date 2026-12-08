@@ -89,6 +89,7 @@ impl GetOpenIdTokenForDeveloperIdentityFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_open_id_token_for_developer_identity::GetOpenIdTokenForDeveloperIdentity::orchestrate(&runtime_plugins, input).await
     }
 

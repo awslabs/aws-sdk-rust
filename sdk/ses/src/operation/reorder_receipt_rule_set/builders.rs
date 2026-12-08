@@ -90,6 +90,7 @@ impl ReorderReceiptRuleSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reorder_receipt_rule_set::ReorderReceiptRuleSet::orchestrate(&runtime_plugins, input).await
     }
 

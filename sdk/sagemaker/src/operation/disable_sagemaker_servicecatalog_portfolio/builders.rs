@@ -89,6 +89,7 @@ impl DisableSagemakerServicecatalogPortfolioFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::disable_sagemaker_servicecatalog_portfolio::DisableSagemakerServicecatalogPortfolio::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -86,6 +86,7 @@ impl CreateHITTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_hit_type::CreateHITType::orchestrate(&runtime_plugins, input).await
     }
 

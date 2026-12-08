@@ -108,6 +108,7 @@ impl CreateEventTrackerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_event_tracker::CreateEventTracker::orchestrate(&runtime_plugins, input).await
     }
 

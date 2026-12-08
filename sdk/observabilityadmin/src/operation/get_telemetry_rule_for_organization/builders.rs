@@ -86,6 +86,7 @@ impl GetTelemetryRuleForOrganizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_telemetry_rule_for_organization::GetTelemetryRuleForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

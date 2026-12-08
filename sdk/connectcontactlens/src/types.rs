@@ -17,15 +17,25 @@ pub use crate::types::_post_contact_summary::PostContactSummary;
 
 pub use crate::types::_extracted_information::ExtractedInformation;
 
+pub use crate::types::_automated_interaction_summary::AutomatedInteractionSummary;
+
 pub use crate::types::_tag_comparison_type::TagComparisonType;
 
 pub use crate::types::_sentiment_value::SentimentValue;
+
+pub use crate::types::_interaction_stage::InteractionStage;
+
+pub use crate::types::_input_type::InputType;
 
 pub use crate::types::_post_contact_summary_status::PostContactSummaryStatus;
 
 pub use crate::types::_post_contact_summary_failure_code::PostContactSummaryFailureCode;
 
 pub use crate::types::_extracted_information_failure_code::ExtractedInformationFailureCode;
+
+pub use crate::types::_automated_interaction_summary_status::AutomatedInteractionSummaryStatus;
+
+pub use crate::types::_automated_interaction_summary_failure_code::AutomatedInteractionSummaryFailureCode;
 
 pub use crate::types::_issue_detected::IssueDetected;
 
@@ -36,6 +46,12 @@ pub use crate::types::_extracted_information_value::ExtractedInformationValue;
 pub use crate::types::_character_offsets::CharacterOffsets;
 
 pub use crate::types::_point_of_interest::PointOfInterest;
+
+mod _automated_interaction_summary;
+
+mod _automated_interaction_summary_failure_code;
+
+mod _automated_interaction_summary_status;
 
 mod _categories;
 
@@ -52,6 +68,10 @@ mod _extracted_information;
 mod _extracted_information_failure_code;
 
 mod _extracted_information_value;
+
+mod _input_type;
+
+mod _interaction_stage;
 
 mod _issue_detected;
 

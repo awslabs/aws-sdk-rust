@@ -89,6 +89,7 @@ impl DeleteConfiguredAudienceModelAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_configured_audience_model_association::DeleteConfiguredAudienceModelAssociation::orchestrate(&runtime_plugins, input)
             .await
     }

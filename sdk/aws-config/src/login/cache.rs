@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+use crate::cache_file_permissions::cache_file_permissions;
 use crate::login::token::{LoginToken, LoginTokenError};
 use crate::login::PROVIDER_NAME;
 use aws_credential_types::Credentials;
@@ -125,7 +126,7 @@ pub(super) async fn save_cached_token(
     }
     writer.finish();
 
-    fs.write(&path, out.as_bytes())
+    fs.write_with_permissions(&path, out.as_bytes(), cache_file_permissions(env))
         .await
         .map_err(|source| LoginTokenError::IoError {
             what: "write",
@@ -401,6 +402,100 @@ mod tests {
             "-----BEGIN EC PRIVATE KEY-----\ntest\n-----END EC PRIVATE KEY-----\n",
             token.dpop_key.as_str()
         );
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn save_creates_files_with_the_configured_permissions() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let token = parse_cached_token(token_with("").as_bytes()).expect("success");
+        let cache_dir = tempfile::tempdir().expect("create temp dir");
+        let cache_dir_str = cache_dir.path().to_str().expect("utf-8 path");
+        let mode = |path: &Path| {
+            std::fs::metadata(path)
+                .expect("metadata")
+                .permissions()
+                .mode()
+                & 0o777
+        };
+        // `std::fs::write` creates a file with the default mode for this process's umask
+        let reference = cache_dir.path().join("reference");
+        std::fs::write(&reference, b"x").expect("create reference file");
+
+        for (session, setting, expected) in [
+            ("default", None, 0o600),
+            ("unrestricted", Some("unrestricted"), mode(&reference)),
+        ] {
+            let mut vars = vec![(LOGIN_CACHE_DIRECTORY_ENV_VAR, cache_dir_str)];
+            vars.extend(setting.map(|value| ("AWS_RESTRICT_FILE_PERMISSIONS", value)));
+            save_cached_token(&Env::from_slice(&vars), &Fs::real(), session, &token)
+                .await
+                .expect("saved");
+            let path = cached_token_path(cache_dir.path(), session);
+            assert_eq!(expected, mode(&path), "{session}: mode {:o}", mode(&path));
+        }
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn save_keeps_the_mode_of_an_existing_file() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let token = parse_cached_token(token_with("").as_bytes()).expect("success");
+        let cache_dir = tempfile::tempdir().expect("create temp dir");
+        let path = cached_token_path(cache_dir.path(), "existing");
+        std::fs::write(&path, b"{}").expect("create existing cache file");
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o640))
+            .expect("set permissions");
+
+        let cache_dir_str = cache_dir.path().to_str().expect("utf-8 path");
+        let env = Env::from_slice(&[(LOGIN_CACHE_DIRECTORY_ENV_VAR, cache_dir_str)]);
+        save_cached_token(&env, &Fs::real(), "existing", &token)
+            .await
+            .expect("saved");
+
+        let saved = std::fs::read(&path).expect("read cache file");
+        assert_eq!(
+            token.refresh_token.as_str(),
+            parse_cached_token(&saved)
+                .expect("valid token")
+                .refresh_token
+                .as_str()
+        );
+        let mode = std::fs::metadata(&path)
+            .expect("metadata")
+            .permissions()
+            .mode()
+            & 0o777;
+        assert_eq!(0o640, mode, "an existing cache file keeps its mode");
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn save_does_not_create_a_missing_cache_directory() {
+        let token = parse_cached_token(token_with("").as_bytes()).expect("success");
+        let parent = tempfile::tempdir().expect("create temp dir");
+        // Only the last directory is missing
+        let cache_dir = parent.path().join("cache");
+        let cache_dir_str = cache_dir.to_str().expect("utf-8 path");
+
+        let env = Env::from_slice(&[(LOGIN_CACHE_DIRECTORY_ENV_VAR, cache_dir_str)]);
+        let err = save_cached_token(&env, &Fs::real(), "missing", &token)
+            .await
+            .expect_err("the cache directory doesn't exist");
+
+        assert!(
+            matches!(&err, LoginTokenError::IoError { what: "write", source, .. }
+                if source.kind() == std::io::ErrorKind::NotFound),
+            "incorrect error: {err:?}"
+        );
+        // Saving doesn't create directories. If that changes, a new directory needs mode `0o700`
+        let entries: Vec<_> = std::fs::read_dir(parent.path())
+            .expect("read parent dir")
+            .map(|entry| entry.expect("entry").file_name())
+            .collect();
+        assert!(entries.is_empty(), "created {entries:?}");
     }
 
     /// Build a valid token file with `extra` inserted as additional top-level members

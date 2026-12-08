@@ -92,6 +92,7 @@ impl SimulateCustomPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::simulate_custom_policy::SimulateCustomPolicy::orchestrate(&runtime_plugins, input).await
     }
 

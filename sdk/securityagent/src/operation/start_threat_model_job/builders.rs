@@ -86,6 +86,7 @@ impl StartThreatModelJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_threat_model_job::StartThreatModelJob::orchestrate(&runtime_plugins, input).await
     }
 

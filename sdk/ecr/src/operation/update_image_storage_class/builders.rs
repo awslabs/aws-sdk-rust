@@ -86,6 +86,7 @@ impl UpdateImageStorageClassFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_image_storage_class::UpdateImageStorageClass::orchestrate(&runtime_plugins, input).await
     }
 

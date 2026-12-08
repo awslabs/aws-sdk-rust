@@ -80,6 +80,7 @@ impl GetRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_run::GetRun::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteRoleMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_role_membership::DeleteRoleMembership::orchestrate(&runtime_plugins, input).await
     }
 

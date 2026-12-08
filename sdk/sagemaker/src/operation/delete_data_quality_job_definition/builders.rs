@@ -86,6 +86,7 @@ impl DeleteDataQualityJobDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_quality_job_definition::DeleteDataQualityJobDefinition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl UpdateCustomVerificationEmailTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_custom_verification_email_template::UpdateCustomVerificationEmailTemplate::orchestrate(&runtime_plugins, input).await
     }
 

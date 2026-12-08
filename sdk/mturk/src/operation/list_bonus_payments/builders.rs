@@ -86,6 +86,7 @@ impl ListBonusPaymentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bonus_payments::ListBonusPayments::orchestrate(&runtime_plugins, input).await
     }
 

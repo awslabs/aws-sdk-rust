@@ -89,6 +89,7 @@ impl GetLinkedWhatsAppBusinessAccountPhoneNumberFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_linked_whats_app_business_account_phone_number::GetLinkedWhatsAppBusinessAccountPhoneNumber::orchestrate(
             &runtime_plugins,
             input,

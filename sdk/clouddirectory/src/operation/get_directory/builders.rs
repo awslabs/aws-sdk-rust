@@ -86,6 +86,7 @@ impl GetDirectoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_directory::GetDirectory::orchestrate(&runtime_plugins, input).await
     }
 

@@ -84,6 +84,7 @@ impl PutAlarmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_alarm::PutAlarm::orchestrate(&runtime_plugins, input).await
     }
 

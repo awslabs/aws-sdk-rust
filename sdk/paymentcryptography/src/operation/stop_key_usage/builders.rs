@@ -95,6 +95,7 @@ impl StopKeyUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_key_usage::StopKeyUsage::orchestrate(&runtime_plugins, input).await
     }
 

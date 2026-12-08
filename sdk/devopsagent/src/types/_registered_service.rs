@@ -2,7 +2,7 @@
 
 /// <p>Represents a registered service with its configuration and accessible resources.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct RegisteredService {
     /// <p>The unique identifier of a service.</p>
     pub service_id: ::std::string::String,
@@ -22,6 +22,7 @@ pub struct RegisteredService {
     pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The timestamp when the service was last updated.</p>
     pub updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    accessible_resources_v2: crate::document_v2_slot::DocumentV2Slot<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
 }
 impl RegisteredService {
     /// <p>The unique identifier of a service.</p>
@@ -64,6 +65,38 @@ impl RegisteredService {
         self.updated_at.as_ref()
     }
 }
+impl ::std::fmt::Debug for RegisteredService {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("RegisteredService");
+        formatter.field("service_id", &self.service_id);
+        formatter.field("service_type", &self.service_type);
+        formatter.field("name", &self.name);
+        formatter.field("accessible_resources", &self.accessible_resources);
+        formatter.field("additional_service_details", &self.additional_service_details);
+        formatter.field("kms_key_arn", &self.kms_key_arn);
+        formatter.field("private_connection_name", &self.private_connection_name);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.finish()
+    }
+}
+impl RegisteredService {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `accessible_resources`, unless `accessible_resources` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `accessible_resources` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `accessible_resources` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `accessible_resources`.
+    pub fn accessible_resources_v2(&self) -> ::std::option::Option<&[::aws_smithy_types::DocumentV2]> {
+        crate::document_v2_slot::current_companion(self.accessible_resources_v2.0.as_ref(), self.accessible_resources.as_ref())
+            .map(::std::ops::Deref::deref)
+    }
+}
 impl RegisteredService {
     /// Creates a new builder-style object to manufacture [`RegisteredService`](crate::types::RegisteredService).
     pub fn builder() -> crate::types::builders::RegisteredServiceBuilder {
@@ -72,7 +105,7 @@ impl RegisteredService {
 }
 
 /// A builder for [`RegisteredService`](crate::types::RegisteredService).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct RegisteredServiceBuilder {
     pub(crate) service_id: ::std::option::Option<::std::string::String>,
@@ -84,6 +117,7 @@ pub struct RegisteredServiceBuilder {
     pub(crate) private_connection_name: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) accessible_resources_v2: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
 }
 impl RegisteredServiceBuilder {
     /// <p>The unique identifier of a service.</p>
@@ -222,6 +256,32 @@ impl RegisteredServiceBuilder {
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
     }
+    /// Appends an item to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `accessible_resources`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_accessible_resources_v2`](Self::set_accessible_resources_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `accessible_resources` or [`set_accessible_resources`](Self::set_accessible_resources).
+    /// When it is set, the built value's `accessible_resources` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn accessible_resources_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut v = self.accessible_resources_v2.unwrap_or_default();
+        v.push(input);
+        self.accessible_resources_v2 = ::std::option::Option::Some(v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `accessible_resources`.
+    ///
+    /// Clearing it with `None` lets a value set with `accessible_resources` or [`set_accessible_resources`](Self::set_accessible_resources) take effect again.
+    pub fn set_accessible_resources_v2(mut self, input: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>) -> Self {
+        self.accessible_resources_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `accessible_resources`, if one was set.
+    pub fn get_accessible_resources_v2(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>> {
+        &self.accessible_resources_v2
+    }
     /// Consumes the builder and constructs a [`RegisteredService`](crate::types::RegisteredService).
     /// This method will fail if any of the following fields are not set:
     /// - [`service_id`](crate::types::builders::RegisteredServiceBuilder::service_id)
@@ -241,12 +301,28 @@ impl RegisteredServiceBuilder {
                 )
             })?,
             name: self.name,
-            accessible_resources: self.accessible_resources,
+            accessible_resources: crate::document_v2_slot::public_value(self.accessible_resources_v2.as_ref(), self.accessible_resources),
             additional_service_details: self.additional_service_details,
             kms_key_arn: self.kms_key_arn,
             private_connection_name: self.private_connection_name,
             created_at: self.created_at,
             updated_at: self.updated_at,
+            accessible_resources_v2: crate::document_v2_slot::DocumentV2Slot(self.accessible_resources_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for RegisteredServiceBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("RegisteredServiceBuilder");
+        formatter.field("service_id", &self.service_id);
+        formatter.field("service_type", &self.service_type);
+        formatter.field("name", &self.name);
+        formatter.field("accessible_resources", &self.accessible_resources);
+        formatter.field("additional_service_details", &self.additional_service_details);
+        formatter.field("kms_key_arn", &self.kms_key_arn);
+        formatter.field("private_connection_name", &self.private_connection_name);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.finish()
     }
 }

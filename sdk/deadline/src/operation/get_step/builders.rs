@@ -80,6 +80,7 @@ impl GetStepFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_step::GetStep::orchestrate(&runtime_plugins, input).await
     }
 

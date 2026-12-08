@@ -88,6 +88,7 @@ impl AbortVaultLockFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::abort_vault_lock::AbortVaultLock::orchestrate(&runtime_plugins, input).await
     }
 

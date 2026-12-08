@@ -86,6 +86,7 @@ impl StopClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_cluster::StopCluster::orchestrate(&runtime_plugins, input).await
     }
 

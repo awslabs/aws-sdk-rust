@@ -2,7 +2,7 @@
 
 /// <p>Represents a construct within a mapper segment. A construct is an individual infrastructure component such as a VPC, subnet, security group, route table, or other network resource that is part of the network migration.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct NetworkMigrationMapperSegmentConstruct {
     /// <p>The unique identifier of the construct.</p>
     pub construct_id: ::std::option::Option<::std::string::String>,
@@ -26,6 +26,8 @@ pub struct NetworkMigrationMapperSegmentConstruct {
     pub enriched_properties: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     /// <p>The construct-type-specific behavioral configuration. Returned by Get, and by List when includeConfiguration is true.</p>
     pub configuration: ::std::option::Option<crate::types::OperationConfigurationUnion>,
+    enriched_properties_v2:
+        crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl NetworkMigrationMapperSegmentConstruct {
     /// <p>The unique identifier of the construct.</p>
@@ -73,6 +75,41 @@ impl NetworkMigrationMapperSegmentConstruct {
         self.configuration.as_ref()
     }
 }
+impl ::std::fmt::Debug for NetworkMigrationMapperSegmentConstruct {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("NetworkMigrationMapperSegmentConstruct");
+        formatter.field("construct_id", &self.construct_id);
+        formatter.field("construct_type", &self.construct_type);
+        formatter.field("name", &self.name);
+        formatter.field("description", &self.description);
+        formatter.field("logical_id", &self.logical_id);
+        formatter.field("excluded", &self.excluded);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.field("properties", &self.properties);
+        formatter.field("enriched_properties", &self.enriched_properties);
+        formatter.field("configuration", &self.configuration);
+        formatter.finish()
+    }
+}
+impl NetworkMigrationMapperSegmentConstruct {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `enriched_properties`, unless `enriched_properties` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `enriched_properties` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `enriched_properties` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `enriched_properties`.
+    pub fn enriched_properties_v2(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(self.enriched_properties_v2.0.as_ref(), self.enriched_properties.as_ref())
+    }
+}
 impl NetworkMigrationMapperSegmentConstruct {
     /// Creates a new builder-style object to manufacture [`NetworkMigrationMapperSegmentConstruct`](crate::types::NetworkMigrationMapperSegmentConstruct).
     pub fn builder() -> crate::types::builders::NetworkMigrationMapperSegmentConstructBuilder {
@@ -81,7 +118,7 @@ impl NetworkMigrationMapperSegmentConstruct {
 }
 
 /// A builder for [`NetworkMigrationMapperSegmentConstruct`](crate::types::NetworkMigrationMapperSegmentConstruct).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct NetworkMigrationMapperSegmentConstructBuilder {
     pub(crate) construct_id: ::std::option::Option<::std::string::String>,
@@ -95,6 +132,7 @@ pub struct NetworkMigrationMapperSegmentConstructBuilder {
     pub(crate) properties: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) enriched_properties: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) configuration: ::std::option::Option<crate::types::OperationConfigurationUnion>,
+    pub(crate) enriched_properties_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl NetworkMigrationMapperSegmentConstructBuilder {
     /// <p>The unique identifier of the construct.</p>
@@ -268,6 +306,37 @@ impl NetworkMigrationMapperSegmentConstructBuilder {
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::OperationConfigurationUnion> {
         &self.configuration
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `enriched_properties`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_enriched_properties_v2`](Self::set_enriched_properties_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `enriched_properties` or [`set_enriched_properties`](Self::set_enriched_properties).
+    /// When it is set, the built value's `enriched_properties` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn enriched_properties_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut hash_map = self.enriched_properties_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.enriched_properties_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `enriched_properties`.
+    ///
+    /// Clearing it with `None` lets a value set with `enriched_properties` or [`set_enriched_properties`](Self::set_enriched_properties) take effect again.
+    pub fn set_enriched_properties_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.enriched_properties_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `enriched_properties`, if one was set.
+    pub fn get_enriched_properties_v2(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.enriched_properties_v2
+    }
     /// Consumes the builder and constructs a [`NetworkMigrationMapperSegmentConstruct`](crate::types::NetworkMigrationMapperSegmentConstruct).
     pub fn build(self) -> crate::types::NetworkMigrationMapperSegmentConstruct {
         crate::types::NetworkMigrationMapperSegmentConstruct {
@@ -280,8 +349,26 @@ impl NetworkMigrationMapperSegmentConstructBuilder {
             created_at: self.created_at,
             updated_at: self.updated_at,
             properties: self.properties,
-            enriched_properties: self.enriched_properties,
+            enriched_properties: crate::document_v2_slot::public_value(self.enriched_properties_v2.as_ref(), self.enriched_properties),
             configuration: self.configuration,
+            enriched_properties_v2: crate::document_v2_slot::DocumentV2Slot(self.enriched_properties_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for NetworkMigrationMapperSegmentConstructBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("NetworkMigrationMapperSegmentConstructBuilder");
+        formatter.field("construct_id", &self.construct_id);
+        formatter.field("construct_type", &self.construct_type);
+        formatter.field("name", &self.name);
+        formatter.field("description", &self.description);
+        formatter.field("logical_id", &self.logical_id);
+        formatter.field("excluded", &self.excluded);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.field("properties", &self.properties);
+        formatter.field("enriched_properties", &self.enriched_properties);
+        formatter.field("configuration", &self.configuration);
+        formatter.finish()
     }
 }

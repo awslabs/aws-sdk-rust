@@ -107,6 +107,7 @@ impl ListClosedWorkflowExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_closed_workflow_executions::ListClosedWorkflowExecutions::orchestrate(&runtime_plugins, input).await
     }
 

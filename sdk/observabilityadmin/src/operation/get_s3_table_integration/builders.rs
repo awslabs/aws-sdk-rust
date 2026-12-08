@@ -86,6 +86,7 @@ impl GetS3TableIntegrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_s3_table_integration::GetS3TableIntegration::orchestrate(&runtime_plugins, input).await
     }
 

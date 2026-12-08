@@ -86,6 +86,7 @@ impl RevokeEndpointAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_endpoint_access::RevokeEndpointAccess::orchestrate(&runtime_plugins, input).await
     }
 

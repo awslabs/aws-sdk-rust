@@ -86,6 +86,7 @@ impl ListUsageTotalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_usage_totals::ListUsageTotals::orchestrate(&runtime_plugins, input).await
     }
 

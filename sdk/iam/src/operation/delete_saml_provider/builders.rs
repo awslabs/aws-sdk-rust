@@ -89,6 +89,7 @@ impl DeleteSAMLProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_saml_provider::DeleteSAMLProvider::orchestrate(&runtime_plugins, input).await
     }
 

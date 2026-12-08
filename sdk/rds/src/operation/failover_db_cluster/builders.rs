@@ -92,6 +92,7 @@ impl FailoverDBClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::failover_db_cluster::FailoverDBCluster::orchestrate(&runtime_plugins, input).await
     }
 

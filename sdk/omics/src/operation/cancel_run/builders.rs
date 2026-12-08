@@ -80,6 +80,7 @@ impl CancelRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_run::CancelRun::orchestrate(&runtime_plugins, input).await
     }
 

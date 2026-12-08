@@ -91,6 +91,7 @@ impl BatchDeleteBillScenarioCommitmentModificationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::batch_delete_bill_scenario_commitment_modification::BatchDeleteBillScenarioCommitmentModification::orchestrate(
             &runtime_plugins,
             input,

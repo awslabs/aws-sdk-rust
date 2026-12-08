@@ -86,6 +86,7 @@ impl GetPartnerAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_partner_account::GetPartnerAccount::orchestrate(&runtime_plugins, input).await
     }
 

@@ -94,6 +94,7 @@ impl ReportTaskProgressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::report_task_progress::ReportTaskProgress::orchestrate(&runtime_plugins, input).await
     }
 

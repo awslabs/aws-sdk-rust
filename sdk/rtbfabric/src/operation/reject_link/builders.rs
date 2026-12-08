@@ -87,6 +87,7 @@ impl RejectLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_link::RejectLink::orchestrate(&runtime_plugins, input).await
     }
 

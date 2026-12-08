@@ -86,6 +86,7 @@ impl BatchGetQueryExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_query_execution::BatchGetQueryExecution::orchestrate(&runtime_plugins, input).await
     }
 

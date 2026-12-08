@@ -86,6 +86,7 @@ impl AcknowledgeJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::acknowledge_job::AcknowledgeJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetRetentionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_retention_settings::GetRetentionSettings::orchestrate(&runtime_plugins, input).await
     }
 

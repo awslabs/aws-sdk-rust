@@ -86,6 +86,7 @@ impl DeleteMLInputChannelDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ml_input_channel_data::DeleteMLInputChannelData::orchestrate(&runtime_plugins, input).await
     }
 

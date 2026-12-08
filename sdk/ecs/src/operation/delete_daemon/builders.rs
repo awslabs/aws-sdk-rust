@@ -88,6 +88,7 @@ impl DeleteDaemonFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_daemon::DeleteDaemon::orchestrate(&runtime_plugins, input).await
     }
 

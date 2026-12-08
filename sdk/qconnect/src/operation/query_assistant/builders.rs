@@ -92,6 +92,7 @@ impl QueryAssistantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::query_assistant::QueryAssistant::orchestrate(&runtime_plugins, input).await
     }
 

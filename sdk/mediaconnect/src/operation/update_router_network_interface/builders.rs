@@ -86,6 +86,7 @@ impl UpdateRouterNetworkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_router_network_interface::UpdateRouterNetworkInterface::orchestrate(&runtime_plugins, input).await
     }
 

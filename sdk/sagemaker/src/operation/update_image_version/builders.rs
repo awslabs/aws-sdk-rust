@@ -86,6 +86,7 @@ impl UpdateImageVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_image_version::UpdateImageVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetDataQualityModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_quality_model::GetDataQualityModel::orchestrate(&runtime_plugins, input).await
     }
 

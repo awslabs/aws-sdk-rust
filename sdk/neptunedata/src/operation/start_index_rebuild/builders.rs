@@ -87,6 +87,7 @@ impl StartIndexRebuildFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_index_rebuild::StartIndexRebuild::orchestrate(&runtime_plugins, input).await
     }
 

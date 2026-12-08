@@ -86,6 +86,7 @@ impl DeleteDashboardsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_dashboards::DeleteDashboards::orchestrate(&runtime_plugins, input).await
     }
 

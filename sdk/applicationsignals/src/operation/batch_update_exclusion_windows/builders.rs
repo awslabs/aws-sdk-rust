@@ -86,6 +86,7 @@ impl BatchUpdateExclusionWindowsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_exclusion_windows::BatchUpdateExclusionWindows::orchestrate(&runtime_plugins, input).await
     }
 

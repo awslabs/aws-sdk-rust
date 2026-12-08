@@ -81,6 +81,7 @@ impl GetGlyphsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_glyphs::GetGlyphs::orchestrate(&runtime_plugins, input).await
     }
 

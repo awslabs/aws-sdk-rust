@@ -86,6 +86,7 @@ impl UpdateFirewallDeleteProtectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_firewall_delete_protection::UpdateFirewallDeleteProtection::orchestrate(&runtime_plugins, input).await
     }
 

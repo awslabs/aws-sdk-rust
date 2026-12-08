@@ -91,6 +91,7 @@ impl GetInstanceTypesFromInstanceRequirementsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_instance_types_from_instance_requirements::GetInstanceTypesFromInstanceRequirements::orchestrate(
             &runtime_plugins,
             input,

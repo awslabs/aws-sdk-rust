@@ -100,9 +100,11 @@ impl ListCollaborationMlInputChannelsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_collaboration_ml_input_channels::ListCollaborationMlInputChannelsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                collaboration_ml_input_channels_list: self.collaboration_ml_input_channels_list
+                collaboration_ml_input_channels_list:
+                    self.collaboration_ml_input_channels_list
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_ml_input_channels_list", "collaboration_ml_input_channels_list was not specified but it is required when building ListCollaborationMlInputChannelsOutput")
                     )?

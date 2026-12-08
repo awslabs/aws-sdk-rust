@@ -86,6 +86,7 @@ impl GetAdvancedPromptOptimizationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_advanced_prompt_optimization_job::GetAdvancedPromptOptimizationJob::orchestrate(&runtime_plugins, input).await
     }
 

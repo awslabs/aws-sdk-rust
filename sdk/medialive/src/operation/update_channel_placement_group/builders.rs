@@ -86,6 +86,7 @@ impl UpdateChannelPlacementGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_channel_placement_group::UpdateChannelPlacementGroup::orchestrate(&runtime_plugins, input).await
     }
 

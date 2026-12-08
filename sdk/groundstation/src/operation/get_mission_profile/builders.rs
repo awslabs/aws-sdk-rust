@@ -86,6 +86,7 @@ impl GetMissionProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_mission_profile::GetMissionProfile::orchestrate(&runtime_plugins, input).await
     }
 

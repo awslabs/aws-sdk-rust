@@ -86,6 +86,7 @@ impl DeleteSecondaryNetworkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_secondary_network::DeleteSecondaryNetwork::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateSMBFileShareVisibilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_smb_file_share_visibility::UpdateSMBFileShareVisibility::orchestrate(&runtime_plugins, input).await
     }
 

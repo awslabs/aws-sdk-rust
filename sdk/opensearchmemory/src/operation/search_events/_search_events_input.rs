@@ -18,6 +18,8 @@ pub struct SearchEventsInput {
     pub max_results: ::std::option::Option<i32>,
     /// <p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
+    query_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    sort_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl SearchEventsInput {
     /// <p>The space whose events to search. Use <code>actorId</code> and <code>sessionIds</code> to narrow the search within it.</p>
@@ -66,6 +68,36 @@ impl ::std::fmt::Debug for SearchEventsInput {
     }
 }
 impl SearchEventsInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query`, unless `query` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `query` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `query` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `query`.
+    pub fn query_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.query_v2.0.as_ref(), self.query.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sort`, unless `sort` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `sort` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `sort` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `sort`.
+    pub fn sort_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.sort_v2.0.as_ref(), self.sort.as_ref())
+    }
+}
+impl SearchEventsInput {
     /// Creates a new builder-style object to manufacture [`SearchEventsInput`](crate::operation::search_events::SearchEventsInput).
     pub fn builder() -> crate::operation::search_events::builders::SearchEventsInputBuilder {
         crate::operation::search_events::builders::SearchEventsInputBuilder::default()
@@ -83,6 +115,8 @@ pub struct SearchEventsInputBuilder {
     pub(crate) sort: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) max_results: ::std::option::Option<i32>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
+    pub(crate) query_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) sort_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl SearchEventsInputBuilder {
     /// <p>The space whose events to search. Use <code>actorId</code> and <code>sessionIds</code> to narrow the search within it.</p>
@@ -195,6 +229,50 @@ impl SearchEventsInputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `query` or [`set_query`](Self::set_query).
+    /// When it is set, the built value's `query` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn query_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.query_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query`.
+    ///
+    /// Clearing it with `None` lets a value set with `query` or [`set_query`](Self::set_query) take effect again.
+    pub fn set_query_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.query_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query`, if one was set.
+    pub fn get_query_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.query_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sort`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `sort` or [`set_sort`](Self::set_sort).
+    /// When it is set, the built value's `sort` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn sort_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.sort_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sort`.
+    ///
+    /// Clearing it with `None` lets a value set with `sort` or [`set_sort`](Self::set_sort) take effect again.
+    pub fn set_sort_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.sort_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sort`, if one was set.
+    pub fn get_sort_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.sort_v2
+    }
     /// Consumes the builder and constructs a [`SearchEventsInput`](crate::operation::search_events::SearchEventsInput).
     pub fn build(
         self,
@@ -203,10 +281,12 @@ impl SearchEventsInputBuilder {
             space_id: self.space_id,
             actor_id: self.actor_id,
             session_ids: self.session_ids,
-            query: self.query,
-            sort: self.sort,
+            query: crate::document_v2_slot::public_value(self.query_v2.as_ref(), self.query),
+            sort: crate::document_v2_slot::public_value(self.sort_v2.as_ref(), self.sort),
             max_results: self.max_results,
             next_token: self.next_token,
+            query_v2: crate::document_v2_slot::DocumentV2Slot(self.query_v2),
+            sort_v2: crate::document_v2_slot::DocumentV2Slot(self.sort_v2),
         })
     }
 }

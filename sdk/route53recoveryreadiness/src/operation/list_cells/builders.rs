@@ -80,6 +80,7 @@ impl ListCellsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cells::ListCells::orchestrate(&runtime_plugins, input).await
     }
 

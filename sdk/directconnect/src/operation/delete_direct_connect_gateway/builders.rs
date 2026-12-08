@@ -86,6 +86,7 @@ impl DeleteDirectConnectGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_direct_connect_gateway::DeleteDirectConnectGateway::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl DeleteIpamPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ipam_pool::DeleteIpamPool::orchestrate(&runtime_plugins, input).await
     }
 

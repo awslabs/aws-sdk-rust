@@ -80,6 +80,7 @@ impl UpdateBotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_bot::UpdateBot::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListMFADevicesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_mfa_devices::ListMFADevices::orchestrate(&runtime_plugins, input).await
     }
 

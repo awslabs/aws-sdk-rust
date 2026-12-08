@@ -86,6 +86,7 @@ impl CreateVPCConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_vpc_connection::CreateVPCConnection::orchestrate(&runtime_plugins, input).await
     }
 

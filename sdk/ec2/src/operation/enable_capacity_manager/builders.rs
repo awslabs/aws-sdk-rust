@@ -86,6 +86,7 @@ impl EnableCapacityManagerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_capacity_manager::EnableCapacityManager::orchestrate(&runtime_plugins, input).await
     }
 

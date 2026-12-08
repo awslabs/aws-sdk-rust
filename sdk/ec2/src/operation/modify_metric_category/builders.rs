@@ -88,6 +88,7 @@ impl ModifyMetricCategoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_metric_category::ModifyMetricCategory::orchestrate(&runtime_plugins, input).await
     }
 

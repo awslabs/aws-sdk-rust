@@ -86,6 +86,7 @@ impl StartCampaignFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_campaign::StartCampaign::orchestrate(&runtime_plugins, input).await
     }
 

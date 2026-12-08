@@ -97,6 +97,7 @@ impl CreateUserPoolDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_user_pool_domain::CreateUserPoolDomain::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateTrainedModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_trained_model::CreateTrainedModel::orchestrate(&runtime_plugins, input).await
     }
 

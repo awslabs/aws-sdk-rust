@@ -104,6 +104,7 @@ impl ListContainerGroupDefinitionVersionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_container_group_definition_versions::ListContainerGroupDefinitionVersions::orchestrate(&runtime_plugins, input).await
     }
 

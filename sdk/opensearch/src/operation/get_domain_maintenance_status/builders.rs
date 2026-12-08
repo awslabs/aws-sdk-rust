@@ -86,6 +86,7 @@ impl GetDomainMaintenanceStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_maintenance_status::GetDomainMaintenanceStatus::orchestrate(&runtime_plugins, input).await
     }
 

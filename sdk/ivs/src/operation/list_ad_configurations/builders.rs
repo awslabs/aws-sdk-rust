@@ -86,6 +86,7 @@ impl ListAdConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ad_configurations::ListAdConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

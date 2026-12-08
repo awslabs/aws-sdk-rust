@@ -86,6 +86,7 @@ impl GetProxyConfigurationContentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_proxy_configuration_contents::GetProxyConfigurationContents::orchestrate(&runtime_plugins, input).await
     }
 

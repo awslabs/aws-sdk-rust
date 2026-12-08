@@ -89,6 +89,7 @@ impl UpdateFeedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_feed::UpdateFeed::orchestrate(&runtime_plugins, input).await
     }
 

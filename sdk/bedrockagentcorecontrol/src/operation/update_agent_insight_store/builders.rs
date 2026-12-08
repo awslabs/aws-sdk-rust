@@ -86,6 +86,7 @@ impl UpdateAgentInsightStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_insight_store::UpdateAgentInsightStore::orchestrate(&runtime_plugins, input).await
     }
 

@@ -173,6 +173,7 @@ impl CreateQueryLoggingConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_query_logging_config::CreateQueryLoggingConfig::orchestrate(&runtime_plugins, input).await
     }
 

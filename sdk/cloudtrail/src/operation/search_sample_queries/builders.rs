@@ -89,6 +89,7 @@ impl SearchSampleQueriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_sample_queries::SearchSampleQueries::orchestrate(&runtime_plugins, input).await
     }
 

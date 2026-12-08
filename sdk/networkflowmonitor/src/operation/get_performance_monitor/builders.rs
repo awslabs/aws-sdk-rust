@@ -86,6 +86,7 @@ impl GetPerformanceMonitorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_performance_monitor::GetPerformanceMonitor::orchestrate(&runtime_plugins, input).await
     }
 

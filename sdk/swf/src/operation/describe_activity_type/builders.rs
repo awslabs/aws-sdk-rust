@@ -103,6 +103,7 @@ impl DescribeActivityTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_activity_type::DescribeActivityType::orchestrate(&runtime_plugins, input).await
     }
 

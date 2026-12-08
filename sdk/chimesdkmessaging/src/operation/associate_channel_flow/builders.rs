@@ -88,6 +88,7 @@ impl AssociateChannelFlowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_channel_flow::AssociateChannelFlow::orchestrate(&runtime_plugins, input).await
     }
 

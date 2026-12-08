@@ -99,6 +99,7 @@ impl GeneratePinDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_pin_data::GeneratePinData::orchestrate(&runtime_plugins, input).await
     }
 

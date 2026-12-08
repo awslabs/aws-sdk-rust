@@ -86,6 +86,7 @@ impl AssociateDataShareConsumerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_data_share_consumer::AssociateDataShareConsumer::orchestrate(&runtime_plugins, input).await
     }
 

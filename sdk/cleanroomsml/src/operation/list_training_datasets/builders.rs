@@ -86,6 +86,7 @@ impl ListTrainingDatasetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_training_datasets::ListTrainingDatasets::orchestrate(&runtime_plugins, input).await
     }
 

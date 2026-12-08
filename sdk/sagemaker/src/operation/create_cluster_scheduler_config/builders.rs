@@ -86,6 +86,7 @@ impl CreateClusterSchedulerConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_cluster_scheduler_config::CreateClusterSchedulerConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListInboundInvitationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_inbound_invitations::ListInboundInvitations::orchestrate(&runtime_plugins, input).await
     }
 

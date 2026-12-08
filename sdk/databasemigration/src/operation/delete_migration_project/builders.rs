@@ -89,6 +89,7 @@ impl DeleteMigrationProjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_migration_project::DeleteMigrationProject::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListCustomRoutingEndpointGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_custom_routing_endpoint_groups::ListCustomRoutingEndpointGroups::orchestrate(&runtime_plugins, input).await
     }
 

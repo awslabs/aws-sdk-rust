@@ -86,6 +86,7 @@ impl DeactivateSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deactivate_subscription::DeactivateSubscription::orchestrate(&runtime_plugins, input).await
     }
 

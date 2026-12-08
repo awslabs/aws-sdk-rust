@@ -87,6 +87,7 @@ impl DisassociateOpportunityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_opportunity::DisassociateOpportunity::orchestrate(&runtime_plugins, input).await
     }
 

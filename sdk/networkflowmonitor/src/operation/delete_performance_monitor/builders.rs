@@ -86,6 +86,7 @@ impl DeletePerformanceMonitorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_performance_monitor::DeletePerformanceMonitor::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetParallelDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_parallel_data::GetParallelData::orchestrate(&runtime_plugins, input).await
     }
 

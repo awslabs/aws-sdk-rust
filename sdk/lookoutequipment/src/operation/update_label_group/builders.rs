@@ -90,6 +90,7 @@ impl UpdateLabelGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_label_group::UpdateLabelGroup::orchestrate(&runtime_plugins, input).await
     }
 

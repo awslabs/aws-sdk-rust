@@ -86,6 +86,7 @@ impl UpdateAssetFileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_asset_file::UpdateAssetFile::orchestrate(&runtime_plugins, input).await
     }
 
@@ -177,6 +178,27 @@ impl UpdateAssetFileFluentBuilder {
     /// <p>Metadata fields to update. Only the fields present in this document are updated. Omitted fields retain their current values.</p>
     pub fn get_metadata(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_metadata()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `metadata` or [`set_metadata`](Self::set_metadata).
+    /// When it is set, the built value's `metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.metadata_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `metadata` or [`set_metadata`](Self::set_metadata) take effect again.
+    pub fn set_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_metadata_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, if one was set.
+    pub fn get_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_metadata_v2()
     }
     /// <p>A unique, case-sensitive identifier used for idempotent asset file update</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {

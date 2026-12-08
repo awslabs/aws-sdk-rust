@@ -86,6 +86,7 @@ impl RemoveAutoTerminationPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_auto_termination_policy::RemoveAutoTerminationPolicy::orchestrate(&runtime_plugins, input).await
     }
 

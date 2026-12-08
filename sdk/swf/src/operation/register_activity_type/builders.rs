@@ -107,6 +107,7 @@ impl RegisterActivityTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_activity_type::RegisterActivityType::orchestrate(&runtime_plugins, input).await
     }
 

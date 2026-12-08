@@ -57,7 +57,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-securityhub = "1.143.0"
+//! aws-sdk-securityhub = "1.144.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -216,6 +216,8 @@ mod type_registry;
 pub mod types;
 
 pub(crate) mod client_idempotency_token;
+
+mod document_v2_slot;
 
 mod idempotency_token;
 

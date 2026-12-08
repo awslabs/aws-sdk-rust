@@ -90,6 +90,7 @@ impl UpdateGameSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_game_session::UpdateGameSession::orchestrate(&runtime_plugins, input).await
     }
 

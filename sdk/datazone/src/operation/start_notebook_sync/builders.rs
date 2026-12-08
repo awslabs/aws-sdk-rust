@@ -86,6 +86,7 @@ impl StartNotebookSyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_notebook_sync::StartNotebookSync::orchestrate(&runtime_plugins, input).await
     }
 

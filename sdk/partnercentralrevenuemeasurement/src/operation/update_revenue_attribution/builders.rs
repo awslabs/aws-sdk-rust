@@ -86,6 +86,7 @@ impl UpdateRevenueAttributionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_revenue_attribution::UpdateRevenueAttribution::orchestrate(&runtime_plugins, input).await
     }
 

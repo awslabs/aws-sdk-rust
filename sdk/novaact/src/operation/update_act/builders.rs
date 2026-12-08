@@ -80,6 +80,7 @@ impl UpdateActFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_act::UpdateAct::orchestrate(&runtime_plugins, input).await
     }
 

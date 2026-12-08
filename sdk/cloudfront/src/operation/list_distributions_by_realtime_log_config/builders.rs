@@ -91,6 +91,7 @@ impl ListDistributionsByRealtimeLogConfigFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_distributions_by_realtime_log_config::ListDistributionsByRealtimeLogConfig::orchestrate(&runtime_plugins, input).await
     }
 

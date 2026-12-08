@@ -80,6 +80,7 @@ impl GetDNSSECFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dnssec::GetDNSSEC::orchestrate(&runtime_plugins, input).await
     }
 

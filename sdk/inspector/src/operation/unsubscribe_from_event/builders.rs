@@ -86,6 +86,7 @@ impl UnsubscribeFromEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unsubscribe_from_event::UnsubscribeFromEvent::orchestrate(&runtime_plugins, input).await
     }
 

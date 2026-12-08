@@ -88,6 +88,7 @@ impl RestoreDeadLetterQueueRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_dead_letter_queue_records::RestoreDeadLetterQueueRecords::orchestrate(&runtime_plugins, input).await
     }
 

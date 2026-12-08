@@ -86,6 +86,7 @@ impl StopEvaluationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_evaluation_job::StopEvaluationJob::orchestrate(&runtime_plugins, input).await
     }
 

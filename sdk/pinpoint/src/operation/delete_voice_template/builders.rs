@@ -86,6 +86,7 @@ impl DeleteVoiceTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_voice_template::DeleteVoiceTemplate::orchestrate(&runtime_plugins, input).await
     }
 

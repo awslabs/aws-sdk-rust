@@ -86,6 +86,7 @@ impl UpdateRulesetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ruleset::UpdateRuleset::orchestrate(&runtime_plugins, input).await
     }
 

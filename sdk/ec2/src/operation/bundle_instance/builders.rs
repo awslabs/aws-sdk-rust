@@ -89,6 +89,7 @@ impl BundleInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::bundle_instance::BundleInstance::orchestrate(&runtime_plugins, input).await
     }
 

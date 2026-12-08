@@ -87,6 +87,7 @@ impl StartUserAccessTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_user_access_tasks::StartUserAccessTasks::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl GetTextDetectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_text_detection::GetTextDetection::orchestrate(&runtime_plugins, input).await
     }
 

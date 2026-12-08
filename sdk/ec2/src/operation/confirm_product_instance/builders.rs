@@ -86,6 +86,7 @@ impl ConfirmProductInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_product_instance::ConfirmProductInstance::orchestrate(&runtime_plugins, input).await
     }
 

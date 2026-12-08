@@ -86,6 +86,7 @@ impl BatchUpdateTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_task::BatchUpdateTask::orchestrate(&runtime_plugins, input).await
     }
 

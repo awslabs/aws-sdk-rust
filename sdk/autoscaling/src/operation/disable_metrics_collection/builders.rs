@@ -86,6 +86,7 @@ impl DisableMetricsCollectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_metrics_collection::DisableMetricsCollection::orchestrate(&runtime_plugins, input).await
     }
 

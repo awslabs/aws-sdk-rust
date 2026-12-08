@@ -91,6 +91,7 @@ impl DeleteTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_tags::DeleteTags::orchestrate(&runtime_plugins, input).await
     }
 

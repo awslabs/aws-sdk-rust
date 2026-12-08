@@ -86,6 +86,7 @@ impl DetachVolumeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_volume::DetachVolume::orchestrate(&runtime_plugins, input).await
     }
 

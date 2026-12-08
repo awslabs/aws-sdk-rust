@@ -88,6 +88,7 @@ impl ListOpenCypherQueriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_open_cypher_queries::ListOpenCypherQueries::orchestrate(&runtime_plugins, input).await
     }
 

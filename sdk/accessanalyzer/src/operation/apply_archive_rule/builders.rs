@@ -86,6 +86,7 @@ impl ApplyArchiveRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::apply_archive_rule::ApplyArchiveRule::orchestrate(&runtime_plugins, input).await
     }
 

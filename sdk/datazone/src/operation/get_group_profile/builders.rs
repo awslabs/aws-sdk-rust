@@ -86,6 +86,7 @@ impl GetGroupProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_group_profile::GetGroupProfile::orchestrate(&runtime_plugins, input).await
     }
 

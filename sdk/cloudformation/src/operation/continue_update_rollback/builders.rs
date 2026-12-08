@@ -89,6 +89,7 @@ impl ContinueUpdateRollbackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::continue_update_rollback::ContinueUpdateRollback::orchestrate(&runtime_plugins, input).await
     }
 

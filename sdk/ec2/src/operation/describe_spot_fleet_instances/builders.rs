@@ -86,6 +86,7 @@ impl DescribeSpotFleetInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_spot_fleet_instances::DescribeSpotFleetInstances::orchestrate(&runtime_plugins, input).await
     }
 

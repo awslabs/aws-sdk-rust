@@ -80,6 +80,7 @@ impl EnableSsoFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_sso::EnableSso::orchestrate(&runtime_plugins, input).await
     }
 

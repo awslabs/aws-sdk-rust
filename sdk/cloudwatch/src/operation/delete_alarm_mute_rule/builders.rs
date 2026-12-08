@@ -90,6 +90,7 @@ impl DeleteAlarmMuteRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_alarm_mute_rule::DeleteAlarmMuteRule::orchestrate(&runtime_plugins, input).await
     }
 

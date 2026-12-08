@@ -86,6 +86,7 @@ impl MergeBranchesByFastForwardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::merge_branches_by_fast_forward::MergeBranchesByFastForward::orchestrate(&runtime_plugins, input).await
     }
 

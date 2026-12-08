@@ -86,6 +86,7 @@ impl BatchUpdateCustomVocabularyItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_custom_vocabulary_item::BatchUpdateCustomVocabularyItem::orchestrate(&runtime_plugins, input).await
     }
 

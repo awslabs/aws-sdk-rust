@@ -87,6 +87,7 @@ impl ModifyReplicationConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_replication_config::ModifyReplicationConfig::orchestrate(&runtime_plugins, input).await
     }
 

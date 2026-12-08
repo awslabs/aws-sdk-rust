@@ -92,6 +92,7 @@ impl UpdateRecoveryPointLifecycleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_recovery_point_lifecycle::UpdateRecoveryPointLifecycle::orchestrate(&runtime_plugins, input).await
     }
 

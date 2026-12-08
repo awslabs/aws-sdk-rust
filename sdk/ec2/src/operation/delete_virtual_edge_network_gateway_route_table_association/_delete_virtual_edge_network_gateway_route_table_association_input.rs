@@ -92,11 +92,14 @@ impl DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::delete_virtual_edge_network_gateway_route_table_association::DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput {
-                client_token: self.client_token
+                client_token:
+                    self.client_token
                 ,
-                virtual_edge_network_gateway_route_table_association_id: self.virtual_edge_network_gateway_route_table_association_id
+                virtual_edge_network_gateway_route_table_association_id:
+                    self.virtual_edge_network_gateway_route_table_association_id
                 ,
-                dry_run: self.dry_run
+                dry_run:
+                    self.dry_run
                 ,
             }
         )

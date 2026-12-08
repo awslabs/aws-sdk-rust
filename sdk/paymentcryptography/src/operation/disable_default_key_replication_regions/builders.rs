@@ -97,6 +97,7 @@ impl DisableDefaultKeyReplicationRegionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::disable_default_key_replication_regions::DisableDefaultKeyReplicationRegions::orchestrate(&runtime_plugins, input).await
     }
 

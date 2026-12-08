@@ -88,6 +88,7 @@ impl GetJobDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_job_details::GetJobDetails::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CompleteRolloutFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_rollout::CompleteRollout::orchestrate(&runtime_plugins, input).await
     }
 

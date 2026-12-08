@@ -83,6 +83,7 @@ impl TagStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_stream::TagStream::orchestrate(&runtime_plugins, input).await
     }
 

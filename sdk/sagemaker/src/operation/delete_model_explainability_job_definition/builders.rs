@@ -89,6 +89,7 @@ impl DeleteModelExplainabilityJobDefinitionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_model_explainability_job_definition::DeleteModelExplainabilityJobDefinition::orchestrate(&runtime_plugins, input)
             .await
     }

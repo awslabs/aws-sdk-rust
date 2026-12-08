@@ -86,6 +86,7 @@ impl DeleteAdapterVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_adapter_version::DeleteAdapterVersion::orchestrate(&runtime_plugins, input).await
     }
 

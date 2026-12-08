@@ -89,6 +89,7 @@ impl DetachThingPrincipalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_thing_principal::DetachThingPrincipal::orchestrate(&runtime_plugins, input).await
     }
 

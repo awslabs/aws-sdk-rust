@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+use crate::cache_file_permissions::cache_file_permissions;
 use aws_runtime::fs_util::{home_dir, Os};
 use aws_smithy_json::deserialize::token::skip_value;
 use aws_smithy_json::deserialize::Token;
@@ -344,7 +345,7 @@ pub(super) async fn save_cached_token(
 
     let home = home_dir(env, Os::real()).ok_or(CachedSsoTokenError::NoHomeDirectory)?;
     let path = cached_token_path(identifier, &home);
-    fs.write(&path, out.as_bytes())
+    fs.write_with_permissions(&path, out.as_bytes(), cache_file_permissions(env))
         .await
         .map_err(|err| CachedSsoTokenError::IoError {
             what: "write",
@@ -565,6 +566,114 @@ mod tests {
             r#"{"accessToken":"access-token","expiresAt":"1971-08-02T16:53:20Z","refreshToken":"refresh-token","clientId":"client-id","clientSecret":"client-secret","registrationExpiresAt":"1973-03-03T09:46:40Z","region":"region","startUrl":"start-url"}"#,
             contents_str,
         );
+    }
+
+    #[cfg(unix)]
+    fn minimal_token() -> CachedSsoToken {
+        CachedSsoToken {
+            access_token: Zeroizing::new("access-token".into()),
+            client_id: None,
+            client_secret: None,
+            expires_at: SystemTime::UNIX_EPOCH + Duration::from_secs(50_000_000),
+            refresh_token: None,
+            region: None,
+            registration_expires_at: None,
+            start_url: None,
+        }
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn save_cached_token_keeps_the_mode_of_an_existing_file() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let home = tempfile::tempdir().expect("create temp dir");
+        std::fs::create_dir_all(home.path().join(".aws/sso/cache")).expect("create cache dir");
+        let home = home.path().to_str().expect("utf-8 path");
+        let path = super::cached_token_path("existing", home);
+        std::fs::write(&path, b"{}").expect("create existing cache file");
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o640))
+            .expect("set permissions");
+
+        let env = Env::from_slice(&[("HOME", home)]);
+        super::save_cached_token(&env, &Fs::real(), "existing", &minimal_token())
+            .await
+            .expect("success");
+
+        let saved = std::fs::read_to_string(&path).expect("read cache file");
+        assert!(saved.contains(r#""accessToken":"access-token""#), "{saved}");
+        let mode = std::fs::metadata(&path)
+            .expect("metadata")
+            .permissions()
+            .mode()
+            & 0o777;
+        assert_eq!(0o640, mode, "an existing cache file keeps its mode");
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn save_cached_token_creates_files_with_the_configured_permissions() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let token = minimal_token();
+        let home = tempfile::tempdir().expect("create temp dir");
+        std::fs::create_dir_all(home.path().join(".aws/sso/cache")).expect("create cache dir");
+        let home = home.path().to_str().expect("utf-8 path");
+        let mode = |path: &std::path::Path| {
+            std::fs::metadata(path)
+                .expect("metadata")
+                .permissions()
+                .mode()
+                & 0o777
+        };
+        // `std::fs::write` creates a file with the default mode for this process's umask
+        let reference = std::path::Path::new(home).join("reference");
+        std::fs::write(&reference, b"x").expect("create reference file");
+
+        for (identifier, setting, expected) in [
+            ("default", None, 0o600),
+            ("unrestricted", Some("UNRESTRICTED"), mode(&reference)),
+        ] {
+            let mut vars = vec![("HOME", home)];
+            vars.extend(setting.map(|value| ("AWS_RESTRICT_FILE_PERMISSIONS", value)));
+            super::save_cached_token(&Env::from_slice(&vars), &Fs::real(), identifier, &token)
+                .await
+                .expect("success");
+            let path = super::cached_token_path(identifier, home);
+            assert_eq!(
+                expected,
+                mode(&path),
+                "{identifier}: mode {:o}",
+                mode(&path)
+            );
+        }
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn save_cached_token_does_not_create_a_missing_cache_directory() {
+        let home = tempfile::tempdir().expect("create temp dir");
+        // Only the last directory is missing
+        let sso_dir = home.path().join(".aws/sso");
+        std::fs::create_dir_all(&sso_dir).expect("create sso dir");
+        let home = home.path().to_str().expect("utf-8 path");
+
+        let env = Env::from_slice(&[("HOME", home)]);
+        let err = super::save_cached_token(&env, &Fs::real(), "missing", &minimal_token())
+            .await
+            .expect_err("the cache directory doesn't exist");
+
+        assert!(
+            matches!(&err, CachedSsoTokenError::IoError { what: "write", source, .. }
+                if source.kind() == std::io::ErrorKind::NotFound),
+            "incorrect error: {err:?}"
+        );
+        // Saving doesn't create directories. If that changes, a new directory needs mode `0o700`
+        let entries: Vec<_> = std::fs::read_dir(&sso_dir)
+            .expect("read sso dir")
+            .map(|entry| entry.expect("entry").file_name())
+            .collect();
+        assert!(entries.is_empty(), "created {entries:?}");
     }
 
     #[tokio::test]

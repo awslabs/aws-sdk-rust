@@ -86,6 +86,7 @@ impl ListTrainedModelVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_trained_model_versions::ListTrainedModelVersions::orchestrate(&runtime_plugins, input).await
     }
 

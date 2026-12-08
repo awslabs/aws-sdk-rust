@@ -86,6 +86,7 @@ impl GetBusinessPlanItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_business_plan_item::GetBusinessPlanItem::orchestrate(&runtime_plugins, input).await
     }
 

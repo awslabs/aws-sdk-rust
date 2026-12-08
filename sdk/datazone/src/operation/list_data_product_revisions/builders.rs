@@ -95,6 +95,7 @@ impl ListDataProductRevisionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_product_revisions::ListDataProductRevisions::orchestrate(&runtime_plugins, input).await
     }
 

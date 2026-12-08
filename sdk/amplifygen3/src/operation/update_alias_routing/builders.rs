@@ -86,6 +86,7 @@ impl UpdateAliasRoutingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_alias_routing::UpdateAliasRouting::orchestrate(&runtime_plugins, input).await
     }
 

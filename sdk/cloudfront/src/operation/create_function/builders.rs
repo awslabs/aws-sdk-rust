@@ -89,6 +89,7 @@ impl CreateFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_function::CreateFunction::orchestrate(&runtime_plugins, input).await
     }
 

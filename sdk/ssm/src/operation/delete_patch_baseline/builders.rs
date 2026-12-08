@@ -86,6 +86,7 @@ impl DeletePatchBaselineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_patch_baseline::DeletePatchBaseline::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetCloudFormationStackRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cloud_formation_stack_records::GetCloudFormationStackRecords::orchestrate(&runtime_plugins, input).await
     }
 

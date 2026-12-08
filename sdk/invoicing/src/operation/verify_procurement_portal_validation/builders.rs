@@ -87,6 +87,7 @@ impl VerifyProcurementPortalValidationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_procurement_portal_validation::VerifyProcurementPortalValidation::orchestrate(&runtime_plugins, input).await
     }
 

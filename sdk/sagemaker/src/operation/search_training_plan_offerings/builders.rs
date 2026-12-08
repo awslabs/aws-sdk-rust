@@ -93,6 +93,7 @@ impl SearchTrainingPlanOfferingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_training_plan_offerings::SearchTrainingPlanOfferings::orchestrate(&runtime_plugins, input).await
     }
 

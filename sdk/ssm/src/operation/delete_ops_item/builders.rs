@@ -98,6 +98,7 @@ impl DeleteOpsItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ops_item::DeleteOpsItem::orchestrate(&runtime_plugins, input).await
     }
 

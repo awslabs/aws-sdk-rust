@@ -86,6 +86,7 @@ impl ListWorkspaceMediaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workspace_media::ListWorkspaceMedia::orchestrate(&runtime_plugins, input).await
     }
 

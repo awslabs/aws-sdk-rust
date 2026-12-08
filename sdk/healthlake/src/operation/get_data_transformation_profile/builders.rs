@@ -86,6 +86,7 @@ impl GetDataTransformationProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_transformation_profile::GetDataTransformationProfile::orchestrate(&runtime_plugins, input).await
     }
 

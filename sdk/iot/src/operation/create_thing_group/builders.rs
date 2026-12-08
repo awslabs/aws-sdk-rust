@@ -90,6 +90,7 @@ impl CreateThingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_thing_group::CreateThingGroup::orchestrate(&runtime_plugins, input).await
     }
 

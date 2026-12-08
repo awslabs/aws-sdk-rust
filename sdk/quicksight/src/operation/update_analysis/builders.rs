@@ -86,6 +86,7 @@ impl UpdateAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_analysis::UpdateAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

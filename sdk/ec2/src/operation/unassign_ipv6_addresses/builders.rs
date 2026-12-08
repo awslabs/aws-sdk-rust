@@ -86,6 +86,7 @@ impl UnassignIpv6AddressesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unassign_ipv6_addresses::UnassignIpv6Addresses::orchestrate(&runtime_plugins, input).await
     }
 

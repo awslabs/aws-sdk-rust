@@ -90,6 +90,7 @@ impl DisconnectParticipantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disconnect_participant::DisconnectParticipant::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetCloudAutonomousVmClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cloud_autonomous_vm_cluster::GetCloudAutonomousVmCluster::orchestrate(&runtime_plugins, input).await
     }
 

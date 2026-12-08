@@ -95,6 +95,7 @@ impl UpdateOriginRequestPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_origin_request_policy::UpdateOriginRequestPolicy::orchestrate(&runtime_plugins, input).await
     }
 

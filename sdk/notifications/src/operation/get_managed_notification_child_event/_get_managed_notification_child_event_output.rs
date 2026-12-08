@@ -138,22 +138,26 @@ impl GetManagedNotificationChildEventOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_managed_notification_child_event::GetManagedNotificationChildEventOutput {
-                arn: self.arn
+                arn:
+                    self.arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("arn", "arn was not specified but it is required when building GetManagedNotificationChildEventOutput")
                     )?
                 ,
-                managed_notification_configuration_arn: self.managed_notification_configuration_arn
+                managed_notification_configuration_arn:
+                    self.managed_notification_configuration_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("managed_notification_configuration_arn", "managed_notification_configuration_arn was not specified but it is required when building GetManagedNotificationChildEventOutput")
                     )?
                 ,
-                creation_time: self.creation_time
+                creation_time:
+                    self.creation_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("creation_time", "creation_time was not specified but it is required when building GetManagedNotificationChildEventOutput")
                     )?
                 ,
-                content: self.content
+                content:
+                    self.content
                 ,
                 _request_id: self._request_id,
             }

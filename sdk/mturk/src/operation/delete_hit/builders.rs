@@ -92,6 +92,7 @@ impl DeleteHITFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hit::DeleteHIT::orchestrate(&runtime_plugins, input).await
     }
 

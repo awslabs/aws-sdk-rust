@@ -87,6 +87,7 @@ impl GetInternetEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_internet_event::GetInternetEvent::orchestrate(&runtime_plugins, input).await
     }
 

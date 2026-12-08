@@ -32,7 +32,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::KbTemplate
         &self,
         ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer,
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
-        if let Some(ref val) = self.template {
+        if let Some(val) = self.template_v2() {
+            ser.write_document_v2(&KBTEMPLATECONFIGURATION_MEMBER_TEMPLATE, val)?;
+        } else if let Some(ref val) = self.template {
             ser.write_document(&KBTEMPLATECONFIGURATION_MEMBER_TEMPLATE, val)?;
         }
         Ok(())
@@ -56,7 +58,7 @@ impl crate::types::builders::KbTemplateConfigurationBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.template = Some(deser.read_document(member)?);
+                        self.template_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

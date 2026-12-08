@@ -86,6 +86,7 @@ impl DeleteSyslogConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_syslog_configuration::DeleteSyslogConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

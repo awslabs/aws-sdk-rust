@@ -86,6 +86,7 @@ impl UpdateApprovalActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_approval_action::UpdateApprovalAction::orchestrate(&runtime_plugins, input).await
     }
 

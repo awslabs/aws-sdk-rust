@@ -89,6 +89,7 @@ impl AssociateNatGatewayAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_nat_gateway_address::AssociateNatGatewayAddress::orchestrate(&runtime_plugins, input).await
     }
 

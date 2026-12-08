@@ -86,6 +86,7 @@ impl UpdateDataQualityRulesetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_quality_ruleset::UpdateDataQualityRuleset::orchestrate(&runtime_plugins, input).await
     }
 

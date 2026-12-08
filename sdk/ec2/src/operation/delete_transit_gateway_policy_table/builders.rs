@@ -86,6 +86,7 @@ impl DeleteTransitGatewayPolicyTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_transit_gateway_policy_table::DeleteTransitGatewayPolicyTable::orchestrate(&runtime_plugins, input).await
     }
 

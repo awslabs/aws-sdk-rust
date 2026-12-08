@@ -86,6 +86,7 @@ impl ListInferenceRecommendationsJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_inference_recommendations_jobs::ListInferenceRecommendationsJobs::orchestrate(&runtime_plugins, input).await
     }
 

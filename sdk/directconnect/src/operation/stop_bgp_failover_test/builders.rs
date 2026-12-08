@@ -86,6 +86,7 @@ impl StopBgpFailoverTestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_bgp_failover_test::StopBgpFailoverTest::orchestrate(&runtime_plugins, input).await
     }
 

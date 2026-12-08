@@ -86,6 +86,7 @@ impl GetSellingSystemSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_selling_system_settings::GetSellingSystemSettings::orchestrate(&runtime_plugins, input).await
     }
 

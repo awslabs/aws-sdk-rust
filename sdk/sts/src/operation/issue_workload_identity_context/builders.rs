@@ -92,6 +92,7 @@ impl IssueWorkloadIdentityContextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::issue_workload_identity_context::IssueWorkloadIdentityContext::orchestrate(&runtime_plugins, input).await
     }
 

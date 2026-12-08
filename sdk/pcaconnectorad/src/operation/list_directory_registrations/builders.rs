@@ -86,6 +86,7 @@ impl ListDirectoryRegistrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_directory_registrations::ListDirectoryRegistrations::orchestrate(&runtime_plugins, input).await
     }
 

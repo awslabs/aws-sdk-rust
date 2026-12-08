@@ -103,9 +103,11 @@ impl ListCollaborationTrainedModelInferenceJobsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_collaboration_trained_model_inference_jobs::ListCollaborationTrainedModelInferenceJobsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                collaboration_trained_model_inference_jobs: self.collaboration_trained_model_inference_jobs
+                collaboration_trained_model_inference_jobs:
+                    self.collaboration_trained_model_inference_jobs
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_trained_model_inference_jobs", "collaboration_trained_model_inference_jobs was not specified but it is required when building ListCollaborationTrainedModelInferenceJobsOutput")
                     )?

@@ -86,6 +86,7 @@ impl GetSyncConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sync_configuration::GetSyncConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ApplySecurityGroupsToLoadBalancerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::apply_security_groups_to_load_balancer::ApplySecurityGroupsToLoadBalancer::orchestrate(&runtime_plugins, input).await
     }
 

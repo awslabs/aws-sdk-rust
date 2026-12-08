@@ -88,6 +88,7 @@ impl ModifyWorkspacePropertiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_workspace_properties::ModifyWorkspaceProperties::orchestrate(&runtime_plugins, input).await
     }
 

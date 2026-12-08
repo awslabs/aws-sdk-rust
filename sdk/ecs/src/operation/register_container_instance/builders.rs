@@ -89,6 +89,7 @@ impl RegisterContainerInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_container_instance::RegisterContainerInstance::orchestrate(&runtime_plugins, input).await
     }
 

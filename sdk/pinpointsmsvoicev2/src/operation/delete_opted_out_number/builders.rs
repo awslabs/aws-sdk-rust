@@ -88,6 +88,7 @@ impl DeleteOptedOutNumberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_opted_out_number::DeleteOptedOutNumber::orchestrate(&runtime_plugins, input).await
     }
 

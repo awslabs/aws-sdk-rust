@@ -87,6 +87,7 @@ impl GetEC2InstanceRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ec2_instance_recommendations::GetEC2InstanceRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

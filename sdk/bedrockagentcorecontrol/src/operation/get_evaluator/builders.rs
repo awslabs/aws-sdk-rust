@@ -86,6 +86,7 @@ impl GetEvaluatorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_evaluator::GetEvaluator::orchestrate(&runtime_plugins, input).await
     }
 

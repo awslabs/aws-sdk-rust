@@ -87,6 +87,7 @@ impl ListAccountAssignmentDeletionStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_account_assignment_deletion_status::ListAccountAssignmentDeletionStatus::orchestrate(&runtime_plugins, input).await
     }
 

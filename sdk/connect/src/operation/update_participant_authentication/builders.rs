@@ -94,6 +94,7 @@ impl UpdateParticipantAuthenticationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_participant_authentication::UpdateParticipantAuthentication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeAlarmContributorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_alarm_contributors::DescribeAlarmContributors::orchestrate(&runtime_plugins, input).await
     }
 

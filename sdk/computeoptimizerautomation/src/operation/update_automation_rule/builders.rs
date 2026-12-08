@@ -86,6 +86,7 @@ impl UpdateAutomationRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_automation_rule::UpdateAutomationRule::orchestrate(&runtime_plugins, input).await
     }
 

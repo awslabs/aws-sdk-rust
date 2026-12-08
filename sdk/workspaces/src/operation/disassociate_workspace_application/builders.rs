@@ -86,6 +86,7 @@ impl DisassociateWorkspaceApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_workspace_application::DisassociateWorkspaceApplication::orchestrate(&runtime_plugins, input).await
     }
 

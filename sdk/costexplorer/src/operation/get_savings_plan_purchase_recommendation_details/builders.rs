@@ -88,6 +88,7 @@ impl GetSavingsPlanPurchaseRecommendationDetailsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_savings_plan_purchase_recommendation_details::GetSavingsPlanPurchaseRecommendationDetails::orchestrate(
             &runtime_plugins,
             input,

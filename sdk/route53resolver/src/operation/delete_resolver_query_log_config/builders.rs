@@ -88,6 +88,7 @@ impl DeleteResolverQueryLogConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resolver_query_log_config::DeleteResolverQueryLogConfig::orchestrate(&runtime_plugins, input).await
     }
 

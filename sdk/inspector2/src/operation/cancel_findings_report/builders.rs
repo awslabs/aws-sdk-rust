@@ -86,6 +86,7 @@ impl CancelFindingsReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_findings_report::CancelFindingsReport::orchestrate(&runtime_plugins, input).await
     }
 

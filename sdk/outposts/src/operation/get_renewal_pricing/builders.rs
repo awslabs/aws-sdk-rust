@@ -86,6 +86,7 @@ impl GetRenewalPricingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_renewal_pricing::GetRenewalPricing::orchestrate(&runtime_plugins, input).await
     }
 

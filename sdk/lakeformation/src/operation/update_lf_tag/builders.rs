@@ -86,6 +86,7 @@ impl UpdateLFTagFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_lf_tag::UpdateLFTag::orchestrate(&runtime_plugins, input).await
     }
 

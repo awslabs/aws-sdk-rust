@@ -86,6 +86,7 @@ impl UpdateMetricAttributionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_metric_attribution::UpdateMetricAttribution::orchestrate(&runtime_plugins, input).await
     }
 

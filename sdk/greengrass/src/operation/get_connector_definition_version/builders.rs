@@ -86,6 +86,7 @@ impl GetConnectorDefinitionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_connector_definition_version::GetConnectorDefinitionVersion::orchestrate(&runtime_plugins, input).await
     }
 

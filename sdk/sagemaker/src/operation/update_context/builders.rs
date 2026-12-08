@@ -86,6 +86,7 @@ impl UpdateContextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_context::UpdateContext::orchestrate(&runtime_plugins, input).await
     }
 

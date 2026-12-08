@@ -86,6 +86,7 @@ impl EstimateTemplateCostFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::estimate_template_cost::EstimateTemplateCost::orchestrate(&runtime_plugins, input).await
     }
 

@@ -22,6 +22,16 @@ pub struct Transcript {
     pub issues_detected: ::std::option::Option<::std::vec::Vec<crate::types::IssueDetected>>,
     /// <p>The language code detected for this piece of transcript, for example, <code>en-US</code>.</p>
     pub language_code: ::std::option::Option<::std::string::String>,
+    /// <p>The stage of the contact in which this piece of transcript occurred. For transcripts, the value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AUTOMATED_INTERACTION</code>: The self-service part of the contact, such as an interactive voice response (IVR) system, before an agent joins.</p></li>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// </ul>
+    pub interaction_stage: ::std::option::Option<crate::types::InteractionStage>,
+    /// <p>How the customer provided this input. Valid values are <code>VOICE</code> and <code>DTMF</code> (keypad entry).</p>
+    pub input_type: ::std::option::Option<crate::types::InputType>,
 }
 impl Transcript {
     /// <p>The identifier of the transcript.</p>
@@ -62,6 +72,20 @@ impl Transcript {
     pub fn language_code(&self) -> ::std::option::Option<&str> {
         self.language_code.as_deref()
     }
+    /// <p>The stage of the contact in which this piece of transcript occurred. For transcripts, the value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AUTOMATED_INTERACTION</code>: The self-service part of the contact, such as an interactive voice response (IVR) system, before an agent joins.</p></li>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// </ul>
+    pub fn interaction_stage(&self) -> ::std::option::Option<&crate::types::InteractionStage> {
+        self.interaction_stage.as_ref()
+    }
+    /// <p>How the customer provided this input. Valid values are <code>VOICE</code> and <code>DTMF</code> (keypad entry).</p>
+    pub fn input_type(&self) -> ::std::option::Option<&crate::types::InputType> {
+        self.input_type.as_ref()
+    }
 }
 impl Transcript {
     /// Creates a new builder-style object to manufacture [`Transcript`](crate::types::Transcript).
@@ -83,6 +107,8 @@ pub struct TranscriptBuilder {
     pub(crate) sentiment: ::std::option::Option<crate::types::SentimentValue>,
     pub(crate) issues_detected: ::std::option::Option<::std::vec::Vec<crate::types::IssueDetected>>,
     pub(crate) language_code: ::std::option::Option<::std::string::String>,
+    pub(crate) interaction_stage: ::std::option::Option<crate::types::InteractionStage>,
+    pub(crate) input_type: ::std::option::Option<crate::types::InputType>,
 }
 impl TranscriptBuilder {
     /// <p>The identifier of the transcript.</p>
@@ -223,6 +249,52 @@ impl TranscriptBuilder {
     pub fn get_language_code(&self) -> &::std::option::Option<::std::string::String> {
         &self.language_code
     }
+    /// <p>The stage of the contact in which this piece of transcript occurred. For transcripts, the value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AUTOMATED_INTERACTION</code>: The self-service part of the contact, such as an interactive voice response (IVR) system, before an agent joins.</p></li>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// </ul>
+    pub fn interaction_stage(mut self, input: crate::types::InteractionStage) -> Self {
+        self.interaction_stage = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The stage of the contact in which this piece of transcript occurred. For transcripts, the value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AUTOMATED_INTERACTION</code>: The self-service part of the contact, such as an interactive voice response (IVR) system, before an agent joins.</p></li>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// </ul>
+    pub fn set_interaction_stage(mut self, input: ::std::option::Option<crate::types::InteractionStage>) -> Self {
+        self.interaction_stage = input;
+        self
+    }
+    /// <p>The stage of the contact in which this piece of transcript occurred. For transcripts, the value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AUTOMATED_INTERACTION</code>: The self-service part of the contact, such as an interactive voice response (IVR) system, before an agent joins.</p></li>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// </ul>
+    pub fn get_interaction_stage(&self) -> &::std::option::Option<crate::types::InteractionStage> {
+        &self.interaction_stage
+    }
+    /// <p>How the customer provided this input. Valid values are <code>VOICE</code> and <code>DTMF</code> (keypad entry).</p>
+    pub fn input_type(mut self, input: crate::types::InputType) -> Self {
+        self.input_type = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>How the customer provided this input. Valid values are <code>VOICE</code> and <code>DTMF</code> (keypad entry).</p>
+    pub fn set_input_type(mut self, input: ::std::option::Option<crate::types::InputType>) -> Self {
+        self.input_type = input;
+        self
+    }
+    /// <p>How the customer provided this input. Valid values are <code>VOICE</code> and <code>DTMF</code> (keypad entry).</p>
+    pub fn get_input_type(&self) -> &::std::option::Option<crate::types::InputType> {
+        &self.input_type
+    }
     /// Consumes the builder and constructs a [`Transcript`](crate::types::Transcript).
     pub fn build(self) -> crate::types::Transcript {
         crate::types::Transcript {
@@ -235,6 +307,8 @@ impl TranscriptBuilder {
             sentiment: self.sentiment,
             issues_detected: self.issues_detected,
             language_code: self.language_code,
+            interaction_stage: self.interaction_stage,
+            input_type: self.input_type,
         }
     }
 }

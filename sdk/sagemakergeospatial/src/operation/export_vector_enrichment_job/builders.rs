@@ -86,6 +86,7 @@ impl ExportVectorEnrichmentJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_vector_enrichment_job::ExportVectorEnrichmentJob::orchestrate(&runtime_plugins, input).await
     }
 

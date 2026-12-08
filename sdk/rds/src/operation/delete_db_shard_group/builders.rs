@@ -86,6 +86,7 @@ impl DeleteDBShardGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_db_shard_group::DeleteDBShardGroup::orchestrate(&runtime_plugins, input).await
     }
 

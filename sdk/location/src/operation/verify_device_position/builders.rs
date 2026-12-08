@@ -88,6 +88,7 @@ impl VerifyDevicePositionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_device_position::VerifyDevicePosition::orchestrate(&runtime_plugins, input).await
     }
 

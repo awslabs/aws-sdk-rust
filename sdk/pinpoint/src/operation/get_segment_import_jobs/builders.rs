@@ -86,6 +86,7 @@ impl GetSegmentImportJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_segment_import_jobs::GetSegmentImportJobs::orchestrate(&runtime_plugins, input).await
     }
 

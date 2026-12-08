@@ -82,6 +82,7 @@ impl ScanSbomFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::scan_sbom::ScanSbom::orchestrate(&runtime_plugins, input).await
     }
 
@@ -114,6 +115,29 @@ impl ScanSbomFluentBuilder {
     /// <p>The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 2000 components before throwing a <code>ValidException</code> error.</p>
     pub fn get_sbom(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_sbom()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sbom`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `sbom` or [`set_sbom`](Self::set_sbom).
+    /// When it is set, the built value's `sbom` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn sbom_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.sbom_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sbom`.
+    ///
+    /// Clearing it with `None` lets a value set with `sbom` or [`set_sbom`](Self::set_sbom) take effect again.
+    pub fn set_sbom_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_sbom_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `sbom`, if one was set.
+    pub fn get_sbom_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_sbom_v2()
     }
     /// <p>The output format for the vulnerability report.</p>
     pub fn output_format(mut self, input: crate::types::OutputFormat) -> Self {

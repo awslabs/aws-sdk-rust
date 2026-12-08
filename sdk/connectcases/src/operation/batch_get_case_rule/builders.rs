@@ -86,6 +86,7 @@ impl BatchGetCaseRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_case_rule::BatchGetCaseRule::orchestrate(&runtime_plugins, input).await
     }
 

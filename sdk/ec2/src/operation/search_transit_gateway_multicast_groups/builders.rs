@@ -87,6 +87,7 @@ impl SearchTransitGatewayMulticastGroupsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::search_transit_gateway_multicast_groups::SearchTransitGatewayMulticastGroups::orchestrate(&runtime_plugins, input).await
     }
 

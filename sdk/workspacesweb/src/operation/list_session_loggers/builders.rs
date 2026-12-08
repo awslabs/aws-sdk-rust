@@ -86,6 +86,7 @@ impl ListSessionLoggersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_session_loggers::ListSessionLoggers::orchestrate(&runtime_plugins, input).await
     }
 

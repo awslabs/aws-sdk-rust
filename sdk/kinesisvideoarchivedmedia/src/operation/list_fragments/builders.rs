@@ -99,6 +99,7 @@ impl ListFragmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fragments::ListFragments::orchestrate(&runtime_plugins, input).await
     }
 

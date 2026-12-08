@@ -86,6 +86,7 @@ impl CreateMediaConcatenationPipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_media_concatenation_pipeline::CreateMediaConcatenationPipeline::orchestrate(&runtime_plugins, input).await
     }
 

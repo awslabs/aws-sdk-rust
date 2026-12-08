@@ -86,6 +86,7 @@ impl GetDbClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_db_cluster::GetDbCluster::orchestrate(&runtime_plugins, input).await
     }
 

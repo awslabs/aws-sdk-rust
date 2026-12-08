@@ -86,6 +86,7 @@ impl ResumeConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_connector::ResumeConnector::orchestrate(&runtime_plugins, input).await
     }
 

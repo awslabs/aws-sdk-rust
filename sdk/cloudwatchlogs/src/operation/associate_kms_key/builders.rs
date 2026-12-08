@@ -103,6 +103,7 @@ impl AssociateKmsKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_kms_key::AssociateKmsKey::orchestrate(&runtime_plugins, input).await
     }
 

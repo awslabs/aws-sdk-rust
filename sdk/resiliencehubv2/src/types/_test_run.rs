@@ -24,6 +24,8 @@ pub struct TestRun {
     pub parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
     /// <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
     pub error_message: ::std::option::Option<::std::string::String>,
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub reason_code: ::std::option::Option<crate::types::TestRunReasonCode>,
     /// <p>The stop conditions snapshotted from the test when the run was started.</p>
     pub stop_conditions: ::std::option::Option<::std::vec::Vec<crate::types::StopCondition>>,
     /// <p>The logging configuration snapshotted from the test when the run was started.</p>
@@ -97,6 +99,10 @@ impl TestRun {
     /// <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
     pub fn error_message(&self) -> ::std::option::Option<&str> {
         self.error_message.as_deref()
+    }
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub fn reason_code(&self) -> ::std::option::Option<&crate::types::TestRunReasonCode> {
+        self.reason_code.as_ref()
     }
     /// <p>The stop conditions snapshotted from the test when the run was started.</p>
     ///
@@ -181,6 +187,7 @@ pub struct TestRunBuilder {
     pub(crate) event_count: ::std::option::Option<i32>,
     pub(crate) parameters: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::vec::Vec<::std::string::String>>>,
     pub(crate) error_message: ::std::option::Option<::std::string::String>,
+    pub(crate) reason_code: ::std::option::Option<crate::types::TestRunReasonCode>,
     pub(crate) stop_conditions: ::std::option::Option<::std::vec::Vec<crate::types::StopCondition>>,
     pub(crate) logging_configuration: ::std::option::Option<crate::types::LoggingConfiguration>,
     pub(crate) role_name: ::std::option::Option<::std::string::String>,
@@ -357,6 +364,20 @@ impl TestRunBuilder {
     /// <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
     pub fn get_error_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.error_message
+    }
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub fn reason_code(mut self, input: crate::types::TestRunReasonCode) -> Self {
+        self.reason_code = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub fn set_reason_code(mut self, input: ::std::option::Option<crate::types::TestRunReasonCode>) -> Self {
+        self.reason_code = input;
+        self
+    }
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub fn get_reason_code(&self) -> &::std::option::Option<crate::types::TestRunReasonCode> {
+        &self.reason_code
     }
     /// Appends an item to `stop_conditions`.
     ///
@@ -606,6 +627,7 @@ impl TestRunBuilder {
             event_count: self.event_count,
             parameters: self.parameters,
             error_message: self.error_message,
+            reason_code: self.reason_code,
             stop_conditions: self.stop_conditions,
             logging_configuration: self.logging_configuration,
             role_name: self.role_name,

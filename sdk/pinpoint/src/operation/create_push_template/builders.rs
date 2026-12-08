@@ -86,6 +86,7 @@ impl CreatePushTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_push_template::CreatePushTemplate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -98,6 +98,7 @@ impl ExecuteOpenCypherQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_open_cypher_query::ExecuteOpenCypherQuery::orchestrate(&runtime_plugins, input).await
     }
 

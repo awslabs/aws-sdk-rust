@@ -88,6 +88,7 @@ impl ActivateGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::activate_gateway::ActivateGateway::orchestrate(&runtime_plugins, input).await
     }
 

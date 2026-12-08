@@ -89,6 +89,7 @@ impl GetThirdPartyFirewallAssociationStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_third_party_firewall_association_status::GetThirdPartyFirewallAssociationStatus::orchestrate(&runtime_plugins, input)
             .await
     }

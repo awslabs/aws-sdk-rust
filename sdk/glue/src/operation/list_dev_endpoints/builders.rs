@@ -87,6 +87,7 @@ impl ListDevEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_dev_endpoints::ListDevEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

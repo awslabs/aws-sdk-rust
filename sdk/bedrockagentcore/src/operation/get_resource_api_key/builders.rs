@@ -86,6 +86,7 @@ impl GetResourceApiKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_api_key::GetResourceApiKey::orchestrate(&runtime_plugins, input).await
     }
 

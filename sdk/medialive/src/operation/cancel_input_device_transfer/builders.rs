@@ -86,6 +86,7 @@ impl CancelInputDeviceTransferFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_input_device_transfer::CancelInputDeviceTransfer::orchestrate(&runtime_plugins, input).await
     }
 

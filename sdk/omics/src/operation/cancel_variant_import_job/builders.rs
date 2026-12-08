@@ -89,6 +89,7 @@ impl CancelVariantImportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_variant_import_job::CancelVariantImportJob::orchestrate(&runtime_plugins, input).await
     }
 

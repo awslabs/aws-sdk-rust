@@ -89,6 +89,7 @@ impl UpdateVoiceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_voice_profile::UpdateVoiceProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetImagePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_image_policy::GetImagePolicy::orchestrate(&runtime_plugins, input).await
     }
 

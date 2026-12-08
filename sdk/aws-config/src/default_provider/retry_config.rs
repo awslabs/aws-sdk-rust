@@ -169,6 +169,28 @@ mod test {
     }
 
     #[tokio::test]
+    async fn empty_retry_settings_are_treated_as_unset() {
+        let env = Env::from_slice(&[
+            ("AWS_CONFIG_FILE", "config"),
+            (env::MAX_ATTEMPTS, ""),
+            (env::RETRY_MODE, " "),
+        ]);
+        let fs = Fs::from_slice(&[(
+            "config",
+            "[default]\nmax_attempts = 5\nretry_mode = adaptive\n",
+        )]);
+        let provider_config = ProviderConfig::no_configuration().with_env(env).with_fs(fs);
+
+        let retry_config = super::default_provider()
+            .configure(&provider_config)
+            .retry_config()
+            .await;
+
+        assert_eq!(5, retry_config.max_attempts());
+        assert_eq!(RetryMode::Adaptive, retry_config.mode());
+    }
+
+    #[tokio::test]
     async fn test_returns_default_retry_config_from_empty_profile() {
         let env = Env::from_slice(&[("AWS_CONFIG_FILE", "config")]);
         let fs = Fs::from_slice(&[("config", "[default]\n")]);

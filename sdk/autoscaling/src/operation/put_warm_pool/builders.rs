@@ -89,6 +89,7 @@ impl PutWarmPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_warm_pool::PutWarmPool::orchestrate(&runtime_plugins, input).await
     }
 

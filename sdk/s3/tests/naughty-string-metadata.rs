@@ -33,7 +33,7 @@ const NAUGHTY_STRINGS: &str = include_str!("blns/blns.txt");
 //     for (idx, line) in NAUGHTY_STRINGS.split('\n').enumerate() {
 //         // add lines to metadata unless they're a comment or empty
 //         // Some naughty strings aren't valid HeaderValues so we skip those too
-//         if !line.starts_with("#") && !line.is_empty() && HeaderValue::from_str(line).is_ok() {
+//         if !line.starts_with("#") && !line.is_empty() && HeaderValue::from_bytes(line.as_bytes()).is_ok() {
 //             let key = format!("line-{}", idx);
 //
 //             req = req.metadata(key, line);
@@ -69,8 +69,13 @@ async fn test_s3_signer_with_naughty_string_metadata() {
 
     for (idx, line) in NAUGHTY_STRINGS.split('\n').enumerate() {
         // add lines to metadata unless they're a comment or empty
-        // Some naughty strings aren't valid HeaderValues so we skip those too
-        if !line.starts_with('#') && !line.is_empty() && HeaderValue::from_str(line).is_ok() {
+        // Some naughty strings aren't valid HeaderValues so we skip those too. This checks with
+        // `from_bytes` because `from_str` rejects every non-ASCII line since `http` 1.6.0, which
+        // would drop the strings this test exists for (aws-sdk-rust#226).
+        if !line.starts_with('#')
+            && !line.is_empty()
+            && HeaderValue::from_bytes(line.as_bytes()).is_ok()
+        {
             let key = format!("line-{}", idx);
 
             builder = builder.metadata(key, line);
@@ -85,4 +90,36 @@ async fn test_s3_signer_with_naughty_string_metadata() {
     // due to the introduction of a new metric.
     let expected_req = rcvr.expect_request();
     let _ = expected_req.headers().get("Authorization").unwrap();
+}
+
+// S3 user metadata with non-ASCII text is sent as its UTF-8 bytes and signed
+// (https://github.com/awslabs/aws-sdk-rust/issues/226).
+#[tokio::test]
+async fn non_ascii_metadata_is_sent_and_signed() {
+    let (http_client, rcvr) = capture_request(None);
+    let config = Config::builder()
+        .credentials_provider(SharedCredentialsProvider::new(Credentials::for_tests()))
+        .region(Region::new("us-east-1"))
+        .http_client(http_client)
+        .with_test_defaults()
+        .build();
+    let client = Client::from_conf(config);
+
+    client
+        .put_object()
+        .bucket("test-bucket")
+        .key("text.txt")
+        .metadata("greeting", "テスト")
+        .body(ByteStream::from_static(b"some test text"))
+        .send()
+        .await
+        .unwrap();
+
+    let request = rcvr.expect_request();
+    assert_eq!(Some("テスト"), request.headers().get("x-amz-meta-greeting"));
+    assert!(request
+        .headers()
+        .get("authorization")
+        .unwrap()
+        .contains(";x-amz-meta-greeting;"));
 }

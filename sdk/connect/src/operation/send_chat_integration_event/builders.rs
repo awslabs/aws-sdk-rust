@@ -94,6 +94,7 @@ impl SendChatIntegrationEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_chat_integration_event::SendChatIntegrationEvent::orchestrate(&runtime_plugins, input).await
     }
 

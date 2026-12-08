@@ -86,6 +86,7 @@ impl ListRoomMembershipsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_room_memberships::ListRoomMemberships::orchestrate(&runtime_plugins, input).await
     }
 

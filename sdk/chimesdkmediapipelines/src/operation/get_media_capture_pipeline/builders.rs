@@ -86,6 +86,7 @@ impl GetMediaCapturePipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_media_capture_pipeline::GetMediaCapturePipeline::orchestrate(&runtime_plugins, input).await
     }
 

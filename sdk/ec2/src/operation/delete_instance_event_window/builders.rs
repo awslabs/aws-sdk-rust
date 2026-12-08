@@ -87,6 +87,7 @@ impl DeleteInstanceEventWindowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_instance_event_window::DeleteInstanceEventWindow::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ModifyVpcEncryptionControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_vpc_encryption_control::ModifyVpcEncryptionControl::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl GetRateBasedRuleManagedKeysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_rate_based_rule_managed_keys::GetRateBasedRuleManagedKeys::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListStudioLifecycleConfigsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_studio_lifecycle_configs::ListStudioLifecycleConfigs::orchestrate(&runtime_plugins, input).await
     }
 

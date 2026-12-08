@@ -86,6 +86,7 @@ impl ListDeployActionExecutionTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_deploy_action_execution_targets::ListDeployActionExecutionTargets::orchestrate(&runtime_plugins, input).await
     }
 

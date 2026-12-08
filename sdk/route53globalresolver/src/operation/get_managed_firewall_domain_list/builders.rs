@@ -88,6 +88,7 @@ impl GetManagedFirewallDomainListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_managed_firewall_domain_list::GetManagedFirewallDomainList::orchestrate(&runtime_plugins, input).await
     }
 

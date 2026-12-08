@@ -86,6 +86,7 @@ impl UpdateDestinationEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_destination_endpoint::UpdateDestinationEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

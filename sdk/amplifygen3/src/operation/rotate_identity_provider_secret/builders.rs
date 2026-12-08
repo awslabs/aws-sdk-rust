@@ -86,6 +86,7 @@ impl RotateIdentityProviderSecretFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rotate_identity_provider_secret::RotateIdentityProviderSecret::orchestrate(&runtime_plugins, input).await
     }
 

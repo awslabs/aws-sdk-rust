@@ -86,6 +86,7 @@ impl RemoveTemplateActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_template_action::RemoveTemplateAction::orchestrate(&runtime_plugins, input).await
     }
 

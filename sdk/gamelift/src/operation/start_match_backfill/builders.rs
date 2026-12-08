@@ -95,6 +95,7 @@ impl StartMatchBackfillFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_match_backfill::StartMatchBackfill::orchestrate(&runtime_plugins, input).await
     }
 

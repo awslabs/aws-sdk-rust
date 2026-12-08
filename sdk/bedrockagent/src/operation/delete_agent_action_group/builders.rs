@@ -86,6 +86,7 @@ impl DeleteAgentActionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agent_action_group::DeleteAgentActionGroup::orchestrate(&runtime_plugins, input).await
     }
 

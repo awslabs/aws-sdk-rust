@@ -89,6 +89,7 @@ impl AddApplicationInputProcessingConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::add_application_input_processing_configuration::AddApplicationInputProcessingConfiguration::orchestrate(
             &runtime_plugins,
             input,

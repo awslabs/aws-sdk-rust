@@ -86,6 +86,7 @@ impl UpdateDataTableAttributeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_table_attribute::UpdateDataTableAttribute::orchestrate(&runtime_plugins, input).await
     }
 

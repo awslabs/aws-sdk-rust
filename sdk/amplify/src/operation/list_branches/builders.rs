@@ -86,6 +86,7 @@ impl ListBranchesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_branches::ListBranches::orchestrate(&runtime_plugins, input).await
     }
 

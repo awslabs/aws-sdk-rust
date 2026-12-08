@@ -90,6 +90,7 @@ impl GetFederationTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_federation_token::GetFederationToken::orchestrate(&runtime_plugins, input).await
     }
 

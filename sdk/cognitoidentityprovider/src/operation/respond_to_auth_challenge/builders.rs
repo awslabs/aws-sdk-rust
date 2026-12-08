@@ -92,6 +92,7 @@ impl RespondToAuthChallengeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::respond_to_auth_challenge::RespondToAuthChallenge::orchestrate(&runtime_plugins, input).await
     }
 

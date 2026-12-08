@@ -95,6 +95,7 @@ impl AdminSetUserMFAPreferenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_set_user_mfa_preference::AdminSetUserMFAPreference::orchestrate(&runtime_plugins, input).await
     }
 

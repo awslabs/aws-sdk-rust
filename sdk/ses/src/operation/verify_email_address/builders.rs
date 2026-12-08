@@ -86,6 +86,7 @@ impl VerifyEmailAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_email_address::VerifyEmailAddress::orchestrate(&runtime_plugins, input).await
     }
 

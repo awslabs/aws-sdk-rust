@@ -86,6 +86,7 @@ impl FinalizeCutoverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::finalize_cutover::FinalizeCutover::orchestrate(&runtime_plugins, input).await
     }
 

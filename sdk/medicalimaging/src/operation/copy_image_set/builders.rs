@@ -86,6 +86,7 @@ impl CopyImageSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::copy_image_set::CopyImageSet::orchestrate(&runtime_plugins, input).await
     }
 

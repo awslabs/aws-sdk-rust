@@ -86,6 +86,7 @@ impl DeleteBillScenarioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bill_scenario::DeleteBillScenario::orchestrate(&runtime_plugins, input).await
     }
 

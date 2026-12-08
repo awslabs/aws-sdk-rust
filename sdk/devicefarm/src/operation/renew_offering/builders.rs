@@ -86,6 +86,7 @@ impl RenewOfferingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::renew_offering::RenewOffering::orchestrate(&runtime_plugins, input).await
     }
 

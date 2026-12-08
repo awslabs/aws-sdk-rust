@@ -86,6 +86,7 @@ impl DeleteVirtualServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_virtual_service::DeleteVirtualService::orchestrate(&runtime_plugins, input).await
     }
 

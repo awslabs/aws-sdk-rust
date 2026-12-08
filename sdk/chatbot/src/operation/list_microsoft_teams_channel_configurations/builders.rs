@@ -89,6 +89,7 @@ impl ListMicrosoftTeamsChannelConfigurationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_microsoft_teams_channel_configurations::ListMicrosoftTeamsChannelConfigurations::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -88,6 +88,7 @@ impl SuspendProcessesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::suspend_processes::SuspendProcesses::orchestrate(&runtime_plugins, input).await
     }
 

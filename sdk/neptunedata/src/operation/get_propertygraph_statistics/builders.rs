@@ -87,6 +87,7 @@ impl GetPropertygraphStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_propertygraph_statistics::GetPropertygraphStatistics::orchestrate(&runtime_plugins, input).await
     }
 

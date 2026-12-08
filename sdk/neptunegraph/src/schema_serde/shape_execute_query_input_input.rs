@@ -137,7 +137,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::execut
         if let Some(ref val) = self.language {
             ser.write_string(&EXECUTEQUERYINPUT_MEMBER_LANGUAGE, val.as_str())?;
         }
-        if let Some(ref val) = self.parameters {
+        if let Some(val) = self.parameters_v2() {
+            ser.write_map(
+                &EXECUTEQUERYINPUT_MEMBER_PARAMETERS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_document_v2(&::aws_smithy_schema::prelude::DOCUMENT, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        } else if let Some(ref val) = self.parameters {
             ser.write_map(
                 &EXECUTEQUERYINPUT_MEMBER_PARAMETERS,
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
@@ -200,10 +211,10 @@ impl crate::operation::execute_query::builders::ExecuteQueryInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.parameters = Some({
+                        self.parameters_v2 = Some({
                             let mut container = std::collections::HashMap::new();
                             deser.read_map(member, &mut |key, deser| {
-                                container.insert(key, deser.read_document(&::aws_smithy_schema::prelude::DOCUMENT)?);
+                                container.insert(key, deser.read_document_v2(&::aws_smithy_schema::prelude::DOCUMENT)?);
                                 Ok(())
                             })?;
                             container

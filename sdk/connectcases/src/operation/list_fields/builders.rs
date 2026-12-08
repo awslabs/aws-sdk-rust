@@ -86,6 +86,7 @@ impl ListFieldsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fields::ListFields::orchestrate(&runtime_plugins, input).await
     }
 

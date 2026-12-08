@@ -87,6 +87,7 @@ impl SendDurableExecutionCallbackSuccessFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::send_durable_execution_callback_success::SendDurableExecutionCallbackSuccess::orchestrate(&runtime_plugins, input).await
     }
 

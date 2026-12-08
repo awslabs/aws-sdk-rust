@@ -86,6 +86,7 @@ impl AuthorizePaymentIntentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::authorize_payment_intent::AuthorizePaymentIntent::orchestrate(&runtime_plugins, input).await
     }
 

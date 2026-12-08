@@ -88,6 +88,7 @@ impl DescribeAggregateIdFormatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_aggregate_id_format::DescribeAggregateIdFormat::orchestrate(&runtime_plugins, input).await
     }
 

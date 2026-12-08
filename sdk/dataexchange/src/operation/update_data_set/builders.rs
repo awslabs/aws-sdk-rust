@@ -86,6 +86,7 @@ impl UpdateDataSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_set::UpdateDataSet::orchestrate(&runtime_plugins, input).await
     }
 

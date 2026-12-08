@@ -104,6 +104,7 @@ impl GetMetricDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_metric_data::GetMetricData::orchestrate(&runtime_plugins, input).await
     }
 

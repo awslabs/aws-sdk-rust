@@ -89,6 +89,7 @@ impl DisableInstanceSqlHaStandbyDetectionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::disable_instance_sql_ha_standby_detections::DisableInstanceSqlHaStandbyDetections::orchestrate(&runtime_plugins, input)
             .await
     }

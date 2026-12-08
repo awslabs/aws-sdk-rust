@@ -86,6 +86,7 @@ impl UpdateAppPaymentRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_app_payment_registration::UpdateAppPaymentRegistration::orchestrate(&runtime_plugins, input).await
     }
 

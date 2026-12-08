@@ -86,6 +86,7 @@ impl DescribeTableRestoreStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_table_restore_status::DescribeTableRestoreStatus::orchestrate(&runtime_plugins, input).await
     }
 

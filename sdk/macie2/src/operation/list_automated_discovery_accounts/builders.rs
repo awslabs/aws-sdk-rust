@@ -86,6 +86,7 @@ impl ListAutomatedDiscoveryAccountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_automated_discovery_accounts::ListAutomatedDiscoveryAccounts::orchestrate(&runtime_plugins, input).await
     }
 

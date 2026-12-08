@@ -86,6 +86,7 @@ impl ExpireSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::expire_session::ExpireSession::orchestrate(&runtime_plugins, input).await
     }
 

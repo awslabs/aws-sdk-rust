@@ -87,6 +87,7 @@ impl ListMemoryRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_memory_records::ListMemoryRecords::orchestrate(&runtime_plugins, input).await
     }
 

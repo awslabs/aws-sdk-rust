@@ -90,6 +90,7 @@ impl StartExtensionPackAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_extension_pack_association::StartExtensionPackAssociation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl StopQueryMonitorTopContributorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_query_monitor_top_contributors::StopQueryMonitorTopContributors::orchestrate(&runtime_plugins, input).await
     }
 

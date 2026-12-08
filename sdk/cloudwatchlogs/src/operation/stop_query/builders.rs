@@ -81,6 +81,7 @@ impl StopQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_query::StopQuery::orchestrate(&runtime_plugins, input).await
     }
 

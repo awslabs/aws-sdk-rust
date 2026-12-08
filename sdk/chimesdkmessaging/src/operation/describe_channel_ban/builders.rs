@@ -88,6 +88,7 @@ impl DescribeChannelBanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_channel_ban::DescribeChannelBan::orchestrate(&runtime_plugins, input).await
     }
 

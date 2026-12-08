@@ -86,6 +86,7 @@ impl TestInvokeAuthorizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_invoke_authorizer::TestInvokeAuthorizer::orchestrate(&runtime_plugins, input).await
     }
 

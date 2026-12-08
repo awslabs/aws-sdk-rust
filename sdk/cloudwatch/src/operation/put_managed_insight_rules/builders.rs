@@ -86,6 +86,7 @@ impl PutManagedInsightRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_managed_insight_rules::PutManagedInsightRules::orchestrate(&runtime_plugins, input).await
     }
 

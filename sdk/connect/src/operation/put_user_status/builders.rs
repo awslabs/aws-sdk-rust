@@ -87,6 +87,7 @@ impl PutUserStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_user_status::PutUserStatus::orchestrate(&runtime_plugins, input).await
     }
 

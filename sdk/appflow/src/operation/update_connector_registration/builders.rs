@@ -92,6 +92,7 @@ impl UpdateConnectorRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_connector_registration::UpdateConnectorRegistration::orchestrate(&runtime_plugins, input).await
     }
 

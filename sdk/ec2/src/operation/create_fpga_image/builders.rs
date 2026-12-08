@@ -88,6 +88,7 @@ impl CreateFpgaImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_fpga_image::CreateFpgaImage::orchestrate(&runtime_plugins, input).await
     }
 

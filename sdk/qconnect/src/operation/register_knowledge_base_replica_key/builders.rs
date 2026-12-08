@@ -86,6 +86,7 @@ impl RegisterKnowledgeBaseReplicaKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_knowledge_base_replica_key::RegisterKnowledgeBaseReplicaKey::orchestrate(&runtime_plugins, input).await
     }
 

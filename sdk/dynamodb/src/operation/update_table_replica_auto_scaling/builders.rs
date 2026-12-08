@@ -86,6 +86,7 @@ impl UpdateTableReplicaAutoScalingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_table_replica_auto_scaling::UpdateTableReplicaAutoScaling::orchestrate(&runtime_plugins, input).await
     }
 

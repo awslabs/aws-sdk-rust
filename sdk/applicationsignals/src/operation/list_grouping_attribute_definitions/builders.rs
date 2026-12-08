@@ -86,6 +86,7 @@ impl ListGroupingAttributeDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_grouping_attribute_definitions::ListGroupingAttributeDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

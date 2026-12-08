@@ -86,6 +86,7 @@ impl GetMaintenanceWindowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_maintenance_window::GetMaintenanceWindow::orchestrate(&runtime_plugins, input).await
     }
 

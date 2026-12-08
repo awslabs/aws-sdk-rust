@@ -86,6 +86,7 @@ impl PutTimeOffBalanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_time_off_balance::PutTimeOffBalance::orchestrate(&runtime_plugins, input).await
     }
 

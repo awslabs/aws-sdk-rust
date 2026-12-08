@@ -95,6 +95,7 @@ impl DeleteTrainingSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_training_session::DeleteTrainingSession::orchestrate(&runtime_plugins, input).await
     }
 

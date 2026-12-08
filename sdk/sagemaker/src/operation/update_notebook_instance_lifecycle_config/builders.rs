@@ -91,6 +91,7 @@ impl UpdateNotebookInstanceLifecycleConfigFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_notebook_instance_lifecycle_config::UpdateNotebookInstanceLifecycleConfig::orchestrate(&runtime_plugins, input).await
     }
 

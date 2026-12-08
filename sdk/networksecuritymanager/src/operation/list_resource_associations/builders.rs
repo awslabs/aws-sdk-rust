@@ -86,6 +86,7 @@ impl ListResourceAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_associations::ListResourceAssociations::orchestrate(&runtime_plugins, input).await
     }
 

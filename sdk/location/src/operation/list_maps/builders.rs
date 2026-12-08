@@ -95,6 +95,7 @@ impl ListMapsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_maps::ListMaps::orchestrate(&runtime_plugins, input).await
     }
 

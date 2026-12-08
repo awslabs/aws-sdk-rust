@@ -89,6 +89,7 @@ impl CreateStarterMappingTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_starter_mapping_template::CreateStarterMappingTemplate::orchestrate(&runtime_plugins, input).await
     }
 

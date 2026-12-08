@@ -86,6 +86,7 @@ impl GetObjectInformationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_object_information::GetObjectInformation::orchestrate(&runtime_plugins, input).await
     }
 

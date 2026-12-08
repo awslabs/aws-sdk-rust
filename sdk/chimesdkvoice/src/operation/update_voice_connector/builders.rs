@@ -86,6 +86,7 @@ impl UpdateVoiceConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_voice_connector::UpdateVoiceConnector::orchestrate(&runtime_plugins, input).await
     }
 

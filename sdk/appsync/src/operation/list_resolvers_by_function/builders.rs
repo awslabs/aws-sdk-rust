@@ -86,6 +86,7 @@ impl ListResolversByFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resolvers_by_function::ListResolversByFunction::orchestrate(&runtime_plugins, input).await
     }
 

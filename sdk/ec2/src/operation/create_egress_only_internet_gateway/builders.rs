@@ -86,6 +86,7 @@ impl CreateEgressOnlyInternetGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_egress_only_internet_gateway::CreateEgressOnlyInternetGateway::orchestrate(&runtime_plugins, input).await
     }
 

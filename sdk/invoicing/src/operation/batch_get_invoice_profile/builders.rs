@@ -86,6 +86,7 @@ impl BatchGetInvoiceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_invoice_profile::BatchGetInvoiceProfile::orchestrate(&runtime_plugins, input).await
     }
 

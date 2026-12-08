@@ -86,6 +86,7 @@ impl CreateHoursOfOperationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_hours_of_operation::CreateHoursOfOperation::orchestrate(&runtime_plugins, input).await
     }
 

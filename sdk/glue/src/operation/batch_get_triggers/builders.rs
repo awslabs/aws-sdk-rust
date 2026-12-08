@@ -86,6 +86,7 @@ impl BatchGetTriggersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_triggers::BatchGetTriggers::orchestrate(&runtime_plugins, input).await
     }
 

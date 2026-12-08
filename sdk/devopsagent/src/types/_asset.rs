@@ -2,7 +2,7 @@
 
 /// <p>Represents an asset in an agent space, including its identifier, type, metadata, version, and timestamps.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct Asset {
     /// <p>The unique identifier for this asset</p>
     pub asset_id: ::std::string::String,
@@ -16,6 +16,7 @@ pub struct Asset {
     pub created_at: ::aws_smithy_types::DateTime,
     /// <p>Timestamp when this asset was last updated</p>
     pub updated_at: ::aws_smithy_types::DateTime,
+    metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl Asset {
     /// <p>The unique identifier for this asset</p>
@@ -45,6 +46,34 @@ impl Asset {
         &self.updated_at
     }
 }
+impl ::std::fmt::Debug for Asset {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("Asset");
+        formatter.field("asset_id", &self.asset_id);
+        formatter.field("asset_type", &self.asset_type);
+        formatter.field("metadata", &self.metadata);
+        formatter.field("version", &self.version);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.finish()
+    }
+}
+impl Asset {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, unless `metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `metadata`.
+    pub fn metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.metadata_v2.0.as_ref(), ::std::option::Option::Some(&self.metadata))
+    }
+}
 impl Asset {
     /// Creates a new builder-style object to manufacture [`Asset`](crate::types::Asset).
     pub fn builder() -> crate::types::builders::AssetBuilder {
@@ -53,7 +82,7 @@ impl Asset {
 }
 
 /// A builder for [`Asset`](crate::types::Asset).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct AssetBuilder {
     pub(crate) asset_id: ::std::option::Option<::std::string::String>,
@@ -62,6 +91,7 @@ pub struct AssetBuilder {
     pub(crate) version: ::std::option::Option<i32>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl AssetBuilder {
     /// <p>The unique identifier for this asset</p>
@@ -154,6 +184,29 @@ impl AssetBuilder {
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `metadata` or [`set_metadata`](Self::set_metadata).
+    /// When it is set, the built value's `metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `metadata` or [`set_metadata`](Self::set_metadata) take effect again.
+    pub fn set_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, if one was set.
+    pub fn get_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.metadata_v2
+    }
     /// Consumes the builder and constructs a [`Asset`](crate::types::Asset).
     /// This method will fail if any of the following fields are not set:
     /// - [`asset_id`](crate::types::builders::AssetBuilder::asset_id)
@@ -176,7 +229,7 @@ impl AssetBuilder {
                     "asset_type was not specified but it is required when building Asset",
                 )
             })?,
-            metadata: self.metadata.ok_or_else(|| {
+            metadata: crate::document_v2_slot::public_value(self.metadata_v2.as_ref(), self.metadata).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "metadata",
                     "metadata was not specified but it is required when building Asset",
@@ -200,6 +253,19 @@ impl AssetBuilder {
                     "updated_at was not specified but it is required when building Asset",
                 )
             })?,
+            metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.metadata_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for AssetBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("AssetBuilder");
+        formatter.field("asset_id", &self.asset_id);
+        formatter.field("asset_type", &self.asset_type);
+        formatter.field("metadata", &self.metadata);
+        formatter.field("version", &self.version);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.finish()
     }
 }

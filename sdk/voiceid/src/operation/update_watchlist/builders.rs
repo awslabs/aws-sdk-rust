@@ -86,6 +86,7 @@ impl UpdateWatchlistFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_watchlist::UpdateWatchlist::orchestrate(&runtime_plugins, input).await
     }
 

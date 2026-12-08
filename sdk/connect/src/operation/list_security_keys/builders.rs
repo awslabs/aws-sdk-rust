@@ -87,6 +87,7 @@ impl ListSecurityKeysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_security_keys::ListSecurityKeys::orchestrate(&runtime_plugins, input).await
     }
 

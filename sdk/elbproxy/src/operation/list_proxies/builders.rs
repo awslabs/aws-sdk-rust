@@ -86,6 +86,7 @@ impl ListProxiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_proxies::ListProxies::orchestrate(&runtime_plugins, input).await
     }
 

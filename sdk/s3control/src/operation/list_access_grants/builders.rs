@@ -94,6 +94,7 @@ impl ListAccessGrantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_access_grants::ListAccessGrants::orchestrate(&runtime_plugins, input).await
     }
 

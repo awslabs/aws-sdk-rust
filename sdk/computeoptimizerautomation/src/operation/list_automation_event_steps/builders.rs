@@ -86,6 +86,7 @@ impl ListAutomationEventStepsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_automation_event_steps::ListAutomationEventSteps::orchestrate(&runtime_plugins, input).await
     }
 

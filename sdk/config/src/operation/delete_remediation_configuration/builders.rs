@@ -86,6 +86,7 @@ impl DeleteRemediationConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_remediation_configuration::DeleteRemediationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

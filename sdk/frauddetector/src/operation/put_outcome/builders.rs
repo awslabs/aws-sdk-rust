@@ -86,6 +86,7 @@ impl PutOutcomeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_outcome::PutOutcome::orchestrate(&runtime_plugins, input).await
     }
 

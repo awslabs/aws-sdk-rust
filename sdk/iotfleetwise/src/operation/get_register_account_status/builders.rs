@@ -89,6 +89,7 @@ impl GetRegisterAccountStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_register_account_status::GetRegisterAccountStatus::orchestrate(&runtime_plugins, input).await
     }
 

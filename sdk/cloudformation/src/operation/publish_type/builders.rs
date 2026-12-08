@@ -87,6 +87,7 @@ impl PublishTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_type::PublishType::orchestrate(&runtime_plugins, input).await
     }
 

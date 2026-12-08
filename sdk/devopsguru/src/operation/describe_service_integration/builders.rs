@@ -86,6 +86,7 @@ impl DescribeServiceIntegrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_service_integration::DescribeServiceIntegration::orchestrate(&runtime_plugins, input).await
     }
 

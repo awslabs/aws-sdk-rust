@@ -96,6 +96,7 @@ impl DescribeComplianceByConfigRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_compliance_by_config_rule::DescribeComplianceByConfigRule::orchestrate(&runtime_plugins, input).await
     }
 

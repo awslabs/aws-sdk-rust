@@ -88,6 +88,7 @@ impl ListLaunchPathsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_launch_paths::ListLaunchPaths::orchestrate(&runtime_plugins, input).await
     }
 

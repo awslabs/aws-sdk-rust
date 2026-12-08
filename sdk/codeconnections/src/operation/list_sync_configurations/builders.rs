@@ -86,6 +86,7 @@ impl ListSyncConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sync_configurations::ListSyncConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopIngestionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_ingestion::StopIngestion::orchestrate(&runtime_plugins, input).await
     }
 

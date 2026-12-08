@@ -86,6 +86,7 @@ impl ListAllowListsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_allow_lists::ListAllowLists::orchestrate(&runtime_plugins, input).await
     }
 

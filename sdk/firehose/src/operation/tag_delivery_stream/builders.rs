@@ -88,6 +88,7 @@ impl TagDeliveryStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_delivery_stream::TagDeliveryStream::orchestrate(&runtime_plugins, input).await
     }
 

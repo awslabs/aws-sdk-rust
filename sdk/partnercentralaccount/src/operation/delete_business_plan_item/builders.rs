@@ -88,6 +88,7 @@ impl DeleteBusinessPlanItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_business_plan_item::DeleteBusinessPlanItem::orchestrate(&runtime_plugins, input).await
     }
 

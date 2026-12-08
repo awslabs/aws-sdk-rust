@@ -86,6 +86,7 @@ impl BatchDeleteCategoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_category::BatchDeleteCategory::orchestrate(&runtime_plugins, input).await
     }
 

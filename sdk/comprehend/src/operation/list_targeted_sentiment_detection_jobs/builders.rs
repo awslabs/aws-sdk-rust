@@ -86,6 +86,7 @@ impl ListTargetedSentimentDetectionJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_targeted_sentiment_detection_jobs::ListTargetedSentimentDetectionJobs::orchestrate(&runtime_plugins, input).await
     }
 

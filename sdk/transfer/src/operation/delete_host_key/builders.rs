@@ -86,6 +86,7 @@ impl DeleteHostKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_host_key::DeleteHostKey::orchestrate(&runtime_plugins, input).await
     }
 

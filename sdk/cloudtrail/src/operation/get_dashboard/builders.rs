@@ -89,6 +89,7 @@ impl GetDashboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dashboard::GetDashboard::orchestrate(&runtime_plugins, input).await
     }
 

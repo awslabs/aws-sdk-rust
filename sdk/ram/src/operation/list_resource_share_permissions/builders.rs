@@ -88,6 +88,7 @@ impl ListResourceSharePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_share_permissions::ListResourceSharePermissions::orchestrate(&runtime_plugins, input).await
     }
 

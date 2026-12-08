@@ -86,6 +86,7 @@ impl ExecuteStackRefactorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_stack_refactor::ExecuteStackRefactor::orchestrate(&runtime_plugins, input).await
     }
 

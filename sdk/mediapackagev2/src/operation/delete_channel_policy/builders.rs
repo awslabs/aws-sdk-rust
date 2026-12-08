@@ -86,6 +86,7 @@ impl DeleteChannelPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_channel_policy::DeleteChannelPolicy::orchestrate(&runtime_plugins, input).await
     }
 

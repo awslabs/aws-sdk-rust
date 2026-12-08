@@ -86,6 +86,7 @@ impl TerminateEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_environment::TerminateEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DescribeImageGenerationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_image_generation_configuration::DescribeImageGenerationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

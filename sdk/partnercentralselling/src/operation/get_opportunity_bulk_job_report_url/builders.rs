@@ -87,6 +87,7 @@ impl GetOpportunityBulkJobReportUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_opportunity_bulk_job_report_url::GetOpportunityBulkJobReportUrl::orchestrate(&runtime_plugins, input).await
     }
 

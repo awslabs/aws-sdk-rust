@@ -86,6 +86,7 @@ impl BatchGetCommandExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_command_executions::BatchGetCommandExecutions::orchestrate(&runtime_plugins, input).await
     }
 

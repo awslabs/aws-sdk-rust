@@ -95,6 +95,7 @@ impl CreateDataCatalogFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_data_catalog::CreateDataCatalog::orchestrate(&runtime_plugins, input).await
     }
 

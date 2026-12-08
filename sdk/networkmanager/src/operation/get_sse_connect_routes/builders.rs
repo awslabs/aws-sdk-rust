@@ -86,6 +86,7 @@ impl GetSseConnectRoutesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sse_connect_routes::GetSseConnectRoutes::orchestrate(&runtime_plugins, input).await
     }
 

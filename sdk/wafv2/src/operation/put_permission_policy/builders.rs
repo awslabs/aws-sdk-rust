@@ -97,6 +97,7 @@ impl PutPermissionPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_permission_policy::PutPermissionPolicy::orchestrate(&runtime_plugins, input).await
     }
 

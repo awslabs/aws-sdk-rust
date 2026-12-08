@@ -87,6 +87,7 @@ impl GetImageBlockPublicAccessStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_image_block_public_access_state::GetImageBlockPublicAccessState::orchestrate(&runtime_plugins, input).await
     }
 

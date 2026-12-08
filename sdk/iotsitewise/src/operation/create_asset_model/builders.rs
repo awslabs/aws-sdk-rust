@@ -95,6 +95,7 @@ impl CreateAssetModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_asset_model::CreateAssetModel::orchestrate(&runtime_plugins, input).await
     }
 

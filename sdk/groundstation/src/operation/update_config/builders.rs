@@ -87,6 +87,7 @@ impl UpdateConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_config::UpdateConfig::orchestrate(&runtime_plugins, input).await
     }
 

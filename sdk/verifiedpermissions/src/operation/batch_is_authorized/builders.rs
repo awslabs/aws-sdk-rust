@@ -90,6 +90,7 @@ impl BatchIsAuthorizedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_is_authorized::BatchIsAuthorized::orchestrate(&runtime_plugins, input).await
     }
 

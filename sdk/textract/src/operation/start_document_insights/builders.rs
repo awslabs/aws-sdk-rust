@@ -86,6 +86,7 @@ impl StartDocumentInsightsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_document_insights::StartDocumentInsights::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetDeploymentConfigurationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_deployment_configuration_job::GetDeploymentConfigurationJob::orchestrate(&runtime_plugins, input).await
     }
 

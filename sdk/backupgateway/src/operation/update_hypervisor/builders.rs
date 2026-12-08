@@ -86,6 +86,7 @@ impl UpdateHypervisorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_hypervisor::UpdateHypervisor::orchestrate(&runtime_plugins, input).await
     }
 

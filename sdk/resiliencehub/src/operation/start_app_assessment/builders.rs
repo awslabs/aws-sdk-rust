@@ -86,6 +86,7 @@ impl StartAppAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_app_assessment::StartAppAssessment::orchestrate(&runtime_plugins, input).await
     }
 

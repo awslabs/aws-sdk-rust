@@ -86,6 +86,7 @@ impl DeleteAssistantAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_assistant_association::DeleteAssistantAssociation::orchestrate(&runtime_plugins, input).await
     }
 

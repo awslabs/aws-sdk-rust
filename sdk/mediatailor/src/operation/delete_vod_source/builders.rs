@@ -86,6 +86,7 @@ impl DeleteVodSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vod_source::DeleteVodSource::orchestrate(&runtime_plugins, input).await
     }
 

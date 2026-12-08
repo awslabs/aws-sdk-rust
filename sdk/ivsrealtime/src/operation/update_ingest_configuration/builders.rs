@@ -86,6 +86,7 @@ impl UpdateIngestConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ingest_configuration::UpdateIngestConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetProvisionedProductOutputsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_provisioned_product_outputs::GetProvisionedProductOutputs::orchestrate(&runtime_plugins, input).await
     }
 

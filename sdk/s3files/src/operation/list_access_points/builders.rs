@@ -86,6 +86,7 @@ impl ListAccessPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_access_points::ListAccessPoints::orchestrate(&runtime_plugins, input).await
     }
 

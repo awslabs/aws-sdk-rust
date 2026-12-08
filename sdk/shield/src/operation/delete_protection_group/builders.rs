@@ -86,6 +86,7 @@ impl DeleteProtectionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_protection_group::DeleteProtectionGroup::orchestrate(&runtime_plugins, input).await
     }
 

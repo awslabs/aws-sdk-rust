@@ -102,6 +102,7 @@ impl PutBucketDefaultStorageClassFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_bucket_default_storage_class::PutBucketDefaultStorageClass::orchestrate(&runtime_plugins, input).await
     }
 

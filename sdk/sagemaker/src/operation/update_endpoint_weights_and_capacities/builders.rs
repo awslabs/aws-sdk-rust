@@ -86,6 +86,7 @@ impl UpdateEndpointWeightsAndCapacitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_endpoint_weights_and_capacities::UpdateEndpointWeightsAndCapacities::orchestrate(&runtime_plugins, input).await
     }
 

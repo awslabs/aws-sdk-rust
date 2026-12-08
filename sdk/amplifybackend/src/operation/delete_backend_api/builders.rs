@@ -86,6 +86,7 @@ impl DeleteBackendAPIFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_backend_api::DeleteBackendAPI::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetDetectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_detectors::GetDetectors::orchestrate(&runtime_plugins, input).await
     }
 

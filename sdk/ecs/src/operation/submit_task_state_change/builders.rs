@@ -89,6 +89,7 @@ impl SubmitTaskStateChangeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::submit_task_state_change::SubmitTaskStateChange::orchestrate(&runtime_plugins, input).await
     }
 

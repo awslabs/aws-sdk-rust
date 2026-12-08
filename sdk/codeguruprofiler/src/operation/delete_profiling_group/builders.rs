@@ -86,6 +86,7 @@ impl DeleteProfilingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_profiling_group::DeleteProfilingGroup::orchestrate(&runtime_plugins, input).await
     }
 

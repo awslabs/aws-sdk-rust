@@ -86,6 +86,7 @@ impl BatchGetPreparedStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_prepared_statement::BatchGetPreparedStatement::orchestrate(&runtime_plugins, input).await
     }
 

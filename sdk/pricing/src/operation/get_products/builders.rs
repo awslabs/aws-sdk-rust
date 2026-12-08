@@ -86,6 +86,7 @@ impl GetProductsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_products::GetProducts::orchestrate(&runtime_plugins, input).await
     }
 

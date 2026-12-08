@@ -86,6 +86,7 @@ impl DeleteDiscovererFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_discoverer::DeleteDiscoverer::orchestrate(&runtime_plugins, input).await
     }
 

@@ -109,6 +109,7 @@ impl RenameObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rename_object::RenameObject::orchestrate(&runtime_plugins, input).await
     }
 

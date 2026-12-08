@@ -101,12 +101,14 @@ impl ListMarketplaceRevenueShareAllocationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_marketplace_revenue_share_allocations::ListMarketplaceRevenueShareAllocationsOutput {
-                marketplace_revenue_share_allocation_summaries: self.marketplace_revenue_share_allocation_summaries
+                marketplace_revenue_share_allocation_summaries:
+                    self.marketplace_revenue_share_allocation_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("marketplace_revenue_share_allocation_summaries", "marketplace_revenue_share_allocation_summaries was not specified but it is required when building ListMarketplaceRevenueShareAllocationsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

@@ -86,6 +86,7 @@ impl PutDataCatalogEncryptionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_data_catalog_encryption_settings::PutDataCatalogEncryptionSettings::orchestrate(&runtime_plugins, input).await
     }
 

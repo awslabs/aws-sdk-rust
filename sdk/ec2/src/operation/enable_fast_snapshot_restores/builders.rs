@@ -88,6 +88,7 @@ impl EnableFastSnapshotRestoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_fast_snapshot_restores::EnableFastSnapshotRestores::orchestrate(&runtime_plugins, input).await
     }
 

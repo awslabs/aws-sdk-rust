@@ -86,6 +86,7 @@ impl DeleteVerifiedEmailAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_verified_email_address::DeleteVerifiedEmailAddress::orchestrate(&runtime_plugins, input).await
     }
 

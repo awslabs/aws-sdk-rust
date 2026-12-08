@@ -86,6 +86,7 @@ impl BatchDeleteDevicePositionHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_device_position_history::BatchDeleteDevicePositionHistory::orchestrate(&runtime_plugins, input).await
     }
 

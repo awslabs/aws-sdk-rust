@@ -86,6 +86,7 @@ impl VerifyTargetDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_target_domain::VerifyTargetDomain::orchestrate(&runtime_plugins, input).await
     }
 

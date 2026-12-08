@@ -86,6 +86,7 @@ impl UpdateStorageProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_storage_profile::UpdateStorageProfile::orchestrate(&runtime_plugins, input).await
     }
 

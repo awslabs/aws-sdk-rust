@@ -86,6 +86,7 @@ impl RegisterNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_namespace::RegisterNamespace::orchestrate(&runtime_plugins, input).await
     }
 

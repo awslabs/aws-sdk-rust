@@ -86,6 +86,7 @@ impl ListSourceCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_source_credentials::ListSourceCredentials::orchestrate(&runtime_plugins, input).await
     }
 

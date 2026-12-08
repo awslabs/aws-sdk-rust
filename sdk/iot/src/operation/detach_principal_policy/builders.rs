@@ -89,6 +89,7 @@ impl DetachPrincipalPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_principal_policy::DetachPrincipalPolicy::orchestrate(&runtime_plugins, input).await
     }
 

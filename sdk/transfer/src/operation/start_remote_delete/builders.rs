@@ -86,6 +86,7 @@ impl StartRemoteDeleteFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_remote_delete::StartRemoteDelete::orchestrate(&runtime_plugins, input).await
     }
 

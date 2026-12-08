@@ -88,6 +88,7 @@ impl GetMetricDataQueryDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_metric_data_query_definition::GetMetricDataQueryDefinition::orchestrate(&runtime_plugins, input).await
     }
 

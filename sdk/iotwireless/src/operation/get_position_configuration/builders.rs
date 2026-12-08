@@ -89,6 +89,7 @@ impl GetPositionConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_position_configuration::GetPositionConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

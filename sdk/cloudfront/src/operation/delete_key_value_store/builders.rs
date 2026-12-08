@@ -86,6 +86,7 @@ impl DeleteKeyValueStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_key_value_store::DeleteKeyValueStore::orchestrate(&runtime_plugins, input).await
     }
 

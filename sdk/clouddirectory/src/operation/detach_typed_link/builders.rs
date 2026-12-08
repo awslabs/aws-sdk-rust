@@ -86,6 +86,7 @@ impl DetachTypedLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_typed_link::DetachTypedLink::orchestrate(&runtime_plugins, input).await
     }
 

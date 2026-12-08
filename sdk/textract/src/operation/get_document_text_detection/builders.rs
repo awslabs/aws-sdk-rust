@@ -91,6 +91,7 @@ impl GetDocumentTextDetectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_document_text_detection::GetDocumentTextDetection::orchestrate(&runtime_plugins, input).await
     }
 

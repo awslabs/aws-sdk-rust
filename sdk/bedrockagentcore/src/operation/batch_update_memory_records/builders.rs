@@ -86,6 +86,7 @@ impl BatchUpdateMemoryRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_memory_records::BatchUpdateMemoryRecords::orchestrate(&runtime_plugins, input).await
     }
 

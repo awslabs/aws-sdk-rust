@@ -87,6 +87,7 @@ impl StopMaterializedViewRefreshTaskRunFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::stop_materialized_view_refresh_task_run::StopMaterializedViewRefreshTaskRun::orchestrate(&runtime_plugins, input).await
     }
 

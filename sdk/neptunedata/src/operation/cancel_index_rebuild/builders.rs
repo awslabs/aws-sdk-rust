@@ -87,6 +87,7 @@ impl CancelIndexRebuildFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_index_rebuild::CancelIndexRebuild::orchestrate(&runtime_plugins, input).await
     }
 

@@ -80,6 +80,7 @@ impl GetCanaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_canary::GetCanary::orchestrate(&runtime_plugins, input).await
     }
 

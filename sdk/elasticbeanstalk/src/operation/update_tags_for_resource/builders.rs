@@ -103,6 +103,7 @@ impl UpdateTagsForResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_tags_for_resource::UpdateTagsForResource::orchestrate(&runtime_plugins, input).await
     }
 

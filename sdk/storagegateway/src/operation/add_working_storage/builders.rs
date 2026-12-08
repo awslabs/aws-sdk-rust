@@ -89,6 +89,7 @@ impl AddWorkingStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_working_storage::AddWorkingStorage::orchestrate(&runtime_plugins, input).await
     }
 

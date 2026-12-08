@@ -96,6 +96,7 @@ impl DeleteCustomDBEngineVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_custom_db_engine_version::DeleteCustomDBEngineVersion::orchestrate(&runtime_plugins, input).await
     }
 

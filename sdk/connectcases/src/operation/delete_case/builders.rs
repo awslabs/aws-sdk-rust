@@ -97,6 +97,7 @@ impl DeleteCaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_case::DeleteCase::orchestrate(&runtime_plugins, input).await
     }
 

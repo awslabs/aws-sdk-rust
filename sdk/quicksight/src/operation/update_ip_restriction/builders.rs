@@ -86,6 +86,7 @@ impl UpdateIpRestrictionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ip_restriction::UpdateIpRestriction::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateConnectivityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_connectivity::UpdateConnectivity::orchestrate(&runtime_plugins, input).await
     }
 

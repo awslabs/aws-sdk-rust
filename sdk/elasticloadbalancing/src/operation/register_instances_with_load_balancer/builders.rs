@@ -91,6 +91,7 @@ impl RegisterInstancesWithLoadBalancerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_instances_with_load_balancer::RegisterInstancesWithLoadBalancer::orchestrate(&runtime_plugins, input).await
     }
 

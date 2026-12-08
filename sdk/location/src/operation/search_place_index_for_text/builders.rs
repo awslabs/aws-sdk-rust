@@ -103,6 +103,7 @@ impl SearchPlaceIndexForTextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_place_index_for_text::SearchPlaceIndexForText::orchestrate(&runtime_plugins, input).await
     }
 

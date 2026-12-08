@@ -89,6 +89,7 @@ impl CreateOutboundCrossClusterSearchConnectionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_outbound_cross_cluster_search_connection::CreateOutboundCrossClusterSearchConnection::orchestrate(
             &runtime_plugins,
             input,

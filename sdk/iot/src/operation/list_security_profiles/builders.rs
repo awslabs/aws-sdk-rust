@@ -92,6 +92,7 @@ impl ListSecurityProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_security_profiles::ListSecurityProfiles::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteOauth2CredentialProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_oauth2_credential_provider::DeleteOauth2CredentialProvider::orchestrate(&runtime_plugins, input).await
     }
 

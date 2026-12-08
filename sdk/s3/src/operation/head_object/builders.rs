@@ -166,6 +166,7 @@ impl HeadObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::head_object::HeadObject::orchestrate(&runtime_plugins, input).await
     }
 

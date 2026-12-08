@@ -88,6 +88,7 @@ impl EnableEnhancedMonitoringFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_enhanced_monitoring::EnableEnhancedMonitoring::orchestrate(&runtime_plugins, input).await
     }
 

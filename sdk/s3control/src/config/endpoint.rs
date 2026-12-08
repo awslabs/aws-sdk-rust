@@ -7579,6 +7579,18 @@ pub struct ParamsBuilder {
 impl ParamsBuilder {
     /// Consume this builder, creating [`Params`].
     pub fn build(self) -> ::std::result::Result<crate::config::endpoint::Params, crate::config::endpoint::InvalidParams> {
+        if let Some(region) = &self.region {
+            if !crate::endpoint_lib::host::is_valid_host_label(
+                region.as_ref() as &str,
+                true,
+                &mut crate::endpoint_lib::diagnostic::DiagnosticCollector::new(),
+            ) {
+                return Err(crate::config::endpoint::InvalidParams::invalid_value(
+                    "region",
+                    "must be a valid host label",
+                ));
+            }
+        };
         self.build_without_validators()
     }
     /// Consume this builder, creating [`Params`] without the validators run by `build()`.

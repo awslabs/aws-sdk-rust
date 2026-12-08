@@ -95,6 +95,7 @@ impl UpdateResponseHeadersPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_response_headers_policy::UpdateResponseHeadersPolicy::orchestrate(&runtime_plugins, input).await
     }
 

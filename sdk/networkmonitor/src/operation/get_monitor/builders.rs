@@ -87,6 +87,7 @@ impl GetMonitorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_monitor::GetMonitor::orchestrate(&runtime_plugins, input).await
     }
 

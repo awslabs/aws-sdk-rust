@@ -86,6 +86,7 @@ impl CreateFunctionDefinitionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_function_definition_version::CreateFunctionDefinitionVersion::orchestrate(&runtime_plugins, input).await
     }
 

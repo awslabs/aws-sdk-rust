@@ -86,6 +86,7 @@ impl StartCommitmentPurchaseAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_commitment_purchase_analysis::StartCommitmentPurchaseAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

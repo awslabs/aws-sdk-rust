@@ -87,6 +87,7 @@ impl DeleteGameSessionQueueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_game_session_queue::DeleteGameSessionQueue::orchestrate(&runtime_plugins, input).await
     }
 

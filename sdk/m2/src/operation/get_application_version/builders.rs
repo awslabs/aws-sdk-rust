@@ -86,6 +86,7 @@ impl GetApplicationVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_application_version::GetApplicationVersion::orchestrate(&runtime_plugins, input).await
     }
 

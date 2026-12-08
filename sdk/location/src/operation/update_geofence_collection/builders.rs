@@ -86,6 +86,7 @@ impl UpdateGeofenceCollectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_geofence_collection::UpdateGeofenceCollection::orchestrate(&runtime_plugins, input).await
     }
 

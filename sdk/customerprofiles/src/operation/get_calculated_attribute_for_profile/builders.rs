@@ -86,6 +86,7 @@ impl GetCalculatedAttributeForProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_calculated_attribute_for_profile::GetCalculatedAttributeForProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateClusterSchedulerConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cluster_scheduler_config::UpdateClusterSchedulerConfig::orchestrate(&runtime_plugins, input).await
     }
 

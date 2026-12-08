@@ -87,6 +87,7 @@ impl GetServerlessDataRetentionResourcesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_serverless_data_retention_resources::GetServerlessDataRetentionResources::orchestrate(&runtime_plugins, input).await
     }
 

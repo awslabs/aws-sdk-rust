@@ -86,6 +86,7 @@ impl SendBulkEmailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_bulk_email::SendBulkEmail::orchestrate(&runtime_plugins, input).await
     }
 

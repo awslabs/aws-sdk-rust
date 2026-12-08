@@ -86,6 +86,7 @@ impl UpdateCampaignSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_campaign_source::UpdateCampaignSource::orchestrate(&runtime_plugins, input).await
     }
 

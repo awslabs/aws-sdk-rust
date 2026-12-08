@@ -88,6 +88,7 @@ impl UpdateRestoreTestingSelectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_restore_testing_selection::UpdateRestoreTestingSelection::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopTelemetryEnrichmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_telemetry_enrichment::StopTelemetryEnrichment::orchestrate(&runtime_plugins, input).await
     }
 

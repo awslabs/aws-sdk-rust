@@ -80,6 +80,7 @@ impl GetImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_image::GetImage::orchestrate(&runtime_plugins, input).await
     }
 

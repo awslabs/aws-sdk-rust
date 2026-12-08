@@ -86,6 +86,7 @@ impl ListBackupVaultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_backup_vaults::ListBackupVaults::orchestrate(&runtime_plugins, input).await
     }
 

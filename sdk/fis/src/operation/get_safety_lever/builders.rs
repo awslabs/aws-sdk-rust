@@ -86,6 +86,7 @@ impl GetSafetyLeverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_safety_lever::GetSafetyLever::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListTargetResourceTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_target_resource_types::ListTargetResourceTypes::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteFunctionDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_function_definition::DeleteFunctionDefinition::orchestrate(&runtime_plugins, input).await
     }
 

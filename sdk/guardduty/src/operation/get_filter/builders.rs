@@ -80,6 +80,7 @@ impl GetFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_filter::GetFilter::orchestrate(&runtime_plugins, input).await
     }
 

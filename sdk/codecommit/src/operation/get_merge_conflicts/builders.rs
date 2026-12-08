@@ -86,6 +86,7 @@ impl GetMergeConflictsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_merge_conflicts::GetMergeConflicts::orchestrate(&runtime_plugins, input).await
     }
 

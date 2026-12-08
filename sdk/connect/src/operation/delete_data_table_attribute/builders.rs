@@ -86,6 +86,7 @@ impl DeleteDataTableAttributeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_table_attribute::DeleteDataTableAttribute::orchestrate(&runtime_plugins, input).await
     }
 

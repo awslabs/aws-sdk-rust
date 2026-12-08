@@ -83,6 +83,7 @@ impl DeleteHsmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hsm::DeleteHsm::orchestrate(&runtime_plugins, input).await
     }
 

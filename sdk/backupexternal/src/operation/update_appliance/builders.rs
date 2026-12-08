@@ -86,6 +86,7 @@ impl UpdateApplianceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_appliance::UpdateAppliance::orchestrate(&runtime_plugins, input).await
     }
 

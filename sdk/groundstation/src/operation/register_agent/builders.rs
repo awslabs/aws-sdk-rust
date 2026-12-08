@@ -89,6 +89,7 @@ impl RegisterAgentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_agent::RegisterAgent::orchestrate(&runtime_plugins, input).await
     }
 

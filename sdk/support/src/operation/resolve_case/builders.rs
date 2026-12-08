@@ -93,6 +93,7 @@ impl ResolveCaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resolve_case::ResolveCase::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl DeleteSseConnectTransitGatewayAttachmentFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_sse_connect_transit_gateway_attachment::DeleteSseConnectTransitGatewayAttachment::orchestrate(
             &runtime_plugins,
             input,

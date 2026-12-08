@@ -86,6 +86,7 @@ impl StopTestRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_test_run::StopTestRun::orchestrate(&runtime_plugins, input).await
     }
 

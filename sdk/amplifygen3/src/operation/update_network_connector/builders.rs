@@ -86,6 +86,7 @@ impl UpdateNetworkConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_network_connector::UpdateNetworkConnector::orchestrate(&runtime_plugins, input).await
     }
 

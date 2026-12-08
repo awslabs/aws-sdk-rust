@@ -86,6 +86,7 @@ impl DeleteWatchlistFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_watchlist::DeleteWatchlist::orchestrate(&runtime_plugins, input).await
     }
 

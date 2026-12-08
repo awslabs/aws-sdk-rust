@@ -86,6 +86,7 @@ impl ListQuickResponsesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_quick_responses::ListQuickResponses::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl AddTagsToStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_tags_to_stream::AddTagsToStream::orchestrate(&runtime_plugins, input).await
     }
 

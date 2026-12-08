@@ -86,6 +86,7 @@ impl DeleteMailboxPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_mailbox_permissions::DeleteMailboxPermissions::orchestrate(&runtime_plugins, input).await
     }
 

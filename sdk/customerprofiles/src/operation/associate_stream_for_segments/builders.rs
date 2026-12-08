@@ -86,6 +86,7 @@ impl AssociateStreamForSegmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_stream_for_segments::AssociateStreamForSegments::orchestrate(&runtime_plugins, input).await
     }
 

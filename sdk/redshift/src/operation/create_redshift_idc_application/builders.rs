@@ -86,6 +86,7 @@ impl CreateRedshiftIdcApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_redshift_idc_application::CreateRedshiftIdcApplication::orchestrate(&runtime_plugins, input).await
     }
 

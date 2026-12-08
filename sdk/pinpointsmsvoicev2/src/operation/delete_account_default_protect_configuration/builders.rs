@@ -89,6 +89,7 @@ impl DeleteAccountDefaultProtectConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_account_default_protect_configuration::DeleteAccountDefaultProtectConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

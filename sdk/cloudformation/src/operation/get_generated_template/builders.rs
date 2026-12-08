@@ -86,6 +86,7 @@ impl GetGeneratedTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_generated_template::GetGeneratedTemplate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl GetResourcesSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resources_summary::GetResourcesSummary::orchestrate(&runtime_plugins, input).await
     }
 

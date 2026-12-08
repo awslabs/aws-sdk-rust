@@ -99,6 +99,7 @@ impl UpdateStreamWarmThroughputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_stream_warm_throughput::UpdateStreamWarmThroughput::orchestrate(&runtime_plugins, input).await
     }
 

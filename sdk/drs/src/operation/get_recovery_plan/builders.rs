@@ -86,6 +86,7 @@ impl GetRecoveryPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_recovery_plan::GetRecoveryPlan::orchestrate(&runtime_plugins, input).await
     }
 

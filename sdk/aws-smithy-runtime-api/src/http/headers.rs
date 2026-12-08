@@ -581,8 +581,11 @@ mod header_value {
         type Error = HttpError;
 
         fn try_from(value: String) -> Result<Self, Self::Error> {
+            // Not `http_1x::HeaderValue::try_from(String)`, which rejects non-ASCII characters
+            // since `http` 1.6.0. See `header_value`.
             Ok(HeaderValue::from_http1x(
-                http_1x::HeaderValue::try_from(value).map_err(HttpError::invalid_header_value)?,
+                http_1x::HeaderValue::from_maybe_shared(bytes::Bytes::from(value))
+                    .map_err(HttpError::invalid_header_value)?,
             ))
         }
     }
@@ -615,14 +618,17 @@ fn header_name(
 }
 
 fn header_value(value: MaybeStatic, panic_safe: bool) -> Result<HeaderValue, HttpError> {
+    // `http` 1.6.0 made `HeaderValue`'s string conversions reject non-ASCII characters. A header
+    // value may hold any octet except a control character, and a UTF-8 string is sent as its bytes
+    // (https://github.com/awslabs/aws-sdk-rust/issues/226), so convert through the byte constructors.
+    // The `from_static` arm is unchanged: `insert` and `append` have always panicked on a non-ASCII
+    // `&'static str` (see `panic_insert_invalid_header_value`).
     let header = match value {
-        Cow::Borrowed(b) if panic_safe => {
-            http_1x::HeaderValue::try_from(b).map_err(HttpError::invalid_header_value)?
-        }
+        Cow::Borrowed(b) if panic_safe => http_1x::HeaderValue::from_bytes(b.as_bytes())
+            .map_err(HttpError::invalid_header_value)?,
         Cow::Borrowed(b) => http_1x::HeaderValue::from_static(b),
-        Cow::Owned(s) => {
-            http_1x::HeaderValue::try_from(s).map_err(HttpError::invalid_header_value)?
-        }
+        Cow::Owned(s) => http_1x::HeaderValue::from_maybe_shared(bytes::Bytes::from(s))
+            .map_err(HttpError::invalid_header_value)?,
     };
     // `value` is a `Cow<'static, str>`, so the result is valid UTF-8 by construction.
     Ok(HeaderValue::from_http1x(header))
@@ -639,6 +645,33 @@ mod tests {
         let _ = "a\nb"
             .parse::<HeaderValue>()
             .expect_err("cannot contain control characters");
+    }
+
+    // `http` 1.6.0 made `HeaderValue`'s string conversions reject non-ASCII characters, but
+    // `Headers` still accepts any UTF-8 value (https://github.com/awslabs/aws-sdk-rust/issues/226).
+    #[test]
+    fn non_ascii_values_can_be_inserted() {
+        let mut headers = Headers::new();
+        headers.insert("insert", "テスト".to_string());
+        headers.append("append", "テスト".to_string());
+        headers
+            .try_insert("try-insert", "テスト".to_string())
+            .unwrap();
+        headers.try_insert("try-insert-static", "テスト").unwrap();
+        headers
+            .try_append("try-append", "テスト".to_string())
+            .unwrap();
+        headers.try_append("try-append-static", "テスト").unwrap();
+        for name in [
+            "insert",
+            "append",
+            "try-insert",
+            "try-insert-static",
+            "try-append",
+            "try-append-static",
+        ] {
+            assert_eq!(Some("テスト"), headers.get(name), "{name}");
+        }
     }
 
     #[test]

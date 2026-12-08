@@ -86,6 +86,7 @@ impl GetWhatsAppMessageTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_whats_app_message_template::GetWhatsAppMessageTemplate::orchestrate(&runtime_plugins, input).await
     }
 

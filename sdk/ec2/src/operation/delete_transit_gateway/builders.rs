@@ -86,6 +86,7 @@ impl DeleteTransitGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_transit_gateway::DeleteTransitGateway::orchestrate(&runtime_plugins, input).await
     }
 

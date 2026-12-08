@@ -88,6 +88,7 @@ impl GetResourcesStatisticsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resources_statistics_v2::GetResourcesStatisticsV2::orchestrate(&runtime_plugins, input).await
     }
 

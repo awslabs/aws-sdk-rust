@@ -86,6 +86,7 @@ impl CreateAppInstanceBotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_app_instance_bot::CreateAppInstanceBot::orchestrate(&runtime_plugins, input).await
     }
 

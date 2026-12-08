@@ -86,6 +86,7 @@ impl GetSpaceDataAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_space_data_access::GetSpaceDataAccess::orchestrate(&runtime_plugins, input).await
     }
 

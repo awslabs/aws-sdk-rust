@@ -86,6 +86,7 @@ impl DescribeADAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_ad_assessment::DescribeADAssessment::orchestrate(&runtime_plugins, input).await
     }
 

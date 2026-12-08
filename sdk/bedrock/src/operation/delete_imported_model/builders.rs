@@ -86,6 +86,7 @@ impl DeleteImportedModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_imported_model::DeleteImportedModel::orchestrate(&runtime_plugins, input).await
     }
 

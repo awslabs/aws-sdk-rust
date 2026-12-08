@@ -88,6 +88,7 @@ impl GetSAMLProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_saml_provider::GetSAMLProvider::orchestrate(&runtime_plugins, input).await
     }
 

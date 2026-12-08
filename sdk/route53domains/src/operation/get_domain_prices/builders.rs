@@ -99,6 +99,7 @@ impl GetDomainPricesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_prices::GetDomainPrices::orchestrate(&runtime_plugins, input).await
     }
 

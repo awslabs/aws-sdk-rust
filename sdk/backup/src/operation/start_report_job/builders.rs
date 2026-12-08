@@ -86,6 +86,7 @@ impl StartReportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_report_job::StartReportJob::orchestrate(&runtime_plugins, input).await
     }
 

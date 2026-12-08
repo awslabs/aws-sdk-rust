@@ -86,6 +86,7 @@ impl UpdateRoutingProfileNameFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_routing_profile_name::UpdateRoutingProfileName::orchestrate(&runtime_plugins, input).await
     }
 

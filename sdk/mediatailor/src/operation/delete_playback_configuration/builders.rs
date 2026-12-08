@@ -86,6 +86,7 @@ impl DeletePlaybackConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_playback_configuration::DeletePlaybackConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

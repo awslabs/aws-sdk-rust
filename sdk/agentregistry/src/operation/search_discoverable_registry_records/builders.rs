@@ -87,6 +87,7 @@ impl SearchDiscoverableRegistryRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_discoverable_registry_records::SearchDiscoverableRegistryRecords::orchestrate(&runtime_plugins, input).await
     }
 
@@ -178,6 +179,27 @@ impl SearchDiscoverableRegistryRecordsFluentBuilder {
     /// <p>Specifies additional filtering on custom metadata fields using the <code>customMetadata.{key}</code> prefix. For example, to filter by a custom metadata field: <code>{"customMetadata.environment": {"$eq": "production"}}</code>. For a Boolean field, you can also use a native JSON boolean value, for example: <code>{"customMetadata.requiresApproval": {"$eq": true}}</code>.</p>
     pub fn get_filters(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_filters()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `filters` or [`set_filters`](Self::set_filters).
+    /// When it is set, the built value's `filters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn filters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.filters_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`.
+    ///
+    /// Clearing it with `None` lets a value set with `filters` or [`set_filters`](Self::set_filters) take effect again.
+    pub fn set_filters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_filters_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`, if one was set.
+    pub fn get_filters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_filters_v2()
     }
     /// <p>Specifies how the service ranks registry records against the search query. If you omit this parameter, the service uses <code>HYBRID</code> in Amazon Web Services Regions that support semantic search and <code>KEYWORD</code> in Regions that do not. The response reports the search type that the service used. Valid values are the following:</p>
     /// <ul>

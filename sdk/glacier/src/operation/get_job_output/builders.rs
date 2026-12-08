@@ -93,6 +93,7 @@ impl GetJobOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_job_output::GetJobOutput::orchestrate(&runtime_plugins, input).await
     }
 

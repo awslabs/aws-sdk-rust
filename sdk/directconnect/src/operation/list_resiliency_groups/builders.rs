@@ -86,6 +86,7 @@ impl ListResiliencyGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resiliency_groups::ListResiliencyGroups::orchestrate(&runtime_plugins, input).await
     }
 

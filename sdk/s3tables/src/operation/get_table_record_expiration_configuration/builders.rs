@@ -97,6 +97,7 @@ impl GetTableRecordExpirationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_table_record_expiration_configuration::GetTableRecordExpirationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

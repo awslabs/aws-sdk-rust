@@ -86,6 +86,7 @@ impl DeleteBackupSelectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_backup_selection::DeleteBackupSelection::orchestrate(&runtime_plugins, input).await
     }
 

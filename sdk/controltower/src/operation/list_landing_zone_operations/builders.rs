@@ -86,6 +86,7 @@ impl ListLandingZoneOperationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_landing_zone_operations::ListLandingZoneOperations::orchestrate(&runtime_plugins, input).await
     }
 

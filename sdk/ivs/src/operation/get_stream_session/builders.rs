@@ -86,6 +86,7 @@ impl GetStreamSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_stream_session::GetStreamSession::orchestrate(&runtime_plugins, input).await
     }
 

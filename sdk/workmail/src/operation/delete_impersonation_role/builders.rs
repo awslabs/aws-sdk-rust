@@ -86,6 +86,7 @@ impl DeleteImpersonationRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_impersonation_role::DeleteImpersonationRole::orchestrate(&runtime_plugins, input).await
     }
 

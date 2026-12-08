@@ -80,6 +80,7 @@ impl GetBlobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_blob::GetBlob::orchestrate(&runtime_plugins, input).await
     }
 

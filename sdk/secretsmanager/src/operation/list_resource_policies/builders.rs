@@ -88,6 +88,7 @@ impl ListResourcePoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_policies::ListResourcePolicies::orchestrate(&runtime_plugins, input).await
     }
 

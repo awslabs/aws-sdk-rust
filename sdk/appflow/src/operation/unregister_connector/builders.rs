@@ -86,6 +86,7 @@ impl UnregisterConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unregister_connector::UnregisterConnector::orchestrate(&runtime_plugins, input).await
     }
 

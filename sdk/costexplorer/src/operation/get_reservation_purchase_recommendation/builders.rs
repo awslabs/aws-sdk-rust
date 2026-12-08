@@ -89,6 +89,7 @@ impl GetReservationPurchaseRecommendationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_reservation_purchase_recommendation::GetReservationPurchaseRecommendation::orchestrate(&runtime_plugins, input).await
     }
 

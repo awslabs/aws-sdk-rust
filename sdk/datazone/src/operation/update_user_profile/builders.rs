@@ -86,6 +86,7 @@ impl UpdateUserProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_profile::UpdateUserProfile::orchestrate(&runtime_plugins, input).await
     }
 

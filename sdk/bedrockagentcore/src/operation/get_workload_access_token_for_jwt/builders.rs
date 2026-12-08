@@ -86,6 +86,7 @@ impl GetWorkloadAccessTokenForJWTFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workload_access_token_for_jwt::GetWorkloadAccessTokenForJWT::orchestrate(&runtime_plugins, input).await
     }
 

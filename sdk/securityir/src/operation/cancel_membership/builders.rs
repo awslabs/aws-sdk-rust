@@ -86,6 +86,7 @@ impl CancelMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_membership::CancelMembership::orchestrate(&runtime_plugins, input).await
     }
 

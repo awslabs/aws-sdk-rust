@@ -86,6 +86,7 @@ impl SearchDevicesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_devices::SearchDevices::orchestrate(&runtime_plugins, input).await
     }
 

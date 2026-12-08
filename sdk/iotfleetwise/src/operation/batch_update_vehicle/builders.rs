@@ -89,6 +89,7 @@ impl BatchUpdateVehicleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_vehicle::BatchUpdateVehicle::orchestrate(&runtime_plugins, input).await
     }
 

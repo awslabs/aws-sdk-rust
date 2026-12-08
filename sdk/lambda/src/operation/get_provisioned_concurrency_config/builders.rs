@@ -86,6 +86,7 @@ impl GetProvisionedConcurrencyConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_provisioned_concurrency_config::GetProvisionedConcurrencyConfig::orchestrate(&runtime_plugins, input).await
     }
 

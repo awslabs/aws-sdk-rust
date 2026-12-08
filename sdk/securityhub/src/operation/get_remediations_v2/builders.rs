@@ -86,6 +86,7 @@ impl GetRemediationsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_remediations_v2::GetRemediationsV2::orchestrate(&runtime_plugins, input).await
     }
 

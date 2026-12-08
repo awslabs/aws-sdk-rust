@@ -88,6 +88,7 @@ impl DescribeHostedConnectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_hosted_connections::DescribeHostedConnections::orchestrate(&runtime_plugins, input).await
     }
 

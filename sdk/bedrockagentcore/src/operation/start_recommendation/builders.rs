@@ -28,6 +28,7 @@ pub struct StartRecommendationFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
     inner: crate::operation::start_recommendation::builders::StartRecommendationInputBuilder,
     config_override: ::std::option::Option<crate::config::Builder>,
+    document_union_decode_mode: ::std::option::Option<::aws_smithy_schema::serde::DocumentUnionDecodeMode>,
 }
 impl
     crate::client::customize::internal::CustomizableSend<
@@ -54,6 +55,7 @@ impl StartRecommendationFluentBuilder {
             handle,
             inner: ::std::default::Default::default(),
             config_override: ::std::option::Option::None,
+            document_union_decode_mode: ::std::option::Option::None,
         }
     }
     /// Access the StartRecommendation as a reference.
@@ -86,6 +88,12 @@ impl StartRecommendationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+        let runtime_plugins = match self.document_union_decode_mode {
+            ::std::option::Option::Some(mode) => {
+                runtime_plugins.with_operation_plugin(crate::document_union_decode_mode::document_union_decode_mode_plugin(mode))
+            }
+            ::std::option::Option::None => runtime_plugins,
+        };
         crate::operation::start_recommendation::StartRecommendation::orchestrate(&runtime_plugins, input).await
     }
 
@@ -107,6 +115,34 @@ impl StartRecommendationFluentBuilder {
     pub(crate) fn set_config_override(&mut self, config_override: ::std::option::Option<crate::config::Builder>) -> &mut Self {
         self.config_override = config_override;
         self
+    }
+    /// Sets how this operation's response reads union members that hold documents.
+    ///
+    /// This operation's response holds unions with a member whose value holds documents. Such a member has two
+    /// variants, such as `Json(Document)` and `JsonV2(DocumentV2)`. With
+    /// [`DocumentUnionDecodeMode::V1`](::aws_smithy_schema::serde::DocumentUnionDecodeMode::V1), the default, the response uses the original variant. With
+    /// [`DocumentUnionDecodeMode::V2`](::aws_smithy_schema::serde::DocumentUnionDecodeMode::V2), it uses the `DocumentV2` variant for every such member,
+    /// including a value that a `Document` could hold. The mode applies to the whole response, including nested
+    /// unions, modeled errors, and the events of an event stream. Requests accept either variant regardless of the
+    /// mode.
+    pub fn document_union_decode_mode(mut self, input: ::aws_smithy_schema::serde::DocumentUnionDecodeMode) -> Self {
+        self.document_union_decode_mode = ::std::option::Option::Some(input);
+        self
+    }
+
+    /// Sets or clears how this operation's response reads union members that hold documents.
+    ///
+    /// `None` uses the default, [`DocumentUnionDecodeMode::V1`](::aws_smithy_schema::serde::DocumentUnionDecodeMode::V1). See
+    /// [`document_union_decode_mode`](Self::document_union_decode_mode).
+    pub fn set_document_union_decode_mode(mut self, input: ::std::option::Option<::aws_smithy_schema::serde::DocumentUnionDecodeMode>) -> Self {
+        self.document_union_decode_mode = input;
+        self
+    }
+
+    /// Returns how this operation's response reads union members that hold documents, if it was set. See
+    /// [`document_union_decode_mode`](Self::document_union_decode_mode).
+    pub fn get_document_union_decode_mode(&self) -> &::std::option::Option<::aws_smithy_schema::serde::DocumentUnionDecodeMode> {
+        &self.document_union_decode_mode
     }
     /// <p>The name of the recommendation. Must be unique within your account.</p>
     pub fn name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {

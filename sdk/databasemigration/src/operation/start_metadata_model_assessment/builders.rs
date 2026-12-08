@@ -90,6 +90,7 @@ impl StartMetadataModelAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_metadata_model_assessment::StartMetadataModelAssessment::orchestrate(&runtime_plugins, input).await
     }
 

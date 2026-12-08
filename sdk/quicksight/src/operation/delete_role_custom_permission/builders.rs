@@ -86,6 +86,7 @@ impl DeleteRoleCustomPermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_role_custom_permission::DeleteRoleCustomPermission::orchestrate(&runtime_plugins, input).await
     }
 

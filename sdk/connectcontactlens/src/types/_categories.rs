@@ -8,6 +8,14 @@ pub struct Categories {
     pub matched_categories: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The category rule that was matched and when it occurred in the transcript.</p>
     pub matched_details: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::CategoryDetails>>,
+    /// <p>The stage of the contact in which the categories matched. The value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// <li>
+    /// <p><code>AFTER_CONTACT_WORK</code>: After contact work (ACW), after the conversation with the agent ends.</p></li>
+    /// </ul>
+    pub interaction_stage: ::std::option::Option<crate::types::InteractionStage>,
 }
 impl Categories {
     /// <p>The category rules that have been matched in the analyzed segment.</p>
@@ -19,6 +27,16 @@ impl Categories {
     /// <p>The category rule that was matched and when it occurred in the transcript.</p>
     pub fn matched_details(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, crate::types::CategoryDetails>> {
         self.matched_details.as_ref()
+    }
+    /// <p>The stage of the contact in which the categories matched. The value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// <li>
+    /// <p><code>AFTER_CONTACT_WORK</code>: After contact work (ACW), after the conversation with the agent ends.</p></li>
+    /// </ul>
+    pub fn interaction_stage(&self) -> ::std::option::Option<&crate::types::InteractionStage> {
+        self.interaction_stage.as_ref()
     }
 }
 impl Categories {
@@ -34,6 +52,7 @@ impl Categories {
 pub struct CategoriesBuilder {
     pub(crate) matched_categories: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) matched_details: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::CategoryDetails>>,
+    pub(crate) interaction_stage: ::std::option::Option<crate::types::InteractionStage>,
 }
 impl CategoriesBuilder {
     /// Appends an item to `matched_categories`.
@@ -79,11 +98,44 @@ impl CategoriesBuilder {
     pub fn get_matched_details(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::CategoryDetails>> {
         &self.matched_details
     }
+    /// <p>The stage of the contact in which the categories matched. The value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// <li>
+    /// <p><code>AFTER_CONTACT_WORK</code>: After contact work (ACW), after the conversation with the agent ends.</p></li>
+    /// </ul>
+    pub fn interaction_stage(mut self, input: crate::types::InteractionStage) -> Self {
+        self.interaction_stage = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The stage of the contact in which the categories matched. The value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// <li>
+    /// <p><code>AFTER_CONTACT_WORK</code>: After contact work (ACW), after the conversation with the agent ends.</p></li>
+    /// </ul>
+    pub fn set_interaction_stage(mut self, input: ::std::option::Option<crate::types::InteractionStage>) -> Self {
+        self.interaction_stage = input;
+        self
+    }
+    /// <p>The stage of the contact in which the categories matched. The value is one of the following:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>AGENT_INTERACTION</code>: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p></li>
+    /// <li>
+    /// <p><code>AFTER_CONTACT_WORK</code>: After contact work (ACW), after the conversation with the agent ends.</p></li>
+    /// </ul>
+    pub fn get_interaction_stage(&self) -> &::std::option::Option<crate::types::InteractionStage> {
+        &self.interaction_stage
+    }
     /// Consumes the builder and constructs a [`Categories`](crate::types::Categories).
     pub fn build(self) -> crate::types::Categories {
         crate::types::Categories {
             matched_categories: self.matched_categories,
             matched_details: self.matched_details,
+            interaction_stage: self.interaction_stage,
         }
     }
 }

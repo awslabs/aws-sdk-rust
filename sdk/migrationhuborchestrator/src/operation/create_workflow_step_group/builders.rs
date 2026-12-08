@@ -86,6 +86,7 @@ impl CreateWorkflowStepGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_workflow_step_group::CreateWorkflowStepGroup::orchestrate(&runtime_plugins, input).await
     }
 

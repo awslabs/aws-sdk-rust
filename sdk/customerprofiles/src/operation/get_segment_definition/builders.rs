@@ -86,6 +86,7 @@ impl GetSegmentDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_segment_definition::GetSegmentDefinition::orchestrate(&runtime_plugins, input).await
     }
 

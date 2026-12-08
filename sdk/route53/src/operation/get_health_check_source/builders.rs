@@ -86,6 +86,7 @@ impl GetHealthCheckSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_health_check_source::GetHealthCheckSource::orchestrate(&runtime_plugins, input).await
     }
 

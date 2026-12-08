@@ -86,6 +86,7 @@ impl UpdateLicenseConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_license_configuration::UpdateLicenseConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

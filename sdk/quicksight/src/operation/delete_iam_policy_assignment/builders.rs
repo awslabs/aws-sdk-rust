@@ -86,6 +86,7 @@ impl DeleteIAMPolicyAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_iam_policy_assignment::DeleteIAMPolicyAssignment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl GetDataLakeOrganizationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_data_lake_organization_configuration::GetDataLakeOrganizationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

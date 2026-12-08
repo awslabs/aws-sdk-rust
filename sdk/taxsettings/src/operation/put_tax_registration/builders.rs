@@ -294,6 +294,7 @@ impl PutTaxRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_tax_registration::PutTaxRegistration::orchestrate(&runtime_plugins, input).await
     }
 

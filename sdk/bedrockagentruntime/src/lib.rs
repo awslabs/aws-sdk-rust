@@ -35,7 +35,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-bedrockagentruntime = "1.156.0"
+//! aws-sdk-bedrockagentruntime = "1.157.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -192,6 +192,10 @@ mod type_registry;
 
 /// Data structures used by operation inputs/outputs.
 pub mod types;
+
+mod document_union_decode_mode;
+
+mod document_v2_slot;
 
 mod event_receiver;
 

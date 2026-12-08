@@ -86,6 +86,7 @@ impl DeleteTestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_test::DeleteTest::orchestrate(&runtime_plugins, input).await
     }
 

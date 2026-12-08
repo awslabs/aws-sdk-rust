@@ -98,6 +98,7 @@ impl DeleteAccountCustomizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_account_customization::DeleteAccountCustomization::orchestrate(&runtime_plugins, input).await
     }
 

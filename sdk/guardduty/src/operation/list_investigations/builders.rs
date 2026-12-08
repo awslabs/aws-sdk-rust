@@ -88,6 +88,7 @@ impl ListInvestigationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_investigations::ListInvestigations::orchestrate(&runtime_plugins, input).await
     }
 

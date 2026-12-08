@@ -349,6 +349,8 @@ pub use crate::types::_disabled_locking_settings::DisabledLockingSettingsBuilder
 
 pub use crate::types::_html_motion_graphics_settings::HtmlMotionGraphicsSettingsBuilder;
 
+pub use crate::types::_motion_graphics_overlay::MotionGraphicsOverlayBuilder;
+
 pub use crate::types::_output_group_settings::OutputGroupSettingsBuilder;
 
 pub use crate::types::_video_codec_settings::VideoCodecSettingsBuilder;
@@ -570,6 +572,8 @@ pub use crate::types::_video_selector_program_id::VideoSelectorProgramIdBuilder;
 pub use crate::types::_start_timecode::StartTimecodeBuilder;
 
 pub use crate::types::_stop_timecode::StopTimecodeBuilder;
+
+pub use crate::types::_motion_graphics_overlay_activate_settings::MotionGraphicsOverlayActivateSettingsBuilder;
 
 pub use crate::types::_pipeline_pause_state_settings::PipelinePauseStateSettingsBuilder;
 

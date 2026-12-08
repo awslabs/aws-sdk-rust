@@ -86,6 +86,7 @@ impl StopRouterOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_router_output::StopRouterOutput::orchestrate(&runtime_plugins, input).await
     }
 

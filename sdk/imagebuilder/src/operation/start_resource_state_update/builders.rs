@@ -86,6 +86,7 @@ impl StartResourceStateUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_resource_state_update::StartResourceStateUpdate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_namespace::DescribeNamespace::orchestrate(&runtime_plugins, input).await
     }
 

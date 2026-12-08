@@ -109,6 +109,7 @@ impl PostTextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::post_text::PostText::orchestrate(&runtime_plugins, input).await
     }
 

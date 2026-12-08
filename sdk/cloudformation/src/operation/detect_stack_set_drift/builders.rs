@@ -98,6 +98,7 @@ impl DetectStackSetDriftFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_stack_set_drift::DetectStackSetDrift::orchestrate(&runtime_plugins, input).await
     }
 

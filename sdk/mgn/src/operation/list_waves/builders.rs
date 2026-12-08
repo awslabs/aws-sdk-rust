@@ -80,6 +80,7 @@ impl ListWavesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_waves::ListWaves::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl WriteRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::write_records::WriteRecords::orchestrate(&runtime_plugins, input).await
     }
 

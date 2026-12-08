@@ -99,6 +99,7 @@ impl AdminRespondToAuthChallengeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_respond_to_auth_challenge::AdminRespondToAuthChallenge::orchestrate(&runtime_plugins, input).await
     }
 

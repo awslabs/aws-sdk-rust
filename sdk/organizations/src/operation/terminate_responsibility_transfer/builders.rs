@@ -87,6 +87,7 @@ impl TerminateResponsibilityTransferFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_responsibility_transfer::TerminateResponsibilityTransfer::orchestrate(&runtime_plugins, input).await
     }
 

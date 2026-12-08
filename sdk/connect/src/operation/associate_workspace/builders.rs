@@ -86,6 +86,7 @@ impl AssociateWorkspaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_workspace::AssociateWorkspace::orchestrate(&runtime_plugins, input).await
     }
 

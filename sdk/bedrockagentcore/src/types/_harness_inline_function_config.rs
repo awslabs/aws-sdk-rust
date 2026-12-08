@@ -8,6 +8,7 @@ pub struct HarnessInlineFunctionConfig {
     pub description: ::std::string::String,
     /// <p>JSON Schema describing the tool's input parameters.</p>
     pub input_schema: ::aws_smithy_types::Document,
+    input_schema_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl HarnessInlineFunctionConfig {
     /// <p>Description of what the tool does, provided to the model.</p>
@@ -29,6 +30,22 @@ impl ::std::fmt::Debug for HarnessInlineFunctionConfig {
     }
 }
 impl HarnessInlineFunctionConfig {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input_schema`, unless `input_schema` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `input_schema` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `input_schema` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `input_schema`.
+    pub fn input_schema_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.input_schema_v2.0.as_ref(), ::std::option::Option::Some(&self.input_schema))
+    }
+}
+impl HarnessInlineFunctionConfig {
     /// Creates a new builder-style object to manufacture [`HarnessInlineFunctionConfig`](crate::types::HarnessInlineFunctionConfig).
     pub fn builder() -> crate::types::builders::HarnessInlineFunctionConfigBuilder {
         crate::types::builders::HarnessInlineFunctionConfigBuilder::default()
@@ -41,6 +58,7 @@ impl HarnessInlineFunctionConfig {
 pub struct HarnessInlineFunctionConfigBuilder {
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) input_schema: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) input_schema_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl HarnessInlineFunctionConfigBuilder {
     /// <p>Description of what the tool does, provided to the model.</p>
@@ -73,6 +91,29 @@ impl HarnessInlineFunctionConfigBuilder {
     pub fn get_input_schema(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.input_schema
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input_schema`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `input_schema` or [`set_input_schema`](Self::set_input_schema).
+    /// When it is set, the built value's `input_schema` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn input_schema_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.input_schema_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input_schema`.
+    ///
+    /// Clearing it with `None` lets a value set with `input_schema` or [`set_input_schema`](Self::set_input_schema) take effect again.
+    pub fn set_input_schema_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.input_schema_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input_schema`, if one was set.
+    pub fn get_input_schema_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.input_schema_v2
+    }
     /// Consumes the builder and constructs a [`HarnessInlineFunctionConfig`](crate::types::HarnessInlineFunctionConfig).
     /// This method will fail if any of the following fields are not set:
     /// - [`description`](crate::types::builders::HarnessInlineFunctionConfigBuilder::description)
@@ -85,12 +126,13 @@ impl HarnessInlineFunctionConfigBuilder {
                     "description was not specified but it is required when building HarnessInlineFunctionConfig",
                 )
             })?,
-            input_schema: self.input_schema.ok_or_else(|| {
+            input_schema: crate::document_v2_slot::public_value(self.input_schema_v2.as_ref(), self.input_schema).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "input_schema",
                     "input_schema was not specified but it is required when building HarnessInlineFunctionConfig",
                 )
             })?,
+            input_schema_v2: crate::document_v2_slot::DocumentV2Slot(self.input_schema_v2),
         })
     }
 }

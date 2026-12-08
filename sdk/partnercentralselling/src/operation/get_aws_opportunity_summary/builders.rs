@@ -86,6 +86,7 @@ impl GetAwsOpportunitySummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_aws_opportunity_summary::GetAwsOpportunitySummary::orchestrate(&runtime_plugins, input).await
     }
 

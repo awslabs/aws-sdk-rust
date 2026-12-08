@@ -87,6 +87,7 @@ impl DeleteDeliveryChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_delivery_channel::DeleteDeliveryChannel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetRetrievalInstructionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_retrieval_instruction::GetRetrievalInstruction::orchestrate(&runtime_plugins, input).await
     }
 

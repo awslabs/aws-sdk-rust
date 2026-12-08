@@ -86,6 +86,7 @@ impl UpdateFirewallAnalysisSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_firewall_analysis_settings::UpdateFirewallAnalysisSettings::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl ListDecoderManifestNetworkInterfacesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_decoder_manifest_network_interfaces::ListDecoderManifestNetworkInterfaces::orchestrate(&runtime_plugins, input).await
     }
 

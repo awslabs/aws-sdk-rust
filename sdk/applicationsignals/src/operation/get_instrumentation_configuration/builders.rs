@@ -86,6 +86,7 @@ impl GetInstrumentationConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_instrumentation_configuration::GetInstrumentationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

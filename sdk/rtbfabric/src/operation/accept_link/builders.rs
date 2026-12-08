@@ -87,6 +87,7 @@ impl AcceptLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_link::AcceptLink::orchestrate(&runtime_plugins, input).await
     }
 

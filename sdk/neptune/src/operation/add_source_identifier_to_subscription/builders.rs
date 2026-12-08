@@ -86,6 +86,7 @@ impl AddSourceIdentifierToSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_source_identifier_to_subscription::AddSourceIdentifierToSubscription::orchestrate(&runtime_plugins, input).await
     }
 

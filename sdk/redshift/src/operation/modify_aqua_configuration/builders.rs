@@ -86,6 +86,7 @@ impl ModifyAquaConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_aqua_configuration::ModifyAquaConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

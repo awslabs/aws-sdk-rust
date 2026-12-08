@@ -88,6 +88,7 @@ impl GetSavingsPlansUtilizationDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_savings_plans_utilization_details::GetSavingsPlansUtilizationDetails::orchestrate(&runtime_plugins, input).await
     }
 

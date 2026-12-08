@@ -86,6 +86,7 @@ impl TerminateClientVpnConnectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_client_vpn_connections::TerminateClientVpnConnections::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl StartPracticeRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_practice_run::StartPracticeRun::orchestrate(&runtime_plugins, input).await
     }
 

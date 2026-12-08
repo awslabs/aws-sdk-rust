@@ -87,6 +87,7 @@ impl SwitchoverReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::switchover_replication::SwitchoverReplication::orchestrate(&runtime_plugins, input).await
     }
 

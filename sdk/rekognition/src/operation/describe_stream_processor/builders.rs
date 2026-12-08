@@ -90,6 +90,7 @@ impl DescribeStreamProcessorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stream_processor::DescribeStreamProcessor::orchestrate(&runtime_plugins, input).await
     }
 

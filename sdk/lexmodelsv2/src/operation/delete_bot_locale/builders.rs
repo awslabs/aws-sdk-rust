@@ -87,6 +87,7 @@ impl DeleteBotLocaleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bot_locale::DeleteBotLocale::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateAssistantAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_assistant_association::CreateAssistantAssociation::orchestrate(&runtime_plugins, input).await
     }
 

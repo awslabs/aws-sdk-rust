@@ -90,6 +90,7 @@ impl ListSubscribedRuleGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_subscribed_rule_groups::ListSubscribedRuleGroups::orchestrate(&runtime_plugins, input).await
     }
 

@@ -117,6 +117,7 @@ impl CreateGlobalTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_global_table::CreateGlobalTable::orchestrate(&runtime_plugins, input).await
     }
 

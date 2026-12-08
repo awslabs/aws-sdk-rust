@@ -86,6 +86,7 @@ impl UpdateLinkAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_link_attributes::UpdateLinkAttributes::orchestrate(&runtime_plugins, input).await
     }
 

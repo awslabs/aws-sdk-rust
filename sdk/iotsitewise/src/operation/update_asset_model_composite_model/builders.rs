@@ -95,6 +95,7 @@ impl UpdateAssetModelCompositeModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_asset_model_composite_model::UpdateAssetModelCompositeModel::orchestrate(&runtime_plugins, input).await
     }
 

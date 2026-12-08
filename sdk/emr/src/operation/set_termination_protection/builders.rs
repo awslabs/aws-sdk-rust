@@ -89,6 +89,7 @@ impl SetTerminationProtectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_termination_protection::SetTerminationProtection::orchestrate(&runtime_plugins, input).await
     }
 

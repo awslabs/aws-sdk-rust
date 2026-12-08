@@ -80,6 +80,7 @@ impl GetMethodFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_method::GetMethod::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl SendDelegationTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_delegation_token::SendDelegationToken::orchestrate(&runtime_plugins, input).await
     }
 

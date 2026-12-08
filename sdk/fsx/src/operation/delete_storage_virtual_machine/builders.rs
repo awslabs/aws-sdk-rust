@@ -86,6 +86,7 @@ impl DeleteStorageVirtualMachineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_storage_virtual_machine::DeleteStorageVirtualMachine::orchestrate(&runtime_plugins, input).await
     }
 

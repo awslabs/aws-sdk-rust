@@ -86,6 +86,7 @@ impl UpdateContactFlowModuleMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_contact_flow_module_metadata::UpdateContactFlowModuleMetadata::orchestrate(&runtime_plugins, input).await
     }
 

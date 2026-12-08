@@ -89,6 +89,7 @@ impl DeleteGlueIdentityCenterConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_glue_identity_center_configuration::DeleteGlueIdentityCenterConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

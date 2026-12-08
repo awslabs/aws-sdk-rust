@@ -86,6 +86,7 @@ impl DeletePredictorBacktestExportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_predictor_backtest_export_job::DeletePredictorBacktestExportJob::orchestrate(&runtime_plugins, input).await
     }
 

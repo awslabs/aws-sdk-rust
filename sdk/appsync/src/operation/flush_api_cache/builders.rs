@@ -86,6 +86,7 @@ impl FlushApiCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::flush_api_cache::FlushApiCache::orchestrate(&runtime_plugins, input).await
     }
 

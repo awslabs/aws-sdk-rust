@@ -87,6 +87,7 @@ impl UpdateThingGroupsForThingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_thing_groups_for_thing::UpdateThingGroupsForThing::orchestrate(&runtime_plugins, input).await
     }
 

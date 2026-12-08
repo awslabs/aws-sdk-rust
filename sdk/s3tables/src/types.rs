@@ -199,6 +199,10 @@ pub use crate::types::_iceberg_sort_direction::IcebergSortDirection;
 
 pub use crate::types::_iceberg_null_order::IcebergNullOrder;
 
+pub use crate::types::_replication_metrics::ReplicationMetrics;
+
+pub use crate::types::_replication_metrics_status::ReplicationMetricsStatus;
+
 mod _channel_error_code;
 
 mod _channel_state;
@@ -308,6 +312,10 @@ mod _replication_destination;
 mod _replication_destination_status_model;
 
 mod _replication_information;
+
+mod _replication_metrics;
+
+mod _replication_metrics_status;
 
 mod _replication_status;
 

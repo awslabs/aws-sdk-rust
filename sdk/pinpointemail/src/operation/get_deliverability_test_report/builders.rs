@@ -86,6 +86,7 @@ impl GetDeliverabilityTestReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_deliverability_test_report::GetDeliverabilityTestReport::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetOriginRequestPolicyConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_origin_request_policy_config::GetOriginRequestPolicyConfig::orchestrate(&runtime_plugins, input).await
     }
 

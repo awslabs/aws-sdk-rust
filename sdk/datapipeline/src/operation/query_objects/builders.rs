@@ -93,6 +93,7 @@ impl QueryObjectsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::query_objects::QueryObjects::orchestrate(&runtime_plugins, input).await
     }
 

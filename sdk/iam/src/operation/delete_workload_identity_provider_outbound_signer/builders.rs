@@ -96,6 +96,7 @@ impl DeleteWorkloadIdentityProviderOutboundSignerFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSigner::orchestrate(
             &runtime_plugins,
             input,

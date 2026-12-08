@@ -86,6 +86,7 @@ impl DescribeGatewayInformationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_gateway_information::DescribeGatewayInformation::orchestrate(&runtime_plugins, input).await
     }
 

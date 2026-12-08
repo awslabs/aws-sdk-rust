@@ -86,6 +86,7 @@ impl GetPackageDecisionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_package_decision::GetPackageDecision::orchestrate(&runtime_plugins, input).await
     }
 

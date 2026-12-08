@@ -86,6 +86,7 @@ impl GetServerDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_server_details::GetServerDetails::orchestrate(&runtime_plugins, input).await
     }
 

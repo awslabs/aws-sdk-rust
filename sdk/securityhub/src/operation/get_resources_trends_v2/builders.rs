@@ -86,6 +86,7 @@ impl GetResourcesTrendsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resources_trends_v2::GetResourcesTrendsV2::orchestrate(&runtime_plugins, input).await
     }
 

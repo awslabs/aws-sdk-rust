@@ -89,6 +89,7 @@ impl CreateEventDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_event_destination::CreateEventDestination::orchestrate(&runtime_plugins, input).await
     }
 

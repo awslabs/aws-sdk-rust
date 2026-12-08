@@ -86,6 +86,7 @@ impl DescribeFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_findings::DescribeFindings::orchestrate(&runtime_plugins, input).await
     }
 

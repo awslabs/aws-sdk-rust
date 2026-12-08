@@ -87,6 +87,7 @@ impl DescribeResizeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_resize::DescribeResize::orchestrate(&runtime_plugins, input).await
     }
 

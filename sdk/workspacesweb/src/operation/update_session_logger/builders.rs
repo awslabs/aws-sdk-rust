@@ -86,6 +86,7 @@ impl UpdateSessionLoggerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_session_logger::UpdateSessionLogger::orchestrate(&runtime_plugins, input).await
     }
 

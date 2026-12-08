@@ -87,6 +87,7 @@ impl ReverseGeocodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reverse_geocode::ReverseGeocode::orchestrate(&runtime_plugins, input).await
     }
 

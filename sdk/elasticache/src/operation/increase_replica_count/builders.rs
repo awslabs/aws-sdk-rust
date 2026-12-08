@@ -86,6 +86,7 @@ impl IncreaseReplicaCountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::increase_replica_count::IncreaseReplicaCount::orchestrate(&runtime_plugins, input).await
     }
 

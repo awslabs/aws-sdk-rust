@@ -86,6 +86,7 @@ impl GetDefaultViewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_default_view::GetDefaultView::orchestrate(&runtime_plugins, input).await
     }
 

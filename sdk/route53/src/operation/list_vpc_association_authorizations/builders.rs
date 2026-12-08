@@ -87,6 +87,7 @@ impl ListVPCAssociationAuthorizationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_vpc_association_authorizations::ListVPCAssociationAuthorizations::orchestrate(&runtime_plugins, input).await
     }
 

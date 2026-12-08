@@ -86,6 +86,7 @@ impl AddTrustStoreRevocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_trust_store_revocations::AddTrustStoreRevocations::orchestrate(&runtime_plugins, input).await
     }
 

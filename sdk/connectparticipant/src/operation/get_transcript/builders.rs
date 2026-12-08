@@ -105,6 +105,7 @@ impl GetTranscriptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_transcript::GetTranscript::orchestrate(&runtime_plugins, input).await
     }
 

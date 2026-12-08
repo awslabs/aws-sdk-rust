@@ -89,6 +89,7 @@ impl AddRoleToDBInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_role_to_db_instance::AddRoleToDBInstance::orchestrate(&runtime_plugins, input).await
     }
 

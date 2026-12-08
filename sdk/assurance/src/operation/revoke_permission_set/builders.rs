@@ -86,6 +86,7 @@ impl RevokePermissionSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_permission_set::RevokePermissionSet::orchestrate(&runtime_plugins, input).await
     }
 

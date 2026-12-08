@@ -88,6 +88,7 @@ impl ListModelManifestNodesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_model_manifest_nodes::ListModelManifestNodes::orchestrate(&runtime_plugins, input).await
     }
 

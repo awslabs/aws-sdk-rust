@@ -87,6 +87,7 @@ impl CreateWorkerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_worker::CreateWorker::orchestrate(&runtime_plugins, input).await
     }
 

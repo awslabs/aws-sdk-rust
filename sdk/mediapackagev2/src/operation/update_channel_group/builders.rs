@@ -87,6 +87,7 @@ impl UpdateChannelGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_channel_group::UpdateChannelGroup::orchestrate(&runtime_plugins, input).await
     }
 

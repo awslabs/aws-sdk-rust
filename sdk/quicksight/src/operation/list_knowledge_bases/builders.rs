@@ -86,6 +86,7 @@ impl ListKnowledgeBasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_knowledge_bases::ListKnowledgeBases::orchestrate(&runtime_plugins, input).await
     }
 

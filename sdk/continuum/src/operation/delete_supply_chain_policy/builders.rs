@@ -86,6 +86,7 @@ impl DeleteSupplyChainPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_supply_chain_policy::DeleteSupplyChainPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl PutThirdPartyServiceLinkedConfigurationRecorderFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::put_third_party_service_linked_configuration_recorder::PutThirdPartyServiceLinkedConfigurationRecorder::orchestrate(
             &runtime_plugins,
             input,

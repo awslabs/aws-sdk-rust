@@ -86,6 +86,7 @@ impl BatchGetOnPremisesInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_on_premises_instances::BatchGetOnPremisesInstances::orchestrate(&runtime_plugins, input).await
     }
 

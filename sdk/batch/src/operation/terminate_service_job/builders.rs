@@ -86,6 +86,7 @@ impl TerminateServiceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_service_job::TerminateServiceJob::orchestrate(&runtime_plugins, input).await
     }
 

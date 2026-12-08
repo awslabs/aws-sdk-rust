@@ -86,6 +86,7 @@ impl IncreaseReplicationFactorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::increase_replication_factor::IncreaseReplicationFactor::orchestrate(&runtime_plugins, input).await
     }
 

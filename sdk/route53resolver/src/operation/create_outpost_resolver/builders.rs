@@ -88,6 +88,7 @@ impl CreateOutpostResolverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_outpost_resolver::CreateOutpostResolver::orchestrate(&runtime_plugins, input).await
     }
 

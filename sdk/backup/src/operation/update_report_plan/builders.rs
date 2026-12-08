@@ -86,6 +86,7 @@ impl UpdateReportPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_report_plan::UpdateReportPlan::orchestrate(&runtime_plugins, input).await
     }
 

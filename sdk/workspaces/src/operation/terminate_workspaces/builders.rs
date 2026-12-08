@@ -93,6 +93,7 @@ impl TerminateWorkspacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_workspaces::TerminateWorkspaces::orchestrate(&runtime_plugins, input).await
     }
 

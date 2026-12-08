@@ -104,6 +104,7 @@ impl CountTokensFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::count_tokens::CountTokens::orchestrate(&runtime_plugins, input).await
     }
 

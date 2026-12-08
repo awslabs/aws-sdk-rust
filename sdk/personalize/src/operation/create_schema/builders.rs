@@ -96,6 +96,7 @@ impl CreateSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_schema::CreateSchema::orchestrate(&runtime_plugins, input).await
     }
 

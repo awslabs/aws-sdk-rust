@@ -40,7 +40,7 @@ pub struct ProcurementPortalPreference {
     pub marketplace_punch_out_enabled: ::std::option::Option<bool>,
     /// <p>The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when <code>MarketplacePunchOutEnabled</code> is <code>true</code>.</p>
     pub marketplace_punch_out_preference: ::std::option::Option<crate::types::MarketplacePunchOutPreference>,
-    /// <p>List of contact information for portal administrators and technical contacts.</p>
+    /// <p>List of contact information for portal administrators and technical contacts. This list is empty for a <code>CUSTOM</code> preference.</p>
     pub contacts: ::std::option::Option<::std::vec::Vec<crate::types::Contact>>,
     /// <p>The current status of the e-invoice delivery preference.</p>
     pub einvoice_delivery_preference_status: ::std::option::Option<crate::types::ProcurementPortalPreferenceStatus>,
@@ -134,7 +134,7 @@ impl ProcurementPortalPreference {
     pub fn marketplace_punch_out_preference(&self) -> ::std::option::Option<&crate::types::MarketplacePunchOutPreference> {
         self.marketplace_punch_out_preference.as_ref()
     }
-    /// <p>List of contact information for portal administrators and technical contacts.</p>
+    /// <p>List of contact information for portal administrators and technical contacts. This list is empty for a <code>CUSTOM</code> preference.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.contacts.is_none()`.
     pub fn contacts(&self) -> &[crate::types::Contact] {
@@ -514,19 +514,19 @@ impl ProcurementPortalPreferenceBuilder {
     ///
     /// To override the contents of this collection use [`set_contacts`](Self::set_contacts).
     ///
-    /// <p>List of contact information for portal administrators and technical contacts.</p>
+    /// <p>List of contact information for portal administrators and technical contacts. This list is empty for a <code>CUSTOM</code> preference.</p>
     pub fn contacts(mut self, input: crate::types::Contact) -> Self {
         let mut v = self.contacts.unwrap_or_default();
         v.push(input);
         self.contacts = ::std::option::Option::Some(v);
         self
     }
-    /// <p>List of contact information for portal administrators and technical contacts.</p>
+    /// <p>List of contact information for portal administrators and technical contacts. This list is empty for a <code>CUSTOM</code> preference.</p>
     pub fn set_contacts(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Contact>>) -> Self {
         self.contacts = input;
         self
     }
-    /// <p>List of contact information for portal administrators and technical contacts.</p>
+    /// <p>List of contact information for portal administrators and technical contacts. This list is empty for a <code>CUSTOM</code> preference.</p>
     pub fn get_contacts(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Contact>> {
         &self.contacts
     }

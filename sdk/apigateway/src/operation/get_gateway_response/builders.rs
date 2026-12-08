@@ -86,6 +86,7 @@ impl GetGatewayResponseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_gateway_response::GetGatewayResponse::orchestrate(&runtime_plugins, input).await
     }
 

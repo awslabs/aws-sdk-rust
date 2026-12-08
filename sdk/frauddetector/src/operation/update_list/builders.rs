@@ -86,6 +86,7 @@ impl UpdateListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_list::UpdateList::orchestrate(&runtime_plugins, input).await
     }
 

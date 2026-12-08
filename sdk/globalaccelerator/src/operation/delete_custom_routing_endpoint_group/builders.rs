@@ -86,6 +86,7 @@ impl DeleteCustomRoutingEndpointGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_custom_routing_endpoint_group::DeleteCustomRoutingEndpointGroup::orchestrate(&runtime_plugins, input).await
     }
 

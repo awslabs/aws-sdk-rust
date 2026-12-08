@@ -88,6 +88,7 @@ impl GetPublicKeyCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_public_key_certificate::GetPublicKeyCertificate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListSubjectsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_subjects::ListSubjects::orchestrate(&runtime_plugins, input).await
     }
 

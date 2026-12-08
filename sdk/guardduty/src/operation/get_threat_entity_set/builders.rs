@@ -86,6 +86,7 @@ impl GetThreatEntitySetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_threat_entity_set::GetThreatEntitySet::orchestrate(&runtime_plugins, input).await
     }
 

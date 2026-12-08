@@ -87,6 +87,7 @@ impl DeleteSuiteDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_suite_definition::DeleteSuiteDefinition::orchestrate(&runtime_plugins, input).await
     }
 

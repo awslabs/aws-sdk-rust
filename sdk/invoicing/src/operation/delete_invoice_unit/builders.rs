@@ -86,6 +86,7 @@ impl DeleteInvoiceUnitFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_invoice_unit::DeleteInvoiceUnit::orchestrate(&runtime_plugins, input).await
     }
 

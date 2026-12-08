@@ -86,6 +86,7 @@ impl PopulateIntermediateTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::populate_intermediate_table::PopulateIntermediateTable::orchestrate(&runtime_plugins, input).await
     }
 

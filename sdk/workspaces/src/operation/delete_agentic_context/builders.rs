@@ -86,6 +86,7 @@ impl DeleteAgenticContextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agentic_context::DeleteAgenticContext::orchestrate(&runtime_plugins, input).await
     }
 

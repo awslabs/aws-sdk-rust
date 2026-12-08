@@ -143,6 +143,23 @@ pub fn find_error_element_slice(body: &[u8]) -> &[u8] {
     crate::codec::find_depth2_element_slice_by(body, |name| name == "Error").unwrap_or(body)
 }
 
+/// Parses the error metadata (`Code` and `Message`) of a wrapped AWS XML error
+/// response:
+///
+/// ```xml
+/// <ErrorResponse>
+///   <Error><Type>Sender</Type><Code>...</Code><Message>...</Message></Error>
+///   <RequestId>...</RequestId>
+/// </ErrorResponse>
+/// ```
+///
+/// restXml uses this envelope unless the service sets `noErrorWrapping`, and
+/// awsQuery always uses it. An empty body gives an empty builder. The
+/// `RequestId` element is stored in the builder's extras under `request_id`.
+pub fn parse_wrapped_error_metadata(body: &[u8]) -> Result<ErrorMetadataBuilder, SerdeError> {
+    parse_error_envelope_metadata(body, false)
+}
+
 impl Default for AwsRestXmlProtocol {
     fn default() -> Self {
         Self::new()

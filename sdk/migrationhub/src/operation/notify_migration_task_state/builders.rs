@@ -94,6 +94,7 @@ impl NotifyMigrationTaskStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::notify_migration_task_state::NotifyMigrationTaskState::orchestrate(&runtime_plugins, input).await
     }
 

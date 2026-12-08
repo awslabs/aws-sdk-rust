@@ -86,6 +86,7 @@ impl UntagInstanceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::untag_instance_profile::UntagInstanceProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl CancelExportTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_export_task::CancelExportTask::orchestrate(&runtime_plugins, input).await
     }
 

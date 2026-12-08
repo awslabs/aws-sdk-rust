@@ -86,6 +86,7 @@ impl GetAssetContentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_asset_content::GetAssetContent::orchestrate(&runtime_plugins, input).await
     }
 

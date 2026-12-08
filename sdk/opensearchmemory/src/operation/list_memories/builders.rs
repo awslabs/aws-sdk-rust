@@ -89,6 +89,7 @@ impl ListMemoriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_memories::ListMemories::orchestrate(&runtime_plugins, input).await
     }
 

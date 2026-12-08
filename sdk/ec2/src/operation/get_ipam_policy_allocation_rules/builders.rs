@@ -88,6 +88,7 @@ impl GetIpamPolicyAllocationRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ipam_policy_allocation_rules::GetIpamPolicyAllocationRules::orchestrate(&runtime_plugins, input).await
     }
 

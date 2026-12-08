@@ -129,6 +129,7 @@ impl CopyImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::copy_image::CopyImage::orchestrate(&runtime_plugins, input).await
     }
 

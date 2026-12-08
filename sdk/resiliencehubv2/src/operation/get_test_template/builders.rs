@@ -86,6 +86,7 @@ impl GetTestTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_test_template::GetTestTemplate::orchestrate(&runtime_plugins, input).await
     }
 

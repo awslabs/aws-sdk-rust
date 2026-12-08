@@ -102,6 +102,7 @@ impl SearchPlaceIndexForSuggestionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_place_index_for_suggestions::SearchPlaceIndexForSuggestions::orchestrate(&runtime_plugins, input).await
     }
 

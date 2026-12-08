@@ -86,6 +86,7 @@ impl BatchLookupUserUnameFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_lookup_user_uname::BatchLookupUserUname::orchestrate(&runtime_plugins, input).await
     }
 

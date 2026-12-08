@@ -90,6 +90,7 @@ impl DescribeNotebookInstanceLifecycleConfigFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_notebook_instance_lifecycle_config::DescribeNotebookInstanceLifecycleConfig::orchestrate(&runtime_plugins, input)
             .await
     }

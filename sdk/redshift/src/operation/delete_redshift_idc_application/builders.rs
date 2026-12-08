@@ -86,6 +86,7 @@ impl DeleteRedshiftIdcApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_redshift_idc_application::DeleteRedshiftIdcApplication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl GetAutomatedReasoningPolicyNextScenarioFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_automated_reasoning_policy_next_scenario::GetAutomatedReasoningPolicyNextScenario::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -92,6 +92,7 @@ impl DeleteGuardrailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_guardrail::DeleteGuardrail::orchestrate(&runtime_plugins, input).await
     }
 

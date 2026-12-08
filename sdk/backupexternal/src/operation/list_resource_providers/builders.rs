@@ -86,6 +86,7 @@ impl ListResourceProvidersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_providers::ListResourceProviders::orchestrate(&runtime_plugins, input).await
     }
 

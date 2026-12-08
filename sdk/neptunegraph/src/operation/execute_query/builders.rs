@@ -95,6 +95,7 @@ impl ExecuteQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_query::ExecuteQuery::orchestrate(&runtime_plugins, input).await
     }
 
@@ -180,6 +181,33 @@ impl ExecuteQueryFluentBuilder {
     /// <p>The data parameters the query can use in JSON format. For example: {"name": "john", "age": 20}. (optional)</p>
     pub fn get_parameters(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>> {
         self.inner.get_parameters()
+    }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_parameters_v2`](Self::set_parameters_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `parameters` or [`set_parameters`](Self::set_parameters).
+    /// When it is set, the built value's `parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn parameters_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.parameters_v2(k.into(), v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `parameters` or [`set_parameters`](Self::set_parameters) take effect again.
+    pub fn set_parameters_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.inner = self.inner.set_parameters_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`, if one was set.
+    pub fn get_parameters_v2(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        self.inner.get_parameters_v2()
     }
     /// <p>Query plan cache is a feature that saves the query plan and reuses it on successive executions of the same query. This reduces query latency, and works for both <code>READ</code> and <code>UPDATE</code> queries. The plan cache is an LRU cache with a 5 minute TTL and a capacity of 1000.</p>
     pub fn plan_cache(mut self, input: crate::types::PlanCacheType) -> Self {

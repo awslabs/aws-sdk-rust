@@ -86,6 +86,7 @@ impl MarkAsArchivedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::mark_as_archived::MarkAsArchived::orchestrate(&runtime_plugins, input).await
     }
 

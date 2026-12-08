@@ -91,6 +91,7 @@ impl ListProjectPoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_project_policies::ListProjectPolicies::orchestrate(&runtime_plugins, input).await
     }
 

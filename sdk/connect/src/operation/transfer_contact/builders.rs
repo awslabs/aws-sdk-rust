@@ -99,6 +99,7 @@ impl TransferContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::transfer_contact::TransferContact::orchestrate(&runtime_plugins, input).await
     }
 

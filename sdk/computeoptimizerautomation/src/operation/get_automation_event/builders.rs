@@ -86,6 +86,7 @@ impl GetAutomationEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_automation_event::GetAutomationEvent::orchestrate(&runtime_plugins, input).await
     }
 

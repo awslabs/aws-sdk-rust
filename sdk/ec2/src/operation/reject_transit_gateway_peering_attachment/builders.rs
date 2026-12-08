@@ -89,6 +89,7 @@ impl RejectTransitGatewayPeeringAttachmentFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::reject_transit_gateway_peering_attachment::RejectTransitGatewayPeeringAttachment::orchestrate(&runtime_plugins, input).await
     }
 

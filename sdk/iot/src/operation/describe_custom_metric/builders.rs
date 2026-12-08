@@ -90,6 +90,7 @@ impl DescribeCustomMetricFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_custom_metric::DescribeCustomMetric::orchestrate(&runtime_plugins, input).await
     }
 

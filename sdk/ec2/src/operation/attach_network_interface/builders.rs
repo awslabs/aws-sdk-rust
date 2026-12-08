@@ -86,6 +86,7 @@ impl AttachNetworkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::attach_network_interface::AttachNetworkInterface::orchestrate(&runtime_plugins, input).await
     }
 

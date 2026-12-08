@@ -87,6 +87,7 @@ impl GetCachePolicyConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cache_policy_config::GetCachePolicyConfig::orchestrate(&runtime_plugins, input).await
     }
 

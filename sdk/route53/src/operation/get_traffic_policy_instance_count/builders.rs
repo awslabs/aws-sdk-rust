@@ -86,6 +86,7 @@ impl GetTrafficPolicyInstanceCountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_traffic_policy_instance_count::GetTrafficPolicyInstanceCount::orchestrate(&runtime_plugins, input).await
     }
 

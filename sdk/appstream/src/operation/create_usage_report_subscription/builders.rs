@@ -86,6 +86,7 @@ impl CreateUsageReportSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_usage_report_subscription::CreateUsageReportSubscription::orchestrate(&runtime_plugins, input).await
     }
 

@@ -80,6 +80,7 @@ impl UpdateACLFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_acl::UpdateACL::orchestrate(&runtime_plugins, input).await
     }
 

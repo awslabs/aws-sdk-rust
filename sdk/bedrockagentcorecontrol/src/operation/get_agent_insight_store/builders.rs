@@ -86,6 +86,7 @@ impl GetAgentInsightStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_insight_store::GetAgentInsightStore::orchestrate(&runtime_plugins, input).await
     }
 

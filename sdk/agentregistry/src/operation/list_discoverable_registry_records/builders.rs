@@ -86,6 +86,7 @@ impl ListDiscoverableRegistryRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_discoverable_registry_records::ListDiscoverableRegistryRecords::orchestrate(&runtime_plugins, input).await
     }
 

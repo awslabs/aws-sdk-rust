@@ -80,6 +80,7 @@ impl GetLayoutFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_layout::GetLayout::orchestrate(&runtime_plugins, input).await
     }
 

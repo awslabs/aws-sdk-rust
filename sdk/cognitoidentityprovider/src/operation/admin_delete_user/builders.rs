@@ -95,6 +95,7 @@ impl AdminDeleteUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_delete_user::AdminDeleteUser::orchestrate(&runtime_plugins, input).await
     }
 

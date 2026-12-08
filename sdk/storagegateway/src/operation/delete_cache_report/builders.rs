@@ -88,6 +88,7 @@ impl DeleteCacheReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cache_report::DeleteCacheReport::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetStreamUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_stream_url::GetStreamUrl::orchestrate(&runtime_plugins, input).await
     }
 

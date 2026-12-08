@@ -100,6 +100,7 @@ impl DeleteSqlInjectionMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_sql_injection_match_set::DeleteSqlInjectionMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

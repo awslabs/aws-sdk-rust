@@ -86,6 +86,7 @@ impl BatchGetCustomEntityTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_custom_entity_types::BatchGetCustomEntityTypes::orchestrate(&runtime_plugins, input).await
     }
 

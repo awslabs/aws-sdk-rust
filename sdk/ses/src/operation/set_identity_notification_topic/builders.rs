@@ -88,6 +88,7 @@ impl SetIdentityNotificationTopicFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_identity_notification_topic::SetIdentityNotificationTopic::orchestrate(&runtime_plugins, input).await
     }
 

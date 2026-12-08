@@ -86,6 +86,7 @@ impl ListFindingAggregatorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_finding_aggregators::ListFindingAggregators::orchestrate(&runtime_plugins, input).await
     }
 

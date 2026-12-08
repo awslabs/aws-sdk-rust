@@ -86,6 +86,7 @@ impl DeleteBlueprintFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_blueprint::DeleteBlueprint::orchestrate(&runtime_plugins, input).await
     }
 

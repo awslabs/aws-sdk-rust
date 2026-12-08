@@ -86,6 +86,7 @@ impl UpdateInboundConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_inbound_connector::UpdateInboundConnector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl ListAssignmentsForHITFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_assignments_for_hit::ListAssignmentsForHIT::orchestrate(&runtime_plugins, input).await
     }
 

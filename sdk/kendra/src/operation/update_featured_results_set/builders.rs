@@ -86,6 +86,7 @@ impl UpdateFeaturedResultsSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_featured_results_set::UpdateFeaturedResultsSet::orchestrate(&runtime_plugins, input).await
     }
 

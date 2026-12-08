@@ -94,6 +94,7 @@ impl DeleteNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_namespace::DeleteNamespace::orchestrate(&runtime_plugins, input).await
     }
 

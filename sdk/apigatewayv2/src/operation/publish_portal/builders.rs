@@ -86,6 +86,7 @@ impl PublishPortalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_portal::PublishPortal::orchestrate(&runtime_plugins, input).await
     }
 

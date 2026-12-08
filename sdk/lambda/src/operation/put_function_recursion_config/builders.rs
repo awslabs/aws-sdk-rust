@@ -88,6 +88,7 @@ impl PutFunctionRecursionConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_function_recursion_config::PutFunctionRecursionConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetProposalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_proposal::GetProposal::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListAIRecommendationJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ai_recommendation_jobs::ListAIRecommendationJobs::orchestrate(&runtime_plugins, input).await
     }
 

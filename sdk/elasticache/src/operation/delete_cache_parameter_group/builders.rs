@@ -86,6 +86,7 @@ impl DeleteCacheParameterGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cache_parameter_group::DeleteCacheParameterGroup::orchestrate(&runtime_plugins, input).await
     }
 

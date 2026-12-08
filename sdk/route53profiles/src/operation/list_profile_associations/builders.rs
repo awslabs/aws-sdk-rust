@@ -86,6 +86,7 @@ impl ListProfileAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_profile_associations::ListProfileAssociations::orchestrate(&runtime_plugins, input).await
     }
 

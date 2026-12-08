@@ -86,6 +86,7 @@ impl DeregisterIdentityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_identity_provider::DeregisterIdentityProvider::orchestrate(&runtime_plugins, input).await
     }
 

@@ -2,7 +2,7 @@
 
 /// <p>Contains the key and optional distance, relevance scores, and metadata for a vector returned by the <code>QueryVectors</code> operation.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct QueryOutputVector {
     /// <p>The measure of similarity between the vector in the response and the query vector.</p>
     pub distance: ::std::option::Option<f32>,
@@ -12,6 +12,7 @@ pub struct QueryOutputVector {
     pub key: ::std::string::String,
     /// <p>The metadata associated with the vector, if requested.</p>
     pub metadata: ::std::option::Option<::aws_smithy_types::Document>,
+    metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl QueryOutputVector {
     /// <p>The measure of similarity between the vector in the response and the query vector.</p>
@@ -32,6 +33,32 @@ impl QueryOutputVector {
         self.metadata.as_ref()
     }
 }
+impl ::std::fmt::Debug for QueryOutputVector {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("QueryOutputVector");
+        formatter.field("distance", &self.distance);
+        formatter.field("scores", &self.scores);
+        formatter.field("key", &self.key);
+        formatter.field("metadata", &self.metadata);
+        formatter.finish()
+    }
+}
+impl QueryOutputVector {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, unless `metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `metadata`.
+    pub fn metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.metadata_v2.0.as_ref(), self.metadata.as_ref())
+    }
+}
 impl QueryOutputVector {
     /// Creates a new builder-style object to manufacture [`QueryOutputVector`](crate::types::QueryOutputVector).
     pub fn builder() -> crate::types::builders::QueryOutputVectorBuilder {
@@ -40,13 +67,14 @@ impl QueryOutputVector {
 }
 
 /// A builder for [`QueryOutputVector`](crate::types::QueryOutputVector).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct QueryOutputVectorBuilder {
     pub(crate) distance: ::std::option::Option<f32>,
     pub(crate) scores: ::std::option::Option<crate::types::QueryScores>,
     pub(crate) key: ::std::option::Option<::std::string::String>,
     pub(crate) metadata: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl QueryOutputVectorBuilder {
     /// <p>The measure of similarity between the vector in the response and the query vector.</p>
@@ -106,6 +134,27 @@ impl QueryOutputVectorBuilder {
     pub fn get_metadata(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.metadata
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `metadata` or [`set_metadata`](Self::set_metadata).
+    /// When it is set, the built value's `metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `metadata` or [`set_metadata`](Self::set_metadata) take effect again.
+    pub fn set_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, if one was set.
+    pub fn get_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.metadata_v2
+    }
     /// Consumes the builder and constructs a [`QueryOutputVector`](crate::types::QueryOutputVector).
     /// This method will fail if any of the following fields are not set:
     /// - [`key`](crate::types::builders::QueryOutputVectorBuilder::key)
@@ -119,7 +168,18 @@ impl QueryOutputVectorBuilder {
                     "key was not specified but it is required when building QueryOutputVector",
                 )
             })?,
-            metadata: self.metadata,
+            metadata: crate::document_v2_slot::public_value(self.metadata_v2.as_ref(), self.metadata),
+            metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.metadata_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for QueryOutputVectorBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("QueryOutputVectorBuilder");
+        formatter.field("distance", &self.distance);
+        formatter.field("scores", &self.scores);
+        formatter.field("key", &self.key);
+        formatter.field("metadata", &self.metadata);
+        formatter.finish()
     }
 }

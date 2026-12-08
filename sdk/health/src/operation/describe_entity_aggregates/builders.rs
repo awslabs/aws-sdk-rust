@@ -86,6 +86,7 @@ impl DescribeEntityAggregatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_entity_aggregates::DescribeEntityAggregates::orchestrate(&runtime_plugins, input).await
     }
 

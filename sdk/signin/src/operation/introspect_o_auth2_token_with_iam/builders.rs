@@ -86,6 +86,7 @@ impl IntrospectOAuth2TokenWithIAMFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::introspect_o_auth2_token_with_iam::IntrospectOAuth2TokenWithIAM::orchestrate(&runtime_plugins, input).await
     }
 

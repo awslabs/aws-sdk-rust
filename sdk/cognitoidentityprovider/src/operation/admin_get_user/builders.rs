@@ -96,6 +96,7 @@ impl AdminGetUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_get_user::AdminGetUser::orchestrate(&runtime_plugins, input).await
     }
 

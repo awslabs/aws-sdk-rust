@@ -92,6 +92,7 @@ impl DeleteLFTagFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_lf_tag::DeleteLFTag::orchestrate(&runtime_plugins, input).await
     }
 

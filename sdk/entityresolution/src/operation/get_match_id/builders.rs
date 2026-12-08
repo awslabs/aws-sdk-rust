@@ -87,6 +87,7 @@ impl GetMatchIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_match_id::GetMatchId::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartWorkflowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_workflow::StartWorkflow::orchestrate(&runtime_plugins, input).await
     }
 

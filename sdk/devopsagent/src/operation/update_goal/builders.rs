@@ -86,6 +86,7 @@ impl UpdateGoalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_goal::UpdateGoal::orchestrate(&runtime_plugins, input).await
     }
 

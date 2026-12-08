@@ -2,7 +2,7 @@
 
 /// <p>Represents a backlog task with all its properties and metadata</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct Task {
     /// <p>The unique identifier for the agent space containing this task</p>
     pub agent_space_id: ::std::string::String,
@@ -38,6 +38,8 @@ pub struct Task {
     pub status_reason: ::std::option::Option<::std::string::String>,
     /// <p>Indicates if this task has other tasks linked to it</p>
     pub has_linked_tasks: bool,
+    support_metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl Task {
     /// <p>The unique identifier for the agent space containing this task</p>
@@ -112,6 +114,59 @@ impl Task {
         self.has_linked_tasks
     }
 }
+impl ::std::fmt::Debug for Task {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("Task");
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("task_id", &self.task_id);
+        formatter.field("execution_id", &self.execution_id);
+        formatter.field("title", &self.title);
+        formatter.field("description", &self.description);
+        formatter.field("reference", &self.reference);
+        formatter.field("task_type", &self.task_type);
+        formatter.field("priority", &self.priority);
+        formatter.field("status", &self.status);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.field("version", &self.version);
+        formatter.field("support_metadata", &self.support_metadata);
+        formatter.field("metadata", &self.metadata);
+        formatter.field("primary_task_id", &self.primary_task_id);
+        formatter.field("status_reason", &self.status_reason);
+        formatter.field("has_linked_tasks", &self.has_linked_tasks);
+        formatter.finish()
+    }
+}
+impl Task {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `support_metadata`, unless `support_metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `support_metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `support_metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `support_metadata`.
+    pub fn support_metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.support_metadata_v2.0.as_ref(), self.support_metadata.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, unless `metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `metadata`.
+    pub fn metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.metadata_v2.0.as_ref(), self.metadata.as_ref())
+    }
+}
 impl Task {
     /// Creates a new builder-style object to manufacture [`Task`](crate::types::Task).
     pub fn builder() -> crate::types::builders::TaskBuilder {
@@ -120,7 +175,7 @@ impl Task {
 }
 
 /// A builder for [`Task`](crate::types::Task).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct TaskBuilder {
     pub(crate) agent_space_id: ::std::option::Option<::std::string::String>,
@@ -140,6 +195,8 @@ pub struct TaskBuilder {
     pub(crate) primary_task_id: ::std::option::Option<::std::string::String>,
     pub(crate) status_reason: ::std::option::Option<::std::string::String>,
     pub(crate) has_linked_tasks: ::std::option::Option<bool>,
+    pub(crate) support_metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl TaskBuilder {
     /// <p>The unique identifier for the agent space containing this task</p>
@@ -389,6 +446,48 @@ impl TaskBuilder {
     pub fn get_has_linked_tasks(&self) -> &::std::option::Option<bool> {
         &self.has_linked_tasks
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `support_metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `support_metadata` or [`set_support_metadata`](Self::set_support_metadata).
+    /// When it is set, the built value's `support_metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn support_metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.support_metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `support_metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `support_metadata` or [`set_support_metadata`](Self::set_support_metadata) take effect again.
+    pub fn set_support_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.support_metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `support_metadata`, if one was set.
+    pub fn get_support_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.support_metadata_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `metadata` or [`set_metadata`](Self::set_metadata).
+    /// When it is set, the built value's `metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `metadata` or [`set_metadata`](Self::set_metadata) take effect again.
+    pub fn set_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, if one was set.
+    pub fn get_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.metadata_v2
+    }
     /// Consumes the builder and constructs a [`Task`](crate::types::Task).
     /// This method will fail if any of the following fields are not set:
     /// - [`agent_space_id`](crate::types::builders::TaskBuilder::agent_space_id)
@@ -459,11 +558,36 @@ impl TaskBuilder {
                     "version was not specified but it is required when building Task",
                 )
             })?,
-            support_metadata: self.support_metadata,
-            metadata: self.metadata,
+            support_metadata: crate::document_v2_slot::public_value(self.support_metadata_v2.as_ref(), self.support_metadata),
+            metadata: crate::document_v2_slot::public_value(self.metadata_v2.as_ref(), self.metadata),
             primary_task_id: self.primary_task_id,
             status_reason: self.status_reason,
             has_linked_tasks: self.has_linked_tasks.unwrap_or_default(),
+            support_metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.support_metadata_v2),
+            metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.metadata_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for TaskBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TaskBuilder");
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("task_id", &self.task_id);
+        formatter.field("execution_id", &self.execution_id);
+        formatter.field("title", &self.title);
+        formatter.field("description", &self.description);
+        formatter.field("reference", &self.reference);
+        formatter.field("task_type", &self.task_type);
+        formatter.field("priority", &self.priority);
+        formatter.field("status", &self.status);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.field("version", &self.version);
+        formatter.field("support_metadata", &self.support_metadata);
+        formatter.field("metadata", &self.metadata);
+        formatter.field("primary_task_id", &self.primary_task_id);
+        formatter.field("status_reason", &self.status_reason);
+        formatter.field("has_linked_tasks", &self.has_linked_tasks);
+        formatter.finish()
     }
 }

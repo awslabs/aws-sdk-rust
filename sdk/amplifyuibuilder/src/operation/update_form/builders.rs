@@ -86,6 +86,7 @@ impl UpdateFormFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_form::UpdateForm::orchestrate(&runtime_plugins, input).await
     }
 

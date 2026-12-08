@@ -7,6 +7,7 @@ pub struct CompleteWebAuthnRegistrationInput {
     pub access_token: ::std::option::Option<::std::string::String>,
     /// <p>A <a href="https://www.w3.org/TR/WebAuthn-3/#dictdef-registrationresponsejson">RegistrationResponseJSON</a> public-key credential response from the user's passkey provider.</p>
     pub credential: ::std::option::Option<::aws_smithy_types::Document>,
+    credential_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CompleteWebAuthnRegistrationInput {
     /// <p>A valid access token that Amazon Cognito issued to the currently signed-in user. Must include a scope claim for <code>aws.cognito.signin.user.admin</code>.</p>
@@ -27,6 +28,22 @@ impl ::std::fmt::Debug for CompleteWebAuthnRegistrationInput {
     }
 }
 impl CompleteWebAuthnRegistrationInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `credential`, unless `credential` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `credential` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `credential` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `credential`.
+    pub fn credential_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.credential_v2.0.as_ref(), self.credential.as_ref())
+    }
+}
+impl CompleteWebAuthnRegistrationInput {
     /// Creates a new builder-style object to manufacture [`CompleteWebAuthnRegistrationInput`](crate::operation::complete_web_authn_registration::CompleteWebAuthnRegistrationInput).
     pub fn builder() -> crate::operation::complete_web_authn_registration::builders::CompleteWebAuthnRegistrationInputBuilder {
         crate::operation::complete_web_authn_registration::builders::CompleteWebAuthnRegistrationInputBuilder::default()
@@ -39,6 +56,7 @@ impl CompleteWebAuthnRegistrationInput {
 pub struct CompleteWebAuthnRegistrationInputBuilder {
     pub(crate) access_token: ::std::option::Option<::std::string::String>,
     pub(crate) credential: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) credential_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CompleteWebAuthnRegistrationInputBuilder {
     /// <p>A valid access token that Amazon Cognito issued to the currently signed-in user. Must include a scope claim for <code>aws.cognito.signin.user.admin</code>.</p>
@@ -71,6 +89,29 @@ impl CompleteWebAuthnRegistrationInputBuilder {
     pub fn get_credential(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.credential
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `credential`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `credential` or [`set_credential`](Self::set_credential).
+    /// When it is set, the built value's `credential` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn credential_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.credential_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `credential`.
+    ///
+    /// Clearing it with `None` lets a value set with `credential` or [`set_credential`](Self::set_credential) take effect again.
+    pub fn set_credential_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.credential_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `credential`, if one was set.
+    pub fn get_credential_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.credential_v2
+    }
     /// Consumes the builder and constructs a [`CompleteWebAuthnRegistrationInput`](crate::operation::complete_web_authn_registration::CompleteWebAuthnRegistrationInput).
     pub fn build(
         self,
@@ -80,7 +121,8 @@ impl CompleteWebAuthnRegistrationInputBuilder {
     > {
         ::std::result::Result::Ok(crate::operation::complete_web_authn_registration::CompleteWebAuthnRegistrationInput {
             access_token: self.access_token,
-            credential: self.credential,
+            credential: crate::document_v2_slot::public_value(self.credential_v2.as_ref(), self.credential),
+            credential_v2: crate::document_v2_slot::DocumentV2Slot(self.credential_v2),
         })
     }
 }

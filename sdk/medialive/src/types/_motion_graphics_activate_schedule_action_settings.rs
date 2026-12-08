@@ -12,6 +12,8 @@ pub struct MotionGraphicsActivateScheduleActionSettings {
     pub url: ::std::option::Option<::std::string::String>,
     /// Documentation update needed
     pub username: ::std::option::Option<::std::string::String>,
+    /// Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.
+    pub overlays: ::std::option::Option<::std::vec::Vec<crate::types::MotionGraphicsOverlayActivateSettings>>,
 }
 impl MotionGraphicsActivateScheduleActionSettings {
     /// Duration (in milliseconds) that motion graphics should render on to the video stream. Leaving out this property or setting to 0 will result in rendering continuing until a deactivate action is processed.
@@ -30,6 +32,12 @@ impl MotionGraphicsActivateScheduleActionSettings {
     pub fn username(&self) -> ::std::option::Option<&str> {
         self.username.as_deref()
     }
+    /// Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.overlays.is_none()`.
+    pub fn overlays(&self) -> &[crate::types::MotionGraphicsOverlayActivateSettings] {
+        self.overlays.as_deref().unwrap_or_default()
+    }
 }
 impl MotionGraphicsActivateScheduleActionSettings {
     /// Creates a new builder-style object to manufacture [`MotionGraphicsActivateScheduleActionSettings`](crate::types::MotionGraphicsActivateScheduleActionSettings).
@@ -46,6 +54,7 @@ pub struct MotionGraphicsActivateScheduleActionSettingsBuilder {
     pub(crate) password_param: ::std::option::Option<::std::string::String>,
     pub(crate) url: ::std::option::Option<::std::string::String>,
     pub(crate) username: ::std::option::Option<::std::string::String>,
+    pub(crate) overlays: ::std::option::Option<::std::vec::Vec<crate::types::MotionGraphicsOverlayActivateSettings>>,
 }
 impl MotionGraphicsActivateScheduleActionSettingsBuilder {
     /// Duration (in milliseconds) that motion graphics should render on to the video stream. Leaving out this property or setting to 0 will result in rendering continuing until a deactivate action is processed.
@@ -104,6 +113,26 @@ impl MotionGraphicsActivateScheduleActionSettingsBuilder {
     pub fn get_username(&self) -> &::std::option::Option<::std::string::String> {
         &self.username
     }
+    /// Appends an item to `overlays`.
+    ///
+    /// To override the contents of this collection use [`set_overlays`](Self::set_overlays).
+    ///
+    /// Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.
+    pub fn overlays(mut self, input: crate::types::MotionGraphicsOverlayActivateSettings) -> Self {
+        let mut v = self.overlays.unwrap_or_default();
+        v.push(input);
+        self.overlays = ::std::option::Option::Some(v);
+        self
+    }
+    /// Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.
+    pub fn set_overlays(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::MotionGraphicsOverlayActivateSettings>>) -> Self {
+        self.overlays = input;
+        self
+    }
+    /// Content to render into each named motion graphics overlay configured on the channel. Each entry applies only to the overlay it names. The url, username and passwordParam properties of this action apply only to the main motion graphic of the channel. The url property is optional only when this list contains at least one entry.
+    pub fn get_overlays(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MotionGraphicsOverlayActivateSettings>> {
+        &self.overlays
+    }
     /// Consumes the builder and constructs a [`MotionGraphicsActivateScheduleActionSettings`](crate::types::MotionGraphicsActivateScheduleActionSettings).
     pub fn build(self) -> crate::types::MotionGraphicsActivateScheduleActionSettings {
         crate::types::MotionGraphicsActivateScheduleActionSettings {
@@ -111,6 +140,7 @@ impl MotionGraphicsActivateScheduleActionSettingsBuilder {
             password_param: self.password_param,
             url: self.url,
             username: self.username,
+            overlays: self.overlays,
         }
     }
 }

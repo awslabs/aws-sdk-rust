@@ -86,6 +86,7 @@ impl GetCostAndUsageComparisonsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cost_and_usage_comparisons::GetCostAndUsageComparisons::orchestrate(&runtime_plugins, input).await
     }
 

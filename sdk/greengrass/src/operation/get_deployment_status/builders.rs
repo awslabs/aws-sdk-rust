@@ -86,6 +86,7 @@ impl GetDeploymentStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_deployment_status::GetDeploymentStatus::orchestrate(&runtime_plugins, input).await
     }
 

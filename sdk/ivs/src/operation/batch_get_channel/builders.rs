@@ -86,6 +86,7 @@ impl BatchGetChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_channel::BatchGetChannel::orchestrate(&runtime_plugins, input).await
     }
 

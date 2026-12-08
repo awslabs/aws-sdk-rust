@@ -86,6 +86,7 @@ impl CreateScanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_scan::CreateScan::orchestrate(&runtime_plugins, input).await
     }
 

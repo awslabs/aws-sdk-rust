@@ -87,6 +87,7 @@ impl UpdateDomainContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_domain_contact::UpdateDomainContact::orchestrate(&runtime_plugins, input).await
     }
 

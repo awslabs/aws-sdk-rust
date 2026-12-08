@@ -89,6 +89,7 @@ impl ListAutomatedReasoningPolicyTestResultsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_automated_reasoning_policy_test_results::ListAutomatedReasoningPolicyTestResults::orchestrate(&runtime_plugins, input)
             .await
     }

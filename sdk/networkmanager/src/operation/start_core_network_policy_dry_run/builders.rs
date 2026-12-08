@@ -87,6 +87,7 @@ impl StartCoreNetworkPolicyDryRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_core_network_policy_dry_run::StartCoreNetworkPolicyDryRun::orchestrate(&runtime_plugins, input).await
     }
 

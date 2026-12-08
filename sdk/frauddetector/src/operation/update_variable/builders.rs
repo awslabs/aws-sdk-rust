@@ -86,6 +86,7 @@ impl UpdateVariableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_variable::UpdateVariable::orchestrate(&runtime_plugins, input).await
     }
 

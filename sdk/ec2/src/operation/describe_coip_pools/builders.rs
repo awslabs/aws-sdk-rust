@@ -86,6 +86,7 @@ impl DescribeCoipPoolsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_coip_pools::DescribeCoipPools::orchestrate(&runtime_plugins, input).await
     }
 

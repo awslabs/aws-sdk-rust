@@ -86,6 +86,7 @@ impl ListOutpostsWithS3FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_outposts_with_s3::ListOutpostsWithS3::orchestrate(&runtime_plugins, input).await
     }
 

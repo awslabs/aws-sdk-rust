@@ -86,6 +86,7 @@ impl StartServiceSoftwareUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_service_software_update::StartServiceSoftwareUpdate::orchestrate(&runtime_plugins, input).await
     }
 

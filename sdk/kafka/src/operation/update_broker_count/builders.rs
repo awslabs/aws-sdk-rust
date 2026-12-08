@@ -86,6 +86,7 @@ impl UpdateBrokerCountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_broker_count::UpdateBrokerCount::orchestrate(&runtime_plugins, input).await
     }
 

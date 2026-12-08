@@ -86,6 +86,7 @@ impl ListRepositoriesInDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_repositories_in_domain::ListRepositoriesInDomain::orchestrate(&runtime_plugins, input).await
     }
 

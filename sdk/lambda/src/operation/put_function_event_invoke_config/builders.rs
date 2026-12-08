@@ -90,6 +90,7 @@ impl PutFunctionEventInvokeConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_function_event_invoke_config::PutFunctionEventInvokeConfig::orchestrate(&runtime_plugins, input).await
     }
 

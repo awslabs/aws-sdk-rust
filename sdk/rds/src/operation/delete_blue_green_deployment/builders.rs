@@ -87,6 +87,7 @@ impl DeleteBlueGreenDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_blue_green_deployment::DeleteBlueGreenDeployment::orchestrate(&runtime_plugins, input).await
     }
 

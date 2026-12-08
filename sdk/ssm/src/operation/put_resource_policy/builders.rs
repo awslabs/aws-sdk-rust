@@ -101,6 +101,7 @@ impl PutResourcePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_resource_policy::PutResourcePolicy::orchestrate(&runtime_plugins, input).await
     }
 

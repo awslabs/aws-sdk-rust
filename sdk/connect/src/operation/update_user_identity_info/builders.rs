@@ -88,6 +88,7 @@ impl UpdateUserIdentityInfoFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_identity_info::UpdateUserIdentityInfo::orchestrate(&runtime_plugins, input).await
     }
 

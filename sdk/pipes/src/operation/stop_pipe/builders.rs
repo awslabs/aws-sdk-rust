@@ -80,6 +80,7 @@ impl StopPipeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_pipe::StopPipe::orchestrate(&runtime_plugins, input).await
     }
 

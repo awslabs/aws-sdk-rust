@@ -86,6 +86,7 @@ impl DeleteSignalCatalogFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_signal_catalog::DeleteSignalCatalog::orchestrate(&runtime_plugins, input).await
     }
 

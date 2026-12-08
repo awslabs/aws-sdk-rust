@@ -86,6 +86,7 @@ impl GetRemainingFreeTrialDaysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_remaining_free_trial_days::GetRemainingFreeTrialDays::orchestrate(&runtime_plugins, input).await
     }
 

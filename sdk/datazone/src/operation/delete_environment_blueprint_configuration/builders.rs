@@ -89,6 +89,7 @@ impl DeleteEnvironmentBlueprintConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_environment_blueprint_configuration::DeleteEnvironmentBlueprintConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -86,6 +86,7 @@ impl GetBillEstimateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bill_estimate::GetBillEstimate::orchestrate(&runtime_plugins, input).await
     }
 

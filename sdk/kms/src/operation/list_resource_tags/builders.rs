@@ -101,6 +101,7 @@ impl ListResourceTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_tags::ListResourceTags::orchestrate(&runtime_plugins, input).await
     }
 

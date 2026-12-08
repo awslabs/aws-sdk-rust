@@ -101,6 +101,7 @@ impl DescribeContainerGroupDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_container_group_definition::DescribeContainerGroupDefinition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateEndpointsBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_endpoints_batch::UpdateEndpointsBatch::orchestrate(&runtime_plugins, input).await
     }
 

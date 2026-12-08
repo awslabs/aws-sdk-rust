@@ -88,6 +88,7 @@ impl GetFaceLivenessSessionResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_face_liveness_session_results::GetFaceLivenessSessionResults::orchestrate(&runtime_plugins, input).await
     }
 

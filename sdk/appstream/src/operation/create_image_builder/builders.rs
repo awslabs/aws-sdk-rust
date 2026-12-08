@@ -87,6 +87,7 @@ impl CreateImageBuilderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_image_builder::CreateImageBuilder::orchestrate(&runtime_plugins, input).await
     }
 

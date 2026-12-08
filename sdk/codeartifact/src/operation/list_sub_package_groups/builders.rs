@@ -87,6 +87,7 @@ impl ListSubPackageGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sub_package_groups::ListSubPackageGroups::orchestrate(&runtime_plugins, input).await
     }
 

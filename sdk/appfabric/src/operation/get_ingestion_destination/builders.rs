@@ -86,6 +86,7 @@ impl GetIngestionDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ingestion_destination::GetIngestionDestination::orchestrate(&runtime_plugins, input).await
     }
 

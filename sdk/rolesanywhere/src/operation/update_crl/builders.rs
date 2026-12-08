@@ -81,6 +81,7 @@ impl UpdateCrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_crl::UpdateCrl::orchestrate(&runtime_plugins, input).await
     }
 

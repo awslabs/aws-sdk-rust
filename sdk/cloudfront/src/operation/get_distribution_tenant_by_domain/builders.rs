@@ -86,6 +86,7 @@ impl GetDistributionTenantByDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_distribution_tenant_by_domain::GetDistributionTenantByDomain::orchestrate(&runtime_plugins, input).await
     }
 

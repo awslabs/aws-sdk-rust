@@ -86,6 +86,7 @@ impl GetMetricConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_metric_configuration::GetMetricConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

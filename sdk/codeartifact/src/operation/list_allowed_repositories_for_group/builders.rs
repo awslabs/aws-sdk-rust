@@ -86,6 +86,7 @@ impl ListAllowedRepositoriesForGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_allowed_repositories_for_group::ListAllowedRepositoriesForGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl DescribeInstancePatchStatesForPatchGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_instance_patch_states_for_patch_group::DescribeInstancePatchStatesForPatchGroup::orchestrate(
             &runtime_plugins,
             input,

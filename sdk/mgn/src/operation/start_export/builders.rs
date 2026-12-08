@@ -86,6 +86,7 @@ impl StartExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_export::StartExport::orchestrate(&runtime_plugins, input).await
     }
 

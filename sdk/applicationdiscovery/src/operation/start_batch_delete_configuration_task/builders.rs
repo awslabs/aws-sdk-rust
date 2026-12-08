@@ -86,6 +86,7 @@ impl StartBatchDeleteConfigurationTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_batch_delete_configuration_task::StartBatchDeleteConfigurationTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl RestoreSecretFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_secret::RestoreSecret::orchestrate(&runtime_plugins, input).await
     }
 

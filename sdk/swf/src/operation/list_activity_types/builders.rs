@@ -97,6 +97,7 @@ impl ListActivityTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_activity_types::ListActivityTypes::orchestrate(&runtime_plugins, input).await
     }
 

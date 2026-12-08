@@ -86,6 +86,7 @@ impl PurchaseOfferingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::purchase_offering::PurchaseOffering::orchestrate(&runtime_plugins, input).await
     }
 

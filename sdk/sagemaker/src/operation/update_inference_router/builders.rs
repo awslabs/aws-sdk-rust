@@ -88,6 +88,7 @@ impl UpdateInferenceRouterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_inference_router::UpdateInferenceRouter::orchestrate(&runtime_plugins, input).await
     }
 

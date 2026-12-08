@@ -87,6 +87,7 @@ impl UpdateAuthenticationProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_authentication_profile::UpdateAuthenticationProfile::orchestrate(&runtime_plugins, input).await
     }
 

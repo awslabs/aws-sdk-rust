@@ -86,6 +86,7 @@ impl StartCostEstimationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_cost_estimation::StartCostEstimation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -8,6 +8,12 @@ impl InvokeEndpointWithResponseStream {
     pub fn new() -> Self {
         Self
     }
+    /// The schema for this operation's input shape.
+    pub const INPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> =
+        crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamInput::SCHEMA;
+    /// The schema for this operation's output shape.
+    pub const OUTPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> =
+        crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamOutput::SCHEMA;
     pub(crate) async fn orchestrate(
         runtime_plugins: &::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins,
         input: crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamInput,
@@ -89,6 +95,92 @@ impl InvokeEndpointWithResponseStream {
         }
         runtime_plugins
     }
+}
+/// Per-operation error registry. Contains an entry for every modeled
+/// error this operation can throw.
+///
+/// Used by the schema-serde error path as the operation-scoped lookup
+/// for registry-backed error reification: an error code that does not
+/// match one of the operation's modeled errors directly is resolved
+/// against this registry first, then widened to the service-wide error
+/// registry.
+pub(crate) mod error_registry {
+    pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry::TypeRegistry> = ::std::sync::LazyLock::new(|| {
+        ::aws_smithy_schema::registry::TypeRegistry::builder()
+                            .insert(
+                    crate::types::error::InternalFailure::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InternalFailure::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InternalFailure::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InternalFailure::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InternalFailure>(),
+                )
+.insert(
+                    crate::types::error::InternalStreamFailure::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InternalStreamFailure::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InternalStreamFailure::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InternalStreamFailure::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InternalStreamFailure>(),
+                )
+.insert(
+                    crate::types::error::ModelError::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ModelError::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ModelError::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ModelError::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ModelError>(),
+                )
+.insert(
+                    crate::types::error::ModelStreamError::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ModelStreamError::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ModelStreamError::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ModelStreamError::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ModelStreamError>(),
+                )
+.insert(
+                    crate::types::error::ServiceUnavailable::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ServiceUnavailable::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ServiceUnavailable::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ServiceUnavailable::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ServiceUnavailable>(),
+                )
+.insert(
+                    crate::types::error::ValidationError::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ValidationError::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ValidationError::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ValidationError::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ValidationError>(),
+                )
+                            .build()
+    });
 }
 impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for InvokeEndpointWithResponseStream {
     fn config(&self) -> ::std::option::Option<::aws_smithy_types::config_bag::FrozenLayer> {
@@ -255,9 +347,35 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for InvokeEnd
         if (!response.status().is_success() && response.status().as_u16() != 200) || force_error {
             return ::std::option::Option::None;
         }
-        ::std::option::Option::Some(crate::protocol_serde::type_erase_result(
-            crate::protocol_serde::shape_invoke_endpoint_with_response_stream::de_invoke_endpoint_with_response_stream_http_response(response, _cfg),
-        ))
+
+        let result = (|| -> ::std::result::Result<crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamOutput, crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError> {
+                    // Swap body out — becomes the event stream receiver.
+                    let body = std::mem::replace(response.body_mut(), ::aws_smithy_types::body::SdkBody::taken());
+                    // Bind headers by reference after the body swap so `MutateOutput`
+                    // customizations (e.g., the AWS SDK request-id decorator) can read
+                    // `x-amzn-requestid` without cloning. `response.headers()` is still
+                    // valid — swapping the body does not invalidate headers.
+                    let _response_headers = response.headers();
+                    let protocol = _cfg.load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                        .expect("a SharedClientProtocol is required");
+                    let unmarshaller = crate::event_stream_serde::ResponseStreamUnmarshaller::new(protocol.clone());
+                    let receiver = crate::event_receiver::EventReceiver::new(::aws_smithy_http::event_stream::Receiver::new(unmarshaller, body));
+                    let mut output = crate::operation::invoke_endpoint_with_response_stream::builders::InvokeEndpointWithResponseStreamOutputBuilder::default().set_body(::std::option::Option::Some(receiver));
+                    // The body is gone, so the protocol reads only headers and status.
+                    let mut deser = protocol
+                        .deserialize_response(response, InvokeEndpointWithResponseStream::OUTPUT_SCHEMA, _cfg)
+                        .map_err(crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::unhandled)?;
+                    output.deserialize_members(&mut *deser).map_err(crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::unhandled)?;
+                    output._set_request_id(::aws_types::request_id::RequestId::request_id(_response_headers).map(str::to_string));
+                    // Build via finalizeBuilder — applies error correction so @required
+                    // non-event-stream members are populated with defaults. For RPC
+                    // protocols with initial-response, the fluent builder re-populates
+                    // those members from the first event frame via into_builder.
+                    let output = output.build().map_err(crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::unhandled)?;
+                    ::std::result::Result::Ok(output)
+                })();
+
+        ::std::option::Option::Some(crate::protocol_serde::type_erase_result(result))
     }
 
     fn deserialize_nonstreaming_with_config(
@@ -266,15 +384,155 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for InvokeEnd
         _cfg: &::aws_smithy_types::config_bag::ConfigBag,
     ) -> ::aws_smithy_runtime_api::client::interceptors::context::OutputOrError {
         // For streaming operations, we only hit this case if its an error
+        #[allow(unused_variables)]
         let body = response.body().bytes().expect("body loaded");
-        crate::protocol_serde::type_erase_result(
-            crate::protocol_serde::shape_invoke_endpoint_with_response_stream::de_invoke_endpoint_with_response_stream_http_error(
-                response.status().as_u16(),
-                response.headers(),
-                body,
-                _cfg,
-            ),
-        )
+        #[allow(unused_variables)]
+        let headers = response.headers();
+        #[allow(unused_variables)]
+        let status = response.status().as_u16();
+        let protocol = _cfg
+            .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+            .expect("a SharedClientProtocol is required");
+        #[allow(unused_mut)]
+        let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
+            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                    crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::unhandled(e),
+                ),
+            )
+        })?;
+        generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
+        let generic = generic_builder.build();
+        let error_code = match generic.code() {
+            ::std::option::Option::Some(code) => code,
+            ::std::option::Option::None => {
+                return ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                        crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::unhandled(generic),
+                    ),
+                ))
+            }
+        };
+        let _error_message = generic.message().map(|msg| msg.to_owned());
+        let err = match error_code {
+            "InternalFailure" => crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::InternalFailure({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::InternalFailureBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                let tmp = tmp.meta(generic);
+                tmp.build()
+            }),
+            "InternalStreamFailure" => {
+                crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::InternalStreamFailure({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::InternalStreamFailureBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                })
+            }
+            "ModelError" => crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::ModelError({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::ModelErrorBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                let tmp = tmp.meta(generic);
+                tmp.build()
+            }),
+            "ModelStreamError" => crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::ModelStreamError({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::ModelStreamErrorBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                let tmp = tmp.meta(generic);
+                tmp.build()
+            }),
+            "ServiceUnavailable" => {
+                crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::ServiceUnavailable({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::ServiceUnavailableBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    if tmp.message.is_none() {
+                        tmp.message = _error_message;
+                    }
+                    let tmp = tmp.meta(generic);
+                    tmp.build()
+                })
+            }
+            "ValidationError" => crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::ValidationError({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::ValidationErrorBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                if tmp.message.is_none() {
+                    tmp.message = _error_message;
+                }
+                let tmp = tmp.meta(generic);
+                tmp.build()
+            }),
+            _ => {
+                // Registry-backed, operation-scoped reification of an error whose
+                // code this operation does not model directly: the operation's own
+                // error registry is consulted first, then the lookup widens to the
+                // service-wide error registry. On a hit, the reified error is attached
+                // as the source of the returned unhandled error while its metadata
+                // (code, message, request id) is preserved; on a miss the generic
+                // error is returned unchanged.
+                match protocol
+                        .deserialize_error_response(response, _cfg)
+                        .ok()
+                        .and_then(|mut deser| {
+                            ::aws_smithy_schema::registry::reify_error(crate::operation::invoke_endpoint_with_response_stream::error_registry::REGISTRY.or(&crate::error_type_registry::REGISTRY), error_code, &mut *deser)
+                        }) {
+                        ::std::option::Option::Some(source) => <crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(source, ::std::option::Option::Some(generic)),
+                        ::std::option::Option::None => crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamError::generic(generic),
+                    }
+            }
+        };
+        ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+            ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(err),
+        ))
     }
 }
 #[derive(Debug)]
@@ -289,60 +547,46 @@ impl ::aws_smithy_runtime_api::client::ser_de::SerializeRequest for InvokeEndpoi
         let input = input
             .downcast::<crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamInput>()
             .expect("correct type");
-        let _header_serialization_settings = _cfg
-            .load::<crate::serialization_settings::HeaderSerializationSettings>()
-            .cloned()
-            .unwrap_or_default();
-        let mut request_builder = {
-            #[allow(clippy::uninlined_format_args)]
-            fn uri_base(
-                _input: &crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamInput,
-                output: &mut ::std::string::String,
-            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {
-                use ::std::fmt::Write as _;
-                let input_1 = &_input.endpoint_name;
-                let input_1 = input_1
-                    .as_ref()
-                    .ok_or_else(|| ::aws_smithy_types::error::operation::BuildError::missing_field("endpoint_name", "cannot be empty or unset"))?;
-                let endpoint_name = ::aws_smithy_http::label::fmt_string(input_1, ::aws_smithy_http::label::EncodingStrategy::Default);
-                if endpoint_name.is_empty() {
-                    return ::std::result::Result::Err(::aws_smithy_types::error::operation::BuildError::missing_field(
-                        "endpoint_name",
-                        "cannot be empty or unset",
-                    ));
-                }
-                ::std::write!(
-                    output,
-                    "/endpoints/{EndpointName}/invocations-response-stream",
-                    EndpointName = endpoint_name
-                )
-                .expect("formatting should succeed");
-                ::std::result::Result::Ok(())
-            }
-            #[allow(clippy::unnecessary_wraps)]
-            fn update_http_builder(
-                input: &crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStreamInput,
-                builder: ::http_1x::request::Builder,
-            ) -> ::std::result::Result<::http_1x::request::Builder, ::aws_smithy_types::error::operation::BuildError> {
-                let mut uri = ::std::string::String::new();
-                uri_base(input, &mut uri)?;
-                let builder = crate::protocol_serde::shape_invoke_endpoint_with_response_stream::ser_invoke_endpoint_with_response_stream_headers(
-                    input, builder,
-                )?;
-                ::std::result::Result::Ok(builder.method("POST").uri(uri))
-            }
-            let mut builder = update_http_builder(&input, ::http_1x::request::Builder::new())?;
-            builder = _header_serialization_settings.set_default_header(builder, ::http_1x::header::CONTENT_TYPE, "application/octet-stream");
-            builder
-        };
-        let body = ::aws_smithy_types::body::SdkBody::from(
-            crate::protocol_serde::shape_invoke_endpoint_with_response_stream_input::ser_body_http_payload(input.body)?,
-        );
-        if let Some(content_length) = body.content_length() {
-            let content_length = content_length.to_string();
-            request_builder = _header_serialization_settings.set_default_header(request_builder, ::http_1x::header::CONTENT_LENGTH, &content_length);
+        let _required_check = input
+            .endpoint_name
+            .as_ref()
+            .ok_or_else(|| ::aws_smithy_types::error::operation::BuildError::missing_field("endpoint_name", "cannot be empty or unset"))?;
+        if _required_check.is_empty() {
+            return ::std::result::Result::Err(
+                ::aws_smithy_types::error::operation::BuildError::missing_field("endpoint_name", "cannot be empty or unset").into(),
+            );
         }
-        ::std::result::Result::Ok(request_builder.body(body).expect("valid request").try_into().unwrap())
+        let protocol = _cfg
+            .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+            .expect("a SharedClientProtocol is required");
+        let mut input = input;
+        let payload = input.body.take();
+        let mut request = protocol
+            .serialize_request(&input, InvokeEndpointWithResponseStream::INPUT_SCHEMA, "", _cfg)
+            .map_err(::aws_smithy_runtime_api::box_error::BoxError::from)?;
+        if let ::std::option::Option::Some(payload) = payload {
+            *request.body_mut() = ::aws_smithy_types::body::SdkBody::from(payload.into_bytes());
+            let _hss = _cfg
+                .load::<crate::serialization_settings::HeaderSerializationSettings>()
+                .cloned()
+                .unwrap_or_default();
+            if !_hss.should_omit_default_content_type() && !request.headers().contains_key("Content-Type") {
+                request.headers_mut().insert("Content-Type", "application/octet-stream");
+            }
+            if !_hss.should_omit_default_content_length() && !request.headers().contains_key("Content-Length") {
+                if let ::std::option::Option::Some(content_length) = request.body().content_length() {
+                    request.headers_mut().insert("Content-Length", content_length.to_string());
+                }
+            }
+        }
+        let accept = request
+            .headers()
+            .get("accept")
+            .map(|accept| format!("application/vnd.amazon.eventstream, {}", accept));
+        if let ::std::option::Option::Some(accept) = accept {
+            request.headers_mut().insert("accept", accept);
+        }
+        return ::std::result::Result::Ok(request);
     }
 }
 #[derive(Debug)]

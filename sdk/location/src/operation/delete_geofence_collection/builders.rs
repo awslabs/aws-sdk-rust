@@ -88,6 +88,7 @@ impl DeleteGeofenceCollectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_geofence_collection::DeleteGeofenceCollection::orchestrate(&runtime_plugins, input).await
     }
 

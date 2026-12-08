@@ -86,6 +86,7 @@ impl GetTimeOffFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_time_off::GetTimeOff::orchestrate(&runtime_plugins, input).await
     }
 

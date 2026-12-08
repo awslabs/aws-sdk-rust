@@ -86,6 +86,7 @@ impl CreateDetectorVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_detector_version::CreateDetectorVersion::orchestrate(&runtime_plugins, input).await
     }
 

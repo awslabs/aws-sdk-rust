@@ -10,30 +10,3 @@ pub(crate) fn put_audit_events_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn audit_event_result_entry_correct_errors(
-    mut builder: crate::types::builders::AuditEventResultEntryBuilder,
-) -> crate::types::builders::AuditEventResultEntryBuilder {
-    if builder.id.is_none() {
-        builder.id = Some(Default::default())
-    }
-    if builder.event_id.is_none() {
-        builder.event_id = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn result_error_entry_correct_errors(
-    mut builder: crate::types::builders::ResultErrorEntryBuilder,
-) -> crate::types::builders::ResultErrorEntryBuilder {
-    if builder.id.is_none() {
-        builder.id = Some(Default::default())
-    }
-    if builder.error_code.is_none() {
-        builder.error_code = Some(Default::default())
-    }
-    if builder.error_message.is_none() {
-        builder.error_message = Some(Default::default())
-    }
-    builder
-}

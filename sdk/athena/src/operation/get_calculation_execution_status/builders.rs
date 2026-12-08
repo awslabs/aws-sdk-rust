@@ -86,6 +86,7 @@ impl GetCalculationExecutionStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_calculation_execution_status::GetCalculationExecutionStatus::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl StopGameSessionPlacementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_game_session_placement::StopGameSessionPlacement::orchestrate(&runtime_plugins, input).await
     }
 

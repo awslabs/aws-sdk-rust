@@ -98,6 +98,7 @@ impl RespondActivityTaskFailedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::respond_activity_task_failed::RespondActivityTaskFailed::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DeletePolicyTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_policy_template::DeletePolicyTemplate::orchestrate(&runtime_plugins, input).await
     }
 

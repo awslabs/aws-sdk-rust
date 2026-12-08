@@ -86,6 +86,7 @@ impl DeleteConnectInstanceConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_connect_instance_config::DeleteConnectInstanceConfig::orchestrate(&runtime_plugins, input).await
     }
 

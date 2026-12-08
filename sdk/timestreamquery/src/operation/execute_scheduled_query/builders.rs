@@ -87,6 +87,7 @@ impl ExecuteScheduledQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_scheduled_query::ExecuteScheduledQuery::orchestrate(&runtime_plugins, input).await
     }
 

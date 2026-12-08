@@ -86,6 +86,7 @@ impl CreateMultiRegionClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_multi_region_cluster::CreateMultiRegionCluster::orchestrate(&runtime_plugins, input).await
     }
 

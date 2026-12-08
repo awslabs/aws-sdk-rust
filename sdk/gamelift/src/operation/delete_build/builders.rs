@@ -91,6 +91,7 @@ impl DeleteBuildFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_build::DeleteBuild::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl StartDashboardRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_dashboard_refresh::StartDashboardRefresh::orchestrate(&runtime_plugins, input).await
     }
 

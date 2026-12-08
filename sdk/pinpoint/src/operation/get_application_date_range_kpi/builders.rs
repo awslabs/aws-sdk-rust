@@ -86,6 +86,7 @@ impl GetApplicationDateRangeKpiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_application_date_range_kpi::GetApplicationDateRangeKpi::orchestrate(&runtime_plugins, input).await
     }
 

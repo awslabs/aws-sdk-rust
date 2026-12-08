@@ -87,6 +87,7 @@ impl DeleteWhatIfAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_what_if_analysis::DeleteWhatIfAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

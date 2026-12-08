@@ -86,6 +86,7 @@ impl DescribeDocumentPermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_document_permission::DescribeDocumentPermission::orchestrate(&runtime_plugins, input).await
     }
 

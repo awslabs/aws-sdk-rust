@@ -90,6 +90,7 @@ impl RemoveTagsFromStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_tags_from_stream::RemoveTagsFromStream::orchestrate(&runtime_plugins, input).await
     }
 

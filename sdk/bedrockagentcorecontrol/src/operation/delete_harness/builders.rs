@@ -86,6 +86,7 @@ impl DeleteHarnessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_harness::DeleteHarness::orchestrate(&runtime_plugins, input).await
     }
 

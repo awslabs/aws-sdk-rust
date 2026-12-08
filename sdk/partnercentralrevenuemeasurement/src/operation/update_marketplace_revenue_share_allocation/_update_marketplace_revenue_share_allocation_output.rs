@@ -273,37 +273,47 @@ impl UpdateMarketplaceRevenueShareAllocationOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::update_marketplace_revenue_share_allocation::UpdateMarketplaceRevenueShareAllocationOutput {
-                marketplace_revenue_share_allocation_id: self.marketplace_revenue_share_allocation_id
+                marketplace_revenue_share_allocation_id:
+                    self.marketplace_revenue_share_allocation_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("marketplace_revenue_share_allocation_id", "marketplace_revenue_share_allocation_id was not specified but it is required when building UpdateMarketplaceRevenueShareAllocationOutput")
                     )?
                 ,
-                marketplace_revenue_share_identifier: self.marketplace_revenue_share_identifier
+                marketplace_revenue_share_identifier:
+                    self.marketplace_revenue_share_identifier
                 ,
-                effective_from: self.effective_from
+                effective_from:
+                    self.effective_from
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("effective_from", "effective_from was not specified but it is required when building UpdateMarketplaceRevenueShareAllocationOutput")
                     )?
                 ,
-                effective_until: self.effective_until
+                effective_until:
+                    self.effective_until
                 ,
-                revenue_share_percent: self.revenue_share_percent
+                revenue_share_percent:
+                    self.revenue_share_percent
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("revenue_share_percent", "revenue_share_percent was not specified but it is required when building UpdateMarketplaceRevenueShareAllocationOutput")
                     )?
                 ,
-                status: self.status
+                status:
+                    self.status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("status", "status was not specified but it is required when building UpdateMarketplaceRevenueShareAllocationOutput")
                     )?
                 ,
-                created_date: self.created_date
+                created_date:
+                    self.created_date
                 ,
-                last_modified_date: self.last_modified_date
+                last_modified_date:
+                    self.last_modified_date
                 ,
-                marketplace_revenue_share_revision: self.marketplace_revenue_share_revision
+                marketplace_revenue_share_revision:
+                    self.marketplace_revenue_share_revision
                 ,
-                marketplace_revenue_share_latest_revision: self.marketplace_revenue_share_latest_revision
+                marketplace_revenue_share_latest_revision:
+                    self.marketplace_revenue_share_latest_revision
                 ,
                 _request_id: self._request_id,
             }

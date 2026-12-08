@@ -86,6 +86,7 @@ impl UpdatePipelineVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_pipeline_version::UpdatePipelineVersion::orchestrate(&runtime_plugins, input).await
     }
 

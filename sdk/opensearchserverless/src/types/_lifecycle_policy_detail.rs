@@ -2,7 +2,7 @@
 
 /// <p>Details about an OpenSearch Serverless lifecycle policy.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct LifecyclePolicyDetail {
     /// <p>The type of lifecycle policy.</p>
     pub r#type: ::std::option::Option<crate::types::LifecyclePolicyType>,
@@ -18,6 +18,7 @@ pub struct LifecyclePolicyDetail {
     pub created_date: ::std::option::Option<i64>,
     /// <p>The timestamp of when the lifecycle policy was last modified.</p>
     pub last_modified_date: ::std::option::Option<i64>,
+    policy_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl LifecyclePolicyDetail {
     /// <p>The type of lifecycle policy.</p>
@@ -49,6 +50,35 @@ impl LifecyclePolicyDetail {
         self.last_modified_date
     }
 }
+impl ::std::fmt::Debug for LifecyclePolicyDetail {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("LifecyclePolicyDetail");
+        formatter.field("r#type", &self.r#type);
+        formatter.field("name", &self.name);
+        formatter.field("policy_version", &self.policy_version);
+        formatter.field("description", &self.description);
+        formatter.field("policy", &self.policy);
+        formatter.field("created_date", &self.created_date);
+        formatter.field("last_modified_date", &self.last_modified_date);
+        formatter.finish()
+    }
+}
+impl LifecyclePolicyDetail {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `policy`, unless `policy` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `policy` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `policy` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `policy`.
+    pub fn policy_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.policy_v2.0.as_ref(), self.policy.as_ref())
+    }
+}
 impl LifecyclePolicyDetail {
     /// Creates a new builder-style object to manufacture [`LifecyclePolicyDetail`](crate::types::LifecyclePolicyDetail).
     pub fn builder() -> crate::types::builders::LifecyclePolicyDetailBuilder {
@@ -57,7 +87,7 @@ impl LifecyclePolicyDetail {
 }
 
 /// A builder for [`LifecyclePolicyDetail`](crate::types::LifecyclePolicyDetail).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct LifecyclePolicyDetailBuilder {
     pub(crate) r#type: ::std::option::Option<crate::types::LifecyclePolicyType>,
@@ -67,6 +97,7 @@ pub struct LifecyclePolicyDetailBuilder {
     pub(crate) policy: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) created_date: ::std::option::Option<i64>,
     pub(crate) last_modified_date: ::std::option::Option<i64>,
+    pub(crate) policy_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl LifecyclePolicyDetailBuilder {
     /// <p>The type of lifecycle policy.</p>
@@ -167,6 +198,27 @@ impl LifecyclePolicyDetailBuilder {
     pub fn get_last_modified_date(&self) -> &::std::option::Option<i64> {
         &self.last_modified_date
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `policy`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `policy` or [`set_policy`](Self::set_policy).
+    /// When it is set, the built value's `policy` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn policy_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.policy_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `policy`.
+    ///
+    /// Clearing it with `None` lets a value set with `policy` or [`set_policy`](Self::set_policy) take effect again.
+    pub fn set_policy_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.policy_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `policy`, if one was set.
+    pub fn get_policy_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.policy_v2
+    }
     /// Consumes the builder and constructs a [`LifecyclePolicyDetail`](crate::types::LifecyclePolicyDetail).
     pub fn build(self) -> crate::types::LifecyclePolicyDetail {
         crate::types::LifecyclePolicyDetail {
@@ -174,9 +226,23 @@ impl LifecyclePolicyDetailBuilder {
             name: self.name,
             policy_version: self.policy_version,
             description: self.description,
-            policy: self.policy,
+            policy: crate::document_v2_slot::public_value(self.policy_v2.as_ref(), self.policy),
             created_date: self.created_date,
             last_modified_date: self.last_modified_date,
+            policy_v2: crate::document_v2_slot::DocumentV2Slot(self.policy_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for LifecyclePolicyDetailBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("LifecyclePolicyDetailBuilder");
+        formatter.field("r#type", &self.r#type);
+        formatter.field("name", &self.name);
+        formatter.field("policy_version", &self.policy_version);
+        formatter.field("description", &self.description);
+        formatter.field("policy", &self.policy);
+        formatter.field("created_date", &self.created_date);
+        formatter.field("last_modified_date", &self.last_modified_date);
+        formatter.finish()
     }
 }

@@ -86,6 +86,7 @@ impl ListVpcOriginsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_vpc_origins::ListVpcOrigins::orchestrate(&runtime_plugins, input).await
     }
 

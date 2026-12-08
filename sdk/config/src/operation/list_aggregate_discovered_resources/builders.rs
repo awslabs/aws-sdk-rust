@@ -87,6 +87,7 @@ impl ListAggregateDiscoveredResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_aggregate_discovered_resources::ListAggregateDiscoveredResources::orchestrate(&runtime_plugins, input).await
     }
 

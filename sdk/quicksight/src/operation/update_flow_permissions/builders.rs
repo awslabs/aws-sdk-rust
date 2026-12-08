@@ -86,6 +86,7 @@ impl UpdateFlowPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_flow_permissions::UpdateFlowPermissions::orchestrate(&runtime_plugins, input).await
     }
 

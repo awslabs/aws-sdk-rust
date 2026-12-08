@@ -87,6 +87,7 @@ impl DeleteStorageConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_storage_configuration::DeleteStorageConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

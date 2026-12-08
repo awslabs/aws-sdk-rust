@@ -89,6 +89,7 @@ impl ListRemoteSourceActionInvocationResultsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_remote_source_action_invocation_results::ListRemoteSourceActionInvocationResults::orchestrate(&runtime_plugins, input)
             .await
     }

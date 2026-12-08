@@ -86,6 +86,7 @@ impl SearchTopicsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_topics::SearchTopics::orchestrate(&runtime_plugins, input).await
     }
 

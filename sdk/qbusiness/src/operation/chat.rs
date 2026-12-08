@@ -8,6 +8,10 @@ impl Chat {
     pub fn new() -> Self {
         Self
     }
+    /// The schema for this operation's input shape.
+    pub const INPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> = crate::operation::chat::ChatInput::SCHEMA;
+    /// The schema for this operation's output shape.
+    pub const OUTPUT_SCHEMA: &'static ::aws_smithy_schema::Schema<'static> = crate::operation::chat::ChatOutput::SCHEMA;
     pub(crate) async fn orchestrate(
         runtime_plugins: &::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins,
         input: crate::operation::chat::ChatInput,
@@ -81,6 +85,116 @@ impl Chat {
         }
         runtime_plugins
     }
+}
+/// Per-operation error registry. Contains an entry for every modeled
+/// error this operation can throw.
+///
+/// Used by the schema-serde error path as the operation-scoped lookup
+/// for registry-backed error reification: an error code that does not
+/// match one of the operation's modeled errors directly is resolved
+/// against this registry first, then widened to the service-wide error
+/// registry.
+pub(crate) mod error_registry {
+    pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry::TypeRegistry> = ::std::sync::LazyLock::new(|| {
+        ::aws_smithy_schema::registry::TypeRegistry::builder()
+                            .insert(
+                    crate::types::error::AccessDeniedException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::AccessDeniedException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::AccessDeniedException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::AccessDeniedException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::AccessDeniedException>(),
+                )
+.insert(
+                    crate::types::error::ConflictException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ConflictException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ConflictException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ConflictException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ConflictException>(),
+                )
+.insert(
+                    crate::types::error::ExternalResourceException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ExternalResourceException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ExternalResourceException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ExternalResourceException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ExternalResourceException>(),
+                )
+.insert(
+                    crate::types::error::InternalServerException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::InternalServerException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::InternalServerException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::InternalServerException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::InternalServerException>(),
+                )
+.insert(
+                    crate::types::error::LicenseNotFoundException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::LicenseNotFoundException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::LicenseNotFoundException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::LicenseNotFoundException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::LicenseNotFoundException>(),
+                )
+.insert(
+                    crate::types::error::ResourceNotFoundException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ResourceNotFoundException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ResourceNotFoundException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ResourceNotFoundException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ResourceNotFoundException>(),
+                )
+.insert(
+                    crate::types::error::ThrottlingException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ThrottlingException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ThrottlingException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ThrottlingException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ThrottlingException>(),
+                )
+.insert(
+                    crate::types::error::ValidationException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ValidationException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ValidationException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ValidationException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ValidationException>(),
+                )
+                            .build()
+    });
 }
 impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for Chat {
     fn config(&self) -> ::std::option::Option<::aws_smithy_types::config_bag::FrozenLayer> {
@@ -223,9 +337,38 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for ChatRespo
         if (!response.status().is_success() && response.status().as_u16() != 200) || force_error {
             return ::std::option::Option::None;
         }
-        ::std::option::Option::Some(crate::protocol_serde::type_erase_result(
-            crate::protocol_serde::shape_chat::de_chat_http_response(response, _cfg),
-        ))
+
+        let result = (|| -> ::std::result::Result<crate::operation::chat::ChatOutput, crate::operation::chat::ChatError> {
+            // Swap body out — becomes the event stream receiver.
+            let body = std::mem::replace(response.body_mut(), ::aws_smithy_types::body::SdkBody::taken());
+            // Bind headers by reference after the body swap so `MutateOutput`
+            // customizations (e.g., the AWS SDK request-id decorator) can read
+            // `x-amzn-requestid` without cloning. `response.headers()` is still
+            // valid — swapping the body does not invalidate headers.
+            let _response_headers = response.headers();
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required");
+            let unmarshaller = crate::event_stream_serde::ChatOutputStreamUnmarshaller::new(protocol.clone());
+            let receiver = crate::event_receiver::EventReceiver::new(::aws_smithy_http::event_stream::Receiver::new(unmarshaller, body));
+            let mut output = crate::operation::chat::builders::ChatOutputBuilder::default().set_output_stream(::std::option::Option::Some(receiver));
+            // The body is gone, so the protocol reads only headers and status.
+            let mut deser = protocol
+                .deserialize_response(response, Chat::OUTPUT_SCHEMA, _cfg)
+                .map_err(crate::operation::chat::ChatError::unhandled)?;
+            output
+                .deserialize_members(&mut *deser)
+                .map_err(crate::operation::chat::ChatError::unhandled)?;
+            output._set_request_id(::aws_types::request_id::RequestId::request_id(_response_headers).map(str::to_string));
+            // Build via finalizeBuilder — applies error correction so @required
+            // non-event-stream members are populated with defaults. For RPC
+            // protocols with initial-response, the fluent builder re-populates
+            // those members from the first event frame via into_builder.
+            let output = output.build().map_err(crate::operation::chat::ChatError::unhandled)?;
+            ::std::result::Result::Ok(output)
+        })();
+
+        ::std::option::Option::Some(crate::protocol_serde::type_erase_result(result))
     }
 
     fn deserialize_nonstreaming_with_config(
@@ -234,12 +377,164 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for ChatRespo
         _cfg: &::aws_smithy_types::config_bag::ConfigBag,
     ) -> ::aws_smithy_runtime_api::client::interceptors::context::OutputOrError {
         // For streaming operations, we only hit this case if its an error
+        #[allow(unused_variables)]
         let body = response.body().bytes().expect("body loaded");
-        crate::protocol_serde::type_erase_result(crate::protocol_serde::shape_chat::de_chat_http_error(
-            response.status().as_u16(),
-            response.headers(),
-            body,
-            _cfg,
+        #[allow(unused_variables)]
+        let headers = response.headers();
+        #[allow(unused_variables)]
+        let status = response.status().as_u16();
+        let protocol = _cfg
+            .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+            .expect("a SharedClientProtocol is required");
+        #[allow(unused_mut)]
+        let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
+            ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(crate::operation::chat::ChatError::unhandled(e)),
+            )
+        })?;
+        generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
+        let generic = generic_builder.build();
+        let error_code = match generic.code() {
+            ::std::option::Option::Some(code) => code,
+            ::std::option::Option::None => {
+                return ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(crate::operation::chat::ChatError::unhandled(generic)),
+                ))
+            }
+        };
+        let _error_message = generic.message().map(|msg| msg.to_owned());
+        let err = match error_code {
+            "AccessDeniedException" => crate::operation::chat::ChatError::AccessDeniedException({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::AccessDeniedExceptionBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let tmp = tmp.meta(generic);
+                crate::serde_util::access_denied_exception_correct_errors(tmp).build().map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?
+            }),
+            "ConflictException" => crate::operation::chat::ChatError::ConflictException({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::ConflictExceptionBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let tmp = tmp.meta(generic);
+                crate::serde_util::conflict_exception_correct_errors(tmp).build().map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?
+            }),
+            "ExternalResourceException" => crate::operation::chat::ChatError::ExternalResourceException({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::ExternalResourceExceptionBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let tmp = tmp.meta(generic);
+                crate::serde_util::external_resource_exception_correct_errors(tmp).build().map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?
+            }),
+            "InternalServerException" => crate::operation::chat::ChatError::InternalServerException({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::InternalServerExceptionBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let tmp = tmp.meta(generic);
+                crate::serde_util::internal_server_exception_correct_errors(tmp).build().map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?
+            }),
+            "LicenseNotFoundException" => crate::operation::chat::ChatError::LicenseNotFoundException({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::LicenseNotFoundExceptionBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let tmp = tmp.meta(generic);
+                crate::serde_util::license_not_found_exception_correct_errors(tmp).build().map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?
+            }),
+            "ResourceNotFoundException" => crate::operation::chat::ChatError::ResourceNotFoundException({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::ResourceNotFoundExceptionBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let tmp = tmp.meta(generic);
+                crate::serde_util::resource_not_found_exception_correct_errors(tmp).build().map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?
+            }),
+            "ThrottlingException" => crate::operation::chat::ChatError::ThrottlingException({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::ThrottlingExceptionBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let tmp = tmp.meta(generic);
+                crate::serde_util::throttling_exception_correct_errors(tmp).build().map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?
+            }),
+            "ValidationException" => crate::operation::chat::ChatError::ValidationException({
+                let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let mut tmp = <crate::types::error::builders::ValidationExceptionBuilder>::default();
+                tmp.deserialize_members(&mut *deser).map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?;
+                let tmp = tmp.meta(generic);
+                crate::serde_util::validation_exception_correct_errors(tmp).build().map_err(|e| {
+                    ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                })?
+            }),
+            _ => {
+                // Registry-backed, operation-scoped reification of an error whose
+                // code this operation does not model directly: the operation's own
+                // error registry is consulted first, then the lookup widens to the
+                // service-wide error registry. On a hit, the reified error is attached
+                // as the source of the returned unhandled error while its metadata
+                // (code, message, request id) is preserved; on a miss the generic
+                // error is returned unchanged.
+                match protocol.deserialize_error_response(response, _cfg).ok().and_then(|mut deser| {
+                    ::aws_smithy_schema::registry::reify_error(
+                        crate::operation::chat::error_registry::REGISTRY.or(&crate::error_type_registry::REGISTRY),
+                        error_code,
+                        &mut *deser,
+                    )
+                }) {
+                    ::std::option::Option::Some(source) => {
+                        <crate::operation::chat::ChatError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(
+                            source,
+                            ::std::option::Option::Some(generic),
+                        )
+                    }
+                    ::std::option::Option::None => crate::operation::chat::ChatError::generic(generic),
+                }
+            }
+        };
+        ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+            ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(err),
         ))
     }
 }
@@ -253,84 +548,28 @@ impl ::aws_smithy_runtime_api::client::ser_de::SerializeRequest for ChatRequestS
         _cfg: &mut ::aws_smithy_types::config_bag::ConfigBag,
     ) -> ::std::result::Result<::aws_smithy_runtime_api::client::orchestrator::HttpRequest, ::aws_smithy_runtime_api::box_error::BoxError> {
         let input = input.downcast::<crate::operation::chat::ChatInput>().expect("correct type");
-        let _header_serialization_settings = _cfg
-            .load::<crate::serialization_settings::HeaderSerializationSettings>()
-            .cloned()
-            .unwrap_or_default();
-        let mut request_builder = {
-            #[allow(clippy::uninlined_format_args)]
-            fn uri_base(
-                _input: &crate::operation::chat::ChatInput,
-                output: &mut ::std::string::String,
-            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {
-                use ::std::fmt::Write as _;
-                let input_1 = &_input.application_id;
-                let input_1 = input_1
-                    .as_ref()
-                    .ok_or_else(|| ::aws_smithy_types::error::operation::BuildError::missing_field("application_id", "cannot be empty or unset"))?;
-                let application_id = ::aws_smithy_http::label::fmt_string(input_1, ::aws_smithy_http::label::EncodingStrategy::Default);
-                if application_id.is_empty() {
-                    return ::std::result::Result::Err(::aws_smithy_types::error::operation::BuildError::missing_field(
-                        "application_id",
-                        "cannot be empty or unset",
-                    ));
-                }
-                ::std::write!(output, "/applications/{applicationId}/conversations", applicationId = application_id)
-                    .expect("formatting should succeed");
-                ::std::result::Result::Ok(())
-            }
-            fn uri_query(
-                _input: &crate::operation::chat::ChatInput,
-                mut output: &mut ::std::string::String,
-            ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::BuildError> {
-                let mut query = ::aws_smithy_http::query::Writer::new(output);
-                if let ::std::option::Option::Some(inner_2) = &_input.user_id {
-                    {
-                        query.push_kv("userId", &::aws_smithy_http::query::fmt_string(inner_2));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_3) = &_input.user_groups {
-                    {
-                        for inner_4 in inner_3 {
-                            query.push_kv("userGroups", &::aws_smithy_http::query::fmt_string(inner_4));
-                        }
-                    }
-                }
-                if let ::std::option::Option::Some(inner_5) = &_input.conversation_id {
-                    {
-                        query.push_kv("conversationId", &::aws_smithy_http::query::fmt_string(inner_5));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_6) = &_input.parent_message_id {
-                    {
-                        query.push_kv("parentMessageId", &::aws_smithy_http::query::fmt_string(inner_6));
-                    }
-                }
-                if let ::std::option::Option::Some(inner_7) = &_input.client_token {
-                    {
-                        query.push_kv("clientToken", &::aws_smithy_http::query::fmt_string(inner_7));
-                    }
-                }
-                ::std::result::Result::Ok(())
-            }
-            #[allow(clippy::unnecessary_wraps)]
-            fn update_http_builder(
-                input: &crate::operation::chat::ChatInput,
-                builder: ::http_1x::request::Builder,
-            ) -> ::std::result::Result<::http_1x::request::Builder, ::aws_smithy_types::error::operation::BuildError> {
-                let mut uri = ::std::string::String::new();
-                uri_base(input, &mut uri)?;
-                uri_query(input, &mut uri)?;
-                ::std::result::Result::Ok(builder.method("POST").uri(uri))
-            }
-            let mut builder = update_http_builder(&input, ::http_1x::request::Builder::new())?;
-            builder =
-                _header_serialization_settings.set_default_header(builder, ::http_1x::header::CONTENT_TYPE, "application/vnd.amazon.eventstream");
-            builder
-        };
-        let body = ::aws_smithy_types::body::SdkBody::from({
-            let error_marshaller = crate::event_stream_serde::ChatInputStreamErrorMarshaller::new();
-            let marshaller = crate::event_stream_serde::ChatInputStreamMarshaller::new();
+        let _required_check = input
+            .application_id
+            .as_ref()
+            .ok_or_else(|| ::aws_smithy_types::error::operation::BuildError::missing_field("application_id", "cannot be empty or unset"))?;
+        if _required_check.is_empty() {
+            return ::std::result::Result::Err(
+                ::aws_smithy_types::error::operation::BuildError::missing_field("application_id", "cannot be empty or unset").into(),
+            );
+        }
+        let protocol = _cfg
+            .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+            .expect("a SharedClientProtocol is required");
+        let mut request = protocol
+            .serialize_request(&input, Chat::INPUT_SCHEMA, "", _cfg)
+            .map_err(::aws_smithy_runtime_api::box_error::BoxError::from)?;
+        *request.body_mut() = {
+            let protocol = _cfg
+                .load::<::aws_smithy_schema::protocol::SharedClientProtocol>()
+                .expect("a SharedClientProtocol is required")
+                .clone();
+            let error_marshaller = crate::event_stream_serde::ChatInputStreamErrorMarshaller::new(protocol.clone());
+            let marshaller = crate::event_stream_serde::ChatInputStreamMarshaller::new(protocol.clone());
 
             let (signer, signer_sender) = ::aws_smithy_eventstream::frame::DeferredSigner::new();
             _cfg.interceptor_state().store_put(signer_sender);
@@ -339,12 +578,19 @@ impl ::aws_smithy_runtime_api::client::ser_de::SerializeRequest for ChatRequestS
                 error_marshaller,
                 signer,
             )))
-        });
-        if let Some(content_length) = body.content_length() {
-            let content_length = content_length.to_string();
-            request_builder = _header_serialization_settings.set_default_header(request_builder, ::http_1x::header::CONTENT_LENGTH, &content_length);
+        };
+        // The protocol may have set Content-Length based on the initial empty body.
+        // Remove it since the event stream body has unknown length.
+        request.headers_mut().remove("Content-Length");
+        request.headers_mut().insert("Content-Type", "application/vnd.amazon.eventstream");
+        let accept = request
+            .headers()
+            .get("accept")
+            .map(|accept| format!("application/vnd.amazon.eventstream, {}", accept));
+        if let ::std::option::Option::Some(accept) = accept {
+            request.headers_mut().insert("accept", accept);
         }
-        ::std::result::Result::Ok(request_builder.body(body).expect("valid request").try_into().unwrap())
+        return ::std::result::Result::Ok(request);
     }
 }
 #[derive(Debug)]

@@ -91,6 +91,7 @@ impl AssociatePrincipalWithPortfolioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_principal_with_portfolio::AssociatePrincipalWithPortfolio::orchestrate(&runtime_plugins, input).await
     }
 

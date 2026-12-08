@@ -86,6 +86,7 @@ impl GetDictionaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dictionary::GetDictionary::orchestrate(&runtime_plugins, input).await
     }
 

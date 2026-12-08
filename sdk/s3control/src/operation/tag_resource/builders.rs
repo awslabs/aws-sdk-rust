@@ -123,6 +123,7 @@ impl TagResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_resource::TagResource::orchestrate(&runtime_plugins, input).await
     }
 

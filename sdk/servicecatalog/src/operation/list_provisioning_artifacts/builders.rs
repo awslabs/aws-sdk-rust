@@ -86,6 +86,7 @@ impl ListProvisioningArtifactsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_provisioning_artifacts::ListProvisioningArtifacts::orchestrate(&runtime_plugins, input).await
     }
 

@@ -100,6 +100,7 @@ impl DeleteIPSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ip_set::DeleteIPSet::orchestrate(&runtime_plugins, input).await
     }
 

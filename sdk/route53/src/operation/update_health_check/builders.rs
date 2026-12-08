@@ -87,6 +87,7 @@ impl UpdateHealthCheckFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_health_check::UpdateHealthCheck::orchestrate(&runtime_plugins, input).await
     }
 

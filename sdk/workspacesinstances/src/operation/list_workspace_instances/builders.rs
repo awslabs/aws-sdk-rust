@@ -86,6 +86,7 @@ impl ListWorkspaceInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workspace_instances::ListWorkspaceInstances::orchestrate(&runtime_plugins, input).await
     }
 

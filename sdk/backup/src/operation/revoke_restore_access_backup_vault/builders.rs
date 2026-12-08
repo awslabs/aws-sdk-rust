@@ -86,6 +86,7 @@ impl RevokeRestoreAccessBackupVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_restore_access_backup_vault::RevokeRestoreAccessBackupVault::orchestrate(&runtime_plugins, input).await
     }
 

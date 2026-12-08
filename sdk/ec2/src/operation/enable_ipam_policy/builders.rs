@@ -88,6 +88,7 @@ impl EnableIpamPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_ipam_policy::EnableIpamPolicy::orchestrate(&runtime_plugins, input).await
     }
 

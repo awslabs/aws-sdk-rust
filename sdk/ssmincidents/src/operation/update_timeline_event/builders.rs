@@ -86,6 +86,7 @@ impl UpdateTimelineEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_timeline_event::UpdateTimelineEvent::orchestrate(&runtime_plugins, input).await
     }
 

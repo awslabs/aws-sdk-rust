@@ -88,6 +88,7 @@ impl CreateVirtualRouterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_virtual_router::CreateVirtualRouter::orchestrate(&runtime_plugins, input).await
     }
 

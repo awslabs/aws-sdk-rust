@@ -86,6 +86,7 @@ impl GetEffectiveHoursOfOperationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_effective_hours_of_operations::GetEffectiveHoursOfOperations::orchestrate(&runtime_plugins, input).await
     }
 

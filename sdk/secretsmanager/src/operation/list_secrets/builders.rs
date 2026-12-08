@@ -92,6 +92,7 @@ impl ListSecretsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_secrets::ListSecrets::orchestrate(&runtime_plugins, input).await
     }
 

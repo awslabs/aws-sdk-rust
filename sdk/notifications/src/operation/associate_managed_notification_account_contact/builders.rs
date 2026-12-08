@@ -89,6 +89,7 @@ impl AssociateManagedNotificationAccountContactFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::associate_managed_notification_account_contact::AssociateManagedNotificationAccountContact::orchestrate(
             &runtime_plugins,
             input,

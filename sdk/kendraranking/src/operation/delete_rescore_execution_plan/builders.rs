@@ -86,6 +86,7 @@ impl DeleteRescoreExecutionPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_rescore_execution_plan::DeleteRescoreExecutionPlan::orchestrate(&runtime_plugins, input).await
     }
 

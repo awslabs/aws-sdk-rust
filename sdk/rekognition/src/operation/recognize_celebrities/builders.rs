@@ -92,6 +92,7 @@ impl RecognizeCelebritiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::recognize_celebrities::RecognizeCelebrities::orchestrate(&runtime_plugins, input).await
     }
 

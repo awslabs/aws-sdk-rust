@@ -86,6 +86,7 @@ impl UpdateQueueEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_queue_environment::UpdateQueueEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

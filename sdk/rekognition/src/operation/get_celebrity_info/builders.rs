@@ -88,6 +88,7 @@ impl GetCelebrityInfoFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_celebrity_info::GetCelebrityInfo::orchestrate(&runtime_plugins, input).await
     }
 

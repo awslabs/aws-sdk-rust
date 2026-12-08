@@ -351,7 +351,7 @@ mod get_bucket_location_test {
             .load::<::aws_smithy_runtime_api::client::ser_de::SharedResponseDeserializer>()
             .expect("the config must have a deserializer");
 
-        // Build a config bag with the protocol for schema-based deserialization
+        // Build a config bag with the settings required for schema-based deserialization
         #[allow(unused_mut)]
         let mut test_cfg = ::aws_smithy_types::config_bag::ConfigBag::base();
 

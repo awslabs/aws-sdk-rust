@@ -86,6 +86,7 @@ impl StopTopicReassignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_topic_reassignment::StopTopicReassignment::orchestrate(&runtime_plugins, input).await
     }
 

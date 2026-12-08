@@ -87,6 +87,7 @@ impl StopThirdPartyTelemetryEnrichmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_third_party_telemetry_enrichment::StopThirdPartyTelemetryEnrichment::orchestrate(&runtime_plugins, input).await
     }
 

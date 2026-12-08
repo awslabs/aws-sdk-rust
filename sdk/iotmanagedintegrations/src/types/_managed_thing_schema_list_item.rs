@@ -2,7 +2,7 @@
 
 /// <p>Structure representing one schema item associated with a managed thing.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ManagedThingSchemaListItem {
     /// <p>The id of the endpoint for a managed thing.</p>
     pub endpoint_id: ::std::option::Option<::std::string::String>,
@@ -10,6 +10,7 @@ pub struct ManagedThingSchemaListItem {
     pub capability_id: ::std::option::Option<::std::string::String>,
     /// <p>The validation schema for one schema item associated with a managed thing.</p>
     pub schema: ::std::option::Option<::aws_smithy_types::Document>,
+    schema_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ManagedThingSchemaListItem {
     /// <p>The id of the endpoint for a managed thing.</p>
@@ -25,6 +26,31 @@ impl ManagedThingSchemaListItem {
         self.schema.as_ref()
     }
 }
+impl ::std::fmt::Debug for ManagedThingSchemaListItem {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ManagedThingSchemaListItem");
+        formatter.field("endpoint_id", &self.endpoint_id);
+        formatter.field("capability_id", &self.capability_id);
+        formatter.field("schema", &self.schema);
+        formatter.finish()
+    }
+}
+impl ManagedThingSchemaListItem {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `schema`, unless `schema` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `schema` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `schema` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `schema`.
+    pub fn schema_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.schema_v2.0.as_ref(), self.schema.as_ref())
+    }
+}
 impl ManagedThingSchemaListItem {
     /// Creates a new builder-style object to manufacture [`ManagedThingSchemaListItem`](crate::types::ManagedThingSchemaListItem).
     pub fn builder() -> crate::types::builders::ManagedThingSchemaListItemBuilder {
@@ -33,12 +59,13 @@ impl ManagedThingSchemaListItem {
 }
 
 /// A builder for [`ManagedThingSchemaListItem`](crate::types::ManagedThingSchemaListItem).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ManagedThingSchemaListItemBuilder {
     pub(crate) endpoint_id: ::std::option::Option<::std::string::String>,
     pub(crate) capability_id: ::std::option::Option<::std::string::String>,
     pub(crate) schema: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) schema_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ManagedThingSchemaListItemBuilder {
     /// <p>The id of the endpoint for a managed thing.</p>
@@ -83,12 +110,43 @@ impl ManagedThingSchemaListItemBuilder {
     pub fn get_schema(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.schema
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `schema`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `schema` or [`set_schema`](Self::set_schema).
+    /// When it is set, the built value's `schema` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn schema_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.schema_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `schema`.
+    ///
+    /// Clearing it with `None` lets a value set with `schema` or [`set_schema`](Self::set_schema) take effect again.
+    pub fn set_schema_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.schema_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `schema`, if one was set.
+    pub fn get_schema_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.schema_v2
+    }
     /// Consumes the builder and constructs a [`ManagedThingSchemaListItem`](crate::types::ManagedThingSchemaListItem).
     pub fn build(self) -> crate::types::ManagedThingSchemaListItem {
         crate::types::ManagedThingSchemaListItem {
             endpoint_id: self.endpoint_id,
             capability_id: self.capability_id,
-            schema: self.schema,
+            schema: crate::document_v2_slot::public_value(self.schema_v2.as_ref(), self.schema),
+            schema_v2: crate::document_v2_slot::DocumentV2Slot(self.schema_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ManagedThingSchemaListItemBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ManagedThingSchemaListItemBuilder");
+        formatter.field("endpoint_id", &self.endpoint_id);
+        formatter.field("capability_id", &self.capability_id);
+        formatter.field("schema", &self.schema);
+        formatter.finish()
     }
 }

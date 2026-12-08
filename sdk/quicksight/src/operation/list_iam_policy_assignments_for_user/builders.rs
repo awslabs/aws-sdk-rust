@@ -86,6 +86,7 @@ impl ListIAMPolicyAssignmentsForUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_iam_policy_assignments_for_user::ListIAMPolicyAssignmentsForUser::orchestrate(&runtime_plugins, input).await
     }
 

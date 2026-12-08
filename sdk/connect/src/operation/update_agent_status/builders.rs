@@ -86,6 +86,7 @@ impl UpdateAgentStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_status::UpdateAgentStatus::orchestrate(&runtime_plugins, input).await
     }
 

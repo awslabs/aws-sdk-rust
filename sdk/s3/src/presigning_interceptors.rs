@@ -6,7 +6,8 @@
 
 #![allow(dead_code)]
 
-use crate::presigning::{PresigningConfig, PresigningMarker};
+use crate::presigning::PresigningConfig;
+use crate::presigning_marker::PresigningMarker;
 use crate::serialization_settings::HeaderSerializationSettings;
 use aws_runtime::auth::{HttpSignatureType, SigV4OperationSigningConfig};
 use aws_runtime::invocation_id::InvocationIdInterceptor;

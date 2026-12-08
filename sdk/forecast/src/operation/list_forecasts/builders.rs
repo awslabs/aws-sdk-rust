@@ -86,6 +86,7 @@ impl ListForecastsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_forecasts::ListForecasts::orchestrate(&runtime_plugins, input).await
     }
 

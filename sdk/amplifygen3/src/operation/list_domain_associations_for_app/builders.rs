@@ -86,6 +86,7 @@ impl ListDomainAssociationsForAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_domain_associations_for_app::ListDomainAssociationsForApp::orchestrate(&runtime_plugins, input).await
     }
 

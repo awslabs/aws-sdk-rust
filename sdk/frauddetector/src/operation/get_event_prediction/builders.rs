@@ -86,6 +86,7 @@ impl GetEventPredictionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_event_prediction::GetEventPrediction::orchestrate(&runtime_plugins, input).await
     }
 

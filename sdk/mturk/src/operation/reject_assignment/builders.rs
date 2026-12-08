@@ -88,6 +88,7 @@ impl RejectAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_assignment::RejectAssignment::orchestrate(&runtime_plugins, input).await
     }
 

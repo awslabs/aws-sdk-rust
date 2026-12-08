@@ -86,6 +86,7 @@ impl UpdateAutoManagementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_auto_management::UpdateAutoManagement::orchestrate(&runtime_plugins, input).await
     }
 

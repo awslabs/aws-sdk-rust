@@ -86,6 +86,7 @@ impl ModifyVerifiedAccessGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_verified_access_group::ModifyVerifiedAccessGroup::orchestrate(&runtime_plugins, input).await
     }
 

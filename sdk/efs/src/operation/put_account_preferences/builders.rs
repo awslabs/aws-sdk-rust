@@ -88,6 +88,7 @@ impl PutAccountPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_account_preferences::PutAccountPreferences::orchestrate(&runtime_plugins, input).await
     }
 

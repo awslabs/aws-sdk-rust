@@ -87,6 +87,7 @@ impl ListLanguageModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_language_models::ListLanguageModels::orchestrate(&runtime_plugins, input).await
     }
 

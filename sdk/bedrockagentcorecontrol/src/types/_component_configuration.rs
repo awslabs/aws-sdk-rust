@@ -6,6 +6,7 @@
 pub struct ComponentConfiguration {
     /// <p>The configuration values as a flexible JSON document.</p>
     pub configuration: ::aws_smithy_types::Document,
+    configuration_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ComponentConfiguration {
     /// <p>The configuration values as a flexible JSON document.</p>
@@ -21,6 +22,22 @@ impl ::std::fmt::Debug for ComponentConfiguration {
     }
 }
 impl ComponentConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`, unless `configuration` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `configuration` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `configuration` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `configuration`.
+    pub fn configuration_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.configuration_v2.0.as_ref(), ::std::option::Option::Some(&self.configuration))
+    }
+}
+impl ComponentConfiguration {
     /// Creates a new builder-style object to manufacture [`ComponentConfiguration`](crate::types::ComponentConfiguration).
     pub fn builder() -> crate::types::builders::ComponentConfigurationBuilder {
         crate::types::builders::ComponentConfigurationBuilder::default()
@@ -32,6 +49,7 @@ impl ComponentConfiguration {
 #[non_exhaustive]
 pub struct ComponentConfigurationBuilder {
     pub(crate) configuration: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) configuration_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ComponentConfigurationBuilder {
     /// <p>The configuration values as a flexible JSON document.</p>
@@ -49,17 +67,41 @@ impl ComponentConfigurationBuilder {
     pub fn get_configuration(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.configuration
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `configuration` or [`set_configuration`](Self::set_configuration).
+    /// When it is set, the built value's `configuration` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn configuration_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.configuration_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`.
+    ///
+    /// Clearing it with `None` lets a value set with `configuration` or [`set_configuration`](Self::set_configuration) take effect again.
+    pub fn set_configuration_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.configuration_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`, if one was set.
+    pub fn get_configuration_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.configuration_v2
+    }
     /// Consumes the builder and constructs a [`ComponentConfiguration`](crate::types::ComponentConfiguration).
     /// This method will fail if any of the following fields are not set:
     /// - [`configuration`](crate::types::builders::ComponentConfigurationBuilder::configuration)
     pub fn build(self) -> ::std::result::Result<crate::types::ComponentConfiguration, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::types::ComponentConfiguration {
-            configuration: self.configuration.ok_or_else(|| {
+            configuration: crate::document_v2_slot::public_value(self.configuration_v2.as_ref(), self.configuration).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "configuration",
                     "configuration was not specified but it is required when building ComponentConfiguration",
                 )
             })?,
+            configuration_v2: crate::document_v2_slot::DocumentV2Slot(self.configuration_v2),
         })
     }
 }

@@ -86,6 +86,7 @@ impl GetOpsSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ops_summary::GetOpsSummary::orchestrate(&runtime_plugins, input).await
     }
 

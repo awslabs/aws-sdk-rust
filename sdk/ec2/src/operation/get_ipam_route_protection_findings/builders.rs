@@ -86,6 +86,7 @@ impl GetIpamRouteProtectionFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ipam_route_protection_findings::GetIpamRouteProtectionFindings::orchestrate(&runtime_plugins, input).await
     }
 

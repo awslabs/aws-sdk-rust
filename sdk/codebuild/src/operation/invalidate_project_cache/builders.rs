@@ -86,6 +86,7 @@ impl InvalidateProjectCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invalidate_project_cache::InvalidateProjectCache::orchestrate(&runtime_plugins, input).await
     }
 

@@ -103,6 +103,7 @@ impl GetComputeAuthTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_compute_auth_token::GetComputeAuthToken::orchestrate(&runtime_plugins, input).await
     }
 

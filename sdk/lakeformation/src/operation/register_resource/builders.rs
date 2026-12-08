@@ -91,6 +91,7 @@ impl RegisterResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_resource::RegisterResource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetLifecyclePoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lifecycle_policies::GetLifecyclePolicies::orchestrate(&runtime_plugins, input).await
     }
 

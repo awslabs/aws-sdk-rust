@@ -86,6 +86,7 @@ impl GetLensReviewReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lens_review_report::GetLensReviewReport::orchestrate(&runtime_plugins, input).await
     }
 

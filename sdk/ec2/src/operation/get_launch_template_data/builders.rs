@@ -87,6 +87,7 @@ impl GetLaunchTemplateDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_launch_template_data::GetLaunchTemplateData::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteAnomalyMonitorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_anomaly_monitor::DeleteAnomalyMonitor::orchestrate(&runtime_plugins, input).await
     }
 

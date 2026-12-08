@@ -86,6 +86,7 @@ impl GetDiskSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_disk_snapshot::GetDiskSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteWirelessGatewayTaskDefinitionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_wireless_gateway_task_definition::DeleteWirelessGatewayTaskDefinition::orchestrate(&runtime_plugins, input).await
     }
 

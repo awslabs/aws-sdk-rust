@@ -113,6 +113,7 @@ impl GetMetricDataV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_metric_data_v2::GetMetricDataV2::orchestrate(&runtime_plugins, input).await
     }
 

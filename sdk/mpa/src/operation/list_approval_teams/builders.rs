@@ -86,6 +86,7 @@ impl ListApprovalTeamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_approval_teams::ListApprovalTeams::orchestrate(&runtime_plugins, input).await
     }
 

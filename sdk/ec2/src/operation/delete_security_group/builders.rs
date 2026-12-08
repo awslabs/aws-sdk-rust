@@ -87,6 +87,7 @@ impl DeleteSecurityGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_security_group::DeleteSecurityGroup::orchestrate(&runtime_plugins, input).await
     }
 

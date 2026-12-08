@@ -86,6 +86,7 @@ impl GetDataRetrievalPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_retrieval_policy::GetDataRetrievalPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetWorkloadAccessTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workload_access_token::GetWorkloadAccessToken::orchestrate(&runtime_plugins, input).await
     }
 

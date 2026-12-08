@@ -86,6 +86,7 @@ impl GetApprovalTeamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_approval_team::GetApprovalTeam::orchestrate(&runtime_plugins, input).await
     }
 

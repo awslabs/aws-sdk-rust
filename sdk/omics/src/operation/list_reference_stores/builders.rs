@@ -87,6 +87,7 @@ impl ListReferenceStoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_reference_stores::ListReferenceStores::orchestrate(&runtime_plugins, input).await
     }
 

@@ -248,7 +248,11 @@ mod test {
     fn non_ascii_responses() {
         let response = http_1x::Response::builder()
             .status(200)
-            .header("k", "😹")
+            // `from_bytes`, because `http` 1.6.0's string conversions reject non-ASCII.
+            .header(
+                "k",
+                http_1x::HeaderValue::from_bytes("😹".as_bytes()).unwrap(),
+            )
             .body(SdkBody::empty())
             .unwrap();
         let response: Response = response

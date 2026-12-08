@@ -87,6 +87,7 @@ impl SetV2LoggingLevelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_v2_logging_level::SetV2LoggingLevel::orchestrate(&runtime_plugins, input).await
     }
 

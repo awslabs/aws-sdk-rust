@@ -86,6 +86,7 @@ impl UpdateRuntimeVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_runtime_version::UpdateRuntimeVersion::orchestrate(&runtime_plugins, input).await
     }
 

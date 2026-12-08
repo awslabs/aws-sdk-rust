@@ -92,6 +92,7 @@ impl GetChangeTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_change_token::GetChangeToken::orchestrate(&runtime_plugins, input).await
     }
 

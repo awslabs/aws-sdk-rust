@@ -86,6 +86,7 @@ impl ListAccountPoolsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_account_pools::ListAccountPools::orchestrate(&runtime_plugins, input).await
     }
 

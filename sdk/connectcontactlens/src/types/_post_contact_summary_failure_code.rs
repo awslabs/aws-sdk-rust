@@ -12,6 +12,7 @@
 /// ```text
 /// # let postcontactsummaryfailurecode = unimplemented!();
 /// match postcontactsummaryfailurecode {
+///     PostContactSummaryFailureCode::CrisOnlyFeature => { /* ... */ },
 ///     PostContactSummaryFailureCode::FailedSafetyGuidelines => { /* ... */ },
 ///     PostContactSummaryFailureCode::InsufficientConversationContent => { /* ... */ },
 ///     PostContactSummaryFailureCode::InternalError => { /* ... */ },
@@ -46,6 +47,8 @@
 )]
 pub enum PostContactSummaryFailureCode {
     #[allow(missing_docs)] // documentation missing in model
+    CrisOnlyFeature,
+    #[allow(missing_docs)] // documentation missing in model
     FailedSafetyGuidelines,
     #[allow(missing_docs)] // documentation missing in model
     InsufficientConversationContent,
@@ -62,6 +65,7 @@ pub enum PostContactSummaryFailureCode {
 impl ::std::convert::From<&str> for PostContactSummaryFailureCode {
     fn from(s: &str) -> Self {
         match s {
+            "CRIS_ONLY_FEATURE" => PostContactSummaryFailureCode::CrisOnlyFeature,
             "FAILED_SAFETY_GUIDELINES" => PostContactSummaryFailureCode::FailedSafetyGuidelines,
             "INSUFFICIENT_CONVERSATION_CONTENT" => PostContactSummaryFailureCode::InsufficientConversationContent,
             "INTERNAL_ERROR" => PostContactSummaryFailureCode::InternalError,
@@ -82,6 +86,7 @@ impl PostContactSummaryFailureCode {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            PostContactSummaryFailureCode::CrisOnlyFeature => "CRIS_ONLY_FEATURE",
             PostContactSummaryFailureCode::FailedSafetyGuidelines => "FAILED_SAFETY_GUIDELINES",
             PostContactSummaryFailureCode::InsufficientConversationContent => "INSUFFICIENT_CONVERSATION_CONTENT",
             PostContactSummaryFailureCode::InternalError => "INTERNAL_ERROR",
@@ -93,6 +98,7 @@ impl PostContactSummaryFailureCode {
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
         &[
+            "CRIS_ONLY_FEATURE",
             "FAILED_SAFETY_GUIDELINES",
             "INSUFFICIENT_CONVERSATION_CONTENT",
             "INTERNAL_ERROR",
@@ -121,6 +127,7 @@ impl PostContactSummaryFailureCode {
 impl ::std::fmt::Display for PostContactSummaryFailureCode {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            PostContactSummaryFailureCode::CrisOnlyFeature => write!(f, "CRIS_ONLY_FEATURE"),
             PostContactSummaryFailureCode::FailedSafetyGuidelines => write!(f, "FAILED_SAFETY_GUIDELINES"),
             PostContactSummaryFailureCode::InsufficientConversationContent => write!(f, "INSUFFICIENT_CONVERSATION_CONTENT"),
             PostContactSummaryFailureCode::InternalError => write!(f, "INTERNAL_ERROR"),

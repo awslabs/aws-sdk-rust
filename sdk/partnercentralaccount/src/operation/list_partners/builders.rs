@@ -86,6 +86,7 @@ impl ListPartnersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_partners::ListPartners::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetThingConnectivityDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_thing_connectivity_data::GetThingConnectivityData::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateExtractionDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_extraction_definition::CreateExtractionDefinition::orchestrate(&runtime_plugins, input).await
     }
 

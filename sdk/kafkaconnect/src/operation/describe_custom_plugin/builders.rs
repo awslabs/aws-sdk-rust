@@ -86,6 +86,7 @@ impl DescribeCustomPluginFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_custom_plugin::DescribeCustomPlugin::orchestrate(&runtime_plugins, input).await
     }
 

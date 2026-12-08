@@ -86,6 +86,7 @@ impl SendHeartbeatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_heartbeat::SendHeartbeat::orchestrate(&runtime_plugins, input).await
     }
 

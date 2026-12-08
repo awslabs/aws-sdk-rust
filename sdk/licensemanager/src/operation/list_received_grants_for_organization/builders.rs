@@ -86,6 +86,7 @@ impl ListReceivedGrantsForOrganizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_received_grants_for_organization::ListReceivedGrantsForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

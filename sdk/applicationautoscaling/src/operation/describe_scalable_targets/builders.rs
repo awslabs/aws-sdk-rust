@@ -87,6 +87,7 @@ impl DescribeScalableTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_scalable_targets::DescribeScalableTargets::orchestrate(&runtime_plugins, input).await
     }
 

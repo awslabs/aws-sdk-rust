@@ -86,6 +86,7 @@ impl ListGlossariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_glossaries::ListGlossaries::orchestrate(&runtime_plugins, input).await
     }
 

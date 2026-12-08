@@ -86,6 +86,7 @@ impl DeletePublicIpv4PoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_public_ipv4_pool::DeletePublicIpv4Pool::orchestrate(&runtime_plugins, input).await
     }
 

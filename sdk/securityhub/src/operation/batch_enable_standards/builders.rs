@@ -87,6 +87,7 @@ impl BatchEnableStandardsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_enable_standards::BatchEnableStandards::orchestrate(&runtime_plugins, input).await
     }
 

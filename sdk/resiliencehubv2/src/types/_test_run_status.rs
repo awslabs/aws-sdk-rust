@@ -14,6 +14,7 @@
 /// match testrunstatus {
 ///     TestRunStatus::Error => { /* ... */ },
 ///     TestRunStatus::Failed => { /* ... */ },
+///     TestRunStatus::FailedToComplete => { /* ... */ },
 ///     TestRunStatus::Initializing => { /* ... */ },
 ///     TestRunStatus::Passed => { /* ... */ },
 ///     TestRunStatus::Running => { /* ... */ },
@@ -52,6 +53,8 @@ pub enum TestRunStatus {
     #[allow(missing_docs)] // documentation missing in model
     Failed,
     #[allow(missing_docs)] // documentation missing in model
+    FailedToComplete,
+    #[allow(missing_docs)] // documentation missing in model
     Initializing,
     #[allow(missing_docs)] // documentation missing in model
     Passed,
@@ -70,6 +73,7 @@ impl ::std::convert::From<&str> for TestRunStatus {
         match s {
             "ERROR" => TestRunStatus::Error,
             "FAILED" => TestRunStatus::Failed,
+            "FAILED_TO_COMPLETE" => TestRunStatus::FailedToComplete,
             "INITIALIZING" => TestRunStatus::Initializing,
             "PASSED" => TestRunStatus::Passed,
             "RUNNING" => TestRunStatus::Running,
@@ -92,6 +96,7 @@ impl TestRunStatus {
         match self {
             TestRunStatus::Error => "ERROR",
             TestRunStatus::Failed => "FAILED",
+            TestRunStatus::FailedToComplete => "FAILED_TO_COMPLETE",
             TestRunStatus::Initializing => "INITIALIZING",
             TestRunStatus::Passed => "PASSED",
             TestRunStatus::Running => "RUNNING",
@@ -102,7 +107,16 @@ impl TestRunStatus {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["ERROR", "FAILED", "INITIALIZING", "PASSED", "RUNNING", "STOPPED", "STOPPING"]
+        &[
+            "ERROR",
+            "FAILED",
+            "FAILED_TO_COMPLETE",
+            "INITIALIZING",
+            "PASSED",
+            "RUNNING",
+            "STOPPED",
+            "STOPPING",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for TestRunStatus {
@@ -127,6 +141,7 @@ impl ::std::fmt::Display for TestRunStatus {
         match self {
             TestRunStatus::Error => write!(f, "ERROR"),
             TestRunStatus::Failed => write!(f, "FAILED"),
+            TestRunStatus::FailedToComplete => write!(f, "FAILED_TO_COMPLETE"),
             TestRunStatus::Initializing => write!(f, "INITIALIZING"),
             TestRunStatus::Passed => write!(f, "PASSED"),
             TestRunStatus::Running => write!(f, "RUNNING"),

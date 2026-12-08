@@ -86,6 +86,7 @@ impl UpdateParameterGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_parameter_group::UpdateParameterGroup::orchestrate(&runtime_plugins, input).await
     }
 

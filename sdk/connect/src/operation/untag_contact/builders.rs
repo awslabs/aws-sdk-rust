@@ -86,6 +86,7 @@ impl UntagContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::untag_contact::UntagContact::orchestrate(&runtime_plugins, input).await
     }
 

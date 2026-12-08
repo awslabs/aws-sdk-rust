@@ -86,6 +86,7 @@ impl ListVpcEndpointsForDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_vpc_endpoints_for_domain::ListVpcEndpointsForDomain::orchestrate(&runtime_plugins, input).await
     }
 

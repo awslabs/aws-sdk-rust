@@ -86,6 +86,7 @@ impl GetConfiguredTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_configured_table::GetConfiguredTable::orchestrate(&runtime_plugins, input).await
     }
 

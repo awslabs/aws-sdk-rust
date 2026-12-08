@@ -87,6 +87,7 @@ impl GetDepotUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_depot_url::GetDepotUrl::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopHumanLoopFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_human_loop::StopHumanLoop::orchestrate(&runtime_plugins, input).await
     }
 

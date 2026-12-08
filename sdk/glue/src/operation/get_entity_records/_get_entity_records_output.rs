@@ -7,6 +7,7 @@ pub struct GetEntityRecordsOutput {
     pub records: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>>,
     /// <p>A continuation token, present if the current segment is not the last.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
+    records_v2: crate::document_v2_slot::DocumentV2Slot<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
     _request_id: Option<String>,
 }
 impl GetEntityRecordsOutput {
@@ -30,6 +31,22 @@ impl ::std::fmt::Debug for GetEntityRecordsOutput {
         formatter.finish()
     }
 }
+impl GetEntityRecordsOutput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `records`, unless `records` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `records` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `records` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `records`.
+    pub fn records_v2(&self) -> ::std::option::Option<&[::aws_smithy_types::DocumentV2]> {
+        crate::document_v2_slot::current_companion(self.records_v2.0.as_ref(), self.records.as_ref()).map(::std::ops::Deref::deref)
+    }
+}
 impl ::aws_types::request_id::RequestId for GetEntityRecordsOutput {
     fn request_id(&self) -> Option<&str> {
         self._request_id.as_deref()
@@ -48,6 +65,7 @@ impl GetEntityRecordsOutput {
 pub struct GetEntityRecordsOutputBuilder {
     pub(crate) records: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
+    pub(crate) records_v2: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
     _request_id: Option<String>,
 }
 impl GetEntityRecordsOutputBuilder {
@@ -85,6 +103,32 @@ impl GetEntityRecordsOutputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
+    /// Appends an item to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `records`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_records_v2`](Self::set_records_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `records` or [`set_records`](Self::set_records).
+    /// When it is set, the built value's `records` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn records_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut v = self.records_v2.unwrap_or_default();
+        v.push(input);
+        self.records_v2 = ::std::option::Option::Some(v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `records`.
+    ///
+    /// Clearing it with `None` lets a value set with `records` or [`set_records`](Self::set_records) take effect again.
+    pub fn set_records_v2(mut self, input: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>) -> Self {
+        self.records_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `records`, if one was set.
+    pub fn get_records_v2(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>> {
+        &self.records_v2
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -97,8 +141,9 @@ impl GetEntityRecordsOutputBuilder {
     /// Consumes the builder and constructs a [`GetEntityRecordsOutput`](crate::operation::get_entity_records::GetEntityRecordsOutput).
     pub fn build(self) -> crate::operation::get_entity_records::GetEntityRecordsOutput {
         crate::operation::get_entity_records::GetEntityRecordsOutput {
-            records: self.records,
+            records: crate::document_v2_slot::public_value(self.records_v2.as_ref(), self.records),
             next_token: self.next_token,
+            records_v2: crate::document_v2_slot::DocumentV2Slot(self.records_v2),
             _request_id: self._request_id,
         }
     }

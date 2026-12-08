@@ -86,6 +86,7 @@ impl CreateRoomMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_room_membership::CreateRoomMembership::orchestrate(&runtime_plugins, input).await
     }
 

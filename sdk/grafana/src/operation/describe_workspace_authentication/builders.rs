@@ -86,6 +86,7 @@ impl DescribeWorkspaceAuthenticationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_workspace_authentication::DescribeWorkspaceAuthentication::orchestrate(&runtime_plugins, input).await
     }
 

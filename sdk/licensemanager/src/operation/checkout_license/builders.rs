@@ -88,6 +88,7 @@ impl CheckoutLicenseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::checkout_license::CheckoutLicense::orchestrate(&runtime_plugins, input).await
     }
 

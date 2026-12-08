@@ -400,77 +400,92 @@ impl GetEnterpriseSupportChargeSummaryOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_enterprise_support_charge_summary::GetEnterpriseSupportChargeSummaryOutput {
-                payer_account_id: self.payer_account_id
+                payer_account_id:
+                    self.payer_account_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("payer_account_id", "payer_account_id was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                billing_month: self.billing_month
+                billing_month:
+                    self.billing_month
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("billing_month", "billing_month was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                billing_period_start_date: self.billing_period_start_date
+                billing_period_start_date:
+                    self.billing_period_start_date
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("billing_period_start_date", "billing_period_start_date was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                billing_period_end_date: self.billing_period_end_date
+                billing_period_end_date:
+                    self.billing_period_end_date
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("billing_period_end_date", "billing_period_end_date was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                is_estimated: self.is_estimated
+                is_estimated:
+                    self.is_estimated
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("is_estimated", "is_estimated was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                bill_date: self.bill_date
+                bill_date:
+                    self.bill_date
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("bill_date", "bill_date was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                support_charge: self.support_charge
+                support_charge:
+                    self.support_charge
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("support_charge", "support_charge was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                total_support_charge: self.total_support_charge
+                total_support_charge:
+                    self.total_support_charge
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("total_support_charge", "total_support_charge was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                support_discount: self.support_discount
+                support_discount:
+                    self.support_discount
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("support_discount", "support_discount was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                total_support_eligible_spend: self.total_support_eligible_spend
+                total_support_eligible_spend:
+                    self.total_support_eligible_spend
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("total_support_eligible_spend", "total_support_eligible_spend was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                total_support_eligible_usage_spend: self.total_support_eligible_usage_spend
+                total_support_eligible_usage_spend:
+                    self.total_support_eligible_usage_spend
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("total_support_eligible_usage_spend", "total_support_eligible_usage_spend was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                total_support_eligible_reserved_instance_spend: self.total_support_eligible_reserved_instance_spend
+                total_support_eligible_reserved_instance_spend:
+                    self.total_support_eligible_reserved_instance_spend
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("total_support_eligible_reserved_instance_spend", "total_support_eligible_reserved_instance_spend was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                total_support_eligible_savings_plan_spend: self.total_support_eligible_savings_plan_spend
+                total_support_eligible_savings_plan_spend:
+                    self.total_support_eligible_savings_plan_spend
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("total_support_eligible_savings_plan_spend", "total_support_eligible_savings_plan_spend was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                support_charge_percentage: self.support_charge_percentage
+                support_charge_percentage:
+                    self.support_charge_percentage
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("support_charge_percentage", "support_charge_percentage was not specified but it is required when building GetEnterpriseSupportChargeSummaryOutput")
                     )?
                 ,
-                support_effective_pricing_plan: self.support_effective_pricing_plan
+                support_effective_pricing_plan:
+                    self.support_effective_pricing_plan
                 ,
                 _request_id: self._request_id,
             }

@@ -37,6 +37,7 @@ pub struct GetAgentRecommendationGenerationOutput {
     pub scope: ::std::option::Option<crate::types::Scope>,
     /// <p>Current progress information including steps completed and completion percentage.</p>
     pub progress: ::std::option::Option<crate::types::Progress>,
+    additional_context_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl GetAgentRecommendationGenerationOutput {
@@ -138,6 +139,22 @@ impl ::std::fmt::Debug for GetAgentRecommendationGenerationOutput {
         formatter.finish()
     }
 }
+impl GetAgentRecommendationGenerationOutput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_context`, unless `additional_context` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `additional_context` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `additional_context` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `additional_context`.
+    pub fn additional_context_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.additional_context_v2.0.as_ref(), self.additional_context.as_ref())
+    }
+}
 impl ::aws_types::request_id::RequestId for GetAgentRecommendationGenerationOutput {
     fn request_id(&self) -> Option<&str> {
         self._request_id.as_deref()
@@ -171,6 +188,7 @@ pub struct GetAgentRecommendationGenerationOutputBuilder {
     pub(crate) additional_context: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) scope: ::std::option::Option<crate::types::Scope>,
     pub(crate) progress: ::std::option::Option<crate::types::Progress>,
+    pub(crate) additional_context_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl GetAgentRecommendationGenerationOutputBuilder {
@@ -423,6 +441,27 @@ impl GetAgentRecommendationGenerationOutputBuilder {
     pub fn get_progress(&self) -> &::std::option::Option<crate::types::Progress> {
         &self.progress
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_context`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_context` or [`set_additional_context`](Self::set_additional_context).
+    /// When it is set, the built value's `additional_context` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_context_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.additional_context_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_context`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_context` or [`set_additional_context`](Self::set_additional_context) take effect again.
+    pub fn set_additional_context_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.additional_context_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_context`, if one was set.
+    pub fn get_additional_context_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.additional_context_v2
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -486,9 +525,10 @@ impl GetAgentRecommendationGenerationOutputBuilder {
                 started_at: self.started_at,
                 ended_at: self.ended_at,
                 error_details: self.error_details,
-                additional_context: self.additional_context,
+                additional_context: crate::document_v2_slot::public_value(self.additional_context_v2.as_ref(), self.additional_context),
                 scope: self.scope,
                 progress: self.progress,
+                additional_context_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_context_v2),
                 _request_id: self._request_id,
             },
         )

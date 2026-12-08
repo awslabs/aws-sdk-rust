@@ -80,6 +80,7 @@ impl GetWorkerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_worker::GetWorker::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl PutFunctionCodeSigningConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_function_code_signing_config::PutFunctionCodeSigningConfig::orchestrate(&runtime_plugins, input).await
     }
 

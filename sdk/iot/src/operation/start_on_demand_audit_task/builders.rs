@@ -87,6 +87,7 @@ impl StartOnDemandAuditTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_on_demand_audit_task::StartOnDemandAuditTask::orchestrate(&runtime_plugins, input).await
     }
 

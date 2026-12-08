@@ -86,6 +86,7 @@ impl DeleteBackupPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_backup_plan::DeleteBackupPlan::orchestrate(&runtime_plugins, input).await
     }
 

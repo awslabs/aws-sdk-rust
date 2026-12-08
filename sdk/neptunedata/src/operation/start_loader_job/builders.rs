@@ -87,6 +87,7 @@ impl StartLoaderJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_loader_job::StartLoaderJob::orchestrate(&runtime_plugins, input).await
     }
 

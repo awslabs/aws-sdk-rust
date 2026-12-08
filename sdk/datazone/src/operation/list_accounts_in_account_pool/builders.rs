@@ -86,6 +86,7 @@ impl ListAccountsInAccountPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_accounts_in_account_pool::ListAccountsInAccountPool::orchestrate(&runtime_plugins, input).await
     }
 

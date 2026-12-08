@@ -86,6 +86,7 @@ impl GetInAppTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_in_app_template::GetInAppTemplate::orchestrate(&runtime_plugins, input).await
     }
 

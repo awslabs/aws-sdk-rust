@@ -87,6 +87,7 @@ impl UpdateAppAuthorizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_app_authorization::UpdateAppAuthorization::orchestrate(&runtime_plugins, input).await
     }
 

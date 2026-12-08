@@ -88,6 +88,7 @@ impl CreateRestoreImageTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_restore_image_task::CreateRestoreImageTask::orchestrate(&runtime_plugins, input).await
     }
 

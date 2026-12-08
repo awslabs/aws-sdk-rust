@@ -86,6 +86,7 @@ impl GetTestCaseExecutionSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_test_case_execution_summary::GetTestCaseExecutionSummary::orchestrate(&runtime_plugins, input).await
     }
 

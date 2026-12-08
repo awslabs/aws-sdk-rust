@@ -88,6 +88,7 @@ impl GetStateTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_state_template::GetStateTemplate::orchestrate(&runtime_plugins, input).await
     }
 

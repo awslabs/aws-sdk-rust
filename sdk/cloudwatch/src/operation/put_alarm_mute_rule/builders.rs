@@ -93,6 +93,7 @@ impl PutAlarmMuteRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_alarm_mute_rule::PutAlarmMuteRule::orchestrate(&runtime_plugins, input).await
     }
 

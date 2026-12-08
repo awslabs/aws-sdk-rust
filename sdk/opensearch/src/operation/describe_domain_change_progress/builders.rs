@@ -86,6 +86,7 @@ impl DescribeDomainChangeProgressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_domain_change_progress::DescribeDomainChangeProgress::orchestrate(&runtime_plugins, input).await
     }
 

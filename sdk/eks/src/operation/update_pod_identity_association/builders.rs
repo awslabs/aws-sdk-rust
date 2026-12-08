@@ -88,6 +88,7 @@ impl UpdatePodIdentityAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_pod_identity_association::UpdatePodIdentityAssociation::orchestrate(&runtime_plugins, input).await
     }
 

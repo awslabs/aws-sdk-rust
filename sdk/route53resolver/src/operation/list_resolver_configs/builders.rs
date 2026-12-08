@@ -86,6 +86,7 @@ impl ListResolverConfigsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resolver_configs::ListResolverConfigs::orchestrate(&runtime_plugins, input).await
     }
 

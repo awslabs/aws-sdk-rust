@@ -87,6 +87,7 @@ impl GetServiceNetworkServiceAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_service_network_service_association::GetServiceNetworkServiceAssociation::orchestrate(&runtime_plugins, input).await
     }
 

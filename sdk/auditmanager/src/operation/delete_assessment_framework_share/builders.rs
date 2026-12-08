@@ -86,6 +86,7 @@ impl DeleteAssessmentFrameworkShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_assessment_framework_share::DeleteAssessmentFrameworkShare::orchestrate(&runtime_plugins, input).await
     }
 

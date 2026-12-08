@@ -86,6 +86,7 @@ impl FailoverPrimaryComputeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::failover_primary_compute::FailoverPrimaryCompute::orchestrate(&runtime_plugins, input).await
     }
 

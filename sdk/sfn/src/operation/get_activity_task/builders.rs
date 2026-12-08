@@ -89,6 +89,7 @@ impl GetActivityTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_activity_task::GetActivityTask::orchestrate(&runtime_plugins, input).await
     }
 

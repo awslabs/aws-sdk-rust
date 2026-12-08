@@ -102,6 +102,7 @@ impl GetMapStyleDescriptorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_map_style_descriptor::GetMapStyleDescriptor::orchestrate(&runtime_plugins, input).await
     }
 

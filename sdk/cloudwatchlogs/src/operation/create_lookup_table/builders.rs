@@ -87,6 +87,7 @@ impl CreateLookupTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_lookup_table::CreateLookupTable::orchestrate(&runtime_plugins, input).await
     }
 

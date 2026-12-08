@@ -88,6 +88,7 @@ impl UpdateDefaultBranchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_default_branch::UpdateDefaultBranch::orchestrate(&runtime_plugins, input).await
     }
 

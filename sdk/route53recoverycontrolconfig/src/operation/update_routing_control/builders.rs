@@ -86,6 +86,7 @@ impl UpdateRoutingControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_routing_control::UpdateRoutingControl::orchestrate(&runtime_plugins, input).await
     }
 

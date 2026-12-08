@@ -86,6 +86,7 @@ impl UpdateAddonFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_addon::UpdateAddon::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteImageUsageReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_image_usage_report::DeleteImageUsageReport::orchestrate(&runtime_plugins, input).await
     }
 

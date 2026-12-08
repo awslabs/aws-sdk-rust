@@ -86,6 +86,7 @@ impl StartExportLabelsTaskRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_export_labels_task_run::StartExportLabelsTaskRun::orchestrate(&runtime_plugins, input).await
     }
 

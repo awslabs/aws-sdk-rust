@@ -86,6 +86,7 @@ impl GetBrowserSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_browser_settings::GetBrowserSettings::orchestrate(&runtime_plugins, input).await
     }
 

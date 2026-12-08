@@ -87,6 +87,7 @@ impl ListTrustAnchorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_trust_anchors::ListTrustAnchors::orchestrate(&runtime_plugins, input).await
     }
 

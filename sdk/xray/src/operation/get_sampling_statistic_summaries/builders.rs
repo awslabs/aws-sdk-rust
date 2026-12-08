@@ -86,6 +86,7 @@ impl GetSamplingStatisticSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sampling_statistic_summaries::GetSamplingStatisticSummaries::orchestrate(&runtime_plugins, input).await
     }
 

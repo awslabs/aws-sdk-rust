@@ -86,6 +86,7 @@ impl ListParallelDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_parallel_data::ListParallelData::orchestrate(&runtime_plugins, input).await
     }
 

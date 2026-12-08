@@ -86,6 +86,7 @@ impl RevokeSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_subscription::RevokeSubscription::orchestrate(&runtime_plugins, input).await
     }
 

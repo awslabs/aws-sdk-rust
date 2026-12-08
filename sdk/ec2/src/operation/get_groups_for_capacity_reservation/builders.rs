@@ -86,6 +86,7 @@ impl GetGroupsForCapacityReservationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_groups_for_capacity_reservation::GetGroupsForCapacityReservation::orchestrate(&runtime_plugins, input).await
     }
 

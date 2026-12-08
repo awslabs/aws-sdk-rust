@@ -99,6 +99,7 @@ impl StartCallAnalyticsStreamTranscriptionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::start_call_analytics_stream_transcription::StartCallAnalyticsStreamTranscription::orchestrate(&runtime_plugins, input).await
     }
 

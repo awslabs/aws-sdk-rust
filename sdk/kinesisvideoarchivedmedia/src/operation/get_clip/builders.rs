@@ -94,6 +94,7 @@ impl GetClipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_clip::GetClip::orchestrate(&runtime_plugins, input).await
     }
 

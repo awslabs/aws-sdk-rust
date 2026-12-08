@@ -86,6 +86,7 @@ impl DisableStageTransitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_stage_transition::DisableStageTransition::orchestrate(&runtime_plugins, input).await
     }
 

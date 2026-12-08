@@ -111,6 +111,7 @@ impl GetBucketMetadataConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bucket_metadata_configuration::GetBucketMetadataConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

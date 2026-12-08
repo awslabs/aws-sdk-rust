@@ -107,6 +107,7 @@ impl GetPlaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_place::GetPlace::orchestrate(&runtime_plugins, input).await
     }
 

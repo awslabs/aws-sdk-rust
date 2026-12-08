@@ -86,6 +86,7 @@ impl DeleteControlPanelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_control_panel::DeleteControlPanel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl VerifyPinDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_pin_data::VerifyPinData::orchestrate(&runtime_plugins, input).await
     }
 

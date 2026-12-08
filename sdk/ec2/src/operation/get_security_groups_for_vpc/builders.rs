@@ -86,6 +86,7 @@ impl GetSecurityGroupsForVpcFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_security_groups_for_vpc::GetSecurityGroupsForVpc::orchestrate(&runtime_plugins, input).await
     }
 

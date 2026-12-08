@@ -89,6 +89,7 @@ impl UpdatePortalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_portal::UpdatePortal::orchestrate(&runtime_plugins, input).await
     }
 

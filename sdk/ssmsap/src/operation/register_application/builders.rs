@@ -89,6 +89,7 @@ impl RegisterApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_application::RegisterApplication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetMergeOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_merge_options::GetMergeOptions::orchestrate(&runtime_plugins, input).await
     }
 

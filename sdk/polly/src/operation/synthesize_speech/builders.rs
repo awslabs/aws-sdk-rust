@@ -88,6 +88,7 @@ impl SynthesizeSpeechFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::synthesize_speech::SynthesizeSpeech::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl GetEC2RecommendationProjectedMetricsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_ec2_recommendation_projected_metrics::GetEC2RecommendationProjectedMetrics::orchestrate(&runtime_plugins, input).await
     }
 

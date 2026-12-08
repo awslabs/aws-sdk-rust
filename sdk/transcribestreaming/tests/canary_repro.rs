@@ -104,7 +104,7 @@ async fn test_event_stream_no_content_length() {
     let replayer = ReplayingClient::new(events);
     let client = client_from_sdk_config(replayer.clone());
     let _ = run_transcribe(&client).await;
-    let requests = replayer.take_requests().await;
+    let requests = replayer.take_requests_http_1x().await;
     let first = requests.first().expect("should have at least one request");
     assert!(
         first.headers().get("content-length").is_none(),

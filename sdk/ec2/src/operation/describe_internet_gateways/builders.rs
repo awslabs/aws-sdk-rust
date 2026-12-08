@@ -86,6 +86,7 @@ impl DescribeInternetGatewaysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_internet_gateways::DescribeInternetGateways::orchestrate(&runtime_plugins, input).await
     }
 

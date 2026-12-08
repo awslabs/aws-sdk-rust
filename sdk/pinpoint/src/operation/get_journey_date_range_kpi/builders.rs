@@ -86,6 +86,7 @@ impl GetJourneyDateRangeKpiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_journey_date_range_kpi::GetJourneyDateRangeKpi::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateGlobalInferenceGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_global_inference_gateway::UpdateGlobalInferenceGateway::orchestrate(&runtime_plugins, input).await
     }
 

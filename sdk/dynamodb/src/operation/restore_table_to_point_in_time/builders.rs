@@ -117,6 +117,7 @@ impl RestoreTableToPointInTimeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_table_to_point_in_time::RestoreTableToPointInTime::orchestrate(&runtime_plugins, input).await
     }
 

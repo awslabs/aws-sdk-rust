@@ -86,6 +86,7 @@ impl BatchGetAssetPropertyValueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_asset_property_value::BatchGetAssetPropertyValue::orchestrate(&runtime_plugins, input).await
     }
 

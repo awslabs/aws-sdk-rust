@@ -89,6 +89,7 @@ impl DeleteVoiceConnectorStreamingConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_voice_connector_streaming_configuration::DeleteVoiceConnectorStreamingConfiguration::orchestrate(
             &runtime_plugins,
             input,

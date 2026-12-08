@@ -90,6 +90,7 @@ impl ModifyIdentityIdFormatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_identity_id_format::ModifyIdentityIdFormat::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteInstanceOnboardingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_instance_onboarding_job::DeleteInstanceOnboardingJob::orchestrate(&runtime_plugins, input).await
     }
 

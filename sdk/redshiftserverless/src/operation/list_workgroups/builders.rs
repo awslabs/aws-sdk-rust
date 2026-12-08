@@ -86,6 +86,7 @@ impl ListWorkgroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workgroups::ListWorkgroups::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl PutSchemaFromJsonFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_schema_from_json::PutSchemaFromJson::orchestrate(&runtime_plugins, input).await
     }
 

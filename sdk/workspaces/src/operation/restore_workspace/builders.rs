@@ -89,6 +89,7 @@ impl RestoreWorkspaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_workspace::RestoreWorkspace::orchestrate(&runtime_plugins, input).await
     }
 

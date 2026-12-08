@@ -86,6 +86,7 @@ impl GetCapacityReservationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_capacity_reservation::GetCapacityReservation::orchestrate(&runtime_plugins, input).await
     }
 

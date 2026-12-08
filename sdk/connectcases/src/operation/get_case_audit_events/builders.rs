@@ -86,6 +86,7 @@ impl GetCaseAuditEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_case_audit_events::GetCaseAuditEvents::orchestrate(&runtime_plugins, input).await
     }
 

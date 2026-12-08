@@ -86,6 +86,7 @@ impl UpdateVirtualGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_virtual_gateway::UpdateVirtualGateway::orchestrate(&runtime_plugins, input).await
     }
 

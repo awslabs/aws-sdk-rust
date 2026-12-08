@@ -86,6 +86,7 @@ impl DeleteLogGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_log_group::DeleteLogGroup::orchestrate(&runtime_plugins, input).await
     }
 

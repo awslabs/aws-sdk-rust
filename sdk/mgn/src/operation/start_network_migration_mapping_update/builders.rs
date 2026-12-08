@@ -86,6 +86,7 @@ impl StartNetworkMigrationMappingUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_network_migration_mapping_update::StartNetworkMigrationMappingUpdate::orchestrate(&runtime_plugins, input).await
     }
 

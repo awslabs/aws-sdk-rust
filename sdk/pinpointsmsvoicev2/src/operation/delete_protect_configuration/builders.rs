@@ -86,6 +86,7 @@ impl DeleteProtectConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_protect_configuration::DeleteProtectConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

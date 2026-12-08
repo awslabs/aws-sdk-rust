@@ -86,6 +86,7 @@ impl UpdateBrokerStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_broker_storage::UpdateBrokerStorage::orchestrate(&runtime_plugins, input).await
     }
 

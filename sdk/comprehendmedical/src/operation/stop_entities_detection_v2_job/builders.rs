@@ -86,6 +86,7 @@ impl StopEntitiesDetectionV2JobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_entities_detection_v2_job::StopEntitiesDetectionV2Job::orchestrate(&runtime_plugins, input).await
     }
 

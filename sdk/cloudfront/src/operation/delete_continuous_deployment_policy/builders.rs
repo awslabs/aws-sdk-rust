@@ -87,6 +87,7 @@ impl DeleteContinuousDeploymentPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_continuous_deployment_policy::DeleteContinuousDeploymentPolicy::orchestrate(&runtime_plugins, input).await
     }
 

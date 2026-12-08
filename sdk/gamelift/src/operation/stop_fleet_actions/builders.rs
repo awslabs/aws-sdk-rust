@@ -98,6 +98,7 @@ impl StopFleetActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_fleet_actions::StopFleetActions::orchestrate(&runtime_plugins, input).await
     }
 

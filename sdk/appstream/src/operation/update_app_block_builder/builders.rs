@@ -87,6 +87,7 @@ impl UpdateAppBlockBuilderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_app_block_builder::UpdateAppBlockBuilder::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateComputeNodeGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_compute_node_group::CreateComputeNodeGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListInputsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_inputs::ListInputs::orchestrate(&runtime_plugins, input).await
     }
 

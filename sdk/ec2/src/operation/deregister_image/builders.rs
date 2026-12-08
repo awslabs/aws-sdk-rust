@@ -98,6 +98,7 @@ impl DeregisterImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_image::DeregisterImage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl AssociateAccountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_accounts::AssociateAccounts::orchestrate(&runtime_plugins, input).await
     }
 

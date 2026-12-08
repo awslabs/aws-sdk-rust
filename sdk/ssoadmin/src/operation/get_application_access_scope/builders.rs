@@ -86,6 +86,7 @@ impl GetApplicationAccessScopeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_application_access_scope::GetApplicationAccessScope::orchestrate(&runtime_plugins, input).await
     }
 

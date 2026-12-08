@@ -87,6 +87,7 @@ impl ListPortfolioAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_portfolio_access::ListPortfolioAccess::orchestrate(&runtime_plugins, input).await
     }
 

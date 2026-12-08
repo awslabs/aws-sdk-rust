@@ -91,6 +91,7 @@ impl DeleteAutoScalingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_auto_scaling_group::DeleteAutoScalingGroup::orchestrate(&runtime_plugins, input).await
     }
 

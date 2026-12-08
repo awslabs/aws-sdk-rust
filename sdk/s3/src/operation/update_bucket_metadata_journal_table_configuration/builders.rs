@@ -110,6 +110,7 @@ impl UpdateBucketMetadataJournalTableConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::update_bucket_metadata_journal_table_configuration::UpdateBucketMetadataJournalTableConfiguration::orchestrate(
             &runtime_plugins,
             input,

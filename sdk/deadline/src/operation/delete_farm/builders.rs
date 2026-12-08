@@ -86,6 +86,7 @@ impl DeleteFarmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_farm::DeleteFarm::orchestrate(&runtime_plugins, input).await
     }
 

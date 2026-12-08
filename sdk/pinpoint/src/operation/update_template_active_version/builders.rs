@@ -86,6 +86,7 @@ impl UpdateTemplateActiveVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_template_active_version::UpdateTemplateActiveVersion::orchestrate(&runtime_plugins, input).await
     }
 

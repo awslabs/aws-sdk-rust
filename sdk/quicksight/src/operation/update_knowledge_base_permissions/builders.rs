@@ -86,6 +86,7 @@ impl UpdateKnowledgeBasePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_knowledge_base_permissions::UpdateKnowledgeBasePermissions::orchestrate(&runtime_plugins, input).await
     }
 

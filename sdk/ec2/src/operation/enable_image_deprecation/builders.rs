@@ -87,6 +87,7 @@ impl EnableImageDeprecationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_image_deprecation::EnableImageDeprecation::orchestrate(&runtime_plugins, input).await
     }
 

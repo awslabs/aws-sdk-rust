@@ -86,6 +86,7 @@ impl GetCapacityManagerMetricDimensionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_capacity_manager_metric_dimensions::GetCapacityManagerMetricDimensions::orchestrate(&runtime_plugins, input).await
     }
 

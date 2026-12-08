@@ -86,6 +86,7 @@ impl PutAuditEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_audit_events::PutAuditEvents::orchestrate(&runtime_plugins, input).await
     }
 

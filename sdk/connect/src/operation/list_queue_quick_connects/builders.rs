@@ -86,6 +86,7 @@ impl ListQueueQuickConnectsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_queue_quick_connects::ListQueueQuickConnects::orchestrate(&runtime_plugins, input).await
     }
 

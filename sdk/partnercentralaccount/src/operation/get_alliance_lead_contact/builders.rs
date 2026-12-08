@@ -86,6 +86,7 @@ impl GetAllianceLeadContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_alliance_lead_contact::GetAllianceLeadContact::orchestrate(&runtime_plugins, input).await
     }
 

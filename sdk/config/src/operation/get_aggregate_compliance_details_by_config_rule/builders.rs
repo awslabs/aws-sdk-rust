@@ -91,6 +91,7 @@ impl GetAggregateComplianceDetailsByConfigRuleFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_aggregate_compliance_details_by_config_rule::GetAggregateComplianceDetailsByConfigRule::orchestrate(
             &runtime_plugins,
             input,

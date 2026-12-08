@@ -86,6 +86,7 @@ impl RevokeResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_resource::RevokeResource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -7,7 +7,7 @@ use aws_runtime::env_config::EnvConfigValue;
 use aws_runtime::user_agent::test_util::{
     assert_ua_contains_metric_values, assert_ua_does_not_contain_metric_values,
 };
-use aws_sdk_bedrockruntime::config::{Region, Token};
+use aws_sdk_bedrockruntime::config::{Credentials, Region, SharedCredentialsProvider, Token};
 use aws_sdk_bedrockruntime::error::DisplayErrorContext;
 use aws_smithy_http_client::test_util::capture_request;
 use aws_smithy_runtime::assert_str_contains;
@@ -58,6 +58,39 @@ async fn test_valid_service_specific_token_configured() {
     // Verify that the user agent contains the expected metric value (BEARER_SERVICE_ENV_VARS: 3)
     let user_agent = request.headers().get("x-amz-user-agent").unwrap();
     assert_ua_contains_metric_values(user_agent, &["3"]);
+}
+
+// Regression test for https://github.com/awslabs/aws-sdk-rust/issues/1482: an empty token is
+// treated as unset, so the client does not switch to bearer auth with an empty token.
+#[tokio::test]
+async fn test_empty_service_specific_token_is_ignored() {
+    let (http_client, captured_request) = capture_request(None);
+    let shared_config = SdkConfig::builder()
+        .region(Region::new("us-west-2"))
+        .http_client(http_client)
+        .credentials_provider(SharedCredentialsProvider::new(Credentials::new(
+            "AKIDEXAMPLE",
+            "secret",
+            None,
+            None,
+            "test",
+        )))
+        .service_config(TestEnv {
+            env: Env::from_slice(&[("AWS_BEARER_TOKEN_BEDROCK", "")]),
+        })
+        .build();
+    let client = aws_sdk_bedrockruntime::Client::new(&shared_config);
+    let _ = client
+        .get_async_invoke()
+        .invocation_arn("arn:aws:bedrock:us-west-2:123456789012:invoke/ExampleModel")
+        .send()
+        .await;
+    let request = captured_request.expect_request();
+    let authorization_header = request.headers().get("authorization").unwrap();
+    assert!(
+        authorization_header.starts_with("AWS4-HMAC-SHA256"),
+        "{authorization_header}"
+    );
 }
 
 #[tokio::test]

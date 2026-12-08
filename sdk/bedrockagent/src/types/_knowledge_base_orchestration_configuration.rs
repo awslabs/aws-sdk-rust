@@ -2,7 +2,7 @@
 
 /// <p>Configures how the knowledge base orchestrates the retrieval and generation process, allowing for customization of prompts, inference parameters, and performance settings.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct KnowledgeBaseOrchestrationConfiguration {
     /// <p>A custom prompt template for orchestrating the retrieval and generation process.</p>
     pub prompt_template: ::std::option::Option<crate::types::KnowledgeBasePromptTemplate>,
@@ -12,6 +12,8 @@ pub struct KnowledgeBaseOrchestrationConfiguration {
     pub additional_model_request_fields: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     /// <p>The performance configuration options for the knowledge base retrieval and generation process.</p>
     pub performance_config: ::std::option::Option<crate::types::PerformanceConfiguration>,
+    additional_model_request_fields_v2:
+        crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl KnowledgeBaseOrchestrationConfiguration {
     /// <p>A custom prompt template for orchestrating the retrieval and generation process.</p>
@@ -33,6 +35,37 @@ impl KnowledgeBaseOrchestrationConfiguration {
         self.performance_config.as_ref()
     }
 }
+impl ::std::fmt::Debug for KnowledgeBaseOrchestrationConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("KnowledgeBaseOrchestrationConfiguration");
+        formatter.field("prompt_template", &self.prompt_template);
+        formatter.field("inference_config", &self.inference_config);
+        formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.field("performance_config", &self.performance_config);
+        formatter.finish()
+    }
+}
+impl KnowledgeBaseOrchestrationConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, unless `additional_model_request_fields` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `additional_model_request_fields` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `additional_model_request_fields` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `additional_model_request_fields`.
+    pub fn additional_model_request_fields_v2(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(
+            self.additional_model_request_fields_v2.0.as_ref(),
+            self.additional_model_request_fields.as_ref(),
+        )
+    }
+}
 impl KnowledgeBaseOrchestrationConfiguration {
     /// Creates a new builder-style object to manufacture [`KnowledgeBaseOrchestrationConfiguration`](crate::types::KnowledgeBaseOrchestrationConfiguration).
     pub fn builder() -> crate::types::builders::KnowledgeBaseOrchestrationConfigurationBuilder {
@@ -41,7 +74,7 @@ impl KnowledgeBaseOrchestrationConfiguration {
 }
 
 /// A builder for [`KnowledgeBaseOrchestrationConfiguration`](crate::types::KnowledgeBaseOrchestrationConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct KnowledgeBaseOrchestrationConfigurationBuilder {
     pub(crate) prompt_template: ::std::option::Option<crate::types::KnowledgeBasePromptTemplate>,
@@ -49,6 +82,8 @@ pub struct KnowledgeBaseOrchestrationConfigurationBuilder {
     pub(crate) additional_model_request_fields:
         ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) performance_config: ::std::option::Option<crate::types::PerformanceConfiguration>,
+    pub(crate) additional_model_request_fields_v2:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl KnowledgeBaseOrchestrationConfigurationBuilder {
     /// <p>A custom prompt template for orchestrating the retrieval and generation process.</p>
@@ -118,13 +153,62 @@ impl KnowledgeBaseOrchestrationConfigurationBuilder {
     pub fn get_performance_config(&self) -> &::std::option::Option<crate::types::PerformanceConfiguration> {
         &self.performance_config
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_additional_model_request_fields_v2`](Self::set_additional_model_request_fields_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields).
+    /// When it is set, the built value's `additional_model_request_fields` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_model_request_fields_v2(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: ::aws_smithy_types::DocumentV2,
+    ) -> Self {
+        let mut hash_map = self.additional_model_request_fields_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.additional_model_request_fields_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields) take effect again.
+    pub fn set_additional_model_request_fields_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.additional_model_request_fields_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, if one was set.
+    pub fn get_additional_model_request_fields_v2(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.additional_model_request_fields_v2
+    }
     /// Consumes the builder and constructs a [`KnowledgeBaseOrchestrationConfiguration`](crate::types::KnowledgeBaseOrchestrationConfiguration).
     pub fn build(self) -> crate::types::KnowledgeBaseOrchestrationConfiguration {
         crate::types::KnowledgeBaseOrchestrationConfiguration {
             prompt_template: self.prompt_template,
             inference_config: self.inference_config,
-            additional_model_request_fields: self.additional_model_request_fields,
+            additional_model_request_fields: crate::document_v2_slot::public_value(
+                self.additional_model_request_fields_v2.as_ref(),
+                self.additional_model_request_fields,
+            ),
             performance_config: self.performance_config,
+            additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_model_request_fields_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for KnowledgeBaseOrchestrationConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("KnowledgeBaseOrchestrationConfigurationBuilder");
+        formatter.field("prompt_template", &self.prompt_template);
+        formatter.field("inference_config", &self.inference_config);
+        formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.field("performance_config", &self.performance_config);
+        formatter.finish()
     }
 }

@@ -86,6 +86,7 @@ impl BatchUpdateCategoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_category::BatchUpdateCategory::orchestrate(&runtime_plugins, input).await
     }
 

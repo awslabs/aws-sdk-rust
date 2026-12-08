@@ -87,6 +87,7 @@ impl ListMLEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ml_endpoints::ListMLEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

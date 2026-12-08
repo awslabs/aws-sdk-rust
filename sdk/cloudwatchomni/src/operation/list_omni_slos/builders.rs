@@ -86,6 +86,7 @@ impl ListOmniSlosFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_omni_slos::ListOmniSlos::orchestrate(&runtime_plugins, input).await
     }
 

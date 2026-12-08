@@ -92,6 +92,7 @@ impl BatchGetServiceLevelObjectiveBudgetReportFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_get_service_level_objective_budget_report::BatchGetServiceLevelObjectiveBudgetReport::orchestrate(
             &runtime_plugins,
             input,

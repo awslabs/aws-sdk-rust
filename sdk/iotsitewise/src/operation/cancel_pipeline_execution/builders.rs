@@ -86,6 +86,7 @@ impl CancelPipelineExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_pipeline_execution::CancelPipelineExecution::orchestrate(&runtime_plugins, input).await
     }
 

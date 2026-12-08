@@ -98,6 +98,7 @@ impl UpdateStackInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_stack_instances::UpdateStackInstances::orchestrate(&runtime_plugins, input).await
     }
 

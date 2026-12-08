@@ -94,6 +94,7 @@ impl PutVectorBucketPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_vector_bucket_policy::PutVectorBucketPolicy::orchestrate(&runtime_plugins, input).await
     }
 

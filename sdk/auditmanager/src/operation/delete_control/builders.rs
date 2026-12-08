@@ -88,6 +88,7 @@ impl DeleteControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_control::DeleteControl::orchestrate(&runtime_plugins, input).await
     }
 

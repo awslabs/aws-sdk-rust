@@ -87,6 +87,7 @@ impl GetUnfilteredTableMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_unfiltered_table_metadata::GetUnfilteredTableMetadata::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListTableOptimizerRunsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_table_optimizer_runs::ListTableOptimizerRuns::orchestrate(&runtime_plugins, input).await
     }
 

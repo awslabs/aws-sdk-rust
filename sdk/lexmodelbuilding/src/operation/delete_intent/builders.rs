@@ -91,6 +91,7 @@ impl DeleteIntentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_intent::DeleteIntent::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl GetGeoMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_geo_match_set::GetGeoMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

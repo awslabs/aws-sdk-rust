@@ -87,6 +87,7 @@ impl GetUsageLinesEstimatedCostFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_usage_lines_estimated_cost::GetUsageLinesEstimatedCost::orchestrate(&runtime_plugins, input).await
     }
 

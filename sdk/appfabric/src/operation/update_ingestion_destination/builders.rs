@@ -86,6 +86,7 @@ impl UpdateIngestionDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ingestion_destination::UpdateIngestionDestination::orchestrate(&runtime_plugins, input).await
     }
 

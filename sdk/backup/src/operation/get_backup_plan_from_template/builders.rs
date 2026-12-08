@@ -86,6 +86,7 @@ impl GetBackupPlanFromTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_backup_plan_from_template::GetBackupPlanFromTemplate::orchestrate(&runtime_plugins, input).await
     }
 

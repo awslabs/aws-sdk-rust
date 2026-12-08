@@ -91,6 +91,7 @@ impl ListRealtimeContactAnalysisSegmentsV2FluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_realtime_contact_analysis_segments_v2::ListRealtimeContactAnalysisSegmentsV2::orchestrate(&runtime_plugins, input)
             .await
     }

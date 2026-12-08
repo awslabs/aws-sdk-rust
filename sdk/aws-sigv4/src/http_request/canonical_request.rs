@@ -287,19 +287,19 @@ impl CanonicalRequest<'_> {
             Self::insert_date_header(&mut canonical_headers, date_time);
 
             if let Some(security_token) = creds.session_token() {
-                let mut sec_header = HeaderValue::from_str(security_token)?;
+                let mut sec_header = HeaderValue::from_bytes(security_token.as_bytes())?;
                 sec_header.set_sensitive(true);
                 canonical_headers.insert(token_header_name, sec_header);
             }
 
             if params.settings().payload_checksum_kind == PayloadChecksumKind::XAmzSha256 {
-                let header = HeaderValue::from_str(payload_hash)?;
+                let header = HeaderValue::from_bytes(payload_hash.as_bytes())?;
                 canonical_headers.insert(header::X_AMZ_CONTENT_SHA_256, header);
             }
 
             #[cfg(feature = "sigv4a")]
             if let Some(region_set) = params.region_set() {
-                let header = HeaderValue::from_str(region_set)?;
+                let header = HeaderValue::from_bytes(region_set.as_bytes())?;
                 canonical_headers.insert(sigv4a::header::X_AMZ_REGION_SET, header);
             }
         }
@@ -576,7 +576,7 @@ fn trim_all(text: &str) -> Cow<'_, str> {
 /// Will ensure that the underlying bytes are valid UTF-8.
 fn normalize_header_value(header_value: &str) -> Result<HeaderValue, CanonicalRequestError> {
     let trimmed_value = trim_all(header_value);
-    HeaderValue::from_str(&trimmed_value).map_err(CanonicalRequestError::from)
+    HeaderValue::from_bytes(trimmed_value.as_bytes()).map_err(CanonicalRequestError::from)
 }
 
 #[inline]
@@ -1197,7 +1197,7 @@ mod tests {
 
         #[test]
         fn test_normalize_header_value_works_on_valid_header_value(v in (".*")) {
-            assert_eq!(normalize_header_value(&v).is_ok(), HeaderValue::from_str(&v).is_ok());
+            assert_eq!(normalize_header_value(&v).is_ok(), HeaderValue::from_bytes(v.as_bytes()).is_ok());
         }
 
         #[test]

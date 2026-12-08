@@ -86,6 +86,7 @@ impl ReleaseSenderIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::release_sender_id::ReleaseSenderId::orchestrate(&runtime_plugins, input).await
     }
 

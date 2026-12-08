@@ -86,6 +86,7 @@ impl ListRxNormInferenceJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_rx_norm_inference_jobs::ListRxNormInferenceJobs::orchestrate(&runtime_plugins, input).await
     }
 

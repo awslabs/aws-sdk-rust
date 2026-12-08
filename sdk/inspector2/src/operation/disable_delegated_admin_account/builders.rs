@@ -86,6 +86,7 @@ impl DisableDelegatedAdminAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_delegated_admin_account::DisableDelegatedAdminAccount::orchestrate(&runtime_plugins, input).await
     }
 

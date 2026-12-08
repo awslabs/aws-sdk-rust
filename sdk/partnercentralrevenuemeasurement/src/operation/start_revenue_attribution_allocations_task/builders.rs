@@ -89,6 +89,7 @@ impl StartRevenueAttributionAllocationsTaskFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::start_revenue_attribution_allocations_task::StartRevenueAttributionAllocationsTask::orchestrate(&runtime_plugins, input)
             .await
     }

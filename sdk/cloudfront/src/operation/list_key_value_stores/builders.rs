@@ -86,6 +86,7 @@ impl ListKeyValueStoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_key_value_stores::ListKeyValueStores::orchestrate(&runtime_plugins, input).await
     }
 

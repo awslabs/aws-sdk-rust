@@ -86,6 +86,7 @@ impl GetLookupTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lookup_table::GetLookupTable::orchestrate(&runtime_plugins, input).await
     }
 

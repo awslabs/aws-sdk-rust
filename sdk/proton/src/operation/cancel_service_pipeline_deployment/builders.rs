@@ -96,6 +96,7 @@ impl CancelServicePipelineDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_service_pipeline_deployment::CancelServicePipelineDeployment::orchestrate(&runtime_plugins, input).await
     }
 

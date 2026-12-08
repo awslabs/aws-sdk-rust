@@ -87,6 +87,7 @@ impl RevokeSnapshotAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_snapshot_access::RevokeSnapshotAccess::orchestrate(&runtime_plugins, input).await
     }
 

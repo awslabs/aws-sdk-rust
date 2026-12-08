@@ -86,6 +86,7 @@ impl GetVpcAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vpc_attachment::GetVpcAttachment::orchestrate(&runtime_plugins, input).await
     }
 

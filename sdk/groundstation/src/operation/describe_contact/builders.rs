@@ -86,6 +86,7 @@ impl DescribeContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_contact::DescribeContact::orchestrate(&runtime_plugins, input).await
     }
 

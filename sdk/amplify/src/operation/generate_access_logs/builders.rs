@@ -86,6 +86,7 @@ impl GenerateAccessLogsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_access_logs::GenerateAccessLogs::orchestrate(&runtime_plugins, input).await
     }
 

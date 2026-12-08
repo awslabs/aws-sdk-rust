@@ -88,6 +88,7 @@ impl RollbackApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rollback_application::RollbackApplication::orchestrate(&runtime_plugins, input).await
     }
 

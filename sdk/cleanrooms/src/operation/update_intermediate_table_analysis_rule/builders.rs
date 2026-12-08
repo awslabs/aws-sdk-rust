@@ -87,6 +87,7 @@ impl UpdateIntermediateTableAnalysisRuleFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_intermediate_table_analysis_rule::UpdateIntermediateTableAnalysisRule::orchestrate(&runtime_plugins, input).await
     }
 

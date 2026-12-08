@@ -86,6 +86,7 @@ impl DeleteThirdPartyCostFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_third_party_cost::DeleteThirdPartyCost::orchestrate(&runtime_plugins, input).await
     }
 

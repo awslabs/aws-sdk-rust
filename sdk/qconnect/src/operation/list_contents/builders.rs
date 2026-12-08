@@ -86,6 +86,7 @@ impl ListContentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_contents::ListContents::orchestrate(&runtime_plugins, input).await
     }
 

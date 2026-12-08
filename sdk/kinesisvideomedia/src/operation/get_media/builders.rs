@@ -100,6 +100,7 @@ impl GetMediaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_media::GetMedia::orchestrate(&runtime_plugins, input).await
     }
 

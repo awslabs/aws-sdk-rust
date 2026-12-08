@@ -101,7 +101,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         if let Some(ref val) = self.use_cognito_provided_values {
             ser.write_boolean(&CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_USE_COGNITO_PROVIDED_VALUES, *val)?;
         }
-        if let Some(ref val) = self.settings {
+        if let Some(val) = self.settings_v2() {
+            ser.write_document_v2(&CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_SETTINGS, val)?;
+        } else if let Some(ref val) = self.settings {
             ser.write_document(&CREATEMANAGEDLOGINBRANDINGINPUT_MEMBER_SETTINGS, val)?;
         }
         if let Some(ref val) = self.assets {
@@ -157,7 +159,7 @@ impl crate::operation::create_managed_login_branding::builders::CreateManagedLog
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.settings = Some(deser.read_document(member)?);
+                        self.settings_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(4) => {

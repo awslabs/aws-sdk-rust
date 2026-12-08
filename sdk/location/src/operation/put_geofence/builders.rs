@@ -86,6 +86,7 @@ impl PutGeofenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_geofence::PutGeofence::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl SearchRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_recommendations::SearchRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

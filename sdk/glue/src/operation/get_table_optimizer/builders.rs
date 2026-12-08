@@ -86,6 +86,7 @@ impl GetTableOptimizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_optimizer::GetTableOptimizer::orchestrate(&runtime_plugins, input).await
     }
 

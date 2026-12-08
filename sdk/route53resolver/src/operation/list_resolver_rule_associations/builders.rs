@@ -86,6 +86,7 @@ impl ListResolverRuleAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resolver_rule_associations::ListResolverRuleAssociations::orchestrate(&runtime_plugins, input).await
     }
 

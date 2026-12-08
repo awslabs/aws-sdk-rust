@@ -86,6 +86,7 @@ impl DeregisterCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_certificate::DeregisterCertificate::orchestrate(&runtime_plugins, input).await
     }
 

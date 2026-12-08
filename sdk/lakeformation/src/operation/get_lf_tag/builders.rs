@@ -80,6 +80,7 @@ impl GetLFTagFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lf_tag::GetLFTag::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListBillingGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_billing_groups::ListBillingGroups::orchestrate(&runtime_plugins, input).await
     }
 

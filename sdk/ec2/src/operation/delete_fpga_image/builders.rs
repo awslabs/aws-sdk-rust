@@ -86,6 +86,7 @@ impl DeleteFpgaImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_fpga_image::DeleteFpgaImage::orchestrate(&runtime_plugins, input).await
     }
 

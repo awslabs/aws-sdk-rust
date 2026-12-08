@@ -86,6 +86,7 @@ impl ListPluginsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_plugins::ListPlugins::orchestrate(&runtime_plugins, input).await
     }
 

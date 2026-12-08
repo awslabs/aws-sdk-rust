@@ -86,6 +86,7 @@ impl DeleteRegistryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_registry::DeleteRegistry::orchestrate(&runtime_plugins, input).await
     }
 

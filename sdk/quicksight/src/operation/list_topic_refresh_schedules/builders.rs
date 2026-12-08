@@ -86,6 +86,7 @@ impl ListTopicRefreshSchedulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_topic_refresh_schedules::ListTopicRefreshSchedules::orchestrate(&runtime_plugins, input).await
     }
 

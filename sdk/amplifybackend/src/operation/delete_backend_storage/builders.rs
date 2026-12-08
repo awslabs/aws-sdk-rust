@@ -86,6 +86,7 @@ impl DeleteBackendStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_backend_storage::DeleteBackendStorage::orchestrate(&runtime_plugins, input).await
     }
 

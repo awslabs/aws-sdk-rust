@@ -89,6 +89,7 @@ impl GetConfiguredAudienceModelAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_configured_audience_model_association::GetConfiguredAudienceModelAssociation::orchestrate(&runtime_plugins, input).await
     }
 

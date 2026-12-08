@@ -86,6 +86,7 @@ impl UpdateClassifierFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_classifier::UpdateClassifier::orchestrate(&runtime_plugins, input).await
     }
 

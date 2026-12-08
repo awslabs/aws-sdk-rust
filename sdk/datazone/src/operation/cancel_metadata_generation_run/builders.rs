@@ -95,6 +95,7 @@ impl CancelMetadataGenerationRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_metadata_generation_run::CancelMetadataGenerationRun::orchestrate(&runtime_plugins, input).await
     }
 

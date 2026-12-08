@@ -656,6 +656,11 @@ mod test {
     make_test!(assume_role_override_service_env_url);
     make_test!(assume_role_override_global_profile_url);
     make_test!(assume_role_override_service_profile_url);
+    // Regression tests for https://github.com/awslabs/aws-sdk-rust/issues/1482
+    make_test!(assume_role_empty_global_env_url);
+    make_test!(assume_role_empty_service_env_url);
+    make_test!(assume_role_empty_global_profile_url);
+    make_test!(assume_role_empty_service_profile_url);
 
     /// Regression test for https://github.com/smithy-lang/smithy-rs/issues/4614:
     /// when building `ProfileFileCredentialsProvider` directly via its builder (bypassing

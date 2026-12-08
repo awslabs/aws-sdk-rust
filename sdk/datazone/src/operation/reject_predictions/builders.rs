@@ -86,6 +86,7 @@ impl RejectPredictionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_predictions::RejectPredictions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -106,6 +106,7 @@ impl AnalyzeDocumentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::analyze_document::AnalyzeDocument::orchestrate(&runtime_plugins, input).await
     }
 

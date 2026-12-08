@@ -86,6 +86,7 @@ impl ListFargateProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fargate_profiles::ListFargateProfiles::orchestrate(&runtime_plugins, input).await
     }
 

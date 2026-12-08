@@ -86,6 +86,7 @@ impl ListRecordHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_record_history::ListRecordHistory::orchestrate(&runtime_plugins, input).await
     }
 

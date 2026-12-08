@@ -88,6 +88,7 @@ impl SearchOpportunitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_opportunities::SearchOpportunities::orchestrate(&runtime_plugins, input).await
     }
 

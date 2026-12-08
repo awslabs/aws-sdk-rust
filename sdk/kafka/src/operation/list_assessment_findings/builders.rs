@@ -86,6 +86,7 @@ impl ListAssessmentFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_assessment_findings::ListAssessmentFindings::orchestrate(&runtime_plugins, input).await
     }
 

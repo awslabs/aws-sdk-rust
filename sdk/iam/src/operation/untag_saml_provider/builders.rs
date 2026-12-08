@@ -86,6 +86,7 @@ impl UntagSAMLProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::untag_saml_provider::UntagSAMLProvider::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteAutomationRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_automation_rule::DeleteAutomationRule::orchestrate(&runtime_plugins, input).await
     }
 

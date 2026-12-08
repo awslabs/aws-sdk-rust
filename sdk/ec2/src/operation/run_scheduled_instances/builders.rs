@@ -88,6 +88,7 @@ impl RunScheduledInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::run_scheduled_instances::RunScheduledInstances::orchestrate(&runtime_plugins, input).await
     }
 

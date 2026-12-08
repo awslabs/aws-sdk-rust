@@ -86,6 +86,7 @@ impl DeletePaymentInstrumentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_payment_instrument::DeletePaymentInstrument::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateAccountPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_account_preferences::UpdateAccountPreferences::orchestrate(&runtime_plugins, input).await
     }
 

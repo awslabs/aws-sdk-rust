@@ -86,6 +86,7 @@ impl UpdateWirelessDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_wireless_device::UpdateWirelessDevice::orchestrate(&runtime_plugins, input).await
     }
 

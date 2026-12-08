@@ -86,6 +86,7 @@ impl UpdateLogLevelsByResourceTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_log_levels_by_resource_types::UpdateLogLevelsByResourceTypes::orchestrate(&runtime_plugins, input).await
     }
 

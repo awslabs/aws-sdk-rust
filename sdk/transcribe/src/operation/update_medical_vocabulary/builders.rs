@@ -86,6 +86,7 @@ impl UpdateMedicalVocabularyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_medical_vocabulary::UpdateMedicalVocabulary::orchestrate(&runtime_plugins, input).await
     }
 

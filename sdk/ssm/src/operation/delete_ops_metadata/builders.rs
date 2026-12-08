@@ -86,6 +86,7 @@ impl DeleteOpsMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ops_metadata::DeleteOpsMetadata::orchestrate(&runtime_plugins, input).await
     }
 

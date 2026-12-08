@@ -86,6 +86,7 @@ impl DeleteMLTransformFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ml_transform::DeleteMLTransform::orchestrate(&runtime_plugins, input).await
     }
 

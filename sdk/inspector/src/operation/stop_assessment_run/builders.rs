@@ -86,6 +86,7 @@ impl StopAssessmentRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_assessment_run::StopAssessmentRun::orchestrate(&runtime_plugins, input).await
     }
 

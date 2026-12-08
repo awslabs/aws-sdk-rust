@@ -86,6 +86,7 @@ impl EvaluateSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::evaluate_session::EvaluateSession::orchestrate(&runtime_plugins, input).await
     }
 

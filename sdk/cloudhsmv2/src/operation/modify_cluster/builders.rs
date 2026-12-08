@@ -87,6 +87,7 @@ impl ModifyClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_cluster::ModifyCluster::orchestrate(&runtime_plugins, input).await
     }
 

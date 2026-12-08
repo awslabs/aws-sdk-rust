@@ -90,6 +90,7 @@ impl VerifyUserAttributeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_user_attribute::VerifyUserAttribute::orchestrate(&runtime_plugins, input).await
     }
 

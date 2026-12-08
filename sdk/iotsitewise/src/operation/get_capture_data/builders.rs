@@ -86,6 +86,7 @@ impl GetCaptureDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_capture_data::GetCaptureData::orchestrate(&runtime_plugins, input).await
     }
 

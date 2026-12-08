@@ -87,6 +87,7 @@ impl RegisterNotificationHubFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_notification_hub::RegisterNotificationHub::orchestrate(&runtime_plugins, input).await
     }
 

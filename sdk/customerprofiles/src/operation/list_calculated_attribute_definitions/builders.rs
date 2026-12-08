@@ -86,6 +86,7 @@ impl ListCalculatedAttributeDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_calculated_attribute_definitions::ListCalculatedAttributeDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

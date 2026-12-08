@@ -86,6 +86,7 @@ impl DeleteIngestConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ingest_configuration::DeleteIngestConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

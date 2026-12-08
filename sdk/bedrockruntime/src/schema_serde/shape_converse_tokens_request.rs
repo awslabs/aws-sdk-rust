@@ -110,7 +110,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ConverseTo
         if let Some(ref val) = self.tool_config {
             ser.write_struct(&CONVERSETOKENSREQUEST_MEMBER_TOOL_CONFIG, val)?;
         }
-        if let Some(ref val) = self.additional_model_request_fields {
+        if let Some(val) = self.additional_model_request_fields_v2() {
+            ser.write_document_v2(&CONVERSETOKENSREQUEST_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
+        } else if let Some(ref val) = self.additional_model_request_fields {
             ser.write_document(&CONVERSETOKENSREQUEST_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
         }
         Ok(())
@@ -169,7 +171,7 @@ impl crate::types::builders::ConverseTokensRequestBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.additional_model_request_fields = Some(deser.read_document(member)?);
+                        self.additional_model_request_fields_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

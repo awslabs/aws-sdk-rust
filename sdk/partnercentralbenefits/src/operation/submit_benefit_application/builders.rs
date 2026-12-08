@@ -86,6 +86,7 @@ impl SubmitBenefitApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::submit_benefit_application::SubmitBenefitApplication::orchestrate(&runtime_plugins, input).await
     }
 

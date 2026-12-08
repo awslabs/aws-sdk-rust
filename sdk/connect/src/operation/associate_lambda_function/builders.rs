@@ -87,6 +87,7 @@ impl AssociateLambdaFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_lambda_function::AssociateLambdaFunction::orchestrate(&runtime_plugins, input).await
     }
 

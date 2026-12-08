@@ -88,6 +88,7 @@ impl DeleteEventTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_event_type::DeleteEventType::orchestrate(&runtime_plugins, input).await
     }
 

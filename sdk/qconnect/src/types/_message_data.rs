@@ -10,6 +10,8 @@ pub enum MessageData {
     Text(crate::types::TextMessage),
     /// <p>The result of tool usage in the message.</p>
     ToolUseResult(crate::types::ToolUseResultData),
+    /// Contains the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `data` member.
+    DataV2(::aws_smithy_types::DocumentV2),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -60,6 +62,18 @@ impl MessageData {
     pub fn is_tool_use_result(&self) -> bool {
         self.as_tool_use_result().is_ok()
     }
+    /// Tries to extract the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `data` member. Returns `Err(&Self)` for every other variant.
+    pub fn as_data_v2(&self) -> ::std::result::Result<&::aws_smithy_types::DocumentV2, &Self> {
+        if let Self::DataV2(value) = self {
+            ::std::result::Result::Ok(value)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is [`DataV2`](Self::DataV2).
+    pub fn is_data_v2(&self) -> bool {
+        self.as_data_v2().is_ok()
+    }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {
         matches!(self, Self::Unknown)
@@ -71,6 +85,7 @@ impl ::std::fmt::Debug for MessageData {
             MessageData::Data(_) => f.debug_tuple("*** Sensitive Data Redacted ***").finish(),
             MessageData::Text(val) => f.debug_tuple("Text").field(&val).finish(),
             MessageData::ToolUseResult(val) => f.debug_tuple("ToolUseResult").field(&val).finish(),
+            MessageData::DataV2(_) => f.debug_tuple("*** Sensitive Data Redacted ***").finish(),
             MessageData::Unknown => f.debug_tuple("Unknown").finish(),
         }
     }

@@ -91,6 +91,7 @@ impl GetTrustBundlesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_trust_bundles::GetTrustBundles::orchestrate(&runtime_plugins, input).await
     }
 

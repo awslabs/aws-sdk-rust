@@ -86,6 +86,7 @@ impl ListExtensionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_extensions::ListExtensions::orchestrate(&runtime_plugins, input).await
     }
 

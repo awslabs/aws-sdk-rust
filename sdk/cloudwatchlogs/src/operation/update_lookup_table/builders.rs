@@ -87,6 +87,7 @@ impl UpdateLookupTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_lookup_table::UpdateLookupTable::orchestrate(&runtime_plugins, input).await
     }
 

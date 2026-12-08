@@ -206,8 +206,11 @@ impl ReplayingClient {
     }
 
     /// Return all the recorded requests for further analysis
-    #[cfg(feature = "legacy-test-util")]
-    pub async fn take_requests(self) -> Vec<http_02x::Request<Bytes>> {
+    ///
+    /// Requests are recorded as `http` 1.x, so no conversion happens. For the 0.2.x form, see
+    /// `take_requests_http_02x`.
+    #[cfg(feature = "test-util")]
+    pub async fn take_requests_http_1x(self) -> Vec<http_1x::Request<Bytes>> {
         let mut recorded_requests =
             std::mem::take(self.recorded_requests.lock().unwrap().deref_mut());
         let mut out = Vec::with_capacity(recorded_requests.len());
@@ -220,7 +223,15 @@ impl ReplayingClient {
                     .await,
             )
         }
-        out.into_iter()
+        out
+    }
+
+    /// `http` 0.2.x form of [`take_requests_http_1x`](Self::take_requests_http_1x)
+    #[cfg(feature = "legacy-test-util")]
+    pub async fn take_requests_http_02x(self) -> Vec<http_02x::Request<Bytes>> {
+        self.take_requests_http_1x()
+            .await
+            .into_iter()
             .map(|v1r| {
                 let mut builder = http_02x::Request::builder()
                     .uri(v1r.uri().to_string())
@@ -231,6 +242,17 @@ impl ReplayingClient {
                 builder.body(v1r.into_body()).expect("valid conversion")
             })
             .collect()
+    }
+
+    /// Return all the recorded requests for further analysis
+    #[cfg(feature = "legacy-test-util")]
+    #[deprecated(
+        since = "1.6.0",
+        note = "renamed to `take_requests_http_02x`. Requests are recorded as `http` 1.x, so \
+                `take_requests_http_1x` returns them without converting."
+    )]
+    pub async fn take_requests(self) -> Vec<http_02x::Request<Bytes>> {
+        self.take_requests_http_02x().await
     }
 
     /// Build a replay connection from a JSON file
@@ -377,7 +399,8 @@ impl HttpConnector for ReplayingClient {
                         let mut builder = http_1x::Response::builder().status(response.status);
                         for (name, values) in response.headers {
                             for value in values {
-                                builder = builder.header(&name, &value);
+                                // Bytes for the reason given in `From<&Request> for http_1x::Request`.
+                                builder = builder.header(&name, value.as_bytes());
                             }
                         }
                         tokio::spawn(async move {

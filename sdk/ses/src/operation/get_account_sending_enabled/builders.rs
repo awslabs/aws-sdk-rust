@@ -87,6 +87,7 @@ impl GetAccountSendingEnabledFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_account_sending_enabled::GetAccountSendingEnabled::orchestrate(&runtime_plugins, input).await
     }
 

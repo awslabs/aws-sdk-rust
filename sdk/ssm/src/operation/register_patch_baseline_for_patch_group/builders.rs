@@ -87,6 +87,7 @@ impl RegisterPatchBaselineForPatchGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::register_patch_baseline_for_patch_group::RegisterPatchBaselineForPatchGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreatePersistentAppUIFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_persistent_app_ui::CreatePersistentAppUI::orchestrate(&runtime_plugins, input).await
     }
 

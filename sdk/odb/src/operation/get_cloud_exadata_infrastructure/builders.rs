@@ -86,6 +86,7 @@ impl GetCloudExadataInfrastructureFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cloud_exadata_infrastructure::GetCloudExadataInfrastructure::orchestrate(&runtime_plugins, input).await
     }
 

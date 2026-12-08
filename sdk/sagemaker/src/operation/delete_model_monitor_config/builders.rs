@@ -88,6 +88,7 @@ impl DeleteModelMonitorConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_model_monitor_config::DeleteModelMonitorConfig::orchestrate(&runtime_plugins, input).await
     }
 

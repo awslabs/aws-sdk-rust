@@ -87,6 +87,7 @@ impl DeleteListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_list::DeleteList::orchestrate(&runtime_plugins, input).await
     }
 

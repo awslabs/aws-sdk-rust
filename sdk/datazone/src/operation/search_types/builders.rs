@@ -101,6 +101,7 @@ impl SearchTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_types::SearchTypes::orchestrate(&runtime_plugins, input).await
     }
 

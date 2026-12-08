@@ -86,6 +86,7 @@ impl BatchGetAgentSpacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_agent_spaces::BatchGetAgentSpaces::orchestrate(&runtime_plugins, input).await
     }
 

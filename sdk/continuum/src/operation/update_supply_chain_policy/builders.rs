@@ -86,6 +86,7 @@ impl UpdateSupplyChainPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_supply_chain_policy::UpdateSupplyChainPolicy::orchestrate(&runtime_plugins, input).await
     }
 

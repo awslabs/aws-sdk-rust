@@ -102,6 +102,7 @@ impl RotateWebhookCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rotate_webhook_credentials::RotateWebhookCredentials::orchestrate(&runtime_plugins, input).await
     }
 

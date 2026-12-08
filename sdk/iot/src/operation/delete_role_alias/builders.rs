@@ -87,6 +87,7 @@ impl DeleteRoleAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_role_alias::DeleteRoleAlias::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetGeofenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_geofence::GetGeofence::orchestrate(&runtime_plugins, input).await
     }
 

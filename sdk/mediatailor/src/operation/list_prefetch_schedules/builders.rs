@@ -86,6 +86,7 @@ impl ListPrefetchSchedulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_prefetch_schedules::ListPrefetchSchedules::orchestrate(&runtime_plugins, input).await
     }
 

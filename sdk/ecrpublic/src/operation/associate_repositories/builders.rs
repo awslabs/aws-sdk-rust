@@ -86,6 +86,7 @@ impl AssociateRepositoriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_repositories::AssociateRepositories::orchestrate(&runtime_plugins, input).await
     }
 

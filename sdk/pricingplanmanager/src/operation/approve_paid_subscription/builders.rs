@@ -88,6 +88,7 @@ impl ApprovePaidSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::approve_paid_subscription::ApprovePaidSubscription::orchestrate(&runtime_plugins, input).await
     }
 

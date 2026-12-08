@@ -87,6 +87,7 @@ impl UpdateIdentityPropagationConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_identity_propagation_config::UpdateIdentityPropagationConfig::orchestrate(&runtime_plugins, input).await
     }
 

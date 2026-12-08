@@ -87,6 +87,7 @@ impl GetMLEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ml_endpoint::GetMLEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

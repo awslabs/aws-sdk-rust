@@ -122,6 +122,7 @@ impl DeleteBucketInventoryConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bucket_inventory_configuration::DeleteBucketInventoryConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateAggregatorV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_aggregator_v2::UpdateAggregatorV2::orchestrate(&runtime_plugins, input).await
     }
 

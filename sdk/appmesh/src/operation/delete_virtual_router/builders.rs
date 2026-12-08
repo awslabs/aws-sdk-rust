@@ -87,6 +87,7 @@ impl DeleteVirtualRouterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_virtual_router::DeleteVirtualRouter::orchestrate(&runtime_plugins, input).await
     }
 

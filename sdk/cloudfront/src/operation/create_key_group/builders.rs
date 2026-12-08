@@ -87,6 +87,7 @@ impl CreateKeyGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_key_group::CreateKeyGroup::orchestrate(&runtime_plugins, input).await
     }
 

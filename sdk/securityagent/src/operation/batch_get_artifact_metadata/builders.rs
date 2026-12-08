@@ -86,6 +86,7 @@ impl BatchGetArtifactMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_artifact_metadata::BatchGetArtifactMetadata::orchestrate(&runtime_plugins, input).await
     }
 

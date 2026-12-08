@@ -88,6 +88,7 @@ impl ListComponentOutputsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_component_outputs::ListComponentOutputs::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetOTAUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ota_update::GetOTAUpdate::orchestrate(&runtime_plugins, input).await
     }
 

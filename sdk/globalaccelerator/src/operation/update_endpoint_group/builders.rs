@@ -86,6 +86,7 @@ impl UpdateEndpointGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_endpoint_group::UpdateEndpointGroup::orchestrate(&runtime_plugins, input).await
     }
 

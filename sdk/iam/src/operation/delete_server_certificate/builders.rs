@@ -89,6 +89,7 @@ impl DeleteServerCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_server_certificate::DeleteServerCertificate::orchestrate(&runtime_plugins, input).await
     }
 

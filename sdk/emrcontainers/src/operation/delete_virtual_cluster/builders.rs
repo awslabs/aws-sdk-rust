@@ -86,6 +86,7 @@ impl DeleteVirtualClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_virtual_cluster::DeleteVirtualCluster::orchestrate(&runtime_plugins, input).await
     }
 

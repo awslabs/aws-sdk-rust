@@ -89,6 +89,7 @@ impl SetIdentityMailFromDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_identity_mail_from_domain::SetIdentityMailFromDomain::orchestrate(&runtime_plugins, input).await
     }
 

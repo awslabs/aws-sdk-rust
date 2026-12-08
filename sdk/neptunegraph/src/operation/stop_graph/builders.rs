@@ -82,6 +82,7 @@ impl StopGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_graph::StopGraph::orchestrate(&runtime_plugins, input).await
     }
 

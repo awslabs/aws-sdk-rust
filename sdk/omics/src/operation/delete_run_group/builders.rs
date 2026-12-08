@@ -93,6 +93,7 @@ impl DeleteRunGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_run_group::DeleteRunGroup::orchestrate(&runtime_plugins, input).await
     }
 

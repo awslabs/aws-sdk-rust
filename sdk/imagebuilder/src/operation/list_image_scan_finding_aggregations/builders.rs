@@ -95,6 +95,7 @@ impl ListImageScanFindingAggregationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_image_scan_finding_aggregations::ListImageScanFindingAggregations::orchestrate(&runtime_plugins, input).await
     }
 

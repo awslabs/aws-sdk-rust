@@ -86,6 +86,7 @@ impl GetWorkflowStepExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workflow_step_execution::GetWorkflowStepExecution::orchestrate(&runtime_plugins, input).await
     }
 

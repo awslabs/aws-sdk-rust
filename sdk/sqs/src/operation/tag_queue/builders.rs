@@ -94,6 +94,7 @@ impl TagQueueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_queue::TagQueue::orchestrate(&runtime_plugins, input).await
     }
 

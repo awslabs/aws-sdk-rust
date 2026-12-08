@@ -86,6 +86,7 @@ impl UpdateSPICECapacityConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_spice_capacity_configuration::UpdateSPICECapacityConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

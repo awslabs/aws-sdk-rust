@@ -86,6 +86,7 @@ impl UpdateServiceEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_environment::UpdateServiceEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

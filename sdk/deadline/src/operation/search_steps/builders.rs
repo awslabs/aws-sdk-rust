@@ -86,6 +86,7 @@ impl SearchStepsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_steps::SearchSteps::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateCatalogFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_catalog::CreateCatalog::orchestrate(&runtime_plugins, input).await
     }
 

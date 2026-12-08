@@ -95,6 +95,7 @@ impl UpdateAssetFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_asset_filter::UpdateAssetFilter::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl PrepareAgentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::prepare_agent::PrepareAgent::orchestrate(&runtime_plugins, input).await
     }
 

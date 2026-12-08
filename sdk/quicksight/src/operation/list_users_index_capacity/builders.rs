@@ -86,6 +86,7 @@ impl ListUsersIndexCapacityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_users_index_capacity::ListUsersIndexCapacity::orchestrate(&runtime_plugins, input).await
     }
 

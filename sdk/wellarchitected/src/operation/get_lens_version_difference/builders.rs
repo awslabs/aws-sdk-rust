@@ -86,6 +86,7 @@ impl GetLensVersionDifferenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lens_version_difference::GetLensVersionDifference::orchestrate(&runtime_plugins, input).await
     }
 

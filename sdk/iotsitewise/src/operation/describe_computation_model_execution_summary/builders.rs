@@ -89,6 +89,7 @@ impl DescribeComputationModelExecutionSummaryFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_computation_model_execution_summary::DescribeComputationModelExecutionSummary::orchestrate(&runtime_plugins, input)
             .await
     }

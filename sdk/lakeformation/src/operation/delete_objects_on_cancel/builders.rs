@@ -87,6 +87,7 @@ impl DeleteObjectsOnCancelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_objects_on_cancel::DeleteObjectsOnCancel::orchestrate(&runtime_plugins, input).await
     }
 

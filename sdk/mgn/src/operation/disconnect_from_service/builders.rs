@@ -86,6 +86,7 @@ impl DisconnectFromServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disconnect_from_service::DisconnectFromService::orchestrate(&runtime_plugins, input).await
     }
 

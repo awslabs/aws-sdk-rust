@@ -86,6 +86,7 @@ impl CreateTrailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_trail::CreateTrail::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl UpdateWorkspaceImagePermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspace_image_permission::UpdateWorkspaceImagePermission::orchestrate(&runtime_plugins, input).await
     }
 

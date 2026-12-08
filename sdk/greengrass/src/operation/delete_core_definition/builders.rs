@@ -86,6 +86,7 @@ impl DeleteCoreDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_core_definition::DeleteCoreDefinition::orchestrate(&runtime_plugins, input).await
     }
 

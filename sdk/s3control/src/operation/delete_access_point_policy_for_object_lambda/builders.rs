@@ -99,6 +99,7 @@ impl DeleteAccessPointPolicyForObjectLambdaFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_access_point_policy_for_object_lambda::DeleteAccessPointPolicyForObjectLambda::orchestrate(&runtime_plugins, input)
             .await
     }

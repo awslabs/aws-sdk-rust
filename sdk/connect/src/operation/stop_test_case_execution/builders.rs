@@ -86,6 +86,7 @@ impl StopTestCaseExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_test_case_execution::StopTestCaseExecution::orchestrate(&runtime_plugins, input).await
     }
 

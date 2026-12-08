@@ -86,6 +86,7 @@ impl DeleteDeviceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_device_profile::DeleteDeviceProfile::orchestrate(&runtime_plugins, input).await
     }
 

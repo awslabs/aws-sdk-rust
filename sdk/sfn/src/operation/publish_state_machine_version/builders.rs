@@ -95,6 +95,7 @@ impl PublishStateMachineVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_state_machine_version::PublishStateMachineVersion::orchestrate(&runtime_plugins, input).await
     }
 

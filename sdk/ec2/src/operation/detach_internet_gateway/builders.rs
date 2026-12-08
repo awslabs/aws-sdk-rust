@@ -86,6 +86,7 @@ impl DetachInternetGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_internet_gateway::DetachInternetGateway::orchestrate(&runtime_plugins, input).await
     }
 

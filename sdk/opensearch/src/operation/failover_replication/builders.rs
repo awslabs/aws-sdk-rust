@@ -88,6 +88,7 @@ impl FailoverReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::failover_replication::FailoverReplication::orchestrate(&runtime_plugins, input).await
     }
 

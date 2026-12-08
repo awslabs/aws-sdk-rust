@@ -87,6 +87,7 @@ impl ListOpportunityBulkJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_opportunity_bulk_jobs::ListOpportunityBulkJobs::orchestrate(&runtime_plugins, input).await
     }
 

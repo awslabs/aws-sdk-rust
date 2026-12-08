@@ -96,6 +96,7 @@ impl GetMergeCasesStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_merge_cases_status::GetMergeCasesStatus::orchestrate(&runtime_plugins, input).await
     }
 

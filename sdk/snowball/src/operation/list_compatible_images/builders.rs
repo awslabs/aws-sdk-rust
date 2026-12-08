@@ -86,6 +86,7 @@ impl ListCompatibleImagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_compatible_images::ListCompatibleImages::orchestrate(&runtime_plugins, input).await
     }
 

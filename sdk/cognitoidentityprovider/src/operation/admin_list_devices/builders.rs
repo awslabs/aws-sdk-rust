@@ -95,6 +95,7 @@ impl AdminListDevicesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_list_devices::AdminListDevices::orchestrate(&runtime_plugins, input).await
     }
 

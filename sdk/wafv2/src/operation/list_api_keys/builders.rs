@@ -87,6 +87,7 @@ impl ListAPIKeysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_api_keys::ListAPIKeys::orchestrate(&runtime_plugins, input).await
     }
 

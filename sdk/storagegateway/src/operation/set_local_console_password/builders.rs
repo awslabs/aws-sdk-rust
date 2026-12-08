@@ -86,6 +86,7 @@ impl SetLocalConsolePasswordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_local_console_password::SetLocalConsolePassword::orchestrate(&runtime_plugins, input).await
     }
 

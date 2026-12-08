@@ -86,6 +86,7 @@ impl GetQueueEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_queue_environment::GetQueueEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

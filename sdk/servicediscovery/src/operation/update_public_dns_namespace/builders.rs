@@ -86,6 +86,7 @@ impl UpdatePublicDnsNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_public_dns_namespace::UpdatePublicDnsNamespace::orchestrate(&runtime_plugins, input).await
     }
 

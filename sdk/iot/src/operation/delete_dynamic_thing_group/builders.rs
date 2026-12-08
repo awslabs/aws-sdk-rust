@@ -87,6 +87,7 @@ impl DeleteDynamicThingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_dynamic_thing_group::DeleteDynamicThingGroup::orchestrate(&runtime_plugins, input).await
     }
 

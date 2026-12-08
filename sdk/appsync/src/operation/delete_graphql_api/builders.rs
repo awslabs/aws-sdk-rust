@@ -86,6 +86,7 @@ impl DeleteGraphqlApiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_graphql_api::DeleteGraphqlApi::orchestrate(&runtime_plugins, input).await
     }
 

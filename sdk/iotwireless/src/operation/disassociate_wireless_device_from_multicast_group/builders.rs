@@ -89,6 +89,7 @@ impl DisassociateWirelessDeviceFromMulticastGroupFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::disassociate_wireless_device_from_multicast_group::DisassociateWirelessDeviceFromMulticastGroup::orchestrate(
             &runtime_plugins,
             input,

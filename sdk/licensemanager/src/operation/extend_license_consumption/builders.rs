@@ -86,6 +86,7 @@ impl ExtendLicenseConsumptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::extend_license_consumption::ExtendLicenseConsumption::orchestrate(&runtime_plugins, input).await
     }
 

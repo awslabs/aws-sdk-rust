@@ -88,6 +88,7 @@ impl ListLogGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_log_groups::ListLogGroups::orchestrate(&runtime_plugins, input).await
     }
 

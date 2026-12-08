@@ -88,6 +88,7 @@ impl UpdateAssetPropertyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_asset_property::UpdateAssetProperty::orchestrate(&runtime_plugins, input).await
     }
 

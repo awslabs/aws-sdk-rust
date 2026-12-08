@@ -89,6 +89,7 @@ impl ListControlDomainInsightsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_control_domain_insights::ListControlDomainInsights::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteCrossAccountAuthorizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cross_account_authorization::DeleteCrossAccountAuthorization::orchestrate(&runtime_plugins, input).await
     }
 

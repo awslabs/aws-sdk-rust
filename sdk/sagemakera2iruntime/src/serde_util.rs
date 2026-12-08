@@ -28,12 +28,3 @@ pub(crate) fn list_human_loops_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn human_loop_output_correct_errors(
-    mut builder: crate::types::builders::HumanLoopOutputBuilder,
-) -> crate::types::builders::HumanLoopOutputBuilder {
-    if builder.output_s3_uri.is_none() {
-        builder.output_s3_uri = Some(Default::default())
-    }
-    builder
-}

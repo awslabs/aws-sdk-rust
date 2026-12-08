@@ -87,6 +87,7 @@ impl DeleteMultiRegionEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_multi_region_endpoint::DeleteMultiRegionEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

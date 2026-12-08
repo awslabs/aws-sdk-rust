@@ -86,6 +86,7 @@ impl DeleteWorkspacePageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workspace_page::DeleteWorkspacePage::orchestrate(&runtime_plugins, input).await
     }
 

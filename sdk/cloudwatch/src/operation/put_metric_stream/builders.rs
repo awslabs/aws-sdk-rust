@@ -100,6 +100,7 @@ impl PutMetricStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_metric_stream::PutMetricStream::orchestrate(&runtime_plugins, input).await
     }
 

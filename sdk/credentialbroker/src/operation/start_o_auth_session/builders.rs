@@ -88,6 +88,7 @@ impl StartOAuthSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_o_auth_session::StartOAuthSession::orchestrate(&runtime_plugins, input).await
     }
 

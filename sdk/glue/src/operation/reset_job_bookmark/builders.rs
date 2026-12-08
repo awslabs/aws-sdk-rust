@@ -95,6 +95,7 @@ impl ResetJobBookmarkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_job_bookmark::ResetJobBookmark::orchestrate(&runtime_plugins, input).await
     }
 

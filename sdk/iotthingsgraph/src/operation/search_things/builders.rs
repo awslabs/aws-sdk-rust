@@ -89,6 +89,7 @@ impl SearchThingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_things::SearchThings::orchestrate(&runtime_plugins, input).await
     }
 

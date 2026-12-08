@@ -86,6 +86,7 @@ impl GetWebFunctionRevisionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_web_function_revision::GetWebFunctionRevision::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl UpdateMatchmakingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_matchmaking_configuration::UpdateMatchmakingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteIdMappingTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_id_mapping_table::DeleteIdMappingTable::orchestrate(&runtime_plugins, input).await
     }
 

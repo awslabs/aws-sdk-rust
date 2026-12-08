@@ -87,6 +87,7 @@ impl DeleteMatchmakingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_matchmaking_configuration::DeleteMatchmakingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -125,6 +125,7 @@ impl SendRawEmailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_raw_email::SendRawEmail::orchestrate(&runtime_plugins, input).await
     }
 

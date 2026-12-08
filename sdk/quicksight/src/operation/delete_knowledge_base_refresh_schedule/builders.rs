@@ -86,6 +86,7 @@ impl DeleteKnowledgeBaseRefreshScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_knowledge_base_refresh_schedule::DeleteKnowledgeBaseRefreshSchedule::orchestrate(&runtime_plugins, input).await
     }
 

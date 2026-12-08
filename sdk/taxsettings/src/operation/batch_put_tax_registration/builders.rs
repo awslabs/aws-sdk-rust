@@ -294,6 +294,7 @@ impl BatchPutTaxRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_put_tax_registration::BatchPutTaxRegistration::orchestrate(&runtime_plugins, input).await
     }
 

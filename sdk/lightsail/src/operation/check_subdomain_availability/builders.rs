@@ -87,6 +87,7 @@ impl CheckSubdomainAvailabilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::check_subdomain_availability::CheckSubdomainAvailability::orchestrate(&runtime_plugins, input).await
     }
 

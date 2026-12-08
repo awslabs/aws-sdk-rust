@@ -86,6 +86,7 @@ impl EnableDelegatedAdminAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_delegated_admin_account::EnableDelegatedAdminAccount::orchestrate(&runtime_plugins, input).await
     }
 

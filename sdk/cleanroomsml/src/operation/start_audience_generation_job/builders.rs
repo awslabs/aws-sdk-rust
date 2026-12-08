@@ -86,6 +86,7 @@ impl StartAudienceGenerationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_audience_generation_job::StartAudienceGenerationJob::orchestrate(&runtime_plugins, input).await
     }
 

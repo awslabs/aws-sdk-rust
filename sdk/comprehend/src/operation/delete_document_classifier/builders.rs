@@ -88,6 +88,7 @@ impl DeleteDocumentClassifierFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_document_classifier::DeleteDocumentClassifier::orchestrate(&runtime_plugins, input).await
     }
 

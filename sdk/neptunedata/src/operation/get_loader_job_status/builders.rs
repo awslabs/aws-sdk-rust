@@ -88,6 +88,7 @@ impl GetLoaderJobStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_loader_job_status::GetLoaderJobStatus::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetAdConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ad_configuration::GetAdConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

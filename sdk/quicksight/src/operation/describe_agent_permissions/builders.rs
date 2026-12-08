@@ -86,6 +86,7 @@ impl DescribeAgentPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_agent_permissions::DescribeAgentPermissions::orchestrate(&runtime_plugins, input).await
     }
 

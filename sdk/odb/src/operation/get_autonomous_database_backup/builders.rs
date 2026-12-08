@@ -86,6 +86,7 @@ impl GetAutonomousDatabaseBackupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_autonomous_database_backup::GetAutonomousDatabaseBackup::orchestrate(&runtime_plugins, input).await
     }
 

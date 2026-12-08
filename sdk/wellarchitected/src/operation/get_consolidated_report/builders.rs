@@ -87,6 +87,7 @@ impl GetConsolidatedReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_consolidated_report::GetConsolidatedReport::orchestrate(&runtime_plugins, input).await
     }
 

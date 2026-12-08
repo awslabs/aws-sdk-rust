@@ -87,6 +87,7 @@ impl ListMobileSdkReleasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_mobile_sdk_releases::ListMobileSdkReleases::orchestrate(&runtime_plugins, input).await
     }
 

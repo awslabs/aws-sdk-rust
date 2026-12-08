@@ -86,6 +86,7 @@ impl CancelIngestionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_ingestion_job::CancelIngestionJob::orchestrate(&runtime_plugins, input).await
     }
 

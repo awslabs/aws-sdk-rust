@@ -91,6 +91,7 @@ impl PutRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_rule::PutRule::orchestrate(&runtime_plugins, input).await
     }
 

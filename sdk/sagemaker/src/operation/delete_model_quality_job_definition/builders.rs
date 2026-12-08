@@ -86,6 +86,7 @@ impl DeleteModelQualityJobDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_model_quality_job_definition::DeleteModelQualityJobDefinition::orchestrate(&runtime_plugins, input).await
     }
 

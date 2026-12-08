@@ -86,6 +86,7 @@ impl DeleteSipRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_sip_rule::DeleteSipRule::orchestrate(&runtime_plugins, input).await
     }
 

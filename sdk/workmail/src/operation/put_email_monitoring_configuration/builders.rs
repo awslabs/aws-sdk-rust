@@ -86,6 +86,7 @@ impl PutEmailMonitoringConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_email_monitoring_configuration::PutEmailMonitoringConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

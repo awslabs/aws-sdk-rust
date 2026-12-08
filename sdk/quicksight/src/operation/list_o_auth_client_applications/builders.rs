@@ -86,6 +86,7 @@ impl ListOAuthClientApplicationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_o_auth_client_applications::ListOAuthClientApplications::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl StartEdgeConfigurationUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_edge_configuration_update::StartEdgeConfigurationUpdate::orchestrate(&runtime_plugins, input).await
     }
 

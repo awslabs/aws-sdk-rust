@@ -89,6 +89,7 @@ impl GetConfiguredTableAssociationAnalysisRuleFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_configured_table_association_analysis_rule::GetConfiguredTableAssociationAnalysisRule::orchestrate(
             &runtime_plugins,
             input,

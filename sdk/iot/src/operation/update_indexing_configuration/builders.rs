@@ -87,6 +87,7 @@ impl UpdateIndexingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_indexing_configuration::UpdateIndexingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

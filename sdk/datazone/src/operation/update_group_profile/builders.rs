@@ -86,6 +86,7 @@ impl UpdateGroupProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_group_profile::UpdateGroupProfile::orchestrate(&runtime_plugins, input).await
     }
 

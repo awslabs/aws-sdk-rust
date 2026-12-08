@@ -86,6 +86,7 @@ impl DeleteAnalyzerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_analyzer::DeleteAnalyzer::orchestrate(&runtime_plugins, input).await
     }
 

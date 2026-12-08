@@ -86,6 +86,7 @@ impl DeleteFolderMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_folder_membership::DeleteFolderMembership::orchestrate(&runtime_plugins, input).await
     }
 

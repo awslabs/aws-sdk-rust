@@ -91,6 +91,7 @@ impl InitiateAuthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::initiate_auth::InitiateAuth::orchestrate(&runtime_plugins, input).await
     }
 

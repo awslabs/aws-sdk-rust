@@ -86,6 +86,7 @@ impl GetIngressPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ingress_point::GetIngressPoint::orchestrate(&runtime_plugins, input).await
     }
 

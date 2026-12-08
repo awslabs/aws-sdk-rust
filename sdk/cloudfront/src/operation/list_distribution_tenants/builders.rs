@@ -86,6 +86,7 @@ impl ListDistributionTenantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_distribution_tenants::ListDistributionTenants::orchestrate(&runtime_plugins, input).await
     }
 

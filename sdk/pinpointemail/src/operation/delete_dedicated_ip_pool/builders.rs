@@ -86,6 +86,7 @@ impl DeleteDedicatedIpPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_dedicated_ip_pool::DeleteDedicatedIpPool::orchestrate(&runtime_plugins, input).await
     }
 

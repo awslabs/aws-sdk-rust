@@ -80,6 +80,7 @@ impl UpdateHubFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_hub::UpdateHub::orchestrate(&runtime_plugins, input).await
     }
 

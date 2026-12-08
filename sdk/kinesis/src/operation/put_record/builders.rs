@@ -92,6 +92,7 @@ impl PutRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_record::PutRecord::orchestrate(&runtime_plugins, input).await
     }
 

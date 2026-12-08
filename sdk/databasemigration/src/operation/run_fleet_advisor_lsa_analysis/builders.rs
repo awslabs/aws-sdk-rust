@@ -89,6 +89,7 @@ impl RunFleetAdvisorLsaAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::run_fleet_advisor_lsa_analysis::RunFleetAdvisorLsaAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

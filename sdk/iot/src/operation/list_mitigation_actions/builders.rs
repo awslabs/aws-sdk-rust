@@ -87,6 +87,7 @@ impl ListMitigationActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_mitigation_actions::ListMitigationActions::orchestrate(&runtime_plugins, input).await
     }
 

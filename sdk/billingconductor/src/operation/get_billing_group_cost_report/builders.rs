@@ -86,6 +86,7 @@ impl GetBillingGroupCostReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_billing_group_cost_report::GetBillingGroupCostReport::orchestrate(&runtime_plugins, input).await
     }
 

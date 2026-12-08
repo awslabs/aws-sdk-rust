@@ -89,6 +89,7 @@ impl RefreshTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::refresh_token::RefreshToken::orchestrate(&runtime_plugins, input).await
     }
 

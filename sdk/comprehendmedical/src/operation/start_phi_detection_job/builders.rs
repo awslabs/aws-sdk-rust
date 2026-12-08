@@ -86,6 +86,7 @@ impl StartPHIDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_phi_detection_job::StartPHIDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

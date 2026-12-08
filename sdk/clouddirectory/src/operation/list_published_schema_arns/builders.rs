@@ -86,6 +86,7 @@ impl ListPublishedSchemaArnsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_published_schema_arns::ListPublishedSchemaArns::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopEdgePackagingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_edge_packaging_job::StopEdgePackagingJob::orchestrate(&runtime_plugins, input).await
     }
 

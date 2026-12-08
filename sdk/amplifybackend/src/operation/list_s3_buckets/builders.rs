@@ -86,6 +86,7 @@ impl ListS3BucketsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_s3_buckets::ListS3Buckets::orchestrate(&runtime_plugins, input).await
     }
 

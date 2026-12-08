@@ -86,6 +86,7 @@ impl ListSdiSourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sdi_sources::ListSdiSources::orchestrate(&runtime_plugins, input).await
     }
 

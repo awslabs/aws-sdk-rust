@@ -86,6 +86,7 @@ impl UpdatePublicKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_public_key::UpdatePublicKey::orchestrate(&runtime_plugins, input).await
     }
 

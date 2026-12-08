@@ -86,6 +86,7 @@ impl PutResourceLogLevelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_resource_log_level::PutResourceLogLevel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetEventRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_event_rule::GetEventRule::orchestrate(&runtime_plugins, input).await
     }
 

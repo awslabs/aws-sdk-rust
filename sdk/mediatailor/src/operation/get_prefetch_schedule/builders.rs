@@ -86,6 +86,7 @@ impl GetPrefetchScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_prefetch_schedule::GetPrefetchSchedule::orchestrate(&runtime_plugins, input).await
     }
 

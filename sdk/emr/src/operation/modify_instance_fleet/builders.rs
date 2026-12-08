@@ -88,6 +88,7 @@ impl ModifyInstanceFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_instance_fleet::ModifyInstanceFleet::orchestrate(&runtime_plugins, input).await
     }
 

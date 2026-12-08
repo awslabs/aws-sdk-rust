@@ -86,6 +86,7 @@ impl UpdateThreatModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_threat_model::UpdateThreatModel::orchestrate(&runtime_plugins, input).await
     }
 

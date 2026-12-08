@@ -86,6 +86,7 @@ impl EnableProactiveEngagementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_proactive_engagement::EnableProactiveEngagement::orchestrate(&runtime_plugins, input).await
     }
 

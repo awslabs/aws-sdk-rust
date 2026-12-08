@@ -150,6 +150,7 @@ impl UpdateTelemetryPipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_telemetry_pipeline::UpdateTelemetryPipeline::orchestrate(&runtime_plugins, input).await
     }
 

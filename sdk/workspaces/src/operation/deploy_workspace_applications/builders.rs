@@ -86,6 +86,7 @@ impl DeployWorkspaceApplicationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deploy_workspace_applications::DeployWorkspaceApplications::orchestrate(&runtime_plugins, input).await
     }
 

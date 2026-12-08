@@ -86,6 +86,7 @@ impl GetDomainSuggestionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_suggestions::GetDomainSuggestions::orchestrate(&runtime_plugins, input).await
     }
 

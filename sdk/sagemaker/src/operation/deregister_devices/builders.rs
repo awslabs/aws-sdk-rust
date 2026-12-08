@@ -86,6 +86,7 @@ impl DeregisterDevicesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_devices::DeregisterDevices::orchestrate(&runtime_plugins, input).await
     }
 

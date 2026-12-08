@@ -86,6 +86,7 @@ impl RenewMemberCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::renew_member_certificate::RenewMemberCertificate::orchestrate(&runtime_plugins, input).await
     }
 

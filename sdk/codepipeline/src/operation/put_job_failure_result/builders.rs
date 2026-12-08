@@ -86,6 +86,7 @@ impl PutJobFailureResultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_job_failure_result::PutJobFailureResult::orchestrate(&runtime_plugins, input).await
     }
 

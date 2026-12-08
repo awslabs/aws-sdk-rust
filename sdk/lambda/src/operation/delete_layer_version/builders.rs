@@ -86,6 +86,7 @@ impl DeleteLayerVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_layer_version::DeleteLayerVersion::orchestrate(&runtime_plugins, input).await
     }
 

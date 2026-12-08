@@ -97,6 +97,7 @@ impl TagUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_user::TagUser::orchestrate(&runtime_plugins, input).await
     }
 

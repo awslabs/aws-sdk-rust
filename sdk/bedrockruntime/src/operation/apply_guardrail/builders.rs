@@ -87,6 +87,7 @@ impl ApplyGuardrailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::apply_guardrail::ApplyGuardrail::orchestrate(&runtime_plugins, input).await
     }
 

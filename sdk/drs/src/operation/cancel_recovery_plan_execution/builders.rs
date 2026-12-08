@@ -86,6 +86,7 @@ impl CancelRecoveryPlanExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_recovery_plan_execution::CancelRecoveryPlanExecution::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribePersistentAppUIFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_persistent_app_ui::DescribePersistentAppUI::orchestrate(&runtime_plugins, input).await
     }
 

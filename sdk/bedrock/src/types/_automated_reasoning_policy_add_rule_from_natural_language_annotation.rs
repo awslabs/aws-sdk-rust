@@ -61,7 +61,8 @@ impl AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotationBuilder {
     > {
         ::std::result::Result::Ok(
             crate::types::AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation {
-                natural_language: self.natural_language
+                natural_language:
+                    self.natural_language
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("natural_language", "natural_language was not specified but it is required when building AutomatedReasoningPolicyAddRuleFromNaturalLanguageAnnotation")
                     )?

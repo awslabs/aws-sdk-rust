@@ -87,6 +87,7 @@ impl VerifyTrustFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_trust::VerifyTrust::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DeleteDiskSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_disk_snapshot::DeleteDiskSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

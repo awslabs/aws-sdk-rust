@@ -86,6 +86,7 @@ impl DeleteRumMetricsDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_rum_metrics_destination::DeleteRumMetricsDestination::orchestrate(&runtime_plugins, input).await
     }
 

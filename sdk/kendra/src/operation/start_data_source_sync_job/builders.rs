@@ -87,6 +87,7 @@ impl StartDataSourceSyncJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_data_source_sync_job::StartDataSourceSyncJob::orchestrate(&runtime_plugins, input).await
     }
 

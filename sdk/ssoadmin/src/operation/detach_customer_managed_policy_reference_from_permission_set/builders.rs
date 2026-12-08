@@ -75,6 +75,7 @@ impl DetachCustomerManagedPolicyReferenceFromPermissionSetFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::detach_customer_managed_policy_reference_from_permission_set::DetachCustomerManagedPolicyReferenceFromPermissionSet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -111,6 +111,7 @@ impl DeleteBucketMetadataConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bucket_metadata_configuration::DeleteBucketMetadataConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

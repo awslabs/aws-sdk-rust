@@ -86,6 +86,7 @@ impl DeleteDeploymentStrategyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_deployment_strategy::DeleteDeploymentStrategy::orchestrate(&runtime_plugins, input).await
     }
 

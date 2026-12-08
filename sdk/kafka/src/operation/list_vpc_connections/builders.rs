@@ -86,6 +86,7 @@ impl ListVpcConnectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_vpc_connections::ListVpcConnections::orchestrate(&runtime_plugins, input).await
     }
 

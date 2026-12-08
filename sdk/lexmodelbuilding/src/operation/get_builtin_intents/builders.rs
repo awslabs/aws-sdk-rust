@@ -88,6 +88,7 @@ impl GetBuiltinIntentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_builtin_intents::GetBuiltinIntents::orchestrate(&runtime_plugins, input).await
     }
 

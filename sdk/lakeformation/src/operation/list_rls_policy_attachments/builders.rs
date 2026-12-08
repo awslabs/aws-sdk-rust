@@ -86,6 +86,7 @@ impl ListRLSPolicyAttachmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_rls_policy_attachments::ListRLSPolicyAttachments::orchestrate(&runtime_plugins, input).await
     }
 

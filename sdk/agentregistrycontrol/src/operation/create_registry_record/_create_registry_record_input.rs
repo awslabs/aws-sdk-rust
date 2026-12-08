@@ -27,6 +27,7 @@ pub struct CreateRegistryRecordInput {
     pub custom_metadata: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Tags to associate with the registry record</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    custom_metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CreateRegistryRecordInput {
     /// <p>The identifier of the registry in which to create the record (ARN or ID)</p>
@@ -99,6 +100,22 @@ impl ::std::fmt::Debug for CreateRegistryRecordInput {
     }
 }
 impl CreateRegistryRecordInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`, unless `custom_metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `custom_metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `custom_metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `custom_metadata`.
+    pub fn custom_metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.custom_metadata_v2.0.as_ref(), self.custom_metadata.as_ref())
+    }
+}
+impl CreateRegistryRecordInput {
     /// Creates a new builder-style object to manufacture [`CreateRegistryRecordInput`](crate::operation::create_registry_record::CreateRegistryRecordInput).
     pub fn builder() -> crate::operation::create_registry_record::builders::CreateRegistryRecordInputBuilder {
         crate::operation::create_registry_record::builders::CreateRegistryRecordInputBuilder::default()
@@ -121,6 +138,7 @@ pub struct CreateRegistryRecordInputBuilder {
     pub(crate) provenance: ::std::option::Option<::std::vec::Vec<crate::types::Provenance>>,
     pub(crate) custom_metadata: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    pub(crate) custom_metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CreateRegistryRecordInputBuilder {
     /// <p>The identifier of the registry in which to create the record (ARN or ID)</p>
@@ -306,6 +324,27 @@ impl CreateRegistryRecordInputBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.tags
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `custom_metadata` or [`set_custom_metadata`](Self::set_custom_metadata).
+    /// When it is set, the built value's `custom_metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn custom_metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.custom_metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `custom_metadata` or [`set_custom_metadata`](Self::set_custom_metadata) take effect again.
+    pub fn set_custom_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.custom_metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`, if one was set.
+    pub fn get_custom_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.custom_metadata_v2
+    }
     /// Consumes the builder and constructs a [`CreateRegistryRecordInput`](crate::operation::create_registry_record::CreateRegistryRecordInput).
     pub fn build(
         self,
@@ -322,8 +361,9 @@ impl CreateRegistryRecordInputBuilder {
             record_version: self.record_version,
             client_token: self.client_token,
             provenance: self.provenance,
-            custom_metadata: self.custom_metadata,
+            custom_metadata: crate::document_v2_slot::public_value(self.custom_metadata_v2.as_ref(), self.custom_metadata),
             tags: self.tags,
+            custom_metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.custom_metadata_v2),
         })
     }
 }

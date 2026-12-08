@@ -86,6 +86,7 @@ impl BatchDeleteConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_connection::BatchDeleteConnection::orchestrate(&runtime_plugins, input).await
     }
 

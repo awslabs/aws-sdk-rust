@@ -86,6 +86,7 @@ impl GetOutpostInstanceTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_outpost_instance_types::GetOutpostInstanceTypes::orchestrate(&runtime_plugins, input).await
     }
 

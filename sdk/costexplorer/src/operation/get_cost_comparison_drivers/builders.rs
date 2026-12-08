@@ -86,6 +86,7 @@ impl GetCostComparisonDriversFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cost_comparison_drivers::GetCostComparisonDrivers::orchestrate(&runtime_plugins, input).await
     }
 

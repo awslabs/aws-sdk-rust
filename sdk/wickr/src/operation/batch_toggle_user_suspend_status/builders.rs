@@ -86,6 +86,7 @@ impl BatchToggleUserSuspendStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_toggle_user_suspend_status::BatchToggleUserSuspendStatus::orchestrate(&runtime_plugins, input).await
     }
 

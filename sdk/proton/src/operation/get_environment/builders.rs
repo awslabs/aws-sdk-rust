@@ -87,6 +87,7 @@ impl GetEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_environment::GetEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

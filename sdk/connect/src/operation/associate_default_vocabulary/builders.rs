@@ -86,6 +86,7 @@ impl AssociateDefaultVocabularyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_default_vocabulary::AssociateDefaultVocabulary::orchestrate(&runtime_plugins, input).await
     }
 

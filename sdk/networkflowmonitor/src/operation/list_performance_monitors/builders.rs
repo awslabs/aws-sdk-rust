@@ -87,6 +87,7 @@ impl ListPerformanceMonitorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_performance_monitors::ListPerformanceMonitors::orchestrate(&runtime_plugins, input).await
     }
 

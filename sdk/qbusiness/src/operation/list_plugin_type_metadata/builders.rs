@@ -86,6 +86,7 @@ impl ListPluginTypeMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_plugin_type_metadata::ListPluginTypeMetadata::orchestrate(&runtime_plugins, input).await
     }
 

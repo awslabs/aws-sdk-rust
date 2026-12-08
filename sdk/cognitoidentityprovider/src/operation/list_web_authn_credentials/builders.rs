@@ -89,6 +89,7 @@ impl ListWebAuthnCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_web_authn_credentials::ListWebAuthnCredentials::orchestrate(&runtime_plugins, input).await
     }
 

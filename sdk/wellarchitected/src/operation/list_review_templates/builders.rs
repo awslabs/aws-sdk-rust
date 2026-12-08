@@ -86,6 +86,7 @@ impl ListReviewTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_review_templates::ListReviewTemplates::orchestrate(&runtime_plugins, input).await
     }
 

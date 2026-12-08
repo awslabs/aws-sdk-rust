@@ -101,12 +101,14 @@ impl ListOrganizationEnrollmentConfigurationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_organization_enrollment_configurations::ListOrganizationEnrollmentConfigurationsOutput {
-                organization_enrollment_configurations: self.organization_enrollment_configurations
+                organization_enrollment_configurations:
+                    self.organization_enrollment_configurations
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("organization_enrollment_configurations", "organization_enrollment_configurations was not specified but it is required when building ListOrganizationEnrollmentConfigurationsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

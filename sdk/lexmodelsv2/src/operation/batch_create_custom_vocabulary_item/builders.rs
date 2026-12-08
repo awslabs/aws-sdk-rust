@@ -86,6 +86,7 @@ impl BatchCreateCustomVocabularyItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_create_custom_vocabulary_item::BatchCreateCustomVocabularyItem::orchestrate(&runtime_plugins, input).await
     }
 

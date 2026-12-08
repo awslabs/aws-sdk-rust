@@ -88,6 +88,7 @@ impl UpdateChannelMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_channel_message::UpdateChannelMessage::orchestrate(&runtime_plugins, input).await
     }
 

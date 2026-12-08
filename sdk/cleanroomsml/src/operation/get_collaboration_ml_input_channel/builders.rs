@@ -86,6 +86,7 @@ impl GetCollaborationMLInputChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_collaboration_ml_input_channel::GetCollaborationMLInputChannel::orchestrate(&runtime_plugins, input).await
     }
 

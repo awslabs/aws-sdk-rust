@@ -86,6 +86,7 @@ impl DeleteVoiceProfileDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_voice_profile_domain::DeleteVoiceProfileDomain::orchestrate(&runtime_plugins, input).await
     }
 

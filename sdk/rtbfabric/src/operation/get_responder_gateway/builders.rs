@@ -86,6 +86,7 @@ impl GetResponderGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_responder_gateway::GetResponderGateway::orchestrate(&runtime_plugins, input).await
     }
 

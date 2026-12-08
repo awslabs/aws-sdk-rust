@@ -87,6 +87,7 @@ impl ResumeServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_service::ResumeService::orchestrate(&runtime_plugins, input).await
     }
 

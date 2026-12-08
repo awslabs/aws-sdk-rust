@@ -290,7 +290,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::conver
         if let Some(ref val) = self.project_identifier {
             ser.write_string(&CONVERSEINPUT_MEMBER_PROJECT_IDENTIFIER, val)?;
         }
-        if let Some(ref val) = self.additional_model_request_fields {
+        if let Some(val) = self.additional_model_request_fields_v2() {
+            ser.write_document_v2(&CONVERSEINPUT_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
+        } else if let Some(ref val) = self.additional_model_request_fields {
             ser.write_document(&CONVERSEINPUT_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
         }
         if let Some(ref val) = self.prompt_variables {
@@ -421,7 +423,7 @@ impl crate::operation::converse::builders::ConverseInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.additional_model_request_fields = Some(deser.read_document(member)?);
+                        self.additional_model_request_fields_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(8) => {

@@ -86,6 +86,7 @@ impl ListGroupCertificateAuthoritiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_group_certificate_authorities::ListGroupCertificateAuthorities::orchestrate(&runtime_plugins, input).await
     }
 

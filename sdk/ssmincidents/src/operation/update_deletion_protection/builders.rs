@@ -86,6 +86,7 @@ impl UpdateDeletionProtectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_deletion_protection::UpdateDeletionProtection::orchestrate(&runtime_plugins, input).await
     }
 

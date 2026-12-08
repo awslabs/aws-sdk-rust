@@ -86,6 +86,7 @@ impl RemoveListenerCertificatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_listener_certificates::RemoveListenerCertificates::orchestrate(&runtime_plugins, input).await
     }
 

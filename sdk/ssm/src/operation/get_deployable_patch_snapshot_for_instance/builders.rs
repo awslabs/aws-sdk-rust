@@ -91,6 +91,7 @@ impl GetDeployablePatchSnapshotForInstanceFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_deployable_patch_snapshot_for_instance::GetDeployablePatchSnapshotForInstance::orchestrate(&runtime_plugins, input)
             .await
     }

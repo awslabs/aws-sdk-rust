@@ -86,6 +86,7 @@ impl EnableMacieFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_macie::EnableMacie::orchestrate(&runtime_plugins, input).await
     }
 

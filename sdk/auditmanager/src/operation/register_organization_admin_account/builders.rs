@@ -86,6 +86,7 @@ impl RegisterOrganizationAdminAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_organization_admin_account::RegisterOrganizationAdminAccount::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl AssignPrivateNatGatewayAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assign_private_nat_gateway_address::AssignPrivateNatGatewayAddress::orchestrate(&runtime_plugins, input).await
     }
 

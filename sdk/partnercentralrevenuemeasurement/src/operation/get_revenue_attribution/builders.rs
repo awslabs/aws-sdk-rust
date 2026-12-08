@@ -86,6 +86,7 @@ impl GetRevenueAttributionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_revenue_attribution::GetRevenueAttribution::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteFunctionUrlConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_function_url_config::DeleteFunctionUrlConfig::orchestrate(&runtime_plugins, input).await
     }
 

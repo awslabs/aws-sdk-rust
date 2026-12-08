@@ -86,6 +86,7 @@ impl CreateIdNamespaceAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_id_namespace_association::CreateIdNamespaceAssociation::orchestrate(&runtime_plugins, input).await
     }
 

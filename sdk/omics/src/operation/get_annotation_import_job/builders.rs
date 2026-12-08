@@ -89,6 +89,7 @@ impl GetAnnotationImportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_annotation_import_job::GetAnnotationImportJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -111,6 +111,7 @@ impl DeleteContainerGroupDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_container_group_definition::DeleteContainerGroupDefinition::orchestrate(&runtime_plugins, input).await
     }
 

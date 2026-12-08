@@ -87,6 +87,7 @@ impl ListAllowedNodeTypeModificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_allowed_node_type_modifications::ListAllowedNodeTypeModifications::orchestrate(&runtime_plugins, input).await
     }
 

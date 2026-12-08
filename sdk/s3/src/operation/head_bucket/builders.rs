@@ -121,6 +121,7 @@ impl HeadBucketFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::head_bucket::HeadBucket::orchestrate(&runtime_plugins, input).await
     }
 

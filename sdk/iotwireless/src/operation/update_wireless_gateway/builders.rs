@@ -86,6 +86,7 @@ impl UpdateWirelessGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_wireless_gateway::UpdateWirelessGateway::orchestrate(&runtime_plugins, input).await
     }
 

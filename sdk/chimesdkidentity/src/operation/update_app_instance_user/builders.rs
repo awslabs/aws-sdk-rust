@@ -86,6 +86,7 @@ impl UpdateAppInstanceUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_app_instance_user::UpdateAppInstanceUser::orchestrate(&runtime_plugins, input).await
     }
 

@@ -113,6 +113,7 @@ impl AssumeRoleWithWebIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_role_with_web_identity::AssumeRoleWithWebIdentity::orchestrate(&runtime_plugins, input).await
     }
 

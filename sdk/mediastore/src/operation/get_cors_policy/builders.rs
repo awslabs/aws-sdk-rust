@@ -87,6 +87,7 @@ impl GetCorsPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cors_policy::GetCorsPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateMicrovmImageVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_microvm_image_version::UpdateMicrovmImageVersion::orchestrate(&runtime_plugins, input).await
     }
 

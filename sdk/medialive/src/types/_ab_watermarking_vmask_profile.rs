@@ -8,7 +8,7 @@ pub struct AbWatermarkingVmaskProfile {
     pub embedding_frequency: ::std::option::Option<f64>,
     /// The frequency mode to use with the embeddingFrequency and initialOffset parameters. Default is milliseconds. 'none' - Periodic watermarking is disabled 'periodical' - The embeddingFrequency parameter specifies a regular distance (in frames) between embedded watermarks. It guarantees that each Nth frame is watermarked 'frames' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in frames. At least one frame will be watermarked during the specified period. 'milliseconds' - The embeddingFrequency parameter specifies the maximum interval between embedded watermarks in milliseconds. At least one frame will be watermarked during the specified period.
     pub frequency_mode: ::std::option::Option<crate::types::AbWatermarkingFrequencyMode>,
-    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this paramter to -1 if there are no particular preferences.
+    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this parameter to -1 if there are no particular preferences.
     pub initial_offset: ::std::option::Option<i32>,
     /// The visibility mask preset. When set to "custom", the psnrLf, psnrHf, and strength values are used directly. Other presets use predefined PSNR and strength values.
     pub preset: ::std::option::Option<crate::types::AbWatermarkingVmaskPreset>,
@@ -30,7 +30,7 @@ impl AbWatermarkingVmaskProfile {
     pub fn frequency_mode(&self) -> ::std::option::Option<&crate::types::AbWatermarkingFrequencyMode> {
         self.frequency_mode.as_ref()
     }
-    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this paramter to -1 if there are no particular preferences.
+    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this parameter to -1 if there are no particular preferences.
     pub fn initial_offset(&self) -> ::std::option::Option<i32> {
         self.initial_offset
     }
@@ -105,17 +105,17 @@ impl AbWatermarkingVmaskProfileBuilder {
     pub fn get_frequency_mode(&self) -> &::std::option::Option<crate::types::AbWatermarkingFrequencyMode> {
         &self.frequency_mode
     }
-    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this paramter to -1 if there are no particular preferences.
+    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this parameter to -1 if there are no particular preferences.
     pub fn initial_offset(mut self, input: i32) -> Self {
         self.initial_offset = ::std::option::Option::Some(input);
         self
     }
-    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this paramter to -1 if there are no particular preferences.
+    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this parameter to -1 if there are no particular preferences.
     pub fn set_initial_offset(mut self, input: ::std::option::Option<i32>) -> Self {
         self.initial_offset = input;
         self
     }
-    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this paramter to -1 if there are no particular preferences.
+    /// The initial offset for the first embedded watermark (in frames). This parameter is used for periodic watermarking only when frequencyMode is either "periodical" or "frames". The offset value cannot exceed the value of the embeddingFrequency parameter. Set this parameter to -1 if there are no particular preferences.
     pub fn get_initial_offset(&self) -> &::std::option::Option<i32> {
         &self.initial_offset
     }

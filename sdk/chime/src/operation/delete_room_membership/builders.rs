@@ -86,6 +86,7 @@ impl DeleteRoomMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_room_membership::DeleteRoomMembership::orchestrate(&runtime_plugins, input).await
     }
 

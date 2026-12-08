@@ -87,6 +87,7 @@ impl UpdateEncryptionConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_encryption_configuration::UpdateEncryptionConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

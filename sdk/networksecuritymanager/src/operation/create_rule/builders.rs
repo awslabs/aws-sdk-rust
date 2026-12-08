@@ -86,6 +86,7 @@ impl CreateRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_rule::CreateRule::orchestrate(&runtime_plugins, input).await
     }
 
@@ -191,6 +192,29 @@ impl CreateRuleFluentBuilder {
     /// <p>The firewall configuration for the rule, as a JSON document. The structure depends on the rule's firewall type and rule type. For an AWS WAF <code>INSPECTION</code> rule, provide an AWS WAF rule group. For an AWS WAF <code>CONFIGURATION</code> rule, provide a single web ACL setting, such as <code>DefaultAction</code> or <code>VisibilityConfig</code>; use <code>wafConfigDataType</code> to declare which setting the document contains. For the schema of each setting and complete examples, see <a href="https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html">Writing rule configurations</a> in the <i>AWS Network Security Manager Developer Guide</i>.</p>
     pub fn get_configuration(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_configuration()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `configuration` or [`set_configuration`](Self::set_configuration).
+    /// When it is set, the built value's `configuration` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn configuration_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.configuration_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`.
+    ///
+    /// Clearing it with `None` lets a value set with `configuration` or [`set_configuration`](Self::set_configuration) take effect again.
+    pub fn set_configuration_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_configuration_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `configuration`, if one was set.
+    pub fn get_configuration_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_configuration_v2()
     }
     /// <p>Specifies whether to publish the resource. When <code>true</code>, the resource is saved in published (<code>ACTIVE</code>) state. When <code>false</code>, it is saved as a draft (<code>DRAFT</code>). Default: <code>true</code>.</p>
     pub fn is_published(mut self, input: bool) -> Self {

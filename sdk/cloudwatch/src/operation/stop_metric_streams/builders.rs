@@ -86,6 +86,7 @@ impl StopMetricStreamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_metric_streams::StopMetricStreams::orchestrate(&runtime_plugins, input).await
     }
 

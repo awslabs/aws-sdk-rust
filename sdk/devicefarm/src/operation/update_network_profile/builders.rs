@@ -86,6 +86,7 @@ impl UpdateNetworkProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_network_profile::UpdateNetworkProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartProtectedQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_protected_query::StartProtectedQuery::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreatePerformanceAnalysisReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_performance_analysis_report::CreatePerformanceAnalysisReport::orchestrate(&runtime_plugins, input).await
     }
 

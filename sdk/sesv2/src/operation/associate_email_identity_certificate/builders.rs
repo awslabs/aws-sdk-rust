@@ -94,6 +94,7 @@ impl AssociateEmailIdentityCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_email_identity_certificate::AssociateEmailIdentityCertificate::orchestrate(&runtime_plugins, input).await
     }
 

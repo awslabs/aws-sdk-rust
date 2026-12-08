@@ -88,6 +88,7 @@ impl DeleteMessageBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_message_batch::DeleteMessageBatch::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeTopicPartitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_topic_partitions::DescribeTopicPartitions::orchestrate(&runtime_plugins, input).await
     }
 

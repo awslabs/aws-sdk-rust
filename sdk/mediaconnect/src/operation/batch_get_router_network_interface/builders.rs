@@ -86,6 +86,7 @@ impl BatchGetRouterNetworkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_router_network_interface::BatchGetRouterNetworkInterface::orchestrate(&runtime_plugins, input).await
     }
 

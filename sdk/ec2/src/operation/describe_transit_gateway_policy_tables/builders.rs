@@ -86,6 +86,7 @@ impl DescribeTransitGatewayPolicyTablesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_transit_gateway_policy_tables::DescribeTransitGatewayPolicyTables::orchestrate(&runtime_plugins, input).await
     }
 

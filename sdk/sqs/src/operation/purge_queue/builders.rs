@@ -91,6 +91,7 @@ impl PurgeQueueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::purge_queue::PurgeQueue::orchestrate(&runtime_plugins, input).await
     }
 

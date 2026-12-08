@@ -86,6 +86,7 @@ impl SetPremiumRepositoryPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_premium_repository_policy::SetPremiumRepositoryPolicy::orchestrate(&runtime_plugins, input).await
     }
 

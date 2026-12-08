@@ -89,6 +89,7 @@ impl PublishDataQualityResultV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_data_quality_result_v2::PublishDataQualityResultV2::orchestrate(&runtime_plugins, input).await
     }
 

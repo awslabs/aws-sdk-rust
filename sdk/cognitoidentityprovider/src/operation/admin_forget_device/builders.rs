@@ -95,6 +95,7 @@ impl AdminForgetDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_forget_device::AdminForgetDevice::orchestrate(&runtime_plugins, input).await
     }
 

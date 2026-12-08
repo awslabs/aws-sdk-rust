@@ -157,17 +157,20 @@ impl AutomatedReasoningPolicyGeneratedTestCaseBuilder {
     ) -> ::std::result::Result<crate::types::AutomatedReasoningPolicyGeneratedTestCase, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::AutomatedReasoningPolicyGeneratedTestCase {
-                query_content: self.query_content
+                query_content:
+                    self.query_content
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("query_content", "query_content was not specified but it is required when building AutomatedReasoningPolicyGeneratedTestCase")
                     )?
                 ,
-                guard_content: self.guard_content
+                guard_content:
+                    self.guard_content
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("guard_content", "guard_content was not specified but it is required when building AutomatedReasoningPolicyGeneratedTestCase")
                     )?
                 ,
-                expected_aggregated_findings_result: self.expected_aggregated_findings_result
+                expected_aggregated_findings_result:
+                    self.expected_aggregated_findings_result
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("expected_aggregated_findings_result", "expected_aggregated_findings_result was not specified but it is required when building AutomatedReasoningPolicyGeneratedTestCase")
                     )?

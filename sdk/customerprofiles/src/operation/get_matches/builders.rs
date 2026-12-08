@@ -110,6 +110,7 @@ impl GetMatchesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_matches::GetMatches::orchestrate(&runtime_plugins, input).await
     }
 

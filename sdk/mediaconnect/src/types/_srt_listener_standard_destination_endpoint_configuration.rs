@@ -140,24 +140,29 @@ impl SrtListenerStandardDestinationEndpointConfigurationBuilder {
     {
         ::std::result::Result::Ok(
             crate::types::SrtListenerStandardDestinationEndpointConfiguration {
-                destination_address: self.destination_address
+                destination_address:
+                    self.destination_address
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("destination_address", "destination_address was not specified but it is required when building SrtListenerStandardDestinationEndpointConfiguration")
                     )?
                 ,
-                destination_ingest_port: self.destination_ingest_port
+                destination_ingest_port:
+                    self.destination_ingest_port
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("destination_ingest_port", "destination_ingest_port was not specified but it is required when building SrtListenerStandardDestinationEndpointConfiguration")
                     )?
                 ,
-                minimum_latency_milliseconds: self.minimum_latency_milliseconds
+                minimum_latency_milliseconds:
+                    self.minimum_latency_milliseconds
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("minimum_latency_milliseconds", "minimum_latency_milliseconds was not specified but it is required when building SrtListenerStandardDestinationEndpointConfiguration")
                     )?
                 ,
-                stream_id: self.stream_id
+                stream_id:
+                    self.stream_id
                 ,
-                encryption_passphrase: self.encryption_passphrase
+                encryption_passphrase:
+                    self.encryption_passphrase
                 ,
             }
         )

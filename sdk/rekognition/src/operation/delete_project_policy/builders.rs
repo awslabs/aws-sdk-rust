@@ -91,6 +91,7 @@ impl DeleteProjectPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_project_policy::DeleteProjectPolicy::orchestrate(&runtime_plugins, input).await
     }
 

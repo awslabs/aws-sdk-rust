@@ -88,6 +88,7 @@ impl PutLexiconFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_lexicon::PutLexicon::orchestrate(&runtime_plugins, input).await
     }
 

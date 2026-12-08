@@ -89,6 +89,7 @@ impl SetUserSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_user_settings::SetUserSettings::orchestrate(&runtime_plugins, input).await
     }
 

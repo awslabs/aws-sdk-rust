@@ -87,6 +87,7 @@ impl ListBackupJobSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_backup_job_summaries::ListBackupJobSummaries::orchestrate(&runtime_plugins, input).await
     }
 

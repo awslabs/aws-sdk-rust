@@ -1,0 +1,13 @@
+{
+  "name": "assume-role-empty-global-profile-url",
+  "docs": "an empty endpoint_url in the profile is treated as unset, so the default STS endpoint is used",
+  "result": {
+    "Ok": {
+      "access_key_id": "ASIARTESTID",
+      "secret_access_key": "TESTSECRETKEY",
+      "session_token": "TESTSESSIONTOKEN",
+      "account_id": "123456789012",
+      "expiry": 1628193482
+    }
+  }
+}

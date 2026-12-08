@@ -88,6 +88,7 @@ impl AttachInstancesToLoadBalancerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::attach_instances_to_load_balancer::AttachInstancesToLoadBalancer::orchestrate(&runtime_plugins, input).await
     }
 

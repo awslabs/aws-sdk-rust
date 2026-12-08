@@ -86,6 +86,7 @@ impl UpdateCostCategoryDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cost_category_definition::UpdateCostCategoryDefinition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetSolutionMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_solution_metrics::GetSolutionMetrics::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteDomainAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_domain_association::DeleteDomainAssociation::orchestrate(&runtime_plugins, input).await
     }
 

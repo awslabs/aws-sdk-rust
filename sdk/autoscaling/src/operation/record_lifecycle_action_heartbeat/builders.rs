@@ -102,6 +102,7 @@ impl RecordLifecycleActionHeartbeatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::record_lifecycle_action_heartbeat::RecordLifecycleActionHeartbeat::orchestrate(&runtime_plugins, input).await
     }
 

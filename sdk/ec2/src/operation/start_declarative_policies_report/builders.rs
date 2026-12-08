@@ -101,6 +101,7 @@ impl StartDeclarativePoliciesReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_declarative_policies_report::StartDeclarativePoliciesReport::orchestrate(&runtime_plugins, input).await
     }
 

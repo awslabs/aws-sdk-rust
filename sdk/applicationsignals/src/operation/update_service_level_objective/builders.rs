@@ -87,6 +87,7 @@ impl UpdateServiceLevelObjectiveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_level_objective::UpdateServiceLevelObjective::orchestrate(&runtime_plugins, input).await
     }
 

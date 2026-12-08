@@ -2,7 +2,7 @@
 
 /// <p>Represents a journal record containing execution details and content</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct JournalRecord {
     /// <p>The unique identifier for the agent space containing this record</p>
     pub agent_space_id: ::std::string::String,
@@ -18,6 +18,7 @@ pub struct JournalRecord {
     pub record_type: ::std::string::String,
     /// <p>Reference to the user associated with this journal record</p>
     pub user_reference: ::std::option::Option<crate::types::UserReference>,
+    content_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl JournalRecord {
     /// <p>The unique identifier for the agent space containing this record</p>
@@ -53,6 +54,35 @@ impl JournalRecord {
         self.user_reference.as_ref()
     }
 }
+impl ::std::fmt::Debug for JournalRecord {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("JournalRecord");
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("execution_id", &self.execution_id);
+        formatter.field("record_id", &self.record_id);
+        formatter.field("content", &self.content);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("record_type", &self.record_type);
+        formatter.field("user_reference", &self.user_reference);
+        formatter.finish()
+    }
+}
+impl JournalRecord {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `content`, unless `content` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `content` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `content` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `content`.
+    pub fn content_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.content_v2.0.as_ref(), ::std::option::Option::Some(&self.content))
+    }
+}
 impl JournalRecord {
     /// Creates a new builder-style object to manufacture [`JournalRecord`](crate::types::JournalRecord).
     pub fn builder() -> crate::types::builders::JournalRecordBuilder {
@@ -61,7 +91,7 @@ impl JournalRecord {
 }
 
 /// A builder for [`JournalRecord`](crate::types::JournalRecord).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct JournalRecordBuilder {
     pub(crate) agent_space_id: ::std::option::Option<::std::string::String>,
@@ -71,6 +101,7 @@ pub struct JournalRecordBuilder {
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) record_type: ::std::option::Option<::std::string::String>,
     pub(crate) user_reference: ::std::option::Option<crate::types::UserReference>,
+    pub(crate) content_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl JournalRecordBuilder {
     /// <p>The unique identifier for the agent space containing this record</p>
@@ -177,6 +208,29 @@ impl JournalRecordBuilder {
     pub fn get_user_reference(&self) -> &::std::option::Option<crate::types::UserReference> {
         &self.user_reference
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `content`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `content` or [`set_content`](Self::set_content).
+    /// When it is set, the built value's `content` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn content_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.content_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `content`.
+    ///
+    /// Clearing it with `None` lets a value set with `content` or [`set_content`](Self::set_content) take effect again.
+    pub fn set_content_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.content_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `content`, if one was set.
+    pub fn get_content_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.content_v2
+    }
     /// Consumes the builder and constructs a [`JournalRecord`](crate::types::JournalRecord).
     /// This method will fail if any of the following fields are not set:
     /// - [`agent_space_id`](crate::types::builders::JournalRecordBuilder::agent_space_id)
@@ -205,7 +259,7 @@ impl JournalRecordBuilder {
                     "record_id was not specified but it is required when building JournalRecord",
                 )
             })?,
-            content: self.content.ok_or_else(|| {
+            content: crate::document_v2_slot::public_value(self.content_v2.as_ref(), self.content).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "content",
                     "content was not specified but it is required when building JournalRecord",
@@ -224,6 +278,20 @@ impl JournalRecordBuilder {
                 )
             })?,
             user_reference: self.user_reference,
+            content_v2: crate::document_v2_slot::DocumentV2Slot(self.content_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for JournalRecordBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("JournalRecordBuilder");
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("execution_id", &self.execution_id);
+        formatter.field("record_id", &self.record_id);
+        formatter.field("content", &self.content);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("record_type", &self.record_type);
+        formatter.field("user_reference", &self.user_reference);
+        formatter.finish()
     }
 }

@@ -86,6 +86,7 @@ impl UpdateDirectorySetupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_directory_setup::UpdateDirectorySetup::orchestrate(&runtime_plugins, input).await
     }
 

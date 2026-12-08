@@ -86,6 +86,7 @@ impl ListComplianceItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_compliance_items::ListComplianceItems::orchestrate(&runtime_plugins, input).await
     }
 

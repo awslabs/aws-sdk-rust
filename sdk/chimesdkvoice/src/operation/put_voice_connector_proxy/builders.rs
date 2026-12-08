@@ -92,6 +92,7 @@ impl PutVoiceConnectorProxyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_voice_connector_proxy::PutVoiceConnectorProxy::orchestrate(&runtime_plugins, input).await
     }
 

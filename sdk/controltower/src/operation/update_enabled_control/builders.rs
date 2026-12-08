@@ -89,6 +89,7 @@ impl UpdateEnabledControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_enabled_control::UpdateEnabledControl::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetAccountDataRetentionStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_account_data_retention_storage::GetAccountDataRetentionStorage::orchestrate(&runtime_plugins, input).await
     }
 

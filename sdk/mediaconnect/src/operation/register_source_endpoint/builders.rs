@@ -86,6 +86,7 @@ impl RegisterSourceEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_source_endpoint::RegisterSourceEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

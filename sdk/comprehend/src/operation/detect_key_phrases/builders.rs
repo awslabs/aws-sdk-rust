@@ -86,6 +86,7 @@ impl DetectKeyPhrasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_key_phrases::DetectKeyPhrases::orchestrate(&runtime_plugins, input).await
     }
 

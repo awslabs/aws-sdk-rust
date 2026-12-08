@@ -86,6 +86,7 @@ impl ListCustomPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_custom_permissions::ListCustomPermissions::orchestrate(&runtime_plugins, input).await
     }
 

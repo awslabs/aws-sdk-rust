@@ -86,6 +86,7 @@ impl GetInstanceTpmEkPubFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_instance_tpm_ek_pub::GetInstanceTpmEkPub::orchestrate(&runtime_plugins, input).await
     }
 

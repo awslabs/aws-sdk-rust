@@ -86,6 +86,7 @@ impl ValidatePullThroughCacheRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_pull_through_cache_rule::ValidatePullThroughCacheRule::orchestrate(&runtime_plugins, input).await
     }
 

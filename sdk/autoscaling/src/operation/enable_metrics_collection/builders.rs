@@ -87,6 +87,7 @@ impl EnableMetricsCollectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_metrics_collection::EnableMetricsCollection::orchestrate(&runtime_plugins, input).await
     }
 

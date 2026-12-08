@@ -86,6 +86,7 @@ impl DeleteScraperLoggingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_scraper_logging_configuration::DeleteScraperLoggingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetAppsListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_apps_list::GetAppsList::orchestrate(&runtime_plugins, input).await
     }
 

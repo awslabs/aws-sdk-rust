@@ -86,6 +86,7 @@ impl DeleteClusterPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cluster_policy::DeleteClusterPolicy::orchestrate(&runtime_plugins, input).await
     }
 

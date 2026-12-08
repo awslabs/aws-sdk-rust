@@ -88,6 +88,7 @@ impl ListSnapshotBlocksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_snapshot_blocks::ListSnapshotBlocks::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateWorkGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_work_group::CreateWorkGroup::orchestrate(&runtime_plugins, input).await
     }
 

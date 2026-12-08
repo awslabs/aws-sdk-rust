@@ -109,6 +109,7 @@ impl AssumeRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_role::AssumeRole::orchestrate(&runtime_plugins, input).await
     }
 

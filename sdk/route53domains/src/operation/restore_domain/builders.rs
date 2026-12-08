@@ -91,6 +91,7 @@ impl RestoreDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_domain::RestoreDomain::orchestrate(&runtime_plugins, input).await
     }
 

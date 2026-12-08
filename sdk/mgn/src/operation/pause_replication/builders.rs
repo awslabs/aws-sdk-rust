@@ -86,6 +86,7 @@ impl PauseReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::pause_replication::PauseReplication::orchestrate(&runtime_plugins, input).await
     }
 

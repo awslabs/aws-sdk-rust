@@ -86,6 +86,7 @@ impl DescribeImageAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_image_associations::DescribeImageAssociations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartBuildBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_build_batch::StartBuildBatch::orchestrate(&runtime_plugins, input).await
     }
 

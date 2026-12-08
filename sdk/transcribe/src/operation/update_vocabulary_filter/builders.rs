@@ -87,6 +87,7 @@ impl UpdateVocabularyFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_vocabulary_filter::UpdateVocabularyFilter::orchestrate(&runtime_plugins, input).await
     }
 

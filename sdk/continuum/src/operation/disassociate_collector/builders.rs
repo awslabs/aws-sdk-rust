@@ -86,6 +86,7 @@ impl DisassociateCollectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_collector::DisassociateCollector::orchestrate(&runtime_plugins, input).await
     }
 

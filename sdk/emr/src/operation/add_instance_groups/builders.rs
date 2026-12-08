@@ -86,6 +86,7 @@ impl AddInstanceGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_instance_groups::AddInstanceGroups::orchestrate(&runtime_plugins, input).await
     }
 

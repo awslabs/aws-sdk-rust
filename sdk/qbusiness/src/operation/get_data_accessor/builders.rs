@@ -86,6 +86,7 @@ impl GetDataAccessorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_accessor::GetDataAccessor::orchestrate(&runtime_plugins, input).await
     }
 

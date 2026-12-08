@@ -95,6 +95,7 @@ impl SaveBrowserSessionProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::save_browser_session_profile::SaveBrowserSessionProfile::orchestrate(&runtime_plugins, input).await
     }
 

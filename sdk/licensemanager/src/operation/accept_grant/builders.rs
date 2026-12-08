@@ -86,6 +86,7 @@ impl AcceptGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_grant::AcceptGrant::orchestrate(&runtime_plugins, input).await
     }
 

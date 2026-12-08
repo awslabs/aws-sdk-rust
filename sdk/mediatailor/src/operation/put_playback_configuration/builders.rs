@@ -86,6 +86,7 @@ impl PutPlaybackConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_playback_configuration::PutPlaybackConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

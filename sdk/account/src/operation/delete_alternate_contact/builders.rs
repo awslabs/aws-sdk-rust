@@ -89,6 +89,7 @@ impl DeleteAlternateContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_alternate_contact::DeleteAlternateContact::orchestrate(&runtime_plugins, input).await
     }
 

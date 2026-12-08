@@ -87,6 +87,7 @@ impl StartImageScanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_image_scan::StartImageScan::orchestrate(&runtime_plugins, input).await
     }
 

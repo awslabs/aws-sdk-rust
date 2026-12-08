@@ -86,6 +86,7 @@ impl ListAppAssessmentResourceDriftsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_app_assessment_resource_drifts::ListAppAssessmentResourceDrifts::orchestrate(&runtime_plugins, input).await
     }
 

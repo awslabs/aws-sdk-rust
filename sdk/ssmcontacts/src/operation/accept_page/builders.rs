@@ -86,6 +86,7 @@ impl AcceptPageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_page::AcceptPage::orchestrate(&runtime_plugins, input).await
     }
 

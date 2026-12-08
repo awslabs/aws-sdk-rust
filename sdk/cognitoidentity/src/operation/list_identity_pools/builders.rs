@@ -87,6 +87,7 @@ impl ListIdentityPoolsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_identity_pools::ListIdentityPools::orchestrate(&runtime_plugins, input).await
     }
 

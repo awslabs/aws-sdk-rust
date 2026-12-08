@@ -86,6 +86,7 @@ impl DeleteNetworkInsightsPathFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_network_insights_path::DeleteNetworkInsightsPath::orchestrate(&runtime_plugins, input).await
     }
 

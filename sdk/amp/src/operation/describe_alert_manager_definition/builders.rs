@@ -86,6 +86,7 @@ impl DescribeAlertManagerDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_alert_manager_definition::DescribeAlertManagerDefinition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteRouterInputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_router_input::DeleteRouterInput::orchestrate(&runtime_plugins, input).await
     }
 

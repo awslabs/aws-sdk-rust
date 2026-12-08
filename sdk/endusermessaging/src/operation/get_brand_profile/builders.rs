@@ -86,6 +86,7 @@ impl GetBrandProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_brand_profile::GetBrandProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeLookupTablesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_lookup_tables::DescribeLookupTables::orchestrate(&runtime_plugins, input).await
     }
 

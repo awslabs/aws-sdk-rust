@@ -95,6 +95,7 @@ impl CreateVectorBucketFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_vector_bucket::CreateVectorBucket::orchestrate(&runtime_plugins, input).await
     }
 

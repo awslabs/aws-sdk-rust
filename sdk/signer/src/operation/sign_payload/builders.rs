@@ -86,6 +86,7 @@ impl SignPayloadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::sign_payload::SignPayload::orchestrate(&runtime_plugins, input).await
     }
 

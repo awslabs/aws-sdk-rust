@@ -86,6 +86,7 @@ impl DeleteDecoderManifestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_decoder_manifest::DeleteDecoderManifest::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl StartStreamTranscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_stream_transcription::StartStreamTranscription::orchestrate(&runtime_plugins, input).await
     }
 

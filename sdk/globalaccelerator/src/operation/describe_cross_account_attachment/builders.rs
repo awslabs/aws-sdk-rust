@@ -86,6 +86,7 @@ impl DescribeCrossAccountAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_cross_account_attachment::DescribeCrossAccountAttachment::orchestrate(&runtime_plugins, input).await
     }
 

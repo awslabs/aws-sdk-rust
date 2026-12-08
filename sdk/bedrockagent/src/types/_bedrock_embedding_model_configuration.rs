@@ -2,7 +2,7 @@
 
 /// <p>The vector configuration details for the Bedrock embeddings model.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct BedrockEmbeddingModelConfiguration {
     /// <p>The dimensions details for the vector configuration used on the Bedrock embeddings model.</p>
     pub dimensions: ::std::option::Option<i32>,
@@ -28,6 +28,7 @@ pub struct BedrockEmbeddingModelConfiguration {
     /// <p>The fields that this object accepts depend on the embedding model. For the settings that each model accepts, see the documentation for that model.</p>
     /// <p>For an example of a <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateKnowledgeBase.html">CreateKnowledgeBase</a> request that uses this field to configure a multimodal embedding model, see the <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateKnowledgeBase.html#API_agent_CreateKnowledgeBase_Examples">Examples</a> section of <a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_CreateKnowledgeBase.html">CreateKnowledgeBase</a>.</p>
     pub model_configuration: ::std::option::Option<::aws_smithy_types::Document>,
+    model_configuration_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl BedrockEmbeddingModelConfiguration {
     /// <p>The dimensions details for the vector configuration used on the Bedrock embeddings model.</p>
@@ -69,6 +70,33 @@ impl BedrockEmbeddingModelConfiguration {
         self.model_configuration.as_ref()
     }
 }
+impl ::std::fmt::Debug for BedrockEmbeddingModelConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("BedrockEmbeddingModelConfiguration");
+        formatter.field("dimensions", &self.dimensions);
+        formatter.field("embedding_data_type", &self.embedding_data_type);
+        formatter.field("audio", &self.audio);
+        formatter.field("video", &self.video);
+        formatter.field("model_configuration", &self.model_configuration);
+        formatter.finish()
+    }
+}
+impl BedrockEmbeddingModelConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_configuration`, unless `model_configuration` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `model_configuration` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `model_configuration` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `model_configuration`.
+    pub fn model_configuration_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.model_configuration_v2.0.as_ref(), self.model_configuration.as_ref())
+    }
+}
 impl BedrockEmbeddingModelConfiguration {
     /// Creates a new builder-style object to manufacture [`BedrockEmbeddingModelConfiguration`](crate::types::BedrockEmbeddingModelConfiguration).
     pub fn builder() -> crate::types::builders::BedrockEmbeddingModelConfigurationBuilder {
@@ -77,7 +105,7 @@ impl BedrockEmbeddingModelConfiguration {
 }
 
 /// A builder for [`BedrockEmbeddingModelConfiguration`](crate::types::BedrockEmbeddingModelConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct BedrockEmbeddingModelConfigurationBuilder {
     pub(crate) dimensions: ::std::option::Option<i32>,
@@ -85,6 +113,7 @@ pub struct BedrockEmbeddingModelConfigurationBuilder {
     pub(crate) audio: ::std::option::Option<::std::vec::Vec<crate::types::AudioConfiguration>>,
     pub(crate) video: ::std::option::Option<::std::vec::Vec<crate::types::VideoConfiguration>>,
     pub(crate) model_configuration: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) model_configuration_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl BedrockEmbeddingModelConfigurationBuilder {
     /// <p>The dimensions details for the vector configuration used on the Bedrock embeddings model.</p>
@@ -211,6 +240,27 @@ impl BedrockEmbeddingModelConfigurationBuilder {
     pub fn get_model_configuration(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.model_configuration
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_configuration`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `model_configuration` or [`set_model_configuration`](Self::set_model_configuration).
+    /// When it is set, the built value's `model_configuration` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn model_configuration_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.model_configuration_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_configuration`.
+    ///
+    /// Clearing it with `None` lets a value set with `model_configuration` or [`set_model_configuration`](Self::set_model_configuration) take effect again.
+    pub fn set_model_configuration_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.model_configuration_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_configuration`, if one was set.
+    pub fn get_model_configuration_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.model_configuration_v2
+    }
     /// Consumes the builder and constructs a [`BedrockEmbeddingModelConfiguration`](crate::types::BedrockEmbeddingModelConfiguration).
     pub fn build(self) -> crate::types::BedrockEmbeddingModelConfiguration {
         crate::types::BedrockEmbeddingModelConfiguration {
@@ -218,7 +268,19 @@ impl BedrockEmbeddingModelConfigurationBuilder {
             embedding_data_type: self.embedding_data_type,
             audio: self.audio,
             video: self.video,
-            model_configuration: self.model_configuration,
+            model_configuration: crate::document_v2_slot::public_value(self.model_configuration_v2.as_ref(), self.model_configuration),
+            model_configuration_v2: crate::document_v2_slot::DocumentV2Slot(self.model_configuration_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for BedrockEmbeddingModelConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("BedrockEmbeddingModelConfigurationBuilder");
+        formatter.field("dimensions", &self.dimensions);
+        formatter.field("embedding_data_type", &self.embedding_data_type);
+        formatter.field("audio", &self.audio);
+        formatter.field("video", &self.video);
+        formatter.field("model_configuration", &self.model_configuration);
+        formatter.finish()
     }
 }

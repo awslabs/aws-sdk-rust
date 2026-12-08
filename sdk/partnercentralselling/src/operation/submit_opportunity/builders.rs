@@ -86,6 +86,7 @@ impl SubmitOpportunityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::submit_opportunity::SubmitOpportunity::orchestrate(&runtime_plugins, input).await
     }
 

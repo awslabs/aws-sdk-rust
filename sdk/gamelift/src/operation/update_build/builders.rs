@@ -90,6 +90,7 @@ impl UpdateBuildFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_build::UpdateBuild::orchestrate(&runtime_plugins, input).await
     }
 

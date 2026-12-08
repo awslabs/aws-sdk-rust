@@ -89,6 +89,7 @@ impl CreateResourceMetricsConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_resource_metrics_configuration::CreateResourceMetricsConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

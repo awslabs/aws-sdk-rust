@@ -88,6 +88,7 @@ impl RegisterDelegatedAdministratorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_delegated_administrator::RegisterDelegatedAdministrator::orchestrate(&runtime_plugins, input).await
     }
 

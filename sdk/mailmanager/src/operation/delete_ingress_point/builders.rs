@@ -86,6 +86,7 @@ impl DeleteIngressPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ingress_point::DeleteIngressPoint::orchestrate(&runtime_plugins, input).await
     }
 

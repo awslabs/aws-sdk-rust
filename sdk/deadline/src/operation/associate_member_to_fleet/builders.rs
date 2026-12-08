@@ -86,6 +86,7 @@ impl AssociateMemberToFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_member_to_fleet::AssociateMemberToFleet::orchestrate(&runtime_plugins, input).await
     }
 

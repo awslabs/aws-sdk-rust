@@ -90,6 +90,7 @@ impl GetEnrollmentStatusesForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_enrollment_statuses_for_organization::GetEnrollmentStatusesForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

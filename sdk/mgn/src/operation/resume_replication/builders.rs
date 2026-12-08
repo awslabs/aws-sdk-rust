@@ -86,6 +86,7 @@ impl ResumeReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_replication::ResumeReplication::orchestrate(&runtime_plugins, input).await
     }
 

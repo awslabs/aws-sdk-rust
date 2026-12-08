@@ -86,6 +86,7 @@ impl UpdateLicenseAssetRulesetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_license_asset_ruleset::UpdateLicenseAssetRuleset::orchestrate(&runtime_plugins, input).await
     }
 

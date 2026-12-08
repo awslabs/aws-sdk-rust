@@ -89,6 +89,7 @@ impl GetCollaborationIdNamespaceAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_collaboration_id_namespace_association::GetCollaborationIdNamespaceAssociation::orchestrate(&runtime_plugins, input)
             .await
     }

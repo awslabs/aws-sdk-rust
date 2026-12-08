@@ -86,6 +86,7 @@ impl GetDeploymentConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_deployment_config::GetDeploymentConfig::orchestrate(&runtime_plugins, input).await
     }
 

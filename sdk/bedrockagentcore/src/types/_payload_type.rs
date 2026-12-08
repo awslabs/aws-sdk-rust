@@ -10,6 +10,8 @@ pub enum PayloadType {
     Conversational(crate::types::Conversational),
     /// <p>The JSON content of the payload. Use this type to store non-conversational, JSON-formatted data, such as behavioral events, activity logs, or system events.</p>
     Json(crate::types::MemoryJsonData),
+    /// Contains the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `blob` member.
+    BlobV2(::aws_smithy_types::DocumentV2),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -60,6 +62,18 @@ impl PayloadType {
     pub fn is_json(&self) -> bool {
         self.as_json().is_ok()
     }
+    /// Tries to extract the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `blob` member. Returns `Err(&Self)` for every other variant.
+    pub fn as_blob_v2(&self) -> ::std::result::Result<&::aws_smithy_types::DocumentV2, &Self> {
+        if let Self::BlobV2(value) = self {
+            ::std::result::Result::Ok(value)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is [`BlobV2`](Self::BlobV2).
+    pub fn is_blob_v2(&self) -> bool {
+        self.as_blob_v2().is_ok()
+    }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {
         matches!(self, Self::Unknown)
@@ -71,6 +85,7 @@ impl ::std::fmt::Debug for PayloadType {
             PayloadType::Blob(_) => f.debug_tuple("*** Sensitive Data Redacted ***").finish(),
             PayloadType::Conversational(val) => f.debug_tuple("Conversational").field(&val).finish(),
             PayloadType::Json(_) => f.debug_tuple("*** Sensitive Data Redacted ***").finish(),
+            PayloadType::BlobV2(_) => f.debug_tuple("*** Sensitive Data Redacted ***").finish(),
             PayloadType::Unknown => f.debug_tuple("Unknown").finish(),
         }
     }

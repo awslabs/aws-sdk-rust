@@ -86,6 +86,7 @@ impl ListRecommenderSchemasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recommender_schemas::ListRecommenderSchemas::orchestrate(&runtime_plugins, input).await
     }
 

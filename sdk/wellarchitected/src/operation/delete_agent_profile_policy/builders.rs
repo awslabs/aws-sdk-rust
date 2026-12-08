@@ -86,6 +86,7 @@ impl DeleteAgentProfilePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agent_profile_policy::DeleteAgentProfilePolicy::orchestrate(&runtime_plugins, input).await
     }
 

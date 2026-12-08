@@ -103,6 +103,7 @@ impl ChangeMessageVisibilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::change_message_visibility::ChangeMessageVisibility::orchestrate(&runtime_plugins, input).await
     }
 

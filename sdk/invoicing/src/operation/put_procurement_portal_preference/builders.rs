@@ -87,6 +87,7 @@ impl PutProcurementPortalPreferenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_procurement_portal_preference::PutProcurementPortalPreference::orchestrate(&runtime_plugins, input).await
     }
 
@@ -137,45 +138,45 @@ impl PutProcurementPortalPreferenceFluentBuilder {
     pub fn get_selector(&self) -> &::std::option::Option<crate::types::ProcurementPortalPreferenceSelector> {
         self.inner.get_selector()
     }
-    /// <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.</p>
+    /// <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn procurement_portal_shared_secret(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.procurement_portal_shared_secret(input.into());
         self
     }
-    /// <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.</p>
+    /// <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn set_procurement_portal_shared_secret(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_procurement_portal_shared_secret(input);
         self
     }
-    /// <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.</p>
+    /// <p>The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn get_procurement_portal_shared_secret(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_procurement_portal_shared_secret()
     }
-    /// <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
+    /// <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn procurement_portal_instance_endpoint(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.procurement_portal_instance_endpoint(input.into());
         self
     }
-    /// <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
+    /// <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn set_procurement_portal_instance_endpoint(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_procurement_portal_instance_endpoint(input);
         self
     }
-    /// <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
+    /// <p>The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn get_procurement_portal_instance_endpoint(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_procurement_portal_instance_endpoint()
     }
-    /// <p>Updated configuration settings for the test environment of the procurement portal.</p>
+    /// <p>Updated configuration settings for the test environment of the procurement portal. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn test_env_preference(mut self, input: crate::types::TestEnvPreferenceInput) -> Self {
         self.inner = self.inner.test_env_preference(input);
         self
     }
-    /// <p>Updated configuration settings for the test environment of the procurement portal.</p>
+    /// <p>Updated configuration settings for the test environment of the procurement portal. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn set_test_env_preference(mut self, input: ::std::option::Option<crate::types::TestEnvPreferenceInput>) -> Self {
         self.inner = self.inner.set_test_env_preference(input);
         self
     }
-    /// <p>Updated configuration settings for the test environment of the procurement portal.</p>
+    /// <p>Updated configuration settings for the test environment of the procurement portal. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn get_test_env_preference(&self) -> &::std::option::Option<crate::types::TestEnvPreferenceInput> {
         self.inner.get_test_env_preference()
     }
@@ -207,17 +208,17 @@ impl PutProcurementPortalPreferenceFluentBuilder {
     pub fn get_einvoice_delivery_preference(&self) -> &::std::option::Option<crate::types::EinvoiceDeliveryPreference> {
         self.inner.get_einvoice_delivery_preference()
     }
-    /// <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>
+    /// <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
     pub fn purchase_order_retrieval_enabled(mut self, input: bool) -> Self {
         self.inner = self.inner.purchase_order_retrieval_enabled(input);
         self
     }
-    /// <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>
+    /// <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
     pub fn set_purchase_order_retrieval_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_purchase_order_retrieval_enabled(input);
         self
     }
-    /// <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.</p>
+    /// <p>Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
     pub fn get_purchase_order_retrieval_enabled(&self) -> &::std::option::Option<bool> {
         self.inner.get_purchase_order_retrieval_enabled()
     }
@@ -254,17 +255,17 @@ impl PutProcurementPortalPreferenceFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_contacts`](Self::set_contacts).
     ///
-    /// <p>Updated list of contact information for portal administrators and technical contacts.</p>
+    /// <p>Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
     pub fn contacts(mut self, input: crate::types::Contact) -> Self {
         self.inner = self.inner.contacts(input);
         self
     }
-    /// <p>Updated list of contact information for portal administrators and technical contacts.</p>
+    /// <p>Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
     pub fn set_contacts(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Contact>>) -> Self {
         self.inner = self.inner.set_contacts(input);
         self
     }
-    /// <p>Updated list of contact information for portal administrators and technical contacts.</p>
+    /// <p>Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
     pub fn get_contacts(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Contact>> {
         self.inner.get_contacts()
     }

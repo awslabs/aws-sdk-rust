@@ -89,6 +89,7 @@ impl UpdateCustomRoutingAcceleratorAttributesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_custom_routing_accelerator_attributes::UpdateCustomRoutingAcceleratorAttributes::orchestrate(&runtime_plugins, input)
             .await
     }

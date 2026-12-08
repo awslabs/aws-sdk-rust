@@ -86,6 +86,7 @@ impl DeleteCandidateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_candidate::DeleteCandidate::orchestrate(&runtime_plugins, input).await
     }
 

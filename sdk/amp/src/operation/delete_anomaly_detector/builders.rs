@@ -86,6 +86,7 @@ impl DeleteAnomalyDetectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_anomaly_detector::DeleteAnomalyDetector::orchestrate(&runtime_plugins, input).await
     }
 

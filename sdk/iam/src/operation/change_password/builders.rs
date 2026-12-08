@@ -87,6 +87,7 @@ impl ChangePasswordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::change_password::ChangePassword::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetConformancePackComplianceSummaryFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_conformance_pack_compliance_summary::GetConformancePackComplianceSummary::orchestrate(&runtime_plugins, input).await
     }
 

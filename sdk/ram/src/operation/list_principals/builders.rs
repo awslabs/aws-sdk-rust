@@ -88,6 +88,7 @@ impl ListPrincipalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_principals::ListPrincipals::orchestrate(&runtime_plugins, input).await
     }
 

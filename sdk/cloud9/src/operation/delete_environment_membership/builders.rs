@@ -88,6 +88,7 @@ impl DeleteEnvironmentMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_environment_membership::DeleteEnvironmentMembership::orchestrate(&runtime_plugins, input).await
     }
 

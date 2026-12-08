@@ -89,6 +89,7 @@ impl ListGameServersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_game_servers::ListGameServers::orchestrate(&runtime_plugins, input).await
     }
 

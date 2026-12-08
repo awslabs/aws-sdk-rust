@@ -86,6 +86,7 @@ impl BatchDeleteAutomationRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_automation_rules::BatchDeleteAutomationRules::orchestrate(&runtime_plugins, input).await
     }
 

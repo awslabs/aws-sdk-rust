@@ -86,6 +86,7 @@ impl BatchDeleteDatasetDataSegmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_dataset_data_segments::BatchDeleteDatasetDataSegments::orchestrate(&runtime_plugins, input).await
     }
 

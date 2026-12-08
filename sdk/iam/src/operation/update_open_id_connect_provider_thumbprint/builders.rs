@@ -95,6 +95,7 @@ impl UpdateOpenIDConnectProviderThumbprintFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_open_id_connect_provider_thumbprint::UpdateOpenIDConnectProviderThumbprint::orchestrate(&runtime_plugins, input)
             .await
     }

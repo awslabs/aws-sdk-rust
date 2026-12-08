@@ -97,6 +97,7 @@ impl TransactGetItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::transact_get_items::TransactGetItems::orchestrate(&runtime_plugins, input).await
     }
 

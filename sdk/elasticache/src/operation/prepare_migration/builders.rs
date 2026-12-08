@@ -86,6 +86,7 @@ impl PrepareMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::prepare_migration::PrepareMigration::orchestrate(&runtime_plugins, input).await
     }
 

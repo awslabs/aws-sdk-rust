@@ -88,6 +88,7 @@ impl DeregisterNotificationHubFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_notification_hub::DeregisterNotificationHub::orchestrate(&runtime_plugins, input).await
     }
 

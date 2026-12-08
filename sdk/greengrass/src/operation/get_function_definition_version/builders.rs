@@ -86,6 +86,7 @@ impl GetFunctionDefinitionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_function_definition_version::GetFunctionDefinitionVersion::orchestrate(&runtime_plugins, input).await
     }
 

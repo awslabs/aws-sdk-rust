@@ -97,6 +97,7 @@ impl RollbackInstanceRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rollback_instance_refresh::RollbackInstanceRefresh::orchestrate(&runtime_plugins, input).await
     }
 

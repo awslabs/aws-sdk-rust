@@ -86,6 +86,7 @@ impl DeleteAllowListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_allow_list::DeleteAllowList::orchestrate(&runtime_plugins, input).await
     }
 

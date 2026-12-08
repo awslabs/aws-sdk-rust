@@ -97,6 +97,7 @@ impl DeleteStateMachineVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_state_machine_version::DeleteStateMachineVersion::orchestrate(&runtime_plugins, input).await
     }
 

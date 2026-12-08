@@ -1311,7 +1311,7 @@ impl Builder {
     /// use aws_sdk_servicecatalog::config::BehaviorVersion;
     ///
     /// let config = aws_sdk_servicecatalog::Config::builder()
-    ///     .behavior_version(BehaviorVersion::v2023_11_09())
+    ///     .behavior_version(BehaviorVersion::v2026_11_17())
     ///     // ...
     ///     .build();
     /// let client = aws_sdk_servicecatalog::Client::from_conf(config);
@@ -1346,7 +1346,7 @@ impl Builder {
     /// use aws_sdk_servicecatalog::config::BehaviorVersion;
     ///
     /// let config = aws_sdk_servicecatalog::Config::builder()
-    ///     .behavior_version(BehaviorVersion::v2023_11_09())
+    ///     .behavior_version(BehaviorVersion::v2026_11_17())
     ///     // ...
     ///     .build();
     /// let client = aws_sdk_servicecatalog::Client::from_conf(config);

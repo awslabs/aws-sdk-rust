@@ -86,6 +86,7 @@ impl StopIngestionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_ingestion_job::StopIngestionJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl SendDiagnosticInterruptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_diagnostic_interrupt::SendDiagnosticInterrupt::orchestrate(&runtime_plugins, input).await
     }
 

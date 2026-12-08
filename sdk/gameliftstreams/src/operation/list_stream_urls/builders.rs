@@ -86,6 +86,7 @@ impl ListStreamUrlsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stream_urls::ListStreamUrls::orchestrate(&runtime_plugins, input).await
     }
 

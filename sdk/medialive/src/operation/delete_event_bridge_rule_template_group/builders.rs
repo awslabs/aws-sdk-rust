@@ -87,6 +87,7 @@ impl DeleteEventBridgeRuleTemplateGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_event_bridge_rule_template_group::DeleteEventBridgeRuleTemplateGroup::orchestrate(&runtime_plugins, input).await
     }
 

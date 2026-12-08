@@ -116,6 +116,7 @@ impl ConnectCustomKeyStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::connect_custom_key_store::ConnectCustomKeyStore::orchestrate(&runtime_plugins, input).await
     }
 

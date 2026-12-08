@@ -89,6 +89,7 @@ impl CreateCredentialProviderPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_credential_provider_pool::CreateCredentialProviderPool::orchestrate(&runtime_plugins, input).await
     }
 

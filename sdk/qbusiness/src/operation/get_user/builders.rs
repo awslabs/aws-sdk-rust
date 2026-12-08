@@ -80,6 +80,7 @@ impl GetUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_user::GetUser::orchestrate(&runtime_plugins, input).await
     }
 

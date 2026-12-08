@@ -86,6 +86,7 @@ impl UpdateTrafficPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_traffic_policy::UpdateTrafficPolicy::orchestrate(&runtime_plugins, input).await
     }
 

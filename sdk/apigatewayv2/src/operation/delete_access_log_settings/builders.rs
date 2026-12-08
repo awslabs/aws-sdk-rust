@@ -86,6 +86,7 @@ impl DeleteAccessLogSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_access_log_settings::DeleteAccessLogSettings::orchestrate(&runtime_plugins, input).await
     }
 

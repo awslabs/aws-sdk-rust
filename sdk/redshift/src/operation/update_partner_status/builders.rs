@@ -86,6 +86,7 @@ impl UpdatePartnerStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_partner_status::UpdatePartnerStatus::orchestrate(&runtime_plugins, input).await
     }
 

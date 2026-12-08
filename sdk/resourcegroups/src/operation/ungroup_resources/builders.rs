@@ -92,6 +92,7 @@ impl UngroupResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::ungroup_resources::UngroupResources::orchestrate(&runtime_plugins, input).await
     }
 

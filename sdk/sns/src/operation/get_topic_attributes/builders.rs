@@ -86,6 +86,7 @@ impl GetTopicAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_topic_attributes::GetTopicAttributes::orchestrate(&runtime_plugins, input).await
     }
 

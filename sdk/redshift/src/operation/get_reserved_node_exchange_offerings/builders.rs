@@ -86,6 +86,7 @@ impl GetReservedNodeExchangeOfferingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_reserved_node_exchange_offerings::GetReservedNodeExchangeOfferings::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateRecommenderSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_recommender_schema::CreateRecommenderSchema::orchestrate(&runtime_plugins, input).await
     }
 

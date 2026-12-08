@@ -83,6 +83,7 @@ impl StartBulkAssociateWirelessDeviceWithMulticastGroupFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::start_bulk_associate_wireless_device_with_multicast_group::StartBulkAssociateWirelessDeviceWithMulticastGroup::orchestrate(
             &runtime_plugins,
             input,

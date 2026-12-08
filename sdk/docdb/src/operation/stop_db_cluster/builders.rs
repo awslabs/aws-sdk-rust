@@ -86,6 +86,7 @@ impl StopDBClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_db_cluster::StopDBCluster::orchestrate(&runtime_plugins, input).await
     }
 

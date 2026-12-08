@@ -86,6 +86,7 @@ impl ListBridgesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bridges::ListBridges::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl ActivatePipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::activate_pipeline::ActivatePipeline::orchestrate(&runtime_plugins, input).await
     }
 

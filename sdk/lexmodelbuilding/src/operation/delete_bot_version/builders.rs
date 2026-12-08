@@ -88,6 +88,7 @@ impl DeleteBotVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bot_version::DeleteBotVersion::orchestrate(&runtime_plugins, input).await
     }
 

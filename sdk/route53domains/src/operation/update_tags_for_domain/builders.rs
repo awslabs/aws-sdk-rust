@@ -87,6 +87,7 @@ impl UpdateTagsForDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_tags_for_domain::UpdateTagsForDomain::orchestrate(&runtime_plugins, input).await
     }
 

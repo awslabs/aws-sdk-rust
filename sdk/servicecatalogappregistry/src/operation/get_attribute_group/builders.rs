@@ -86,6 +86,7 @@ impl GetAttributeGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_attribute_group::GetAttributeGroup::orchestrate(&runtime_plugins, input).await
     }
 

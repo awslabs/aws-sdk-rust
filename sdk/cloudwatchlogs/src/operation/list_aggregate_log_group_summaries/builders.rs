@@ -87,6 +87,7 @@ impl ListAggregateLogGroupSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_aggregate_log_group_summaries::ListAggregateLogGroupSummaries::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateEmailChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_email_channel::UpdateEmailChannel::orchestrate(&runtime_plugins, input).await
     }
 

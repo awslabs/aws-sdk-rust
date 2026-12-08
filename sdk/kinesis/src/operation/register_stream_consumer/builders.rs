@@ -90,6 +90,7 @@ impl RegisterStreamConsumerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_stream_consumer::RegisterStreamConsumer::orchestrate(&runtime_plugins, input).await
     }
 

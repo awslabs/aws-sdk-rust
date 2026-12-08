@@ -86,6 +86,7 @@ impl UpdateExpirationForHITFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_expiration_for_hit::UpdateExpirationForHIT::orchestrate(&runtime_plugins, input).await
     }
 

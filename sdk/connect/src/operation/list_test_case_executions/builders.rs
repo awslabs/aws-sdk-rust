@@ -86,6 +86,7 @@ impl ListTestCaseExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_test_case_executions::ListTestCaseExecutions::orchestrate(&runtime_plugins, input).await
     }
 

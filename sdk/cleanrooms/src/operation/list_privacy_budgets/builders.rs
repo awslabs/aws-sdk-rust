@@ -86,6 +86,7 @@ impl ListPrivacyBudgetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_privacy_budgets::ListPrivacyBudgets::orchestrate(&runtime_plugins, input).await
     }
 

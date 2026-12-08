@@ -91,6 +91,7 @@ impl PurchaseScheduledInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::purchase_scheduled_instances::PurchaseScheduledInstances::orchestrate(&runtime_plugins, input).await
     }
 

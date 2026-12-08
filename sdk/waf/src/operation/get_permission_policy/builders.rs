@@ -90,6 +90,7 @@ impl GetPermissionPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_permission_policy::GetPermissionPolicy::orchestrate(&runtime_plugins, input).await
     }
 

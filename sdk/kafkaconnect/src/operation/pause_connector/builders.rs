@@ -86,6 +86,7 @@ impl PauseConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::pause_connector::PauseConnector::orchestrate(&runtime_plugins, input).await
     }
 

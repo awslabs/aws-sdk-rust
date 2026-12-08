@@ -86,6 +86,7 @@ impl DeleteIngestionStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ingestion_stream::DeleteIngestionStream::orchestrate(&runtime_plugins, input).await
     }
 

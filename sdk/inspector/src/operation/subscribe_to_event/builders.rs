@@ -86,6 +86,7 @@ impl SubscribeToEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::subscribe_to_event::SubscribeToEvent::orchestrate(&runtime_plugins, input).await
     }
 

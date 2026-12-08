@@ -87,6 +87,7 @@ impl PutInsightRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_insight_rule::PutInsightRule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -105,6 +105,7 @@ impl CloseAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::close_account::CloseAccount::orchestrate(&runtime_plugins, input).await
     }
 

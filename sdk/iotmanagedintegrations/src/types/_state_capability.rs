@@ -12,6 +12,7 @@ pub struct StateCapability {
     pub version: ::std::string::String,
     /// <p>Describe the command capability with the properties it supports.</p>
     pub properties: ::std::option::Option<::aws_smithy_types::Document>,
+    properties_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl StateCapability {
     /// <p>The id of the managed thing in the capability report.</p>
@@ -45,6 +46,22 @@ impl ::std::fmt::Debug for StateCapability {
     }
 }
 impl StateCapability {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `properties`, unless `properties` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `properties` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `properties` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `properties`.
+    pub fn properties_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.properties_v2.0.as_ref(), self.properties.as_ref())
+    }
+}
+impl StateCapability {
     /// Creates a new builder-style object to manufacture [`StateCapability`](crate::types::StateCapability).
     pub fn builder() -> crate::types::builders::StateCapabilityBuilder {
         crate::types::builders::StateCapabilityBuilder::default()
@@ -59,6 +76,7 @@ pub struct StateCapabilityBuilder {
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) version: ::std::option::Option<::std::string::String>,
     pub(crate) properties: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) properties_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl StateCapabilityBuilder {
     /// <p>The id of the managed thing in the capability report.</p>
@@ -120,6 +138,27 @@ impl StateCapabilityBuilder {
     pub fn get_properties(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.properties
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `properties`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `properties` or [`set_properties`](Self::set_properties).
+    /// When it is set, the built value's `properties` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn properties_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.properties_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `properties`.
+    ///
+    /// Clearing it with `None` lets a value set with `properties` or [`set_properties`](Self::set_properties) take effect again.
+    pub fn set_properties_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.properties_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `properties`, if one was set.
+    pub fn get_properties_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.properties_v2
+    }
     /// Consumes the builder and constructs a [`StateCapability`](crate::types::StateCapability).
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](crate::types::builders::StateCapabilityBuilder::id)
@@ -145,7 +184,8 @@ impl StateCapabilityBuilder {
                     "version was not specified but it is required when building StateCapability",
                 )
             })?,
-            properties: self.properties,
+            properties: crate::document_v2_slot::public_value(self.properties_v2.as_ref(), self.properties),
+            properties_v2: crate::document_v2_slot::DocumentV2Slot(self.properties_v2),
         })
     }
 }

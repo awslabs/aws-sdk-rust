@@ -86,6 +86,7 @@ impl ListImageVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_image_versions::ListImageVersions::orchestrate(&runtime_plugins, input).await
     }
 

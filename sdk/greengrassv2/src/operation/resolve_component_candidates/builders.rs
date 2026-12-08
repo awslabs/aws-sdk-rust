@@ -90,6 +90,7 @@ impl ResolveComponentCandidatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resolve_component_candidates::ResolveComponentCandidates::orchestrate(&runtime_plugins, input).await
     }
 

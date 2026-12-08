@@ -88,6 +88,7 @@ impl BatchGetDocumentStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_document_status::BatchGetDocumentStatus::orchestrate(&runtime_plugins, input).await
     }
 

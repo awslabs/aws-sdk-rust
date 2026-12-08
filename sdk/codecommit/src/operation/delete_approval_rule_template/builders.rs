@@ -86,6 +86,7 @@ impl DeleteApprovalRuleTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_approval_rule_template::DeleteApprovalRuleTemplate::orchestrate(&runtime_plugins, input).await
     }
 

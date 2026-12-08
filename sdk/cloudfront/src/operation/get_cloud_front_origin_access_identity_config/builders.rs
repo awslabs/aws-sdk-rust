@@ -89,6 +89,7 @@ impl GetCloudFrontOriginAccessIdentityConfigFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_cloud_front_origin_access_identity_config::GetCloudFrontOriginAccessIdentityConfig::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -86,6 +86,7 @@ impl StopVoiceToneAnalysisTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_voice_tone_analysis_task::StopVoiceToneAnalysisTask::orchestrate(&runtime_plugins, input).await
     }
 

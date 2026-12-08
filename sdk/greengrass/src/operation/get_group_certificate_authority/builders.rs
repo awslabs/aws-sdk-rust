@@ -86,6 +86,7 @@ impl GetGroupCertificateAuthorityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_group_certificate_authority::GetGroupCertificateAuthority::orchestrate(&runtime_plugins, input).await
     }
 

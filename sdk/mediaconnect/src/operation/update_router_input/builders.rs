@@ -86,6 +86,7 @@ impl UpdateRouterInputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_router_input::UpdateRouterInput::orchestrate(&runtime_plugins, input).await
     }
 

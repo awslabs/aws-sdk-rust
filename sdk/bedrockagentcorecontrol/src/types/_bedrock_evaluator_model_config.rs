@@ -2,7 +2,7 @@
 
 /// <p>The configuration for using Amazon Bedrock models in evaluator assessments, including model selection and inference parameters.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct BedrockEvaluatorModelConfig {
     /// <p>The identifier of the Amazon Bedrock model to use for evaluation. Must be a supported foundation model available in your region.</p>
     pub model_id: ::std::string::String,
@@ -10,6 +10,7 @@ pub struct BedrockEvaluatorModelConfig {
     pub inference_config: ::std::option::Option<crate::types::InferenceConfiguration>,
     /// <p>Additional model-specific request fields to customize model behavior beyond the standard inference configuration.</p>
     pub additional_model_request_fields: ::std::option::Option<::aws_smithy_types::Document>,
+    additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl BedrockEvaluatorModelConfig {
     /// <p>The identifier of the Amazon Bedrock model to use for evaluation. Must be a supported foundation model available in your region.</p>
@@ -26,6 +27,34 @@ impl BedrockEvaluatorModelConfig {
         self.additional_model_request_fields.as_ref()
     }
 }
+impl ::std::fmt::Debug for BedrockEvaluatorModelConfig {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("BedrockEvaluatorModelConfig");
+        formatter.field("model_id", &self.model_id);
+        formatter.field("inference_config", &self.inference_config);
+        formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.finish()
+    }
+}
+impl BedrockEvaluatorModelConfig {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, unless `additional_model_request_fields` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `additional_model_request_fields` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `additional_model_request_fields` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `additional_model_request_fields`.
+    pub fn additional_model_request_fields_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(
+            self.additional_model_request_fields_v2.0.as_ref(),
+            self.additional_model_request_fields.as_ref(),
+        )
+    }
+}
 impl BedrockEvaluatorModelConfig {
     /// Creates a new builder-style object to manufacture [`BedrockEvaluatorModelConfig`](crate::types::BedrockEvaluatorModelConfig).
     pub fn builder() -> crate::types::builders::BedrockEvaluatorModelConfigBuilder {
@@ -34,12 +63,13 @@ impl BedrockEvaluatorModelConfig {
 }
 
 /// A builder for [`BedrockEvaluatorModelConfig`](crate::types::BedrockEvaluatorModelConfig).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct BedrockEvaluatorModelConfigBuilder {
     pub(crate) model_id: ::std::option::Option<::std::string::String>,
     pub(crate) inference_config: ::std::option::Option<crate::types::InferenceConfiguration>,
     pub(crate) additional_model_request_fields: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) additional_model_request_fields_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl BedrockEvaluatorModelConfigBuilder {
     /// <p>The identifier of the Amazon Bedrock model to use for evaluation. Must be a supported foundation model available in your region.</p>
@@ -85,6 +115,27 @@ impl BedrockEvaluatorModelConfigBuilder {
     pub fn get_additional_model_request_fields(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.additional_model_request_fields
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields).
+    /// When it is set, the built value's `additional_model_request_fields` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_model_request_fields_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.additional_model_request_fields_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields) take effect again.
+    pub fn set_additional_model_request_fields_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.additional_model_request_fields_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, if one was set.
+    pub fn get_additional_model_request_fields_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.additional_model_request_fields_v2
+    }
     /// Consumes the builder and constructs a [`BedrockEvaluatorModelConfig`](crate::types::BedrockEvaluatorModelConfig).
     /// This method will fail if any of the following fields are not set:
     /// - [`model_id`](crate::types::builders::BedrockEvaluatorModelConfigBuilder::model_id)
@@ -97,7 +148,20 @@ impl BedrockEvaluatorModelConfigBuilder {
                 )
             })?,
             inference_config: self.inference_config,
-            additional_model_request_fields: self.additional_model_request_fields,
+            additional_model_request_fields: crate::document_v2_slot::public_value(
+                self.additional_model_request_fields_v2.as_ref(),
+                self.additional_model_request_fields,
+            ),
+            additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_model_request_fields_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for BedrockEvaluatorModelConfigBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("BedrockEvaluatorModelConfigBuilder");
+        formatter.field("model_id", &self.model_id);
+        formatter.field("inference_config", &self.inference_config);
+        formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.finish()
     }
 }

@@ -86,6 +86,7 @@ impl DeleteFraudsterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_fraudster::DeleteFraudster::orchestrate(&runtime_plugins, input).await
     }
 

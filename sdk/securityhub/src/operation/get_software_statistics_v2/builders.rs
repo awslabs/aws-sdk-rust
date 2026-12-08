@@ -89,6 +89,7 @@ impl GetSoftwareStatisticsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_software_statistics_v2::GetSoftwareStatisticsV2::orchestrate(&runtime_plugins, input).await
     }
 

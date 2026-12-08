@@ -87,6 +87,7 @@ impl GetUploadStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_upload_status::GetUploadStatus::orchestrate(&runtime_plugins, input).await
     }
 

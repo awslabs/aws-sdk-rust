@@ -89,6 +89,7 @@ impl UpdateRoutingProfileAgentAvailabilityTimerFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_routing_profile_agent_availability_timer::UpdateRoutingProfileAgentAvailabilityTimer::orchestrate(
             &runtime_plugins,
             input,

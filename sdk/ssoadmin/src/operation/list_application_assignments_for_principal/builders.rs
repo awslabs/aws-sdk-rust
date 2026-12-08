@@ -89,6 +89,7 @@ impl ListApplicationAssignmentsForPrincipalFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_application_assignments_for_principal::ListApplicationAssignmentsForPrincipal::orchestrate(&runtime_plugins, input)
             .await
     }

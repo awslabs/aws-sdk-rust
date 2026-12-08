@@ -86,6 +86,7 @@ impl UpdateMonitoringScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_monitoring_schedule::UpdateMonitoringSchedule::orchestrate(&runtime_plugins, input).await
     }
 

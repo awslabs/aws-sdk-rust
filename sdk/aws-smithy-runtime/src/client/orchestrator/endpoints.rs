@@ -157,7 +157,9 @@ fn apply_endpoint_to_request(
                     ResolveEndpointError::message("invalid header name")
                         .with_source(Some(err.into()))
                 })?,
-                HeaderValue::from_str(value).map_err(|err| {
+                // Not `HeaderValue::from_str`, which rejects non-ASCII characters since `http`
+                // 1.6.0. Converting the UTF-8 bytes accepts the same values as `Headers`.
+                HeaderValue::from_bytes(value.as_bytes()).map_err(|err| {
                     ResolveEndpointError::message("invalid header value")
                         .with_source(Some(err.into()))
                 })?,
@@ -185,5 +187,23 @@ mod test {
             req.uri(),
             "https://prefix.subdomain.s3.amazon.com/foo?bar=1"
         );
+    }
+
+    #[test]
+    fn non_ascii_endpoint_headers_are_applied() {
+        let mut req = HttpRequest::empty();
+        let endpoint = Endpoint::builder()
+            .url("https://example.com")
+            .header("x-endpoint", "café 😹")
+            .build();
+        super::apply_endpoint_to_request(&mut req, &endpoint, None).expect("should succeed");
+        assert_eq!(Some("café 😹"), req.headers().get("x-endpoint"));
+
+        let endpoint = Endpoint::builder()
+            .url("https://example.com")
+            .header("x-endpoint", "a\nb")
+            .build();
+        super::apply_endpoint_to_request(&mut req, &endpoint, None)
+            .expect_err("control characters are still rejected");
     }
 }

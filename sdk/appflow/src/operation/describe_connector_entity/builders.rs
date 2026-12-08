@@ -86,6 +86,7 @@ impl DescribeConnectorEntityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_connector_entity::DescribeConnectorEntity::orchestrate(&runtime_plugins, input).await
     }
 

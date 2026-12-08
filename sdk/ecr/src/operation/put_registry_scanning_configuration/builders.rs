@@ -86,6 +86,7 @@ impl PutRegistryScanningConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_registry_scanning_configuration::PutRegistryScanningConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

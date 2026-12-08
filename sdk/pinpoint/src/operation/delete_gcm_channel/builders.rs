@@ -86,6 +86,7 @@ impl DeleteGcmChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_gcm_channel::DeleteGcmChannel::orchestrate(&runtime_plugins, input).await
     }
 

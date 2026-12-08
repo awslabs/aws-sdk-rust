@@ -86,6 +86,7 @@ impl BatchResetDevicesForUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_reset_devices_for_user::BatchResetDevicesForUser::orchestrate(&runtime_plugins, input).await
     }
 

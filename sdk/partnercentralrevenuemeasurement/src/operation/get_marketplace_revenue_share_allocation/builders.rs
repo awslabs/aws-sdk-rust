@@ -89,6 +89,7 @@ impl GetMarketplaceRevenueShareAllocationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_marketplace_revenue_share_allocation::GetMarketplaceRevenueShareAllocation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RejectSubscriptionRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_subscription_request::RejectSubscriptionRequest::orchestrate(&runtime_plugins, input).await
     }
 

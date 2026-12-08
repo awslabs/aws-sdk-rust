@@ -87,6 +87,7 @@ impl DeleteServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_server::DeleteServer::orchestrate(&runtime_plugins, input).await
     }
 

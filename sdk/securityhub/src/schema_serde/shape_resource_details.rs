@@ -1467,10 +1467,14 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ResourceDe
         if let Some(ref val) = self.code_repository {
             ser.write_struct(&RESOURCEDETAILS_MEMBER_CODE_REPOSITORY, val)?;
         }
-        if let Some(ref val) = self.azure_resource {
+        if let Some(val) = self.azure_resource_v2() {
+            ser.write_document_v2(&RESOURCEDETAILS_MEMBER_AZURE_RESOURCE, val)?;
+        } else if let Some(ref val) = self.azure_resource {
             ser.write_document(&RESOURCEDETAILS_MEMBER_AZURE_RESOURCE, val)?;
         }
-        if let Some(ref val) = self.gcp_resource {
+        if let Some(val) = self.gcp_resource_v2() {
+            ser.write_document_v2(&RESOURCEDETAILS_MEMBER_GCP_RESOURCE, val)?;
+        } else if let Some(ref val) = self.gcp_resource {
             ser.write_document(&RESOURCEDETAILS_MEMBER_GCP_RESOURCE, val)?;
         }
         Ok(())
@@ -2195,14 +2199,14 @@ impl crate::types::builders::ResourceDetailsBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.azure_resource = Some(deser.read_document(member)?);
+                        self.azure_resource_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(101) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.gcp_resource = Some(deser.read_document(member)?);
+                        self.gcp_resource_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

@@ -122,6 +122,7 @@ impl DeriveSharedSecretFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::derive_shared_secret::DeriveSharedSecret::orchestrate(&runtime_plugins, input).await
     }
 

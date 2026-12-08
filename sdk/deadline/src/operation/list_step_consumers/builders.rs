@@ -86,6 +86,7 @@ impl ListStepConsumersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_step_consumers::ListStepConsumers::orchestrate(&runtime_plugins, input).await
     }
 

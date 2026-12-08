@@ -87,6 +87,7 @@ impl ListRoleAliasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_role_aliases::ListRoleAliases::orchestrate(&runtime_plugins, input).await
     }
 

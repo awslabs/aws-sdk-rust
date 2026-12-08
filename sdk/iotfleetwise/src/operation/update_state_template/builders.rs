@@ -88,6 +88,7 @@ impl UpdateStateTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_state_template::UpdateStateTemplate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListTrackerConsumersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tracker_consumers::ListTrackerConsumers::orchestrate(&runtime_plugins, input).await
     }
 

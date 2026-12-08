@@ -87,6 +87,7 @@ impl DescribeTrainingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_training_job::DescribeTrainingJob::orchestrate(&runtime_plugins, input).await
     }
 

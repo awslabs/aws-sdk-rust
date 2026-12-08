@@ -86,6 +86,7 @@ impl UpdateDeploymentStrategyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_deployment_strategy::UpdateDeploymentStrategy::orchestrate(&runtime_plugins, input).await
     }
 

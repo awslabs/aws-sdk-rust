@@ -237,14 +237,29 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for ListConne
                 .expect("a SharedClientProtocol is required");
             #[allow(unused_mut)]
             let mut generic_builder = protocol.parse_error_metadata(response, _cfg).map_err(|e| {
-                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(e))
+                ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
+                    ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
+                        crate::operation::list_connector_definitions::ListConnectorDefinitionsError::unhandled(e),
+                    ),
+                )
             })?;
             generic_builder = ::aws_types::request_id::apply_request_id(generic_builder, headers);
             let generic = generic_builder.build();
+            let source = generic.code().and_then(|error_code| {
+                protocol.deserialize_error_response(response, _cfg).ok().and_then(|mut deser| {
+                    ::aws_smithy_schema::registry::reify_error(
+                        crate::error_type_registry::REGISTRY.or(&::aws_smithy_schema::registry::TypeRegistry::new()),
+                        error_code,
+                        &mut *deser,
+                    )
+                })
+            });
+            let err = match source {
+                    ::std::option::Option::Some(source) => <crate::operation::list_connector_definitions::ListConnectorDefinitionsError as ::aws_smithy_runtime_api::client::result::CreateUnhandledError>::create_unhandled_error(source, ::std::option::Option::Some(generic)),
+                    ::std::option::Option::None => crate::operation::list_connector_definitions::ListConnectorDefinitionsError::generic(generic),
+                };
             ::std::result::Result::Err(::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::operation(
-                ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(
-                    crate::operation::list_connector_definitions::ListConnectorDefinitionsError::generic(generic),
-                ),
+                ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(err),
             ))
         } else {
             let protocol = _cfg

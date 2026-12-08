@@ -87,6 +87,7 @@ impl PutFindingsPublicationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::put_findings_publication_configuration::PutFindingsPublicationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

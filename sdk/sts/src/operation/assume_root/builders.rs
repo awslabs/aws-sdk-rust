@@ -91,6 +91,7 @@ impl AssumeRootFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_root::AssumeRoot::orchestrate(&runtime_plugins, input).await
     }
 

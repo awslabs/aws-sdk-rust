@@ -102,6 +102,7 @@ impl RetireGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retire_grant::RetireGrant::orchestrate(&runtime_plugins, input).await
     }
 

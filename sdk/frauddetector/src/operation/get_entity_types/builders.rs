@@ -86,6 +86,7 @@ impl GetEntityTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_entity_types::GetEntityTypes::orchestrate(&runtime_plugins, input).await
     }
 

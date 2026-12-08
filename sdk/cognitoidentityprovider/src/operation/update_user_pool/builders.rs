@@ -101,6 +101,7 @@ impl UpdateUserPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_pool::UpdateUserPool::orchestrate(&runtime_plugins, input).await
     }
 

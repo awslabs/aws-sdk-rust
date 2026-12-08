@@ -87,6 +87,7 @@ impl AgenticRetrieveStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::agentic_retrieve_stream::AgenticRetrieveStream::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteOrganizationalUnitFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_organizational_unit::DeleteOrganizationalUnit::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl SearchNotificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_notifications::SearchNotifications::orchestrate(&runtime_plugins, input).await
     }
 

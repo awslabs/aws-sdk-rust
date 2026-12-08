@@ -86,6 +86,7 @@ impl ListTableStorageOptimizersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_table_storage_optimizers::ListTableStorageOptimizers::orchestrate(&runtime_plugins, input).await
     }
 

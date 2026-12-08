@@ -86,6 +86,7 @@ impl ListGatewayRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_gateway_rules::ListGatewayRules::orchestrate(&runtime_plugins, input).await
     }
 

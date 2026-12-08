@@ -140,6 +140,7 @@ impl CreateGameSessionQueueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_game_session_queue::CreateGameSessionQueue::orchestrate(&runtime_plugins, input).await
     }
 

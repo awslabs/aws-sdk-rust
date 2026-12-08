@@ -86,6 +86,7 @@ impl StopNotebookExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_notebook_execution::StopNotebookExecution::orchestrate(&runtime_plugins, input).await
     }
 

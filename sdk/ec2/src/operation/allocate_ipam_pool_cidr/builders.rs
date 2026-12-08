@@ -89,6 +89,7 @@ impl AllocateIpamPoolCidrFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::allocate_ipam_pool_cidr::AllocateIpamPoolCidr::orchestrate(&runtime_plugins, input).await
     }
 

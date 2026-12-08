@@ -98,6 +98,7 @@ impl ListAccessPointsForObjectLambdaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_access_points_for_object_lambda::ListAccessPointsForObjectLambda::orchestrate(&runtime_plugins, input).await
     }
 

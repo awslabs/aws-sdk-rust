@@ -86,6 +86,7 @@ impl EnableVgwRoutePropagationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_vgw_route_propagation::EnableVgwRoutePropagation::orchestrate(&runtime_plugins, input).await
     }
 

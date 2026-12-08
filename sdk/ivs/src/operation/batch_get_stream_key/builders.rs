@@ -86,6 +86,7 @@ impl BatchGetStreamKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_stream_key::BatchGetStreamKey::orchestrate(&runtime_plugins, input).await
     }
 

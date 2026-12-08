@@ -88,6 +88,7 @@ impl StartQueryMonitorTopContributorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_query_monitor_top_contributors::StartQueryMonitorTopContributors::orchestrate(&runtime_plugins, input).await
     }
 

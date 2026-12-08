@@ -86,6 +86,7 @@ impl ListPolicyTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_policy_templates::ListPolicyTemplates::orchestrate(&runtime_plugins, input).await
     }
 

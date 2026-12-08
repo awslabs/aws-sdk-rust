@@ -86,6 +86,7 @@ impl GetIpamPrefixListResolverRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ipam_prefix_list_resolver_rules::GetIpamPrefixListResolverRules::orchestrate(&runtime_plugins, input).await
     }
 

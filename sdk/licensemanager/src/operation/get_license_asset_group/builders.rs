@@ -86,6 +86,7 @@ impl GetLicenseAssetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_license_asset_group::GetLicenseAssetGroup::orchestrate(&runtime_plugins, input).await
     }
 

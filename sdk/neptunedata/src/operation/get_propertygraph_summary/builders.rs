@@ -87,6 +87,7 @@ impl GetPropertygraphSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_propertygraph_summary::GetPropertygraphSummary::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeRouterConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_router_configuration::DescribeRouterConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

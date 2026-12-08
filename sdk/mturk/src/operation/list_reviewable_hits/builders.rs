@@ -86,6 +86,7 @@ impl ListReviewableHITsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_reviewable_hits::ListReviewableHITs::orchestrate(&runtime_plugins, input).await
     }
 

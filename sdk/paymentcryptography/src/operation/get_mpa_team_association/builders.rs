@@ -94,6 +94,7 @@ impl GetMpaTeamAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_mpa_team_association::GetMpaTeamAssociation::orchestrate(&runtime_plugins, input).await
     }
 

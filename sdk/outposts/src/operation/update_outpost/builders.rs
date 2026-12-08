@@ -86,6 +86,7 @@ impl UpdateOutpostFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_outpost::UpdateOutpost::orchestrate(&runtime_plugins, input).await
     }
 

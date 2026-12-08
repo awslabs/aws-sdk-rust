@@ -93,6 +93,7 @@ impl StartProjectVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_project_version::StartProjectVersion::orchestrate(&runtime_plugins, input).await
     }
 

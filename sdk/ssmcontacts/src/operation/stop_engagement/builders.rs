@@ -86,6 +86,7 @@ impl StopEngagementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_engagement::StopEngagement::orchestrate(&runtime_plugins, input).await
     }
 

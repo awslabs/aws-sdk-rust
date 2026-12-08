@@ -87,6 +87,7 @@ impl PutRecommendationPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_recommendation_preferences::PutRecommendationPreferences::orchestrate(&runtime_plugins, input).await
     }
 

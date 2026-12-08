@@ -93,6 +93,7 @@ impl ListVirtualInterfaceRoutesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_virtual_interface_routes::ListVirtualInterfaceRoutes::orchestrate(&runtime_plugins, input).await
     }
 

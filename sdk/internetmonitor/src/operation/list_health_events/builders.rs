@@ -88,6 +88,7 @@ impl ListHealthEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_health_events::ListHealthEvents::orchestrate(&runtime_plugins, input).await
     }
 

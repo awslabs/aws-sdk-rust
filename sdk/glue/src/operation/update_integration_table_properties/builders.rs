@@ -87,6 +87,7 @@ impl UpdateIntegrationTablePropertiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_integration_table_properties::UpdateIntegrationTableProperties::orchestrate(&runtime_plugins, input).await
     }
 

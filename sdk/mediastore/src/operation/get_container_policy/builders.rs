@@ -86,6 +86,7 @@ impl GetContainerPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_container_policy::GetContainerPolicy::orchestrate(&runtime_plugins, input).await
     }
 

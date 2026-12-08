@@ -89,6 +89,7 @@ impl AssociateAwsTrainingCertificationEmailDomainFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::associate_aws_training_certification_email_domain::AssociateAwsTrainingCertificationEmailDomain::orchestrate(
             &runtime_plugins,
             input,

@@ -100,6 +100,7 @@ impl UpdateRunGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_run_group::UpdateRunGroup::orchestrate(&runtime_plugins, input).await
     }
 

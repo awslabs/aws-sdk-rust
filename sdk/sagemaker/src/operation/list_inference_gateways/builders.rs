@@ -86,6 +86,7 @@ impl ListInferenceGatewaysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_inference_gateways::ListInferenceGateways::orchestrate(&runtime_plugins, input).await
     }
 

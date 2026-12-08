@@ -86,6 +86,7 @@ impl ListPackageVersionAssetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_package_version_assets::ListPackageVersionAssets::orchestrate(&runtime_plugins, input).await
     }
 

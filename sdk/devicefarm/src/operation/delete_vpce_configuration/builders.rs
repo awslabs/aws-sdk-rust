@@ -86,6 +86,7 @@ impl DeleteVPCEConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vpce_configuration::DeleteVPCEConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

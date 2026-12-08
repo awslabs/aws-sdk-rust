@@ -86,6 +86,7 @@ impl ListChecksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_checks::ListChecks::orchestrate(&runtime_plugins, input).await
     }
 

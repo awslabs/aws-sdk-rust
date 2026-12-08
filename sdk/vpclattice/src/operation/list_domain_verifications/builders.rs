@@ -86,6 +86,7 @@ impl ListDomainVerificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_domain_verifications::ListDomainVerifications::orchestrate(&runtime_plugins, input).await
     }
 

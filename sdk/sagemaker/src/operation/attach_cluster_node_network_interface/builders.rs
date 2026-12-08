@@ -87,6 +87,7 @@ impl AttachClusterNodeNetworkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::attach_cluster_node_network_interface::AttachClusterNodeNetworkInterface::orchestrate(&runtime_plugins, input).await
     }
 

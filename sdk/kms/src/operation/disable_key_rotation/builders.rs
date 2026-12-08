@@ -105,6 +105,7 @@ impl DisableKeyRotationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_key_rotation::DisableKeyRotation::orchestrate(&runtime_plugins, input).await
     }
 

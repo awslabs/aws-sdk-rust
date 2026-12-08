@@ -110,6 +110,7 @@ impl UpdateSqlInjectionMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_sql_injection_match_set::UpdateSqlInjectionMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

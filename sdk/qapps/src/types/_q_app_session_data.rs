@@ -2,7 +2,7 @@
 
 /// <p>The response collected for a Amazon Q App session. This container represents a single response to a Q App session.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct QAppSessionData {
     /// <p>The card Id associated with the response submitted for a Q App session.</p>
     pub card_id: ::std::string::String,
@@ -14,6 +14,7 @@ pub struct QAppSessionData {
     pub submission_id: ::std::option::Option<::std::string::String>,
     /// <p>The date and time when the session data is submitted.</p>
     pub timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
+    value_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl QAppSessionData {
     /// <p>The card Id associated with the response submitted for a Q App session.</p>
@@ -38,6 +39,33 @@ impl QAppSessionData {
         self.timestamp.as_ref()
     }
 }
+impl ::std::fmt::Debug for QAppSessionData {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("QAppSessionData");
+        formatter.field("card_id", &self.card_id);
+        formatter.field("value", &self.value);
+        formatter.field("user", &self.user);
+        formatter.field("submission_id", &self.submission_id);
+        formatter.field("timestamp", &self.timestamp);
+        formatter.finish()
+    }
+}
+impl QAppSessionData {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`, unless `value` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `value` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `value` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `value`.
+    pub fn value_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.value_v2.0.as_ref(), self.value.as_ref())
+    }
+}
 impl QAppSessionData {
     /// Creates a new builder-style object to manufacture [`QAppSessionData`](crate::types::QAppSessionData).
     pub fn builder() -> crate::types::builders::QAppSessionDataBuilder {
@@ -46,7 +74,7 @@ impl QAppSessionData {
 }
 
 /// A builder for [`QAppSessionData`](crate::types::QAppSessionData).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct QAppSessionDataBuilder {
     pub(crate) card_id: ::std::option::Option<::std::string::String>,
@@ -54,6 +82,7 @@ pub struct QAppSessionDataBuilder {
     pub(crate) user: ::std::option::Option<crate::types::User>,
     pub(crate) submission_id: ::std::option::Option<::std::string::String>,
     pub(crate) timestamp: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) value_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl QAppSessionDataBuilder {
     /// <p>The card Id associated with the response submitted for a Q App session.</p>
@@ -128,6 +157,27 @@ impl QAppSessionDataBuilder {
     pub fn get_timestamp(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.timestamp
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `value` or [`set_value`](Self::set_value).
+    /// When it is set, the built value's `value` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn value_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.value_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`.
+    ///
+    /// Clearing it with `None` lets a value set with `value` or [`set_value`](Self::set_value) take effect again.
+    pub fn set_value_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.value_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`, if one was set.
+    pub fn get_value_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.value_v2
+    }
     /// Consumes the builder and constructs a [`QAppSessionData`](crate::types::QAppSessionData).
     /// This method will fail if any of the following fields are not set:
     /// - [`card_id`](crate::types::builders::QAppSessionDataBuilder::card_id)
@@ -139,10 +189,22 @@ impl QAppSessionDataBuilder {
                     "card_id was not specified but it is required when building QAppSessionData",
                 )
             })?,
-            value: self.value,
+            value: crate::document_v2_slot::public_value(self.value_v2.as_ref(), self.value),
             user: self.user,
             submission_id: self.submission_id,
             timestamp: self.timestamp,
+            value_v2: crate::document_v2_slot::DocumentV2Slot(self.value_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for QAppSessionDataBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("QAppSessionDataBuilder");
+        formatter.field("card_id", &self.card_id);
+        formatter.field("value", &self.value);
+        formatter.field("user", &self.user);
+        formatter.field("submission_id", &self.submission_id);
+        formatter.field("timestamp", &self.timestamp);
+        formatter.finish()
     }
 }

@@ -86,6 +86,7 @@ impl DeleteAuthenticationProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_authentication_profile::DeleteAuthenticationProfile::orchestrate(&runtime_plugins, input).await
     }
 

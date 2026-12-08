@@ -86,6 +86,7 @@ impl ListThreatModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_threat_models::ListThreatModels::orchestrate(&runtime_plugins, input).await
     }
 

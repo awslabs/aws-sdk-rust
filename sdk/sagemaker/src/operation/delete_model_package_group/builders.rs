@@ -86,6 +86,7 @@ impl DeleteModelPackageGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_model_package_group::DeleteModelPackageGroup::orchestrate(&runtime_plugins, input).await
     }
 

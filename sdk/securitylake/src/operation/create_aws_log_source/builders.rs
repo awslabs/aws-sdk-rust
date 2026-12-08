@@ -87,6 +87,7 @@ impl CreateAwsLogSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_aws_log_source::CreateAwsLogSource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateIntentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_intent::UpdateIntent::orchestrate(&runtime_plugins, input).await
     }
 

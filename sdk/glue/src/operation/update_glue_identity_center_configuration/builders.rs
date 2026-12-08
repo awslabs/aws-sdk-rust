@@ -89,6 +89,7 @@ impl UpdateGlueIdentityCenterConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_glue_identity_center_configuration::UpdateGlueIdentityCenterConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

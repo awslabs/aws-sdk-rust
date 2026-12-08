@@ -88,6 +88,7 @@ impl GetCostCategoriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cost_categories::GetCostCategories::orchestrate(&runtime_plugins, input).await
     }
 

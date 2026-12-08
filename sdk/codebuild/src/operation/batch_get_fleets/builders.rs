@@ -86,6 +86,7 @@ impl BatchGetFleetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_fleets::BatchGetFleets::orchestrate(&runtime_plugins, input).await
     }
 

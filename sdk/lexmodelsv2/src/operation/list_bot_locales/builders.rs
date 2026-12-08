@@ -86,6 +86,7 @@ impl ListBotLocalesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bot_locales::ListBotLocales::orchestrate(&runtime_plugins, input).await
     }
 

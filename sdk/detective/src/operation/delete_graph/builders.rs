@@ -87,6 +87,7 @@ impl DeleteGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_graph::DeleteGraph::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateSdiSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_sdi_source::UpdateSdiSource::orchestrate(&runtime_plugins, input).await
     }
 

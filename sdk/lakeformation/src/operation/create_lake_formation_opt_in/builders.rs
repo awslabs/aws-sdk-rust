@@ -86,6 +86,7 @@ impl CreateLakeFormationOptInFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_lake_formation_opt_in::CreateLakeFormationOptIn::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ListGlobalResolversFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_global_resolvers::ListGlobalResolvers::orchestrate(&runtime_plugins, input).await
     }
 

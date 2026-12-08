@@ -86,6 +86,7 @@ impl GetComponentVersionArtifactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_component_version_artifact::GetComponentVersionArtifact::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreatePromptRouterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_prompt_router::CreatePromptRouter::orchestrate(&runtime_plugins, input).await
     }
 

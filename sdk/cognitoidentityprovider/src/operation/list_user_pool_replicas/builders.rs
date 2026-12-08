@@ -95,6 +95,7 @@ impl ListUserPoolReplicasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_user_pool_replicas::ListUserPoolReplicas::orchestrate(&runtime_plugins, input).await
     }
 

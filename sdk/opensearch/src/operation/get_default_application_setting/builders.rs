@@ -87,6 +87,7 @@ impl GetDefaultApplicationSettingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_default_application_setting::GetDefaultApplicationSetting::orchestrate(&runtime_plugins, input).await
     }
 

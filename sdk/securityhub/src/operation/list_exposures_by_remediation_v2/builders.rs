@@ -86,6 +86,7 @@ impl ListExposuresByRemediationV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_exposures_by_remediation_v2::ListExposuresByRemediationV2::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl TerminateProvisionedProductFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_provisioned_product::TerminateProvisionedProduct::orchestrate(&runtime_plugins, input).await
     }
 

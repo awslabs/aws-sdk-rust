@@ -102,6 +102,7 @@ impl QueryVectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::query_vectors::QueryVectors::orchestrate(&runtime_plugins, input).await
     }
 
@@ -213,6 +214,27 @@ impl QueryVectorsFluentBuilder {
     /// <p>Metadata filter to apply during the query. For more information about metadata keys, see <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-metadata-filtering.html">Metadata filtering</a> in the <i>Amazon S3 User Guide</i>.</p>
     pub fn get_filter(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_filter()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filter`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `filter` or [`set_filter`](Self::set_filter).
+    /// When it is set, the built value's `filter` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn filter_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.filter_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filter`.
+    ///
+    /// Clearing it with `None` lets a value set with `filter` or [`set_filter`](Self::set_filter) take effect again.
+    pub fn set_filter_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_filter_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filter`, if one was set.
+    pub fn get_filter_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_filter_v2()
     }
     /// <p>The mode to use to process the query. If you don't specify a query mode, the operation uses the mode that's currently configured for the vector index.</p>
     /// <p>Valid values:</p>

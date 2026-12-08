@@ -88,6 +88,7 @@ impl DetectStackResourceDriftFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_stack_resource_drift::DetectStackResourceDrift::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetParticipantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_participant::GetParticipant::orchestrate(&runtime_plugins, input).await
     }
 

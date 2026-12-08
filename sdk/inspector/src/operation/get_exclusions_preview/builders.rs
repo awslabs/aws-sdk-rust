@@ -86,6 +86,7 @@ impl GetExclusionsPreviewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_exclusions_preview::GetExclusionsPreview::orchestrate(&runtime_plugins, input).await
     }
 

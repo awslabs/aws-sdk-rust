@@ -86,6 +86,7 @@ impl CreateChatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_chat::CreateChat::orchestrate(&runtime_plugins, input).await
     }
 

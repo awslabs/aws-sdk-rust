@@ -88,6 +88,7 @@ impl UpdateContactRoutingDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_contact_routing_data::UpdateContactRoutingData::orchestrate(&runtime_plugins, input).await
     }
 

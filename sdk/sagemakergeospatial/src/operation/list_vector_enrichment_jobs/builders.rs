@@ -86,6 +86,7 @@ impl ListVectorEnrichmentJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_vector_enrichment_jobs::ListVectorEnrichmentJobs::orchestrate(&runtime_plugins, input).await
     }
 

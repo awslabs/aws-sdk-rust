@@ -86,6 +86,7 @@ impl ListQueriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_queries::ListQueries::orchestrate(&runtime_plugins, input).await
     }
 

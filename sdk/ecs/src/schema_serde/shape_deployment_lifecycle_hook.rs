@@ -120,7 +120,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Deployment
                 },
             )?;
         }
-        if let Some(ref val) = self.hook_details {
+        if let Some(val) = self.hook_details_v2() {
+            ser.write_document_v2(&DEPLOYMENTLIFECYCLEHOOK_MEMBER_HOOK_DETAILS, val)?;
+        } else if let Some(ref val) = self.hook_details {
             ser.write_document(&DEPLOYMENTLIFECYCLEHOOK_MEMBER_HOOK_DETAILS, val)?;
         }
         if let Some(ref val) = self.timeout_configuration {
@@ -184,7 +186,7 @@ impl crate::types::builders::DeploymentLifecycleHookBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.hook_details = Some(deser.read_document(member)?);
+                        self.hook_details_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(5) => {

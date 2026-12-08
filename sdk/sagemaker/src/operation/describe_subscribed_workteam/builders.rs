@@ -86,6 +86,7 @@ impl DescribeSubscribedWorkteamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_subscribed_workteam::DescribeSubscribedWorkteam::orchestrate(&runtime_plugins, input).await
     }
 

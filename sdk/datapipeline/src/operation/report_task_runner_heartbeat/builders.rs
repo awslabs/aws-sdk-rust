@@ -93,6 +93,7 @@ impl ReportTaskRunnerHeartbeatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::report_task_runner_heartbeat::ReportTaskRunnerHeartbeat::orchestrate(&runtime_plugins, input).await
     }
 

@@ -94,6 +94,7 @@ impl GetLogObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         let mut output = crate::operation::get_log_object::GetLogObject::orchestrate(&runtime_plugins, input).await?;
 
         // Converts any error encountered beyond this point into an `SdkError` response error

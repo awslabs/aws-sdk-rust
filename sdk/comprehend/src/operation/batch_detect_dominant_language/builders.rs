@@ -86,6 +86,7 @@ impl BatchDetectDominantLanguageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_detect_dominant_language::BatchDetectDominantLanguage::orchestrate(&runtime_plugins, input).await
     }
 

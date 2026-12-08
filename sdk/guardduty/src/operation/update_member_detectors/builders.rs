@@ -88,6 +88,7 @@ impl UpdateMemberDetectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_member_detectors::UpdateMemberDetectors::orchestrate(&runtime_plugins, input).await
     }
 

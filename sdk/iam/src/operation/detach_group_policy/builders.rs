@@ -87,6 +87,7 @@ impl DetachGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_group_policy::DetachGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

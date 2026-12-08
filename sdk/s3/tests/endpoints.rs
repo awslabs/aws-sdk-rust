@@ -8,11 +8,15 @@
 use aws_credential_types::provider::SharedCredentialsProvider;
 use aws_sdk_s3::config::Builder;
 use aws_sdk_s3::config::{Credentials, Region};
-use aws_sdk_s3::error::DisplayErrorContext;
+use aws_sdk_s3::error::{DisplayErrorContext, SdkError};
+use aws_sdk_s3::presigning::PresigningConfig;
 use aws_sdk_s3::{Client, Config};
 use aws_smithy_http_client::test_util::{capture_request, CaptureRequestReceiver};
+use std::time::Duration;
 
-fn test_client(update_builder: fn(Builder) -> Builder) -> (CaptureRequestReceiver, Client) {
+fn test_client(
+    update_builder: impl FnOnce(Builder) -> Builder,
+) -> (CaptureRequestReceiver, Client) {
     let (http_client, captured_request) = capture_request(None);
     let config = Config::builder()
         .credentials_provider(SharedCredentialsProvider::new(Credentials::for_tests()))
@@ -183,4 +187,177 @@ async fn write_get_object_response_rejects_invalid_host_label() {
     );
     // The request must fail before it is signed or dispatched.
     req.expect_no_request();
+}
+
+const INVALID_REGION_ERROR: &str = "invalid value for field: `region` - must be a valid host label";
+
+#[tokio::test]
+async fn region_that_is_not_a_host_label_is_rejected_for_virtual_hosted_requests() {
+    let (req, client) = test_client(|b| b.region(Region::new(" us-east-1")));
+    let err = client
+        .list_objects_v2()
+        .bucket("test-bucket")
+        .send()
+        .await
+        .expect_err("a space is not valid in a host label");
+    assert!(
+        matches!(err, SdkError::ConstructionFailure(_)),
+        "unexpected error: {err:?}"
+    );
+    let err = DisplayErrorContext(&err).to_string();
+    assert!(
+        err.contains(INVALID_REGION_ERROR),
+        "unexpected error: {err}"
+    );
+    req.expect_no_request();
+}
+
+#[tokio::test]
+async fn region_that_is_not_a_host_label_is_rejected_for_path_style_requests() {
+    let (req, client) = test_client(|b| b.region(Region::new("us-west-4/")).force_path_style(true));
+    let err = client
+        .list_objects_v2()
+        .bucket("test-bucket")
+        .send()
+        .await
+        .expect_err("`/` is not valid in a host label");
+    let err = DisplayErrorContext(&err).to_string();
+    assert!(
+        err.contains(INVALID_REGION_ERROR),
+        "unexpected error: {err}"
+    );
+    // The request must fail before it is signed or dispatched.
+    req.expect_no_request();
+}
+
+#[tokio::test]
+async fn region_that_is_not_a_host_label_is_rejected_for_s3_express_control_requests() {
+    let (req, client) = test_client(|b| b.region(Region::new("us-west-4/")));
+    let err = client
+        .delete_bucket()
+        .bucket("test-bucket--usw2-az1--x-s3")
+        .send()
+        .await
+        .expect_err("`/` is not valid in a host label");
+    let err = DisplayErrorContext(&err).to_string();
+    assert!(
+        err.contains(INVALID_REGION_ERROR),
+        "unexpected error: {err}"
+    );
+    req.expect_no_request();
+}
+
+#[tokio::test]
+async fn region_that_is_not_a_host_label_is_rejected_with_endpoint_url() {
+    for region in ["", "us-west-4/", "us-west-4\n"] {
+        let (req, client) = test_client(|b| {
+            b.region(Region::new(region))
+                .endpoint_url("http://localhost:9000")
+                .force_path_style(true)
+        });
+        let err = client
+            .list_objects_v2()
+            .bucket("test-bucket")
+            .send()
+            .await
+            .expect_err("not a valid host label");
+        let err = DisplayErrorContext(&err).to_string();
+        assert!(
+            err.contains(INVALID_REGION_ERROR),
+            "unexpected error for {region:?}: {err}"
+        );
+        req.expect_no_request();
+    }
+}
+
+#[tokio::test]
+async fn region_that_is_not_a_host_label_is_rejected_for_arn_buckets() {
+    let (req, client) = test_client(|b| b.region(Region::new("")).use_arn_region(true));
+    let err = client
+        .list_objects_v2()
+        .bucket("arn:aws:s3:us-west-2:123456789012:accesspoint/myendpoint")
+        .send()
+        .await
+        .expect_err("an empty Region is not a valid host label");
+    let err = DisplayErrorContext(&err).to_string();
+    assert!(
+        err.contains(INVALID_REGION_ERROR),
+        "unexpected error: {err}"
+    );
+    req.expect_no_request();
+}
+
+#[tokio::test]
+async fn region_that_is_not_a_host_label_is_rejected_for_presigned_requests() {
+    let (_, client) = test_client(|b| b.region(Region::new("us-west-4/")).force_path_style(true));
+    let err = client
+        .get_object()
+        .bucket("test-bucket")
+        .key("test-key")
+        .presigned(PresigningConfig::expires_in(Duration::from_secs(30)).unwrap())
+        .await
+        .expect_err("`/` is not valid in a host label");
+    let err = DisplayErrorContext(&err).to_string();
+    assert!(
+        err.contains(INVALID_REGION_ERROR),
+        "unexpected error: {err}"
+    );
+}
+
+#[tokio::test]
+async fn valid_regions_resolve_regional_endpoints() {
+    for region in [
+        "us-east-1",
+        "us-gov-west-1",
+        "cn-north-1",
+        "us-iso-east-1",
+        "us-isob-east-1",
+        "eu-isoe-west-1",
+        "us-isof-south-1",
+        "eusc-de-east-1",
+    ] {
+        let (req, client) = test_client(|b| b.region(Region::new(region)));
+        let _ = client.list_objects_v2().bucket("test-bucket").send().await;
+        let uri = req.expect_request().uri().to_string();
+        assert!(
+            uri.starts_with(&format!("https://test-bucket.s3.{region}.")),
+            "unexpected virtual-hosted URI for {region}: {uri}"
+        );
+
+        let (req, client) = test_client(|b| b.region(Region::new(region)).force_path_style(true));
+        let _ = client.list_objects_v2().bucket("test-bucket").send().await;
+        let uri = req.expect_request().uri().to_string();
+        assert!(
+            uri.starts_with(&format!("https://s3.{region}.")),
+            "unexpected path-style URI for {region}: {uri}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn valid_region_resolves_s3_express_control_endpoint_for_local_zone_bucket() {
+    let (req, client) = test_client(|b| b.region(Region::new("us-west-2")));
+    let _ = client
+        .delete_bucket()
+        .bucket("test-bucket--usw2-lax1-az1--x-s3")
+        .send()
+        .await;
+    assert_eq!(
+        req.expect_request().uri().to_string(),
+        "https://s3express-control.us-west-2.amazonaws.com/test-bucket--usw2-lax1-az1--x-s3/"
+    );
+}
+
+#[tokio::test]
+async fn valid_region_with_endpoint_url_uses_endpoint_url() {
+    let (req, client) = test_client(|b| {
+        b.region(Region::new("us-east-1"))
+            .endpoint_url("http://localhost:9000")
+            .force_path_style(true)
+    });
+    let _ = client.list_objects_v2().bucket("test-bucket").send().await;
+    assert_eq!(
+        req.expect_request().uri().to_string(),
+        "http://localhost:9000/test-bucket/?list-type=2"
+    );
 }

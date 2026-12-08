@@ -112,6 +112,7 @@ impl StartRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_run::StartRun::orchestrate(&runtime_plugins, input).await
     }
 
@@ -270,6 +271,27 @@ impl StartRunFluentBuilder {
     /// <p>Parameters for the run. The run needs all required parameters and can include optional parameters. The run cannot include any parameters that are not defined in the parameter template. To retrieve parameters from the run, use the GetRun API operation. To supply the parameters in a file in S3 instead, use <code>parametersUri</code>. Specify either <code>parameters</code> or <code>parametersUri</code>, not both.</p>
     pub fn get_parameters(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_parameters()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `parameters` or [`set_parameters`](Self::set_parameters).
+    /// When it is set, the built value's `parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn parameters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.parameters_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `parameters` or [`set_parameters`](Self::set_parameters) take effect again.
+    pub fn set_parameters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_parameters_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`, if one was set.
+    pub fn get_parameters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_parameters_v2()
     }
     /// <p>The <code>STATIC</code> storage capacity (in gibibytes, GiB) for this run. The default run storage capacity is 1200 GiB. If your requested storage capacity is unavailable, the system rounds up the value to the nearest 1200 GiB multiple. If the requested storage capacity is still unavailable, the system rounds up the value to the nearest 2400 GiB multiple. This field is not required if the storage type is <code>DYNAMIC</code> (the system ignores any value that you enter).</p>
     pub fn storage_capacity(mut self, input: i32) -> Self {
@@ -477,6 +499,27 @@ impl StartRunFluentBuilder {
     /// <p>Engine-specific settings for the workflow run. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration).</p>
     pub fn get_engine_settings(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_engine_settings()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `engine_settings` or [`set_engine_settings`](Self::set_engine_settings).
+    /// When it is set, the built value's `engine_settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn engine_settings_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.engine_settings_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `engine_settings` or [`set_engine_settings`](Self::set_engine_settings) take effect again.
+    pub fn set_engine_settings_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_engine_settings_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`, if one was set.
+    pub fn get_engine_settings_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_engine_settings_v2()
     }
     /// <p>You can control the path prefixes that the service adds beneath <code>outputUri</code>. If you don't specify a value, the service uses <code>SERVICE_DEFINED</code>, which adds a run-specific prefix.</p>
     pub fn output_uri_prefix_mode(mut self, input: crate::types::RunOutputUriPrefixMode) -> Self {

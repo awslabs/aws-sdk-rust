@@ -95,6 +95,7 @@ impl StartReplicationTaskAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_replication_task_assessment::StartReplicationTaskAssessment::orchestrate(&runtime_plugins, input).await
     }
 

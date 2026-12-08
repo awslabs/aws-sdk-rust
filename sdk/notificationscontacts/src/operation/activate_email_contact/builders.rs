@@ -86,6 +86,7 @@ impl ActivateEmailContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::activate_email_contact::ActivateEmailContact::orchestrate(&runtime_plugins, input).await
     }
 

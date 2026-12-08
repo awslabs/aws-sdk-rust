@@ -87,6 +87,7 @@ impl CreateServiceTemplateVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_service_template_version::CreateServiceTemplateVersion::orchestrate(&runtime_plugins, input).await
     }
 

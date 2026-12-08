@@ -87,6 +87,7 @@ impl DetachRolePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_role_policy::DetachRolePolicy::orchestrate(&runtime_plugins, input).await
     }
 

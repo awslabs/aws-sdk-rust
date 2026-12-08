@@ -96,6 +96,7 @@ impl AdminUpdateAuthEventFeedbackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_update_auth_event_feedback::AdminUpdateAuthEventFeedback::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetTimeSeriesServiceStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_time_series_service_statistics::GetTimeSeriesServiceStatistics::orchestrate(&runtime_plugins, input).await
     }
 

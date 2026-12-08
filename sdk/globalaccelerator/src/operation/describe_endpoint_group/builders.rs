@@ -86,6 +86,7 @@ impl DescribeEndpointGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_endpoint_group::DescribeEndpointGroup::orchestrate(&runtime_plugins, input).await
     }
 

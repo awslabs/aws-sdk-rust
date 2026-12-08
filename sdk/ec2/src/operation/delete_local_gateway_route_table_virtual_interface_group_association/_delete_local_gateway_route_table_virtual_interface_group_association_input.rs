@@ -72,9 +72,11 @@ impl DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInputBuilder {
     pub fn build(self) -> ::std::result::Result<crate::operation::delete_local_gateway_route_table_virtual_interface_group_association::DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput, ::aws_smithy_types::error::operation::BuildError>{
         ::std::result::Result::Ok(
             crate::operation::delete_local_gateway_route_table_virtual_interface_group_association::DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationInput {
-                local_gateway_route_table_virtual_interface_group_association_id: self.local_gateway_route_table_virtual_interface_group_association_id
+                local_gateway_route_table_virtual_interface_group_association_id:
+                    self.local_gateway_route_table_virtual_interface_group_association_id
                 ,
-                dry_run: self.dry_run
+                dry_run:
+                    self.dry_run
                 ,
             }
         )

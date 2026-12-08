@@ -87,6 +87,7 @@ impl GetTemplateSyncStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_template_sync_status::GetTemplateSyncStatus::orchestrate(&runtime_plugins, input).await
     }
 

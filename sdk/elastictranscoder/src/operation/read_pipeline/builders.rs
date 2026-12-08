@@ -86,6 +86,7 @@ impl ReadPipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::read_pipeline::ReadPipeline::orchestrate(&runtime_plugins, input).await
     }
 

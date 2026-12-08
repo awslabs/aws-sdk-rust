@@ -87,6 +87,7 @@ impl ClearDefaultAuthorizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::clear_default_authorizer::ClearDefaultAuthorizer::orchestrate(&runtime_plugins, input).await
     }
 

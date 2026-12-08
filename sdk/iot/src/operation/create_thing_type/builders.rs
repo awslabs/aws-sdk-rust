@@ -87,6 +87,7 @@ impl CreateThingTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_thing_type::CreateThingType::orchestrate(&runtime_plugins, input).await
     }
 

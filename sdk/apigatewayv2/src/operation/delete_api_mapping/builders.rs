@@ -86,6 +86,7 @@ impl DeleteApiMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_api_mapping::DeleteApiMapping::orchestrate(&runtime_plugins, input).await
     }
 

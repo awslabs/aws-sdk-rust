@@ -89,6 +89,7 @@ impl EnableTransitGatewayRouteTablePropagationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::enable_transit_gateway_route_table_propagation::EnableTransitGatewayRouteTablePropagation::orchestrate(
             &runtime_plugins,
             input,

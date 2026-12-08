@@ -86,6 +86,7 @@ impl DeleteClassifierFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_classifier::DeleteClassifier::orchestrate(&runtime_plugins, input).await
     }
 

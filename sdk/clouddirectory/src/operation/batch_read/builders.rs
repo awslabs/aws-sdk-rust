@@ -80,6 +80,7 @@ impl BatchReadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_read::BatchRead::orchestrate(&runtime_plugins, input).await
     }
 

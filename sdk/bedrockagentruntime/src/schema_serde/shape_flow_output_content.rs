@@ -36,6 +36,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::FlowOutput
             Self::Document(val) => {
                 ser.write_document(&FLOWOUTPUTCONTENT_MEMBER_DOCUMENT, val)?;
             }
+            Self::DocumentV2(val) => {
+                ser.write_document_v2(&FLOWOUTPUTCONTENT_MEMBER_DOCUMENT, val)?;
+            }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
         Ok(())
@@ -57,7 +60,13 @@ impl crate::types::FlowOutputContent {
                 ));
             }
             result = ::std::option::Option::Some(match member.member_index() {
-                Some(0) => Self::Document(deser.read_document(member)?),
+                Some(0) => {
+                    if deser.document_union_decode_mode() == ::aws_smithy_schema::serde::DocumentUnionDecodeMode::V2 {
+                        Self::DocumentV2(deser.read_document_v2(member)?)
+                    } else {
+                        Self::Document(deser.read_document(member)?)
+                    }
+                }
                 _ => Self::Unknown,
             });
             Ok(())

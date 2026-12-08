@@ -86,6 +86,7 @@ impl BatchGetFrameMetricDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_frame_metric_data::BatchGetFrameMetricData::orchestrate(&runtime_plugins, input).await
     }
 

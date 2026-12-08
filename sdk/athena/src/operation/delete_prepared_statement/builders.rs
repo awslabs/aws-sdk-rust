@@ -86,6 +86,7 @@ impl DeletePreparedStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_prepared_statement::DeletePreparedStatement::orchestrate(&runtime_plugins, input).await
     }
 

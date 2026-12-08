@@ -86,6 +86,7 @@ impl GetAppInfraCostSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_app_infra_cost_summary::GetAppInfraCostSummary::orchestrate(&runtime_plugins, input).await
     }
 

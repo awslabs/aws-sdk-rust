@@ -86,6 +86,7 @@ impl ListPrincipalsForPortfolioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_principals_for_portfolio::ListPrincipalsForPortfolio::orchestrate(&runtime_plugins, input).await
     }
 

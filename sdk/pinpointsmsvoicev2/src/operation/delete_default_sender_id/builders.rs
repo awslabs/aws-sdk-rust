@@ -87,6 +87,7 @@ impl DeleteDefaultSenderIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_default_sender_id::DeleteDefaultSenderId::orchestrate(&runtime_plugins, input).await
     }
 

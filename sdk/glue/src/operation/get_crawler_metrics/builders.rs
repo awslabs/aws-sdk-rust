@@ -86,6 +86,7 @@ impl GetCrawlerMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_crawler_metrics::GetCrawlerMetrics::orchestrate(&runtime_plugins, input).await
     }
 

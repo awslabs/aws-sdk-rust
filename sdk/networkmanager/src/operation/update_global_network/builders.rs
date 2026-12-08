@@ -86,6 +86,7 @@ impl UpdateGlobalNetworkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_global_network::UpdateGlobalNetwork::orchestrate(&runtime_plugins, input).await
     }
 

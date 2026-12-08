@@ -90,6 +90,7 @@ impl DeleteInferenceSchedulerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_inference_scheduler::DeleteInferenceScheduler::orchestrate(&runtime_plugins, input).await
     }
 

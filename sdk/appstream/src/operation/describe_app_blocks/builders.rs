@@ -86,6 +86,7 @@ impl DescribeAppBlocksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_app_blocks::DescribeAppBlocks::orchestrate(&runtime_plugins, input).await
     }
 

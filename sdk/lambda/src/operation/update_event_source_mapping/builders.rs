@@ -136,6 +136,7 @@ impl UpdateEventSourceMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_event_source_mapping::UpdateEventSourceMapping::orchestrate(&runtime_plugins, input).await
     }
 

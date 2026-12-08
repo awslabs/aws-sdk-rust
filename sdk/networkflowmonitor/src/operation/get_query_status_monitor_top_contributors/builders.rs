@@ -91,6 +91,7 @@ impl GetQueryStatusMonitorTopContributorsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_query_status_monitor_top_contributors::GetQueryStatusMonitorTopContributors::orchestrate(&runtime_plugins, input).await
     }
 

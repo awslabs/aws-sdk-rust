@@ -94,6 +94,7 @@ impl UpdateScriptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_script::UpdateScript::orchestrate(&runtime_plugins, input).await
     }
 

@@ -110,12 +110,14 @@ impl BatchDeleteAdvancedPromptOptimizationJobOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::batch_delete_advanced_prompt_optimization_job::BatchDeleteAdvancedPromptOptimizationJobOutput {
-                errors: self.errors
+                errors:
+                    self.errors
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("errors", "errors was not specified but it is required when building BatchDeleteAdvancedPromptOptimizationJobOutput")
                     )?
                 ,
-                advanced_prompt_optimization_jobs: self.advanced_prompt_optimization_jobs
+                advanced_prompt_optimization_jobs:
+                    self.advanced_prompt_optimization_jobs
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("advanced_prompt_optimization_jobs", "advanced_prompt_optimization_jobs was not specified but it is required when building BatchDeleteAdvancedPromptOptimizationJobOutput")
                     )?

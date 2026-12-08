@@ -86,6 +86,7 @@ impl DescribeApplicationAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_application_assignment::DescribeApplicationAssignment::orchestrate(&runtime_plugins, input).await
     }
 

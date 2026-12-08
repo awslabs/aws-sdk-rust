@@ -87,6 +87,7 @@ impl UpdateRunCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_run_cache::UpdateRunCache::orchestrate(&runtime_plugins, input).await
     }
 

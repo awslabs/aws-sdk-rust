@@ -86,6 +86,7 @@ impl ListGroupResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_group_resources::ListGroupResources::orchestrate(&runtime_plugins, input).await
     }
 

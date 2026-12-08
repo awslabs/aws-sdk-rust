@@ -86,6 +86,7 @@ impl DescribeReservedInstanceOfferingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_reserved_instance_offerings::DescribeReservedInstanceOfferings::orchestrate(&runtime_plugins, input).await
     }
 

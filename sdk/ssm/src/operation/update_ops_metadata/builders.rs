@@ -86,6 +86,7 @@ impl UpdateOpsMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ops_metadata::UpdateOpsMetadata::orchestrate(&runtime_plugins, input).await
     }
 

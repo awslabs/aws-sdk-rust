@@ -89,6 +89,7 @@ impl RequestSpotInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::request_spot_instances::RequestSpotInstances::orchestrate(&runtime_plugins, input).await
     }
 

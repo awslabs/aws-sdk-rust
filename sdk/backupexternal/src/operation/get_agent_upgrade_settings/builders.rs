@@ -86,6 +86,7 @@ impl GetAgentUpgradeSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_upgrade_settings::GetAgentUpgradeSettings::orchestrate(&runtime_plugins, input).await
     }
 

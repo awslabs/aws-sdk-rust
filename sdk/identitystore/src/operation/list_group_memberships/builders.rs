@@ -88,6 +88,7 @@ impl ListGroupMembershipsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_group_memberships::ListGroupMemberships::orchestrate(&runtime_plugins, input).await
     }
 

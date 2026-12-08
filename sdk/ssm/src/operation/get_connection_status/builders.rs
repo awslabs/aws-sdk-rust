@@ -86,6 +86,7 @@ impl GetConnectionStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_connection_status::GetConnectionStatus::orchestrate(&runtime_plugins, input).await
     }
 

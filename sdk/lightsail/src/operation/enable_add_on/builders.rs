@@ -86,6 +86,7 @@ impl EnableAddOnFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_add_on::EnableAddOn::orchestrate(&runtime_plugins, input).await
     }
 

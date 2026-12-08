@@ -86,6 +86,7 @@ impl DescribeProtectedResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_protected_resource::DescribeProtectedResource::orchestrate(&runtime_plugins, input).await
     }
 

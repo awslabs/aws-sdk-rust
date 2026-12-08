@@ -87,6 +87,7 @@ impl PutDomainPermissionsPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_domain_permissions_policy::PutDomainPermissionsPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl RebootRelationalDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_relational_database::RebootRelationalDatabase::orchestrate(&runtime_plugins, input).await
     }
 

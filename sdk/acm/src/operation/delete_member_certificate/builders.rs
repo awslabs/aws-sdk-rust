@@ -86,6 +86,7 @@ impl DeleteMemberCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_member_certificate::DeleteMemberCertificate::orchestrate(&runtime_plugins, input).await
     }
 

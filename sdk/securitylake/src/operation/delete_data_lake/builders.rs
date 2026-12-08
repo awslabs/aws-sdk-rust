@@ -87,6 +87,7 @@ impl DeleteDataLakeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_lake::DeleteDataLake::orchestrate(&runtime_plugins, input).await
     }
 

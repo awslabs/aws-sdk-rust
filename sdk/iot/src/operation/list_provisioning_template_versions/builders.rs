@@ -87,6 +87,7 @@ impl ListProvisioningTemplateVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_provisioning_template_versions::ListProvisioningTemplateVersions::orchestrate(&runtime_plugins, input).await
     }
 

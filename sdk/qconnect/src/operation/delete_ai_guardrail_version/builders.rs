@@ -86,6 +86,7 @@ impl DeleteAIGuardrailVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ai_guardrail_version::DeleteAIGuardrailVersion::orchestrate(&runtime_plugins, input).await
     }
 

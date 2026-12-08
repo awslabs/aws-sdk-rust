@@ -86,6 +86,7 @@ impl ListProfileTimesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_profile_times::ListProfileTimes::orchestrate(&runtime_plugins, input).await
     }
 

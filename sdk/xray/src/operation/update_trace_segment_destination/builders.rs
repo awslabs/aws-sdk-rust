@@ -86,6 +86,7 @@ impl UpdateTraceSegmentDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_trace_segment_destination::UpdateTraceSegmentDestination::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DescribeTableStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_table_statistics::DescribeTableStatistics::orchestrate(&runtime_plugins, input).await
     }
 

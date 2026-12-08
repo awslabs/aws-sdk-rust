@@ -86,6 +86,7 @@ impl ListPullRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_pull_requests::ListPullRequests::orchestrate(&runtime_plugins, input).await
     }
 

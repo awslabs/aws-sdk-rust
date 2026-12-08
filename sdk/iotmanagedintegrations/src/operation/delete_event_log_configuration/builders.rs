@@ -86,6 +86,7 @@ impl DeleteEventLogConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_event_log_configuration::DeleteEventLogConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

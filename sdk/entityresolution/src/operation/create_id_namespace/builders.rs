@@ -86,6 +86,7 @@ impl CreateIdNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_id_namespace::CreateIdNamespace::orchestrate(&runtime_plugins, input).await
     }
 

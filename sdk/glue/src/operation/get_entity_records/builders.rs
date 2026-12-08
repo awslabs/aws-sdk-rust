@@ -88,6 +88,7 @@ impl GetEntityRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_entity_records::GetEntityRecords::orchestrate(&runtime_plugins, input).await
     }
 

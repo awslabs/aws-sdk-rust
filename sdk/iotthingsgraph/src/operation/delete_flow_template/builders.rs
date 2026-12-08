@@ -87,6 +87,7 @@ impl DeleteFlowTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_flow_template::DeleteFlowTemplate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl RegisterDaemonTaskDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_daemon_task_definition::RegisterDaemonTaskDefinition::orchestrate(&runtime_plugins, input).await
     }
 

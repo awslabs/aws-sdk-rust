@@ -51,7 +51,8 @@ impl ConfiguredTableAssociationSchemaTypePropertiesBuilder {
     ) -> ::std::result::Result<crate::types::ConfiguredTableAssociationSchemaTypeProperties, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::ConfiguredTableAssociationSchemaTypeProperties {
-                configured_table_association_id: self.configured_table_association_id
+                configured_table_association_id:
+                    self.configured_table_association_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_table_association_id", "configured_table_association_id was not specified but it is required when building ConfiguredTableAssociationSchemaTypeProperties")
                     )?

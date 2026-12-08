@@ -89,6 +89,7 @@ impl DescribeRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_record::DescribeRecord::orchestrate(&runtime_plugins, input).await
     }
 

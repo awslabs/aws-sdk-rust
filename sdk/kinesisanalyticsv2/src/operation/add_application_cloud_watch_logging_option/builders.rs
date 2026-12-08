@@ -89,6 +89,7 @@ impl AddApplicationCloudWatchLoggingOptionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::add_application_cloud_watch_logging_option::AddApplicationCloudWatchLoggingOption::orchestrate(&runtime_plugins, input)
             .await
     }

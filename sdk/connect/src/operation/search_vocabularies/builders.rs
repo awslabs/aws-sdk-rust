@@ -86,6 +86,7 @@ impl SearchVocabulariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_vocabularies::SearchVocabularies::orchestrate(&runtime_plugins, input).await
     }
 

@@ -8,6 +8,8 @@ pub enum UserMessageBlock {
     Text(::std::string::String),
     /// <p>Tool execution result provided by the user.</p>
     ToolResult(::aws_smithy_types::Document),
+    /// Contains the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `toolResult` member.
+    ToolResultV2(::aws_smithy_types::DocumentV2),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -44,6 +46,18 @@ impl UserMessageBlock {
     /// Returns true if this is a [`ToolResult`](crate::types::UserMessageBlock::ToolResult).
     pub fn is_tool_result(&self) -> bool {
         self.as_tool_result().is_ok()
+    }
+    /// Tries to extract the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `toolResult` member. Returns `Err(&Self)` for every other variant.
+    pub fn as_tool_result_v2(&self) -> ::std::result::Result<&::aws_smithy_types::DocumentV2, &Self> {
+        if let Self::ToolResultV2(value) = self {
+            ::std::result::Result::Ok(value)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is [`ToolResultV2`](Self::ToolResultV2).
+    pub fn is_tool_result_v2(&self) -> bool {
+        self.as_tool_result_v2().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

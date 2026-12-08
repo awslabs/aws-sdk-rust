@@ -86,6 +86,7 @@ impl GetIpamDiscoveredRoutesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ipam_discovered_routes::GetIpamDiscoveredRoutes::orchestrate(&runtime_plugins, input).await
     }
 

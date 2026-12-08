@@ -88,6 +88,7 @@ impl UpdateDetectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_detector::UpdateDetector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GenerateRecommendedPolicyV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_recommended_policy_v2::GenerateRecommendedPolicyV2::orchestrate(&runtime_plugins, input).await
     }
 

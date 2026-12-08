@@ -86,6 +86,7 @@ impl RevokeSigningProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_signing_profile::RevokeSigningProfile::orchestrate(&runtime_plugins, input).await
     }
 

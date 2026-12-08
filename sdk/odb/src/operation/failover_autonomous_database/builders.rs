@@ -86,6 +86,7 @@ impl FailoverAutonomousDatabaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::failover_autonomous_database::FailoverAutonomousDatabase::orchestrate(&runtime_plugins, input).await
     }
 

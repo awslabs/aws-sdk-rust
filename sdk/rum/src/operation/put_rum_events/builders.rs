@@ -87,6 +87,7 @@ impl PutRumEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_rum_events::PutRumEvents::orchestrate(&runtime_plugins, input).await
     }
 

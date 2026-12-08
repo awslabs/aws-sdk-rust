@@ -86,6 +86,7 @@ impl ListRuleBasedMatchesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_rule_based_matches::ListRuleBasedMatches::orchestrate(&runtime_plugins, input).await
     }
 

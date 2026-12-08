@@ -86,6 +86,7 @@ impl ListCloudWatchAlarmTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cloud_watch_alarm_templates::ListCloudWatchAlarmTemplates::orchestrate(&runtime_plugins, input).await
     }
 

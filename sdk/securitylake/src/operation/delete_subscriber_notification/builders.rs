@@ -86,6 +86,7 @@ impl DeleteSubscriberNotificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_subscriber_notification::DeleteSubscriberNotification::orchestrate(&runtime_plugins, input).await
     }
 

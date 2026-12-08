@@ -86,6 +86,7 @@ impl DeleteConfiguredTableAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configured_table_association::DeleteConfiguredTableAssociation::orchestrate(&runtime_plugins, input).await
     }
 

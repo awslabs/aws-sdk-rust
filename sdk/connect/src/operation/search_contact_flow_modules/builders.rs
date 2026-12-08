@@ -86,6 +86,7 @@ impl SearchContactFlowModulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_contact_flow_modules::SearchContactFlowModules::orchestrate(&runtime_plugins, input).await
     }
 

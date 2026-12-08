@@ -86,6 +86,7 @@ impl DeleteViewVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_view_version::DeleteViewVersion::orchestrate(&runtime_plugins, input).await
     }
 

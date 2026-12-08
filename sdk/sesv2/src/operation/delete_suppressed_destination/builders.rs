@@ -86,6 +86,7 @@ impl DeleteSuppressedDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_suppressed_destination::DeleteSuppressedDestination::orchestrate(&runtime_plugins, input).await
     }
 

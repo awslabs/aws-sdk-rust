@@ -16,8 +16,10 @@ repository = "https://github.com/smithy-lang/smithy-rs"
 publish = false
 
 [target.'cfg(all(target_family = "wasm", target_env = "p2"))'.dependencies]
+# These tests stay on the RustCrypto backend, which is the default: aws-lc-rs needs a wasi-sdk
+# toolchain to build for wasip2, and its FIPS build supports no WASM target at all.
 aws-config = { path = "../../sdk/aws-config", default-features = false, features = [
-    "behavior-version-latest"
+    "behavior-version-latest",
 ] }
 aws-credential-types = { path = "../../sdk/aws-credential-types", features = ["hardcoded-credentials"] }
 aws-sdk-s3 = { path = "../../sdk/s3", default-features = false }

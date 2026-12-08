@@ -87,6 +87,7 @@ impl RotateChannelCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rotate_channel_credentials::RotateChannelCredentials::orchestrate(&runtime_plugins, input).await
     }
 

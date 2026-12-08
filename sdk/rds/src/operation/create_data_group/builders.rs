@@ -87,6 +87,7 @@ impl CreateDataGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_data_group::CreateDataGroup::orchestrate(&runtime_plugins, input).await
     }
 

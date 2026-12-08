@@ -90,6 +90,7 @@ impl UpdateFindingAggregatorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_finding_aggregator::UpdateFindingAggregator::orchestrate(&runtime_plugins, input).await
     }
 

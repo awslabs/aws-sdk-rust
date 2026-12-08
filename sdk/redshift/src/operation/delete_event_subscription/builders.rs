@@ -86,6 +86,7 @@ impl DeleteEventSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_event_subscription::DeleteEventSubscription::orchestrate(&runtime_plugins, input).await
     }
 

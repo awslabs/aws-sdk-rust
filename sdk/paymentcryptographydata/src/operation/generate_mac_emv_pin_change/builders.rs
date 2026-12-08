@@ -100,6 +100,7 @@ impl GenerateMacEmvPinChangeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_mac_emv_pin_change::GenerateMacEmvPinChange::orchestrate(&runtime_plugins, input).await
     }
 

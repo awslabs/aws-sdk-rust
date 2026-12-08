@@ -86,6 +86,7 @@ impl CreateBenefitApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_benefit_application::CreateBenefitApplication::orchestrate(&runtime_plugins, input).await
     }
 
@@ -210,6 +211,27 @@ impl CreateBenefitApplicationFluentBuilder {
     /// <p>Detailed information and requirements specific to the benefit being requested.</p>
     pub fn get_benefit_application_details(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_benefit_application_details()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `benefit_application_details`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `benefit_application_details` or [`set_benefit_application_details`](Self::set_benefit_application_details).
+    /// When it is set, the built value's `benefit_application_details` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn benefit_application_details_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.benefit_application_details_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `benefit_application_details`.
+    ///
+    /// Clearing it with `None` lets a value set with `benefit_application_details` or [`set_benefit_application_details`](Self::set_benefit_application_details) take effect again.
+    pub fn set_benefit_application_details_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_benefit_application_details_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `benefit_application_details`, if one was set.
+    pub fn get_benefit_application_details_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_benefit_application_details_v2()
     }
     ///
     /// Appends an item to `Tags`.

@@ -86,6 +86,7 @@ impl UpdateIdentityStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_identity_store::UpdateIdentityStore::orchestrate(&runtime_plugins, input).await
     }
 

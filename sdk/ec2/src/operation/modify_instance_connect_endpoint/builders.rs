@@ -87,6 +87,7 @@ impl ModifyInstanceConnectEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_instance_connect_endpoint::ModifyInstanceConnectEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

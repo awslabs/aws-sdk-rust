@@ -24,6 +24,7 @@ impl crate::operation::create_procurement_portal_preference::builders::CreatePro
 ///
 /// <p><i> <b>This feature API is subject to changing at any time. For more information, see the <a href="https://aws.amazon.com/service-terms/">Amazon Web Services Service Terms</a> (Betas and Previews).</b> </i></p>
 /// <p>Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.</p>
+/// <p>A <code>CUSTOM</code> preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an <code>Einvoice Issued</code> event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A <code>CUSTOM</code> preference supports e-invoice delivery only. Some required members don't apply to <code>CUSTOM</code> and take placeholder values, as described for each member. A <code>CUSTOM</code> preference doesn't support Marketplace PunchOut. If you set <code>MarketplacePunchOutEnabled</code> to <code>true</code> or specify <code>MarketplacePunchOutPreference</code>, the request fails with a <code>ValidationException</code>.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CreateProcurementPortalPreferenceFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -87,6 +88,7 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_procurement_portal_preference::CreateProcurementPortalPreference::orchestrate(&runtime_plugins, input).await
     }
 
@@ -109,45 +111,69 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>The name of the procurement portal.</p>
+    /// <p>The name of the procurement portal. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SAP_BUSINESS_NETWORK</code>: Deliver e-invoices to SAP Business Network.</p></li>
+    /// <li>
+    /// <p><code>COUPA</code>: Deliver e-invoices to Coupa.</p></li>
+    /// <li>
+    /// <p><code>CUSTOM</code>: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code>.</p></li>
+    /// </ul>
     pub fn procurement_portal_name(mut self, input: crate::types::ProcurementPortalName) -> Self {
         self.inner = self.inner.procurement_portal_name(input);
         self
     }
-    /// <p>The name of the procurement portal.</p>
+    /// <p>The name of the procurement portal. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SAP_BUSINESS_NETWORK</code>: Deliver e-invoices to SAP Business Network.</p></li>
+    /// <li>
+    /// <p><code>COUPA</code>: Deliver e-invoices to Coupa.</p></li>
+    /// <li>
+    /// <p><code>CUSTOM</code>: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code>.</p></li>
+    /// </ul>
     pub fn set_procurement_portal_name(mut self, input: ::std::option::Option<crate::types::ProcurementPortalName>) -> Self {
         self.inner = self.inner.set_procurement_portal_name(input);
         self
     }
-    /// <p>The name of the procurement portal.</p>
+    /// <p>The name of the procurement portal. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SAP_BUSINESS_NETWORK</code>: Deliver e-invoices to SAP Business Network.</p></li>
+    /// <li>
+    /// <p><code>COUPA</code>: Deliver e-invoices to Coupa.</p></li>
+    /// <li>
+    /// <p><code>CUSTOM</code>: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code>.</p></li>
+    /// </ul>
     pub fn get_procurement_portal_name(&self) -> &::std::option::Option<crate::types::ProcurementPortalName> {
         self.inner.get_procurement_portal_name()
     }
-    /// <p>The domain identifier for the buyer in the procurement portal.</p>
+    /// <p>The domain identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
     pub fn buyer_domain(mut self, input: crate::types::BuyerDomain) -> Self {
         self.inner = self.inner.buyer_domain(input);
         self
     }
-    /// <p>The domain identifier for the buyer in the procurement portal.</p>
+    /// <p>The domain identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
     pub fn set_buyer_domain(mut self, input: ::std::option::Option<crate::types::BuyerDomain>) -> Self {
         self.inner = self.inner.set_buyer_domain(input);
         self
     }
-    /// <p>The domain identifier for the buyer in the procurement portal.</p>
+    /// <p>The domain identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
     pub fn get_buyer_domain(&self) -> &::std::option::Option<crate::types::BuyerDomain> {
         self.inner.get_buyer_domain()
     }
-    /// <p>The unique identifier for the buyer in the procurement portal.</p>
+    /// <p>The unique identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, specify a label of your choice, without spaces.</p>
     pub fn buyer_identifier(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.buyer_identifier(input.into());
         self
     }
-    /// <p>The unique identifier for the buyer in the procurement portal.</p>
+    /// <p>The unique identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, specify a label of your choice, without spaces.</p>
     pub fn set_buyer_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_buyer_identifier(input);
         self
     }
-    /// <p>The unique identifier for the buyer in the procurement portal.</p>
+    /// <p>The unique identifier for the buyer in the procurement portal. For a <code>CUSTOM</code> preference, specify a label of your choice, without spaces.</p>
     pub fn get_buyer_identifier(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_buyer_identifier()
     }
@@ -165,17 +191,17 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
     pub fn get_einvoice_delivery_email(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_einvoice_delivery_email()
     }
-    /// <p>The domain identifier for the supplier in the procurement portal.</p>
+    /// <p>The domain identifier for the supplier in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
     pub fn supplier_domain(mut self, input: crate::types::SupplierDomain) -> Self {
         self.inner = self.inner.supplier_domain(input);
         self
     }
-    /// <p>The domain identifier for the supplier in the procurement portal.</p>
+    /// <p>The domain identifier for the supplier in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
     pub fn set_supplier_domain(mut self, input: ::std::option::Option<crate::types::SupplierDomain>) -> Self {
         self.inner = self.inner.set_supplier_domain(input);
         self
     }
-    /// <p>The domain identifier for the supplier in the procurement portal.</p>
+    /// <p>The domain identifier for the supplier in the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>NetworkID</code>.</p>
     pub fn get_supplier_domain(&self) -> &::std::option::Option<crate::types::SupplierDomain> {
         self.inner.get_supplier_domain()
     }
@@ -183,6 +209,8 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
     /// <ul>
     /// <li>
     /// <p>For Coupa, specify a free-form value.</p></li>
+    /// <li>
+    /// <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>AWS</code>.</p></li>
     /// <li>
     /// <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p></li>
     /// </ul>
@@ -195,6 +223,8 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
     /// <li>
     /// <p>For Coupa, specify a free-form value.</p></li>
     /// <li>
+    /// <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>AWS</code>.</p></li>
+    /// <li>
     /// <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p></li>
     /// </ul>
     pub fn set_supplier_identifier(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
@@ -205,6 +235,8 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
     /// <ul>
     /// <li>
     /// <p>For Coupa, specify a free-form value.</p></li>
+    /// <li>
+    /// <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>AWS</code>.</p></li>
     /// <li>
     /// <p>For all other portals, call <code>ListProcurementPortals</code> to get the portal identifier, and then call <code>ListProcurementPortalSuppliers</code>. Use the exact <code>SupplierIdentifier</code> that the operation returns for the appropriate environment.</p></li>
     /// </ul>
@@ -225,59 +257,59 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
     pub fn get_selector(&self) -> &::std::option::Option<crate::types::ProcurementPortalPreferenceSelector> {
         self.inner.get_selector()
     }
-    /// <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.</p>
+    /// <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn procurement_portal_shared_secret(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.procurement_portal_shared_secret(input.into());
         self
     }
-    /// <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.</p>
+    /// <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn set_procurement_portal_shared_secret(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_procurement_portal_shared_secret(input);
         self
     }
-    /// <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.</p>
+    /// <p>The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn get_procurement_portal_shared_secret(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_procurement_portal_shared_secret()
     }
-    /// <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
+    /// <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn procurement_portal_instance_endpoint(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.procurement_portal_instance_endpoint(input.into());
         self
     }
-    /// <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
+    /// <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn set_procurement_portal_instance_endpoint(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_procurement_portal_instance_endpoint(input);
         self
     }
-    /// <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.</p>
+    /// <p>The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn get_procurement_portal_instance_endpoint(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_procurement_portal_instance_endpoint()
     }
-    /// <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.</p>
+    /// <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn test_env_preference(mut self, input: crate::types::TestEnvPreferenceInput) -> Self {
         self.inner = self.inner.test_env_preference(input);
         self
     }
-    /// <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.</p>
+    /// <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn set_test_env_preference(mut self, input: ::std::option::Option<crate::types::TestEnvPreferenceInput>) -> Self {
         self.inner = self.inner.set_test_env_preference(input);
         self
     }
-    /// <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.</p>
+    /// <p>Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn get_test_env_preference(&self) -> &::std::option::Option<crate::types::TestEnvPreferenceInput> {
         self.inner.get_test_env_preference()
     }
-    /// <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.</p>
+    /// <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A <code>CUSTOM</code> preference sends events only when this is <code>true</code>.</p>
     pub fn einvoice_delivery_enabled(mut self, input: bool) -> Self {
         self.inner = self.inner.einvoice_delivery_enabled(input);
         self
     }
-    /// <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.</p>
+    /// <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A <code>CUSTOM</code> preference sends events only when this is <code>true</code>.</p>
     pub fn set_einvoice_delivery_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_einvoice_delivery_enabled(input);
         self
     }
-    /// <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.</p>
+    /// <p>Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A <code>CUSTOM</code> preference sends events only when this is <code>true</code>.</p>
     pub fn get_einvoice_delivery_enabled(&self) -> &::std::option::Option<bool> {
         self.inner.get_einvoice_delivery_enabled()
     }
@@ -295,17 +327,17 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
     pub fn get_einvoice_delivery_preference(&self) -> &::std::option::Option<crate::types::EinvoiceDeliveryPreference> {
         self.inner.get_einvoice_delivery_preference()
     }
-    /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>
+    /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
     pub fn purchase_order_retrieval_enabled(mut self, input: bool) -> Self {
         self.inner = self.inner.purchase_order_retrieval_enabled(input);
         self
     }
-    /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>
+    /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
     pub fn set_purchase_order_retrieval_enabled(mut self, input: ::std::option::Option<bool>) -> Self {
         self.inner = self.inner.set_purchase_order_retrieval_enabled(input);
         self
     }
-    /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.</p>
+    /// <p>Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be <code>false</code> for a <code>CUSTOM</code> preference.</p>
     pub fn get_purchase_order_retrieval_enabled(&self) -> &::std::option::Option<bool> {
         self.inner.get_purchase_order_retrieval_enabled()
     }
@@ -342,17 +374,17 @@ impl CreateProcurementPortalPreferenceFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_contacts`](Self::set_contacts).
     ///
-    /// <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.</p>
+    /// <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
     pub fn contacts(mut self, input: crate::types::Contact) -> Self {
         self.inner = self.inner.contacts(input);
         self
     }
-    /// <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.</p>
+    /// <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
     pub fn set_contacts(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Contact>>) -> Self {
         self.inner = self.inner.set_contacts(input);
         self
     }
-    /// <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.</p>
+    /// <p>List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when <code>EinvoiceDeliveryEnabled</code> or <code>PurchaseOrderRetrievalEnabled</code> is <code>true</code>, for every procurement portal except <code>CUSTOM</code>. For a <code>CUSTOM</code> preference, omit this member.</p>
     pub fn get_contacts(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Contact>> {
         self.inner.get_contacts()
     }

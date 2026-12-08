@@ -87,6 +87,7 @@ impl DeleteMLEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ml_endpoint::DeleteMLEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

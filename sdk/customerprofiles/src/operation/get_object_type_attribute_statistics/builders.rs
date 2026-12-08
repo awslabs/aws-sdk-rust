@@ -90,6 +90,7 @@ impl GetObjectTypeAttributeStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_object_type_attribute_statistics::GetObjectTypeAttributeStatistics::orchestrate(&runtime_plugins, input).await
     }
 

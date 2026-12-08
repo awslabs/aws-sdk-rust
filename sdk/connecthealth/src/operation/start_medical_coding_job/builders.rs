@@ -88,6 +88,7 @@ impl StartMedicalCodingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_medical_coding_job::StartMedicalCodingJob::orchestrate(&runtime_plugins, input).await
     }
 

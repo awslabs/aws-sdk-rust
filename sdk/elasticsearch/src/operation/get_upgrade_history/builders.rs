@@ -86,6 +86,7 @@ impl GetUpgradeHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_upgrade_history::GetUpgradeHistory::orchestrate(&runtime_plugins, input).await
     }
 

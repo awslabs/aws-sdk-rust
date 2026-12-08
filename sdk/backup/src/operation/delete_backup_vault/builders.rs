@@ -86,6 +86,7 @@ impl DeleteBackupVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_backup_vault::DeleteBackupVault::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl RebootNodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_node::RebootNode::orchestrate(&runtime_plugins, input).await
     }
 

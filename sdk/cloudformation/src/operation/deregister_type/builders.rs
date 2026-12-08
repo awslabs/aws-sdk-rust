@@ -90,6 +90,7 @@ impl DeregisterTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_type::DeregisterType::orchestrate(&runtime_plugins, input).await
     }
 

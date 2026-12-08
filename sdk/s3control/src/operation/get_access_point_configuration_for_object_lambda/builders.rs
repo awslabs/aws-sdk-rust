@@ -97,6 +97,7 @@ impl GetAccessPointConfigurationForObjectLambdaFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_access_point_configuration_for_object_lambda::GetAccessPointConfigurationForObjectLambda::orchestrate(
             &runtime_plugins,
             input,

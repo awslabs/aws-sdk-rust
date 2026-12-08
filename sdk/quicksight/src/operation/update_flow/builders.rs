@@ -86,6 +86,7 @@ impl UpdateFlowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_flow::UpdateFlow::orchestrate(&runtime_plugins, input).await
     }
 
@@ -183,6 +184,27 @@ impl UpdateFlowFluentBuilder {
     /// </note>
     pub fn get_flow_definition(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_flow_definition()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `flow_definition` or [`set_flow_definition`](Self::set_flow_definition).
+    /// When it is set, the built value's `flow_definition` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn flow_definition_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.flow_definition_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`.
+    ///
+    /// Clearing it with `None` lets a value set with `flow_definition` or [`set_flow_definition`](Self::set_flow_definition) take effect again.
+    pub fn set_flow_definition_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_flow_definition_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`, if one was set.
+    pub fn get_flow_definition_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_flow_definition_v2()
     }
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {

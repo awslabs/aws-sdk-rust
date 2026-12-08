@@ -86,6 +86,7 @@ impl DisassociateGatewayFromClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_gateway_from_cluster::DisassociateGatewayFromCluster::orchestrate(&runtime_plugins, input).await
     }
 

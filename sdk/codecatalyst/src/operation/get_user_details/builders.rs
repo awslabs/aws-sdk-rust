@@ -86,6 +86,7 @@ impl GetUserDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_user_details::GetUserDetails::orchestrate(&runtime_plugins, input).await
     }
 

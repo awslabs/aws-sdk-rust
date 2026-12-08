@@ -88,6 +88,7 @@ impl RegisterOnPremisesInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_on_premises_instance::RegisterOnPremisesInstance::orchestrate(&runtime_plugins, input).await
     }
 

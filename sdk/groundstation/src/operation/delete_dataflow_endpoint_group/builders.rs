@@ -86,6 +86,7 @@ impl DeleteDataflowEndpointGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_dataflow_endpoint_group::DeleteDataflowEndpointGroup::orchestrate(&runtime_plugins, input).await
     }
 

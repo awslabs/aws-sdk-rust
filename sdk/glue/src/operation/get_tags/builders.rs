@@ -80,6 +80,7 @@ impl GetTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_tags::GetTags::orchestrate(&runtime_plugins, input).await
     }
 

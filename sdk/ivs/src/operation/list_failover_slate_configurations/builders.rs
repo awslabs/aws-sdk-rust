@@ -86,6 +86,7 @@ impl ListFailoverSlateConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_failover_slate_configurations::ListFailoverSlateConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

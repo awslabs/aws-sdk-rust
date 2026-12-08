@@ -90,6 +90,7 @@ impl GetEmailIdentityPoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_email_identity_policies::GetEmailIdentityPolicies::orchestrate(&runtime_plugins, input).await
     }
 

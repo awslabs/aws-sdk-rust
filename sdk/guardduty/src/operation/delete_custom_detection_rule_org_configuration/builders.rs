@@ -89,6 +89,7 @@ impl DeleteCustomDetectionRuleOrgConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_custom_detection_rule_org_configuration::DeleteCustomDetectionRuleOrgConfiguration::orchestrate(
             &runtime_plugins,
             input,

@@ -102,6 +102,7 @@ impl ListHookResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_hook_results::ListHookResults::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetDeploymentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_deployments::GetDeployments::orchestrate(&runtime_plugins, input).await
     }
 

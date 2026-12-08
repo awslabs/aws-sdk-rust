@@ -86,6 +86,7 @@ impl DisassociateTrunkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_trunk_interface::DisassociateTrunkInterface::orchestrate(&runtime_plugins, input).await
     }
 

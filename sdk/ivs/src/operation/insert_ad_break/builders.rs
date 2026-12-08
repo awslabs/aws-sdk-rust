@@ -87,6 +87,7 @@ impl InsertAdBreakFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::insert_ad_break::InsertAdBreak::orchestrate(&runtime_plugins, input).await
     }
 

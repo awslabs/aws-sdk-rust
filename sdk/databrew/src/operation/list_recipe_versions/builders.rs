@@ -86,6 +86,7 @@ impl ListRecipeVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recipe_versions::ListRecipeVersions::orchestrate(&runtime_plugins, input).await
     }
 

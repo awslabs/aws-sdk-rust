@@ -86,6 +86,7 @@ impl UpdateConditionalForwarderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_conditional_forwarder::UpdateConditionalForwarder::orchestrate(&runtime_plugins, input).await
     }
 

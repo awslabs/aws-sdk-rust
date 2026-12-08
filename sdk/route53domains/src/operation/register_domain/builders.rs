@@ -103,6 +103,7 @@ impl RegisterDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_domain::RegisterDomain::orchestrate(&runtime_plugins, input).await
     }
 

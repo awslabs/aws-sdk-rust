@@ -112,6 +112,7 @@ impl GenerateDataKeyWithoutPlaintextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_data_key_without_plaintext::GenerateDataKeyWithoutPlaintext::orchestrate(&runtime_plugins, input).await
     }
 

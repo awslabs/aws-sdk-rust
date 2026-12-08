@@ -88,6 +88,7 @@ impl AddApplicationInputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_application_input::AddApplicationInput::orchestrate(&runtime_plugins, input).await
     }
 

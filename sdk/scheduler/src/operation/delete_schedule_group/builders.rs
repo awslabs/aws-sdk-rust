@@ -88,6 +88,7 @@ impl DeleteScheduleGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_schedule_group::DeleteScheduleGroup::orchestrate(&runtime_plugins, input).await
     }
 

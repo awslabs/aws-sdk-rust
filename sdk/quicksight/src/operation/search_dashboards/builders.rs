@@ -88,6 +88,7 @@ impl SearchDashboardsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_dashboards::SearchDashboards::orchestrate(&runtime_plugins, input).await
     }
 

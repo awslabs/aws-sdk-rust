@@ -2,7 +2,7 @@
 
 /// <p>Contains status components of a Gremlin query.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct GremlinQueryStatusAttributes {
     /// <p>The status message.</p>
     pub message: ::std::option::Option<::std::string::String>,
@@ -10,6 +10,7 @@ pub struct GremlinQueryStatusAttributes {
     pub code: ::std::option::Option<i32>,
     /// <p>Attributes of the Gremlin query status.</p>
     pub attributes: ::std::option::Option<::aws_smithy_types::Document>,
+    attributes_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl GremlinQueryStatusAttributes {
     /// <p>The status message.</p>
@@ -25,6 +26,31 @@ impl GremlinQueryStatusAttributes {
         self.attributes.as_ref()
     }
 }
+impl ::std::fmt::Debug for GremlinQueryStatusAttributes {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("GremlinQueryStatusAttributes");
+        formatter.field("message", &self.message);
+        formatter.field("code", &self.code);
+        formatter.field("attributes", &self.attributes);
+        formatter.finish()
+    }
+}
+impl GremlinQueryStatusAttributes {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attributes`, unless `attributes` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `attributes` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `attributes` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `attributes`.
+    pub fn attributes_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.attributes_v2.0.as_ref(), self.attributes.as_ref())
+    }
+}
 impl GremlinQueryStatusAttributes {
     /// Creates a new builder-style object to manufacture [`GremlinQueryStatusAttributes`](crate::types::GremlinQueryStatusAttributes).
     pub fn builder() -> crate::types::builders::GremlinQueryStatusAttributesBuilder {
@@ -33,12 +59,13 @@ impl GremlinQueryStatusAttributes {
 }
 
 /// A builder for [`GremlinQueryStatusAttributes`](crate::types::GremlinQueryStatusAttributes).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct GremlinQueryStatusAttributesBuilder {
     pub(crate) message: ::std::option::Option<::std::string::String>,
     pub(crate) code: ::std::option::Option<i32>,
     pub(crate) attributes: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) attributes_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl GremlinQueryStatusAttributesBuilder {
     /// <p>The status message.</p>
@@ -83,12 +110,43 @@ impl GremlinQueryStatusAttributesBuilder {
     pub fn get_attributes(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.attributes
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attributes`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `attributes` or [`set_attributes`](Self::set_attributes).
+    /// When it is set, the built value's `attributes` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn attributes_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.attributes_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attributes`.
+    ///
+    /// Clearing it with `None` lets a value set with `attributes` or [`set_attributes`](Self::set_attributes) take effect again.
+    pub fn set_attributes_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.attributes_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attributes`, if one was set.
+    pub fn get_attributes_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.attributes_v2
+    }
     /// Consumes the builder and constructs a [`GremlinQueryStatusAttributes`](crate::types::GremlinQueryStatusAttributes).
     pub fn build(self) -> crate::types::GremlinQueryStatusAttributes {
         crate::types::GremlinQueryStatusAttributes {
             message: self.message,
             code: self.code,
-            attributes: self.attributes,
+            attributes: crate::document_v2_slot::public_value(self.attributes_v2.as_ref(), self.attributes),
+            attributes_v2: crate::document_v2_slot::DocumentV2Slot(self.attributes_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for GremlinQueryStatusAttributesBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("GremlinQueryStatusAttributesBuilder");
+        formatter.field("message", &self.message);
+        formatter.field("code", &self.code);
+        formatter.field("attributes", &self.attributes);
+        formatter.finish()
     }
 }

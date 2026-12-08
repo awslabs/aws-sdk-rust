@@ -88,6 +88,7 @@ impl DeleteEnvironmentHostFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_environment_host::DeleteEnvironmentHost::orchestrate(&runtime_plugins, input).await
     }
 

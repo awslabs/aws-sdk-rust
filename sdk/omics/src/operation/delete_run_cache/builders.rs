@@ -87,6 +87,7 @@ impl DeleteRunCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_run_cache::DeleteRunCache::orchestrate(&runtime_plugins, input).await
     }
 

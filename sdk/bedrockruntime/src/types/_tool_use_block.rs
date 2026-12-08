@@ -2,7 +2,7 @@
 
 /// <p>A tool use content block. Contains information about a tool that the model is requesting be run., The model uses the result from the tool to generate a response. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/tool-use.html">Call a tool with the Converse API</a> in the Amazon Bedrock User Guide.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ToolUseBlock {
     /// <p>The ID for the tool request.</p>
     pub tool_use_id: ::std::string::String,
@@ -12,6 +12,7 @@ pub struct ToolUseBlock {
     pub input: ::aws_smithy_types::Document,
     /// <p>The type for the tool request.</p>
     pub r#type: ::std::option::Option<crate::types::ToolUseType>,
+    input_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ToolUseBlock {
     /// <p>The ID for the tool request.</p>
@@ -33,6 +34,32 @@ impl ToolUseBlock {
         self.r#type.as_ref()
     }
 }
+impl ::std::fmt::Debug for ToolUseBlock {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ToolUseBlock");
+        formatter.field("tool_use_id", &self.tool_use_id);
+        formatter.field("name", &self.name);
+        formatter.field("input", &self.input);
+        formatter.field("r#type", &self.r#type);
+        formatter.finish()
+    }
+}
+impl ToolUseBlock {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`, unless `input` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `input` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `input` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `input`.
+    pub fn input_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.input_v2.0.as_ref(), ::std::option::Option::Some(&self.input))
+    }
+}
 impl ToolUseBlock {
     /// Creates a new builder-style object to manufacture [`ToolUseBlock`](crate::types::ToolUseBlock).
     pub fn builder() -> crate::types::builders::ToolUseBlockBuilder {
@@ -41,13 +68,14 @@ impl ToolUseBlock {
 }
 
 /// A builder for [`ToolUseBlock`](crate::types::ToolUseBlock).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ToolUseBlockBuilder {
     pub(crate) tool_use_id: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) input: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) r#type: ::std::option::Option<crate::types::ToolUseType>,
+    pub(crate) input_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ToolUseBlockBuilder {
     /// <p>The ID for the tool request.</p>
@@ -109,6 +137,29 @@ impl ToolUseBlockBuilder {
     pub fn get_type(&self) -> &::std::option::Option<crate::types::ToolUseType> {
         &self.r#type
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `input` or [`set_input`](Self::set_input).
+    /// When it is set, the built value's `input` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn input_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.input_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`.
+    ///
+    /// Clearing it with `None` lets a value set with `input` or [`set_input`](Self::set_input) take effect again.
+    pub fn set_input_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.input_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`, if one was set.
+    pub fn get_input_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.input_v2
+    }
     /// Consumes the builder and constructs a [`ToolUseBlock`](crate::types::ToolUseBlock).
     /// This method will fail if any of the following fields are not set:
     /// - [`tool_use_id`](crate::types::builders::ToolUseBlockBuilder::tool_use_id)
@@ -128,13 +179,24 @@ impl ToolUseBlockBuilder {
                     "name was not specified but it is required when building ToolUseBlock",
                 )
             })?,
-            input: self.input.ok_or_else(|| {
+            input: crate::document_v2_slot::public_value(self.input_v2.as_ref(), self.input).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "input",
                     "input was not specified but it is required when building ToolUseBlock",
                 )
             })?,
             r#type: self.r#type,
+            input_v2: crate::document_v2_slot::DocumentV2Slot(self.input_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for ToolUseBlockBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ToolUseBlockBuilder");
+        formatter.field("tool_use_id", &self.tool_use_id);
+        formatter.field("name", &self.name);
+        formatter.field("input", &self.input);
+        formatter.field("r#type", &self.r#type);
+        formatter.finish()
     }
 }

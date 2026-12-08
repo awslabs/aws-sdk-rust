@@ -86,6 +86,7 @@ impl UpdateSubscriptionGrantStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_subscription_grant_status::UpdateSubscriptionGrantStatus::orchestrate(&runtime_plugins, input).await
     }
 

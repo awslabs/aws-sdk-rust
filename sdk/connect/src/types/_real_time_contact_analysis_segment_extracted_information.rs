@@ -210,21 +210,26 @@ impl RealTimeContactAnalysisSegmentExtractedInformationBuilder {
     {
         ::std::result::Result::Ok(
             crate::types::RealTimeContactAnalysisSegmentExtractedInformation {
-                extraction_definition_id: self.extraction_definition_id
+                extraction_definition_id:
+                    self.extraction_definition_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("extraction_definition_id", "extraction_definition_id was not specified but it is required when building RealTimeContactAnalysisSegmentExtractedInformation")
                     )?
                 ,
-                extraction_definition_name: self.extraction_definition_name
+                extraction_definition_name:
+                    self.extraction_definition_name
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("extraction_definition_name", "extraction_definition_name was not specified but it is required when building RealTimeContactAnalysisSegmentExtractedInformation")
                     )?
                 ,
-                extraction_definition_display_label: self.extraction_definition_display_label
+                extraction_definition_display_label:
+                    self.extraction_definition_display_label
                 ,
-                extracted_values: self.extracted_values
+                extracted_values:
+                    self.extracted_values
                 ,
-                failure_code: self.failure_code
+                failure_code:
+                    self.failure_code
                 ,
             }
         )

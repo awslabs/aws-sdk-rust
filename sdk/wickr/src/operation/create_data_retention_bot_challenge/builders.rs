@@ -86,6 +86,7 @@ impl CreateDataRetentionBotChallengeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_data_retention_bot_challenge::CreateDataRetentionBotChallenge::orchestrate(&runtime_plugins, input).await
     }
 

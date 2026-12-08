@@ -86,6 +86,7 @@ impl ListPublishersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_publishers::ListPublishers::orchestrate(&runtime_plugins, input).await
     }
 

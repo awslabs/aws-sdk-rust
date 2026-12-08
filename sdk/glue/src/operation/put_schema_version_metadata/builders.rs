@@ -86,6 +86,7 @@ impl PutSchemaVersionMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_schema_version_metadata::PutSchemaVersionMetadata::orchestrate(&runtime_plugins, input).await
     }
 

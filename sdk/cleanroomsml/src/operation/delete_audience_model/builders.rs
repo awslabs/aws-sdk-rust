@@ -86,6 +86,7 @@ impl DeleteAudienceModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_audience_model::DeleteAudienceModel::orchestrate(&runtime_plugins, input).await
     }
 

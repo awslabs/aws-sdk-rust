@@ -86,6 +86,7 @@ impl SendWhatsAppCallEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_whats_app_call_event::SendWhatsAppCallEvent::orchestrate(&runtime_plugins, input).await
     }
 

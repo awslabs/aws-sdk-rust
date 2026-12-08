@@ -87,6 +87,7 @@ impl BatchGetAgenticPersonaConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_get_agentic_persona_configuration::BatchGetAgenticPersonaConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

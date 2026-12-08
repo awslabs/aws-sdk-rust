@@ -86,6 +86,7 @@ impl ListAgreementChargesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agreement_charges::ListAgreementCharges::orchestrate(&runtime_plugins, input).await
     }
 

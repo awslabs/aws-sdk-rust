@@ -86,6 +86,7 @@ impl DeleteAssertionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_assertion::DeleteAssertion::orchestrate(&runtime_plugins, input).await
     }
 

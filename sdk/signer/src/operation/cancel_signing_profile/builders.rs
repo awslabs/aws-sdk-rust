@@ -86,6 +86,7 @@ impl CancelSigningProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_signing_profile::CancelSigningProfile::orchestrate(&runtime_plugins, input).await
     }
 

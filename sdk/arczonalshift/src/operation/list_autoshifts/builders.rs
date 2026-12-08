@@ -86,6 +86,7 @@ impl ListAutoshiftsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_autoshifts::ListAutoshifts::orchestrate(&runtime_plugins, input).await
     }
 

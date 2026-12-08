@@ -86,6 +86,7 @@ impl DeletePermissionSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_permission_set::DeletePermissionSet::orchestrate(&runtime_plugins, input).await
     }
 

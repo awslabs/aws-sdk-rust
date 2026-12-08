@@ -97,6 +97,7 @@ impl PutInvocationStepFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_invocation_step::PutInvocationStep::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl TerminateJobFlowsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_job_flows::TerminateJobFlows::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateRoomFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_room::CreateRoom::orchestrate(&runtime_plugins, input).await
     }
 

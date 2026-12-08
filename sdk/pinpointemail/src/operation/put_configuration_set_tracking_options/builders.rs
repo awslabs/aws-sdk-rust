@@ -86,6 +86,7 @@ impl PutConfigurationSetTrackingOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_configuration_set_tracking_options::PutConfigurationSetTrackingOptions::orchestrate(&runtime_plugins, input).await
     }
 

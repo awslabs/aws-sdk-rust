@@ -277,49 +277,59 @@ impl GetCollaborationConfiguredModelAlgorithmAssociationOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_collaboration_configured_model_algorithm_association::GetCollaborationConfiguredModelAlgorithmAssociationOutput {
-                create_time: self.create_time
+                create_time:
+                    self.create_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("create_time", "create_time was not specified but it is required when building GetCollaborationConfiguredModelAlgorithmAssociationOutput")
                     )?
                 ,
-                update_time: self.update_time
+                update_time:
+                    self.update_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("update_time", "update_time was not specified but it is required when building GetCollaborationConfiguredModelAlgorithmAssociationOutput")
                     )?
                 ,
-                configured_model_algorithm_association_arn: self.configured_model_algorithm_association_arn
+                configured_model_algorithm_association_arn:
+                    self.configured_model_algorithm_association_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_model_algorithm_association_arn", "configured_model_algorithm_association_arn was not specified but it is required when building GetCollaborationConfiguredModelAlgorithmAssociationOutput")
                     )?
                 ,
-                membership_identifier: self.membership_identifier
+                membership_identifier:
+                    self.membership_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("membership_identifier", "membership_identifier was not specified but it is required when building GetCollaborationConfiguredModelAlgorithmAssociationOutput")
                     )?
                 ,
-                collaboration_identifier: self.collaboration_identifier
+                collaboration_identifier:
+                    self.collaboration_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_identifier", "collaboration_identifier was not specified but it is required when building GetCollaborationConfiguredModelAlgorithmAssociationOutput")
                     )?
                 ,
-                configured_model_algorithm_arn: self.configured_model_algorithm_arn
+                configured_model_algorithm_arn:
+                    self.configured_model_algorithm_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_model_algorithm_arn", "configured_model_algorithm_arn was not specified but it is required when building GetCollaborationConfiguredModelAlgorithmAssociationOutput")
                     )?
                 ,
-                name: self.name
+                name:
+                    self.name
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("name", "name was not specified but it is required when building GetCollaborationConfiguredModelAlgorithmAssociationOutput")
                     )?
                 ,
-                description: self.description
+                description:
+                    self.description
                 ,
-                creator_account_id: self.creator_account_id
+                creator_account_id:
+                    self.creator_account_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("creator_account_id", "creator_account_id was not specified but it is required when building GetCollaborationConfiguredModelAlgorithmAssociationOutput")
                     )?
                 ,
-                privacy_configuration: self.privacy_configuration
+                privacy_configuration:
+                    self.privacy_configuration
                 ,
                 _request_id: self._request_id,
             }

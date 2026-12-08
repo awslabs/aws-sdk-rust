@@ -87,6 +87,7 @@ impl DescribeTerminationPolicyTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_termination_policy_types::DescribeTerminationPolicyTypes::orchestrate(&runtime_plugins, input).await
     }
 

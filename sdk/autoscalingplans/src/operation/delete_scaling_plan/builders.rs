@@ -88,6 +88,7 @@ impl DeleteScalingPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_scaling_plan::DeleteScalingPlan::orchestrate(&runtime_plugins, input).await
     }
 

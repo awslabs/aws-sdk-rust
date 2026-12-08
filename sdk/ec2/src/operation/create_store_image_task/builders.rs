@@ -88,6 +88,7 @@ impl CreateStoreImageTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_store_image_task::CreateStoreImageTask::orchestrate(&runtime_plugins, input).await
     }
 

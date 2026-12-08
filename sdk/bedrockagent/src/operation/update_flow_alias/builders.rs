@@ -86,6 +86,7 @@ impl UpdateFlowAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_flow_alias::UpdateFlowAlias::orchestrate(&runtime_plugins, input).await
     }
 

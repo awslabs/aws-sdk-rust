@@ -86,6 +86,7 @@ impl RemoveBridgeOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_bridge_output::RemoveBridgeOutput::orchestrate(&runtime_plugins, input).await
     }
 

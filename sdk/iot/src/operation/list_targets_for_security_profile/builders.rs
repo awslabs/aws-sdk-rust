@@ -90,6 +90,7 @@ impl ListTargetsForSecurityProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_targets_for_security_profile::ListTargetsForSecurityProfile::orchestrate(&runtime_plugins, input).await
     }
 

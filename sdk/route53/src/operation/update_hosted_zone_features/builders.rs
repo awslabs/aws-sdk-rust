@@ -88,6 +88,7 @@ impl UpdateHostedZoneFeaturesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_hosted_zone_features::UpdateHostedZoneFeatures::orchestrate(&runtime_plugins, input).await
     }
 

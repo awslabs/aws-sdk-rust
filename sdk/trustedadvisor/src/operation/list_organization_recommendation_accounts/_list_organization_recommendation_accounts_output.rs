@@ -101,9 +101,11 @@ impl ListOrganizationRecommendationAccountsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_organization_recommendation_accounts::ListOrganizationRecommendationAccountsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                account_recommendation_lifecycle_summaries: self.account_recommendation_lifecycle_summaries
+                account_recommendation_lifecycle_summaries:
+                    self.account_recommendation_lifecycle_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("account_recommendation_lifecycle_summaries", "account_recommendation_lifecycle_summaries was not specified but it is required when building ListOrganizationRecommendationAccountsOutput")
                     )?

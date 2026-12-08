@@ -86,6 +86,7 @@ impl DeleteProductRestEndpointPageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_product_rest_endpoint_page::DeleteProductRestEndpointPage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl PutApplicationAuthenticationMethodFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_application_authentication_method::PutApplicationAuthenticationMethod::orchestrate(&runtime_plugins, input).await
     }
 

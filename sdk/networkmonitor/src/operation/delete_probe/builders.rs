@@ -87,6 +87,7 @@ impl DeleteProbeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_probe::DeleteProbe::orchestrate(&runtime_plugins, input).await
     }
 

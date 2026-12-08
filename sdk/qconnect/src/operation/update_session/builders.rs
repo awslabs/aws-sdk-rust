@@ -86,6 +86,7 @@ impl UpdateSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_session::UpdateSession::orchestrate(&runtime_plugins, input).await
     }
 

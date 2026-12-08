@@ -89,6 +89,7 @@ impl ListBlockingInstancesForCapacityTaskFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_blocking_instances_for_capacity_task::ListBlockingInstancesForCapacityTask::orchestrate(&runtime_plugins, input).await
     }
 

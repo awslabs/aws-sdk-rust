@@ -86,6 +86,7 @@ impl DeleteManagedApiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_managed_api::DeleteManagedApi::orchestrate(&runtime_plugins, input).await
     }
 

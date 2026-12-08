@@ -87,6 +87,7 @@ impl SendPhoneNumberVerificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_phone_number_verification::SendPhoneNumberVerification::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl ListRoutingControlsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_routing_controls::ListRoutingControls::orchestrate(&runtime_plugins, input).await
     }
 

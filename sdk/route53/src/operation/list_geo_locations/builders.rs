@@ -89,6 +89,7 @@ impl ListGeoLocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_geo_locations::ListGeoLocations::orchestrate(&runtime_plugins, input).await
     }
 

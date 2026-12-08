@@ -86,6 +86,7 @@ impl ListManagedAccountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_managed_accounts::ListManagedAccounts::orchestrate(&runtime_plugins, input).await
     }
 

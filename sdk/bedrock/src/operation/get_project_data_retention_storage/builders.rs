@@ -86,6 +86,7 @@ impl GetProjectDataRetentionStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_project_data_retention_storage::GetProjectDataRetentionStorage::orchestrate(&runtime_plugins, input).await
     }
 

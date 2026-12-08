@@ -90,6 +90,7 @@ impl SetActiveReceiptRuleSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_active_receipt_rule_set::SetActiveReceiptRuleSet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchGetFreeTrialInfoFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_free_trial_info::BatchGetFreeTrialInfo::orchestrate(&runtime_plugins, input).await
     }
 

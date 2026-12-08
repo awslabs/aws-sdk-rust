@@ -103,6 +103,7 @@ impl ListTablesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tables::ListTables::orchestrate(&runtime_plugins, input).await
     }
 

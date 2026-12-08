@@ -87,6 +87,7 @@ impl GetQueryStatusPerformanceMonitorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_query_status_performance_monitor::GetQueryStatusPerformanceMonitor::orchestrate(&runtime_plugins, input).await
     }
 

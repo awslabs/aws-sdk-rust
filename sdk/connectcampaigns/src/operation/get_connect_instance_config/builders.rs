@@ -86,6 +86,7 @@ impl GetConnectInstanceConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_connect_instance_config::GetConnectInstanceConfig::orchestrate(&runtime_plugins, input).await
     }
 

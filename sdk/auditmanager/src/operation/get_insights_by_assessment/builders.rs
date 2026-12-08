@@ -86,6 +86,7 @@ impl GetInsightsByAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_insights_by_assessment::GetInsightsByAssessment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl CancelSpotInstanceRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_spot_instance_requests::CancelSpotInstanceRequests::orchestrate(&runtime_plugins, input).await
     }
 

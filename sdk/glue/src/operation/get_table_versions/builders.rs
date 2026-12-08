@@ -86,6 +86,7 @@ impl GetTableVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_table_versions::GetTableVersions::orchestrate(&runtime_plugins, input).await
     }
 

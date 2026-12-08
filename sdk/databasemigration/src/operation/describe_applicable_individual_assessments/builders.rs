@@ -92,6 +92,7 @@ impl DescribeApplicableIndividualAssessmentsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_applicable_individual_assessments::DescribeApplicableIndividualAssessments::orchestrate(&runtime_plugins, input)
             .await
     }

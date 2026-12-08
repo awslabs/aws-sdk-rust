@@ -90,6 +90,7 @@ impl DeleteLakeFormationIdentityCenterConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::delete_lake_formation_identity_center_configuration::DeleteLakeFormationIdentityCenterConfiguration::orchestrate(
             &runtime_plugins,
             input,

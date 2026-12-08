@@ -86,6 +86,7 @@ impl DeleteDomainLayoutFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_domain_layout::DeleteDomainLayout::orchestrate(&runtime_plugins, input).await
     }
 

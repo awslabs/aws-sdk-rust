@@ -86,6 +86,7 @@ impl RevokeClientVpnIngressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_client_vpn_ingress::RevokeClientVpnIngress::orchestrate(&runtime_plugins, input).await
     }
 

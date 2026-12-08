@@ -86,6 +86,7 @@ impl DeleteTimeSeriesDataPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_time_series_data_points::DeleteTimeSeriesDataPoints::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl BatchGetCalculatedAttributeForProfileFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_get_calculated_attribute_for_profile::BatchGetCalculatedAttributeForProfile::orchestrate(&runtime_plugins, input)
             .await
     }

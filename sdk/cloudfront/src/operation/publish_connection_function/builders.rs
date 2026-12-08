@@ -86,6 +86,7 @@ impl PublishConnectionFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_connection_function::PublishConnectionFunction::orchestrate(&runtime_plugins, input).await
     }
 

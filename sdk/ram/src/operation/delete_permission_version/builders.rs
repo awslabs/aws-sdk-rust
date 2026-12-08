@@ -87,6 +87,7 @@ impl DeletePermissionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_permission_version::DeletePermissionVersion::orchestrate(&runtime_plugins, input).await
     }
 

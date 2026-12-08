@@ -106,6 +106,7 @@ impl DecapsulateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::decapsulate::Decapsulate::orchestrate(&runtime_plugins, input).await
     }
 

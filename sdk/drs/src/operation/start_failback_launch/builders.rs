@@ -86,6 +86,7 @@ impl StartFailbackLaunchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_failback_launch::StartFailbackLaunch::orchestrate(&runtime_plugins, input).await
     }
 

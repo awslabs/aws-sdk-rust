@@ -94,6 +94,7 @@ impl DeleteTableReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_table_replication::DeleteTableReplication::orchestrate(&runtime_plugins, input).await
     }
 

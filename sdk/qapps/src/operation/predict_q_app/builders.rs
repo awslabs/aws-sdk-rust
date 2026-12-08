@@ -86,6 +86,7 @@ impl PredictQAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::predict_q_app::PredictQApp::orchestrate(&runtime_plugins, input).await
     }
 

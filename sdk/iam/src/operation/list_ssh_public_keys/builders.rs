@@ -88,6 +88,7 @@ impl ListSSHPublicKeysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ssh_public_keys::ListSSHPublicKeys::orchestrate(&runtime_plugins, input).await
     }
 

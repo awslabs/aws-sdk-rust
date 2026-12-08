@@ -94,6 +94,7 @@ impl AddAttachmentsToSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_attachments_to_set::AddAttachmentsToSet::orchestrate(&runtime_plugins, input).await
     }
 

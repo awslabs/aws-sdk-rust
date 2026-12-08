@@ -86,6 +86,7 @@ impl DeleteMessageTemplateAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_message_template_attachment::DeleteMessageTemplateAttachment::orchestrate(&runtime_plugins, input).await
     }
 

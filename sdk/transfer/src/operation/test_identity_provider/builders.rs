@@ -105,6 +105,7 @@ impl TestIdentityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_identity_provider::TestIdentityProvider::orchestrate(&runtime_plugins, input).await
     }
 

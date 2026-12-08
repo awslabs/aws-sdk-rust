@@ -86,6 +86,7 @@ impl GetCatalogImportStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_catalog_import_status::GetCatalogImportStatus::orchestrate(&runtime_plugins, input).await
     }
 

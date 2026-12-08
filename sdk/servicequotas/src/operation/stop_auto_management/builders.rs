@@ -86,6 +86,7 @@ impl StopAutoManagementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_auto_management::StopAutoManagement::orchestrate(&runtime_plugins, input).await
     }
 

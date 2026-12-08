@@ -88,6 +88,7 @@ impl DeleteWorkspaceServiceAccountTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workspace_service_account_token::DeleteWorkspaceServiceAccountToken::orchestrate(&runtime_plugins, input).await
     }
 

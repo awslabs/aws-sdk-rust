@@ -86,6 +86,7 @@ impl DeleteMetricPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_metric_policy::DeleteMetricPolicy::orchestrate(&runtime_plugins, input).await
     }
 

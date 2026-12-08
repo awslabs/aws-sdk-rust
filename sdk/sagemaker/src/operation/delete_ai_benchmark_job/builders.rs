@@ -86,6 +86,7 @@ impl DeleteAIBenchmarkJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ai_benchmark_job::DeleteAIBenchmarkJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopLabelingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_labeling_job::StopLabelingJob::orchestrate(&runtime_plugins, input).await
     }
 

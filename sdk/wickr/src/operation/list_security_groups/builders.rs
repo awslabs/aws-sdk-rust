@@ -86,6 +86,7 @@ impl ListSecurityGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_security_groups::ListSecurityGroups::orchestrate(&runtime_plugins, input).await
     }
 

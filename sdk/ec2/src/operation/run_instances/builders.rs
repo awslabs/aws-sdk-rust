@@ -105,6 +105,7 @@ impl RunInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::run_instances::RunInstances::orchestrate(&runtime_plugins, input).await
     }
 

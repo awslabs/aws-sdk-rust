@@ -86,6 +86,7 @@ impl UpdatePreparedStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_prepared_statement::UpdatePreparedStatement::orchestrate(&runtime_plugins, input).await
     }
 

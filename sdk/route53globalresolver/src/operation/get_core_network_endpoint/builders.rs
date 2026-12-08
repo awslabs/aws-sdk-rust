@@ -88,6 +88,7 @@ impl GetCoreNetworkEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_core_network_endpoint::GetCoreNetworkEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

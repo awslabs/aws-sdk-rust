@@ -80,6 +80,7 @@ impl SubscribeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::subscribe::Subscribe::orchestrate(&runtime_plugins, input).await
     }
 

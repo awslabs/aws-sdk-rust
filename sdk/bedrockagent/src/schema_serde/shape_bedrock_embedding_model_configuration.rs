@@ -128,7 +128,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::BedrockEmb
                 },
             )?;
         }
-        if let Some(ref val) = self.model_configuration {
+        if let Some(val) = self.model_configuration_v2() {
+            ser.write_document_v2(&BEDROCKEMBEDDINGMODELCONFIGURATION_MEMBER_MODEL_CONFIGURATION, val)?;
+        } else if let Some(ref val) = self.model_configuration {
             ser.write_document(&BEDROCKEMBEDDINGMODELCONFIGURATION_MEMBER_MODEL_CONFIGURATION, val)?;
         }
         Ok(())
@@ -194,7 +196,7 @@ impl crate::types::builders::BedrockEmbeddingModelConfigurationBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.model_configuration = Some(deser.read_document(member)?);
+                        self.model_configuration_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

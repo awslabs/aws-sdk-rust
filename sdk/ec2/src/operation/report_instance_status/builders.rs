@@ -87,6 +87,7 @@ impl ReportInstanceStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::report_instance_status::ReportInstanceStatus::orchestrate(&runtime_plugins, input).await
     }
 

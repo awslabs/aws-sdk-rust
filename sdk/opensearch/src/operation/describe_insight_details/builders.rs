@@ -86,6 +86,7 @@ impl DescribeInsightDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_insight_details::DescribeInsightDetails::orchestrate(&runtime_plugins, input).await
     }
 

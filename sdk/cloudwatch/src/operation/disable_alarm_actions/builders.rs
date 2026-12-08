@@ -86,6 +86,7 @@ impl DisableAlarmActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_alarm_actions::DisableAlarmActions::orchestrate(&runtime_plugins, input).await
     }
 

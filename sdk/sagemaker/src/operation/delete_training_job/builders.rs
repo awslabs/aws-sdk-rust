@@ -86,6 +86,7 @@ impl DeleteTrainingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_training_job::DeleteTrainingJob::orchestrate(&runtime_plugins, input).await
     }
 

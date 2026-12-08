@@ -87,6 +87,7 @@ impl GetIdentityPoolRolesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_identity_pool_roles::GetIdentityPoolRoles::orchestrate(&runtime_plugins, input).await
     }
 

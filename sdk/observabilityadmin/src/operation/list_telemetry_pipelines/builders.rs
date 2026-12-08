@@ -86,6 +86,7 @@ impl ListTelemetryPipelinesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_telemetry_pipelines::ListTelemetryPipelines::orchestrate(&runtime_plugins, input).await
     }
 

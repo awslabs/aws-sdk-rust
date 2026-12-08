@@ -86,6 +86,7 @@ impl GetActionTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_action_type::GetActionType::orchestrate(&runtime_plugins, input).await
     }
 

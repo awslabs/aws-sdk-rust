@@ -86,6 +86,7 @@ impl RenderMessageTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::render_message_template::RenderMessageTemplate::orchestrate(&runtime_plugins, input).await
     }
 

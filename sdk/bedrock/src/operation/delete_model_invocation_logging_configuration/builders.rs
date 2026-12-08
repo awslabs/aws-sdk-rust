@@ -89,6 +89,7 @@ impl DeleteModelInvocationLoggingConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_model_invocation_logging_configuration::DeleteModelInvocationLoggingConfiguration::orchestrate(
             &runtime_plugins,
             input,

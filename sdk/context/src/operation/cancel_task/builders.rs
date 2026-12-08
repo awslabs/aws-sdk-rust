@@ -86,6 +86,7 @@ impl CancelTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_task::CancelTask::orchestrate(&runtime_plugins, input).await
     }
 

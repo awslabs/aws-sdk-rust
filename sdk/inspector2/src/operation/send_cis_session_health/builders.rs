@@ -86,6 +86,7 @@ impl SendCisSessionHealthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_cis_session_health::SendCisSessionHealth::orchestrate(&runtime_plugins, input).await
     }
 

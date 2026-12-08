@@ -99,6 +99,7 @@ impl DeleteTimeSeriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_time_series::DeleteTimeSeries::orchestrate(&runtime_plugins, input).await
     }
 

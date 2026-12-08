@@ -90,6 +90,7 @@ impl ListAlarmMuteRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_alarm_mute_rules::ListAlarmMuteRules::orchestrate(&runtime_plugins, input).await
     }
 

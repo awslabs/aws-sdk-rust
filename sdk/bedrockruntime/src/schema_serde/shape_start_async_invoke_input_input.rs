@@ -94,7 +94,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::start_
         if let Some(ref val) = self.model_id {
             ser.write_string(&STARTASYNCINVOKEINPUT_MEMBER_MODEL_ID, val)?;
         }
-        if let Some(ref val) = self.model_input {
+        if let Some(val) = self.model_input_v2() {
+            ser.write_document_v2(&STARTASYNCINVOKEINPUT_MEMBER_MODEL_INPUT, val)?;
+        } else if let Some(ref val) = self.model_input {
             ser.write_document(&STARTASYNCINVOKEINPUT_MEMBER_MODEL_INPUT, val)?;
         }
         if let Some(ref val) = self.output_data_config {
@@ -146,7 +148,7 @@ impl crate::operation::start_async_invoke::builders::StartAsyncInvokeInputBuilde
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.model_input = Some(deser.read_document(member)?);
+                        self.model_input_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(3) => {

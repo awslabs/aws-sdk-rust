@@ -111,6 +111,7 @@ impl CreateEnrichmentJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_enrichment_job::CreateEnrichmentJob::orchestrate(&runtime_plugins, input).await
     }
 

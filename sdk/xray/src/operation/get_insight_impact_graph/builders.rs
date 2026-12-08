@@ -86,6 +86,7 @@ impl GetInsightImpactGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_insight_impact_graph::GetInsightImpactGraph::orchestrate(&runtime_plugins, input).await
     }
 

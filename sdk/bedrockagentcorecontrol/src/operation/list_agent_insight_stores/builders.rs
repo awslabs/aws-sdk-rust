@@ -86,6 +86,7 @@ impl ListAgentInsightStoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agent_insight_stores::ListAgentInsightStores::orchestrate(&runtime_plugins, input).await
     }
 

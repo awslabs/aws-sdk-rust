@@ -4,6 +4,7 @@ pub struct ListFlowExecutionEventsPaginator {
     handle: std::sync::Arc<crate::client::Handle>,
     builder: crate::operation::list_flow_execution_events::builders::ListFlowExecutionEventsInputBuilder,
     stop_on_duplicate_token: bool,
+    document_union_decode_mode: ::std::option::Option<::aws_smithy_schema::serde::DocumentUnionDecodeMode>,
 }
 
 impl ListFlowExecutionEventsPaginator {
@@ -16,7 +17,14 @@ impl ListFlowExecutionEventsPaginator {
             handle,
             builder,
             stop_on_duplicate_token: true,
+            document_union_decode_mode: ::std::option::Option::None,
         }
+    }
+
+    /// Carries the mode selected on the fluent builder to every page.
+    pub(crate) fn document_union_decode_mode(mut self, mode: ::std::option::Option<::aws_smithy_schema::serde::DocumentUnionDecodeMode>) -> Self {
+        self.document_union_decode_mode = mode;
+        self
     }
 
     /// Set the page size
@@ -71,6 +79,12 @@ impl ListFlowExecutionEventsPaginator {
             ::std::option::Option::None,
         )
         .with_operation_plugin(crate::sdk_feature_tracker::paginator::PaginatorFeatureTrackerRuntimePlugin::new());
+        let runtime_plugins = match self.document_union_decode_mode {
+            ::std::option::Option::Some(mode) => {
+                runtime_plugins.with_operation_plugin(crate::document_union_decode_mode::document_union_decode_mode_plugin(mode))
+            }
+            ::std::option::Option::None => runtime_plugins,
+        };
         ::aws_smithy_async::future::pagination_stream::PaginationStream::new(::aws_smithy_async::future::pagination_stream::fn_stream::FnStream::new(
             move |tx| {
                 ::std::boxed::Box::pin(async move {

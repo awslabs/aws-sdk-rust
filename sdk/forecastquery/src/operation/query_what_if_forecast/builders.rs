@@ -86,6 +86,7 @@ impl QueryWhatIfForecastFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::query_what_if_forecast::QueryWhatIfForecast::orchestrate(&runtime_plugins, input).await
     }
 

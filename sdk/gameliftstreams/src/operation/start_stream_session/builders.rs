@@ -151,6 +151,7 @@ impl StartStreamSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_stream_session::StartStreamSession::orchestrate(&runtime_plugins, input).await
     }
 

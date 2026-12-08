@@ -86,6 +86,7 @@ impl TraverseAgentContextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::traverse_agent_context::TraverseAgentContext::orchestrate(&runtime_plugins, input).await
     }
 

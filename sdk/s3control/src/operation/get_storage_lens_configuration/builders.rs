@@ -91,6 +91,7 @@ impl GetStorageLensConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_storage_lens_configuration::GetStorageLensConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

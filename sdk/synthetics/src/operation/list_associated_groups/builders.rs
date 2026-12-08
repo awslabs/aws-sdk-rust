@@ -86,6 +86,7 @@ impl ListAssociatedGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_associated_groups::ListAssociatedGroups::orchestrate(&runtime_plugins, input).await
     }
 

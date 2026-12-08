@@ -95,17 +95,20 @@ impl SrtCallerStandardDestinationEndpointConfigurationBuilder {
     {
         ::std::result::Result::Ok(
             crate::types::SrtCallerStandardDestinationEndpointConfiguration {
-                source_listener_port: self.source_listener_port
+                source_listener_port:
+                    self.source_listener_port
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("source_listener_port", "source_listener_port was not specified but it is required when building SrtCallerStandardDestinationEndpointConfiguration")
                     )?
                 ,
-                minimum_latency_milliseconds: self.minimum_latency_milliseconds
+                minimum_latency_milliseconds:
+                    self.minimum_latency_milliseconds
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("minimum_latency_milliseconds", "minimum_latency_milliseconds was not specified but it is required when building SrtCallerStandardDestinationEndpointConfiguration")
                     )?
                 ,
-                encryption_passphrase: self.encryption_passphrase
+                encryption_passphrase:
+                    self.encryption_passphrase
                 ,
             }
         )

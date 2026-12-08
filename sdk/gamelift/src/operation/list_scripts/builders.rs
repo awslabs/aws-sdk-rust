@@ -91,6 +91,7 @@ impl ListScriptsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_scripts::ListScripts::orchestrate(&runtime_plugins, input).await
     }
 

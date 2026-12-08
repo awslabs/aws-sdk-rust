@@ -89,6 +89,7 @@ impl StartResourceGroupingRecommendationTaskFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::start_resource_grouping_recommendation_task::StartResourceGroupingRecommendationTask::orchestrate(&runtime_plugins, input)
             .await
     }

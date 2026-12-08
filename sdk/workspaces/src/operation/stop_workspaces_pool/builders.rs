@@ -90,6 +90,7 @@ impl StopWorkspacesPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_workspaces_pool::StopWorkspacesPool::orchestrate(&runtime_plugins, input).await
     }
 

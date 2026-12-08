@@ -86,6 +86,7 @@ impl UpgradeAppliedSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::upgrade_applied_schema::UpgradeAppliedSchema::orchestrate(&runtime_plugins, input).await
     }
 

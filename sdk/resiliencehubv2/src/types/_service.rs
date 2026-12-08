@@ -50,6 +50,8 @@ pub struct Service {
     pub account_id: ::std::option::Option<::std::string::String>,
     /// <p>The current DevOps Agent integration state for the service.</p>
     pub dev_ops_agent_configuration: ::std::option::Option<crate::types::DevOpsAgentConfigurationView>,
+    /// <p>The resilience score of the service.</p>
+    pub resilience_score: ::std::option::Option<crate::types::ResilienceScore>,
     /// <p>The timestamp when the service was created.</p>
     pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The timestamp when the service was last updated.</p>
@@ -154,6 +156,10 @@ impl Service {
     pub fn dev_ops_agent_configuration(&self) -> ::std::option::Option<&crate::types::DevOpsAgentConfigurationView> {
         self.dev_ops_agent_configuration.as_ref()
     }
+    /// <p>The resilience score of the service.</p>
+    pub fn resilience_score(&self) -> ::std::option::Option<&crate::types::ResilienceScore> {
+        self.resilience_score.as_ref()
+    }
     /// <p>The timestamp when the service was created.</p>
     pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.created_at.as_ref()
@@ -189,6 +195,7 @@ impl ::std::fmt::Debug for Service {
         formatter.field("ou_id", &self.ou_id);
         formatter.field("account_id", &self.account_id);
         formatter.field("dev_ops_agent_configuration", &self.dev_ops_agent_configuration);
+        formatter.field("resilience_score", &self.resilience_score);
         formatter.field("created_at", &self.created_at);
         formatter.field("updated_at", &self.updated_at);
         formatter.finish()
@@ -228,6 +235,7 @@ pub struct ServiceBuilder {
     pub(crate) ou_id: ::std::option::Option<::std::string::String>,
     pub(crate) account_id: ::std::option::Option<::std::string::String>,
     pub(crate) dev_ops_agent_configuration: ::std::option::Option<crate::types::DevOpsAgentConfigurationView>,
+    pub(crate) resilience_score: ::std::option::Option<crate::types::ResilienceScore>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
@@ -574,6 +582,20 @@ impl ServiceBuilder {
     pub fn get_dev_ops_agent_configuration(&self) -> &::std::option::Option<crate::types::DevOpsAgentConfigurationView> {
         &self.dev_ops_agent_configuration
     }
+    /// <p>The resilience score of the service.</p>
+    pub fn resilience_score(mut self, input: crate::types::ResilienceScore) -> Self {
+        self.resilience_score = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The resilience score of the service.</p>
+    pub fn set_resilience_score(mut self, input: ::std::option::Option<crate::types::ResilienceScore>) -> Self {
+        self.resilience_score = input;
+        self
+    }
+    /// <p>The resilience score of the service.</p>
+    pub fn get_resilience_score(&self) -> &::std::option::Option<crate::types::ResilienceScore> {
+        &self.resilience_score
+    }
     /// <p>The timestamp when the service was created.</p>
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
@@ -641,6 +663,7 @@ impl ServiceBuilder {
             ou_id: self.ou_id,
             account_id: self.account_id,
             dev_ops_agent_configuration: self.dev_ops_agent_configuration,
+            resilience_score: self.resilience_score,
             created_at: self.created_at,
             updated_at: self.updated_at,
         })
@@ -672,6 +695,7 @@ impl ::std::fmt::Debug for ServiceBuilder {
         formatter.field("ou_id", &self.ou_id);
         formatter.field("account_id", &self.account_id);
         formatter.field("dev_ops_agent_configuration", &self.dev_ops_agent_configuration);
+        formatter.field("resilience_score", &self.resilience_score);
         formatter.field("created_at", &self.created_at);
         formatter.field("updated_at", &self.updated_at);
         formatter.finish()

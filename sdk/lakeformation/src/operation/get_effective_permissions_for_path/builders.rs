@@ -86,6 +86,7 @@ impl GetEffectivePermissionsForPathFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_effective_permissions_for_path::GetEffectivePermissionsForPath::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateWebAppCustomizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_web_app_customization::UpdateWebAppCustomization::orchestrate(&runtime_plugins, input).await
     }
 

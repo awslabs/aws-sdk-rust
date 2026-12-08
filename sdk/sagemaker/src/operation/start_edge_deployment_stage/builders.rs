@@ -86,6 +86,7 @@ impl StartEdgeDeploymentStageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_edge_deployment_stage::StartEdgeDeploymentStage::orchestrate(&runtime_plugins, input).await
     }
 

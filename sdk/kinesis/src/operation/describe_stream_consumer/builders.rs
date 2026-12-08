@@ -89,6 +89,7 @@ impl DescribeStreamConsumerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stream_consumer::DescribeStreamConsumer::orchestrate(&runtime_plugins, input).await
     }
 

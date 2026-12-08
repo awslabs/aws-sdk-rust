@@ -101,6 +101,7 @@ impl UpdateGlobalTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_global_table::UpdateGlobalTable::orchestrate(&runtime_plugins, input).await
     }
 

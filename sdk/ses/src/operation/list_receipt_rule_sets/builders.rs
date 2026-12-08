@@ -88,6 +88,7 @@ impl ListReceiptRuleSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_receipt_rule_sets::ListReceiptRuleSets::orchestrate(&runtime_plugins, input).await
     }
 

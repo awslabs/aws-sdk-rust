@@ -86,6 +86,7 @@ impl UpdateBackendStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_backend_storage::UpdateBackendStorage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateLinkModuleFlowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_link_module_flow::UpdateLinkModuleFlow::orchestrate(&runtime_plugins, input).await
     }
 

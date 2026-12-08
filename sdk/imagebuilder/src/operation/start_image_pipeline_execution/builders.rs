@@ -86,6 +86,7 @@ impl StartImagePipelineExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_image_pipeline_execution::StartImagePipelineExecution::orchestrate(&runtime_plugins, input).await
     }
 

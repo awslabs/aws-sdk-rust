@@ -95,6 +95,7 @@ impl AdminListUserAuthEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_list_user_auth_events::AdminListUserAuthEvents::orchestrate(&runtime_plugins, input).await
     }
 

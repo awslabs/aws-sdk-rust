@@ -87,6 +87,7 @@ impl DeleteWarmPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_warm_pool::DeleteWarmPool::orchestrate(&runtime_plugins, input).await
     }
 

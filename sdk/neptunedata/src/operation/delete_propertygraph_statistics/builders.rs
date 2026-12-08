@@ -87,6 +87,7 @@ impl DeletePropertygraphStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_propertygraph_statistics::DeletePropertygraphStatistics::orchestrate(&runtime_plugins, input).await
     }
 

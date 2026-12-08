@@ -86,6 +86,7 @@ impl UpdateFileCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_file_cache::UpdateFileCache::orchestrate(&runtime_plugins, input).await
     }
 

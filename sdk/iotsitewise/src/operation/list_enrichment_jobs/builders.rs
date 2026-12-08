@@ -113,6 +113,7 @@ impl ListEnrichmentJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_enrichment_jobs::ListEnrichmentJobs::orchestrate(&runtime_plugins, input).await
     }
 

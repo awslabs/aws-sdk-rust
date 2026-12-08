@@ -93,6 +93,7 @@ impl SetTaskStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_task_status::SetTaskStatus::orchestrate(&runtime_plugins, input).await
     }
 

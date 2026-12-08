@@ -87,6 +87,7 @@ impl AssociateDRTLogBucketFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_drt_log_bucket::AssociateDRTLogBucket::orchestrate(&runtime_plugins, input).await
     }
 

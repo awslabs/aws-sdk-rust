@@ -91,6 +91,7 @@ impl GetScopedCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_scoped_credentials::GetScopedCredentials::orchestrate(&runtime_plugins, input).await
     }
 

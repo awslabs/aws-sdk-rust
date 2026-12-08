@@ -86,6 +86,7 @@ impl ListImagePipelineImagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_image_pipeline_images::ListImagePipelineImages::orchestrate(&runtime_plugins, input).await
     }
 

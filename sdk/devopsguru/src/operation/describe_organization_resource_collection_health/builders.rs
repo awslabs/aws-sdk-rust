@@ -88,6 +88,7 @@ impl DescribeOrganizationResourceCollectionHealthFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::describe_organization_resource_collection_health::DescribeOrganizationResourceCollectionHealth::orchestrate(
             &runtime_plugins,
             input,

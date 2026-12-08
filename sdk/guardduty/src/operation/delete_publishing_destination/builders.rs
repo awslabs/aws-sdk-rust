@@ -86,6 +86,7 @@ impl DeletePublishingDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_publishing_destination::DeletePublishingDestination::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetWhatsAppCallPermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_whats_app_call_permission::GetWhatsAppCallPermission::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RestartRouterOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restart_router_output::RestartRouterOutput::orchestrate(&runtime_plugins, input).await
     }
 

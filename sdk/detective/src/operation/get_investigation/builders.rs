@@ -86,6 +86,7 @@ impl GetInvestigationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_investigation::GetInvestigation::orchestrate(&runtime_plugins, input).await
     }
 

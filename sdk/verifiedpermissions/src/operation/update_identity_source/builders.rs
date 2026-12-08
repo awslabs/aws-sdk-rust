@@ -88,6 +88,7 @@ impl UpdateIdentitySourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_identity_source::UpdateIdentitySource::orchestrate(&runtime_plugins, input).await
     }
 

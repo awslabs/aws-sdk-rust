@@ -89,6 +89,7 @@ impl DeleteAccessControlApplicationSecretFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_access_control_application_secret::DeleteAccessControlApplicationSecret::orchestrate(&runtime_plugins, input).await
     }
 

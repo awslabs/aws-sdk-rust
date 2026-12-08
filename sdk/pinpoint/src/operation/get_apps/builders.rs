@@ -80,6 +80,7 @@ impl GetAppsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_apps::GetApps::orchestrate(&runtime_plugins, input).await
     }
 

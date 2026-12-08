@@ -87,6 +87,7 @@ impl VerifyPhoneNumberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_phone_number::VerifyPhoneNumber::orchestrate(&runtime_plugins, input).await
     }
 

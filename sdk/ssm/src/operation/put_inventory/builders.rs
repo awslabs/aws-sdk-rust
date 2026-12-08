@@ -86,6 +86,7 @@ impl PutInventoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_inventory::PutInventory::orchestrate(&runtime_plugins, input).await
     }
 

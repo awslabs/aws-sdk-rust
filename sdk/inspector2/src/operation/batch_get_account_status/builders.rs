@@ -86,6 +86,7 @@ impl BatchGetAccountStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_account_status::BatchGetAccountStatus::orchestrate(&runtime_plugins, input).await
     }
 

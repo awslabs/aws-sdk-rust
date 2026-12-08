@@ -86,6 +86,7 @@ impl UpdateCustomRoutingListenerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_custom_routing_listener::UpdateCustomRoutingListener::orchestrate(&runtime_plugins, input).await
     }
 

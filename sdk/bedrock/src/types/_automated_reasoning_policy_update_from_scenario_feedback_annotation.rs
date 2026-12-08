@@ -113,14 +113,17 @@ impl AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotationBuilder {
     > {
         ::std::result::Result::Ok(
             crate::types::AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation {
-                rule_ids: self.rule_ids
+                rule_ids:
+                    self.rule_ids
                 ,
-                scenario_expression: self.scenario_expression
+                scenario_expression:
+                    self.scenario_expression
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("scenario_expression", "scenario_expression was not specified but it is required when building AutomatedReasoningPolicyUpdateFromScenarioFeedbackAnnotation")
                     )?
                 ,
-                feedback: self.feedback
+                feedback:
+                    self.feedback
                 ,
             }
         )

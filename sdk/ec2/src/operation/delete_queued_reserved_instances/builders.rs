@@ -86,6 +86,7 @@ impl DeleteQueuedReservedInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_queued_reserved_instances::DeleteQueuedReservedInstances::orchestrate(&runtime_plugins, input).await
     }
 

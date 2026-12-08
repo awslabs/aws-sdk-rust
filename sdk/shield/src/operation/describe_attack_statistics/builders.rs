@@ -88,6 +88,7 @@ impl DescribeAttackStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_attack_statistics::DescribeAttackStatistics::orchestrate(&runtime_plugins, input).await
     }
 

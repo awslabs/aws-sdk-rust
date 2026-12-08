@@ -71,7 +71,8 @@ impl DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutputBuilder {
     /// Consumes the builder and constructs a [`DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput`](crate::operation::delete_local_gateway_route_table_virtual_interface_group_association::DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput).
     pub fn build(self) -> crate::operation::delete_local_gateway_route_table_virtual_interface_group_association::DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput{
         crate::operation::delete_local_gateway_route_table_virtual_interface_group_association::DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput {
-            local_gateway_route_table_virtual_interface_group_association: self.local_gateway_route_table_virtual_interface_group_association
+            local_gateway_route_table_virtual_interface_group_association:
+                self.local_gateway_route_table_virtual_interface_group_association
             ,
             _request_id: self._request_id,
         }

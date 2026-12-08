@@ -87,6 +87,7 @@ impl UpdateInstanceAttributeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_instance_attribute::UpdateInstanceAttribute::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl RecognizeTextFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::recognize_text::RecognizeText::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetStreamKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_stream_key::GetStreamKey::orchestrate(&runtime_plugins, input).await
     }
 

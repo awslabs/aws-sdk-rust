@@ -86,6 +86,7 @@ impl DisableUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_user::DisableUser::orchestrate(&runtime_plugins, input).await
     }
 

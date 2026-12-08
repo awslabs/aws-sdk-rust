@@ -95,6 +95,7 @@ impl SetQueueAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_queue_attributes::SetQueueAttributes::orchestrate(&runtime_plugins, input).await
     }
 

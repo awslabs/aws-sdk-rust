@@ -46,7 +46,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::FilterAttr
             let val = &self.key;
             ser.write_string(&FILTERATTRIBUTE_MEMBER_KEY, val)?;
         }
-        {
+        if let Some(val) = self.value_v2() {
+            ser.write_document_v2(&FILTERATTRIBUTE_MEMBER_VALUE, val)?;
+        } else {
             let val = &self.value;
             ser.write_document(&FILTERATTRIBUTE_MEMBER_VALUE, val)?;
         }
@@ -71,7 +73,7 @@ impl crate::types::builders::FilterAttributeBuilder {
                     self.key = Some(deser.read_string(member)?);
                 }
                 Some(1) => {
-                    self.value = Some(deser.read_document(member)?);
+                    self.value_v2 = Some(deser.read_document_v2(member)?);
                 }
                 _ => {}
             }

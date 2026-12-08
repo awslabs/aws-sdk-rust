@@ -87,6 +87,7 @@ impl PublishMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_metrics::PublishMetrics::orchestrate(&runtime_plugins, input).await
     }
 

@@ -102,6 +102,7 @@ impl UpdateClusterConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cluster_config::UpdateClusterConfig::orchestrate(&runtime_plugins, input).await
     }
 

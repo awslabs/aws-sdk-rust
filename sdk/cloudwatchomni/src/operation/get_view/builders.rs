@@ -80,6 +80,7 @@ impl GetViewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_view::GetView::orchestrate(&runtime_plugins, input).await
     }
 

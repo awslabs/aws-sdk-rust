@@ -89,6 +89,7 @@ impl RespondDecisionTaskCompletedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::respond_decision_task_completed::RespondDecisionTaskCompleted::orchestrate(&runtime_plugins, input).await
     }
 

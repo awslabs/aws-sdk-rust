@@ -86,6 +86,7 @@ impl DescribeIdentityProviderConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_identity_provider_config::DescribeIdentityProviderConfig::orchestrate(&runtime_plugins, input).await
     }
 

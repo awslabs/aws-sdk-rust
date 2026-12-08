@@ -86,6 +86,7 @@ impl ListAccountActivitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_account_activities::ListAccountActivities::orchestrate(&runtime_plugins, input).await
     }
 

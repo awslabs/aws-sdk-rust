@@ -86,6 +86,7 @@ impl EnableHostedZoneDNSSECFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_hosted_zone_dnssec::EnableHostedZoneDNSSEC::orchestrate(&runtime_plugins, input).await
     }
 

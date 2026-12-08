@@ -86,6 +86,7 @@ impl GetSipMediaApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sip_media_application::GetSipMediaApplication::orchestrate(&runtime_plugins, input).await
     }
 

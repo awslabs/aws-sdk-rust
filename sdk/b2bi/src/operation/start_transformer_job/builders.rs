@@ -89,6 +89,7 @@ impl StartTransformerJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_transformer_job::StartTransformerJob::orchestrate(&runtime_plugins, input).await
     }
 

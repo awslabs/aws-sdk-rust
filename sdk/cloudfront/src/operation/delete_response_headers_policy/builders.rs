@@ -88,6 +88,7 @@ impl DeleteResponseHeadersPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_response_headers_policy::DeleteResponseHeadersPolicy::orchestrate(&runtime_plugins, input).await
     }
 

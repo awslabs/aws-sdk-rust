@@ -92,6 +92,7 @@ impl ReleasePhoneNumberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::release_phone_number::ReleasePhoneNumber::orchestrate(&runtime_plugins, input).await
     }
 

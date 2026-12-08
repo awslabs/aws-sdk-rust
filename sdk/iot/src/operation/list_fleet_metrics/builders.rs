@@ -87,6 +87,7 @@ impl ListFleetMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fleet_metrics::ListFleetMetrics::orchestrate(&runtime_plugins, input).await
     }
 

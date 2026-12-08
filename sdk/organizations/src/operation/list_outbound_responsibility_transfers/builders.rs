@@ -89,6 +89,7 @@ impl ListOutboundResponsibilityTransfersFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_outbound_responsibility_transfers::ListOutboundResponsibilityTransfers::orchestrate(&runtime_plugins, input).await
     }
 

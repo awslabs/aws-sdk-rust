@@ -86,6 +86,7 @@ impl GetDedicatedIpPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dedicated_ip_pool::GetDedicatedIpPool::orchestrate(&runtime_plugins, input).await
     }
 

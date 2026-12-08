@@ -86,6 +86,7 @@ impl GetBillingTransferPreferenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_billing_transfer_preference::GetBillingTransferPreference::orchestrate(&runtime_plugins, input).await
     }
 

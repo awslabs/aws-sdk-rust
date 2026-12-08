@@ -89,6 +89,7 @@ impl ListAvailableZonesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_available_zones::ListAvailableZones::orchestrate(&runtime_plugins, input).await
     }
 

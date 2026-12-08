@@ -86,6 +86,7 @@ impl AssociatePersonasToEntitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_personas_to_entities::AssociatePersonasToEntities::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RestoreTableFromRecoveryPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_table_from_recovery_point::RestoreTableFromRecoveryPoint::orchestrate(&runtime_plugins, input).await
     }
 

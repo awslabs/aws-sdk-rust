@@ -88,6 +88,7 @@ impl DetachImageWatermarkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_image_watermark::DetachImageWatermark::orchestrate(&runtime_plugins, input).await
     }
 

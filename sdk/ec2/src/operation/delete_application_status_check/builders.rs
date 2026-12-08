@@ -92,6 +92,7 @@ impl DeleteApplicationStatusCheckFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_application_status_check::DeleteApplicationStatusCheck::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteRuleGroupsNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_rule_groups_namespace::DeleteRuleGroupsNamespace::orchestrate(&runtime_plugins, input).await
     }
 

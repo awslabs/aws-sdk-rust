@@ -86,6 +86,7 @@ impl DescribeDirectConnectGatewaysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_direct_connect_gateways::DescribeDirectConnectGateways::orchestrate(&runtime_plugins, input).await
     }
 

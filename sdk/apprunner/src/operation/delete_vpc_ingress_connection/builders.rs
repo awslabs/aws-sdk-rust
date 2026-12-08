@@ -96,6 +96,7 @@ impl DeleteVpcIngressConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vpc_ingress_connection::DeleteVpcIngressConnection::orchestrate(&runtime_plugins, input).await
     }
 

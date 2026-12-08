@@ -86,6 +86,7 @@ impl UpdateIngressPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ingress_point::UpdateIngressPoint::orchestrate(&runtime_plugins, input).await
     }
 

@@ -2193,6 +2193,8 @@ pub use crate::types::_ml_tools::MlTools;
 
 pub use crate::types::_hidden_sage_maker_image::HiddenSageMakerImage;
 
+pub use crate::types::_space_feature::SpaceFeature;
+
 pub use crate::types::_device_subset_type::DeviceSubsetType;
 
 pub use crate::types::_failure_handling_policy::FailureHandlingPolicy;
@@ -4858,6 +4860,8 @@ mod _space_app_lifecycle_management;
 mod _space_code_editor_app_settings;
 
 mod _space_details;
+
+mod _space_feature;
 
 mod _space_idle_settings;
 

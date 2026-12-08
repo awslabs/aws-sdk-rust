@@ -89,6 +89,7 @@ impl UpdateContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_contact::UpdateContact::orchestrate(&runtime_plugins, input).await
     }
 

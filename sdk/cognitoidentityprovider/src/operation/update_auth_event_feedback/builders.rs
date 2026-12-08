@@ -89,6 +89,7 @@ impl UpdateAuthEventFeedbackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_auth_event_feedback::UpdateAuthEventFeedback::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetResourceOauth2TokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_oauth2_token::GetResourceOauth2Token::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListDeviceDefinitionVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_device_definition_versions::ListDeviceDefinitionVersions::orchestrate(&runtime_plugins, input).await
     }
 

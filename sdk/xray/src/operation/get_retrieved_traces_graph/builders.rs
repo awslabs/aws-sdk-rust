@@ -90,6 +90,7 @@ impl GetRetrievedTracesGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_retrieved_traces_graph::GetRetrievedTracesGraph::orchestrate(&runtime_plugins, input).await
     }
 

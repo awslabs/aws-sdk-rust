@@ -141,8 +141,19 @@ pub struct EndpointPrefix(String);
 impl EndpointPrefix {
     /// Create a new endpoint prefix from an `impl Into<String>`. If the prefix argument is invalid,
     /// a [`InvalidEndpointError`] will be returned.
+    ///
+    /// The prefix is written in front of the endpoint's host, so it may only contain ASCII letters,
+    /// digits, `-`, and `.`.
     pub fn new(prefix: impl Into<String>) -> Result<Self, InvalidEndpointError> {
         let prefix = prefix.into();
+        // `Authority::from_str` also accepts `:`, `@`, `[`, and `]`, any of which can change the
+        // request's host once the prefix is joined to the endpoint's authority.
+        if !prefix
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'.')
+        {
+            return Err(error::InvalidEndpointErrorKind::InvalidEndpointPrefix { prefix }.into());
+        }
         match Authority::from_str(&prefix) {
             Ok(_) => Ok(EndpointPrefix(prefix)),
             Err(err) => Err(InvalidEndpointError::failed_to_construct_authority(
@@ -211,6 +222,7 @@ pub mod error {
         EndpointMustHaveScheme,
         FailedToConstructAuthority { authority: String, source: BoxError },
         FailedToConstructUri { source: BoxError },
+        InvalidEndpointPrefix { prefix: String },
     }
 
     /// An error that occurs when an endpoint is found to be invalid. This usually occurs due to an
@@ -269,6 +281,10 @@ pub mod error {
                 "endpoint must contain a valid authority when combined with endpoint prefix: {authority}"
             ),
             ErrorKind::FailedToConstructUri { .. } => write!(f, "failed to construct URI"),
+            ErrorKind::InvalidEndpointPrefix { prefix } => write!(
+                f,
+                "endpoint prefix may only contain ASCII letters, digits, `-`, and `.`, but was `{prefix}`"
+            ),
         }
         }
     }
@@ -283,6 +299,96 @@ pub mod error {
                     source,
                 } => Some(source.as_ref()),
                 ErrorKind::EndpointMustHaveScheme => None,
+                ErrorKind::InvalidEndpointPrefix { .. } => None,
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::EndpointPrefix;
+
+    #[test]
+    fn endpoint_prefix_accepts_host_name_prefixes() {
+        for prefix in [
+            "data.",
+            "123456789012.",
+            "stream-",
+            "test123.hello.",
+            "Mixed-Case.",
+        ] {
+            let endpoint_prefix = EndpointPrefix::new(prefix).expect("valid endpoint prefix");
+            assert_eq!(prefix, endpoint_prefix.as_str());
+        }
+    }
+
+    #[test]
+    fn endpoint_prefix_rejects_characters_outside_a_host_name() {
+        for prefix in [
+            "[2001:db8::1].",
+            "[::ffff:192.0.2.1].",
+            "[example].",
+            "example.com:443.",
+            "example.com:.",
+            "user@example.com.",
+            "under_score.",
+        ] {
+            assert!(
+                EndpointPrefix::new(prefix).is_err(),
+                "`{prefix}` should not be accepted as an endpoint prefix"
+            );
+        }
+    }
+
+    #[test]
+    fn only_host_name_characters_are_accepted() {
+        for c in (0..=127u8).map(char::from).chain(['ü']) {
+            if c.is_ascii_alphanumeric() || matches!(c, '-' | '.') {
+                assert!(EndpointPrefix::new(format!("data{c}1.")).is_ok(), "{c:?}");
+                continue;
+            }
+            // At the start, in the middle, and at the end of the prefix.
+            for prefix in [
+                format!("{c}data."),
+                format!("data{c}1."),
+                format!("data.{c}"),
+            ] {
+                let err = EndpointPrefix::new(&prefix).expect_err(&prefix);
+                assert_eq!(
+                    format!("endpoint prefix may only contain ASCII letters, digits, `-`, and `.`, but was `{prefix}`"),
+                    err.to_string()
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn empty_endpoint_prefix_is_rejected() {
+        assert!(EndpointPrefix::new("").is_err());
+    }
+
+    #[test]
+    fn endpoint_prefix_error_names_the_allowed_characters() {
+        let err = EndpointPrefix::new("example.com:443.").expect_err("`:` is not allowed");
+        assert_eq!(
+            "endpoint prefix may only contain ASCII letters, digits, `-`, and `.`, but was `example.com:443.`",
+            err.to_string()
+        );
+    }
+
+    proptest::proptest! {
+        // Endpoints apply a prefix by writing it directly in front of the endpoint's authority,
+        // so an accepted prefix must end up entirely in the host.
+        #[test]
+        fn accepted_prefix_stays_part_of_the_host(prefix in "[a-zA-Z0-9.:@_%\\[\\]-]{1,16}") {
+            if let Ok(prefix) = EndpointPrefix::new(prefix) {
+                let host = format!("{}service.example.com", prefix.as_str());
+                let uri = format!("https://{host}/").parse::<http_1x::Uri>();
+                proptest::prop_assert!(uri.is_ok(), "{host} should form a valid URI");
+                let uri = uri.unwrap();
+                proptest::prop_assert_eq!(uri.host(), Some(host.as_str()));
+                proptest::prop_assert!(uri.port().is_none());
             }
         }
     }

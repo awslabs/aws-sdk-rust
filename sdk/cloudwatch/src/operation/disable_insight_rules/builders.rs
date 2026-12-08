@@ -86,6 +86,7 @@ impl DisableInsightRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_insight_rules::DisableInsightRules::orchestrate(&runtime_plugins, input).await
     }
 

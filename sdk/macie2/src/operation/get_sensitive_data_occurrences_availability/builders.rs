@@ -89,6 +89,7 @@ impl GetSensitiveDataOccurrencesAvailabilityFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_sensitive_data_occurrences_availability::GetSensitiveDataOccurrencesAvailability::orchestrate(&runtime_plugins, input)
             .await
     }

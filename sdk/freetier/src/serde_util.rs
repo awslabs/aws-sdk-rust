@@ -115,33 +115,3 @@ pub(crate) fn upgrade_account_plan_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn monetary_amount_correct_errors(
-    mut builder: crate::types::builders::MonetaryAmountBuilder,
-) -> crate::types::builders::MonetaryAmountBuilder {
-    if builder.amount.is_none() {
-        builder.amount = Some(Default::default())
-    }
-    if builder.unit.is_none() {
-        builder.unit = "no value was set".parse::<crate::types::CurrencyCode>().ok()
-    }
-    builder
-}
-
-pub(crate) fn activity_summary_correct_errors(
-    mut builder: crate::types::builders::ActivitySummaryBuilder,
-) -> crate::types::builders::ActivitySummaryBuilder {
-    if builder.activity_id.is_none() {
-        builder.activity_id = Some(Default::default())
-    }
-    if builder.title.is_none() {
-        builder.title = Some(Default::default())
-    }
-    if builder.reward.is_none() {
-        builder.reward = Some(crate::types::ActivityReward::Unknown)
-    }
-    if builder.status.is_none() {
-        builder.status = "no value was set".parse::<crate::types::ActivityStatus>().ok()
-    }
-    builder
-}

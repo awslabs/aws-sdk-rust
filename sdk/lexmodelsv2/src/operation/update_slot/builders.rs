@@ -86,6 +86,7 @@ impl UpdateSlotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_slot::UpdateSlot::orchestrate(&runtime_plugins, input).await
     }
 

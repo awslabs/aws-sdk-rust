@@ -86,6 +86,7 @@ impl DescribeWorkerConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_worker_configuration::DescribeWorkerConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

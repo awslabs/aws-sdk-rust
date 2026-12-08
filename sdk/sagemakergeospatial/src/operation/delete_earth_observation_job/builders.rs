@@ -86,6 +86,7 @@ impl DeleteEarthObservationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_earth_observation_job::DeleteEarthObservationJob::orchestrate(&runtime_plugins, input).await
     }
 

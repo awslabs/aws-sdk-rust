@@ -90,6 +90,7 @@ impl SendContactMethodVerificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_contact_method_verification::SendContactMethodVerification::orchestrate(&runtime_plugins, input).await
     }
 

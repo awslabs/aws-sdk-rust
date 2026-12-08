@@ -87,6 +87,7 @@ impl DeleteLaunchConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_launch_configuration::DeleteLaunchConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

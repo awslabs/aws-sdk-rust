@@ -91,6 +91,7 @@ impl AddRoleToInstanceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_role_to_instance_profile::AddRoleToInstanceProfile::orchestrate(&runtime_plugins, input).await
     }
 

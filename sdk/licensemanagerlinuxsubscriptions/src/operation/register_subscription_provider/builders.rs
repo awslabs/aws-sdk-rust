@@ -86,6 +86,7 @@ impl RegisterSubscriptionProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_subscription_provider::RegisterSubscriptionProvider::orchestrate(&runtime_plugins, input).await
     }
 

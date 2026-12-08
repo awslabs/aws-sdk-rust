@@ -87,6 +87,7 @@ impl ListLocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_locations::ListLocations::orchestrate(&runtime_plugins, input).await
     }
 

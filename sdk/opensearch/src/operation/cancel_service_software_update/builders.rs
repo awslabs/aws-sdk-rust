@@ -86,6 +86,7 @@ impl CancelServiceSoftwareUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_service_software_update::CancelServiceSoftwareUpdate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl DisassociateApprovalRuleTemplateFromRepositoryFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::disassociate_approval_rule_template_from_repository::DisassociateApprovalRuleTemplateFromRepository::orchestrate(
             &runtime_plugins,
             input,

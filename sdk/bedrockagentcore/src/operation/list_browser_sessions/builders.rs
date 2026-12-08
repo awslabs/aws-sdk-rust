@@ -95,6 +95,7 @@ impl ListBrowserSessionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_browser_sessions::ListBrowserSessions::orchestrate(&runtime_plugins, input).await
     }
 

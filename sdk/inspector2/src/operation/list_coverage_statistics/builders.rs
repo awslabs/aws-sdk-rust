@@ -86,6 +86,7 @@ impl ListCoverageStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_coverage_statistics::ListCoverageStatistics::orchestrate(&runtime_plugins, input).await
     }
 

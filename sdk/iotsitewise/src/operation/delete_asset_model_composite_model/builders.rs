@@ -86,6 +86,7 @@ impl DeleteAssetModelCompositeModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_asset_model_composite_model::DeleteAssetModelCompositeModel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DescribeStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_statement::DescribeStatement::orchestrate(&runtime_plugins, input).await
     }
 

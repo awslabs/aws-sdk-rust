@@ -88,6 +88,7 @@ impl ListAssociatedApprovalRuleTemplatesForRepositoryFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::list_associated_approval_rule_templates_for_repository::ListAssociatedApprovalRuleTemplatesForRepository::orchestrate(
             &runtime_plugins,
             input,

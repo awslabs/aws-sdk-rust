@@ -86,6 +86,7 @@ impl ApplySchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::apply_schema::ApplySchema::orchestrate(&runtime_plugins, input).await
     }
 

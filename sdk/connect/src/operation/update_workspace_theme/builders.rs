@@ -86,6 +86,7 @@ impl UpdateWorkspaceThemeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspace_theme::UpdateWorkspaceTheme::orchestrate(&runtime_plugins, input).await
     }
 

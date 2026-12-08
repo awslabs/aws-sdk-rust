@@ -86,6 +86,7 @@ impl StopConfigurationRecorderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_configuration_recorder::StopConfigurationRecorder::orchestrate(&runtime_plugins, input).await
     }
 

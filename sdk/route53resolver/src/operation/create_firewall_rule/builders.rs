@@ -95,6 +95,7 @@ impl CreateFirewallRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_firewall_rule::CreateFirewallRule::orchestrate(&runtime_plugins, input).await
     }
 

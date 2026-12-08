@@ -86,6 +86,7 @@ impl StopMonitoringScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_monitoring_schedule::StopMonitoringSchedule::orchestrate(&runtime_plugins, input).await
     }
 

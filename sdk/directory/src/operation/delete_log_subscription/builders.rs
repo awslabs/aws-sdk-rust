@@ -86,6 +86,7 @@ impl DeleteLogSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_log_subscription::DeleteLogSubscription::orchestrate(&runtime_plugins, input).await
     }
 

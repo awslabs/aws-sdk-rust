@@ -86,6 +86,7 @@ impl DeleteContactEvaluationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_contact_evaluation::DeleteContactEvaluation::orchestrate(&runtime_plugins, input).await
     }
 

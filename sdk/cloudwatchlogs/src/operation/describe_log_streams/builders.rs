@@ -89,6 +89,7 @@ impl DescribeLogStreamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_log_streams::DescribeLogStreams::orchestrate(&runtime_plugins, input).await
     }
 

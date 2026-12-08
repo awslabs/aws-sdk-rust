@@ -92,6 +92,7 @@ impl UpdateFunctionCodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_function_code::UpdateFunctionCode::orchestrate(&runtime_plugins, input).await
     }
 

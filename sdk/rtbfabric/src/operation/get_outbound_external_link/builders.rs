@@ -86,6 +86,7 @@ impl GetOutboundExternalLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_outbound_external_link::GetOutboundExternalLink::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl CreateSecondarySubnetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_secondary_subnet::CreateSecondarySubnet::orchestrate(&runtime_plugins, input).await
     }
 

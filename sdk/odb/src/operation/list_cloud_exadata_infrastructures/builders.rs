@@ -86,6 +86,7 @@ impl ListCloudExadataInfrastructuresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cloud_exadata_infrastructures::ListCloudExadataInfrastructures::orchestrate(&runtime_plugins, input).await
     }
 

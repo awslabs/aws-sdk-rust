@@ -86,6 +86,7 @@ impl UpdateUserDefinedFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_defined_function::UpdateUserDefinedFunction::orchestrate(&runtime_plugins, input).await
     }
 

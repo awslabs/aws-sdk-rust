@@ -87,6 +87,7 @@ impl ResetConnectorMetadataCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_connector_metadata_cache::ResetConnectorMetadataCache::orchestrate(&runtime_plugins, input).await
     }
 

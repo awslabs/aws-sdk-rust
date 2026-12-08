@@ -112,6 +112,7 @@ impl UpdateRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rule::UpdateRule::orchestrate(&runtime_plugins, input).await
     }
 

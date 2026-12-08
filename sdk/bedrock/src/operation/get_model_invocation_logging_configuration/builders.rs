@@ -89,6 +89,7 @@ impl GetModelInvocationLoggingConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_model_invocation_logging_configuration::GetModelInvocationLoggingConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

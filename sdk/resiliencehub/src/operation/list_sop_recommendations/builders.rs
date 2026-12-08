@@ -86,6 +86,7 @@ impl ListSopRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sop_recommendations::ListSopRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

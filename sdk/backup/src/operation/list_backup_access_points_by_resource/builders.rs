@@ -86,6 +86,7 @@ impl ListBackupAccessPointsByResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_backup_access_points_by_resource::ListBackupAccessPointsByResource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopPipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_pipeline::StopPipeline::orchestrate(&runtime_plugins, input).await
     }
 

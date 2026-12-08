@@ -90,6 +90,7 @@ impl StartWorkspacesPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_workspaces_pool::StartWorkspacesPool::orchestrate(&runtime_plugins, input).await
     }
 

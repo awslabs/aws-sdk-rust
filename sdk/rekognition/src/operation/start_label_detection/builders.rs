@@ -92,6 +92,7 @@ impl StartLabelDetectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_label_detection::StartLabelDetection::orchestrate(&runtime_plugins, input).await
     }
 

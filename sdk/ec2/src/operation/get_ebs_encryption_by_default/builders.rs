@@ -87,6 +87,7 @@ impl GetEbsEncryptionByDefaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ebs_encryption_by_default::GetEbsEncryptionByDefault::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetClusterCredentialsWithIAMFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cluster_credentials_with_iam::GetClusterCredentialsWithIAM::orchestrate(&runtime_plugins, input).await
     }
 

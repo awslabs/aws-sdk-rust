@@ -89,6 +89,7 @@ impl DisassociateMulticastGroupFromFuotaTaskFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::disassociate_multicast_group_from_fuota_task::DisassociateMulticastGroupFromFuotaTask::orchestrate(&runtime_plugins, input)
             .await
     }

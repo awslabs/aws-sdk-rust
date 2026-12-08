@@ -88,6 +88,7 @@ impl GetTelemetryEvaluationStatusForOrganizationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_telemetry_evaluation_status_for_organization::GetTelemetryEvaluationStatusForOrganization::orchestrate(
             &runtime_plugins,
             input,

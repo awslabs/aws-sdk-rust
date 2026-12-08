@@ -86,6 +86,7 @@ impl GetTrainingDatasetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_training_dataset::GetTrainingDataset::orchestrate(&runtime_plugins, input).await
     }
 

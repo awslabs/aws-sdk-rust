@@ -91,15 +91,3 @@ pub(crate) fn validation_exception_correct_errors(
     }
     builder
 }
-
-pub(crate) fn intune_configuration_correct_errors(
-    mut builder: crate::types::builders::IntuneConfigurationBuilder,
-) -> crate::types::builders::IntuneConfigurationBuilder {
-    if builder.azure_application_id.is_none() {
-        builder.azure_application_id = Some(Default::default())
-    }
-    if builder.domain.is_none() {
-        builder.domain = Some(Default::default())
-    }
-    builder
-}

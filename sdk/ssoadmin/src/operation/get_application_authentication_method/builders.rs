@@ -86,6 +86,7 @@ impl GetApplicationAuthenticationMethodFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_application_authentication_method::GetApplicationAuthenticationMethod::orchestrate(&runtime_plugins, input).await
     }
 

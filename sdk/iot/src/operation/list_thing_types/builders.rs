@@ -87,6 +87,7 @@ impl ListThingTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_thing_types::ListThingTypes::orchestrate(&runtime_plugins, input).await
     }
 

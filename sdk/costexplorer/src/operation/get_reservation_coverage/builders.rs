@@ -114,6 +114,7 @@ impl GetReservationCoverageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_reservation_coverage::GetReservationCoverage::orchestrate(&runtime_plugins, input).await
     }
 

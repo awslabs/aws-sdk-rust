@@ -93,6 +93,7 @@ impl GetGeoLocationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_geo_location::GetGeoLocation::orchestrate(&runtime_plugins, input).await
     }
 

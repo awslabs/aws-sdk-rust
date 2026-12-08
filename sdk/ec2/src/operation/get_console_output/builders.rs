@@ -87,6 +87,7 @@ impl GetConsoleOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_console_output::GetConsoleOutput::orchestrate(&runtime_plugins, input).await
     }
 

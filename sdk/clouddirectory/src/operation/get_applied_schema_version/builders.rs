@@ -86,6 +86,7 @@ impl GetAppliedSchemaVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_applied_schema_version::GetAppliedSchemaVersion::orchestrate(&runtime_plugins, input).await
     }
 

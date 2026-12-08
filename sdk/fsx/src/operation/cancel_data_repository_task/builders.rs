@@ -95,6 +95,7 @@ impl CancelDataRepositoryTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_data_repository_task::CancelDataRepositoryTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl SuspendContactRecordingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::suspend_contact_recording::SuspendContactRecording::orchestrate(&runtime_plugins, input).await
     }
 

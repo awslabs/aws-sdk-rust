@@ -86,6 +86,7 @@ impl DeleteStageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_stage::DeleteStage::orchestrate(&runtime_plugins, input).await
     }
 

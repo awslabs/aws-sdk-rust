@@ -89,6 +89,7 @@ impl DeleteAnnotationStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_annotation_store::DeleteAnnotationStore::orchestrate(&runtime_plugins, input).await
     }
 

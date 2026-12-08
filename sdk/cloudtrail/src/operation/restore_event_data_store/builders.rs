@@ -89,6 +89,7 @@ impl RestoreEventDataStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_event_data_store::RestoreEventDataStore::orchestrate(&runtime_plugins, input).await
     }
 

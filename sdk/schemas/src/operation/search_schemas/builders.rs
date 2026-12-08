@@ -86,6 +86,7 @@ impl SearchSchemasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_schemas::SearchSchemas::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeImagePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_image_permissions::DescribeImagePermissions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetHarnessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_harness::GetHarness::orchestrate(&runtime_plugins, input).await
     }
 

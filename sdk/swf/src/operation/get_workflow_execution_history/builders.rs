@@ -99,6 +99,7 @@ impl GetWorkflowExecutionHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workflow_execution_history::GetWorkflowExecutionHistory::orchestrate(&runtime_plugins, input).await
     }
 

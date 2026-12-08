@@ -86,6 +86,7 @@ impl DeleteFlowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_flow::DeleteFlow::orchestrate(&runtime_plugins, input).await
     }
 

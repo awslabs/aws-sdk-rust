@@ -86,6 +86,7 @@ impl StartCacheRevalidationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_cache_revalidation::StartCacheRevalidation::orchestrate(&runtime_plugins, input).await
     }
 

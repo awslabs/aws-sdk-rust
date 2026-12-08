@@ -94,6 +94,7 @@ impl ListCreatedArtifactsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_created_artifacts::ListCreatedArtifacts::orchestrate(&runtime_plugins, input).await
     }
 

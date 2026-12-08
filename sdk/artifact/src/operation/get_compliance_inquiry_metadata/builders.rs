@@ -86,6 +86,7 @@ impl GetComplianceInquiryMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_compliance_inquiry_metadata::GetComplianceInquiryMetadata::orchestrate(&runtime_plugins, input).await
     }
 

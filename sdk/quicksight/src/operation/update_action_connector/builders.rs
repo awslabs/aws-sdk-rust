@@ -86,6 +86,7 @@ impl UpdateActionConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_action_connector::UpdateActionConnector::orchestrate(&runtime_plugins, input).await
     }
 

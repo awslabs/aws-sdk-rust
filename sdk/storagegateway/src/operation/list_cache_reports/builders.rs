@@ -86,6 +86,7 @@ impl ListCacheReportsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cache_reports::ListCacheReports::orchestrate(&runtime_plugins, input).await
     }
 

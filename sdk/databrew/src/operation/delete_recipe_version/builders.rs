@@ -86,6 +86,7 @@ impl DeleteRecipeVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_recipe_version::DeleteRecipeVersion::orchestrate(&runtime_plugins, input).await
     }
 

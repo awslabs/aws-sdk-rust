@@ -107,6 +107,7 @@ impl StopBackupJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_backup_job::StopBackupJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -104,9 +104,11 @@ impl ListCollaborationConfiguredModelAlgorithmAssociationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_collaboration_configured_model_algorithm_associations::ListCollaborationConfiguredModelAlgorithmAssociationsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                collaboration_configured_model_algorithm_associations: self.collaboration_configured_model_algorithm_associations
+                collaboration_configured_model_algorithm_associations:
+                    self.collaboration_configured_model_algorithm_associations
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_configured_model_algorithm_associations", "collaboration_configured_model_algorithm_associations was not specified but it is required when building ListCollaborationConfiguredModelAlgorithmAssociationsOutput")
                     )?

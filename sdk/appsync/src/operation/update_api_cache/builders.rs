@@ -86,6 +86,7 @@ impl UpdateApiCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_api_cache::UpdateApiCache::orchestrate(&runtime_plugins, input).await
     }
 

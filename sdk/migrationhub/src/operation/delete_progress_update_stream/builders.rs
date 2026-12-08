@@ -98,6 +98,7 @@ impl DeleteProgressUpdateStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_progress_update_stream::DeleteProgressUpdateStream::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl ListChannelMembershipsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_channel_memberships::ListChannelMemberships::orchestrate(&runtime_plugins, input).await
     }
 

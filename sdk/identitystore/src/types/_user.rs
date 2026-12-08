@@ -61,6 +61,7 @@ pub struct User {
     pub updated_by: ::std::option::Option<::std::string::String>,
     /// <p>A map of explicitly requested attribute extensions associated with the user. Not populated if the user has no requested extensions.</p>
     pub extensions: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
+    extensions_v2: crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl User {
     /// <p>The globally unique identifier for the identity store.</p>
@@ -228,6 +229,22 @@ impl ::std::fmt::Debug for User {
     }
 }
 impl User {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `extensions`, unless `extensions` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `extensions` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `extensions` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `extensions`.
+    pub fn extensions_v2(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(self.extensions_v2.0.as_ref(), self.extensions.as_ref())
+    }
+}
+impl User {
     /// Creates a new builder-style object to manufacture [`User`](crate::types::User).
     pub fn builder() -> crate::types::builders::UserBuilder {
         crate::types::builders::UserBuilder::default()
@@ -266,6 +283,7 @@ pub struct UserBuilder {
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_by: ::std::option::Option<::std::string::String>,
     pub(crate) extensions: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
+    pub(crate) extensions_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl UserBuilder {
     /// <p>The globally unique identifier for the identity store.</p>
@@ -712,6 +730,35 @@ impl UserBuilder {
     pub fn get_extensions(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>> {
         &self.extensions
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `extensions`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_extensions_v2`](Self::set_extensions_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `extensions` or [`set_extensions`](Self::set_extensions).
+    /// When it is set, the built value's `extensions` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn extensions_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut hash_map = self.extensions_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.extensions_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `extensions`.
+    ///
+    /// Clearing it with `None` lets a value set with `extensions` or [`set_extensions`](Self::set_extensions) take effect again.
+    pub fn set_extensions_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.extensions_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `extensions`, if one was set.
+    pub fn get_extensions_v2(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.extensions_v2
+    }
     /// Consumes the builder and constructs a [`User`](crate::types::User).
     /// This method will fail if any of the following fields are not set:
     /// - [`identity_store_id`](crate::types::builders::UserBuilder::identity_store_id)
@@ -767,7 +814,8 @@ impl UserBuilder {
             created_by: self.created_by,
             updated_at: self.updated_at,
             updated_by: self.updated_by,
-            extensions: self.extensions,
+            extensions: crate::document_v2_slot::public_value(self.extensions_v2.as_ref(), self.extensions),
+            extensions_v2: crate::document_v2_slot::DocumentV2Slot(self.extensions_v2),
         })
     }
 }

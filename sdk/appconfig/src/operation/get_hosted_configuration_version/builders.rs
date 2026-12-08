@@ -86,6 +86,7 @@ impl GetHostedConfigurationVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_hosted_configuration_version::GetHostedConfigurationVersion::orchestrate(&runtime_plugins, input).await
     }
 

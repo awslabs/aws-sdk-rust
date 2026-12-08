@@ -86,6 +86,7 @@ impl UpdateDatasetExamplesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_dataset_examples::UpdateDatasetExamples::orchestrate(&runtime_plugins, input).await
     }
 
@@ -154,5 +155,31 @@ impl UpdateDatasetExamplesFluentBuilder {
     /// <p>Examples to update. Each element is a JSON object containing a required <code>exampleId</code> field identifying the existing example, plus the replacement fields. Maximum 1000 examples per call.</p>
     pub fn get_examples(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>> {
         self.inner.get_examples()
+    }
+    /// Appends an item to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_examples_v2`](Self::set_examples_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `examples` or [`set_examples`](Self::set_examples).
+    /// When it is set, the built value's `examples` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn examples_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.examples_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`.
+    ///
+    /// Clearing it with `None` lets a value set with `examples` or [`set_examples`](Self::set_examples) take effect again.
+    pub fn set_examples_v2(mut self, input: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>) -> Self {
+        self.inner = self.inner.set_examples_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`, if one was set.
+    pub fn get_examples_v2(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>> {
+        self.inner.get_examples_v2()
     }
 }

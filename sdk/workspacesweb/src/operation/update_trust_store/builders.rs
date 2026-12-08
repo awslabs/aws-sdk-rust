@@ -86,6 +86,7 @@ impl UpdateTrustStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_trust_store::UpdateTrustStore::orchestrate(&runtime_plugins, input).await
     }
 

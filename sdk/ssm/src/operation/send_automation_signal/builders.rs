@@ -86,6 +86,7 @@ impl SendAutomationSignalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_automation_signal::SendAutomationSignal::orchestrate(&runtime_plugins, input).await
     }
 

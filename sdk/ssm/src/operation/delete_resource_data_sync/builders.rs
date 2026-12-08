@@ -86,6 +86,7 @@ impl DeleteResourceDataSyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resource_data_sync::DeleteResourceDataSync::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetGroupVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_group_version::GetGroupVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListResourceProfileArtifactsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_profile_artifacts::ListResourceProfileArtifacts::orchestrate(&runtime_plugins, input).await
     }
 

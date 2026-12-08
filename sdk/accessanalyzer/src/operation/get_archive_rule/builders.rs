@@ -87,6 +87,7 @@ impl GetArchiveRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_archive_rule::GetArchiveRule::orchestrate(&runtime_plugins, input).await
     }
 

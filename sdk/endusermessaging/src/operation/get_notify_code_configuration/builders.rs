@@ -86,6 +86,7 @@ impl GetNotifyCodeConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_notify_code_configuration::GetNotifyCodeConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

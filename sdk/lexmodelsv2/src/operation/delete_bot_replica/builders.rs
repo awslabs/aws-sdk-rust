@@ -86,6 +86,7 @@ impl DeleteBotReplicaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bot_replica::DeleteBotReplica::orchestrate(&runtime_plugins, input).await
     }
 

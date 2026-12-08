@@ -86,6 +86,7 @@ impl ListIntermediateTableVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_intermediate_table_versions::ListIntermediateTableVersions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetCollectorDataAccessAuthorizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_collector_data_access_authorization::GetCollectorDataAccessAuthorization::orchestrate(&runtime_plugins, input).await
     }
 

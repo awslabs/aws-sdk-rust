@@ -63,7 +63,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ResourcePr
         if let Some(ref val) = self.last_reported_at {
             ser.write_timestamp(&RESOURCEPROPERTY_MEMBER_LAST_REPORTED_AT, val)?;
         }
-        if let Some(ref val) = self.data {
+        if let Some(val) = self.data_v2() {
+            ser.write_document_v2(&RESOURCEPROPERTY_MEMBER_DATA, val)?;
+        } else if let Some(ref val) = self.data {
             ser.write_document(&RESOURCEPROPERTY_MEMBER_DATA, val)?;
         }
         Ok(())
@@ -101,7 +103,7 @@ impl crate::types::builders::ResourcePropertyBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.data = Some(deser.read_document(member)?);
+                        self.data_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

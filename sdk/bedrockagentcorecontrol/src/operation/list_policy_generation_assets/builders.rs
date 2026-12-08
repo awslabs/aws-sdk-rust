@@ -86,6 +86,7 @@ impl ListPolicyGenerationAssetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_policy_generation_assets::ListPolicyGenerationAssets::orchestrate(&runtime_plugins, input).await
     }
 

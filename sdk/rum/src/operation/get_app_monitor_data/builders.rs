@@ -86,6 +86,7 @@ impl GetAppMonitorDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_app_monitor_data::GetAppMonitorData::orchestrate(&runtime_plugins, input).await
     }
 

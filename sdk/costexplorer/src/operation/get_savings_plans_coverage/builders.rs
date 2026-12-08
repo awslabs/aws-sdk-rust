@@ -97,6 +97,7 @@ impl GetSavingsPlansCoverageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_savings_plans_coverage::GetSavingsPlansCoverage::orchestrate(&runtime_plugins, input).await
     }
 

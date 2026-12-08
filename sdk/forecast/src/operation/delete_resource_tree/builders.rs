@@ -100,6 +100,7 @@ impl DeleteResourceTreeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resource_tree::DeleteResourceTree::orchestrate(&runtime_plugins, input).await
     }
 

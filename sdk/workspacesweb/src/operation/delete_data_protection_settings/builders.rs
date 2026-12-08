@@ -86,6 +86,7 @@ impl DeleteDataProtectionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_protection_settings::DeleteDataProtectionSettings::orchestrate(&runtime_plugins, input).await
     }
 

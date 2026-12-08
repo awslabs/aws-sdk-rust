@@ -86,6 +86,7 @@ impl GetIpamAddressHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ipam_address_history::GetIpamAddressHistory::orchestrate(&runtime_plugins, input).await
     }
 

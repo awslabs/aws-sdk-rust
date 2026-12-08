@@ -87,6 +87,7 @@ impl GetSpritesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sprites::GetSprites::orchestrate(&runtime_plugins, input).await
     }
 

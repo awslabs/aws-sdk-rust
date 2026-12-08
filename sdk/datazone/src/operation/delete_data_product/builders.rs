@@ -95,6 +95,7 @@ impl DeleteDataProductFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_product::DeleteDataProduct::orchestrate(&runtime_plugins, input).await
     }
 

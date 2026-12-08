@@ -86,6 +86,7 @@ impl DescribeStaleSecurityGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_stale_security_groups::DescribeStaleSecurityGroups::orchestrate(&runtime_plugins, input).await
     }
 

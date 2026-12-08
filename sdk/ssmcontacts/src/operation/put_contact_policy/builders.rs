@@ -86,6 +86,7 @@ impl PutContactPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_contact_policy::PutContactPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl CancelMetadataModelCreationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_metadata_model_creation::CancelMetadataModelCreation::orchestrate(&runtime_plugins, input).await
     }
 

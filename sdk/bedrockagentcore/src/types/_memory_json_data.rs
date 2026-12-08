@@ -6,6 +6,7 @@
 pub struct MemoryJsonData {
     /// <p>The JSON content of the payload. Accepts any JSON value, including objects, arrays, strings, numbers, booleans, and null. The maximum size is 100 KB.</p>
     pub content: ::aws_smithy_types::Document,
+    content_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl MemoryJsonData {
     /// <p>The JSON content of the payload. Accepts any JSON value, including objects, arrays, strings, numbers, booleans, and null. The maximum size is 100 KB.</p>
@@ -21,6 +22,22 @@ impl ::std::fmt::Debug for MemoryJsonData {
     }
 }
 impl MemoryJsonData {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `content`, unless `content` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `content` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `content` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `content`.
+    pub fn content_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.content_v2.0.as_ref(), ::std::option::Option::Some(&self.content))
+    }
+}
+impl MemoryJsonData {
     /// Creates a new builder-style object to manufacture [`MemoryJsonData`](crate::types::MemoryJsonData).
     pub fn builder() -> crate::types::builders::MemoryJsonDataBuilder {
         crate::types::builders::MemoryJsonDataBuilder::default()
@@ -32,6 +49,7 @@ impl MemoryJsonData {
 #[non_exhaustive]
 pub struct MemoryJsonDataBuilder {
     pub(crate) content: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) content_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl MemoryJsonDataBuilder {
     /// <p>The JSON content of the payload. Accepts any JSON value, including objects, arrays, strings, numbers, booleans, and null. The maximum size is 100 KB.</p>
@@ -49,17 +67,41 @@ impl MemoryJsonDataBuilder {
     pub fn get_content(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.content
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `content`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `content` or [`set_content`](Self::set_content).
+    /// When it is set, the built value's `content` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn content_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.content_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `content`.
+    ///
+    /// Clearing it with `None` lets a value set with `content` or [`set_content`](Self::set_content) take effect again.
+    pub fn set_content_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.content_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `content`, if one was set.
+    pub fn get_content_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.content_v2
+    }
     /// Consumes the builder and constructs a [`MemoryJsonData`](crate::types::MemoryJsonData).
     /// This method will fail if any of the following fields are not set:
     /// - [`content`](crate::types::builders::MemoryJsonDataBuilder::content)
     pub fn build(self) -> ::std::result::Result<crate::types::MemoryJsonData, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::types::MemoryJsonData {
-            content: self.content.ok_or_else(|| {
+            content: crate::document_v2_slot::public_value(self.content_v2.as_ref(), self.content).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "content",
                     "content was not specified but it is required when building MemoryJsonData",
                 )
             })?,
+            content_v2: crate::document_v2_slot::DocumentV2Slot(self.content_v2),
         })
     }
 }

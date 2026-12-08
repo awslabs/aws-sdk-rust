@@ -97,6 +97,7 @@ impl StartOutboundChatContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_outbound_chat_contact::StartOutboundChatContact::orchestrate(&runtime_plugins, input).await
     }
 

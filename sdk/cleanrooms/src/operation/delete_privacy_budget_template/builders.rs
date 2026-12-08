@@ -86,6 +86,7 @@ impl DeletePrivacyBudgetTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_privacy_budget_template::DeletePrivacyBudgetTemplate::orchestrate(&runtime_plugins, input).await
     }
 

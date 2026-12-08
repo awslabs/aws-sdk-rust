@@ -86,6 +86,7 @@ impl RecallBenefitApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::recall_benefit_application::RecallBenefitApplication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -101,6 +101,7 @@ impl ListMultiRegionAccessPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_multi_region_access_points::ListMultiRegionAccessPoints::orchestrate(&runtime_plugins, input).await
     }
 

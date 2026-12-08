@@ -86,6 +86,7 @@ impl GetBatchJobExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_batch_job_execution::GetBatchJobExecution::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteExascaleDbStorageVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_exascale_db_storage_vault::DeleteExascaleDbStorageVault::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DetectEntitiesV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_entities_v2::DetectEntitiesV2::orchestrate(&runtime_plugins, input).await
     }
 

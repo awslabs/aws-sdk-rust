@@ -88,6 +88,7 @@ impl GetTokenBalanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_token_balance::GetTokenBalance::orchestrate(&runtime_plugins, input).await
     }
 

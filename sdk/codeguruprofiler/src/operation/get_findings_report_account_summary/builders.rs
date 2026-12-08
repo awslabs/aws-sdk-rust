@@ -86,6 +86,7 @@ impl GetFindingsReportAccountSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_findings_report_account_summary::GetFindingsReportAccountSummary::orchestrate(&runtime_plugins, input).await
     }
 

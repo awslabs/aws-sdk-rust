@@ -194,15 +194,20 @@ impl DescribeNetworkingFlexCostAllocationPolicyAssociationsInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::describe_networking_flex_cost_allocation_policy_associations::DescribeNetworkingFlexCostAllocationPolicyAssociationsInput {
-                fca_policy_association_ids: self.fca_policy_association_ids
+                fca_policy_association_ids:
+                    self.fca_policy_association_ids
                 ,
-                max_results: self.max_results
+                max_results:
+                    self.max_results
                 ,
-                filters: self.filters
+                filters:
+                    self.filters
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                dry_run: self.dry_run
+                dry_run:
+                    self.dry_run
                 ,
             }
         )

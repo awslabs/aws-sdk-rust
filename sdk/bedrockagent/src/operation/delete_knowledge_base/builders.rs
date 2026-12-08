@@ -86,6 +86,7 @@ impl DeleteKnowledgeBaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_knowledge_base::DeleteKnowledgeBase::orchestrate(&runtime_plugins, input).await
     }
 

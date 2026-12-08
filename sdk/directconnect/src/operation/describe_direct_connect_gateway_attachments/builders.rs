@@ -89,6 +89,7 @@ impl DescribeDirectConnectGatewayAttachmentsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_direct_connect_gateway_attachments::DescribeDirectConnectGatewayAttachments::orchestrate(&runtime_plugins, input)
             .await
     }

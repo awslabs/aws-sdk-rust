@@ -86,6 +86,7 @@ impl GetVehicleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vehicle::GetVehicle::orchestrate(&runtime_plugins, input).await
     }
 

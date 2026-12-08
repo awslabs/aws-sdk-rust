@@ -94,6 +94,7 @@ impl DeleteTablePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_table_policy::DeleteTablePolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListPlanExecutionEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_plan_execution_events::ListPlanExecutionEvents::orchestrate(&runtime_plugins, input).await
     }
 

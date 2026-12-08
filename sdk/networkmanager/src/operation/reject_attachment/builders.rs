@@ -86,6 +86,7 @@ impl RejectAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_attachment::RejectAttachment::orchestrate(&runtime_plugins, input).await
     }
 

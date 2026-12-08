@@ -89,6 +89,7 @@ impl DeleteApplicationCloudWatchLoggingOptionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_application_cloud_watch_logging_option::DeleteApplicationCloudWatchLoggingOption::orchestrate(
             &runtime_plugins,
             input,

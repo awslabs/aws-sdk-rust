@@ -91,6 +91,7 @@ impl DeleteWorkloadIdentityTemplateAttestationPolicyFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::delete_workload_identity_template_attestation_policy::DeleteWorkloadIdentityTemplateAttestationPolicy::orchestrate(
             &runtime_plugins,
             input,

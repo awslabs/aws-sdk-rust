@@ -86,6 +86,7 @@ impl ListCandidatesForAutoMLJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_candidates_for_auto_ml_job::ListCandidatesForAutoMLJob::orchestrate(&runtime_plugins, input).await
     }
 

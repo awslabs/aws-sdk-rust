@@ -105,6 +105,7 @@ impl AddCommunicationToCaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_communication_to_case::AddCommunicationToCase::orchestrate(&runtime_plugins, input).await
     }
 

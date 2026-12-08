@@ -87,6 +87,7 @@ impl CompleteWebAuthnRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_web_authn_registration::CompleteWebAuthnRegistration::orchestrate(&runtime_plugins, input).await
     }
 
@@ -136,5 +137,28 @@ impl CompleteWebAuthnRegistrationFluentBuilder {
     /// <p>A <a href="https://www.w3.org/TR/WebAuthn-3/#dictdef-registrationresponsejson">RegistrationResponseJSON</a> public-key credential response from the user's passkey provider.</p>
     pub fn get_credential(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_credential()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `credential`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `credential` or [`set_credential`](Self::set_credential).
+    /// When it is set, the built value's `credential` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn credential_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.credential_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `credential`.
+    ///
+    /// Clearing it with `None` lets a value set with `credential` or [`set_credential`](Self::set_credential) take effect again.
+    pub fn set_credential_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_credential_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `credential`, if one was set.
+    pub fn get_credential_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_credential_v2()
     }
 }

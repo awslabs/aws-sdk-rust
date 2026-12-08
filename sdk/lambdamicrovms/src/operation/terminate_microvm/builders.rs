@@ -86,6 +86,7 @@ impl TerminateMicrovmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_microvm::TerminateMicrovm::orchestrate(&runtime_plugins, input).await
     }
 

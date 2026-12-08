@@ -89,6 +89,7 @@ impl CreateAutoScalingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_auto_scaling_configuration::CreateAutoScalingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

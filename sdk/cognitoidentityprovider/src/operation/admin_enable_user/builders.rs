@@ -95,6 +95,7 @@ impl AdminEnableUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_enable_user::AdminEnableUser::orchestrate(&runtime_plugins, input).await
     }
 

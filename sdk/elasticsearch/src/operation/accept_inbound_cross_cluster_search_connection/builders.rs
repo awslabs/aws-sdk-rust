@@ -89,6 +89,7 @@ impl AcceptInboundCrossClusterSearchConnectionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::accept_inbound_cross_cluster_search_connection::AcceptInboundCrossClusterSearchConnection::orchestrate(
             &runtime_plugins,
             input,

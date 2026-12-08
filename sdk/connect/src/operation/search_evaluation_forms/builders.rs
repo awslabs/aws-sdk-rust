@@ -102,6 +102,7 @@ impl SearchEvaluationFormsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_evaluation_forms::SearchEvaluationForms::orchestrate(&runtime_plugins, input).await
     }
 

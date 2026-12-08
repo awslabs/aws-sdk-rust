@@ -86,6 +86,7 @@ impl DeleteProfileObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_profile_object::DeleteProfileObject::orchestrate(&runtime_plugins, input).await
     }
 

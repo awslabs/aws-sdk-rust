@@ -128,14 +128,17 @@ impl DescribeComputationModelExecutionSummaryOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::describe_computation_model_execution_summary::DescribeComputationModelExecutionSummaryOutput {
-                computation_model_id: self.computation_model_id
+                computation_model_id:
+                    self.computation_model_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("computation_model_id", "computation_model_id was not specified but it is required when building DescribeComputationModelExecutionSummaryOutput")
                     )?
                 ,
-                resolve_to: self.resolve_to
+                resolve_to:
+                    self.resolve_to
                 ,
-                computation_model_execution_summary: self.computation_model_execution_summary
+                computation_model_execution_summary:
+                    self.computation_model_execution_summary
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("computation_model_execution_summary", "computation_model_execution_summary was not specified but it is required when building DescribeComputationModelExecutionSummaryOutput")
                     )?

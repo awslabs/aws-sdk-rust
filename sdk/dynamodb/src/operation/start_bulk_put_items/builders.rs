@@ -86,6 +86,7 @@ impl StartBulkPutItemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_bulk_put_items::StartBulkPutItems::orchestrate(&runtime_plugins, input).await
     }
 

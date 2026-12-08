@@ -87,6 +87,7 @@ impl ListAuthenticationProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_authentication_profiles::ListAuthenticationProfiles::orchestrate(&runtime_plugins, input).await
     }
 

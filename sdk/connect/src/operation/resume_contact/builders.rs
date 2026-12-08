@@ -86,6 +86,7 @@ impl ResumeContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_contact::ResumeContact::orchestrate(&runtime_plugins, input).await
     }
 

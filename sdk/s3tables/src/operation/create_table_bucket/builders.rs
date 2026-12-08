@@ -103,6 +103,7 @@ impl CreateTableBucketFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_table_bucket::CreateTableBucket::orchestrate(&runtime_plugins, input).await
     }
 

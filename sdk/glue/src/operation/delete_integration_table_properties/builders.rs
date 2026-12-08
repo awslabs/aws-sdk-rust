@@ -86,6 +86,7 @@ impl DeleteIntegrationTablePropertiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_integration_table_properties::DeleteIntegrationTableProperties::orchestrate(&runtime_plugins, input).await
     }
 

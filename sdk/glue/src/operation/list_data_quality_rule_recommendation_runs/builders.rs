@@ -89,6 +89,7 @@ impl ListDataQualityRuleRecommendationRunsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_data_quality_rule_recommendation_runs::ListDataQualityRuleRecommendationRuns::orchestrate(&runtime_plugins, input)
             .await
     }

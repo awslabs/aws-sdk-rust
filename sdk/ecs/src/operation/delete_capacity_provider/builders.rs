@@ -89,6 +89,7 @@ impl DeleteCapacityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_capacity_provider::DeleteCapacityProvider::orchestrate(&runtime_plugins, input).await
     }
 

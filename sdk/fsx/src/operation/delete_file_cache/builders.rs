@@ -89,6 +89,7 @@ impl DeleteFileCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_file_cache::DeleteFileCache::orchestrate(&runtime_plugins, input).await
     }
 

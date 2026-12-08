@@ -89,6 +89,7 @@ impl CreateDelegateMacVolumeOwnershipTaskFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_delegate_mac_volume_ownership_task::CreateDelegateMacVolumeOwnershipTask::orchestrate(&runtime_plugins, input).await
     }
 

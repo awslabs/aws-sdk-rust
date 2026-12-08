@@ -86,6 +86,7 @@ impl EnableDomainTransferLockFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_domain_transfer_lock::EnableDomainTransferLock::orchestrate(&runtime_plugins, input).await
     }
 

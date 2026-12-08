@@ -86,6 +86,7 @@ impl SearchGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_groups::SearchGroups::orchestrate(&runtime_plugins, input).await
     }
 

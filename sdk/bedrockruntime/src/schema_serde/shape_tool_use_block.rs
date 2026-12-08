@@ -75,7 +75,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ToolUseBlo
             let val = &self.name;
             ser.write_string(&TOOLUSEBLOCK_MEMBER_NAME, val)?;
         }
-        {
+        if let Some(val) = self.input_v2() {
+            ser.write_document_v2(&TOOLUSEBLOCK_MEMBER_INPUT, val)?;
+        } else {
             let val = &self.input;
             ser.write_document(&TOOLUSEBLOCK_MEMBER_INPUT, val)?;
         }
@@ -106,7 +108,7 @@ impl crate::types::builders::ToolUseBlockBuilder {
                     self.name = Some(deser.read_string(member)?);
                 }
                 Some(2) => {
-                    self.input = Some(deser.read_document(member)?);
+                    self.input_v2 = Some(deser.read_document_v2(member)?);
                 }
                 Some(3) => {
                     if deser.is_null() {

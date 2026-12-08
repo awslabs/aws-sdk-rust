@@ -88,6 +88,7 @@ impl DeleteEdgeConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_edge_configuration::DeleteEdgeConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

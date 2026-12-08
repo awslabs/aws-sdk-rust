@@ -88,6 +88,7 @@ impl ExecuteGremlinProfileQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_gremlin_profile_query::ExecuteGremlinProfileQuery::orchestrate(&runtime_plugins, input).await
     }
 

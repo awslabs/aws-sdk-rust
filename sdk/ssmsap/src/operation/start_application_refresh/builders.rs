@@ -86,6 +86,7 @@ impl StartApplicationRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_application_refresh::StartApplicationRefresh::orchestrate(&runtime_plugins, input).await
     }
 

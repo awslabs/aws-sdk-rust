@@ -88,6 +88,7 @@ impl UpdatePolicyStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_policy_store::UpdatePolicyStore::orchestrate(&runtime_plugins, input).await
     }
 

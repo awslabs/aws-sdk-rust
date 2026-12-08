@@ -89,6 +89,7 @@ impl GetDerivedTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_derived_token::GetDerivedToken::orchestrate(&runtime_plugins, input).await
     }
 

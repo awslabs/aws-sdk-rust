@@ -86,6 +86,7 @@ impl DescribeNodegroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_nodegroup::DescribeNodegroup::orchestrate(&runtime_plugins, input).await
     }
 

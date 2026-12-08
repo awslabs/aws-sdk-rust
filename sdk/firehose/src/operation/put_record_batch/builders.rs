@@ -100,6 +100,7 @@ impl PutRecordBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_record_batch::PutRecordBatch::orchestrate(&runtime_plugins, input).await
     }
 

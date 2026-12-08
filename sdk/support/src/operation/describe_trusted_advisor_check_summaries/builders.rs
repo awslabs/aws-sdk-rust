@@ -100,6 +100,7 @@ impl DescribeTrustedAdvisorCheckSummariesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_trusted_advisor_check_summaries::DescribeTrustedAdvisorCheckSummaries::orchestrate(&runtime_plugins, input).await
     }
 

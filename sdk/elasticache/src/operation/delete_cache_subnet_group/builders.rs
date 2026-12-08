@@ -88,6 +88,7 @@ impl DeleteCacheSubnetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cache_subnet_group::DeleteCacheSubnetGroup::orchestrate(&runtime_plugins, input).await
     }
 

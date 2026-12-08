@@ -86,6 +86,7 @@ impl StartScreenSharingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_screen_sharing::StartScreenSharing::orchestrate(&runtime_plugins, input).await
     }
 

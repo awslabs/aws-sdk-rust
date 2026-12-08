@@ -87,6 +87,7 @@ impl DeleteDetectorVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_detector_version::DeleteDetectorVersion::orchestrate(&runtime_plugins, input).await
     }
 

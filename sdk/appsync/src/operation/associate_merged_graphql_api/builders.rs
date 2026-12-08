@@ -86,6 +86,7 @@ impl AssociateMergedGraphqlApiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_merged_graphql_api::AssociateMergedGraphqlApi::orchestrate(&runtime_plugins, input).await
     }
 

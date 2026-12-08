@@ -86,6 +86,7 @@ impl ListCampaignAssetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_campaign_assets::ListCampaignAssets::orchestrate(&runtime_plugins, input).await
     }
 

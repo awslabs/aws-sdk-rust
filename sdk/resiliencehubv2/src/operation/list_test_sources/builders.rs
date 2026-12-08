@@ -86,6 +86,7 @@ impl ListTestSourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_test_sources::ListTestSources::orchestrate(&runtime_plugins, input).await
     }
 

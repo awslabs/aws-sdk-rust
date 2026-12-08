@@ -87,6 +87,7 @@ impl ListPriceListsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_price_lists::ListPriceLists::orchestrate(&runtime_plugins, input).await
     }
 

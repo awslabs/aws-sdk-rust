@@ -87,6 +87,7 @@ impl PutRetentionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_retention_settings::PutRetentionSettings::orchestrate(&runtime_plugins, input).await
     }
 

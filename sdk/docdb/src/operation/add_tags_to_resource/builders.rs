@@ -86,6 +86,7 @@ impl AddTagsToResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_tags_to_resource::AddTagsToResource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RestoreImageFromRecycleBinFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_image_from_recycle_bin::RestoreImageFromRecycleBin::orchestrate(&runtime_plugins, input).await
     }
 

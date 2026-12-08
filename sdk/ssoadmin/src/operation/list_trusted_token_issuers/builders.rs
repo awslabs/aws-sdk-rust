@@ -86,6 +86,7 @@ impl ListTrustedTokenIssuersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_trusted_token_issuers::ListTrustedTokenIssuers::orchestrate(&runtime_plugins, input).await
     }
 

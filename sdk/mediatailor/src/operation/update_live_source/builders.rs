@@ -86,6 +86,7 @@ impl UpdateLiveSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_live_source::UpdateLiveSource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateBacklogTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_backlog_task::UpdateBacklogTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -99,6 +99,7 @@ impl GlobalSignOutFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::global_sign_out::GlobalSignOut::orchestrate(&runtime_plugins, input).await
     }
 

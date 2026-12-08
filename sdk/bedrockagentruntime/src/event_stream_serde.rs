@@ -533,11 +533,27 @@ pub struct FlowResponseStreamUnmarshaller {
     // operations.
     #[allow(dead_code)]
     protocol: ::aws_smithy_schema::protocol::SharedClientProtocol,
+
+    // Used by event variants and stream errors whose payloads go through the codec.
+    #[allow(dead_code)]
+    document_union_decode_mode: ::aws_smithy_schema::serde::DocumentUnionDecodeMode,
 }
 
 impl FlowResponseStreamUnmarshaller {
     pub fn new(protocol: ::aws_smithy_schema::protocol::SharedClientProtocol) -> Self {
-        FlowResponseStreamUnmarshaller { protocol }
+        FlowResponseStreamUnmarshaller {
+            protocol,
+            document_union_decode_mode: ::aws_smithy_schema::serde::DocumentUnionDecodeMode::V1,
+        }
+    }
+
+    /// Sets how events and stream errors read union members that hold documents.
+    // Unused when no operation that streams this union offers the mode, for example because its
+    // initial response is read with the `protocol_serde` parser.
+    #[allow(dead_code)]
+    pub fn with_document_union_decode_mode(mut self, mode: ::aws_smithy_schema::serde::DocumentUnionDecodeMode) -> Self {
+        self.document_union_decode_mode = mode;
+        self
     }
 }
 impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUnmarshaller {
@@ -558,9 +574,11 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                             .payload_codec()
                             .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                         let mut deser = codec.create_deserializer(&message.payload()[..]);
-                        crate::types::FlowOutputEvent::deserialize(&mut *deser).map_err(|err| {
-                            ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall FlowOutputEvent: {err}"))
-                        })?
+                        self.document_union_decode_mode
+                            .read_with(&mut *deser, |deser| crate::types::FlowOutputEvent::deserialize(deser))
+                            .map_err(|err| {
+                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall FlowOutputEvent: {err}"))
+                            })?
                     };
                     Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Event(
                         crate::types::FlowResponseStream::FlowOutputEvent(parsed),
@@ -573,9 +591,11 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                             .payload_codec()
                             .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                         let mut deser = codec.create_deserializer(&message.payload()[..]);
-                        crate::types::FlowCompletionEvent::deserialize(&mut *deser).map_err(|err| {
-                            ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall FlowCompletionEvent: {err}"))
-                        })?
+                        self.document_union_decode_mode
+                            .read_with(&mut *deser, |deser| crate::types::FlowCompletionEvent::deserialize(deser))
+                            .map_err(|err| {
+                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall FlowCompletionEvent: {err}"))
+                            })?
                     };
                     Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Event(
                         crate::types::FlowResponseStream::FlowCompletionEvent(parsed),
@@ -588,9 +608,11 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                             .payload_codec()
                             .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                         let mut deser = codec.create_deserializer(&message.payload()[..]);
-                        crate::types::FlowTraceEvent::deserialize(&mut *deser).map_err(|err| {
-                            ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall FlowTraceEvent: {err}"))
-                        })?
+                        self.document_union_decode_mode
+                            .read_with(&mut *deser, |deser| crate::types::FlowTraceEvent::deserialize(deser))
+                            .map_err(|err| {
+                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall FlowTraceEvent: {err}"))
+                            })?
                     };
                     Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Event(
                         crate::types::FlowResponseStream::FlowTraceEvent(parsed),
@@ -603,11 +625,13 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                             .payload_codec()
                             .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                         let mut deser = codec.create_deserializer(&message.payload()[..]);
-                        crate::types::FlowMultiTurnInputRequestEvent::deserialize(&mut *deser).map_err(|err| {
-                            ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
-                                "failed to unmarshall FlowMultiTurnInputRequestEvent: {err}"
-                            ))
-                        })?
+                        self.document_union_decode_mode
+                            .read_with(&mut *deser, |deser| crate::types::FlowMultiTurnInputRequestEvent::deserialize(deser))
+                            .map_err(|err| {
+                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
+                                    "failed to unmarshall FlowMultiTurnInputRequestEvent: {err}"
+                                ))
+                            })?
                     };
                     Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Event(
                         crate::types::FlowResponseStream::FlowMultiTurnInputRequestEvent(parsed),
@@ -634,9 +658,13 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::InternalServerException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall internalServerException: {err}"))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| crate::types::error::InternalServerException::deserialize(deser))
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
+                                        "failed to unmarshall internalServerException: {err}"
+                                    ))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(
@@ -650,9 +678,11 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::ValidationException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall validationException: {err}"))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| crate::types::error::ValidationException::deserialize(deser))
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall validationException: {err}"))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(
@@ -666,11 +696,13 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::ResourceNotFoundException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
-                                    "failed to unmarshall resourceNotFoundException: {err}"
-                                ))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| crate::types::error::ResourceNotFoundException::deserialize(deser))
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
+                                        "failed to unmarshall resourceNotFoundException: {err}"
+                                    ))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(
@@ -684,11 +716,15 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::ServiceQuotaExceededException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
-                                    "failed to unmarshall serviceQuotaExceededException: {err}"
-                                ))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| {
+                                    crate::types::error::ServiceQuotaExceededException::deserialize(deser)
+                                })
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
+                                        "failed to unmarshall serviceQuotaExceededException: {err}"
+                                    ))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(
@@ -702,9 +738,11 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::ThrottlingException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall throttlingException: {err}"))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| crate::types::error::ThrottlingException::deserialize(deser))
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall throttlingException: {err}"))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(
@@ -718,9 +756,13 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::AccessDeniedException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall accessDeniedException: {err}"))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| crate::types::error::AccessDeniedException::deserialize(deser))
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
+                                        "failed to unmarshall accessDeniedException: {err}"
+                                    ))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(
@@ -734,9 +776,11 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::ConflictException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall conflictException: {err}"))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| crate::types::error::ConflictException::deserialize(deser))
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall conflictException: {err}"))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(
@@ -750,11 +794,13 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::DependencyFailedException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
-                                    "failed to unmarshall dependencyFailedException: {err}"
-                                ))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| crate::types::error::DependencyFailedException::deserialize(deser))
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!(
+                                        "failed to unmarshall dependencyFailedException: {err}"
+                                    ))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(
@@ -768,9 +814,11 @@ impl ::aws_smithy_eventstream::frame::UnmarshallMessage for FlowResponseStreamUn
                                 .payload_codec()
                                 .ok_or_else(|| ::aws_smithy_eventstream::error::Error::unmarshalling("protocol has no payload codec"))?;
                             let mut deser = codec.create_deserializer(&message.payload()[..]);
-                            crate::types::error::BadGatewayException::deserialize(&mut *deser).map_err(|err| {
-                                ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall badGatewayException: {err}"))
-                            })?
+                            self.document_union_decode_mode
+                                .read_with(&mut *deser, |deser| crate::types::error::BadGatewayException::deserialize(deser))
+                                .map_err(|err| {
+                                    ::aws_smithy_eventstream::error::Error::unmarshalling(format!("failed to unmarshall badGatewayException: {err}"))
+                                })?
                         };
                         err.meta = generic;
                         return Ok(::aws_smithy_eventstream::frame::UnmarshalledMessage::Error(

@@ -86,6 +86,7 @@ impl PutResolverQueryLogConfigPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_resolver_query_log_config_policy::PutResolverQueryLogConfigPolicy::orchestrate(&runtime_plugins, input).await
     }
 

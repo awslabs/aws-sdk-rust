@@ -86,6 +86,7 @@ impl GetSystemLogsForJobRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_system_logs_for_job_run::GetSystemLogsForJobRun::orchestrate(&runtime_plugins, input).await
     }
 

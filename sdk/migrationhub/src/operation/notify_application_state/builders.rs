@@ -86,6 +86,7 @@ impl NotifyApplicationStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::notify_application_state::NotifyApplicationState::orchestrate(&runtime_plugins, input).await
     }
 

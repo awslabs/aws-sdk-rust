@@ -89,6 +89,7 @@ impl DescribeEnvironmentHealthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_environment_health::DescribeEnvironmentHealth::orchestrate(&runtime_plugins, input).await
     }
 

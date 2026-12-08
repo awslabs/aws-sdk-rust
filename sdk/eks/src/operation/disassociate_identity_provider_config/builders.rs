@@ -87,6 +87,7 @@ impl DisassociateIdentityProviderConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_identity_provider_config::DisassociateIdentityProviderConfig::orchestrate(&runtime_plugins, input).await
     }
 

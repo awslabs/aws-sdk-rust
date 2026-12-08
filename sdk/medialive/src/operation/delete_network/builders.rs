@@ -86,6 +86,7 @@ impl DeleteNetworkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_network::DeleteNetwork::orchestrate(&runtime_plugins, input).await
     }
 

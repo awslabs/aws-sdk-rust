@@ -86,6 +86,7 @@ impl ExecuteBudgetActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_budget_action::ExecuteBudgetAction::orchestrate(&runtime_plugins, input).await
     }
 

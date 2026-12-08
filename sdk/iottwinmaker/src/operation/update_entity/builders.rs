@@ -86,6 +86,7 @@ impl UpdateEntityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_entity::UpdateEntity::orchestrate(&runtime_plugins, input).await
     }
 

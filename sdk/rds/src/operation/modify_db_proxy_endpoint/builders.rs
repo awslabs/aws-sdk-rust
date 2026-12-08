@@ -86,6 +86,7 @@ impl ModifyDBProxyEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_db_proxy_endpoint::ModifyDBProxyEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

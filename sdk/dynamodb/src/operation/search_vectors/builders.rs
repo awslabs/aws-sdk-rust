@@ -95,6 +95,7 @@ impl SearchVectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_vectors::SearchVectors::orchestrate(&runtime_plugins, input).await
     }
 

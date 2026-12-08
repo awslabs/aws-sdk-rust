@@ -86,6 +86,7 @@ impl UpdateWaveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_wave::UpdateWave::orchestrate(&runtime_plugins, input).await
     }
 

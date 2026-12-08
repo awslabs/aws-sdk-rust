@@ -86,6 +86,7 @@ impl UpdateAccessLogSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_access_log_subscription::UpdateAccessLogSubscription::orchestrate(&runtime_plugins, input).await
     }
 

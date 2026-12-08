@@ -87,6 +87,7 @@ impl CancelAuditMitigationActionsTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_audit_mitigation_actions_task::CancelAuditMitigationActionsTask::orchestrate(&runtime_plugins, input).await
     }
 

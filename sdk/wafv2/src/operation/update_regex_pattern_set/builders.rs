@@ -110,6 +110,7 @@ impl UpdateRegexPatternSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_regex_pattern_set::UpdateRegexPatternSet::orchestrate(&runtime_plugins, input).await
     }
 

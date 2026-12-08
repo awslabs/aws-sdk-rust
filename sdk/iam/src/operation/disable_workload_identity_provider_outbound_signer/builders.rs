@@ -100,6 +100,7 @@ impl DisableWorkloadIdentityProviderOutboundSignerFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::disable_workload_identity_provider_outbound_signer::DisableWorkloadIdentityProviderOutboundSigner::orchestrate(
             &runtime_plugins,
             input,

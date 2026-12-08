@@ -46,7 +46,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AttributeO
             let val = &self.attribute_path;
             ser.write_string(&ATTRIBUTEOPERATION_MEMBER_ATTRIBUTE_PATH, val)?;
         }
-        if let Some(ref val) = self.attribute_value {
+        if let Some(val) = self.attribute_value_v2() {
+            ser.write_document_v2(&ATTRIBUTEOPERATION_MEMBER_ATTRIBUTE_VALUE, val)?;
+        } else if let Some(ref val) = self.attribute_value {
             ser.write_document(&ATTRIBUTEOPERATION_MEMBER_ATTRIBUTE_VALUE, val)?;
         }
         Ok(())
@@ -73,7 +75,7 @@ impl crate::types::builders::AttributeOperationBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.attribute_value = Some(deser.read_document(member)?);
+                        self.attribute_value_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

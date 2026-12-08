@@ -86,6 +86,7 @@ impl DescribeObservationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_observation::DescribeObservation::orchestrate(&runtime_plugins, input).await
     }
 

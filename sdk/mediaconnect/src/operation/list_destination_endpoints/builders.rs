@@ -86,6 +86,7 @@ impl ListDestinationEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_destination_endpoints::ListDestinationEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

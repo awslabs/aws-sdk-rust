@@ -86,6 +86,7 @@ impl DeleteSharedTrustStoreAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_shared_trust_store_association::DeleteSharedTrustStoreAssociation::orchestrate(&runtime_plugins, input).await
     }
 

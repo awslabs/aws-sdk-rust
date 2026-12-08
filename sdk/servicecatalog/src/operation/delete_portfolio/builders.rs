@@ -88,6 +88,7 @@ impl DeletePortfolioFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_portfolio::DeletePortfolio::orchestrate(&runtime_plugins, input).await
     }
 

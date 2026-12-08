@@ -89,6 +89,7 @@ impl DeleteReusableDelegationSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_reusable_delegation_set::DeleteReusableDelegationSet::orchestrate(&runtime_plugins, input).await
     }
 

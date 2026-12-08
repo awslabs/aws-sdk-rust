@@ -86,6 +86,7 @@ impl UpdateSegmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_segment::UpdateSegment::orchestrate(&runtime_plugins, input).await
     }
 

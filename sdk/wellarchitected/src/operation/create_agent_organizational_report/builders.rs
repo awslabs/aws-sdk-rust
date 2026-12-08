@@ -86,6 +86,7 @@ impl CreateAgentOrganizationalReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_agent_organizational_report::CreateAgentOrganizationalReport::orchestrate(&runtime_plugins, input).await
     }
 

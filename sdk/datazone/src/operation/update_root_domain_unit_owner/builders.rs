@@ -86,6 +86,7 @@ impl UpdateRootDomainUnitOwnerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_root_domain_unit_owner::UpdateRootDomainUnitOwner::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListOpportunityFromEngagementTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_opportunity_from_engagement_tasks::ListOpportunityFromEngagementTasks::orchestrate(&runtime_plugins, input).await
     }
 

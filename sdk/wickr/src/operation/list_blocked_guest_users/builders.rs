@@ -86,6 +86,7 @@ impl ListBlockedGuestUsersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_blocked_guest_users::ListBlockedGuestUsers::orchestrate(&runtime_plugins, input).await
     }
 

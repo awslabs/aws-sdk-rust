@@ -97,6 +97,7 @@ impl StartPointInTimeRecoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_point_in_time_recovery::StartPointInTimeRecovery::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateEnrollmentConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_enrollment_configuration::UpdateEnrollmentConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

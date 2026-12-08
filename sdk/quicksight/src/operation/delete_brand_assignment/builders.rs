@@ -86,6 +86,7 @@ impl DeleteBrandAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_brand_assignment::DeleteBrandAssignment::orchestrate(&runtime_plugins, input).await
     }
 

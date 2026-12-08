@@ -86,6 +86,7 @@ impl GetPlaybackKeyPairFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_playback_key_pair::GetPlaybackKeyPair::orchestrate(&runtime_plugins, input).await
     }
 

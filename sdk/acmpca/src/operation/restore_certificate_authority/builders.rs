@@ -86,6 +86,7 @@ impl RestoreCertificateAuthorityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_certificate_authority::RestoreCertificateAuthority::orchestrate(&runtime_plugins, input).await
     }
 

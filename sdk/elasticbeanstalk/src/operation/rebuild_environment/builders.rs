@@ -86,6 +86,7 @@ impl RebuildEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rebuild_environment::RebuildEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

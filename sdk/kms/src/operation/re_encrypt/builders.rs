@@ -117,6 +117,7 @@ impl ReEncryptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::re_encrypt::ReEncrypt::orchestrate(&runtime_plugins, input).await
     }
 

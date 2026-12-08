@@ -90,6 +90,7 @@ impl DeleteAccessPointScopeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_access_point_scope::DeleteAccessPointScope::orchestrate(&runtime_plugins, input).await
     }
 

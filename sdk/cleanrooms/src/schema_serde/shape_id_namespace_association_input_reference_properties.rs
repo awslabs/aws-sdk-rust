@@ -63,7 +63,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::IdNamespac
             let val = &self.id_namespace_type;
             ser.write_string(&IDNAMESPACEASSOCIATIONINPUTREFERENCEPROPERTIES_MEMBER_ID_NAMESPACE_TYPE, val.as_str())?;
         }
-        {
+        if let Some(val) = self.id_mapping_workflows_supported_v2() {
+            ser.write_list(
+                &IDNAMESPACEASSOCIATIONINPUTREFERENCEPROPERTIES_MEMBER_ID_MAPPING_WORKFLOWS_SUPPORTED,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_document_v2(&aws_smithy_schema::prelude::DOCUMENT, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        } else {
             let val = &self.id_mapping_workflows_supported;
 
             ser.write_list(
@@ -97,10 +107,10 @@ impl crate::types::builders::IdNamespaceAssociationInputReferencePropertiesBuild
                     self.id_namespace_type = Some(crate::types::IdNamespaceType::from(deser.read_string(member)?.as_str()));
                 }
                 Some(1) => {
-                    self.id_mapping_workflows_supported = Some({
+                    self.id_mapping_workflows_supported_v2 = Some({
                         let mut container = Vec::new();
                         deser.read_list(member, &mut |deser| {
-                            container.push(deser.read_document(&::aws_smithy_schema::prelude::DOCUMENT)?);
+                            container.push(deser.read_document_v2(&::aws_smithy_schema::prelude::DOCUMENT)?);
                             Ok(())
                         })?;
                         container

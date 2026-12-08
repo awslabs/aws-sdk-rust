@@ -110,6 +110,7 @@ impl AssociateContactWithUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_contact_with_user::AssociateContactWithUser::orchestrate(&runtime_plugins, input).await
     }
 

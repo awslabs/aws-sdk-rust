@@ -86,6 +86,7 @@ impl GetAgentKnowledgeBaseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_knowledge_base::GetAgentKnowledgeBase::orchestrate(&runtime_plugins, input).await
     }
 

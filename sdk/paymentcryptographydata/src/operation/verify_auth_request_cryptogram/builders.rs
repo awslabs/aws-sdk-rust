@@ -96,6 +96,7 @@ impl VerifyAuthRequestCryptogramFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_auth_request_cryptogram::VerifyAuthRequestCryptogram::orchestrate(&runtime_plugins, input).await
     }
 

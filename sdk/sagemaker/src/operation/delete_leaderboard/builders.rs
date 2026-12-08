@@ -87,6 +87,7 @@ impl DeleteLeaderboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_leaderboard::DeleteLeaderboard::orchestrate(&runtime_plugins, input).await
     }
 

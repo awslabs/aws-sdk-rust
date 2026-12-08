@@ -99,6 +99,7 @@ impl GetAgreementTermsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agreement_terms::GetAgreementTerms::orchestrate(&runtime_plugins, input).await
     }
 

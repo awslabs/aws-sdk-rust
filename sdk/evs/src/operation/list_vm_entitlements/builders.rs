@@ -86,6 +86,7 @@ impl ListVmEntitlementsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_vm_entitlements::ListVmEntitlements::orchestrate(&runtime_plugins, input).await
     }
 

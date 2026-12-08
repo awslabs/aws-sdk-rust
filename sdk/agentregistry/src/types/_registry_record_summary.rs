@@ -32,6 +32,7 @@ pub struct RegistryRecordSummary {
     pub custom_metadata: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>The skill package of the record's latest approved revision, as the package's SHA-256 checksum and a download URL that is valid for up to 5 minutes. Only <code>BatchGetDiscoverableRegistryRecord</code> returns this member, not <code>SearchDiscoverableRegistryRecords</code>. Absent when the record has no skill package.</p>
     pub artifact: ::std::option::Option<crate::types::RegistryRecordArtifactDownload>,
+    custom_metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl RegistryRecordSummary {
     /// <p>The Amazon Resource Name (ARN) of the parent registry that owns the record.</p>
@@ -117,6 +118,22 @@ impl ::std::fmt::Debug for RegistryRecordSummary {
     }
 }
 impl RegistryRecordSummary {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`, unless `custom_metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `custom_metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `custom_metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `custom_metadata`.
+    pub fn custom_metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.custom_metadata_v2.0.as_ref(), self.custom_metadata.as_ref())
+    }
+}
+impl RegistryRecordSummary {
     /// Creates a new builder-style object to manufacture [`RegistryRecordSummary`](crate::types::RegistryRecordSummary).
     pub fn builder() -> crate::types::builders::RegistryRecordSummaryBuilder {
         crate::types::builders::RegistryRecordSummaryBuilder::default()
@@ -141,6 +158,7 @@ pub struct RegistryRecordSummaryBuilder {
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) custom_metadata: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) artifact: ::std::option::Option<crate::types::RegistryRecordArtifactDownload>,
+    pub(crate) custom_metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl RegistryRecordSummaryBuilder {
     /// <p>The Amazon Resource Name (ARN) of the parent registry that owns the record.</p>
@@ -349,6 +367,27 @@ impl RegistryRecordSummaryBuilder {
     pub fn get_artifact(&self) -> &::std::option::Option<crate::types::RegistryRecordArtifactDownload> {
         &self.artifact
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `custom_metadata` or [`set_custom_metadata`](Self::set_custom_metadata).
+    /// When it is set, the built value's `custom_metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn custom_metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.custom_metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `custom_metadata` or [`set_custom_metadata`](Self::set_custom_metadata) take effect again.
+    pub fn set_custom_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.custom_metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`, if one was set.
+    pub fn get_custom_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.custom_metadata_v2
+    }
     /// Consumes the builder and constructs a [`RegistryRecordSummary`](crate::types::RegistryRecordSummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`registry_arn`](crate::types::builders::RegistryRecordSummaryBuilder::registry_arn)
@@ -419,8 +458,9 @@ impl RegistryRecordSummaryBuilder {
                     "updated_at was not specified but it is required when building RegistryRecordSummary",
                 )
             })?,
-            custom_metadata: self.custom_metadata,
+            custom_metadata: crate::document_v2_slot::public_value(self.custom_metadata_v2.as_ref(), self.custom_metadata),
             artifact: self.artifact,
+            custom_metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.custom_metadata_v2),
         })
     }
 }

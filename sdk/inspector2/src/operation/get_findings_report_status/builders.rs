@@ -86,6 +86,7 @@ impl GetFindingsReportStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_findings_report_status::GetFindingsReportStatus::orchestrate(&runtime_plugins, input).await
     }
 

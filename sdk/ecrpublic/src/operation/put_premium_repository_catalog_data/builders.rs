@@ -86,6 +86,7 @@ impl PutPremiumRepositoryCatalogDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_premium_repository_catalog_data::PutPremiumRepositoryCatalogData::orchestrate(&runtime_plugins, input).await
     }
 

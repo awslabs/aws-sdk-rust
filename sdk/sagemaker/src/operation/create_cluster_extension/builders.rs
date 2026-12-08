@@ -86,6 +86,7 @@ impl CreateClusterExtensionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_cluster_extension::CreateClusterExtension::orchestrate(&runtime_plugins, input).await
     }
 

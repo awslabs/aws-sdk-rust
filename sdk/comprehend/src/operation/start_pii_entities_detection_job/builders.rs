@@ -86,6 +86,7 @@ impl StartPiiEntitiesDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_pii_entities_detection_job::StartPiiEntitiesDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

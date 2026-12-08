@@ -88,6 +88,7 @@ impl ListQueueTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_queue_tags::ListQueueTags::orchestrate(&runtime_plugins, input).await
     }
 

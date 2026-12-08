@@ -86,6 +86,7 @@ impl DeleteAgentRecommendationPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agent_recommendation_policy::DeleteAgentRecommendationPolicy::orchestrate(&runtime_plugins, input).await
     }
 

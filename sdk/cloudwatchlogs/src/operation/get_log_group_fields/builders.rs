@@ -91,6 +91,7 @@ impl GetLogGroupFieldsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_log_group_fields::GetLogGroupFields::orchestrate(&runtime_plugins, input).await
     }
 

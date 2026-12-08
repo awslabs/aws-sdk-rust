@@ -87,6 +87,7 @@ impl TestRenderEmailTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_render_email_template::TestRenderEmailTemplate::orchestrate(&runtime_plugins, input).await
     }
 

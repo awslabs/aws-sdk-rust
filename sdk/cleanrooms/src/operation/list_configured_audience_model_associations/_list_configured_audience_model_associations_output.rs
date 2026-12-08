@@ -102,12 +102,14 @@ impl ListConfiguredAudienceModelAssociationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_configured_audience_model_associations::ListConfiguredAudienceModelAssociationsOutput {
-                configured_audience_model_association_summaries: self.configured_audience_model_association_summaries
+                configured_audience_model_association_summaries:
+                    self.configured_audience_model_association_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_audience_model_association_summaries", "configured_audience_model_association_summaries was not specified but it is required when building ListConfiguredAudienceModelAssociationsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

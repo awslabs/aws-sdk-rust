@@ -86,6 +86,7 @@ impl ListComplianceStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_compliance_status::ListComplianceStatus::orchestrate(&runtime_plugins, input).await
     }
 

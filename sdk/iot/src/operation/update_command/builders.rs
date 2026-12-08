@@ -86,6 +86,7 @@ impl UpdateCommandFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_command::UpdateCommand::orchestrate(&runtime_plugins, input).await
     }
 

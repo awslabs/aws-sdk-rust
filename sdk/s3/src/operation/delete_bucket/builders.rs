@@ -121,6 +121,7 @@ impl DeleteBucketFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bucket::DeleteBucket::orchestrate(&runtime_plugins, input).await
     }
 

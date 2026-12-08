@@ -97,6 +97,7 @@ impl ListWorkflowTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workflow_types::ListWorkflowTypes::orchestrate(&runtime_plugins, input).await
     }
 

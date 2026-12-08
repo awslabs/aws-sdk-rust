@@ -90,6 +90,7 @@ impl DeleteApplicationOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_application_output::DeleteApplicationOutput::orchestrate(&runtime_plugins, input).await
     }
 

@@ -106,6 +106,7 @@ impl ReceiveMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::receive_message::ReceiveMessage::orchestrate(&runtime_plugins, input).await
     }
 

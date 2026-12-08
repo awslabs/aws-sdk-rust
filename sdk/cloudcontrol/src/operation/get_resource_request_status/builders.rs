@@ -86,6 +86,7 @@ impl GetResourceRequestStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_request_status::GetResourceRequestStatus::orchestrate(&runtime_plugins, input).await
     }
 

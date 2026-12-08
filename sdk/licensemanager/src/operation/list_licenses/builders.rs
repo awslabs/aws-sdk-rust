@@ -86,6 +86,7 @@ impl ListLicensesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_licenses::ListLicenses::orchestrate(&runtime_plugins, input).await
     }
 

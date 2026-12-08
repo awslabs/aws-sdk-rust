@@ -89,6 +89,7 @@ impl TestDNSAnswerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_dns_answer::TestDNSAnswer::orchestrate(&runtime_plugins, input).await
     }
 

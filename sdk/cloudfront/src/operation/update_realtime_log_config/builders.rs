@@ -96,6 +96,7 @@ impl UpdateRealtimeLogConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_realtime_log_config::UpdateRealtimeLogConfig::orchestrate(&runtime_plugins, input).await
     }
 

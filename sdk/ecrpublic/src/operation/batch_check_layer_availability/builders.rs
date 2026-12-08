@@ -88,6 +88,7 @@ impl BatchCheckLayerAvailabilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_check_layer_availability::BatchCheckLayerAvailability::orchestrate(&runtime_plugins, input).await
     }
 

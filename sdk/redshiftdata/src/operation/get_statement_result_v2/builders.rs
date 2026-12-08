@@ -87,6 +87,7 @@ impl GetStatementResultV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_statement_result_v2::GetStatementResultV2::orchestrate(&runtime_plugins, input).await
     }
 

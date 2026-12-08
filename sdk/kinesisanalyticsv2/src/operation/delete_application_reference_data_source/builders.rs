@@ -90,6 +90,7 @@ impl DeleteApplicationReferenceDataSourceFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_application_reference_data_source::DeleteApplicationReferenceDataSource::orchestrate(&runtime_plugins, input).await
     }
 

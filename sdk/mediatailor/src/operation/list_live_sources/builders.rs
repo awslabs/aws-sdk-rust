@@ -86,6 +86,7 @@ impl ListLiveSourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_live_sources::ListLiveSources::orchestrate(&runtime_plugins, input).await
     }
 

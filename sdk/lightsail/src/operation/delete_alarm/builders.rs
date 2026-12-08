@@ -87,6 +87,7 @@ impl DeleteAlarmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_alarm::DeleteAlarm::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetIdentityCenterAuthTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_identity_center_auth_token::GetIdentityCenterAuthToken::orchestrate(&runtime_plugins, input).await
     }
 

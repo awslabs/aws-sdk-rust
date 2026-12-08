@@ -86,6 +86,7 @@ impl CreateAppPaymentRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_app_payment_registration::CreateAppPaymentRegistration::orchestrate(&runtime_plugins, input).await
     }
 

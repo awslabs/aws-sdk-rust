@@ -91,6 +91,7 @@ impl GetRuleGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_rule_group::GetRuleGroup::orchestrate(&runtime_plugins, input).await
     }
 

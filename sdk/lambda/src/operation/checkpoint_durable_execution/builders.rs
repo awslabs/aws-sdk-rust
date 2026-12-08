@@ -87,6 +87,7 @@ impl CheckpointDurableExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::checkpoint_durable_execution::CheckpointDurableExecution::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl GetInstrumentationConfigurationStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_instrumentation_configuration_status::GetInstrumentationConfigurationStatus::orchestrate(&runtime_plugins, input).await
     }
 

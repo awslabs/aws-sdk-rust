@@ -98,6 +98,7 @@ impl ExecuteGremlinExplainQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_gremlin_explain_query::ExecuteGremlinExplainQuery::orchestrate(&runtime_plugins, input).await
     }
 

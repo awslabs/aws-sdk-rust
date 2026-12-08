@@ -86,6 +86,7 @@ impl PublishAppVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_app_version::PublishAppVersion::orchestrate(&runtime_plugins, input).await
     }
 

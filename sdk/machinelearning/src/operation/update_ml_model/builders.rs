@@ -87,6 +87,7 @@ impl UpdateMLModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ml_model::UpdateMLModel::orchestrate(&runtime_plugins, input).await
     }
 

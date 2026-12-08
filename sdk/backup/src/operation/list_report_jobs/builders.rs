@@ -86,6 +86,7 @@ impl ListReportJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_report_jobs::ListReportJobs::orchestrate(&runtime_plugins, input).await
     }
 

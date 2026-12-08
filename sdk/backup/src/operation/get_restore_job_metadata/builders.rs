@@ -86,6 +86,7 @@ impl GetRestoreJobMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_restore_job_metadata::GetRestoreJobMetadata::orchestrate(&runtime_plugins, input).await
     }
 

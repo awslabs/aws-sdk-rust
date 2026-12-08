@@ -86,6 +86,7 @@ impl SendCisSessionTelemetryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_cis_session_telemetry::SendCisSessionTelemetry::orchestrate(&runtime_plugins, input).await
     }
 

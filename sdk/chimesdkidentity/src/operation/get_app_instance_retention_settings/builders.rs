@@ -86,6 +86,7 @@ impl GetAppInstanceRetentionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_app_instance_retention_settings::GetAppInstanceRetentionSettings::orchestrate(&runtime_plugins, input).await
     }
 

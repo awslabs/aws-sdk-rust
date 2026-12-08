@@ -32,7 +32,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::IamAuthent
         &self,
         ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer,
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
-        {
+        if let Some(val) = self.actor_policy_v2() {
+            ser.write_document_v2(&IAMAUTHENTICATIONMETHOD_MEMBER_ACTOR_POLICY, val)?;
+        } else {
             let val = &self.actor_policy;
             ser.write_document(&IAMAUTHENTICATIONMETHOD_MEMBER_ACTOR_POLICY, val)?;
         }
@@ -54,7 +56,7 @@ impl crate::types::builders::IamAuthenticationMethodBuilder {
         deserializer.read_struct(&IAMAUTHENTICATIONMETHOD_SCHEMA, &mut |member, deser| {
             match member.member_index() {
                 Some(0) => {
-                    self.actor_policy = Some(deser.read_document(member)?);
+                    self.actor_policy_v2 = Some(deser.read_document_v2(member)?);
                 }
                 _ => {}
             }

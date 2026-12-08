@@ -86,6 +86,7 @@ impl ListTelemetryFieldsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_telemetry_fields::ListTelemetryFields::orchestrate(&runtime_plugins, input).await
     }
 

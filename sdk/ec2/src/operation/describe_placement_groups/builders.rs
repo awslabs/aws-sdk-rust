@@ -89,6 +89,7 @@ impl DescribePlacementGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_placement_groups::DescribePlacementGroups::orchestrate(&runtime_plugins, input).await
     }
 

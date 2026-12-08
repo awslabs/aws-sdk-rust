@@ -86,6 +86,7 @@ impl CancelClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_cluster::CancelCluster::orchestrate(&runtime_plugins, input).await
     }
 

@@ -93,6 +93,7 @@ impl RemoveEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_endpoints::RemoveEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

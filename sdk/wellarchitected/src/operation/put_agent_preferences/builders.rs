@@ -86,6 +86,7 @@ impl PutAgentPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_agent_preferences::PutAgentPreferences::orchestrate(&runtime_plugins, input).await
     }
 

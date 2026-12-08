@@ -92,6 +92,7 @@ impl UntagLogGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::untag_log_group::UntagLogGroup::orchestrate(&runtime_plugins, input).await
     }
 

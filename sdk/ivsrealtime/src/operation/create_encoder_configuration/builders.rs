@@ -86,6 +86,7 @@ impl CreateEncoderConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_encoder_configuration::CreateEncoderConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

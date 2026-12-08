@@ -86,6 +86,7 @@ impl GetRegionOptStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_region_opt_status::GetRegionOptStatus::orchestrate(&runtime_plugins, input).await
     }
 

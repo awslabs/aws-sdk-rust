@@ -86,6 +86,7 @@ impl CancelConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_connection::CancelConnection::orchestrate(&runtime_plugins, input).await
     }
 

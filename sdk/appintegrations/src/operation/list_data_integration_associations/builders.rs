@@ -88,6 +88,7 @@ impl ListDataIntegrationAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_integration_associations::ListDataIntegrationAssociations::orchestrate(&runtime_plugins, input).await
     }
 

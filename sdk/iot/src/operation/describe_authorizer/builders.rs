@@ -87,6 +87,7 @@ impl DescribeAuthorizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_authorizer::DescribeAuthorizer::orchestrate(&runtime_plugins, input).await
     }
 

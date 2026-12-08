@@ -95,6 +95,7 @@ impl ListUsersInGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_users_in_group::ListUsersInGroup::orchestrate(&runtime_plugins, input).await
     }
 

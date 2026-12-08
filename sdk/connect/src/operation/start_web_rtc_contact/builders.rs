@@ -86,6 +86,7 @@ impl StartWebRTCContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_web_rtc_contact::StartWebRTCContact::orchestrate(&runtime_plugins, input).await
     }
 

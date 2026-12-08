@@ -88,6 +88,7 @@ impl ListDataCatalogsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_catalogs::ListDataCatalogs::orchestrate(&runtime_plugins, input).await
     }
 

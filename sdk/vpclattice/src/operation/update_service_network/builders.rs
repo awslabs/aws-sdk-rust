@@ -86,6 +86,7 @@ impl UpdateServiceNetworkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_network::UpdateServiceNetwork::orchestrate(&runtime_plugins, input).await
     }
 

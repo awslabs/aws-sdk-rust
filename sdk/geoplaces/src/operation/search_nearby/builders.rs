@@ -87,6 +87,7 @@ impl SearchNearbyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_nearby::SearchNearby::orchestrate(&runtime_plugins, input).await
     }
 

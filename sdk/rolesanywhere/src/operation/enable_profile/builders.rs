@@ -87,6 +87,7 @@ impl EnableProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_profile::EnableProfile::orchestrate(&runtime_plugins, input).await
     }
 

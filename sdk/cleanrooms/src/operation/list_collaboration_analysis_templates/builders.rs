@@ -86,6 +86,7 @@ impl ListCollaborationAnalysisTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_collaboration_analysis_templates::ListCollaborationAnalysisTemplates::orchestrate(&runtime_plugins, input).await
     }
 

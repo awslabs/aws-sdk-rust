@@ -86,6 +86,7 @@ impl UpdateQueryLoggingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_query_logging_configuration::UpdateQueryLoggingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

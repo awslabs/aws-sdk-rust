@@ -86,6 +86,7 @@ impl DescribeScheduledInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_scheduled_instances::DescribeScheduledInstances::orchestrate(&runtime_plugins, input).await
     }
 

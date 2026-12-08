@@ -117,6 +117,7 @@ impl RecognizeUtteranceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::recognize_utterance::RecognizeUtterance::orchestrate(&runtime_plugins, input).await
     }
 

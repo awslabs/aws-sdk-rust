@@ -86,6 +86,7 @@ impl UpdateWorkspaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspace::UpdateWorkspace::orchestrate(&runtime_plugins, input).await
     }
 

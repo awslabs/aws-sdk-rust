@@ -86,6 +86,7 @@ impl StopCisSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_cis_session::StopCisSession::orchestrate(&runtime_plugins, input).await
     }
 

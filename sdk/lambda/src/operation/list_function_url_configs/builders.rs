@@ -86,6 +86,7 @@ impl ListFunctionUrlConfigsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_function_url_configs::ListFunctionUrlConfigs::orchestrate(&runtime_plugins, input).await
     }
 

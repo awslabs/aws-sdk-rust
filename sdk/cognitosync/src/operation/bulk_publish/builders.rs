@@ -87,6 +87,7 @@ impl BulkPublishFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::bulk_publish::BulkPublish::orchestrate(&runtime_plugins, input).await
     }
 

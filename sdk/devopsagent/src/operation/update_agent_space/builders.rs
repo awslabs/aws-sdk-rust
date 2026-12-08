@@ -86,6 +86,7 @@ impl UpdateAgentSpaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_space::UpdateAgentSpace::orchestrate(&runtime_plugins, input).await
     }
 

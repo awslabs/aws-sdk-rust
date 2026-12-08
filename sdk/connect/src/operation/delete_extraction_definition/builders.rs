@@ -86,6 +86,7 @@ impl DeleteExtractionDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_extraction_definition::DeleteExtractionDefinition::orchestrate(&runtime_plugins, input).await
     }
 

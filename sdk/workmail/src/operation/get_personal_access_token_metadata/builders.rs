@@ -86,6 +86,7 @@ impl GetPersonalAccessTokenMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_personal_access_token_metadata::GetPersonalAccessTokenMetadata::orchestrate(&runtime_plugins, input).await
     }
 

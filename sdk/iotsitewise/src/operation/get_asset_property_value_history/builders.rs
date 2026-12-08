@@ -93,6 +93,7 @@ impl GetAssetPropertyValueHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_asset_property_value_history::GetAssetPropertyValueHistory::orchestrate(&runtime_plugins, input).await
     }
 

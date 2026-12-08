@@ -99,6 +99,7 @@ impl StopContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_contact::StopContact::orchestrate(&runtime_plugins, input).await
     }
 

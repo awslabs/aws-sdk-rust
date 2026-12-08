@@ -86,6 +86,7 @@ impl UpdateBrandFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_brand::UpdateBrand::orchestrate(&runtime_plugins, input).await
     }
 

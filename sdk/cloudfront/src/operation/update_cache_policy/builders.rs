@@ -97,6 +97,7 @@ impl UpdateCachePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cache_policy::UpdateCachePolicy::orchestrate(&runtime_plugins, input).await
     }
 

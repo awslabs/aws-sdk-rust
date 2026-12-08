@@ -112,6 +112,7 @@ impl StartLiveTailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         let mut output = crate::operation::start_live_tail::StartLiveTail::orchestrate(&runtime_plugins, input).await?;
 
         // Converts any error encountered beyond this point into an `SdkError` response error

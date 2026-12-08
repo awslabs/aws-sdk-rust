@@ -91,6 +91,7 @@ impl UpdateGatewaySoftwareNowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_gateway_software_now::UpdateGatewaySoftwareNow::orchestrate(&runtime_plugins, input).await
     }
 

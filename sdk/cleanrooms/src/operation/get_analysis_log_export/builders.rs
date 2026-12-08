@@ -87,6 +87,7 @@ impl GetAnalysisLogExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_analysis_log_export::GetAnalysisLogExport::orchestrate(&runtime_plugins, input).await
     }
 

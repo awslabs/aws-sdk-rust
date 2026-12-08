@@ -86,6 +86,7 @@ impl DeleteGatewayRouteFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_gateway_route::DeleteGatewayRoute::orchestrate(&runtime_plugins, input).await
     }
 

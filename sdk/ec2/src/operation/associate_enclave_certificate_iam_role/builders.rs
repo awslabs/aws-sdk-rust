@@ -88,6 +88,7 @@ impl AssociateEnclaveCertificateIamRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_enclave_certificate_iam_role::AssociateEnclaveCertificateIamRole::orchestrate(&runtime_plugins, input).await
     }
 

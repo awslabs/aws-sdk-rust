@@ -88,6 +88,7 @@ impl UpdateAnomalyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_anomaly::UpdateAnomaly::orchestrate(&runtime_plugins, input).await
     }
 

@@ -75,12 +75,14 @@ impl UpdateDeadLetterQueueRecordsVisibilityRequestEntryBuilder {
     {
         ::std::result::Result::Ok(
             crate::types::UpdateDeadLetterQueueRecordsVisibilityRequestEntry {
-                receipt_handle: self.receipt_handle
+                receipt_handle:
+                    self.receipt_handle
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("receipt_handle", "receipt_handle was not specified but it is required when building UpdateDeadLetterQueueRecordsVisibilityRequestEntry")
                     )?
                 ,
-                visibility_timeout_seconds: self.visibility_timeout_seconds
+                visibility_timeout_seconds:
+                    self.visibility_timeout_seconds
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("visibility_timeout_seconds", "visibility_timeout_seconds was not specified but it is required when building UpdateDeadLetterQueueRecordsVisibilityRequestEntry")
                     )?

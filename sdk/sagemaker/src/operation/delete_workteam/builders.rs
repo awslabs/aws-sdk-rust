@@ -86,6 +86,7 @@ impl DeleteWorkteamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workteam::DeleteWorkteam::orchestrate(&runtime_plugins, input).await
     }
 

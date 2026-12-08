@@ -86,6 +86,7 @@ impl DeleteTransitGatewayVpcAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_transit_gateway_vpc_attachment::DeleteTransitGatewayVpcAttachment::orchestrate(&runtime_plugins, input).await
     }
 

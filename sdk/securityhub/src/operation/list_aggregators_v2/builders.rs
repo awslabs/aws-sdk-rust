@@ -86,6 +86,7 @@ impl ListAggregatorsV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_aggregators_v2::ListAggregatorsV2::orchestrate(&runtime_plugins, input).await
     }
 

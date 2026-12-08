@@ -86,6 +86,7 @@ impl PublishDraftFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_draft::PublishDraft::orchestrate(&runtime_plugins, input).await
     }
 

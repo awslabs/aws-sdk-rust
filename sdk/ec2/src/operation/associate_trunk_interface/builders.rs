@@ -87,6 +87,7 @@ impl AssociateTrunkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_trunk_interface::AssociateTrunkInterface::orchestrate(&runtime_plugins, input).await
     }
 

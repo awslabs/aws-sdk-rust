@@ -86,6 +86,7 @@ impl DeleteClientVpnRouteFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_client_vpn_route::DeleteClientVpnRoute::orchestrate(&runtime_plugins, input).await
     }
 

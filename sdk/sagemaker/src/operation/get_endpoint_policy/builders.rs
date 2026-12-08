@@ -86,6 +86,7 @@ impl GetEndpointPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_endpoint_policy::GetEndpointPolicy::orchestrate(&runtime_plugins, input).await
     }
 

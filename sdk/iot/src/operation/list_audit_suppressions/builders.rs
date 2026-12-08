@@ -87,6 +87,7 @@ impl ListAuditSuppressionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_audit_suppressions::ListAuditSuppressions::orchestrate(&runtime_plugins, input).await
     }
 

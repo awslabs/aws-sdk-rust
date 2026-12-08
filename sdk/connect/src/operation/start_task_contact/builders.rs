@@ -109,6 +109,7 @@ impl StartTaskContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_task_contact::StartTaskContact::orchestrate(&runtime_plugins, input).await
     }
 

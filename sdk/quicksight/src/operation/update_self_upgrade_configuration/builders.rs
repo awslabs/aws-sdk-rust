@@ -86,6 +86,7 @@ impl UpdateSelfUpgradeConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_self_upgrade_configuration::UpdateSelfUpgradeConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

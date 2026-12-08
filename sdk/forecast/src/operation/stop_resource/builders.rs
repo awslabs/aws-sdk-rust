@@ -104,6 +104,7 @@ impl StopResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_resource::StopResource::orchestrate(&runtime_plugins, input).await
     }
 

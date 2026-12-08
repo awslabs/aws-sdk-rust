@@ -92,6 +92,7 @@ impl GetContentModerationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_content_moderation::GetContentModeration::orchestrate(&runtime_plugins, input).await
     }
 

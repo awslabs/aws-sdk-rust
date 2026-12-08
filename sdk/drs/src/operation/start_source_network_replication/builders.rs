@@ -86,6 +86,7 @@ impl StartSourceNetworkReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_source_network_replication::StartSourceNetworkReplication::orchestrate(&runtime_plugins, input).await
     }
 

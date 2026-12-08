@@ -86,6 +86,7 @@ impl GetOnDemandScanStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_on_demand_scan_status::GetOnDemandScanStatus::orchestrate(&runtime_plugins, input).await
     }
 

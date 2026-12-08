@@ -86,6 +86,7 @@ impl StartNotebookExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_notebook_export::StartNotebookExport::orchestrate(&runtime_plugins, input).await
     }
 

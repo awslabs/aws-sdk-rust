@@ -106,6 +106,7 @@ impl CreateAndAttachS3AccessPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_and_attach_s3_access_point::CreateAndAttachS3AccessPoint::orchestrate(&runtime_plugins, input).await
     }
 

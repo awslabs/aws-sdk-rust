@@ -86,6 +86,7 @@ impl DeleteServiceFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_service_function::DeleteServiceFunction::orchestrate(&runtime_plugins, input).await
     }
 

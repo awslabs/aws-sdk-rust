@@ -86,6 +86,7 @@ impl GetDocumentationVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_documentation_versions::GetDocumentationVersions::orchestrate(&runtime_plugins, input).await
     }
 

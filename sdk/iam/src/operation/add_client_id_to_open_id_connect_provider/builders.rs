@@ -88,6 +88,7 @@ impl AddClientIDToOpenIDConnectProviderFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::add_client_id_to_open_id_connect_provider::AddClientIDToOpenIDConnectProvider::orchestrate(&runtime_plugins, input).await
     }
 

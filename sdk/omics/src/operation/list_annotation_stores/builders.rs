@@ -89,6 +89,7 @@ impl ListAnnotationStoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_annotation_stores::ListAnnotationStores::orchestrate(&runtime_plugins, input).await
     }
 

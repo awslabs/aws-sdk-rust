@@ -86,6 +86,7 @@ impl GetBlueprintOptimizationStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_blueprint_optimization_status::GetBlueprintOptimizationStatus::orchestrate(&runtime_plugins, input).await
     }
 

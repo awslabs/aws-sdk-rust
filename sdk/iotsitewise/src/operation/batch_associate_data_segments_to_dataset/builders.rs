@@ -87,6 +87,7 @@ impl BatchAssociateDataSegmentsToDatasetFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_associate_data_segments_to_dataset::BatchAssociateDataSegmentsToDataset::orchestrate(&runtime_plugins, input).await
     }
 

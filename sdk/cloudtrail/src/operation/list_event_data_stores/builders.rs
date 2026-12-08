@@ -89,6 +89,7 @@ impl ListEventDataStoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_event_data_stores::ListEventDataStores::orchestrate(&runtime_plugins, input).await
     }
 

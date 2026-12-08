@@ -88,6 +88,7 @@ impl ListCachePoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cache_policies::ListCachePolicies::orchestrate(&runtime_plugins, input).await
     }
 

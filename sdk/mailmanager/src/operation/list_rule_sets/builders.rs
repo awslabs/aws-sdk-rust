@@ -86,6 +86,7 @@ impl ListRuleSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_rule_sets::ListRuleSets::orchestrate(&runtime_plugins, input).await
     }
 

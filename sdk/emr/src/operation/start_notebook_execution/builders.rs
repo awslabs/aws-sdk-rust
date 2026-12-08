@@ -86,6 +86,7 @@ impl StartNotebookExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_notebook_execution::StartNotebookExecution::orchestrate(&runtime_plugins, input).await
     }
 

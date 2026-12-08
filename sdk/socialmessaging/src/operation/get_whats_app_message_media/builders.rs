@@ -86,6 +86,7 @@ impl GetWhatsAppMessageMediaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_whats_app_message_media::GetWhatsAppMessageMedia::orchestrate(&runtime_plugins, input).await
     }
 

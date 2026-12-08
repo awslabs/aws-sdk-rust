@@ -80,6 +80,7 @@ impl SendBonusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_bonus::SendBonus::orchestrate(&runtime_plugins, input).await
     }
 

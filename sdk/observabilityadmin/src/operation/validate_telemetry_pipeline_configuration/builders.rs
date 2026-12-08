@@ -89,6 +89,7 @@ impl ValidateTelemetryPipelineConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::validate_telemetry_pipeline_configuration::ValidateTelemetryPipelineConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

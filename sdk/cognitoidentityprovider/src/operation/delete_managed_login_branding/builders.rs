@@ -95,6 +95,7 @@ impl DeleteManagedLoginBrandingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_managed_login_branding::DeleteManagedLoginBranding::orchestrate(&runtime_plugins, input).await
     }
 

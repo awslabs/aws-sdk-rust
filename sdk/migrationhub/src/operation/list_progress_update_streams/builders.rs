@@ -86,6 +86,7 @@ impl ListProgressUpdateStreamsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_progress_update_streams::ListProgressUpdateStreams::orchestrate(&runtime_plugins, input).await
     }
 

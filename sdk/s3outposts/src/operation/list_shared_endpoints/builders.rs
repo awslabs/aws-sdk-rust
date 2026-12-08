@@ -93,6 +93,7 @@ impl ListSharedEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_shared_endpoints::ListSharedEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl PutConfigurationAggregatorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_configuration_aggregator::PutConfigurationAggregator::orchestrate(&runtime_plugins, input).await
     }
 

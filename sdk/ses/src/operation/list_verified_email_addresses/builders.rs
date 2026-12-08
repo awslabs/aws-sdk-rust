@@ -86,6 +86,7 @@ impl ListVerifiedEmailAddressesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_verified_email_addresses::ListVerifiedEmailAddresses::orchestrate(&runtime_plugins, input).await
     }
 

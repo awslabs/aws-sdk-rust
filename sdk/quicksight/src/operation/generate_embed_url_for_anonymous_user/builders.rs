@@ -97,6 +97,7 @@ impl GenerateEmbedUrlForAnonymousUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_embed_url_for_anonymous_user::GenerateEmbedUrlForAnonymousUser::orchestrate(&runtime_plugins, input).await
     }
 

@@ -106,12 +106,14 @@ impl BatchDisassociateApprovalRuleTemplateFromRepositoriesOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::batch_disassociate_approval_rule_template_from_repositories::BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput {
-                disassociated_repository_names: self.disassociated_repository_names
+                disassociated_repository_names:
+                    self.disassociated_repository_names
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("disassociated_repository_names", "disassociated_repository_names was not specified but it is required when building BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput")
                     )?
                 ,
-                errors: self.errors
+                errors:
+                    self.errors
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("errors", "errors was not specified but it is required when building BatchDisassociateApprovalRuleTemplateFromRepositoriesOutput")
                     )?

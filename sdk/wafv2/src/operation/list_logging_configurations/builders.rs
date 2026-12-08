@@ -86,6 +86,7 @@ impl ListLoggingConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_logging_configurations::ListLoggingConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

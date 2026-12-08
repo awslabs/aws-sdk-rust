@@ -89,6 +89,7 @@ impl CreateChatTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_chat_token::CreateChatToken::orchestrate(&runtime_plugins, input).await
     }
 

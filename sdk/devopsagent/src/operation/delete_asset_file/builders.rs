@@ -86,6 +86,7 @@ impl DeleteAssetFileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_asset_file::DeleteAssetFile::orchestrate(&runtime_plugins, input).await
     }
 

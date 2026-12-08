@@ -86,6 +86,7 @@ impl AssociateTrialComponentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_trial_component::AssociateTrialComponent::orchestrate(&runtime_plugins, input).await
     }
 

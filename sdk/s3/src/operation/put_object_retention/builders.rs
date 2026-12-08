@@ -92,6 +92,7 @@ impl PutObjectRetentionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_object_retention::PutObjectRetention::orchestrate(&runtime_plugins, input).await
     }
 

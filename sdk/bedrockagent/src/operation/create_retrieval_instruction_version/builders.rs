@@ -87,6 +87,7 @@ impl CreateRetrievalInstructionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_retrieval_instruction_version::CreateRetrievalInstructionVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl PutWorkloadIdentityTemplateAttestationPolicyFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::put_workload_identity_template_attestation_policy::PutWorkloadIdentityTemplateAttestationPolicy::orchestrate(
             &runtime_plugins,
             input,

@@ -86,6 +86,7 @@ impl PauseCampaignFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::pause_campaign::PauseCampaign::orchestrate(&runtime_plugins, input).await
     }
 

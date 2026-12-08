@@ -86,6 +86,7 @@ impl UpdateMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_membership::UpdateMembership::orchestrate(&runtime_plugins, input).await
     }
 

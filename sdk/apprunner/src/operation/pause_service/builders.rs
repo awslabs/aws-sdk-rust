@@ -87,6 +87,7 @@ impl PauseServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::pause_service::PauseService::orchestrate(&runtime_plugins, input).await
     }
 

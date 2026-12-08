@@ -108,6 +108,7 @@ impl AssociateDatasetKmsKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_dataset_kms_key::AssociateDatasetKmsKey::orchestrate(&runtime_plugins, input).await
     }
 

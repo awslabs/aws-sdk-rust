@@ -90,6 +90,7 @@ impl ModifyInstanceEventWindowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_instance_event_window::ModifyInstanceEventWindow::orchestrate(&runtime_plugins, input).await
     }
 

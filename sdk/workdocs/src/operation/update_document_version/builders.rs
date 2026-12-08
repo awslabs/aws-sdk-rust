@@ -87,6 +87,7 @@ impl UpdateDocumentVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_document_version::UpdateDocumentVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchDeleteDelegationByAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_delegation_by_assessment::BatchDeleteDelegationByAssessment::orchestrate(&runtime_plugins, input).await
     }
 

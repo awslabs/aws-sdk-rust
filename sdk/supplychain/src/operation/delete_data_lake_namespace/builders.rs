@@ -86,6 +86,7 @@ impl DeleteDataLakeNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_lake_namespace::DeleteDataLakeNamespace::orchestrate(&runtime_plugins, input).await
     }
 

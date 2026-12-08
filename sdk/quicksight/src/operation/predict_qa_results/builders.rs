@@ -88,6 +88,7 @@ impl PredictQAResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::predict_qa_results::PredictQAResults::orchestrate(&runtime_plugins, input).await
     }
 

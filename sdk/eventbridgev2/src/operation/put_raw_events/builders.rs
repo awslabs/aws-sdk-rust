@@ -88,6 +88,7 @@ impl PutRawEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_raw_events::PutRawEvents::orchestrate(&runtime_plugins, input).await
     }
 

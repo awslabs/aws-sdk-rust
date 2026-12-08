@@ -89,6 +89,7 @@ impl RotatePaymentConnectorCredentialsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rotate_payment_connector_credentials::RotatePaymentConnectorCredentials::orchestrate(&runtime_plugins, input).await
     }
 

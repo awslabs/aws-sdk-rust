@@ -86,6 +86,7 @@ impl DeleteProtocolsListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_protocols_list::DeleteProtocolsList::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetConnectPeerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_connect_peer::GetConnectPeer::orchestrate(&runtime_plugins, input).await
     }
 

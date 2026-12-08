@@ -87,6 +87,7 @@ impl StartTelemetryPipelineRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_telemetry_pipeline_refresh::StartTelemetryPipelineRefresh::orchestrate(&runtime_plugins, input).await
     }
 

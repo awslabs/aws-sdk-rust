@@ -86,6 +86,7 @@ impl ModifyDBSubnetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_db_subnet_group::ModifyDBSubnetGroup::orchestrate(&runtime_plugins, input).await
     }
 

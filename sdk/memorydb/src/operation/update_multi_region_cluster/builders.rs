@@ -86,6 +86,7 @@ impl UpdateMultiRegionClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_multi_region_cluster::UpdateMultiRegionCluster::orchestrate(&runtime_plugins, input).await
     }
 

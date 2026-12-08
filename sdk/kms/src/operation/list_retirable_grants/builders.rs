@@ -105,6 +105,7 @@ impl ListRetirableGrantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_retirable_grants::ListRetirableGrants::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl EnableDomainAutoRenewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_domain_auto_renew::EnableDomainAutoRenew::orchestrate(&runtime_plugins, input).await
     }
 

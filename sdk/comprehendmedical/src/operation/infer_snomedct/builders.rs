@@ -86,6 +86,7 @@ impl InferSNOMEDCTFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::infer_snomedct::InferSNOMEDCT::orchestrate(&runtime_plugins, input).await
     }
 

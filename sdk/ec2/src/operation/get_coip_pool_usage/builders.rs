@@ -86,6 +86,7 @@ impl GetCoipPoolUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_coip_pool_usage::GetCoipPoolUsage::orchestrate(&runtime_plugins, input).await
     }
 

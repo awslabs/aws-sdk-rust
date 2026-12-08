@@ -87,6 +87,7 @@ impl DeleteTopicRuleDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_topic_rule_destination::DeleteTopicRuleDestination::orchestrate(&runtime_plugins, input).await
     }
 

@@ -106,6 +106,7 @@ impl GetObjectAclFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_object_acl::GetObjectAcl::orchestrate(&runtime_plugins, input).await
     }
 

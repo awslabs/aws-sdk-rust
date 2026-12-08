@@ -86,6 +86,7 @@ impl StartUpdateSignalMapFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_update_signal_map::StartUpdateSignalMap::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListWhatIfAnalysesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_what_if_analyses::ListWhatIfAnalyses::orchestrate(&runtime_plugins, input).await
     }
 

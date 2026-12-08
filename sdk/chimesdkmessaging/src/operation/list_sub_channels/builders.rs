@@ -86,6 +86,7 @@ impl ListSubChannelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sub_channels::ListSubChannels::orchestrate(&runtime_plugins, input).await
     }
 

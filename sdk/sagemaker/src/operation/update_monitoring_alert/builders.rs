@@ -86,6 +86,7 @@ impl UpdateMonitoringAlertFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_monitoring_alert::UpdateMonitoringAlert::orchestrate(&runtime_plugins, input).await
     }
 

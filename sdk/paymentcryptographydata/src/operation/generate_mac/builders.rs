@@ -95,6 +95,7 @@ impl GenerateMacFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_mac::GenerateMac::orchestrate(&runtime_plugins, input).await
     }
 

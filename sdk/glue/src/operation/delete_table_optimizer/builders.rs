@@ -86,6 +86,7 @@ impl DeleteTableOptimizerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_table_optimizer::DeleteTableOptimizer::orchestrate(&runtime_plugins, input).await
     }
 

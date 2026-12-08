@@ -88,6 +88,7 @@ impl GetConsoleScreenshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_console_screenshot::GetConsoleScreenshot::orchestrate(&runtime_plugins, input).await
     }
 

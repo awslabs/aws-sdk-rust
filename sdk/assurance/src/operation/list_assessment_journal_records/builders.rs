@@ -86,6 +86,7 @@ impl ListAssessmentJournalRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_assessment_journal_records::ListAssessmentJournalRecords::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl UpdateKeyGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_key_group::UpdateKeyGroup::orchestrate(&runtime_plugins, input).await
     }
 

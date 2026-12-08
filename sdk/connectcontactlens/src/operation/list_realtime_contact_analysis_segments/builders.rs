@@ -89,6 +89,7 @@ impl ListRealtimeContactAnalysisSegmentsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_realtime_contact_analysis_segments::ListRealtimeContactAnalysisSegments::orchestrate(&runtime_plugins, input).await
     }
 

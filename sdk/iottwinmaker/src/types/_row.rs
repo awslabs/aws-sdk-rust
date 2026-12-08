@@ -2,10 +2,11 @@
 
 /// <p>Represents a single row in the query results.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct Row {
     /// <p>The data in a row of query results.</p>
     pub row_data: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>>,
+    row_data_v2: crate::document_v2_slot::DocumentV2Slot<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
 }
 impl Row {
     /// <p>The data in a row of query results.</p>
@@ -13,6 +14,29 @@ impl Row {
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.row_data.is_none()`.
     pub fn row_data(&self) -> &[::aws_smithy_types::Document] {
         self.row_data.as_deref().unwrap_or_default()
+    }
+}
+impl ::std::fmt::Debug for Row {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("Row");
+        formatter.field("row_data", &self.row_data);
+        formatter.finish()
+    }
+}
+impl Row {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `row_data`, unless `row_data` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `row_data` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `row_data` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `row_data`.
+    pub fn row_data_v2(&self) -> ::std::option::Option<&[::aws_smithy_types::DocumentV2]> {
+        crate::document_v2_slot::current_companion(self.row_data_v2.0.as_ref(), self.row_data.as_ref()).map(::std::ops::Deref::deref)
     }
 }
 impl Row {
@@ -23,10 +47,11 @@ impl Row {
 }
 
 /// A builder for [`Row`](crate::types::Row).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct RowBuilder {
     pub(crate) row_data: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>>,
+    pub(crate) row_data_v2: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
 }
 impl RowBuilder {
     /// Appends an item to `row_data`.
@@ -49,8 +74,44 @@ impl RowBuilder {
     pub fn get_row_data(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>> {
         &self.row_data
     }
+    /// Appends an item to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `row_data`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_row_data_v2`](Self::set_row_data_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `row_data` or [`set_row_data`](Self::set_row_data).
+    /// When it is set, the built value's `row_data` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn row_data_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut v = self.row_data_v2.unwrap_or_default();
+        v.push(input);
+        self.row_data_v2 = ::std::option::Option::Some(v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `row_data`.
+    ///
+    /// Clearing it with `None` lets a value set with `row_data` or [`set_row_data`](Self::set_row_data) take effect again.
+    pub fn set_row_data_v2(mut self, input: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>) -> Self {
+        self.row_data_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `row_data`, if one was set.
+    pub fn get_row_data_v2(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>> {
+        &self.row_data_v2
+    }
     /// Consumes the builder and constructs a [`Row`](crate::types::Row).
     pub fn build(self) -> crate::types::Row {
-        crate::types::Row { row_data: self.row_data }
+        crate::types::Row {
+            row_data: crate::document_v2_slot::public_value(self.row_data_v2.as_ref(), self.row_data),
+            row_data_v2: crate::document_v2_slot::DocumentV2Slot(self.row_data_v2),
+        }
+    }
+}
+impl ::std::fmt::Debug for RowBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("RowBuilder");
+        formatter.field("row_data", &self.row_data);
+        formatter.finish()
     }
 }

@@ -83,6 +83,7 @@ impl GetDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_device::GetDevice::orchestrate(&runtime_plugins, input).await
     }
 

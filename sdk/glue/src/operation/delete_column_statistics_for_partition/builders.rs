@@ -87,6 +87,7 @@ impl DeleteColumnStatisticsForPartitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_column_statistics_for_partition::DeleteColumnStatisticsForPartition::orchestrate(&runtime_plugins, input).await
     }
 

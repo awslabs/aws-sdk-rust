@@ -762,6 +762,67 @@ impl From<crate::operation::get_policy::GetPolicyError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_resilience_score::GetResilienceScoreError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_resilience_score::GetResilienceScoreError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_resilience_score::GetResilienceScoreError> for Error {
+    fn from(err: crate::operation::get_resilience_score::GetResilienceScoreError) -> Self {
+        match err {
+            crate::operation::get_resilience_score::GetResilienceScoreError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_resilience_score::GetResilienceScoreError::InternalServerException(inner) => Error::InternalServerException(inner),
+            crate::operation::get_resilience_score::GetResilienceScoreError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_resilience_score::GetResilienceScoreError::ThrottlingException(inner) => Error::ThrottlingException(inner),
+            crate::operation::get_resilience_score::GetResilienceScoreError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_resilience_score::GetResilienceScoreError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_scoring_configuration::GetScoringConfigurationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_scoring_configuration::GetScoringConfigurationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_scoring_configuration::GetScoringConfigurationError> for Error {
+    fn from(err: crate::operation::get_scoring_configuration::GetScoringConfigurationError) -> Self {
+        match err {
+            crate::operation::get_scoring_configuration::GetScoringConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_scoring_configuration::GetScoringConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_scoring_configuration::GetScoringConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::get_scoring_configuration::GetScoringConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_service::GetServiceError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1340,6 +1401,40 @@ impl From<crate::operation::list_services::ListServicesError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_service_score_events::ListServiceScoreEventsError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_service_score_events::ListServiceScoreEventsError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_service_score_events::ListServiceScoreEventsError> for Error {
+    fn from(err: crate::operation::list_service_score_events::ListServiceScoreEventsError) -> Self {
+        match err {
+            crate::operation::list_service_score_events::ListServiceScoreEventsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_service_score_events::ListServiceScoreEventsError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::list_service_score_events::ListServiceScoreEventsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_service_score_events::ListServiceScoreEventsError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::list_service_score_events::ListServiceScoreEventsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::list_service_topology_edges::ListServiceTopologyEdgesError, R>>
     for Error
 where
@@ -1700,6 +1795,39 @@ impl From<crate::operation::list_user_journeys::ListUserJourneysError> for Error
             crate::operation::list_user_journeys::ListUserJourneysError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::list_user_journeys::ListUserJourneysError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::list_user_journeys::ListUserJourneysError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_scoring_configuration::PutScoringConfigurationError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_scoring_configuration::PutScoringConfigurationError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_scoring_configuration::PutScoringConfigurationError> for Error {
+    fn from(err: crate::operation::put_scoring_configuration::PutScoringConfigurationError) -> Self {
+        match err {
+            crate::operation::put_scoring_configuration::PutScoringConfigurationError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::put_scoring_configuration::PutScoringConfigurationError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::put_scoring_configuration::PutScoringConfigurationError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::put_scoring_configuration::PutScoringConfigurationError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

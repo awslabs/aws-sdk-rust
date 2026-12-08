@@ -86,6 +86,7 @@ impl BatchUpdateDataTableValueFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_data_table_value::BatchUpdateDataTableValue::orchestrate(&runtime_plugins, input).await
     }
 

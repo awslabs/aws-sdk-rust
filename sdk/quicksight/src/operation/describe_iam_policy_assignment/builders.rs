@@ -86,6 +86,7 @@ impl DescribeIAMPolicyAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_iam_policy_assignment::DescribeIAMPolicyAssignment::orchestrate(&runtime_plugins, input).await
     }
 

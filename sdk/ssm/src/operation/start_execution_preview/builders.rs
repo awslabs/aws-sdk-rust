@@ -86,6 +86,7 @@ impl StartExecutionPreviewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_execution_preview::StartExecutionPreview::orchestrate(&runtime_plugins, input).await
     }
 

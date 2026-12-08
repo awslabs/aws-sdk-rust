@@ -89,6 +89,7 @@ impl UpdateAnnotationStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_annotation_store::UpdateAnnotationStore::orchestrate(&runtime_plugins, input).await
     }
 

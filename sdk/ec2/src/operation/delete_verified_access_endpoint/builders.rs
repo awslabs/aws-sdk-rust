@@ -86,6 +86,7 @@ impl DeleteVerifiedAccessEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_verified_access_endpoint::DeleteVerifiedAccessEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

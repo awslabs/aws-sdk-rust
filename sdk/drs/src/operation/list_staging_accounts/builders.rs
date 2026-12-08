@@ -86,6 +86,7 @@ impl ListStagingAccountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_staging_accounts::ListStagingAccounts::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl RebootDBShardGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_db_shard_group::RebootDBShardGroup::orchestrate(&runtime_plugins, input).await
     }
 

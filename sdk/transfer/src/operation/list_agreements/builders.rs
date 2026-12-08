@@ -86,6 +86,7 @@ impl ListAgreementsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agreements::ListAgreements::orchestrate(&runtime_plugins, input).await
     }
 

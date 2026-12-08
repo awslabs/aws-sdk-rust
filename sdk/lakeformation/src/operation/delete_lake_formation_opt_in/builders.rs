@@ -86,6 +86,7 @@ impl DeleteLakeFormationOptInFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_lake_formation_opt_in::DeleteLakeFormationOptIn::orchestrate(&runtime_plugins, input).await
     }
 

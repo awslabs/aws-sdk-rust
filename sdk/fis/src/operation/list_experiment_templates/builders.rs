@@ -86,6 +86,7 @@ impl ListExperimentTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_experiment_templates::ListExperimentTemplates::orchestrate(&runtime_plugins, input).await
     }
 

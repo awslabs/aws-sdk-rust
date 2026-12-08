@@ -87,6 +87,7 @@ impl ConnectDirectoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::connect_directory::ConnectDirectory::orchestrate(&runtime_plugins, input).await
     }
 

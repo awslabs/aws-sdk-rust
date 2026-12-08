@@ -86,6 +86,7 @@ impl StopCodeReviewJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_code_review_job::StopCodeReviewJob::orchestrate(&runtime_plugins, input).await
     }
 

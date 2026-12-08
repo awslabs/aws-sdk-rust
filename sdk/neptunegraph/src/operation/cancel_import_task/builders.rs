@@ -86,6 +86,7 @@ impl CancelImportTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_import_task::CancelImportTask::orchestrate(&runtime_plugins, input).await
     }
 

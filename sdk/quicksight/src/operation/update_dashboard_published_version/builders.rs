@@ -86,6 +86,7 @@ impl UpdateDashboardPublishedVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_dashboard_published_version::UpdateDashboardPublishedVersion::orchestrate(&runtime_plugins, input).await
     }
 

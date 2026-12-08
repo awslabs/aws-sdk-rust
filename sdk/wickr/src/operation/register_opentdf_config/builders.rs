@@ -86,6 +86,7 @@ impl RegisterOpentdfConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_opentdf_config::RegisterOpentdfConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteNotificationConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_notification_configuration::DeleteNotificationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

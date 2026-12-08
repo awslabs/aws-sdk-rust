@@ -89,6 +89,7 @@ impl DeleteLaunchTemplateVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_launch_template_versions::DeleteLaunchTemplateVersions::orchestrate(&runtime_plugins, input).await
     }
 

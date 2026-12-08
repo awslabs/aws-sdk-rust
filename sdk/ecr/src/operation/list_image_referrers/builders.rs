@@ -88,6 +88,7 @@ impl ListImageReferrersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_image_referrers::ListImageReferrers::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateCurationPolicyVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_curation_policy_version::CreateCurationPolicyVersion::orchestrate(&runtime_plugins, input).await
     }
 

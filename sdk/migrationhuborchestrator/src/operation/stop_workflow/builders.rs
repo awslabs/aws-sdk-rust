@@ -86,6 +86,7 @@ impl StopWorkflowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_workflow::StopWorkflow::orchestrate(&runtime_plugins, input).await
     }
 

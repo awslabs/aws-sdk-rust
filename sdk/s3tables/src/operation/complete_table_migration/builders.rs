@@ -97,6 +97,7 @@ impl CompleteTableMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_table_migration::CompleteTableMigration::orchestrate(&runtime_plugins, input).await
     }
 

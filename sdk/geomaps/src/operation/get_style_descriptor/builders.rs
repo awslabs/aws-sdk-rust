@@ -87,6 +87,7 @@ impl GetStyleDescriptorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_style_descriptor::GetStyleDescriptor::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl SelectResourceConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::select_resource_config::SelectResourceConfig::orchestrate(&runtime_plugins, input).await
     }
 

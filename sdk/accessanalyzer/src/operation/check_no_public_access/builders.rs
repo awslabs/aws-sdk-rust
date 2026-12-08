@@ -86,6 +86,7 @@ impl CheckNoPublicAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::check_no_public_access::CheckNoPublicAccess::orchestrate(&runtime_plugins, input).await
     }
 

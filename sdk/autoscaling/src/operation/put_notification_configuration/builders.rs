@@ -89,6 +89,7 @@ impl PutNotificationConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_notification_configuration::PutNotificationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

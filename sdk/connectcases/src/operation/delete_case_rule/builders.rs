@@ -86,6 +86,7 @@ impl DeleteCaseRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_case_rule::DeleteCaseRule::orchestrate(&runtime_plugins, input).await
     }
 

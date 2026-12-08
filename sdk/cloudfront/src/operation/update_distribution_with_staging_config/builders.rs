@@ -95,6 +95,7 @@ impl UpdateDistributionWithStagingConfigFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_distribution_with_staging_config::UpdateDistributionWithStagingConfig::orchestrate(&runtime_plugins, input).await
     }
 

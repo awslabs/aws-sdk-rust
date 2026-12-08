@@ -86,6 +86,7 @@ impl ListExperimentResolvedTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_experiment_resolved_targets::ListExperimentResolvedTargets::orchestrate(&runtime_plugins, input).await
     }
 

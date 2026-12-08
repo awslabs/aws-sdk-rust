@@ -86,6 +86,7 @@ impl ListSuppressedDestinationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_suppressed_destinations::ListSuppressedDestinations::orchestrate(&runtime_plugins, input).await
     }
 

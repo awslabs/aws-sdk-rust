@@ -87,6 +87,7 @@ impl GetStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_statistics::GetStatistics::orchestrate(&runtime_plugins, input).await
     }
 

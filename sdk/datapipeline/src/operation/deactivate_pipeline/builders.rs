@@ -87,6 +87,7 @@ impl DeactivatePipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deactivate_pipeline::DeactivatePipeline::orchestrate(&runtime_plugins, input).await
     }
 

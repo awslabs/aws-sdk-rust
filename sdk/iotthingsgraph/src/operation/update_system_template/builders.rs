@@ -87,6 +87,7 @@ impl UpdateSystemTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_system_template::UpdateSystemTemplate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -108,6 +108,7 @@ impl BatchUpdateFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_findings::BatchUpdateFindings::orchestrate(&runtime_plugins, input).await
     }
 

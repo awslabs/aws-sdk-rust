@@ -86,6 +86,7 @@ impl CreateDataQualityJobDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_data_quality_job_definition::CreateDataQualityJobDefinition::orchestrate(&runtime_plugins, input).await
     }
 

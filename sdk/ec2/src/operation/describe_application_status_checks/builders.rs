@@ -92,6 +92,7 @@ impl DescribeApplicationStatusChecksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_application_status_checks::DescribeApplicationStatusChecks::orchestrate(&runtime_plugins, input).await
     }
 

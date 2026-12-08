@@ -88,6 +88,7 @@ impl CancelAgreementPaymentRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_agreement_payment_request::CancelAgreementPaymentRequest::orchestrate(&runtime_plugins, input).await
     }
 

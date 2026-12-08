@@ -86,6 +86,7 @@ impl CreateAnalysisTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_analysis_template::CreateAnalysisTemplate::orchestrate(&runtime_plugins, input).await
     }
 

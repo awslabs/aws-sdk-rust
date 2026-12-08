@@ -93,6 +93,7 @@ impl PutMetricFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_metric_filter::PutMetricFilter::orchestrate(&runtime_plugins, input).await
     }
 

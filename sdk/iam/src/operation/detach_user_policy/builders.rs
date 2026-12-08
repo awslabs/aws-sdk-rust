@@ -87,6 +87,7 @@ impl DetachUserPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_user_policy::DetachUserPolicy::orchestrate(&runtime_plugins, input).await
     }
 

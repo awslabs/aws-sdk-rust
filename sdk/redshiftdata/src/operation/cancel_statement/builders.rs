@@ -87,6 +87,7 @@ impl CancelStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_statement::CancelStatement::orchestrate(&runtime_plugins, input).await
     }
 

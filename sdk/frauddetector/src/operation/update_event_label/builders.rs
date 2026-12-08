@@ -86,6 +86,7 @@ impl UpdateEventLabelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_event_label::UpdateEventLabel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListSbomValidationResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sbom_validation_results::ListSbomValidationResults::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListContextStoreAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_context_store_associations::ListContextStoreAssociations::orchestrate(&runtime_plugins, input).await
     }
 

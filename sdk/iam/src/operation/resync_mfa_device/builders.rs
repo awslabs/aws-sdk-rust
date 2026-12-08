@@ -87,6 +87,7 @@ impl ResyncMFADeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resync_mfa_device::ResyncMFADevice::orchestrate(&runtime_plugins, input).await
     }
 

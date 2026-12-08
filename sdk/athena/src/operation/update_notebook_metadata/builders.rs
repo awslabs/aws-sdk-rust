@@ -86,6 +86,7 @@ impl UpdateNotebookMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_notebook_metadata::UpdateNotebookMetadata::orchestrate(&runtime_plugins, input).await
     }
 

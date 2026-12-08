@@ -86,6 +86,7 @@ impl UpdateResourceShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_share::UpdateResourceShare::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetAnnotationStoreVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_annotation_store_version::GetAnnotationStoreVersion::orchestrate(&runtime_plugins, input).await
     }
 

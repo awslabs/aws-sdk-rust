@@ -89,6 +89,7 @@ impl UpdateSAMLProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_saml_provider::UpdateSAMLProvider::orchestrate(&runtime_plugins, input).await
     }
 

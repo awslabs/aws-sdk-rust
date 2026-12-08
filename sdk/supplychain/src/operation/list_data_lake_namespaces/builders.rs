@@ -86,6 +86,7 @@ impl ListDataLakeNamespacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_lake_namespaces::ListDataLakeNamespaces::orchestrate(&runtime_plugins, input).await
     }
 

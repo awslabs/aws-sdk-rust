@@ -86,6 +86,7 @@ impl DeleteMultiplexProgramFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_multiplex_program::DeleteMultiplexProgram::orchestrate(&runtime_plugins, input).await
     }
 

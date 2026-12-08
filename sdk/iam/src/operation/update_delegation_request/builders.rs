@@ -87,6 +87,7 @@ impl UpdateDelegationRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_delegation_request::UpdateDelegationRequest::orchestrate(&runtime_plugins, input).await
     }
 

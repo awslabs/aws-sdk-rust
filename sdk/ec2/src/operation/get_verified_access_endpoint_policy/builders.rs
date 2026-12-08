@@ -86,6 +86,7 @@ impl GetVerifiedAccessEndpointPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_verified_access_endpoint_policy::GetVerifiedAccessEndpointPolicy::orchestrate(&runtime_plugins, input).await
     }
 

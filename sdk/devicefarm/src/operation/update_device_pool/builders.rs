@@ -86,6 +86,7 @@ impl UpdateDevicePoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_device_pool::UpdateDevicePool::orchestrate(&runtime_plugins, input).await
     }
 

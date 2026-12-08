@@ -81,6 +81,7 @@ impl CreateAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_app::CreateApp::orchestrate(&runtime_plugins, input).await
     }
 

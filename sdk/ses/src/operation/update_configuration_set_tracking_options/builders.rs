@@ -90,6 +90,7 @@ impl UpdateConfigurationSetTrackingOptionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_configuration_set_tracking_options::UpdateConfigurationSetTrackingOptions::orchestrate(&runtime_plugins, input).await
     }
 

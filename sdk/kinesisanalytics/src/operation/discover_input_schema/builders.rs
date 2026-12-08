@@ -91,6 +91,7 @@ impl DiscoverInputSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::discover_input_schema::DiscoverInputSchema::orchestrate(&runtime_plugins, input).await
     }
 

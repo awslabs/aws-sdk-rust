@@ -87,6 +87,7 @@ impl GetDomainAccessGrantForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_domain_access_grant_for_organization::GetDomainAccessGrantForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl EnableSerialConsoleAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_serial_console_access::EnableSerialConsoleAccess::orchestrate(&runtime_plugins, input).await
     }
 

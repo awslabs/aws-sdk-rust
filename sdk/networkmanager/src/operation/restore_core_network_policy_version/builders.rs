@@ -86,6 +86,7 @@ impl RestoreCoreNetworkPolicyVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_core_network_policy_version::RestoreCoreNetworkPolicyVersion::orchestrate(&runtime_plugins, input).await
     }
 

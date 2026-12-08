@@ -88,6 +88,7 @@ impl DeleteCertificateProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_certificate_provider::DeleteCertificateProvider::orchestrate(&runtime_plugins, input).await
     }
 

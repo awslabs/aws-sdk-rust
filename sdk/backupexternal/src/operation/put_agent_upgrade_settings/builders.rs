@@ -86,6 +86,7 @@ impl PutAgentUpgradeSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_agent_upgrade_settings::PutAgentUpgradeSettings::orchestrate(&runtime_plugins, input).await
     }
 

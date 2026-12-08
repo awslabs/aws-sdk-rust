@@ -89,6 +89,7 @@ impl GetNotificationsAccessForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_notifications_access_for_organization::GetNotificationsAccessForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

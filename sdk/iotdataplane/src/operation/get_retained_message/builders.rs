@@ -89,6 +89,7 @@ impl GetRetainedMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_retained_message::GetRetainedMessage::orchestrate(&runtime_plugins, input).await
     }
 

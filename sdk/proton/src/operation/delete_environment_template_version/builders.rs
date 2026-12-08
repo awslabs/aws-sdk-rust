@@ -88,6 +88,7 @@ impl DeleteEnvironmentTemplateVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_environment_template_version::DeleteEnvironmentTemplateVersion::orchestrate(&runtime_plugins, input).await
     }
 

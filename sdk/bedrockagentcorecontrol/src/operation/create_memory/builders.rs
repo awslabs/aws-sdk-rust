@@ -86,6 +86,7 @@ impl CreateMemoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_memory::CreateMemory::orchestrate(&runtime_plugins, input).await
     }
 

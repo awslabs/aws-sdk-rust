@@ -91,6 +91,7 @@ impl GetTraceSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_trace_summaries::GetTraceSummaries::orchestrate(&runtime_plugins, input).await
     }
 

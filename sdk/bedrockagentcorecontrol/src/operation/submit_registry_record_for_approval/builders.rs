@@ -86,6 +86,7 @@ impl SubmitRegistryRecordForApprovalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::submit_registry_record_for_approval::SubmitRegistryRecordForApproval::orchestrate(&runtime_plugins, input).await
     }
 

@@ -99,6 +99,7 @@ impl CreateStreamProcessorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_stream_processor::CreateStreamProcessor::orchestrate(&runtime_plugins, input).await
     }
 

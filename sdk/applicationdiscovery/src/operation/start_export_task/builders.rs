@@ -91,6 +91,7 @@ impl StartExportTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_export_task::StartExportTask::orchestrate(&runtime_plugins, input).await
     }
 

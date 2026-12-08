@@ -86,6 +86,7 @@ impl CreateBatchSegmentJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_batch_segment_job::CreateBatchSegmentJob::orchestrate(&runtime_plugins, input).await
     }
 

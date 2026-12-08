@@ -105,6 +105,7 @@ impl DeleteFleetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_fleets::DeleteFleets::orchestrate(&runtime_plugins, input).await
     }
 

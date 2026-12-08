@@ -86,6 +86,7 @@ impl GetSequenceStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sequence_store::GetSequenceStore::orchestrate(&runtime_plugins, input).await
     }
 

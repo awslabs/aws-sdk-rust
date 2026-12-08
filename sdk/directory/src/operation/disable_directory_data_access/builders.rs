@@ -86,6 +86,7 @@ impl DisableDirectoryDataAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_directory_data_access::DisableDirectoryDataAccess::orchestrate(&runtime_plugins, input).await
     }
 

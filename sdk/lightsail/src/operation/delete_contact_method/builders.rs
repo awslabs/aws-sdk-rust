@@ -87,6 +87,7 @@ impl DeleteContactMethodFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_contact_method::DeleteContactMethod::orchestrate(&runtime_plugins, input).await
     }
 

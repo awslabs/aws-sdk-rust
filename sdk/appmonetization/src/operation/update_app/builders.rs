@@ -80,6 +80,7 @@ impl UpdateAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_app::UpdateApp::orchestrate(&runtime_plugins, input).await
     }
 

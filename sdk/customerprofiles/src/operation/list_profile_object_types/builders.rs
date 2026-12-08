@@ -86,6 +86,7 @@ impl ListProfileObjectTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_profile_object_types::ListProfileObjectTypes::orchestrate(&runtime_plugins, input).await
     }
 

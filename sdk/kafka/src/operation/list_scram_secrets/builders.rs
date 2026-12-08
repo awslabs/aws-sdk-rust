@@ -86,6 +86,7 @@ impl ListScramSecretsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_scram_secrets::ListScramSecrets::orchestrate(&runtime_plugins, input).await
     }
 

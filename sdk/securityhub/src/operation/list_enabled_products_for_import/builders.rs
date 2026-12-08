@@ -86,6 +86,7 @@ impl ListEnabledProductsForImportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_enabled_products_for_import::ListEnabledProductsForImport::orchestrate(&runtime_plugins, input).await
     }
 

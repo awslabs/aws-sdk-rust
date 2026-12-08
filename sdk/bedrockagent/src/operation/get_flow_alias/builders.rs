@@ -86,6 +86,7 @@ impl GetFlowAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_flow_alias::GetFlowAlias::orchestrate(&runtime_plugins, input).await
     }
 

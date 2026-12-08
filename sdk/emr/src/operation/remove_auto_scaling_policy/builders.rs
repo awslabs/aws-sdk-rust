@@ -86,6 +86,7 @@ impl RemoveAutoScalingPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_auto_scaling_policy::RemoveAutoScalingPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeletePullRequestApprovalRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_pull_request_approval_rule::DeletePullRequestApprovalRule::orchestrate(&runtime_plugins, input).await
     }
 

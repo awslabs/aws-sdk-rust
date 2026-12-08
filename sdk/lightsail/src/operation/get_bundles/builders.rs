@@ -89,6 +89,7 @@ impl GetBundlesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bundles::GetBundles::orchestrate(&runtime_plugins, input).await
     }
 

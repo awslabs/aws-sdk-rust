@@ -90,6 +90,7 @@ impl DisableFederationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_federation::DisableFederation::orchestrate(&runtime_plugins, input).await
     }
 

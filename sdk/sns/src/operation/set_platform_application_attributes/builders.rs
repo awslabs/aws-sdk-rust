@@ -86,6 +86,7 @@ impl SetPlatformApplicationAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_platform_application_attributes::SetPlatformApplicationAttributes::orchestrate(&runtime_plugins, input).await
     }
 

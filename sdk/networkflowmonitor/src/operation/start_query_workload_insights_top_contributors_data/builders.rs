@@ -91,6 +91,7 @@ impl StartQueryWorkloadInsightsTopContributorsDataFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::start_query_workload_insights_top_contributors_data::StartQueryWorkloadInsightsTopContributorsData::orchestrate(
             &runtime_plugins,
             input,

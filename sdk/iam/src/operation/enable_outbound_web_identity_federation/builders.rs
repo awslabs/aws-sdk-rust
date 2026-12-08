@@ -87,6 +87,7 @@ impl EnableOutboundWebIdentityFederationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::enable_outbound_web_identity_federation::EnableOutboundWebIdentityFederation::orchestrate(&runtime_plugins, input).await
     }
 

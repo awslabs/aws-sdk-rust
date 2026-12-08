@@ -86,6 +86,7 @@ impl DeleteCampaignFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_campaign::DeleteCampaign::orchestrate(&runtime_plugins, input).await
     }
 

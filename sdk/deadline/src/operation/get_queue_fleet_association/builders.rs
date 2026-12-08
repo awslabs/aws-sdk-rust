@@ -86,6 +86,7 @@ impl GetQueueFleetAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_queue_fleet_association::GetQueueFleetAssociation::orchestrate(&runtime_plugins, input).await
     }
 

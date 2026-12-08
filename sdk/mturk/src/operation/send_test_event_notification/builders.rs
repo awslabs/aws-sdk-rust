@@ -86,6 +86,7 @@ impl SendTestEventNotificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_test_event_notification::SendTestEventNotification::orchestrate(&runtime_plugins, input).await
     }
 

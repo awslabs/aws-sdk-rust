@@ -87,6 +87,7 @@ impl UpdateDecoderManifestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_decoder_manifest::UpdateDecoderManifest::orchestrate(&runtime_plugins, input).await
     }
 

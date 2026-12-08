@@ -86,6 +86,7 @@ impl ListUsageForLicenseConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_usage_for_license_configuration::ListUsageForLicenseConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

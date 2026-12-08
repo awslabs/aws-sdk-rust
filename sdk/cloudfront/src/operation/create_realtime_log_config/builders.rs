@@ -88,6 +88,7 @@ impl CreateRealtimeLogConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_realtime_log_config::CreateRealtimeLogConfig::orchestrate(&runtime_plugins, input).await
     }
 

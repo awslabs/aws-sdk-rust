@@ -86,6 +86,7 @@ impl ListSubscribersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_subscribers::ListSubscribers::orchestrate(&runtime_plugins, input).await
     }
 

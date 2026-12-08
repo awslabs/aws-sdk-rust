@@ -87,6 +87,7 @@ impl GetDistributionBundlesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_distribution_bundles::GetDistributionBundles::orchestrate(&runtime_plugins, input).await
     }
 

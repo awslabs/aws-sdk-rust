@@ -86,6 +86,7 @@ impl GetDeviceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_device_profile::GetDeviceProfile::orchestrate(&runtime_plugins, input).await
     }
 

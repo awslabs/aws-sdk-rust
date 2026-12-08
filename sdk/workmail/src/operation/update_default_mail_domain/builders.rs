@@ -86,6 +86,7 @@ impl UpdateDefaultMailDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_default_mail_domain::UpdateDefaultMailDomain::orchestrate(&runtime_plugins, input).await
     }
 

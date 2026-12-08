@@ -86,6 +86,7 @@ impl AddTagsToOnPremisesInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_tags_to_on_premises_instances::AddTagsToOnPremisesInstances::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateApiKeyCredentialProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_api_key_credential_provider::UpdateApiKeyCredentialProvider::orchestrate(&runtime_plugins, input).await
     }
 

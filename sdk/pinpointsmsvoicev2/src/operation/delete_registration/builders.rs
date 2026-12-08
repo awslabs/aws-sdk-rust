@@ -86,6 +86,7 @@ impl DeleteRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_registration::DeleteRegistration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListTemplateAliasesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_template_aliases::ListTemplateAliases::orchestrate(&runtime_plugins, input).await
     }
 

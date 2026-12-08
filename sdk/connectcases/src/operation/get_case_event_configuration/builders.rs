@@ -86,6 +86,7 @@ impl GetCaseEventConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_case_event_configuration::GetCaseEventConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

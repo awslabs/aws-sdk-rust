@@ -86,6 +86,7 @@ impl ListSchemaVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_schema_versions::ListSchemaVersions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl PutLifecyclePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_lifecycle_policy::PutLifecyclePolicy::orchestrate(&runtime_plugins, input).await
     }
 

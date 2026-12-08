@@ -86,6 +86,7 @@ impl UpgradePublishedSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::upgrade_published_schema::UpgradePublishedSchema::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetOTelEnrichmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_o_tel_enrichment::GetOTelEnrichment::orchestrate(&runtime_plugins, input).await
     }
 

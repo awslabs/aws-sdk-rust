@@ -86,6 +86,7 @@ impl GetAnomalyMonitorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_anomaly_monitors::GetAnomalyMonitors::orchestrate(&runtime_plugins, input).await
     }
 

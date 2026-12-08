@@ -86,6 +86,7 @@ impl ListTableRestoreStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_table_restore_status::ListTableRestoreStatus::orchestrate(&runtime_plugins, input).await
     }
 

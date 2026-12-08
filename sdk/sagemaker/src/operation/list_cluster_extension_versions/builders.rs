@@ -87,6 +87,7 @@ impl ListClusterExtensionVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cluster_extension_versions::ListClusterExtensionVersions::orchestrate(&runtime_plugins, input).await
     }
 

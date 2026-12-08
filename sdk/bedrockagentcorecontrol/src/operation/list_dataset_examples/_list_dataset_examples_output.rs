@@ -13,6 +13,7 @@ pub struct ListDatasetExamplesOutput {
     pub examples: ::std::vec::Vec<::aws_smithy_types::Document>,
     /// <p>The token for the next page of results, or null if there are no more results.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
+    examples_v2: crate::document_v2_slot::DocumentV2Slot<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
     _request_id: Option<String>,
 }
 impl ListDatasetExamplesOutput {
@@ -53,6 +54,23 @@ impl ::std::fmt::Debug for ListDatasetExamplesOutput {
         formatter.finish()
     }
 }
+impl ListDatasetExamplesOutput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`, unless `examples` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `examples` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `examples` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `examples`.
+    pub fn examples_v2(&self) -> ::std::option::Option<&[::aws_smithy_types::DocumentV2]> {
+        crate::document_v2_slot::current_companion(self.examples_v2.0.as_ref(), ::std::option::Option::Some(&self.examples))
+            .map(::std::ops::Deref::deref)
+    }
+}
 impl ::aws_types::request_id::RequestId for ListDatasetExamplesOutput {
     fn request_id(&self) -> Option<&str> {
         self._request_id.as_deref()
@@ -74,6 +92,7 @@ pub struct ListDatasetExamplesOutputBuilder {
     pub(crate) dataset_version: ::std::option::Option<::std::string::String>,
     pub(crate) examples: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
+    pub(crate) examples_v2: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
     _request_id: Option<String>,
 }
 impl ListDatasetExamplesOutputBuilder {
@@ -156,6 +175,34 @@ impl ListDatasetExamplesOutputBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
+    /// Appends an item to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_examples_v2`](Self::set_examples_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `examples` or [`set_examples`](Self::set_examples).
+    /// When it is set, the built value's `examples` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn examples_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut v = self.examples_v2.unwrap_or_default();
+        v.push(input);
+        self.examples_v2 = ::std::option::Option::Some(v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`.
+    ///
+    /// Clearing it with `None` lets a value set with `examples` or [`set_examples`](Self::set_examples) take effect again.
+    pub fn set_examples_v2(mut self, input: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>) -> Self {
+        self.examples_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`, if one was set.
+    pub fn get_examples_v2(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>> {
+        &self.examples_v2
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -194,13 +241,14 @@ impl ListDatasetExamplesOutputBuilder {
                     "dataset_version was not specified but it is required when building ListDatasetExamplesOutput",
                 )
             })?,
-            examples: self.examples.ok_or_else(|| {
+            examples: crate::document_v2_slot::public_value(self.examples_v2.as_ref(), self.examples).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "examples",
                     "examples was not specified but it is required when building ListDatasetExamplesOutput",
                 )
             })?,
             next_token: self.next_token,
+            examples_v2: crate::document_v2_slot::DocumentV2Slot(self.examples_v2),
             _request_id: self._request_id,
         })
     }

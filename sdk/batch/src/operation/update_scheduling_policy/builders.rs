@@ -86,6 +86,7 @@ impl UpdateSchedulingPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_scheduling_policy::UpdateSchedulingPolicy::orchestrate(&runtime_plugins, input).await
     }
 

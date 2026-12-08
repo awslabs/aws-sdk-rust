@@ -93,6 +93,7 @@ impl RejectNetworkFirewallTransitGatewayAttachmentFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::reject_network_firewall_transit_gateway_attachment::RejectNetworkFirewallTransitGatewayAttachment::orchestrate(
             &runtime_plugins,
             input,

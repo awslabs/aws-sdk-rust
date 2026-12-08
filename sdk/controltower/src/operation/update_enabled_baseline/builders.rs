@@ -86,6 +86,7 @@ impl UpdateEnabledBaselineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_enabled_baseline::UpdateEnabledBaseline::orchestrate(&runtime_plugins, input).await
     }
 

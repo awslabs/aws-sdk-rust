@@ -86,6 +86,7 @@ impl DeleteLiveSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_live_source::DeleteLiveSource::orchestrate(&runtime_plugins, input).await
     }
 

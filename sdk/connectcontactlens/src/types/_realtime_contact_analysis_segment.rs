@@ -12,6 +12,8 @@ pub struct RealtimeContactAnalysisSegment {
     pub post_contact_summary: ::std::option::Option<crate::types::PostContactSummary>,
     /// <p>The extracted information from the conversation.</p>
     pub extracted_information: ::std::option::Option<crate::types::ExtractedInformation>,
+    /// <p>Information about the automated interaction summary. This summary describes the self-service part of the contact, before the contact reaches an agent.</p>
+    pub automated_interaction_summary: ::std::option::Option<crate::types::AutomatedInteractionSummary>,
 }
 impl RealtimeContactAnalysisSegment {
     /// <p>The analyzed transcript.</p>
@@ -30,6 +32,10 @@ impl RealtimeContactAnalysisSegment {
     pub fn extracted_information(&self) -> ::std::option::Option<&crate::types::ExtractedInformation> {
         self.extracted_information.as_ref()
     }
+    /// <p>Information about the automated interaction summary. This summary describes the self-service part of the contact, before the contact reaches an agent.</p>
+    pub fn automated_interaction_summary(&self) -> ::std::option::Option<&crate::types::AutomatedInteractionSummary> {
+        self.automated_interaction_summary.as_ref()
+    }
 }
 impl RealtimeContactAnalysisSegment {
     /// Creates a new builder-style object to manufacture [`RealtimeContactAnalysisSegment`](crate::types::RealtimeContactAnalysisSegment).
@@ -46,6 +52,7 @@ pub struct RealtimeContactAnalysisSegmentBuilder {
     pub(crate) categories: ::std::option::Option<crate::types::Categories>,
     pub(crate) post_contact_summary: ::std::option::Option<crate::types::PostContactSummary>,
     pub(crate) extracted_information: ::std::option::Option<crate::types::ExtractedInformation>,
+    pub(crate) automated_interaction_summary: ::std::option::Option<crate::types::AutomatedInteractionSummary>,
 }
 impl RealtimeContactAnalysisSegmentBuilder {
     /// <p>The analyzed transcript.</p>
@@ -104,6 +111,20 @@ impl RealtimeContactAnalysisSegmentBuilder {
     pub fn get_extracted_information(&self) -> &::std::option::Option<crate::types::ExtractedInformation> {
         &self.extracted_information
     }
+    /// <p>Information about the automated interaction summary. This summary describes the self-service part of the contact, before the contact reaches an agent.</p>
+    pub fn automated_interaction_summary(mut self, input: crate::types::AutomatedInteractionSummary) -> Self {
+        self.automated_interaction_summary = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Information about the automated interaction summary. This summary describes the self-service part of the contact, before the contact reaches an agent.</p>
+    pub fn set_automated_interaction_summary(mut self, input: ::std::option::Option<crate::types::AutomatedInteractionSummary>) -> Self {
+        self.automated_interaction_summary = input;
+        self
+    }
+    /// <p>Information about the automated interaction summary. This summary describes the self-service part of the contact, before the contact reaches an agent.</p>
+    pub fn get_automated_interaction_summary(&self) -> &::std::option::Option<crate::types::AutomatedInteractionSummary> {
+        &self.automated_interaction_summary
+    }
     /// Consumes the builder and constructs a [`RealtimeContactAnalysisSegment`](crate::types::RealtimeContactAnalysisSegment).
     pub fn build(self) -> crate::types::RealtimeContactAnalysisSegment {
         crate::types::RealtimeContactAnalysisSegment {
@@ -111,6 +132,7 @@ impl RealtimeContactAnalysisSegmentBuilder {
             categories: self.categories,
             post_contact_summary: self.post_contact_summary,
             extracted_information: self.extracted_information,
+            automated_interaction_summary: self.automated_interaction_summary,
         }
     }
 }

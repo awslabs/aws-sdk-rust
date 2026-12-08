@@ -86,6 +86,7 @@ impl DeleteBatchImportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_batch_import_job::DeleteBatchImportJob::orchestrate(&runtime_plugins, input).await
     }
 

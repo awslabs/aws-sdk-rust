@@ -86,6 +86,7 @@ impl UpdateKnowledgeBaseTemplateUriFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_knowledge_base_template_uri::UpdateKnowledgeBaseTemplateUri::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListLexiconsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_lexicons::ListLexicons::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListIncidentFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_incident_findings::ListIncidentFindings::orchestrate(&runtime_plugins, input).await
     }
 

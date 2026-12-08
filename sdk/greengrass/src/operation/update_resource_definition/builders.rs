@@ -86,6 +86,7 @@ impl UpdateResourceDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_definition::UpdateResourceDefinition::orchestrate(&runtime_plugins, input).await
     }
 

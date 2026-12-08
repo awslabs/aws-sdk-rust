@@ -86,6 +86,7 @@ impl DeleteGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_group::DeleteGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListRepositorySyncDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_repository_sync_definitions::ListRepositorySyncDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

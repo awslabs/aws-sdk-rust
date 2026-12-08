@@ -86,6 +86,7 @@ impl ModifyTransitGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_transit_gateway::ModifyTransitGateway::orchestrate(&runtime_plugins, input).await
     }
 

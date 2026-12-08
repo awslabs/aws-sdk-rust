@@ -87,6 +87,7 @@ impl DeregisterResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_resource::DeregisterResource::orchestrate(&runtime_plugins, input).await
     }
 

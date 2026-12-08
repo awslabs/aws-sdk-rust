@@ -86,6 +86,7 @@ impl UpdateLibraryItemMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_library_item_metadata::UpdateLibraryItemMetadata::orchestrate(&runtime_plugins, input).await
     }
 

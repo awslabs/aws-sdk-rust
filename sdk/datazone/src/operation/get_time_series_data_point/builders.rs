@@ -86,6 +86,7 @@ impl GetTimeSeriesDataPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_time_series_data_point::GetTimeSeriesDataPoint::orchestrate(&runtime_plugins, input).await
     }
 

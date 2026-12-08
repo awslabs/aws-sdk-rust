@@ -90,6 +90,7 @@ impl ListTagsLogGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tags_log_group::ListTagsLogGroup::orchestrate(&runtime_plugins, input).await
     }
 

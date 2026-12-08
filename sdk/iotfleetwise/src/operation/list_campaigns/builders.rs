@@ -88,6 +88,7 @@ impl ListCampaignsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_campaigns::ListCampaigns::orchestrate(&runtime_plugins, input).await
     }
 

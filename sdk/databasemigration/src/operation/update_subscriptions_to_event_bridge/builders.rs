@@ -87,6 +87,7 @@ impl UpdateSubscriptionsToEventBridgeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_subscriptions_to_event_bridge::UpdateSubscriptionsToEventBridge::orchestrate(&runtime_plugins, input).await
     }
 

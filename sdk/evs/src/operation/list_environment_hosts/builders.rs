@@ -86,6 +86,7 @@ impl ListEnvironmentHostsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_environment_hosts::ListEnvironmentHosts::orchestrate(&runtime_plugins, input).await
     }
 

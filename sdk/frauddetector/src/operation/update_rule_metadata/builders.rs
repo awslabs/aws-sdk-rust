@@ -86,6 +86,7 @@ impl UpdateRuleMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rule_metadata::UpdateRuleMetadata::orchestrate(&runtime_plugins, input).await
     }
 

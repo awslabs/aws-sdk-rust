@@ -86,6 +86,7 @@ impl GetPrimaryEmailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_primary_email::GetPrimaryEmail::orchestrate(&runtime_plugins, input).await
     }
 

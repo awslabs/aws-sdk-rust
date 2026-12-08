@@ -115,6 +115,7 @@ impl JoinStorageSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::join_storage_session::JoinStorageSession::orchestrate(&runtime_plugins, input).await
     }
 

@@ -102,6 +102,7 @@ impl CreateXssMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_xss_match_set::CreateXssMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

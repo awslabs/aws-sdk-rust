@@ -86,6 +86,7 @@ impl GetListenerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_listener::GetListener::orchestrate(&runtime_plugins, input).await
     }
 

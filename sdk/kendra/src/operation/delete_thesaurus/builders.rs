@@ -86,6 +86,7 @@ impl DeleteThesaurusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_thesaurus::DeleteThesaurus::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetBaiduChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_baidu_channel::GetBaiduChannel::orchestrate(&runtime_plugins, input).await
     }
 

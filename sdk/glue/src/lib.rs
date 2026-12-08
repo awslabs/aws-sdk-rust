@@ -35,7 +35,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-glue = "1.191.0"
+//! aws-sdk-glue = "1.192.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -194,6 +194,8 @@ mod type_registry;
 pub mod types;
 
 pub(crate) mod client_idempotency_token;
+
+mod document_v2_slot;
 
 mod idempotency_token;
 

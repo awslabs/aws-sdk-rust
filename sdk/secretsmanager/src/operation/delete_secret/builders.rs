@@ -95,6 +95,7 @@ impl DeleteSecretFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_secret::DeleteSecret::orchestrate(&runtime_plugins, input).await
     }
 

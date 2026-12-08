@@ -86,6 +86,7 @@ impl UpdateImpersonationRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_impersonation_role::UpdateImpersonationRole::orchestrate(&runtime_plugins, input).await
     }
 

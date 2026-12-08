@@ -87,6 +87,7 @@ impl UpdateFunctionEventInvokeConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_function_event_invoke_config::UpdateFunctionEventInvokeConfig::orchestrate(&runtime_plugins, input).await
     }
 

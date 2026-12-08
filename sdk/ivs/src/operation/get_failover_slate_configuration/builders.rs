@@ -86,6 +86,7 @@ impl GetFailoverSlateConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_failover_slate_configuration::GetFailoverSlateConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

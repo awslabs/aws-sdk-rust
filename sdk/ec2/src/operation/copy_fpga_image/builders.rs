@@ -86,6 +86,7 @@ impl CopyFpgaImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::copy_fpga_image::CopyFpgaImage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListStepDependenciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_step_dependencies::ListStepDependencies::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetSSHPublicKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ssh_public_key::GetSSHPublicKey::orchestrate(&runtime_plugins, input).await
     }
 

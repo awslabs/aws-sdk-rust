@@ -86,6 +86,7 @@ impl DescribeSubscribersForNotificationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_subscribers_for_notification::DescribeSubscribersForNotification::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetLendingAnalysisSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lending_analysis_summary::GetLendingAnalysisSummary::orchestrate(&runtime_plugins, input).await
     }
 

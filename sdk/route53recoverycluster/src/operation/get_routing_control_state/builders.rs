@@ -96,6 +96,7 @@ impl GetRoutingControlStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_routing_control_state::GetRoutingControlState::orchestrate(&runtime_plugins, input).await
     }
 

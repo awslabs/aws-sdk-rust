@@ -86,6 +86,7 @@ impl GetRouterNetworkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_router_network_interface::GetRouterNetworkInterface::orchestrate(&runtime_plugins, input).await
     }
 

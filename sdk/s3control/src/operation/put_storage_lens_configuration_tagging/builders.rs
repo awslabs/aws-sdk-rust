@@ -91,6 +91,7 @@ impl PutStorageLensConfigurationTaggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_storage_lens_configuration_tagging::PutStorageLensConfigurationTagging::orchestrate(&runtime_plugins, input).await
     }
 

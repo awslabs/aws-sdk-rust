@@ -86,6 +86,7 @@ impl StopBulkDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_bulk_deployment::StopBulkDeployment::orchestrate(&runtime_plugins, input).await
     }
 

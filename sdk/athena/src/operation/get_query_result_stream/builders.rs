@@ -86,6 +86,7 @@ impl GetQueryResultStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_query_result_stream::GetQueryResultStream::orchestrate(&runtime_plugins, input).await
     }
 

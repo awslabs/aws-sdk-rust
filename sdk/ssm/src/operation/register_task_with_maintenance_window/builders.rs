@@ -86,6 +86,7 @@ impl RegisterTaskWithMaintenanceWindowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_task_with_maintenance_window::RegisterTaskWithMaintenanceWindow::orchestrate(&runtime_plugins, input).await
     }
 

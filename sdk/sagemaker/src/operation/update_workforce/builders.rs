@@ -97,6 +97,7 @@ impl UpdateWorkforceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workforce::UpdateWorkforce::orchestrate(&runtime_plugins, input).await
     }
 

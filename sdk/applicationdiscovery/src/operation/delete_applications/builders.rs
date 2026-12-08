@@ -86,6 +86,7 @@ impl DeleteApplicationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_applications::DeleteApplications::orchestrate(&runtime_plugins, input).await
     }
 

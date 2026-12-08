@@ -89,6 +89,7 @@ impl RetrieveTapeRecoveryPointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retrieve_tape_recovery_point::RetrieveTapeRecoveryPoint::orchestrate(&runtime_plugins, input).await
     }
 

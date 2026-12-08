@@ -88,6 +88,7 @@ impl AssociateConnectionAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_connection_alias::AssociateConnectionAlias::orchestrate(&runtime_plugins, input).await
     }
 

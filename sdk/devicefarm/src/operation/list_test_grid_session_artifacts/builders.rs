@@ -86,6 +86,7 @@ impl ListTestGridSessionArtifactsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_test_grid_session_artifacts::ListTestGridSessionArtifacts::orchestrate(&runtime_plugins, input).await
     }
 

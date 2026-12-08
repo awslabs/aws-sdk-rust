@@ -86,6 +86,7 @@ impl UpdateResourceEventConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_event_configuration::UpdateResourceEventConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

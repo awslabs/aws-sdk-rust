@@ -86,6 +86,7 @@ impl GetSchemaMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_schema_mapping::GetSchemaMapping::orchestrate(&runtime_plugins, input).await
     }
 

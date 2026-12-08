@@ -89,6 +89,7 @@ impl GetAgentTaskResponseUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_task_response_url::GetAgentTaskResponseUrl::orchestrate(&runtime_plugins, input).await
     }
 

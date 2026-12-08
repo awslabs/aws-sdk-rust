@@ -86,6 +86,7 @@ impl StartVectorEnrichmentJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_vector_enrichment_job::StartVectorEnrichmentJob::orchestrate(&runtime_plugins, input).await
     }
 

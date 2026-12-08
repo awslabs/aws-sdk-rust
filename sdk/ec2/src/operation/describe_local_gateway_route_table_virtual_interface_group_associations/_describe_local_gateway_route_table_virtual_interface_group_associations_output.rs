@@ -102,9 +102,11 @@ impl DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutputBuilde
     /// Consumes the builder and constructs a [`DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput`](crate::operation::describe_local_gateway_route_table_virtual_interface_group_associations::DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput).
     pub fn build(self) -> crate::operation::describe_local_gateway_route_table_virtual_interface_group_associations::DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput{
         crate::operation::describe_local_gateway_route_table_virtual_interface_group_associations::DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsOutput {
-            local_gateway_route_table_virtual_interface_group_associations: self.local_gateway_route_table_virtual_interface_group_associations
+            local_gateway_route_table_virtual_interface_group_associations:
+                self.local_gateway_route_table_virtual_interface_group_associations
             ,
-            next_token: self.next_token
+            next_token:
+                self.next_token
             ,
             _request_id: self._request_id,
         }

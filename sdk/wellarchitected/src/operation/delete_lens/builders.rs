@@ -90,6 +90,7 @@ impl DeleteLensFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_lens::DeleteLens::orchestrate(&runtime_plugins, input).await
     }
 

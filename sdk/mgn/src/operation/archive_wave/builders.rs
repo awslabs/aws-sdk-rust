@@ -86,6 +86,7 @@ impl ArchiveWaveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::archive_wave::ArchiveWave::orchestrate(&runtime_plugins, input).await
     }
 

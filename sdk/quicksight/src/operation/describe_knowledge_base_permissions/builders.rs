@@ -86,6 +86,7 @@ impl DescribeKnowledgeBasePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_knowledge_base_permissions::DescribeKnowledgeBasePermissions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteSceneFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_scene::DeleteScene::orchestrate(&runtime_plugins, input).await
     }
 

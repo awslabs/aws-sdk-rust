@@ -86,6 +86,7 @@ impl StartResourceProviderSyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_resource_provider_sync::StartResourceProviderSync::orchestrate(&runtime_plugins, input).await
     }
 

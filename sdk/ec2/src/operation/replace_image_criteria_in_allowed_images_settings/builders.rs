@@ -96,6 +96,7 @@ impl ReplaceImageCriteriaInAllowedImagesSettingsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::replace_image_criteria_in_allowed_images_settings::ReplaceImageCriteriaInAllowedImagesSettings::orchestrate(
             &runtime_plugins,
             input,

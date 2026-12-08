@@ -89,6 +89,7 @@ impl StartAgentRecommendationGenerationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_agent_recommendation_generation::StartAgentRecommendationGeneration::orchestrate(&runtime_plugins, input).await
     }
 
@@ -195,6 +196,27 @@ impl StartAgentRecommendationGenerationFluentBuilder {
     /// </ul>
     pub fn get_additional_context(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_additional_context()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_context`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_context` or [`set_additional_context`](Self::set_additional_context).
+    /// When it is set, the built value's `additional_context` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_context_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.additional_context_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_context`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_context` or [`set_additional_context`](Self::set_additional_context) take effect again.
+    pub fn set_additional_context_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_additional_context_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_context`, if one was set.
+    pub fn get_additional_context_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_additional_context_v2()
     }
     /// <p>Defines which pillars, goals, and items the review covers. Required for the <code>ARCHITECTURE</code> type. Must be absent for other types.</p>
     pub fn scope(mut self, input: crate::types::Scope) -> Self {

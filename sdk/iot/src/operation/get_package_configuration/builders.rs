@@ -87,6 +87,7 @@ impl GetPackageConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_package_configuration::GetPackageConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

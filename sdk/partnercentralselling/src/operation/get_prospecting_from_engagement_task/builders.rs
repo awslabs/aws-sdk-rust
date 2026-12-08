@@ -86,6 +86,7 @@ impl GetProspectingFromEngagementTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_prospecting_from_engagement_task::GetProspectingFromEngagementTask::orchestrate(&runtime_plugins, input).await
     }
 

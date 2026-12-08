@@ -88,6 +88,7 @@ impl DeleteWorkspaceApiKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workspace_api_key::DeleteWorkspaceApiKey::orchestrate(&runtime_plugins, input).await
     }
 

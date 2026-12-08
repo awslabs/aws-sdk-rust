@@ -86,6 +86,7 @@ impl AssociateRoleToGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_role_to_group::AssociateRoleToGroup::orchestrate(&runtime_plugins, input).await
     }
 

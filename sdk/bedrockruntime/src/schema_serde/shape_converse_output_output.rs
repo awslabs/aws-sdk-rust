@@ -125,7 +125,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::conver
         if let Some(ref val) = self.metrics {
             ser.write_struct(&CONVERSEOUTPUT_MEMBER_METRICS, val)?;
         }
-        if let Some(ref val) = self.additional_model_response_fields {
+        if let Some(val) = self.additional_model_response_fields_v2() {
+            ser.write_document_v2(&CONVERSEOUTPUT_MEMBER_ADDITIONAL_MODEL_RESPONSE_FIELDS, val)?;
+        } else if let Some(ref val) = self.additional_model_response_fields {
             ser.write_document(&CONVERSEOUTPUT_MEMBER_ADDITIONAL_MODEL_RESPONSE_FIELDS, val)?;
         }
         if let Some(ref val) = self.trace {
@@ -182,7 +184,7 @@ impl crate::operation::converse::builders::ConverseOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.additional_model_response_fields = Some(deser.read_document(member)?);
+                        self.additional_model_response_fields_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(5) => {

@@ -86,6 +86,7 @@ impl UpdateEncryptionKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_encryption_key::UpdateEncryptionKey::orchestrate(&runtime_plugins, input).await
     }
 

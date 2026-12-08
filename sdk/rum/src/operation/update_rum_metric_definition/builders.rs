@@ -86,6 +86,7 @@ impl UpdateRumMetricDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rum_metric_definition::UpdateRumMetricDefinition::orchestrate(&runtime_plugins, input).await
     }
 

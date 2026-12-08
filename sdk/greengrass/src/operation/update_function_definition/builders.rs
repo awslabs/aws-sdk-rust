@@ -86,6 +86,7 @@ impl UpdateFunctionDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_function_definition::UpdateFunctionDefinition::orchestrate(&runtime_plugins, input).await
     }
 

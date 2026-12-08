@@ -89,6 +89,7 @@ impl BatchPutDataQualityStatisticAnnotationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_put_data_quality_statistic_annotation::BatchPutDataQualityStatisticAnnotation::orchestrate(&runtime_plugins, input)
             .await
     }

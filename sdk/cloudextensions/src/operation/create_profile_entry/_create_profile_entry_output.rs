@@ -40,6 +40,7 @@ pub struct CreateProfileEntryOutput {
     pub inherited: ::std::option::Option<crate::types::ExtensionDefaults>,
     /// Per-interface options for this entry, keyed by the id of an interface the extension declares.
     pub interfaces: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::InterfaceOptions>>,
+    effective_settings_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl CreateProfileEntryOutput {
@@ -150,6 +151,22 @@ impl ::std::fmt::Debug for CreateProfileEntryOutput {
         formatter.finish()
     }
 }
+impl CreateProfileEntryOutput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `effective_settings`, unless `effective_settings` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `effective_settings` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `effective_settings` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `effective_settings`.
+    pub fn effective_settings_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.effective_settings_v2.0.as_ref(), self.effective_settings.as_ref())
+    }
+}
 impl ::aws_types::request_id::RequestId for CreateProfileEntryOutput {
     fn request_id(&self) -> Option<&str> {
         self._request_id.as_deref()
@@ -184,6 +201,7 @@ pub struct CreateProfileEntryOutputBuilder {
     pub(crate) approved_capabilities: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::CapabilityDefinition>>,
     pub(crate) inherited: ::std::option::Option<crate::types::ExtensionDefaults>,
     pub(crate) interfaces: ::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::InterfaceOptions>>,
+    pub(crate) effective_settings_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl CreateProfileEntryOutputBuilder {
@@ -468,6 +486,27 @@ impl CreateProfileEntryOutputBuilder {
     pub fn get_interfaces(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, crate::types::InterfaceOptions>> {
         &self.interfaces
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `effective_settings`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `effective_settings` or [`set_effective_settings`](Self::set_effective_settings).
+    /// When it is set, the built value's `effective_settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn effective_settings_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.effective_settings_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `effective_settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `effective_settings` or [`set_effective_settings`](Self::set_effective_settings) take effect again.
+    pub fn set_effective_settings_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.effective_settings_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `effective_settings`, if one was set.
+    pub fn get_effective_settings_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.effective_settings_v2
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -552,10 +591,11 @@ impl CreateProfileEntryOutputBuilder {
             })?,
             execution_role: self.execution_role,
             description: self.description,
-            effective_settings: self.effective_settings,
+            effective_settings: crate::document_v2_slot::public_value(self.effective_settings_v2.as_ref(), self.effective_settings),
             approved_capabilities: self.approved_capabilities,
             inherited: self.inherited,
             interfaces: self.interfaces,
+            effective_settings_v2: crate::document_v2_slot::DocumentV2Slot(self.effective_settings_v2),
             _request_id: self._request_id,
         })
     }

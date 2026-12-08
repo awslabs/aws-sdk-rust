@@ -87,6 +87,7 @@ impl ListOTAUpdatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ota_updates::ListOTAUpdates::orchestrate(&runtime_plugins, input).await
     }
 

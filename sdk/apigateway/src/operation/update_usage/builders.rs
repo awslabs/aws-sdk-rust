@@ -86,6 +86,7 @@ impl UpdateUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_usage::UpdateUsage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ConfirmPublicVirtualInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_public_virtual_interface::ConfirmPublicVirtualInterface::orchestrate(&runtime_plugins, input).await
     }
 

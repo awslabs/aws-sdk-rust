@@ -87,6 +87,7 @@ impl AddStreamGroupLocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_stream_group_locations::AddStreamGroupLocations::orchestrate(&runtime_plugins, input).await
     }
 

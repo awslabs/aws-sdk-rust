@@ -89,6 +89,7 @@ impl RebuildWorkspacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rebuild_workspaces::RebuildWorkspaces::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteSecurityProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_security_profile::DeleteSecurityProfile::orchestrate(&runtime_plugins, input).await
     }
 

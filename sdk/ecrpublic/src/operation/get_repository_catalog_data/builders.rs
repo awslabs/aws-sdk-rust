@@ -86,6 +86,7 @@ impl GetRepositoryCatalogDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_repository_catalog_data::GetRepositoryCatalogData::orchestrate(&runtime_plugins, input).await
     }
 

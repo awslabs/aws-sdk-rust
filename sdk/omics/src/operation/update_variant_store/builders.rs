@@ -89,6 +89,7 @@ impl UpdateVariantStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_variant_store::UpdateVariantStore::orchestrate(&runtime_plugins, input).await
     }
 

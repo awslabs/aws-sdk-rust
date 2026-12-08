@@ -86,6 +86,7 @@ impl ListThemesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_themes::ListThemes::orchestrate(&runtime_plugins, input).await
     }
 

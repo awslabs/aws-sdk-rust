@@ -89,6 +89,7 @@ impl StopKeyPhrasesDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_key_phrases_detection_job::StopKeyPhrasesDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

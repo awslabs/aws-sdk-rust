@@ -2,12 +2,14 @@
 
 /// <p>Information about the field values that an end user can use to provide to Amazon Q Business for Amazon Q Business to perform the requested plugin action.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ActionReviewPayloadFieldAllowedValue {
     /// <p>The field value.</p>
     pub value: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>The name of the field.</p>
     pub display_value: ::std::option::Option<::aws_smithy_types::Document>,
+    value_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    display_value_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ActionReviewPayloadFieldAllowedValue {
     /// <p>The field value.</p>
@@ -19,6 +21,44 @@ impl ActionReviewPayloadFieldAllowedValue {
         self.display_value.as_ref()
     }
 }
+impl ::std::fmt::Debug for ActionReviewPayloadFieldAllowedValue {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ActionReviewPayloadFieldAllowedValue");
+        formatter.field("value", &self.value);
+        formatter.field("display_value", &self.display_value);
+        formatter.finish()
+    }
+}
+impl ActionReviewPayloadFieldAllowedValue {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`, unless `value` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `value` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `value` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `value`.
+    pub fn value_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.value_v2.0.as_ref(), self.value.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `display_value`, unless `display_value` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `display_value` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `display_value` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `display_value`.
+    pub fn display_value_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.display_value_v2.0.as_ref(), self.display_value.as_ref())
+    }
+}
 impl ActionReviewPayloadFieldAllowedValue {
     /// Creates a new builder-style object to manufacture [`ActionReviewPayloadFieldAllowedValue`](crate::types::ActionReviewPayloadFieldAllowedValue).
     pub fn builder() -> crate::types::builders::ActionReviewPayloadFieldAllowedValueBuilder {
@@ -27,11 +67,13 @@ impl ActionReviewPayloadFieldAllowedValue {
 }
 
 /// A builder for [`ActionReviewPayloadFieldAllowedValue`](crate::types::ActionReviewPayloadFieldAllowedValue).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ActionReviewPayloadFieldAllowedValueBuilder {
     pub(crate) value: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) display_value: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) value_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) display_value_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ActionReviewPayloadFieldAllowedValueBuilder {
     /// <p>The field value.</p>
@@ -62,11 +104,63 @@ impl ActionReviewPayloadFieldAllowedValueBuilder {
     pub fn get_display_value(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.display_value
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `value` or [`set_value`](Self::set_value).
+    /// When it is set, the built value's `value` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn value_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.value_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`.
+    ///
+    /// Clearing it with `None` lets a value set with `value` or [`set_value`](Self::set_value) take effect again.
+    pub fn set_value_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.value_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `value`, if one was set.
+    pub fn get_value_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.value_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `display_value`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `display_value` or [`set_display_value`](Self::set_display_value).
+    /// When it is set, the built value's `display_value` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn display_value_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.display_value_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `display_value`.
+    ///
+    /// Clearing it with `None` lets a value set with `display_value` or [`set_display_value`](Self::set_display_value) take effect again.
+    pub fn set_display_value_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.display_value_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `display_value`, if one was set.
+    pub fn get_display_value_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.display_value_v2
+    }
     /// Consumes the builder and constructs a [`ActionReviewPayloadFieldAllowedValue`](crate::types::ActionReviewPayloadFieldAllowedValue).
     pub fn build(self) -> crate::types::ActionReviewPayloadFieldAllowedValue {
         crate::types::ActionReviewPayloadFieldAllowedValue {
-            value: self.value,
-            display_value: self.display_value,
+            value: crate::document_v2_slot::public_value(self.value_v2.as_ref(), self.value),
+            display_value: crate::document_v2_slot::public_value(self.display_value_v2.as_ref(), self.display_value),
+            value_v2: crate::document_v2_slot::DocumentV2Slot(self.value_v2),
+            display_value_v2: crate::document_v2_slot::DocumentV2Slot(self.display_value_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ActionReviewPayloadFieldAllowedValueBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ActionReviewPayloadFieldAllowedValueBuilder");
+        formatter.field("value", &self.value);
+        formatter.field("display_value", &self.display_value);
+        formatter.finish()
     }
 }

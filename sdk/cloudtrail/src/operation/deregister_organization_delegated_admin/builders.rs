@@ -87,6 +87,7 @@ impl DeregisterOrganizationDelegatedAdminFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::deregister_organization_delegated_admin::DeregisterOrganizationDelegatedAdmin::orchestrate(&runtime_plugins, input).await
     }
 

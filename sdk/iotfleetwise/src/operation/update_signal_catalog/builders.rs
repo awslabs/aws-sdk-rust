@@ -86,6 +86,7 @@ impl UpdateSignalCatalogFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_signal_catalog::UpdateSignalCatalog::orchestrate(&runtime_plugins, input).await
     }
 

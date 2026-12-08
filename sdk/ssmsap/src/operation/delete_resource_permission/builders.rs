@@ -86,6 +86,7 @@ impl DeleteResourcePermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resource_permission::DeleteResourcePermission::orchestrate(&runtime_plugins, input).await
     }
 

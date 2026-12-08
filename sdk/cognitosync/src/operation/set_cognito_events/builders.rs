@@ -87,6 +87,7 @@ impl SetCognitoEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_cognito_events::SetCognitoEvents::orchestrate(&runtime_plugins, input).await
     }
 

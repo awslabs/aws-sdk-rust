@@ -90,6 +90,7 @@ impl StopStreamProcessorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_stream_processor::StopStreamProcessor::orchestrate(&runtime_plugins, input).await
     }
 

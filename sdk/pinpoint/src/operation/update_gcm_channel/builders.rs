@@ -86,6 +86,7 @@ impl UpdateGcmChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_gcm_channel::UpdateGcmChannel::orchestrate(&runtime_plugins, input).await
     }
 

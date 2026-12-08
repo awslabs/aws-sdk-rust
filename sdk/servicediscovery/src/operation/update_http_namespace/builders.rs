@@ -86,6 +86,7 @@ impl UpdateHttpNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_http_namespace::UpdateHttpNamespace::orchestrate(&runtime_plugins, input).await
     }
 

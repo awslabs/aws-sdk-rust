@@ -86,6 +86,7 @@ impl GetStreamForSegmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_stream_for_segments::GetStreamForSegments::orchestrate(&runtime_plugins, input).await
     }
 

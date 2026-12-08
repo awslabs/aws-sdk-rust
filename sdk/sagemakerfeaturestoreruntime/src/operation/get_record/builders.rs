@@ -80,6 +80,7 @@ impl GetRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_record::GetRecord::orchestrate(&runtime_plugins, input).await
     }
 

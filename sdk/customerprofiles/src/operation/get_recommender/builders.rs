@@ -86,6 +86,7 @@ impl GetRecommenderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_recommender::GetRecommender::orchestrate(&runtime_plugins, input).await
     }
 

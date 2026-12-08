@@ -86,6 +86,7 @@ impl SearchRelevantContentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_relevant_content::SearchRelevantContent::orchestrate(&runtime_plugins, input).await
     }
 

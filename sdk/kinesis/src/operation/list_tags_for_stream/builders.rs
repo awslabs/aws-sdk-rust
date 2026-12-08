@@ -88,6 +88,7 @@ impl ListTagsForStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tags_for_stream::ListTagsForStream::orchestrate(&runtime_plugins, input).await
     }
 

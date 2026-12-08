@@ -86,6 +86,7 @@ impl SubmitRegistrationVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::submit_registration_version::SubmitRegistrationVersion::orchestrate(&runtime_plugins, input).await
     }
 

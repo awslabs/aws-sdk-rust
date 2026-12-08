@@ -88,6 +88,7 @@ impl UpdateWorkspaceAuthenticationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspace_authentication::UpdateWorkspaceAuthentication::orchestrate(&runtime_plugins, input).await
     }
 

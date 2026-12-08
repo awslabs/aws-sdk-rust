@@ -86,6 +86,7 @@ impl AttachInternetGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::attach_internet_gateway::AttachInternetGateway::orchestrate(&runtime_plugins, input).await
     }
 

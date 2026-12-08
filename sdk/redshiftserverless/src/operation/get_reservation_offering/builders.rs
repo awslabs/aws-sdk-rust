@@ -86,6 +86,7 @@ impl GetReservationOfferingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_reservation_offering::GetReservationOffering::orchestrate(&runtime_plugins, input).await
     }
 

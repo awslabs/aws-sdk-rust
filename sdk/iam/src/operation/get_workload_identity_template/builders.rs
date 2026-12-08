@@ -87,6 +87,7 @@ impl GetWorkloadIdentityTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workload_identity_template::GetWorkloadIdentityTemplate::orchestrate(&runtime_plugins, input).await
     }
 

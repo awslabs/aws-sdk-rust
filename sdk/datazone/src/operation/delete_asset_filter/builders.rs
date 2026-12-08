@@ -95,6 +95,7 @@ impl DeleteAssetFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_asset_filter::DeleteAssetFilter::orchestrate(&runtime_plugins, input).await
     }
 

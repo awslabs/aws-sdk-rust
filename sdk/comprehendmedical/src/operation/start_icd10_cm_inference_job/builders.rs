@@ -86,6 +86,7 @@ impl StartICD10CMInferenceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_icd10_cm_inference_job::StartICD10CMInferenceJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RejectConnectionInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_connection_invitation::RejectConnectionInvitation::orchestrate(&runtime_plugins, input).await
     }
 

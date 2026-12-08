@@ -90,6 +90,7 @@ impl UpdateProcurementPortalPreferenceStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_procurement_portal_preference_status::UpdateProcurementPortalPreferenceStatus::orchestrate(&runtime_plugins, input)
             .await
     }

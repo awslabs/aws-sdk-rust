@@ -86,6 +86,7 @@ impl StartDataCollectionByAgentIdsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_data_collection_by_agent_ids::StartDataCollectionByAgentIds::orchestrate(&runtime_plugins, input).await
     }
 

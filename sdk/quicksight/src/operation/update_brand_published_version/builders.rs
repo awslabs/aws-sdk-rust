@@ -86,6 +86,7 @@ impl UpdateBrandPublishedVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_brand_published_version::UpdateBrandPublishedVersion::orchestrate(&runtime_plugins, input).await
     }
 

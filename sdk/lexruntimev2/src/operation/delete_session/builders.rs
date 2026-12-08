@@ -90,6 +90,7 @@ impl DeleteSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_session::DeleteSession::orchestrate(&runtime_plugins, input).await
     }
 

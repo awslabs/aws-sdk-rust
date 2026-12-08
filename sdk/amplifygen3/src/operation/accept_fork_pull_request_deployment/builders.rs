@@ -86,6 +86,7 @@ impl AcceptForkPullRequestDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_fork_pull_request_deployment::AcceptForkPullRequestDeployment::orchestrate(&runtime_plugins, input).await
     }
 

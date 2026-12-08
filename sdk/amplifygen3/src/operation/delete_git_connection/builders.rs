@@ -86,6 +86,7 @@ impl DeleteGitConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_git_connection::DeleteGitConnection::orchestrate(&runtime_plugins, input).await
     }
 

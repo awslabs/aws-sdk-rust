@@ -101,12 +101,14 @@ impl ListSseConnectTransitGatewayAttachmentsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_sse_connect_transit_gateway_attachments::ListSseConnectTransitGatewayAttachmentsOutput {
-                sse_connect_transit_gateway_attachments: self.sse_connect_transit_gateway_attachments
+                sse_connect_transit_gateway_attachments:
+                    self.sse_connect_transit_gateway_attachments
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("sse_connect_transit_gateway_attachments", "sse_connect_transit_gateway_attachments was not specified but it is required when building ListSseConnectTransitGatewayAttachmentsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

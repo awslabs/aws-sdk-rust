@@ -87,6 +87,7 @@ impl CancelGremlinQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_gremlin_query::CancelGremlinQuery::orchestrate(&runtime_plugins, input).await
     }
 

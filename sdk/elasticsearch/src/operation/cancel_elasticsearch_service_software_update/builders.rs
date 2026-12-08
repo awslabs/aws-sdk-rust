@@ -89,6 +89,7 @@ impl CancelElasticsearchServiceSoftwareUpdateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::cancel_elasticsearch_service_software_update::CancelElasticsearchServiceSoftwareUpdate::orchestrate(&runtime_plugins, input)
             .await
     }

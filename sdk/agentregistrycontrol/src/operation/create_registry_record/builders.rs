@@ -86,6 +86,7 @@ impl CreateRegistryRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_registry_record::CreateRegistryRecord::orchestrate(&runtime_plugins, input).await
     }
 
@@ -266,6 +267,27 @@ impl CreateRegistryRecordFluentBuilder {
     /// <p>The custom metadata for the record. Values are strings or JSON booleans.</p>
     pub fn get_custom_metadata(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_custom_metadata()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `custom_metadata` or [`set_custom_metadata`](Self::set_custom_metadata).
+    /// When it is set, the built value's `custom_metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn custom_metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.custom_metadata_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `custom_metadata` or [`set_custom_metadata`](Self::set_custom_metadata) take effect again.
+    pub fn set_custom_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_custom_metadata_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `custom_metadata`, if one was set.
+    pub fn get_custom_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_custom_metadata_v2()
     }
     ///
     /// Adds a key-value pair to `tags`.

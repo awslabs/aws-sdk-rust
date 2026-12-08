@@ -87,6 +87,7 @@ impl GetContactMethodsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_contact_methods::GetContactMethods::orchestrate(&runtime_plugins, input).await
     }
 

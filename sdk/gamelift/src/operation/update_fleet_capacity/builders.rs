@@ -100,6 +100,7 @@ impl UpdateFleetCapacityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_fleet_capacity::UpdateFleetCapacity::orchestrate(&runtime_plugins, input).await
     }
 

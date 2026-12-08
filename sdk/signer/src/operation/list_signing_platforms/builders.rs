@@ -86,6 +86,7 @@ impl ListSigningPlatformsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_signing_platforms::ListSigningPlatforms::orchestrate(&runtime_plugins, input).await
     }
 

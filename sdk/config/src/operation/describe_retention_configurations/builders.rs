@@ -88,6 +88,7 @@ impl DescribeRetentionConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_retention_configurations::DescribeRetentionConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

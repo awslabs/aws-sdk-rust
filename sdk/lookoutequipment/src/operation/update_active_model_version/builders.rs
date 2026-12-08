@@ -90,6 +90,7 @@ impl UpdateActiveModelVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_active_model_version::UpdateActiveModelVersion::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl AssociateGatewayWithClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_gateway_with_cluster::AssociateGatewayWithCluster::orchestrate(&runtime_plugins, input).await
     }
 

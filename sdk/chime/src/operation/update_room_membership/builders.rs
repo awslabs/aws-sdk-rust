@@ -86,6 +86,7 @@ impl UpdateRoomMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_room_membership::UpdateRoomMembership::orchestrate(&runtime_plugins, input).await
     }
 

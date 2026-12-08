@@ -88,6 +88,7 @@ impl DescribeVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_vault::DescribeVault::orchestrate(&runtime_plugins, input).await
     }
 

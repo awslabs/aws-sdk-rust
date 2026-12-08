@@ -86,6 +86,7 @@ impl GetUserSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_user_settings::GetUserSettings::orchestrate(&runtime_plugins, input).await
     }
 

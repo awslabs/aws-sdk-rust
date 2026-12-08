@@ -86,6 +86,7 @@ impl SearchQueuesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_queues::SearchQueues::orchestrate(&runtime_plugins, input).await
     }
 

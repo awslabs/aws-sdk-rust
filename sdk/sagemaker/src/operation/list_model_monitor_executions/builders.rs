@@ -88,6 +88,7 @@ impl ListModelMonitorExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_model_monitor_executions::ListModelMonitorExecutions::orchestrate(&runtime_plugins, input).await
     }
 

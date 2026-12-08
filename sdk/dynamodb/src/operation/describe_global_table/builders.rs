@@ -89,6 +89,7 @@ impl DescribeGlobalTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_global_table::DescribeGlobalTable::orchestrate(&runtime_plugins, input).await
     }
 

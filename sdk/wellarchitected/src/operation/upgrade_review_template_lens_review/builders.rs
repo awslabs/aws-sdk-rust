@@ -86,6 +86,7 @@ impl UpgradeReviewTemplateLensReviewFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::upgrade_review_template_lens_review::UpgradeReviewTemplateLensReview::orchestrate(&runtime_plugins, input).await
     }
 

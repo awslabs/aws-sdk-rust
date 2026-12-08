@@ -89,6 +89,7 @@ impl CreateVoiceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_voice_profile::CreateVoiceProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl UpdateInferenceComponentRuntimeConfigFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_inference_component_runtime_config::UpdateInferenceComponentRuntimeConfig::orchestrate(&runtime_plugins, input).await
     }
 

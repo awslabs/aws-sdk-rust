@@ -86,6 +86,7 @@ impl GetSecurityConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_security_config::GetSecurityConfig::orchestrate(&runtime_plugins, input).await
     }
 

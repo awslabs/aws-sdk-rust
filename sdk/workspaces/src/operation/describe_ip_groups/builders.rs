@@ -86,6 +86,7 @@ impl DescribeIpGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_ip_groups::DescribeIpGroups::orchestrate(&runtime_plugins, input).await
     }
 

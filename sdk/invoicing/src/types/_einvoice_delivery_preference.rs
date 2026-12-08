@@ -4,32 +4,34 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct EinvoiceDeliveryPreference {
-    /// <p>The types of e-invoice documents to be delivered.</p>
+    /// <p>The types of e-invoice documents to be delivered. A <code>CUSTOM</code> preference doesn't support <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub einvoice_delivery_document_types: ::std::vec::Vec<crate::types::EinvoiceDeliveryDocumentType>,
-    /// <p>The types of attachments to include with the e-invoice delivery.</p>
+    /// <p>The types of attachments to include with the e-invoice delivery. Not supported for a <code>CUSTOM</code> preference.</p>
     pub einvoice_delivery_attachment_types: ::std::option::Option<::std::vec::Vec<crate::types::EinvoiceDeliveryAttachmentType>>,
     /// <p>The communication protocol to use for e-invoice delivery. The value depends on the portal:</p>
     /// <ul>
     /// <li>
     /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
     /// <li>
+    /// <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>CXML</code>.</p></li>
+    /// <li>
     /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
     /// </ul>
     pub protocol: crate::types::Protocol,
-    /// <p>The sources of purchase order data to use for e-invoice generation and delivery.</p>
+    /// <p>The sources of purchase order data to use for e-invoice generation and delivery. A <code>CUSTOM</code> preference doesn't support an entry for <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub purchase_order_data_sources: ::std::vec::Vec<crate::types::PurchaseOrderDataSource>,
-    /// <p>The method to use for testing the connection to the procurement portal.</p>
+    /// <p>The method to use for testing the connection to the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>PROD_ENV_DOLLAR_TEST</code>; <code>TEST_ENV_REPLAY_TEST</code> isn't supported. Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code> instead.</p>
     pub connection_testing_method: crate::types::ConnectionTestingMethod,
     /// <p>The date when e-invoice delivery should be activated for this preference.</p>
     pub einvoice_delivery_activation_date: ::aws_smithy_types::DateTime,
 }
 impl EinvoiceDeliveryPreference {
-    /// <p>The types of e-invoice documents to be delivered.</p>
+    /// <p>The types of e-invoice documents to be delivered. A <code>CUSTOM</code> preference doesn't support <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub fn einvoice_delivery_document_types(&self) -> &[crate::types::EinvoiceDeliveryDocumentType] {
         use std::ops::Deref;
         self.einvoice_delivery_document_types.deref()
     }
-    /// <p>The types of attachments to include with the e-invoice delivery.</p>
+    /// <p>The types of attachments to include with the e-invoice delivery. Not supported for a <code>CUSTOM</code> preference.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.einvoice_delivery_attachment_types.is_none()`.
     pub fn einvoice_delivery_attachment_types(&self) -> &[crate::types::EinvoiceDeliveryAttachmentType] {
@@ -40,17 +42,19 @@ impl EinvoiceDeliveryPreference {
     /// <li>
     /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
     /// <li>
+    /// <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>CXML</code>.</p></li>
+    /// <li>
     /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
     /// </ul>
     pub fn protocol(&self) -> &crate::types::Protocol {
         &self.protocol
     }
-    /// <p>The sources of purchase order data to use for e-invoice generation and delivery.</p>
+    /// <p>The sources of purchase order data to use for e-invoice generation and delivery. A <code>CUSTOM</code> preference doesn't support an entry for <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub fn purchase_order_data_sources(&self) -> &[crate::types::PurchaseOrderDataSource] {
         use std::ops::Deref;
         self.purchase_order_data_sources.deref()
     }
-    /// <p>The method to use for testing the connection to the procurement portal.</p>
+    /// <p>The method to use for testing the connection to the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>PROD_ENV_DOLLAR_TEST</code>; <code>TEST_ENV_REPLAY_TEST</code> isn't supported. Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code> instead.</p>
     pub fn connection_testing_method(&self) -> &crate::types::ConnectionTestingMethod {
         &self.connection_testing_method
     }
@@ -82,14 +86,14 @@ impl EinvoiceDeliveryPreferenceBuilder {
     ///
     /// To override the contents of this collection use [`set_einvoice_delivery_document_types`](Self::set_einvoice_delivery_document_types).
     ///
-    /// <p>The types of e-invoice documents to be delivered.</p>
+    /// <p>The types of e-invoice documents to be delivered. A <code>CUSTOM</code> preference doesn't support <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub fn einvoice_delivery_document_types(mut self, input: crate::types::EinvoiceDeliveryDocumentType) -> Self {
         let mut v = self.einvoice_delivery_document_types.unwrap_or_default();
         v.push(input);
         self.einvoice_delivery_document_types = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The types of e-invoice documents to be delivered.</p>
+    /// <p>The types of e-invoice documents to be delivered. A <code>CUSTOM</code> preference doesn't support <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub fn set_einvoice_delivery_document_types(
         mut self,
         input: ::std::option::Option<::std::vec::Vec<crate::types::EinvoiceDeliveryDocumentType>>,
@@ -97,7 +101,7 @@ impl EinvoiceDeliveryPreferenceBuilder {
         self.einvoice_delivery_document_types = input;
         self
     }
-    /// <p>The types of e-invoice documents to be delivered.</p>
+    /// <p>The types of e-invoice documents to be delivered. A <code>CUSTOM</code> preference doesn't support <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub fn get_einvoice_delivery_document_types(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::EinvoiceDeliveryDocumentType>> {
         &self.einvoice_delivery_document_types
     }
@@ -105,14 +109,14 @@ impl EinvoiceDeliveryPreferenceBuilder {
     ///
     /// To override the contents of this collection use [`set_einvoice_delivery_attachment_types`](Self::set_einvoice_delivery_attachment_types).
     ///
-    /// <p>The types of attachments to include with the e-invoice delivery.</p>
+    /// <p>The types of attachments to include with the e-invoice delivery. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn einvoice_delivery_attachment_types(mut self, input: crate::types::EinvoiceDeliveryAttachmentType) -> Self {
         let mut v = self.einvoice_delivery_attachment_types.unwrap_or_default();
         v.push(input);
         self.einvoice_delivery_attachment_types = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The types of attachments to include with the e-invoice delivery.</p>
+    /// <p>The types of attachments to include with the e-invoice delivery. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn set_einvoice_delivery_attachment_types(
         mut self,
         input: ::std::option::Option<::std::vec::Vec<crate::types::EinvoiceDeliveryAttachmentType>>,
@@ -120,7 +124,7 @@ impl EinvoiceDeliveryPreferenceBuilder {
         self.einvoice_delivery_attachment_types = input;
         self
     }
-    /// <p>The types of attachments to include with the e-invoice delivery.</p>
+    /// <p>The types of attachments to include with the e-invoice delivery. Not supported for a <code>CUSTOM</code> preference.</p>
     pub fn get_einvoice_delivery_attachment_types(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::EinvoiceDeliveryAttachmentType>> {
         &self.einvoice_delivery_attachment_types
     }
@@ -128,6 +132,8 @@ impl EinvoiceDeliveryPreferenceBuilder {
     /// <ul>
     /// <li>
     /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
+    /// <li>
+    /// <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>CXML</code>.</p></li>
     /// <li>
     /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
     /// </ul>
@@ -141,6 +147,8 @@ impl EinvoiceDeliveryPreferenceBuilder {
     /// <li>
     /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
     /// <li>
+    /// <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>CXML</code>.</p></li>
+    /// <li>
     /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
     /// </ul>
     pub fn set_protocol(mut self, input: ::std::option::Option<crate::types::Protocol>) -> Self {
@@ -152,6 +160,8 @@ impl EinvoiceDeliveryPreferenceBuilder {
     /// <li>
     /// <p>For Zip, use Universal Business Language (<code>UBL</code>).</p></li>
     /// <li>
+    /// <p>For <code>CUSTOM</code>, this is a placeholder. Set it to <code>CXML</code>.</p></li>
+    /// <li>
     /// <p>For all other procurement portals, use commerce eXtensible Markup Language (cXML).</p></li>
     /// </ul>
     pub fn get_protocol(&self) -> &::std::option::Option<crate::types::Protocol> {
@@ -161,34 +171,34 @@ impl EinvoiceDeliveryPreferenceBuilder {
     ///
     /// To override the contents of this collection use [`set_purchase_order_data_sources`](Self::set_purchase_order_data_sources).
     ///
-    /// <p>The sources of purchase order data to use for e-invoice generation and delivery.</p>
+    /// <p>The sources of purchase order data to use for e-invoice generation and delivery. A <code>CUSTOM</code> preference doesn't support an entry for <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub fn purchase_order_data_sources(mut self, input: crate::types::PurchaseOrderDataSource) -> Self {
         let mut v = self.purchase_order_data_sources.unwrap_or_default();
         v.push(input);
         self.purchase_order_data_sources = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The sources of purchase order data to use for e-invoice generation and delivery.</p>
+    /// <p>The sources of purchase order data to use for e-invoice generation and delivery. A <code>CUSTOM</code> preference doesn't support an entry for <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub fn set_purchase_order_data_sources(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::PurchaseOrderDataSource>>) -> Self {
         self.purchase_order_data_sources = input;
         self
     }
-    /// <p>The sources of purchase order data to use for e-invoice generation and delivery.</p>
+    /// <p>The sources of purchase order data to use for e-invoice generation and delivery. A <code>CUSTOM</code> preference doesn't support an entry for <code>AWS_REQUEST_FOR_PAYMENT</code>.</p>
     pub fn get_purchase_order_data_sources(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::PurchaseOrderDataSource>> {
         &self.purchase_order_data_sources
     }
-    /// <p>The method to use for testing the connection to the procurement portal.</p>
+    /// <p>The method to use for testing the connection to the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>PROD_ENV_DOLLAR_TEST</code>; <code>TEST_ENV_REPLAY_TEST</code> isn't supported. Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code> instead.</p>
     /// This field is required.
     pub fn connection_testing_method(mut self, input: crate::types::ConnectionTestingMethod) -> Self {
         self.connection_testing_method = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The method to use for testing the connection to the procurement portal.</p>
+    /// <p>The method to use for testing the connection to the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>PROD_ENV_DOLLAR_TEST</code>; <code>TEST_ENV_REPLAY_TEST</code> isn't supported. Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code> instead.</p>
     pub fn set_connection_testing_method(mut self, input: ::std::option::Option<crate::types::ConnectionTestingMethod>) -> Self {
         self.connection_testing_method = input;
         self
     }
-    /// <p>The method to use for testing the connection to the procurement portal.</p>
+    /// <p>The method to use for testing the connection to the procurement portal. For a <code>CUSTOM</code> preference, this is a placeholder. Set it to <code>PROD_ENV_DOLLAR_TEST</code>; <code>TEST_ENV_REPLAY_TEST</code> isn't supported. Amazon Web Services sends one test event with the e-invoice ID <code>TEST-EINVOICE</code> instead.</p>
     pub fn get_connection_testing_method(&self) -> &::std::option::Option<crate::types::ConnectionTestingMethod> {
         &self.connection_testing_method
     }

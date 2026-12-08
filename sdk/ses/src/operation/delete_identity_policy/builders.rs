@@ -90,6 +90,7 @@ impl DeleteIdentityPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_identity_policy::DeleteIdentityPolicy::orchestrate(&runtime_plugins, input).await
     }
 

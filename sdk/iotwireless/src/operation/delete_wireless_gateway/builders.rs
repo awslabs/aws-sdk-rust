@@ -95,6 +95,7 @@ impl DeleteWirelessGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_wireless_gateway::DeleteWirelessGateway::orchestrate(&runtime_plugins, input).await
     }
 

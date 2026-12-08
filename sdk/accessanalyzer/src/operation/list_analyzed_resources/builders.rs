@@ -86,6 +86,7 @@ impl ListAnalyzedResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_analyzed_resources::ListAnalyzedResources::orchestrate(&runtime_plugins, input).await
     }
 

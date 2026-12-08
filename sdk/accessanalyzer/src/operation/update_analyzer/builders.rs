@@ -88,6 +88,7 @@ impl UpdateAnalyzerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_analyzer::UpdateAnalyzer::orchestrate(&runtime_plugins, input).await
     }
 

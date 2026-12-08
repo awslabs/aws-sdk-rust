@@ -86,6 +86,7 @@ impl ListCuratedEnvironmentImagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_curated_environment_images::ListCuratedEnvironmentImages::orchestrate(&runtime_plugins, input).await
     }
 

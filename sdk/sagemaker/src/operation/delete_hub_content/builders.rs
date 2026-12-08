@@ -86,6 +86,7 @@ impl DeleteHubContentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hub_content::DeleteHubContent::orchestrate(&runtime_plugins, input).await
     }
 

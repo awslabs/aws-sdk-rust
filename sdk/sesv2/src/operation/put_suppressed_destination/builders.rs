@@ -86,6 +86,7 @@ impl PutSuppressedDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_suppressed_destination::PutSuppressedDestination::orchestrate(&runtime_plugins, input).await
     }
 

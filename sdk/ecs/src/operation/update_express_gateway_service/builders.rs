@@ -88,6 +88,7 @@ impl UpdateExpressGatewayServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_express_gateway_service::UpdateExpressGatewayService::orchestrate(&runtime_plugins, input).await
     }
 

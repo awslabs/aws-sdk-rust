@@ -89,6 +89,7 @@ impl CreateVoiceProfileDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_voice_profile_domain::CreateVoiceProfileDomain::orchestrate(&runtime_plugins, input).await
     }
 

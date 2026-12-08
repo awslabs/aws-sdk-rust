@@ -98,12 +98,14 @@ impl ListAutomatedReasoningPoliciesOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_automated_reasoning_policies::ListAutomatedReasoningPoliciesOutput {
-                automated_reasoning_policy_summaries: self.automated_reasoning_policy_summaries
+                automated_reasoning_policy_summaries:
+                    self.automated_reasoning_policy_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("automated_reasoning_policy_summaries", "automated_reasoning_policy_summaries was not specified but it is required when building ListAutomatedReasoningPoliciesOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

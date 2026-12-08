@@ -86,6 +86,7 @@ impl GetMessageTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_message_template::GetMessageTemplate::orchestrate(&runtime_plugins, input).await
     }
 

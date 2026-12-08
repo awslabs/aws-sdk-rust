@@ -86,6 +86,7 @@ impl CreateTapePoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_tape_pool::CreateTapePool::orchestrate(&runtime_plugins, input).await
     }
 

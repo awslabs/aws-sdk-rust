@@ -99,6 +99,7 @@ impl DescribeTimeSeriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_time_series::DescribeTimeSeries::orchestrate(&runtime_plugins, input).await
     }
 

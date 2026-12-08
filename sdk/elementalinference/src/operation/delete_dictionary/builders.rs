@@ -86,6 +86,7 @@ impl DeleteDictionaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_dictionary::DeleteDictionary::orchestrate(&runtime_plugins, input).await
     }
 

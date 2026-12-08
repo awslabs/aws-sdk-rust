@@ -86,6 +86,7 @@ impl UpdateSamplingRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_sampling_rule::UpdateSamplingRule::orchestrate(&runtime_plugins, input).await
     }
 

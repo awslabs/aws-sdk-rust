@@ -86,6 +86,7 @@ impl ListIncomingTypedLinksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_incoming_typed_links::ListIncomingTypedLinks::orchestrate(&runtime_plugins, input).await
     }
 

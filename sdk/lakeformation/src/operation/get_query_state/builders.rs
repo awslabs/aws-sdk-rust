@@ -86,6 +86,7 @@ impl GetQueryStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_query_state::GetQueryState::orchestrate(&runtime_plugins, input).await
     }
 

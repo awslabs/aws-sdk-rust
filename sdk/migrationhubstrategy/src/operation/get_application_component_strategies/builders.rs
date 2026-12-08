@@ -86,6 +86,7 @@ impl GetApplicationComponentStrategiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_application_component_strategies::GetApplicationComponentStrategies::orchestrate(&runtime_plugins, input).await
     }
 

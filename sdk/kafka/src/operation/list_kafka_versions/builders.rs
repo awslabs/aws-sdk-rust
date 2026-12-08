@@ -86,6 +86,7 @@ impl ListKafkaVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_kafka_versions::ListKafkaVersions::orchestrate(&runtime_plugins, input).await
     }
 

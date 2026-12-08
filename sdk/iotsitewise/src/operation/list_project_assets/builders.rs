@@ -86,6 +86,7 @@ impl ListProjectAssetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_project_assets::ListProjectAssets::orchestrate(&runtime_plugins, input).await
     }
 

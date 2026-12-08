@@ -86,6 +86,7 @@ impl UpdateIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_index::UpdateIndex::orchestrate(&runtime_plugins, input).await
     }
 

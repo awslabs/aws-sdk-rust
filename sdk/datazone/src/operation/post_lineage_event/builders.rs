@@ -86,6 +86,7 @@ impl PostLineageEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::post_lineage_event::PostLineageEvent::orchestrate(&runtime_plugins, input).await
     }
 

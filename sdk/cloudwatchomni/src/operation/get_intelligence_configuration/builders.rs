@@ -86,6 +86,7 @@ impl GetIntelligenceConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_intelligence_configuration::GetIntelligenceConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

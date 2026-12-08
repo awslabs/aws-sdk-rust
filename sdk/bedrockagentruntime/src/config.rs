@@ -1328,7 +1328,7 @@ impl Builder {
     /// use aws_sdk_bedrockagentruntime::config::BehaviorVersion;
     ///
     /// let config = aws_sdk_bedrockagentruntime::Config::builder()
-    ///     .behavior_version(BehaviorVersion::v2023_11_09())
+    ///     .behavior_version(BehaviorVersion::v2026_11_17())
     ///     // ...
     ///     .build();
     /// let client = aws_sdk_bedrockagentruntime::Client::from_conf(config);
@@ -1363,7 +1363,7 @@ impl Builder {
     /// use aws_sdk_bedrockagentruntime::config::BehaviorVersion;
     ///
     /// let config = aws_sdk_bedrockagentruntime::Config::builder()
-    ///     .behavior_version(BehaviorVersion::v2023_11_09())
+    ///     .behavior_version(BehaviorVersion::v2026_11_17())
     ///     // ...
     ///     .build();
     /// let client = aws_sdk_bedrockagentruntime::Client::from_conf(config);
@@ -1711,6 +1711,8 @@ fn service_config_key<'a>(service_id: &'a str, env: &'a str, profile: &'a str) -
 }
 
 pub use ::aws_smithy_async::rt::sleep::Sleep;
+
+pub use ::aws_smithy_schema::serde::DocumentUnionDecodeMode;
 
 pub(crate) fn base_client_runtime_plugins(mut config: crate::Config) -> ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugins {
     let mut configured_plugins = ::std::vec::Vec::new();

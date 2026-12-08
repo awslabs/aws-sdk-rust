@@ -87,6 +87,7 @@ impl AssumeRoleForPodIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_role_for_pod_identity::AssumeRoleForPodIdentity::orchestrate(&runtime_plugins, input).await
     }
 

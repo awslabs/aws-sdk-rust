@@ -87,6 +87,7 @@ impl GetDatasetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dataset::GetDataset::orchestrate(&runtime_plugins, input).await
     }
 

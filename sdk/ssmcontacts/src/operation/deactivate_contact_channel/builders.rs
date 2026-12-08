@@ -86,6 +86,7 @@ impl DeactivateContactChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deactivate_contact_channel::DeactivateContactChannel::orchestrate(&runtime_plugins, input).await
     }
 

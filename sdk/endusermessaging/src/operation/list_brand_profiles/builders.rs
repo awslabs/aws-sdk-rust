@@ -86,6 +86,7 @@ impl ListBrandProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_brand_profiles::ListBrandProfiles::orchestrate(&runtime_plugins, input).await
     }
 

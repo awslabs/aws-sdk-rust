@@ -87,6 +87,7 @@ impl StartSuiteRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_suite_run::StartSuiteRun::orchestrate(&runtime_plugins, input).await
     }
 

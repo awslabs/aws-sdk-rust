@@ -86,6 +86,7 @@ impl EndSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::end_session::EndSession::orchestrate(&runtime_plugins, input).await
     }
 

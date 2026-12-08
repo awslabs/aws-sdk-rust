@@ -86,6 +86,7 @@ impl DeleteSocialConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_social_connection::DeleteSocialConnection::orchestrate(&runtime_plugins, input).await
     }
 

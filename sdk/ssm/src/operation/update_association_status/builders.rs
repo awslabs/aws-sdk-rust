@@ -87,6 +87,7 @@ impl UpdateAssociationStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_association_status::UpdateAssociationStatus::orchestrate(&runtime_plugins, input).await
     }
 

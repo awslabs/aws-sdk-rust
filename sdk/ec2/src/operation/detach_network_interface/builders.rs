@@ -86,6 +86,7 @@ impl DetachNetworkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_network_interface::DetachNetworkInterface::orchestrate(&runtime_plugins, input).await
     }
 

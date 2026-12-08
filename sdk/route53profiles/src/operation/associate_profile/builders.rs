@@ -99,6 +99,7 @@ impl AssociateProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_profile::AssociateProfile::orchestrate(&runtime_plugins, input).await
     }
 

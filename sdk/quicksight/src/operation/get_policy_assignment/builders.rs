@@ -86,6 +86,7 @@ impl GetPolicyAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_policy_assignment::GetPolicyAssignment::orchestrate(&runtime_plugins, input).await
     }
 

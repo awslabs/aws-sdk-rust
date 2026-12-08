@@ -86,6 +86,7 @@ impl UpdateTestGridProjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_test_grid_project::UpdateTestGridProject::orchestrate(&runtime_plugins, input).await
     }
 

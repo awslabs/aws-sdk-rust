@@ -87,6 +87,7 @@ impl StartWebAuthnRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_web_authn_registration::StartWebAuthnRegistration::orchestrate(&runtime_plugins, input).await
     }
 

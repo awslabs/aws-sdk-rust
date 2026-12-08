@@ -86,6 +86,7 @@ impl RemoveRoleFromDBInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_role_from_db_instance::RemoveRoleFromDBInstance::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl SearchQuantumTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_quantum_tasks::SearchQuantumTasks::orchestrate(&runtime_plugins, input).await
     }
 

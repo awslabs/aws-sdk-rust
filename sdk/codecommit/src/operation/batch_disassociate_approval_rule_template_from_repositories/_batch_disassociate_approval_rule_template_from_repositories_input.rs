@@ -89,9 +89,11 @@ impl BatchDisassociateApprovalRuleTemplateFromRepositoriesInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::batch_disassociate_approval_rule_template_from_repositories::BatchDisassociateApprovalRuleTemplateFromRepositoriesInput {
-                approval_rule_template_name: self.approval_rule_template_name
+                approval_rule_template_name:
+                    self.approval_rule_template_name
                 ,
-                repository_names: self.repository_names
+                repository_names:
+                    self.repository_names
                 ,
             }
         )

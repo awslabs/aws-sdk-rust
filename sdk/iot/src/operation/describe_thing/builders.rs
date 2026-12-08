@@ -87,6 +87,7 @@ impl DescribeThingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_thing::DescribeThing::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartDataSourceRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_data_source_run::StartDataSourceRun::orchestrate(&runtime_plugins, input).await
     }
 

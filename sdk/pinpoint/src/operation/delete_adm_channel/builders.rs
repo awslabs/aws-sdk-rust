@@ -86,6 +86,7 @@ impl DeleteAdmChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_adm_channel::DeleteAdmChannel::orchestrate(&runtime_plugins, input).await
     }
 

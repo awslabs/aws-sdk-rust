@@ -86,6 +86,7 @@ impl DeleteAIAgentVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ai_agent_version::DeleteAIAgentVersion::orchestrate(&runtime_plugins, input).await
     }
 

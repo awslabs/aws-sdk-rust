@@ -89,6 +89,7 @@ impl DeleteSigningConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_signing_configuration::DeleteSigningConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

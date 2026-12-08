@@ -86,6 +86,7 @@ impl UpdatePullRequestTitleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_pull_request_title::UpdatePullRequestTitle::orchestrate(&runtime_plugins, input).await
     }
 

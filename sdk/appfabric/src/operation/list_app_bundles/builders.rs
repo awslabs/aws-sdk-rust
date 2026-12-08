@@ -86,6 +86,7 @@ impl ListAppBundlesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_app_bundles::ListAppBundles::orchestrate(&runtime_plugins, input).await
     }
 

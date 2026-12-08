@@ -90,6 +90,7 @@ impl ListDataIngestionJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_ingestion_jobs::ListDataIngestionJobs::orchestrate(&runtime_plugins, input).await
     }
 

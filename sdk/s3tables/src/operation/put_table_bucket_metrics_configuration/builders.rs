@@ -94,6 +94,7 @@ impl PutTableBucketMetricsConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_table_bucket_metrics_configuration::PutTableBucketMetricsConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

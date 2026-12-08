@@ -90,6 +90,7 @@ impl DeleteLabelGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_label_group::DeleteLabelGroup::orchestrate(&runtime_plugins, input).await
     }
 

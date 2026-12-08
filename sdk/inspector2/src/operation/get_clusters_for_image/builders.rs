@@ -86,6 +86,7 @@ impl GetClustersForImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_clusters_for_image::GetClustersForImage::orchestrate(&runtime_plugins, input).await
     }
 

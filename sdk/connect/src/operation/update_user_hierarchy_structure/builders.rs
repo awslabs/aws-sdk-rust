@@ -86,6 +86,7 @@ impl UpdateUserHierarchyStructureFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_hierarchy_structure::UpdateUserHierarchyStructure::orchestrate(&runtime_plugins, input).await
     }
 

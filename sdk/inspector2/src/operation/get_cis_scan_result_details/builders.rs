@@ -86,6 +86,7 @@ impl GetCisScanResultDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cis_scan_result_details::GetCisScanResultDetails::orchestrate(&runtime_plugins, input).await
     }
 

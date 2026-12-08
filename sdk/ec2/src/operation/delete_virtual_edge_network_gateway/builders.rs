@@ -86,6 +86,7 @@ impl DeleteVirtualEdgeNetworkGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_virtual_edge_network_gateway::DeleteVirtualEdgeNetworkGateway::orchestrate(&runtime_plugins, input).await
     }
 

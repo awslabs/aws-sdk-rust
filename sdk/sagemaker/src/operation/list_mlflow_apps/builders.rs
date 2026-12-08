@@ -86,6 +86,7 @@ impl ListMlflowAppsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_mlflow_apps::ListMlflowApps::orchestrate(&runtime_plugins, input).await
     }
 

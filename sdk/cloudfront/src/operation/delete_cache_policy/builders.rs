@@ -88,6 +88,7 @@ impl DeleteCachePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cache_policy::DeleteCachePolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl StopReplicationToReplicaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_replication_to_replica::StopReplicationToReplica::orchestrate(&runtime_plugins, input).await
     }
 

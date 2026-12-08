@@ -96,6 +96,7 @@ impl DescribeContainerFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_container_fleet::DescribeContainerFleet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl DeleteApplicationAuthenticationMethodFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_application_authentication_method::DeleteApplicationAuthenticationMethod::orchestrate(&runtime_plugins, input).await
     }
 

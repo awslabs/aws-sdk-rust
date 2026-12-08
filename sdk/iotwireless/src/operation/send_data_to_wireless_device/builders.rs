@@ -86,6 +86,7 @@ impl SendDataToWirelessDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_data_to_wireless_device::SendDataToWirelessDevice::orchestrate(&runtime_plugins, input).await
     }
 

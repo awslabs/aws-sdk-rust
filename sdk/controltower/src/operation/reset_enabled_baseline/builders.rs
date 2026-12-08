@@ -86,6 +86,7 @@ impl ResetEnabledBaselineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_enabled_baseline::ResetEnabledBaseline::orchestrate(&runtime_plugins, input).await
     }
 

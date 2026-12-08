@@ -88,6 +88,7 @@ impl GetBotsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bots::GetBots::orchestrate(&runtime_plugins, input).await
     }
 

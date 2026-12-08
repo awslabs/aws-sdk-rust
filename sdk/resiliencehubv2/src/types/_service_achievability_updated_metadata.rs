@@ -12,6 +12,8 @@ pub struct ServiceAchievabilityUpdatedMetadata {
     pub multi_az_rto_rpo: ::std::option::Option<::std::string::String>,
     /// <p>The updated achievability status of the multi-Region RTO and RPO targets.</p>
     pub multi_region_rto_rpo: ::std::option::Option<::std::string::String>,
+    /// <p>Specifies the updated achievability status of the data recovery time between backups.</p>
+    pub data_recovery_time_between_backups: ::std::option::Option<::std::string::String>,
 }
 impl ServiceAchievabilityUpdatedMetadata {
     /// <p>The assessment identifier that triggered the update.</p>
@@ -30,6 +32,10 @@ impl ServiceAchievabilityUpdatedMetadata {
     pub fn multi_region_rto_rpo(&self) -> ::std::option::Option<&str> {
         self.multi_region_rto_rpo.as_deref()
     }
+    /// <p>Specifies the updated achievability status of the data recovery time between backups.</p>
+    pub fn data_recovery_time_between_backups(&self) -> ::std::option::Option<&str> {
+        self.data_recovery_time_between_backups.as_deref()
+    }
 }
 impl ServiceAchievabilityUpdatedMetadata {
     /// Creates a new builder-style object to manufacture [`ServiceAchievabilityUpdatedMetadata`](crate::types::ServiceAchievabilityUpdatedMetadata).
@@ -46,6 +52,7 @@ pub struct ServiceAchievabilityUpdatedMetadataBuilder {
     pub(crate) availability_slo: ::std::option::Option<::std::string::String>,
     pub(crate) multi_az_rto_rpo: ::std::option::Option<::std::string::String>,
     pub(crate) multi_region_rto_rpo: ::std::option::Option<::std::string::String>,
+    pub(crate) data_recovery_time_between_backups: ::std::option::Option<::std::string::String>,
 }
 impl ServiceAchievabilityUpdatedMetadataBuilder {
     /// <p>The assessment identifier that triggered the update.</p>
@@ -104,6 +111,20 @@ impl ServiceAchievabilityUpdatedMetadataBuilder {
     pub fn get_multi_region_rto_rpo(&self) -> &::std::option::Option<::std::string::String> {
         &self.multi_region_rto_rpo
     }
+    /// <p>Specifies the updated achievability status of the data recovery time between backups.</p>
+    pub fn data_recovery_time_between_backups(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.data_recovery_time_between_backups = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>Specifies the updated achievability status of the data recovery time between backups.</p>
+    pub fn set_data_recovery_time_between_backups(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.data_recovery_time_between_backups = input;
+        self
+    }
+    /// <p>Specifies the updated achievability status of the data recovery time between backups.</p>
+    pub fn get_data_recovery_time_between_backups(&self) -> &::std::option::Option<::std::string::String> {
+        &self.data_recovery_time_between_backups
+    }
     /// Consumes the builder and constructs a [`ServiceAchievabilityUpdatedMetadata`](crate::types::ServiceAchievabilityUpdatedMetadata).
     pub fn build(self) -> crate::types::ServiceAchievabilityUpdatedMetadata {
         crate::types::ServiceAchievabilityUpdatedMetadata {
@@ -111,6 +132,7 @@ impl ServiceAchievabilityUpdatedMetadataBuilder {
             availability_slo: self.availability_slo,
             multi_az_rto_rpo: self.multi_az_rto_rpo,
             multi_region_rto_rpo: self.multi_region_rto_rpo,
+            data_recovery_time_between_backups: self.data_recovery_time_between_backups,
         }
     }
 }

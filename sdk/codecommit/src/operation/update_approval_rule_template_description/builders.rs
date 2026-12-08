@@ -89,6 +89,7 @@ impl UpdateApprovalRuleTemplateDescriptionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_approval_rule_template_description::UpdateApprovalRuleTemplateDescription::orchestrate(&runtime_plugins, input).await
     }
 

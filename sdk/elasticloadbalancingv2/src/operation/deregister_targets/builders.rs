@@ -97,6 +97,7 @@ impl DeregisterTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_targets::DeregisterTargets::orchestrate(&runtime_plugins, input).await
     }
 

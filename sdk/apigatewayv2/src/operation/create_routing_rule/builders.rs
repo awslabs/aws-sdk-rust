@@ -86,6 +86,7 @@ impl CreateRoutingRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_routing_rule::CreateRoutingRule::orchestrate(&runtime_plugins, input).await
     }
 

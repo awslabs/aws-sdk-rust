@@ -94,12 +94,14 @@ impl GetWorkloadIdentityProviderDeletionStatusOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_workload_identity_provider_deletion_status::GetWorkloadIdentityProviderDeletionStatusOutput {
-                workload_identity_provider_arn: self.workload_identity_provider_arn
+                workload_identity_provider_arn:
+                    self.workload_identity_provider_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("workload_identity_provider_arn", "workload_identity_provider_arn was not specified but it is required when building GetWorkloadIdentityProviderDeletionStatusOutput")
                     )?
                 ,
-                status: self.status
+                status:
+                    self.status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("status", "status was not specified but it is required when building GetWorkloadIdentityProviderDeletionStatusOutput")
                     )?

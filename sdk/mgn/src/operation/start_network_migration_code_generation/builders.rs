@@ -87,6 +87,7 @@ impl StartNetworkMigrationCodeGenerationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::start_network_migration_code_generation::StartNetworkMigrationCodeGeneration::orchestrate(&runtime_plugins, input).await
     }
 

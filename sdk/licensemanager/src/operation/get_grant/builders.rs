@@ -80,6 +80,7 @@ impl GetGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_grant::GetGrant::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeletePlacementGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_placement_group::DeletePlacementGroup::orchestrate(&runtime_plugins, input).await
     }
 

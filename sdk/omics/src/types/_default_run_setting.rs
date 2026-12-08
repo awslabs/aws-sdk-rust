@@ -2,7 +2,7 @@
 
 /// <p>Shared configuration applied to all runs in a batch. Fields specified in a per-run <code>InlineSetting</code> entry override the corresponding fields in this object for that run. The <code>parameters</code> and <code>runTags</code> fields are merged rather than replaced — run-specific values take precedence when keys overlap.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct DefaultRunSetting {
     /// <p>The identifier of the workflow to run.</p>
     pub workflow_id: ::std::string::String,
@@ -52,6 +52,8 @@ pub struct DefaultRunSetting {
     pub scratch_storage_mode: ::std::option::Option<crate::types::ScratchStorageMode>,
     /// <p>Specifies whether each workflow run in the batch can read inputs from Amazon Simple Storage Service (Amazon S3) buckets that use Requester Pays. Your account pays the request and data transfer charges for those reads. The default is <code>false</code>.</p>
     pub requester_pays_enabled: ::std::option::Option<bool>,
+    parameters_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    engine_settings_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl DefaultRunSetting {
     /// <p>The identifier of the workflow to run.</p>
@@ -153,6 +155,66 @@ impl DefaultRunSetting {
         self.requester_pays_enabled
     }
 }
+impl ::std::fmt::Debug for DefaultRunSetting {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("DefaultRunSetting");
+        formatter.field("workflow_id", &self.workflow_id);
+        formatter.field("workflow_type", &self.workflow_type);
+        formatter.field("role_arn", &self.role_arn);
+        formatter.field("name", &self.name);
+        formatter.field("cache_id", &self.cache_id);
+        formatter.field("cache_behavior", &self.cache_behavior);
+        formatter.field("run_group_id", &self.run_group_id);
+        formatter.field("priority", &self.priority);
+        formatter.field("parameters", &self.parameters);
+        formatter.field("storage_capacity", &self.storage_capacity);
+        formatter.field("output_uri", &self.output_uri);
+        formatter.field("log_level", &self.log_level);
+        formatter.field("run_tags", &self.run_tags);
+        formatter.field("retention_mode", &self.retention_mode);
+        formatter.field("storage_type", &self.storage_type);
+        formatter.field("workflow_owner_id", &self.workflow_owner_id);
+        formatter.field("output_bucket_owner_id", &self.output_bucket_owner_id);
+        formatter.field("workflow_version_name", &self.workflow_version_name);
+        formatter.field("networking_mode", &self.networking_mode);
+        formatter.field("configuration_name", &self.configuration_name);
+        formatter.field("session_policy", &self.session_policy);
+        formatter.field("engine_settings", &self.engine_settings);
+        formatter.field("scratch_storage_mode", &self.scratch_storage_mode);
+        formatter.field("requester_pays_enabled", &self.requester_pays_enabled);
+        formatter.finish()
+    }
+}
+impl DefaultRunSetting {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`, unless `parameters` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `parameters` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `parameters` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `parameters`.
+    pub fn parameters_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.parameters_v2.0.as_ref(), self.parameters.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`, unless `engine_settings` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `engine_settings` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `engine_settings` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `engine_settings`.
+    pub fn engine_settings_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.engine_settings_v2.0.as_ref(), self.engine_settings.as_ref())
+    }
+}
 impl DefaultRunSetting {
     /// Creates a new builder-style object to manufacture [`DefaultRunSetting`](crate::types::DefaultRunSetting).
     pub fn builder() -> crate::types::builders::DefaultRunSettingBuilder {
@@ -161,7 +223,7 @@ impl DefaultRunSetting {
 }
 
 /// A builder for [`DefaultRunSetting`](crate::types::DefaultRunSetting).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct DefaultRunSettingBuilder {
     pub(crate) workflow_id: ::std::option::Option<::std::string::String>,
@@ -188,6 +250,8 @@ pub struct DefaultRunSettingBuilder {
     pub(crate) engine_settings: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) scratch_storage_mode: ::std::option::Option<crate::types::ScratchStorageMode>,
     pub(crate) requester_pays_enabled: ::std::option::Option<bool>,
+    pub(crate) parameters_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) engine_settings_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl DefaultRunSettingBuilder {
     /// <p>The identifier of the workflow to run.</p>
@@ -534,6 +598,48 @@ impl DefaultRunSettingBuilder {
     pub fn get_requester_pays_enabled(&self) -> &::std::option::Option<bool> {
         &self.requester_pays_enabled
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `parameters` or [`set_parameters`](Self::set_parameters).
+    /// When it is set, the built value's `parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn parameters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.parameters_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `parameters` or [`set_parameters`](Self::set_parameters) take effect again.
+    pub fn set_parameters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.parameters_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`, if one was set.
+    pub fn get_parameters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.parameters_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `engine_settings` or [`set_engine_settings`](Self::set_engine_settings).
+    /// When it is set, the built value's `engine_settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn engine_settings_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.engine_settings_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `engine_settings` or [`set_engine_settings`](Self::set_engine_settings) take effect again.
+    pub fn set_engine_settings_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.engine_settings_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`, if one was set.
+    pub fn get_engine_settings_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.engine_settings_v2
+    }
     /// Consumes the builder and constructs a [`DefaultRunSetting`](crate::types::DefaultRunSetting).
     /// This method will fail if any of the following fields are not set:
     /// - [`workflow_id`](crate::types::builders::DefaultRunSettingBuilder::workflow_id)
@@ -558,7 +664,7 @@ impl DefaultRunSettingBuilder {
             cache_behavior: self.cache_behavior,
             run_group_id: self.run_group_id,
             priority: self.priority,
-            parameters: self.parameters,
+            parameters: crate::document_v2_slot::public_value(self.parameters_v2.as_ref(), self.parameters),
             storage_capacity: self.storage_capacity,
             output_uri: self.output_uri,
             log_level: self.log_level,
@@ -571,9 +677,41 @@ impl DefaultRunSettingBuilder {
             networking_mode: self.networking_mode,
             configuration_name: self.configuration_name,
             session_policy: self.session_policy,
-            engine_settings: self.engine_settings,
+            engine_settings: crate::document_v2_slot::public_value(self.engine_settings_v2.as_ref(), self.engine_settings),
             scratch_storage_mode: self.scratch_storage_mode,
             requester_pays_enabled: self.requester_pays_enabled,
+            parameters_v2: crate::document_v2_slot::DocumentV2Slot(self.parameters_v2),
+            engine_settings_v2: crate::document_v2_slot::DocumentV2Slot(self.engine_settings_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for DefaultRunSettingBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("DefaultRunSettingBuilder");
+        formatter.field("workflow_id", &self.workflow_id);
+        formatter.field("workflow_type", &self.workflow_type);
+        formatter.field("role_arn", &self.role_arn);
+        formatter.field("name", &self.name);
+        formatter.field("cache_id", &self.cache_id);
+        formatter.field("cache_behavior", &self.cache_behavior);
+        formatter.field("run_group_id", &self.run_group_id);
+        formatter.field("priority", &self.priority);
+        formatter.field("parameters", &self.parameters);
+        formatter.field("storage_capacity", &self.storage_capacity);
+        formatter.field("output_uri", &self.output_uri);
+        formatter.field("log_level", &self.log_level);
+        formatter.field("run_tags", &self.run_tags);
+        formatter.field("retention_mode", &self.retention_mode);
+        formatter.field("storage_type", &self.storage_type);
+        formatter.field("workflow_owner_id", &self.workflow_owner_id);
+        formatter.field("output_bucket_owner_id", &self.output_bucket_owner_id);
+        formatter.field("workflow_version_name", &self.workflow_version_name);
+        formatter.field("networking_mode", &self.networking_mode);
+        formatter.field("configuration_name", &self.configuration_name);
+        formatter.field("session_policy", &self.session_policy);
+        formatter.field("engine_settings", &self.engine_settings);
+        formatter.field("scratch_storage_mode", &self.scratch_storage_mode);
+        formatter.field("requester_pays_enabled", &self.requester_pays_enabled);
+        formatter.finish()
     }
 }

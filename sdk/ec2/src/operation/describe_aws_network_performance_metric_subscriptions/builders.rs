@@ -86,6 +86,7 @@ impl DescribeAwsNetworkPerformanceMetricSubscriptionsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::describe_aws_network_performance_metric_subscriptions::DescribeAwsNetworkPerformanceMetricSubscriptions::orchestrate(
             &runtime_plugins,
             input,

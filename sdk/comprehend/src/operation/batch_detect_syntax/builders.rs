@@ -86,6 +86,7 @@ impl BatchDetectSyntaxFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_detect_syntax::BatchDetectSyntax::orchestrate(&runtime_plugins, input).await
     }
 

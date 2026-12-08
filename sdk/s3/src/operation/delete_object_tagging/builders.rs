@@ -100,6 +100,7 @@ impl DeleteObjectTaggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_object_tagging::DeleteObjectTagging::orchestrate(&runtime_plugins, input).await
     }
 

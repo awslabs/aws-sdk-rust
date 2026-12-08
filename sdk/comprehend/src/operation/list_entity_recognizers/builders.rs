@@ -87,6 +87,7 @@ impl ListEntityRecognizersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_entity_recognizers::ListEntityRecognizers::orchestrate(&runtime_plugins, input).await
     }
 

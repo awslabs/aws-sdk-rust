@@ -86,6 +86,7 @@ impl ListTagsForVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tags_for_vault::ListTagsForVault::orchestrate(&runtime_plugins, input).await
     }
 

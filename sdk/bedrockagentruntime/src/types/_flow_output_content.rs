@@ -6,6 +6,8 @@
 pub enum FlowOutputContent {
     /// <p>The content in the output.</p>
     Document(::aws_smithy_types::Document),
+    /// Contains the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `document` member.
+    DocumentV2(::aws_smithy_types::DocumentV2),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -30,6 +32,18 @@ impl FlowOutputContent {
     /// Returns true if this is a [`Document`](crate::types::FlowOutputContent::Document).
     pub fn is_document(&self) -> bool {
         self.as_document().is_ok()
+    }
+    /// Tries to extract the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `document` member. Returns `Err(&Self)` for every other variant.
+    pub fn as_document_v2(&self) -> ::std::result::Result<&::aws_smithy_types::DocumentV2, &Self> {
+        if let Self::DocumentV2(value) = self {
+            ::std::result::Result::Ok(value)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is [`DocumentV2`](Self::DocumentV2).
+    pub fn is_document_v2(&self) -> bool {
+        self.as_document_v2().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

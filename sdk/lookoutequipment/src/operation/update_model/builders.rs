@@ -90,6 +90,7 @@ impl UpdateModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_model::UpdateModel::orchestrate(&runtime_plugins, input).await
     }
 

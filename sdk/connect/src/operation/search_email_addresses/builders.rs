@@ -86,6 +86,7 @@ impl SearchEmailAddressesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_email_addresses::SearchEmailAddresses::orchestrate(&runtime_plugins, input).await
     }
 

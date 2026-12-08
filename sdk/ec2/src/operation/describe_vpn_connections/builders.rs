@@ -87,6 +87,7 @@ impl DescribeVpnConnectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_vpn_connections::DescribeVpnConnections::orchestrate(&runtime_plugins, input).await
     }
 

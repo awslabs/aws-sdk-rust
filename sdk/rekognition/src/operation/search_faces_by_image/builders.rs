@@ -97,6 +97,7 @@ impl SearchFacesByImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_faces_by_image::SearchFacesByImage::orchestrate(&runtime_plugins, input).await
     }
 

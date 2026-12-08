@@ -88,6 +88,7 @@ impl TagCertificateAuthorityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_certificate_authority::TagCertificateAuthority::orchestrate(&runtime_plugins, input).await
     }
 

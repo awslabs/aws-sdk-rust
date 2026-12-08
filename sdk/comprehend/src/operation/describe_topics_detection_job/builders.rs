@@ -86,6 +86,7 @@ impl DescribeTopicsDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_topics_detection_job::DescribeTopicsDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

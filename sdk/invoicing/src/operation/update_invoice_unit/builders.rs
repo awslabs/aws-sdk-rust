@@ -86,6 +86,7 @@ impl UpdateInvoiceUnitFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_invoice_unit::UpdateInvoiceUnit::orchestrate(&runtime_plugins, input).await
     }
 

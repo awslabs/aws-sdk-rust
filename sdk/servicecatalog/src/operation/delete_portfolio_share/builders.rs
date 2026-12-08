@@ -87,6 +87,7 @@ impl DeletePortfolioShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_portfolio_share::DeletePortfolioShare::orchestrate(&runtime_plugins, input).await
     }
 

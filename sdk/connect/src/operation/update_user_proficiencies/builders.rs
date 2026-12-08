@@ -86,6 +86,7 @@ impl UpdateUserProficienciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_proficiencies::UpdateUserProficiencies::orchestrate(&runtime_plugins, input).await
     }
 

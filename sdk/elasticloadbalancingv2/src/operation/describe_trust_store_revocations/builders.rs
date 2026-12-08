@@ -86,6 +86,7 @@ impl DescribeTrustStoreRevocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_trust_store_revocations::DescribeTrustStoreRevocations::orchestrate(&runtime_plugins, input).await
     }
 

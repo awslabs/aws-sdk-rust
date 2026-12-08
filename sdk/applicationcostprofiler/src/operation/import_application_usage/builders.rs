@@ -87,6 +87,7 @@ impl ImportApplicationUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_application_usage::ImportApplicationUsage::orchestrate(&runtime_plugins, input).await
     }
 

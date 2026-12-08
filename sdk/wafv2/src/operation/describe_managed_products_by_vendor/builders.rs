@@ -86,6 +86,7 @@ impl DescribeManagedProductsByVendorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_managed_products_by_vendor::DescribeManagedProductsByVendor::orchestrate(&runtime_plugins, input).await
     }
 

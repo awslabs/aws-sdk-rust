@@ -86,6 +86,7 @@ impl GetDbBackupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_db_backup::GetDbBackup::orchestrate(&runtime_plugins, input).await
     }
 

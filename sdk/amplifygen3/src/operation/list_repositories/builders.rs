@@ -86,6 +86,7 @@ impl ListRepositoriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_repositories::ListRepositories::orchestrate(&runtime_plugins, input).await
     }
 

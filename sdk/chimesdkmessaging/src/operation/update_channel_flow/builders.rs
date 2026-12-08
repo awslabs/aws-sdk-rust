@@ -86,6 +86,7 @@ impl UpdateChannelFlowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_channel_flow::UpdateChannelFlow::orchestrate(&runtime_plugins, input).await
     }
 

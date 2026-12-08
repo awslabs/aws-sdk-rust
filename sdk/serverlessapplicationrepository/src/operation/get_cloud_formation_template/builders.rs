@@ -86,6 +86,7 @@ impl GetCloudFormationTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cloud_formation_template::GetCloudFormationTemplate::orchestrate(&runtime_plugins, input).await
     }
 

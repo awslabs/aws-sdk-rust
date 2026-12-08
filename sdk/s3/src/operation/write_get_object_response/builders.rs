@@ -98,6 +98,7 @@ impl WriteGetObjectResponseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::write_get_object_response::WriteGetObjectResponse::orchestrate(&runtime_plugins, input).await
     }
 

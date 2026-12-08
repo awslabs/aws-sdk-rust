@@ -89,6 +89,7 @@ impl DescribeCapacityBlockExtensionHistoryFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_capacity_block_extension_history::DescribeCapacityBlockExtensionHistory::orchestrate(&runtime_plugins, input).await
     }
 

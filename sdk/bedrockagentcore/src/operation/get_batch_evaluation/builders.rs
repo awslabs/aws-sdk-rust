@@ -86,6 +86,7 @@ impl GetBatchEvaluationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_batch_evaluation::GetBatchEvaluation::orchestrate(&runtime_plugins, input).await
     }
 

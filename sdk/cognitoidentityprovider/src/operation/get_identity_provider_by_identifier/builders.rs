@@ -86,6 +86,7 @@ impl GetIdentityProviderByIdentifierFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_identity_provider_by_identifier::GetIdentityProviderByIdentifier::orchestrate(&runtime_plugins, input).await
     }
 

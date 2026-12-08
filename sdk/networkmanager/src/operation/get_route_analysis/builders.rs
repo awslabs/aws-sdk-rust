@@ -86,6 +86,7 @@ impl GetRouteAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_route_analysis::GetRouteAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

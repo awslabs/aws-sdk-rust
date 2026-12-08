@@ -88,6 +88,7 @@ impl PutCorsPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_cors_policy::PutCorsPolicy::orchestrate(&runtime_plugins, input).await
     }
 

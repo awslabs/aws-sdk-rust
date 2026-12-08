@@ -87,6 +87,7 @@ impl DeleteOptOutListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_opt_out_list::DeleteOptOutList::orchestrate(&runtime_plugins, input).await
     }
 

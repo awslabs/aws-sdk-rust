@@ -94,6 +94,7 @@ impl UpdateClusterExtensionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cluster_extension::UpdateClusterExtension::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteWorkflowDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workflow_definition::DeleteWorkflowDefinition::orchestrate(&runtime_plugins, input).await
     }
 

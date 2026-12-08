@@ -87,6 +87,7 @@ impl UpdateSiteRackPhysicalPropertiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_site_rack_physical_properties::UpdateSiteRackPhysicalProperties::orchestrate(&runtime_plugins, input).await
     }
 

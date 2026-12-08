@@ -86,6 +86,7 @@ impl GetSignedBluinsightsUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_signed_bluinsights_url::GetSignedBluinsightsUrl::orchestrate(&runtime_plugins, input).await
     }
 

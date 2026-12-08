@@ -90,6 +90,7 @@ impl StopServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_server::StopServer::orchestrate(&runtime_plugins, input).await
     }
 

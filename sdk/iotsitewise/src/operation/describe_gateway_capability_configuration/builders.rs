@@ -100,6 +100,7 @@ impl DescribeGatewayCapabilityConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_gateway_capability_configuration::DescribeGatewayCapabilityConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

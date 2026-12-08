@@ -86,6 +86,7 @@ impl DeleteApplicationFromEnvironmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_application_from_environment::DeleteApplicationFromEnvironment::orchestrate(&runtime_plugins, input).await
     }
 

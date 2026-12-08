@@ -86,6 +86,7 @@ impl ListCheckSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_check_summaries::ListCheckSummaries::orchestrate(&runtime_plugins, input).await
     }
 

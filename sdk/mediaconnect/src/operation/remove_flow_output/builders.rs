@@ -86,6 +86,7 @@ impl RemoveFlowOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_flow_output::RemoveFlowOutput::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteImageBuilderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_image_builder::DeleteImageBuilder::orchestrate(&runtime_plugins, input).await
     }
 

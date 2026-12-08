@@ -87,6 +87,7 @@ impl SetInstanceHealthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_instance_health::SetInstanceHealth::orchestrate(&runtime_plugins, input).await
     }
 

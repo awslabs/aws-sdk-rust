@@ -86,6 +86,7 @@ impl UpdateCostAllocationTagsStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_cost_allocation_tags_status::UpdateCostAllocationTagsStatus::orchestrate(&runtime_plugins, input).await
     }
 

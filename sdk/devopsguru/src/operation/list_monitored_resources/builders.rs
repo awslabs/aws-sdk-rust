@@ -86,6 +86,7 @@ impl ListMonitoredResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_monitored_resources::ListMonitoredResources::orchestrate(&runtime_plugins, input).await
     }
 

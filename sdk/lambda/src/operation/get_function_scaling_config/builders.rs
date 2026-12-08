@@ -86,6 +86,7 @@ impl GetFunctionScalingConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_function_scaling_config::GetFunctionScalingConfig::orchestrate(&runtime_plugins, input).await
     }
 

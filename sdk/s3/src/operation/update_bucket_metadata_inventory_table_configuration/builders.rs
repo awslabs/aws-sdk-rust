@@ -130,6 +130,7 @@ impl UpdateBucketMetadataInventoryTableConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::update_bucket_metadata_inventory_table_configuration::UpdateBucketMetadataInventoryTableConfiguration::orchestrate(
             &runtime_plugins,
             input,

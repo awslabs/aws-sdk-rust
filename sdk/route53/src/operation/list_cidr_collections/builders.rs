@@ -86,6 +86,7 @@ impl ListCidrCollectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cidr_collections::ListCidrCollections::orchestrate(&runtime_plugins, input).await
     }
 

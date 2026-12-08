@@ -86,6 +86,7 @@ impl ListHealthChecksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_health_checks::ListHealthChecks::orchestrate(&runtime_plugins, input).await
     }
 

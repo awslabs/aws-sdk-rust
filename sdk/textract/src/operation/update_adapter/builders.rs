@@ -86,6 +86,7 @@ impl UpdateAdapterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_adapter::UpdateAdapter::orchestrate(&runtime_plugins, input).await
     }
 

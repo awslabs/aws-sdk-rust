@@ -86,6 +86,7 @@ impl DeleteInvestigationGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_investigation_group_policy::DeleteInvestigationGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

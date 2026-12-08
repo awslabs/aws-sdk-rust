@@ -86,6 +86,7 @@ impl DescribeResourceCollectionHealthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_resource_collection_health::DescribeResourceCollectionHealth::orchestrate(&runtime_plugins, input).await
     }
 

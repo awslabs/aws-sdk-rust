@@ -86,6 +86,7 @@ impl DescribeDeliveryDestinationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_delivery_destinations::DescribeDeliveryDestinations::orchestrate(&runtime_plugins, input).await
     }
 

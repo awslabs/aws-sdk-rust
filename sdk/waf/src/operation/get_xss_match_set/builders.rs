@@ -90,6 +90,7 @@ impl GetXssMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_xss_match_set::GetXssMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

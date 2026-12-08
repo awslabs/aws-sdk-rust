@@ -86,6 +86,7 @@ impl GetPlaybackConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_playback_configuration::GetPlaybackConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

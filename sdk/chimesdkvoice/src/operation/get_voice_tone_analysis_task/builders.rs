@@ -86,6 +86,7 @@ impl GetVoiceToneAnalysisTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_voice_tone_analysis_task::GetVoiceToneAnalysisTask::orchestrate(&runtime_plugins, input).await
     }
 

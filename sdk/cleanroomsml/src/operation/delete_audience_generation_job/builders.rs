@@ -86,6 +86,7 @@ impl DeleteAudienceGenerationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_audience_generation_job::DeleteAudienceGenerationJob::orchestrate(&runtime_plugins, input).await
     }
 

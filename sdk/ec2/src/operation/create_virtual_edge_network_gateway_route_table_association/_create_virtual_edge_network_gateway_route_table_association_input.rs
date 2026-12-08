@@ -167,17 +167,23 @@ impl CreateVirtualEdgeNetworkGatewayRouteTableAssociationInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::create_virtual_edge_network_gateway_route_table_association::CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput {
-                bgp_options: self.bgp_options
+                bgp_options:
+                    self.bgp_options
                 ,
-                client_token: self.client_token
+                client_token:
+                    self.client_token
                 ,
-                virtual_edge_network_gateway_route_table_id: self.virtual_edge_network_gateway_route_table_id
+                virtual_edge_network_gateway_route_table_id:
+                    self.virtual_edge_network_gateway_route_table_id
                 ,
-                dry_run: self.dry_run
+                dry_run:
+                    self.dry_run
                 ,
-                secondary_subnet_id: self.secondary_subnet_id
+                secondary_subnet_id:
+                    self.secondary_subnet_id
                 ,
-                tag_specifications: self.tag_specifications
+                tag_specifications:
+                    self.tag_specifications
                 ,
             }
         )

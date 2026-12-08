@@ -86,6 +86,7 @@ impl DeleteVpcLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_vpc_link::DeleteVpcLink::orchestrate(&runtime_plugins, input).await
     }
 

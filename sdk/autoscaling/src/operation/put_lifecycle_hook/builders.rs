@@ -105,6 +105,7 @@ impl PutLifecycleHookFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_lifecycle_hook::PutLifecycleHook::orchestrate(&runtime_plugins, input).await
     }
 

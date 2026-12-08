@@ -86,6 +86,7 @@ impl GetCompatibleVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_compatible_versions::GetCompatibleVersions::orchestrate(&runtime_plugins, input).await
     }
 

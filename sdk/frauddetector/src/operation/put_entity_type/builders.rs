@@ -86,6 +86,7 @@ impl PutEntityTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_entity_type::PutEntityType::orchestrate(&runtime_plugins, input).await
     }
 

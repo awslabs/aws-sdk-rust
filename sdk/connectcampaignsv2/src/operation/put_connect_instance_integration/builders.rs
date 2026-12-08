@@ -86,6 +86,7 @@ impl PutConnectInstanceIntegrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_connect_instance_integration::PutConnectInstanceIntegration::orchestrate(&runtime_plugins, input).await
     }
 

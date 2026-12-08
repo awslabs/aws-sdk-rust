@@ -87,6 +87,7 @@ impl CreateLocationObjectStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_location_object_storage::CreateLocationObjectStorage::orchestrate(&runtime_plugins, input).await
     }
 

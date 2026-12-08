@@ -86,6 +86,7 @@ impl GetRouterInputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_router_input::GetRouterInput::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl BatchDeleteRumMetricDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_rum_metric_definitions::BatchDeleteRumMetricDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

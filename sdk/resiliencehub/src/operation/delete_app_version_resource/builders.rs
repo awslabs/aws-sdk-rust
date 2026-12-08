@@ -95,6 +95,7 @@ impl DeleteAppVersionResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_app_version_resource::DeleteAppVersionResource::orchestrate(&runtime_plugins, input).await
     }
 

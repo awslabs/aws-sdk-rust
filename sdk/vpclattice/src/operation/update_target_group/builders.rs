@@ -86,6 +86,7 @@ impl UpdateTargetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_target_group::UpdateTargetGroup::orchestrate(&runtime_plugins, input).await
     }
 

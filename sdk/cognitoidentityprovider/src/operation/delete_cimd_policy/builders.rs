@@ -95,6 +95,7 @@ impl DeleteCIMDPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cimd_policy::DeleteCIMDPolicy::orchestrate(&runtime_plugins, input).await
     }
 

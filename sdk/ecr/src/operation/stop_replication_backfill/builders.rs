@@ -88,6 +88,7 @@ impl StopReplicationBackfillFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_replication_backfill::StopReplicationBackfill::orchestrate(&runtime_plugins, input).await
     }
 

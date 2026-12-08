@@ -86,6 +86,7 @@ impl GetAddressListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_address_list::GetAddressList::orchestrate(&runtime_plugins, input).await
     }
 

@@ -80,6 +80,7 @@ impl GetDisksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_disks::GetDisks::orchestrate(&runtime_plugins, input).await
     }
 

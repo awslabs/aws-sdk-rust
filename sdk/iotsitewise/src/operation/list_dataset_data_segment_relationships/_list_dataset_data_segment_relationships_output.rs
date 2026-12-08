@@ -98,12 +98,14 @@ impl ListDatasetDataSegmentRelationshipsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_dataset_data_segment_relationships::ListDatasetDataSegmentRelationshipsOutput {
-                data_segment_relationship_summaries: self.data_segment_relationship_summaries
+                data_segment_relationship_summaries:
+                    self.data_segment_relationship_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("data_segment_relationship_summaries", "data_segment_relationship_summaries was not specified but it is required when building ListDatasetDataSegmentRelationshipsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

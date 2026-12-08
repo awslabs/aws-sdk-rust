@@ -86,6 +86,7 @@ impl GetConfiguredAudienceModelPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_configured_audience_model_policy::GetConfiguredAudienceModelPolicy::orchestrate(&runtime_plugins, input).await
     }
 

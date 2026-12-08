@@ -86,6 +86,7 @@ impl GetBenefitApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_benefit_application::GetBenefitApplication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl BatchPutDocumentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_put_document::BatchPutDocument::orchestrate(&runtime_plugins, input).await
     }
 

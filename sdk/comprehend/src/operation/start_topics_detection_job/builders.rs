@@ -86,6 +86,7 @@ impl StartTopicsDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_topics_detection_job::StartTopicsDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

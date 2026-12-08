@@ -86,6 +86,7 @@ impl UpdateDataTableMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_data_table_metadata::UpdateDataTableMetadata::orchestrate(&runtime_plugins, input).await
     }
 

@@ -12,6 +12,8 @@ You can use Amazon Web Services Procurement Portal Preferences APIs to programma
 
 You can use Amazon Web Services Procurement Portal Preferences to connect e-invoice delivery to your procurement portals based on your organizational needs. By using Amazon Web Services Procurement Portal Preferences, you can configure connections to SAP Business Network and Coupa procurement portals that retrieve purchase orders and deliver Amazon Web Services invoices on the same day they are generated. You can also set up testing environments to validate invoice delivery without affecting live transactions, and manage contact information for portal setup and support.
 
+If you don't use a supported procurement portal, you can create a CUSTOM procurement portal preference. Amazon Web Services then sends an Amazon EventBridge event to your account each time it issues a matching e-invoice, so you can build your own e-invoice integration.
+
 Administrative users should understand that billing read-only policies will show all procurement portal connection details. Review your IAM policies to ensure appropriate access controls are in place for procurement portal preferences.
 
 __Amazon Web Services Invoice Management__
@@ -37,7 +39,7 @@ your project, add the following to your **Cargo.toml** file:
 ```toml
 [dependencies]
 aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-aws-sdk-invoicing = "1.81.0"
+aws-sdk-invoicing = "1.82.0"
 tokio = { version = "1", features = ["full"] }
 ```
 

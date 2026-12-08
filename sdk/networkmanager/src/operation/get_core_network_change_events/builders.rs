@@ -86,6 +86,7 @@ impl GetCoreNetworkChangeEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_core_network_change_events::GetCoreNetworkChangeEvents::orchestrate(&runtime_plugins, input).await
     }
 

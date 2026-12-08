@@ -102,6 +102,7 @@ impl RestoreTableFromBackupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_table_from_backup::RestoreTableFromBackup::orchestrate(&runtime_plugins, input).await
     }
 

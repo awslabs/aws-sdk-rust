@@ -91,6 +91,7 @@ impl PutLogAlarmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_log_alarm::PutLogAlarm::orchestrate(&runtime_plugins, input).await
     }
 

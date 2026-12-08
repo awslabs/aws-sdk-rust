@@ -86,6 +86,7 @@ impl StopContactStreamingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_contact_streaming::StopContactStreaming::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DeleteTrackerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_tracker::DeleteTracker::orchestrate(&runtime_plugins, input).await
     }
 

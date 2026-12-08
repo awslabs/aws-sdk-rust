@@ -86,6 +86,7 @@ impl UpdateManagedInstanceRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_managed_instance_role::UpdateManagedInstanceRole::orchestrate(&runtime_plugins, input).await
     }
 

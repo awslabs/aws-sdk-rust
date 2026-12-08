@@ -2,7 +2,7 @@
 
 /// <p>A managed login branding style that's assigned to a user pool app client.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ManagedLoginBrandingType {
     /// <p>The ID of the managed login branding style.</p>
     pub managed_login_branding_id: ::std::option::Option<::std::string::String>,
@@ -30,6 +30,7 @@ pub struct ManagedLoginBrandingType {
     pub creation_date: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java <code>Date</code> object.</p>
     pub last_modified_date: ::std::option::Option<::aws_smithy_types::DateTime>,
+    settings_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ManagedLoginBrandingType {
     /// <p>The ID of the managed login branding style.</p>
@@ -75,6 +76,35 @@ impl ManagedLoginBrandingType {
         self.last_modified_date.as_ref()
     }
 }
+impl ::std::fmt::Debug for ManagedLoginBrandingType {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ManagedLoginBrandingType");
+        formatter.field("managed_login_branding_id", &self.managed_login_branding_id);
+        formatter.field("user_pool_id", &self.user_pool_id);
+        formatter.field("use_cognito_provided_values", &self.use_cognito_provided_values);
+        formatter.field("settings", &self.settings);
+        formatter.field("assets", &self.assets);
+        formatter.field("creation_date", &self.creation_date);
+        formatter.field("last_modified_date", &self.last_modified_date);
+        formatter.finish()
+    }
+}
+impl ManagedLoginBrandingType {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, unless `settings` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `settings` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `settings` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `settings`.
+    pub fn settings_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.settings_v2.0.as_ref(), self.settings.as_ref())
+    }
+}
 impl ManagedLoginBrandingType {
     /// Creates a new builder-style object to manufacture [`ManagedLoginBrandingType`](crate::types::ManagedLoginBrandingType).
     pub fn builder() -> crate::types::builders::ManagedLoginBrandingTypeBuilder {
@@ -83,7 +113,7 @@ impl ManagedLoginBrandingType {
 }
 
 /// A builder for [`ManagedLoginBrandingType`](crate::types::ManagedLoginBrandingType).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ManagedLoginBrandingTypeBuilder {
     pub(crate) managed_login_branding_id: ::std::option::Option<::std::string::String>,
@@ -93,6 +123,7 @@ pub struct ManagedLoginBrandingTypeBuilder {
     pub(crate) assets: ::std::option::Option<::std::vec::Vec<crate::types::AssetType>>,
     pub(crate) creation_date: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) last_modified_date: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) settings_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ManagedLoginBrandingTypeBuilder {
     /// <p>The ID of the managed login branding style.</p>
@@ -235,16 +266,51 @@ impl ManagedLoginBrandingTypeBuilder {
     pub fn get_last_modified_date(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.last_modified_date
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `settings` or [`set_settings`](Self::set_settings).
+    /// When it is set, the built value's `settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn settings_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.settings_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `settings` or [`set_settings`](Self::set_settings) take effect again.
+    pub fn set_settings_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.settings_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, if one was set.
+    pub fn get_settings_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.settings_v2
+    }
     /// Consumes the builder and constructs a [`ManagedLoginBrandingType`](crate::types::ManagedLoginBrandingType).
     pub fn build(self) -> crate::types::ManagedLoginBrandingType {
         crate::types::ManagedLoginBrandingType {
             managed_login_branding_id: self.managed_login_branding_id,
             user_pool_id: self.user_pool_id,
             use_cognito_provided_values: self.use_cognito_provided_values.unwrap_or_default(),
-            settings: self.settings,
+            settings: crate::document_v2_slot::public_value(self.settings_v2.as_ref(), self.settings),
             assets: self.assets,
             creation_date: self.creation_date,
             last_modified_date: self.last_modified_date,
+            settings_v2: crate::document_v2_slot::DocumentV2Slot(self.settings_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ManagedLoginBrandingTypeBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ManagedLoginBrandingTypeBuilder");
+        formatter.field("managed_login_branding_id", &self.managed_login_branding_id);
+        formatter.field("user_pool_id", &self.user_pool_id);
+        formatter.field("use_cognito_provided_values", &self.use_cognito_provided_values);
+        formatter.field("settings", &self.settings);
+        formatter.field("assets", &self.assets);
+        formatter.field("creation_date", &self.creation_date);
+        formatter.field("last_modified_date", &self.last_modified_date);
+        formatter.finish()
     }
 }

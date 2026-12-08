@@ -86,6 +86,7 @@ impl ListTrainingPlansFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_training_plans::ListTrainingPlans::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl InviteOrganizationToTransferResponsibilityFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::invite_organization_to_transfer_responsibility::InviteOrganizationToTransferResponsibility::orchestrate(
             &runtime_plugins,
             input,

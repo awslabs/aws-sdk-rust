@@ -86,6 +86,7 @@ impl ListBaselinesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_baselines::ListBaselines::orchestrate(&runtime_plugins, input).await
     }
 

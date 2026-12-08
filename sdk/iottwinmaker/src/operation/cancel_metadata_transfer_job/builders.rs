@@ -86,6 +86,7 @@ impl CancelMetadataTransferJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_metadata_transfer_job::CancelMetadataTransferJob::orchestrate(&runtime_plugins, input).await
     }
 

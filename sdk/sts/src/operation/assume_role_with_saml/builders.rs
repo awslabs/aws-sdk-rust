@@ -118,6 +118,7 @@ impl AssumeRoleWithSAMLFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_role_with_saml::AssumeRoleWithSAML::orchestrate(&runtime_plugins, input).await
     }
 

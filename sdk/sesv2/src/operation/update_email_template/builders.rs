@@ -87,6 +87,7 @@ impl UpdateEmailTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_email_template::UpdateEmailTemplate::orchestrate(&runtime_plugins, input).await
     }
 

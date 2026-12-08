@@ -86,6 +86,7 @@ impl DeleteQueuedMessagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_queued_messages::DeleteQueuedMessages::orchestrate(&runtime_plugins, input).await
     }
 

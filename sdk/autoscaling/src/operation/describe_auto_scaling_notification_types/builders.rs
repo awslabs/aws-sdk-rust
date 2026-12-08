@@ -89,6 +89,7 @@ impl DescribeAutoScalingNotificationTypesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_auto_scaling_notification_types::DescribeAutoScalingNotificationTypes::orchestrate(&runtime_plugins, input).await
     }
 

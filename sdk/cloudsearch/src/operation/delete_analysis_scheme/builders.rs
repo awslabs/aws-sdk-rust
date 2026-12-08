@@ -86,6 +86,7 @@ impl DeleteAnalysisSchemeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_analysis_scheme::DeleteAnalysisScheme::orchestrate(&runtime_plugins, input).await
     }
 

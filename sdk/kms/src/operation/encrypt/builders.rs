@@ -134,6 +134,7 @@ impl EncryptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::encrypt::Encrypt::orchestrate(&runtime_plugins, input).await
     }
 

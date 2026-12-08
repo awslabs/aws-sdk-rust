@@ -86,6 +86,7 @@ impl AcceptEngagementInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_engagement_invitation::AcceptEngagementInvitation::orchestrate(&runtime_plugins, input).await
     }
 

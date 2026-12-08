@@ -86,6 +86,7 @@ impl SearchContentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_content::SearchContent::orchestrate(&runtime_plugins, input).await
     }
 

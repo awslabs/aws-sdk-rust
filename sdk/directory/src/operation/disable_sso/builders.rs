@@ -86,6 +86,7 @@ impl DisableSsoFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_sso::DisableSso::orchestrate(&runtime_plugins, input).await
     }
 

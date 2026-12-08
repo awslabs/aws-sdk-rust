@@ -86,6 +86,7 @@ impl GetTermForReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_term_for_report::GetTermForReport::orchestrate(&runtime_plugins, input).await
     }
 

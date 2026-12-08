@@ -90,6 +90,7 @@ impl EnableHttpEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_http_endpoint::EnableHttpEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetOnlineEvaluationConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_online_evaluation_config::GetOnlineEvaluationConfig::orchestrate(&runtime_plugins, input).await
     }
 

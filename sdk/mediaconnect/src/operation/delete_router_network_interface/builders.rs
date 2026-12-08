@@ -86,6 +86,7 @@ impl DeleteRouterNetworkInterfaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_router_network_interface::DeleteRouterNetworkInterface::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl AutocompleteFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::autocomplete::Autocomplete::orchestrate(&runtime_plugins, input).await
     }
 

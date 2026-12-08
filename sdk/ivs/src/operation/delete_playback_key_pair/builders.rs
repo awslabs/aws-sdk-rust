@@ -86,6 +86,7 @@ impl DeletePlaybackKeyPairFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_playback_key_pair::DeletePlaybackKeyPair::orchestrate(&runtime_plugins, input).await
     }
 

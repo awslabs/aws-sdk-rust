@@ -86,6 +86,7 @@ impl ListEffectiveDeploymentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_effective_deployments::ListEffectiveDeployments::orchestrate(&runtime_plugins, input).await
     }
 

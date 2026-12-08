@@ -87,6 +87,7 @@ impl GetSchemaVersionsDiffFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_schema_versions_diff::GetSchemaVersionsDiff::orchestrate(&runtime_plugins, input).await
     }
 

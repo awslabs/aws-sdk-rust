@@ -89,6 +89,7 @@ impl AddApplicationOutputFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_application_output::AddApplicationOutput::orchestrate(&runtime_plugins, input).await
     }
 

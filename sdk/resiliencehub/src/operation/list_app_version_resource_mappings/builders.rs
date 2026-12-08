@@ -86,6 +86,7 @@ impl ListAppVersionResourceMappingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_app_version_resource_mappings::ListAppVersionResourceMappings::orchestrate(&runtime_plugins, input).await
     }
 

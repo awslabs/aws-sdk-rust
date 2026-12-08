@@ -86,6 +86,7 @@ impl CancelReplayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_replay::CancelReplay::orchestrate(&runtime_plugins, input).await
     }
 

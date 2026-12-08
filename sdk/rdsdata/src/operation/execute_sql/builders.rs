@@ -89,6 +89,7 @@ impl ExecuteSqlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_sql::ExecuteSql::orchestrate(&runtime_plugins, input).await
     }
 

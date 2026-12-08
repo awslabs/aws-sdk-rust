@@ -88,6 +88,7 @@ impl SearchUserHierarchyGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_user_hierarchy_groups::SearchUserHierarchyGroups::orchestrate(&runtime_plugins, input).await
     }
 

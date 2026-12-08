@@ -86,6 +86,7 @@ impl CreateAgentRuntimeEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_agent_runtime_endpoint::CreateAgentRuntimeEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

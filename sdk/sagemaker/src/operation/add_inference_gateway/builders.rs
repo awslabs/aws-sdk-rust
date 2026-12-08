@@ -86,6 +86,7 @@ impl AddInferenceGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_inference_gateway::AddInferenceGateway::orchestrate(&runtime_plugins, input).await
     }
 

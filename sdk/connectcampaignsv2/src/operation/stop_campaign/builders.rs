@@ -86,6 +86,7 @@ impl StopCampaignFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_campaign::StopCampaign::orchestrate(&runtime_plugins, input).await
     }
 

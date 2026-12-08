@@ -90,6 +90,7 @@ impl GetConfigurationSetEventDestinationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_configuration_set_event_destinations::GetConfigurationSetEventDestinations::orchestrate(&runtime_plugins, input).await
     }
 

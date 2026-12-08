@@ -86,6 +86,7 @@ impl GetRuleSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_rule_set::GetRuleSet::orchestrate(&runtime_plugins, input).await
     }
 

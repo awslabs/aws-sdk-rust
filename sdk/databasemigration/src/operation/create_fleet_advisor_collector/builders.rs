@@ -89,6 +89,7 @@ impl CreateFleetAdvisorCollectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_fleet_advisor_collector::CreateFleetAdvisorCollector::orchestrate(&runtime_plugins, input).await
     }
 

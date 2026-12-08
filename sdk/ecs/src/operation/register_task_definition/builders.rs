@@ -88,6 +88,7 @@ impl RegisterTaskDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_task_definition::RegisterTaskDefinition::orchestrate(&runtime_plugins, input).await
     }
 

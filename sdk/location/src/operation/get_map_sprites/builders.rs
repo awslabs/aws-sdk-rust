@@ -101,6 +101,7 @@ impl GetMapSpritesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_map_sprites::GetMapSprites::orchestrate(&runtime_plugins, input).await
     }
 

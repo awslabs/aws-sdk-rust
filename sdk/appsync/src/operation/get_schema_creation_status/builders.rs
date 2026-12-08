@@ -86,6 +86,7 @@ impl GetSchemaCreationStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_schema_creation_status::GetSchemaCreationStatus::orchestrate(&runtime_plugins, input).await
     }
 

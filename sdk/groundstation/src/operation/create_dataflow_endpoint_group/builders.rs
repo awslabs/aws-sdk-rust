@@ -88,6 +88,7 @@ impl CreateDataflowEndpointGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_dataflow_endpoint_group::CreateDataflowEndpointGroup::orchestrate(&runtime_plugins, input).await
     }
 

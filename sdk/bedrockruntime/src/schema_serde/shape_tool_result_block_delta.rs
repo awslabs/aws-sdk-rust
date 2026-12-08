@@ -49,6 +49,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ToolResult
             Self::Json(val) => {
                 ser.write_document(&TOOLRESULTBLOCKDELTA_MEMBER_JSON, val)?;
             }
+            Self::JsonV2(val) => {
+                ser.write_document_v2(&TOOLRESULTBLOCKDELTA_MEMBER_JSON, val)?;
+            }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
         Ok(())
@@ -71,7 +74,13 @@ impl crate::types::ToolResultBlockDelta {
             }
             result = ::std::option::Option::Some(match member.member_index() {
                 Some(0) => Self::Text(deser.read_string(member)?),
-                Some(1) => Self::Json(deser.read_document(member)?),
+                Some(1) => {
+                    if deser.document_union_decode_mode() == ::aws_smithy_schema::serde::DocumentUnionDecodeMode::V2 {
+                        Self::JsonV2(deser.read_document_v2(member)?)
+                    } else {
+                        Self::Json(deser.read_document(member)?)
+                    }
+                }
                 _ => Self::Unknown,
             });
             Ok(())

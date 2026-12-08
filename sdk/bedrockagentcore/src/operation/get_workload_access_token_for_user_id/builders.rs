@@ -86,6 +86,7 @@ impl GetWorkloadAccessTokenForUserIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workload_access_token_for_user_id::GetWorkloadAccessTokenForUserId::orchestrate(&runtime_plugins, input).await
     }
 

@@ -106,6 +106,7 @@ impl BatchUpdateAttendeeCapabilitiesExceptFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_update_attendee_capabilities_except::BatchUpdateAttendeeCapabilitiesExcept::orchestrate(&runtime_plugins, input).await
     }
 

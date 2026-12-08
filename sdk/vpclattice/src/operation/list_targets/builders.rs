@@ -86,6 +86,7 @@ impl ListTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_targets::ListTargets::orchestrate(&runtime_plugins, input).await
     }
 

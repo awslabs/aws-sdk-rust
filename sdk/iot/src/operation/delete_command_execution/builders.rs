@@ -88,6 +88,7 @@ impl DeleteCommandExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_command_execution::DeleteCommandExecution::orchestrate(&runtime_plugins, input).await
     }
 

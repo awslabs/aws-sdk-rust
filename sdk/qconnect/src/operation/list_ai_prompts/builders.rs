@@ -86,6 +86,7 @@ impl ListAIPromptsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ai_prompts::ListAIPrompts::orchestrate(&runtime_plugins, input).await
     }
 

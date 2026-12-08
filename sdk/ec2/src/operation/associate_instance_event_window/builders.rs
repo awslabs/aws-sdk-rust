@@ -87,6 +87,7 @@ impl AssociateInstanceEventWindowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_instance_event_window::AssociateInstanceEventWindow::orchestrate(&runtime_plugins, input).await
     }
 

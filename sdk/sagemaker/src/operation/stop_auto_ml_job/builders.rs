@@ -86,6 +86,7 @@ impl StopAutoMLJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_auto_ml_job::StopAutoMLJob::orchestrate(&runtime_plugins, input).await
     }
 

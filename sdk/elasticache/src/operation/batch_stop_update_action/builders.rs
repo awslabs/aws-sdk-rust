@@ -86,6 +86,7 @@ impl BatchStopUpdateActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_stop_update_action::BatchStopUpdateAction::orchestrate(&runtime_plugins, input).await
     }
 

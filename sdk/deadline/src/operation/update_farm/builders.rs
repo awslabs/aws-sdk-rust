@@ -86,6 +86,7 @@ impl UpdateFarmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_farm::UpdateFarm::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl DeleteTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_template::DeleteTemplate::orchestrate(&runtime_plugins, input).await
     }
 

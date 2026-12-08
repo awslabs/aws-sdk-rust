@@ -94,6 +94,7 @@ impl CreateEnvironmentTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_environment_template::CreateEnvironmentTemplate::orchestrate(&runtime_plugins, input).await
     }
 

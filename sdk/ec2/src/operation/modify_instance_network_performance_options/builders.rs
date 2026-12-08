@@ -89,6 +89,7 @@ impl ModifyInstanceNetworkPerformanceOptionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::modify_instance_network_performance_options::ModifyInstanceNetworkPerformanceOptions::orchestrate(&runtime_plugins, input)
             .await
     }

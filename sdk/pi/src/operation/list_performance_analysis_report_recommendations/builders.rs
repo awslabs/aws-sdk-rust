@@ -88,6 +88,7 @@ impl ListPerformanceAnalysisReportRecommendationsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::list_performance_analysis_report_recommendations::ListPerformanceAnalysisReportRecommendations::orchestrate(
             &runtime_plugins,
             input,

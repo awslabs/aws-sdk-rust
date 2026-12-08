@@ -86,6 +86,7 @@ impl AddLFTagsToResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_lf_tags_to_resource::AddLFTagsToResource::orchestrate(&runtime_plugins, input).await
     }
 

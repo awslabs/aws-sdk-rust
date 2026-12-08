@@ -86,6 +86,7 @@ impl DeletePresetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_preset::DeletePreset::orchestrate(&runtime_plugins, input).await
     }
 

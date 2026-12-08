@@ -86,6 +86,7 @@ impl SearchRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_rules::SearchRules::orchestrate(&runtime_plugins, input).await
     }
 

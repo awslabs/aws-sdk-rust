@@ -86,6 +86,7 @@ impl BatchGrantPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_grant_permissions::BatchGrantPermissions::orchestrate(&runtime_plugins, input).await
     }
 

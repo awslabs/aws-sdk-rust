@@ -86,6 +86,7 @@ impl GetArchiveSearchResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_archive_search_results::GetArchiveSearchResults::orchestrate(&runtime_plugins, input).await
     }
 

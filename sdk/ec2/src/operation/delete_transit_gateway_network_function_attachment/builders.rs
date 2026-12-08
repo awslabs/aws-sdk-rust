@@ -89,6 +89,7 @@ impl DeleteTransitGatewayNetworkFunctionAttachmentFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::delete_transit_gateway_network_function_attachment::DeleteTransitGatewayNetworkFunctionAttachment::orchestrate(
             &runtime_plugins,
             input,

@@ -87,6 +87,7 @@ impl GetEbsDefaultKmsKeyIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ebs_default_kms_key_id::GetEbsDefaultKmsKeyId::orchestrate(&runtime_plugins, input).await
     }
 

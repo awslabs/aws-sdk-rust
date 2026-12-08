@@ -89,6 +89,7 @@ impl RemoveSourceIdentifierFromSubscriptionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::remove_source_identifier_from_subscription::RemoveSourceIdentifierFromSubscription::orchestrate(&runtime_plugins, input)
             .await
     }

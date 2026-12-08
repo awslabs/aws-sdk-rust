@@ -89,6 +89,7 @@ impl ListBillScenarioCommitmentModificationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_bill_scenario_commitment_modifications::ListBillScenarioCommitmentModifications::orchestrate(&runtime_plugins, input)
             .await
     }

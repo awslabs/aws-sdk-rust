@@ -100,6 +100,7 @@ impl DeleteXssMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_xss_match_set::DeleteXssMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

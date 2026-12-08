@@ -86,6 +86,7 @@ impl UpdateCodeSigningConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_code_signing_config::UpdateCodeSigningConfig::orchestrate(&runtime_plugins, input).await
     }
 

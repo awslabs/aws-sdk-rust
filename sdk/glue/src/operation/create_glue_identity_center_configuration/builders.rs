@@ -89,6 +89,7 @@ impl CreateGlueIdentityCenterConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_glue_identity_center_configuration::CreateGlueIdentityCenterConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

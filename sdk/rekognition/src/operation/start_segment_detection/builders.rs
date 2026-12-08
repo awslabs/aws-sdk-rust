@@ -90,6 +90,7 @@ impl StartSegmentDetectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_segment_detection::StartSegmentDetection::orchestrate(&runtime_plugins, input).await
     }
 

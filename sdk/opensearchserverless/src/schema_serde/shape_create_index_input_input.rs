@@ -64,7 +64,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         if let Some(ref val) = self.index_name {
             ser.write_string(&CREATEINDEXINPUT_MEMBER_INDEX_NAME, val)?;
         }
-        if let Some(ref val) = self.index_schema {
+        if let Some(val) = self.index_schema_v2() {
+            ser.write_document_v2(&CREATEINDEXINPUT_MEMBER_INDEX_SCHEMA, val)?;
+        } else if let Some(ref val) = self.index_schema {
             ser.write_document(&CREATEINDEXINPUT_MEMBER_INDEX_SCHEMA, val)?;
         }
         Ok(())
@@ -102,7 +104,7 @@ impl crate::operation::create_index::builders::CreateIndexInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.index_schema = Some(deser.read_document(member)?);
+                        self.index_schema_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

@@ -86,6 +86,7 @@ impl GetModelPackageGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_model_package_group_policy::GetModelPackageGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

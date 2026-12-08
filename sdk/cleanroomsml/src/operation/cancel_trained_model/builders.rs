@@ -86,6 +86,7 @@ impl CancelTrainedModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_trained_model::CancelTrainedModel::orchestrate(&runtime_plugins, input).await
     }
 

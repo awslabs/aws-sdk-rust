@@ -86,6 +86,7 @@ impl UpdateSubscriptionDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_subscription_definition::UpdateSubscriptionDefinition::orchestrate(&runtime_plugins, input).await
     }
 

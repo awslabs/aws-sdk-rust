@@ -88,6 +88,7 @@ impl SetUnhealthyNodeReplacementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_unhealthy_node_replacement::SetUnhealthyNodeReplacement::orchestrate(&runtime_plugins, input).await
     }
 

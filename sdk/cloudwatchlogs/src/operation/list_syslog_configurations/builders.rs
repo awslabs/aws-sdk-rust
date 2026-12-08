@@ -86,6 +86,7 @@ impl ListSyslogConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_syslog_configurations::ListSyslogConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

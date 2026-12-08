@@ -86,6 +86,7 @@ impl UpdateHITTypeOfHITFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_hit_type_of_hit::UpdateHITTypeOfHIT::orchestrate(&runtime_plugins, input).await
     }
 

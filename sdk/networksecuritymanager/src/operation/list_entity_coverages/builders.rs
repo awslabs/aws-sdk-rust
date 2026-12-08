@@ -86,6 +86,7 @@ impl ListEntityCoveragesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_entity_coverages::ListEntityCoverages::orchestrate(&runtime_plugins, input).await
     }
 

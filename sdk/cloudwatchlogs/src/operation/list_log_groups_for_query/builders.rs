@@ -87,6 +87,7 @@ impl ListLogGroupsForQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_log_groups_for_query::ListLogGroupsForQuery::orchestrate(&runtime_plugins, input).await
     }
 

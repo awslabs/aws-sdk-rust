@@ -86,6 +86,7 @@ impl GetAutonomousDatabaseWalletDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_autonomous_database_wallet_details::GetAutonomousDatabaseWalletDetails::orchestrate(&runtime_plugins, input).await
     }
 

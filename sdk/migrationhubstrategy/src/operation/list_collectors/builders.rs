@@ -86,6 +86,7 @@ impl ListCollectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_collectors::ListCollectors::orchestrate(&runtime_plugins, input).await
     }
 

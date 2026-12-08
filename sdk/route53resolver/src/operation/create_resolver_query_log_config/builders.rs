@@ -88,6 +88,7 @@ impl CreateResolverQueryLogConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_resolver_query_log_config::CreateResolverQueryLogConfig::orchestrate(&runtime_plugins, input).await
     }
 

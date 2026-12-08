@@ -89,6 +89,7 @@ impl DisableImageDeregistrationProtectionFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::disable_image_deregistration_protection::DisableImageDeregistrationProtection::orchestrate(&runtime_plugins, input).await
     }
 

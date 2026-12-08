@@ -95,6 +95,7 @@ impl DeleteStackInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_stack_instances::DeleteStackInstances::orchestrate(&runtime_plugins, input).await
     }
 

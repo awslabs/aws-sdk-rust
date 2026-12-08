@@ -86,6 +86,7 @@ impl CreateSubscriptionTargetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_subscription_target::CreateSubscriptionTarget::orchestrate(&runtime_plugins, input).await
     }
 

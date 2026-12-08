@@ -98,6 +98,7 @@ impl DescribeTrustedAdvisorCheckRefreshStatusesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_trusted_advisor_check_refresh_statuses::DescribeTrustedAdvisorCheckRefreshStatuses::orchestrate(
             &runtime_plugins,
             input,

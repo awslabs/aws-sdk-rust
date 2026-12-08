@@ -90,6 +90,7 @@ impl RegisterInstanceEventNotificationAttributesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::register_instance_event_notification_attributes::RegisterInstanceEventNotificationAttributes::orchestrate(
             &runtime_plugins,
             input,

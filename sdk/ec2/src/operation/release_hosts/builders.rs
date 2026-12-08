@@ -88,6 +88,7 @@ impl ReleaseHostsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::release_hosts::ReleaseHosts::orchestrate(&runtime_plugins, input).await
     }
 

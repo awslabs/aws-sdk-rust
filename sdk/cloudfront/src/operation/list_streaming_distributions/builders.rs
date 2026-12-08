@@ -86,6 +86,7 @@ impl ListStreamingDistributionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_streaming_distributions::ListStreamingDistributions::orchestrate(&runtime_plugins, input).await
     }
 

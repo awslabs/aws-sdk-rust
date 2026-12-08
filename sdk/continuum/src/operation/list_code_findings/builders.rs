@@ -86,6 +86,7 @@ impl ListCodeFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_code_findings::ListCodeFindings::orchestrate(&runtime_plugins, input).await
     }
 

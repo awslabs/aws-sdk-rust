@@ -36,6 +36,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ToolInputS
             Self::Json(val) => {
                 ser.write_document(&TOOLINPUTSCHEMA_MEMBER_JSON, val)?;
             }
+            Self::JsonV2(val) => {
+                ser.write_document_v2(&TOOLINPUTSCHEMA_MEMBER_JSON, val)?;
+            }
             Self::Unknown => return Err(::aws_smithy_schema::serde::SerdeError::custom("cannot serialize unknown union variant")),
         }
         Ok(())
@@ -57,7 +60,13 @@ impl crate::types::ToolInputSchema {
                 ));
             }
             result = ::std::option::Option::Some(match member.member_index() {
-                Some(0) => Self::Json(deser.read_document(member)?),
+                Some(0) => {
+                    if deser.document_union_decode_mode() == ::aws_smithy_schema::serde::DocumentUnionDecodeMode::V2 {
+                        Self::JsonV2(deser.read_document_v2(member)?)
+                    } else {
+                        Self::Json(deser.read_document(member)?)
+                    }
+                }
                 _ => Self::Unknown,
             });
             Ok(())

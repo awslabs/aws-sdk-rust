@@ -86,6 +86,7 @@ impl RemoveLayerVersionPermissionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_layer_version_permission::RemoveLayerVersionPermission::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetDomainDeliverabilityCampaignFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_deliverability_campaign::GetDomainDeliverabilityCampaign::orchestrate(&runtime_plugins, input).await
     }
 

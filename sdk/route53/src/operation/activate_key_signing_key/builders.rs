@@ -86,6 +86,7 @@ impl ActivateKeySigningKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::activate_key_signing_key::ActivateKeySigningKey::orchestrate(&runtime_plugins, input).await
     }
 

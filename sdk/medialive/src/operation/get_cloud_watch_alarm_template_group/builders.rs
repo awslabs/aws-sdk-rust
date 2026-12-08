@@ -86,6 +86,7 @@ impl GetCloudWatchAlarmTemplateGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cloud_watch_alarm_template_group::GetCloudWatchAlarmTemplateGroup::orchestrate(&runtime_plugins, input).await
     }
 

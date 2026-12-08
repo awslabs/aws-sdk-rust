@@ -86,6 +86,7 @@ impl QueryLineageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::query_lineage::QueryLineage::orchestrate(&runtime_plugins, input).await
     }
 

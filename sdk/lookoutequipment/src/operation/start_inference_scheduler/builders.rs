@@ -90,6 +90,7 @@ impl StartInferenceSchedulerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_inference_scheduler::StartInferenceScheduler::orchestrate(&runtime_plugins, input).await
     }
 

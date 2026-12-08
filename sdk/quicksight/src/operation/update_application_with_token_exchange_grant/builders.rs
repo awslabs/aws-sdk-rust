@@ -89,6 +89,7 @@ impl UpdateApplicationWithTokenExchangeGrantFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_application_with_token_exchange_grant::UpdateApplicationWithTokenExchangeGrant::orchestrate(&runtime_plugins, input)
             .await
     }

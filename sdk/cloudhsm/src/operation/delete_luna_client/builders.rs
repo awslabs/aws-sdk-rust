@@ -89,6 +89,7 @@ impl DeleteLunaClientFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_luna_client::DeleteLunaClient::orchestrate(&runtime_plugins, input).await
     }
 

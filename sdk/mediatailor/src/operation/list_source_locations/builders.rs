@@ -86,6 +86,7 @@ impl ListSourceLocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_source_locations::ListSourceLocations::orchestrate(&runtime_plugins, input).await
     }
 

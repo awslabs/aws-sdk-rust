@@ -91,6 +91,7 @@ impl DescribeChannelModeratedByAppInstanceUserFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_channel_moderated_by_app_instance_user::DescribeChannelModeratedByAppInstanceUser::orchestrate(
             &runtime_plugins,
             input,

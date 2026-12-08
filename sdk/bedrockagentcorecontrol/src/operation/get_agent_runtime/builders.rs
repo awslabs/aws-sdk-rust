@@ -86,6 +86,7 @@ impl GetAgentRuntimeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_runtime::GetAgentRuntime::orchestrate(&runtime_plugins, input).await
     }
 

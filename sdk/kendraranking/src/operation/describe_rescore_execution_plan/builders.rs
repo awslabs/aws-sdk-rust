@@ -86,6 +86,7 @@ impl DescribeRescoreExecutionPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_rescore_execution_plan::DescribeRescoreExecutionPlan::orchestrate(&runtime_plugins, input).await
     }
 

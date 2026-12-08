@@ -86,6 +86,7 @@ impl DetectToxicContentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_toxic_content::DetectToxicContent::orchestrate(&runtime_plugins, input).await
     }
 

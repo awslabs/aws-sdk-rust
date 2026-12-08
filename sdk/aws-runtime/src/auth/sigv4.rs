@@ -545,4 +545,88 @@ mod tests {
         assert_eq!(result.name, Some(SigningName::from_static("qldb")));
         assert!(matches!(result, Cow::Borrowed(_)));
     }
+
+    /// Signs `request` the way the orchestrator does, with `SigV4Signer`.
+    fn sign_test_request(
+        request: &mut HttpRequest,
+        session_token: Option<&str>,
+    ) -> Result<(), BoxError> {
+        use aws_smithy_runtime_api::client::runtime_components::RuntimeComponentsBuilder;
+
+        let identity: Identity = Credentials::new(
+            "AKIDEXAMPLE",
+            "wJalrXUtnFEMI/K7MDENG+bPxRfiCYEXAMPLEKEY",
+            session_token.map(str::to_owned),
+            None,
+            "test",
+        )
+        .into();
+        let mut layer = Layer::new("test");
+        layer.store_put(SigV4OperationSigningConfig {
+            region: Some(SigningRegion::from_static("us-east-1")),
+            name: Some(SigningName::from_static("s3")),
+            ..Default::default()
+        });
+        let config_bag = ConfigBag::of_layers(vec![layer]);
+        let runtime_components = RuntimeComponentsBuilder::for_tests()
+            .with_time_source(Some(StaticTimeSource::from_secs(1_440_938_160)))
+            .build()
+            .unwrap();
+        SigV4Signer::new().sign_http_request(
+            request,
+            &identity,
+            AuthSchemeEndpointConfig::empty(),
+            &runtime_components,
+            &config_bag,
+        )
+    }
+
+    // `http` 1.6.0 made `HeaderValue::from_str` reject non-ASCII characters. Applying the signature
+    // must not panic on a session token that aws-sigv4 accepted.
+    #[test]
+    fn non_ascii_session_token_is_signed_and_applied() {
+        use aws_smithy_types::body::SdkBody;
+
+        // A token pasted from a web page can pick up a trailing no-break space (U+00A0).
+        let token = "session-token\u{a0}";
+        let mut request = HttpRequest::new(SdkBody::empty());
+        request
+            .set_uri("https://bucket.s3.us-east-1.amazonaws.com/key")
+            .unwrap();
+
+        sign_test_request(&mut request, Some(token)).unwrap();
+        assert_eq!(
+            token.as_bytes(),
+            request
+                .headers()
+                .iter_bytes()
+                .find(|(name, _)| *name == "x-amz-security-token")
+                .unwrap()
+                .1
+        );
+    }
+
+    // A non-ASCII header value can be added to the request and signed, as with S3 user metadata
+    // (https://github.com/awslabs/aws-sdk-rust/issues/226). Schema-serde serializers add
+    // `@httpHeader` and `@httpPrefixHeaders` values with `Headers::try_insert`.
+    #[test]
+    fn non_ascii_header_value_is_signed() {
+        use aws_smithy_types::body::SdkBody;
+
+        let mut request = HttpRequest::new(SdkBody::empty());
+        request
+            .set_uri("https://bucket.s3.us-east-1.amazonaws.com/key")
+            .unwrap();
+        request
+            .headers_mut()
+            .try_insert("x-amz-meta-greeting", "テスト".to_string())
+            .unwrap();
+
+        sign_test_request(&mut request, None).unwrap();
+        assert!(request
+            .headers()
+            .get("authorization")
+            .unwrap()
+            .contains("SignedHeaders=host;x-amz-date;x-amz-meta-greeting"));
+    }
 }

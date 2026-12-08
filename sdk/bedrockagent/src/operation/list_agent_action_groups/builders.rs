@@ -86,6 +86,7 @@ impl ListAgentActionGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agent_action_groups::ListAgentActionGroups::orchestrate(&runtime_plugins, input).await
     }
 

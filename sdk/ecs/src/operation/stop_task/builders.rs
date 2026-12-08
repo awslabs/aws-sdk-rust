@@ -84,6 +84,7 @@ impl StopTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_task::StopTask::orchestrate(&runtime_plugins, input).await
     }
 

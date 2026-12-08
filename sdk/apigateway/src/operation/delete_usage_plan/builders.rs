@@ -86,6 +86,7 @@ impl DeleteUsagePlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_usage_plan::DeleteUsagePlan::orchestrate(&runtime_plugins, input).await
     }
 

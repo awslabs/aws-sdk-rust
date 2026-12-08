@@ -87,6 +87,7 @@ impl DeleteMitigationActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_mitigation_action::DeleteMitigationAction::orchestrate(&runtime_plugins, input).await
     }
 

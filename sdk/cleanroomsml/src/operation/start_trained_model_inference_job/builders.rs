@@ -86,6 +86,7 @@ impl StartTrainedModelInferenceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_trained_model_inference_job::StartTrainedModelInferenceJob::orchestrate(&runtime_plugins, input).await
     }
 

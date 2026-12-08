@@ -86,6 +86,7 @@ impl PutIntelligenceConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_intelligence_configuration::PutIntelligenceConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

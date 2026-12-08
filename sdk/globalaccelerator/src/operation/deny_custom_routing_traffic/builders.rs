@@ -87,6 +87,7 @@ impl DenyCustomRoutingTrafficFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deny_custom_routing_traffic::DenyCustomRoutingTraffic::orchestrate(&runtime_plugins, input).await
     }
 

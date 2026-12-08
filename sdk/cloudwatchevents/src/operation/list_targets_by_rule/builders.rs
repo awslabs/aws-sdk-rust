@@ -86,6 +86,7 @@ impl ListTargetsByRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_targets_by_rule::ListTargetsByRule::orchestrate(&runtime_plugins, input).await
     }
 

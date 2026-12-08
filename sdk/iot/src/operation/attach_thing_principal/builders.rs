@@ -87,6 +87,7 @@ impl AttachThingPrincipalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::attach_thing_principal::AttachThingPrincipal::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetNetworkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_network::GetNetwork::orchestrate(&runtime_plugins, input).await
     }
 

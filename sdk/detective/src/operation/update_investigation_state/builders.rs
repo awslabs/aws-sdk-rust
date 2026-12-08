@@ -86,6 +86,7 @@ impl UpdateInvestigationStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_investigation_state::UpdateInvestigationState::orchestrate(&runtime_plugins, input).await
     }
 

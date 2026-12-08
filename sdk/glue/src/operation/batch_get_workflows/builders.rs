@@ -86,6 +86,7 @@ impl BatchGetWorkflowsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_workflows::BatchGetWorkflows::orchestrate(&runtime_plugins, input).await
     }
 

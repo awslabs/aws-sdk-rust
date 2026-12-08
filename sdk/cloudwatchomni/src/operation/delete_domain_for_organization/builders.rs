@@ -86,6 +86,7 @@ impl DeleteDomainForOrganizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_domain_for_organization::DeleteDomainForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

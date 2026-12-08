@@ -112,6 +112,7 @@ impl CreateGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_grant::CreateGrant::orchestrate(&runtime_plugins, input).await
     }
 

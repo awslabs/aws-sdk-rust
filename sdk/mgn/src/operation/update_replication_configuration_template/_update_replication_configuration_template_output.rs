@@ -525,49 +525,69 @@ impl UpdateReplicationConfigurationTemplateOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::update_replication_configuration_template::UpdateReplicationConfigurationTemplateOutput {
-                replication_configuration_template_id: self.replication_configuration_template_id
+                replication_configuration_template_id:
+                    self.replication_configuration_template_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("replication_configuration_template_id", "replication_configuration_template_id was not specified but it is required when building UpdateReplicationConfigurationTemplateOutput")
                     )?
                 ,
-                arn: self.arn
+                arn:
+                    self.arn
                 ,
-                staging_area_subnet_id: self.staging_area_subnet_id
+                staging_area_subnet_id:
+                    self.staging_area_subnet_id
                 ,
-                associate_default_security_group: self.associate_default_security_group
+                associate_default_security_group:
+                    self.associate_default_security_group
                 ,
-                replication_servers_security_groups_ids: self.replication_servers_security_groups_ids
+                replication_servers_security_groups_ids:
+                    self.replication_servers_security_groups_ids
                 ,
-                replication_server_instance_type: self.replication_server_instance_type
+                replication_server_instance_type:
+                    self.replication_server_instance_type
                 ,
-                use_dedicated_replication_server: self.use_dedicated_replication_server
+                use_dedicated_replication_server:
+                    self.use_dedicated_replication_server
                 ,
-                default_large_staging_disk_type: self.default_large_staging_disk_type
+                default_large_staging_disk_type:
+                    self.default_large_staging_disk_type
                 ,
-                ebs_encryption: self.ebs_encryption
+                ebs_encryption:
+                    self.ebs_encryption
                 ,
-                ebs_encryption_key_arn: self.ebs_encryption_key_arn
+                ebs_encryption_key_arn:
+                    self.ebs_encryption_key_arn
                 ,
-                bandwidth_throttling: self.bandwidth_throttling
+                bandwidth_throttling:
+                    self.bandwidth_throttling
                     .unwrap_or_default()
                 ,
-                data_plane_routing: self.data_plane_routing
+                data_plane_routing:
+                    self.data_plane_routing
                 ,
-                create_public_ip: self.create_public_ip
+                create_public_ip:
+                    self.create_public_ip
                 ,
-                staging_area_tags: self.staging_area_tags
+                staging_area_tags:
+                    self.staging_area_tags
                 ,
-                use_fips_endpoint: self.use_fips_endpoint
+                use_fips_endpoint:
+                    self.use_fips_endpoint
                 ,
-                tags: self.tags
+                tags:
+                    self.tags
                 ,
-                internet_protocol: self.internet_protocol
+                internet_protocol:
+                    self.internet_protocol
                 ,
-                store_snapshot_on_local_zone: self.store_snapshot_on_local_zone
+                store_snapshot_on_local_zone:
+                    self.store_snapshot_on_local_zone
                 ,
-                outpost_snapshot_location: self.outpost_snapshot_location
+                outpost_snapshot_location:
+                    self.outpost_snapshot_location
                 ,
-                storage_configuration: self.storage_configuration
+                storage_configuration:
+                    self.storage_configuration
                 ,
                 _request_id: self._request_id,
             }

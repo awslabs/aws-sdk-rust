@@ -12,6 +12,9 @@ pub struct MatterCluster {
     pub commands: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     /// <p>Describe the Matter events with the Matter event identifier mapped to the event fields.</p>
     pub events: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
+    attributes_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    commands_v2: crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    events_v2: crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl MatterCluster {
     /// <p>The cluster id.</p>
@@ -42,6 +45,50 @@ impl ::std::fmt::Debug for MatterCluster {
     }
 }
 impl MatterCluster {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attributes`, unless `attributes` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `attributes` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `attributes` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `attributes`.
+    pub fn attributes_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.attributes_v2.0.as_ref(), self.attributes.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `commands`, unless `commands` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `commands` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `commands` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `commands`.
+    pub fn commands_v2(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(self.commands_v2.0.as_ref(), self.commands.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `events`, unless `events` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `events` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `events` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `events`.
+    pub fn events_v2(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(self.events_v2.0.as_ref(), self.events.as_ref())
+    }
+}
+impl MatterCluster {
     /// Creates a new builder-style object to manufacture [`MatterCluster`](crate::types::MatterCluster).
     pub fn builder() -> crate::types::builders::MatterClusterBuilder {
         crate::types::builders::MatterClusterBuilder::default()
@@ -56,6 +103,9 @@ pub struct MatterClusterBuilder {
     pub(crate) attributes: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) commands: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
     pub(crate) events: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
+    pub(crate) attributes_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) commands_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    pub(crate) events_v2: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl MatterClusterBuilder {
     /// <p>The cluster id.</p>
@@ -132,13 +182,95 @@ impl MatterClusterBuilder {
     pub fn get_events(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>> {
         &self.events
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attributes`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `attributes` or [`set_attributes`](Self::set_attributes).
+    /// When it is set, the built value's `attributes` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn attributes_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.attributes_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attributes`.
+    ///
+    /// Clearing it with `None` lets a value set with `attributes` or [`set_attributes`](Self::set_attributes) take effect again.
+    pub fn set_attributes_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.attributes_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `attributes`, if one was set.
+    pub fn get_attributes_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.attributes_v2
+    }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `commands`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_commands_v2`](Self::set_commands_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `commands` or [`set_commands`](Self::set_commands).
+    /// When it is set, the built value's `commands` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn commands_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut hash_map = self.commands_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.commands_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `commands`.
+    ///
+    /// Clearing it with `None` lets a value set with `commands` or [`set_commands`](Self::set_commands) take effect again.
+    pub fn set_commands_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.commands_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `commands`, if one was set.
+    pub fn get_commands_v2(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.commands_v2
+    }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `events`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_events_v2`](Self::set_events_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `events` or [`set_events`](Self::set_events).
+    /// When it is set, the built value's `events` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn events_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut hash_map = self.events_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.events_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `events`.
+    ///
+    /// Clearing it with `None` lets a value set with `events` or [`set_events`](Self::set_events) take effect again.
+    pub fn set_events_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.events_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `events`, if one was set.
+    pub fn get_events_v2(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.events_v2
+    }
     /// Consumes the builder and constructs a [`MatterCluster`](crate::types::MatterCluster).
     pub fn build(self) -> crate::types::MatterCluster {
         crate::types::MatterCluster {
             id: self.id,
-            attributes: self.attributes,
-            commands: self.commands,
-            events: self.events,
+            attributes: crate::document_v2_slot::public_value(self.attributes_v2.as_ref(), self.attributes),
+            commands: crate::document_v2_slot::public_value(self.commands_v2.as_ref(), self.commands),
+            events: crate::document_v2_slot::public_value(self.events_v2.as_ref(), self.events),
+            attributes_v2: crate::document_v2_slot::DocumentV2Slot(self.attributes_v2),
+            commands_v2: crate::document_v2_slot::DocumentV2Slot(self.commands_v2),
+            events_v2: crate::document_v2_slot::DocumentV2Slot(self.events_v2),
         }
     }
 }

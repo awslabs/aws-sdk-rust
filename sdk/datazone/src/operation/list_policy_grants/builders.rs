@@ -86,6 +86,7 @@ impl ListPolicyGrantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_policy_grants::ListPolicyGrants::orchestrate(&runtime_plugins, input).await
     }
 

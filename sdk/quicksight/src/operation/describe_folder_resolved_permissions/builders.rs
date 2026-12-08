@@ -86,6 +86,7 @@ impl DescribeFolderResolvedPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_folder_resolved_permissions::DescribeFolderResolvedPermissions::orchestrate(&runtime_plugins, input).await
     }
 

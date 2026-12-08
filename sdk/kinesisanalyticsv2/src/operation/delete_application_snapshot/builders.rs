@@ -86,6 +86,7 @@ impl DeleteApplicationSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_application_snapshot::DeleteApplicationSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

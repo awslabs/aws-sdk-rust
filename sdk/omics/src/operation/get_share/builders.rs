@@ -80,6 +80,7 @@ impl GetShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_share::GetShare::orchestrate(&runtime_plugins, input).await
     }
 

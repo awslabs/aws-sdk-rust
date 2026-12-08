@@ -86,6 +86,7 @@ impl UpdateNodegroupConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_nodegroup_config::UpdateNodegroupConfig::orchestrate(&runtime_plugins, input).await
     }
 

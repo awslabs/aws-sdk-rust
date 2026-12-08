@@ -86,6 +86,7 @@ impl UpdateRepositoryNameFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_repository_name::UpdateRepositoryName::orchestrate(&runtime_plugins, input).await
     }
 

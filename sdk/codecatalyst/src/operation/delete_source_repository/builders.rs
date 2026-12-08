@@ -86,6 +86,7 @@ impl DeleteSourceRepositoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_source_repository::DeleteSourceRepository::orchestrate(&runtime_plugins, input).await
     }
 

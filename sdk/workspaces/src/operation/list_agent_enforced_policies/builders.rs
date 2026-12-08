@@ -86,6 +86,7 @@ impl ListAgentEnforcedPoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agent_enforced_policies::ListAgentEnforcedPolicies::orchestrate(&runtime_plugins, input).await
     }
 

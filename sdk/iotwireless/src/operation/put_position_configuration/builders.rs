@@ -89,6 +89,7 @@ impl PutPositionConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_position_configuration::PutPositionConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

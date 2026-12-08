@@ -86,6 +86,7 @@ impl UpdateElasticsearchDomainConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_elasticsearch_domain_config::UpdateElasticsearchDomainConfig::orchestrate(&runtime_plugins, input).await
     }
 

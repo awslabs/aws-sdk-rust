@@ -101,9 +101,11 @@ impl ListOrganizationRecommendationResourcesOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_organization_recommendation_resources::ListOrganizationRecommendationResourcesOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                organization_recommendation_resource_summaries: self.organization_recommendation_resource_summaries
+                organization_recommendation_resource_summaries:
+                    self.organization_recommendation_resource_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("organization_recommendation_resource_summaries", "organization_recommendation_resource_summaries was not specified but it is required when building ListOrganizationRecommendationResourcesOutput")
                     )?

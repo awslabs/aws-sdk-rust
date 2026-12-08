@@ -86,6 +86,7 @@ impl DeleteVirtualGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_virtual_gateway::DeleteVirtualGateway::orchestrate(&runtime_plugins, input).await
     }
 

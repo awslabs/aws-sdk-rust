@@ -87,6 +87,7 @@ impl CompareDomainConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::compare_domain_configuration::CompareDomainConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

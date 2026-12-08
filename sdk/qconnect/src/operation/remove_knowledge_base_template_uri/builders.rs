@@ -86,6 +86,7 @@ impl RemoveKnowledgeBaseTemplateUriFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_knowledge_base_template_uri::RemoveKnowledgeBaseTemplateUri::orchestrate(&runtime_plugins, input).await
     }
 

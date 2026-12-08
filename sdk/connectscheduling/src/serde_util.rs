@@ -103,27 +103,3 @@ pub(crate) fn get_time_off_output_output_correct_errors(
     }
     builder
 }
-
-pub(crate) fn time_off_validation_result_correct_errors(
-    mut builder: crate::types::builders::TimeOffValidationResultBuilder,
-) -> crate::types::builders::TimeOffValidationResultBuilder {
-    if builder.severity.is_none() {
-        builder.severity = "no value was set".parse::<crate::types::TimeOffValidationSeverity>().ok()
-    }
-    if builder.code.is_none() {
-        builder.code = "no value was set".parse::<crate::types::TimeOffValidationCode>().ok()
-    }
-    builder
-}
-
-pub(crate) fn validation_exception_field_correct_errors(
-    mut builder: crate::types::builders::ValidationExceptionFieldBuilder,
-) -> crate::types::builders::ValidationExceptionFieldBuilder {
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
-    }
-    builder
-}

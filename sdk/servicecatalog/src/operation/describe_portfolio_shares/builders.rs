@@ -88,6 +88,7 @@ impl DescribePortfolioSharesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_portfolio_shares::DescribePortfolioShares::orchestrate(&runtime_plugins, input).await
     }
 

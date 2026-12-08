@@ -86,6 +86,7 @@ impl AddFlowSourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_flow_sources::AddFlowSources::orchestrate(&runtime_plugins, input).await
     }
 

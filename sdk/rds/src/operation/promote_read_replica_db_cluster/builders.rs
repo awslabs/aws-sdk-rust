@@ -86,6 +86,7 @@ impl PromoteReadReplicaDBClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::promote_read_replica_db_cluster::PromoteReadReplicaDBCluster::orchestrate(&runtime_plugins, input).await
     }
 

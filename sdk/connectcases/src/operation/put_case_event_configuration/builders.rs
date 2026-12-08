@@ -86,6 +86,7 @@ impl PutCaseEventConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_case_event_configuration::PutCaseEventConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

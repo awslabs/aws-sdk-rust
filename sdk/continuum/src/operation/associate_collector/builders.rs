@@ -86,6 +86,7 @@ impl AssociateCollectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_collector::AssociateCollector::orchestrate(&runtime_plugins, input).await
     }
 

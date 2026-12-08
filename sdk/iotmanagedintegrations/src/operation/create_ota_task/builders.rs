@@ -86,6 +86,7 @@ impl CreateOtaTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_ota_task::CreateOtaTask::orchestrate(&runtime_plugins, input).await
     }
 

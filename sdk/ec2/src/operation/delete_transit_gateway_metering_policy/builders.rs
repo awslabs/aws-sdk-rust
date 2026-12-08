@@ -86,6 +86,7 @@ impl DeleteTransitGatewayMeteringPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_transit_gateway_metering_policy::DeleteTransitGatewayMeteringPolicy::orchestrate(&runtime_plugins, input).await
     }
 

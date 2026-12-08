@@ -89,6 +89,7 @@ impl GetPredictiveScalingForecastFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_predictive_scaling_forecast::GetPredictiveScalingForecast::orchestrate(&runtime_plugins, input).await
     }
 

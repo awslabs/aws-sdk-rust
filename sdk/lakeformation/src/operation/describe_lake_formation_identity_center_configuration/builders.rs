@@ -86,6 +86,7 @@ impl DescribeLakeFormationIdentityCenterConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::describe_lake_formation_identity_center_configuration::DescribeLakeFormationIdentityCenterConfiguration::orchestrate(
             &runtime_plugins,
             input,

@@ -86,6 +86,7 @@ impl ListPickupLocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_pickup_locations::ListPickupLocations::orchestrate(&runtime_plugins, input).await
     }
 

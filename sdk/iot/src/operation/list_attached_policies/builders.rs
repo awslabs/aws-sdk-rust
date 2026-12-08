@@ -87,6 +87,7 @@ impl ListAttachedPoliciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_attached_policies::ListAttachedPolicies::orchestrate(&runtime_plugins, input).await
     }
 

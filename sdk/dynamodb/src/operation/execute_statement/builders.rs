@@ -88,6 +88,7 @@ impl ExecuteStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_statement::ExecuteStatement::orchestrate(&runtime_plugins, input).await
     }
 

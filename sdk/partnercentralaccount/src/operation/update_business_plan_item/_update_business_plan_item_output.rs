@@ -71,6 +71,7 @@ pub struct UpdateBusinessPlanItemOutput {
     pub created_at: ::aws_smithy_types::DateTime,
     /// <p>The date and time when the item was last updated, in ISO 8601 format (UTC).</p>
     pub updated_at: ::aws_smithy_types::DateTime,
+    detail_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl UpdateBusinessPlanItemOutput {
@@ -212,6 +213,22 @@ impl ::std::fmt::Debug for UpdateBusinessPlanItemOutput {
         formatter.finish()
     }
 }
+impl UpdateBusinessPlanItemOutput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`, unless `detail` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `detail` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `detail` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `detail`.
+    pub fn detail_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.detail_v2.0.as_ref(), ::std::option::Option::Some(&self.detail))
+    }
+}
 impl ::aws_types::request_id::RequestId for UpdateBusinessPlanItemOutput {
     fn request_id(&self) -> Option<&str> {
         self._request_id.as_deref()
@@ -246,6 +263,7 @@ pub struct UpdateBusinessPlanItemOutputBuilder {
     pub(crate) detail: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) detail_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
     _request_id: Option<String>,
 }
 impl UpdateBusinessPlanItemOutputBuilder {
@@ -618,6 +636,29 @@ impl UpdateBusinessPlanItemOutputBuilder {
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `detail` or [`set_detail`](Self::set_detail).
+    /// When it is set, the built value's `detail` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn detail_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.detail_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`.
+    ///
+    /// Clearing it with `None` lets a value set with `detail` or [`set_detail`](Self::set_detail) take effect again.
+    pub fn set_detail_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.detail_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `detail`, if one was set.
+    pub fn get_detail_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.detail_v2
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -690,7 +731,7 @@ impl UpdateBusinessPlanItemOutputBuilder {
             parent_item_id: self.parent_item_id,
             contributes_to_item_ids: self.contributes_to_item_ids,
             keywords: self.keywords,
-            detail: self.detail.ok_or_else(|| {
+            detail: crate::document_v2_slot::public_value(self.detail_v2.as_ref(), self.detail).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "detail",
                     "detail was not specified but it is required when building UpdateBusinessPlanItemOutput",
@@ -708,6 +749,7 @@ impl UpdateBusinessPlanItemOutputBuilder {
                     "updated_at was not specified but it is required when building UpdateBusinessPlanItemOutput",
                 )
             })?,
+            detail_v2: crate::document_v2_slot::DocumentV2Slot(self.detail_v2),
             _request_id: self._request_id,
         })
     }

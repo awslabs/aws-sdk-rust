@@ -115,6 +115,7 @@ impl PutApplicationGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_application_grant::PutApplicationGrant::orchestrate(&runtime_plugins, input).await
     }
 

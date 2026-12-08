@@ -25,6 +25,7 @@ pub struct CreateManagedLoginBrandingInput {
     pub settings: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>An array of image files that you want to apply to functions like backgrounds, logos, and icons. Each object must also indicate whether it is for dark mode, light mode, or browser-adaptive mode.</p>
     pub assets: ::std::option::Option<::std::vec::Vec<crate::types::AssetType>>,
+    settings_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CreateManagedLoginBrandingInput {
     /// <p>The ID of the user pool where you want to create a new branding style.</p>
@@ -74,6 +75,22 @@ impl ::std::fmt::Debug for CreateManagedLoginBrandingInput {
     }
 }
 impl CreateManagedLoginBrandingInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, unless `settings` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `settings` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `settings` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `settings`.
+    pub fn settings_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.settings_v2.0.as_ref(), self.settings.as_ref())
+    }
+}
+impl CreateManagedLoginBrandingInput {
     /// Creates a new builder-style object to manufacture [`CreateManagedLoginBrandingInput`](crate::operation::create_managed_login_branding::CreateManagedLoginBrandingInput).
     pub fn builder() -> crate::operation::create_managed_login_branding::builders::CreateManagedLoginBrandingInputBuilder {
         crate::operation::create_managed_login_branding::builders::CreateManagedLoginBrandingInputBuilder::default()
@@ -89,6 +106,7 @@ pub struct CreateManagedLoginBrandingInputBuilder {
     pub(crate) use_cognito_provided_values: ::std::option::Option<bool>,
     pub(crate) settings: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) assets: ::std::option::Option<::std::vec::Vec<crate::types::AssetType>>,
+    pub(crate) settings_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CreateManagedLoginBrandingInputBuilder {
     /// <p>The ID of the user pool where you want to create a new branding style.</p>
@@ -205,6 +223,27 @@ impl CreateManagedLoginBrandingInputBuilder {
     pub fn get_assets(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AssetType>> {
         &self.assets
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `settings` or [`set_settings`](Self::set_settings).
+    /// When it is set, the built value's `settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn settings_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.settings_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `settings` or [`set_settings`](Self::set_settings) take effect again.
+    pub fn set_settings_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.settings_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, if one was set.
+    pub fn get_settings_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.settings_v2
+    }
     /// Consumes the builder and constructs a [`CreateManagedLoginBrandingInput`](crate::operation::create_managed_login_branding::CreateManagedLoginBrandingInput).
     pub fn build(
         self,
@@ -216,8 +255,9 @@ impl CreateManagedLoginBrandingInputBuilder {
             user_pool_id: self.user_pool_id,
             client_id: self.client_id,
             use_cognito_provided_values: self.use_cognito_provided_values,
-            settings: self.settings,
+            settings: crate::document_v2_slot::public_value(self.settings_v2.as_ref(), self.settings),
             assets: self.assets,
+            settings_v2: crate::document_v2_slot::DocumentV2Slot(self.settings_v2),
         })
     }
 }

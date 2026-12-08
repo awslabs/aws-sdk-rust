@@ -94,6 +94,7 @@ impl CreateDetectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_detector::CreateDetector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetSmsChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sms_channel::GetSmsChannel::orchestrate(&runtime_plugins, input).await
     }
 

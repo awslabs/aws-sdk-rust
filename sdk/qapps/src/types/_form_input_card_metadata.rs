@@ -2,15 +2,39 @@
 
 /// <p>The metadata of the form input card.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct FormInputCardMetadata {
     /// <p>The JSON schema that defines the shape of the response data.</p>
     pub schema: ::aws_smithy_types::Document,
+    schema_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl FormInputCardMetadata {
     /// <p>The JSON schema that defines the shape of the response data.</p>
     pub fn schema(&self) -> &::aws_smithy_types::Document {
         &self.schema
+    }
+}
+impl ::std::fmt::Debug for FormInputCardMetadata {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("FormInputCardMetadata");
+        formatter.field("schema", &self.schema);
+        formatter.finish()
+    }
+}
+impl FormInputCardMetadata {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `schema`, unless `schema` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `schema` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `schema` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `schema`.
+    pub fn schema_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.schema_v2.0.as_ref(), ::std::option::Option::Some(&self.schema))
     }
 }
 impl FormInputCardMetadata {
@@ -21,10 +45,11 @@ impl FormInputCardMetadata {
 }
 
 /// A builder for [`FormInputCardMetadata`](crate::types::FormInputCardMetadata).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct FormInputCardMetadataBuilder {
     pub(crate) schema: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) schema_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl FormInputCardMetadataBuilder {
     /// <p>The JSON schema that defines the shape of the response data.</p>
@@ -42,17 +67,48 @@ impl FormInputCardMetadataBuilder {
     pub fn get_schema(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.schema
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `schema`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `schema` or [`set_schema`](Self::set_schema).
+    /// When it is set, the built value's `schema` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn schema_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.schema_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `schema`.
+    ///
+    /// Clearing it with `None` lets a value set with `schema` or [`set_schema`](Self::set_schema) take effect again.
+    pub fn set_schema_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.schema_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `schema`, if one was set.
+    pub fn get_schema_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.schema_v2
+    }
     /// Consumes the builder and constructs a [`FormInputCardMetadata`](crate::types::FormInputCardMetadata).
     /// This method will fail if any of the following fields are not set:
     /// - [`schema`](crate::types::builders::FormInputCardMetadataBuilder::schema)
     pub fn build(self) -> ::std::result::Result<crate::types::FormInputCardMetadata, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::types::FormInputCardMetadata {
-            schema: self.schema.ok_or_else(|| {
+            schema: crate::document_v2_slot::public_value(self.schema_v2.as_ref(), self.schema).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "schema",
                     "schema was not specified but it is required when building FormInputCardMetadata",
                 )
             })?,
+            schema_v2: crate::document_v2_slot::DocumentV2Slot(self.schema_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for FormInputCardMetadataBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("FormInputCardMetadataBuilder");
+        formatter.field("schema", &self.schema);
+        formatter.finish()
     }
 }

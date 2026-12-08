@@ -86,6 +86,7 @@ impl PutImageRecipePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_image_recipe_policy::PutImageRecipePolicy::orchestrate(&runtime_plugins, input).await
     }
 

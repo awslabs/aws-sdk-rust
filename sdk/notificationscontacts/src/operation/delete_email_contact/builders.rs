@@ -88,6 +88,7 @@ impl DeleteEmailContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_email_contact::DeleteEmailContact::orchestrate(&runtime_plugins, input).await
     }
 

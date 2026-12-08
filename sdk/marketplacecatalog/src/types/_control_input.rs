@@ -2,12 +2,13 @@
 
 /// <p>A control to run as part of an assessment, and the input to run it with.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ControlInput {
     /// <p>The unique identifier of the control to run.</p>
     pub control_id: ::std::string::String,
     /// <p>Optional. The input for the control, as a JSON document. The fields that a control accepts depend on the control.</p>
     pub input: ::std::option::Option<::aws_smithy_types::Document>,
+    input_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ControlInput {
     /// <p>The unique identifier of the control to run.</p>
@@ -20,6 +21,30 @@ impl ControlInput {
         self.input.as_ref()
     }
 }
+impl ::std::fmt::Debug for ControlInput {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ControlInput");
+        formatter.field("control_id", &self.control_id);
+        formatter.field("input", &self.input);
+        formatter.finish()
+    }
+}
+impl ControlInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`, unless `input` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `input` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `input` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `input`.
+    pub fn input_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.input_v2.0.as_ref(), self.input.as_ref())
+    }
+}
 impl ControlInput {
     /// Creates a new builder-style object to manufacture [`ControlInput`](crate::types::ControlInput).
     pub fn builder() -> crate::types::builders::ControlInputBuilder {
@@ -28,11 +53,12 @@ impl ControlInput {
 }
 
 /// A builder for [`ControlInput`](crate::types::ControlInput).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ControlInputBuilder {
     pub(crate) control_id: ::std::option::Option<::std::string::String>,
     pub(crate) input: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) input_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ControlInputBuilder {
     /// <p>The unique identifier of the control to run.</p>
@@ -64,6 +90,27 @@ impl ControlInputBuilder {
     pub fn get_input(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.input
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `input` or [`set_input`](Self::set_input).
+    /// When it is set, the built value's `input` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn input_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.input_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`.
+    ///
+    /// Clearing it with `None` lets a value set with `input` or [`set_input`](Self::set_input) take effect again.
+    pub fn set_input_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.input_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `input`, if one was set.
+    pub fn get_input_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.input_v2
+    }
     /// Consumes the builder and constructs a [`ControlInput`](crate::types::ControlInput).
     /// This method will fail if any of the following fields are not set:
     /// - [`control_id`](crate::types::builders::ControlInputBuilder::control_id)
@@ -75,7 +122,16 @@ impl ControlInputBuilder {
                     "control_id was not specified but it is required when building ControlInput",
                 )
             })?,
-            input: self.input,
+            input: crate::document_v2_slot::public_value(self.input_v2.as_ref(), self.input),
+            input_v2: crate::document_v2_slot::DocumentV2Slot(self.input_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for ControlInputBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ControlInputBuilder");
+        formatter.field("control_id", &self.control_id);
+        formatter.field("input", &self.input);
+        formatter.finish()
     }
 }

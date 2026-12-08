@@ -88,6 +88,7 @@ impl AssociateApprovalRuleTemplateWithRepositoryFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::associate_approval_rule_template_with_repository::AssociateApprovalRuleTemplateWithRepository::orchestrate(
             &runtime_plugins,
             input,

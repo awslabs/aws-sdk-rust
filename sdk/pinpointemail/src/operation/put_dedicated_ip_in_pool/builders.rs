@@ -89,6 +89,7 @@ impl PutDedicatedIpInPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_dedicated_ip_in_pool::PutDedicatedIpInPool::orchestrate(&runtime_plugins, input).await
     }
 

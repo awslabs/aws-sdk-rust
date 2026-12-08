@@ -86,6 +86,7 @@ impl StartChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_channel::StartChannel::orchestrate(&runtime_plugins, input).await
     }
 

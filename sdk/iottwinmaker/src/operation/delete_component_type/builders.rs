@@ -86,6 +86,7 @@ impl DeleteComponentTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_component_type::DeleteComponentType::orchestrate(&runtime_plugins, input).await
     }
 

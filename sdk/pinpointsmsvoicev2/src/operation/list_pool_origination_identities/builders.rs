@@ -87,6 +87,7 @@ impl ListPoolOriginationIdentitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_pool_origination_identities::ListPoolOriginationIdentities::orchestrate(&runtime_plugins, input).await
     }
 

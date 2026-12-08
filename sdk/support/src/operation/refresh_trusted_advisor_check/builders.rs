@@ -96,6 +96,7 @@ impl RefreshTrustedAdvisorCheckFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::refresh_trusted_advisor_check::RefreshTrustedAdvisorCheck::orchestrate(&runtime_plugins, input).await
     }
 

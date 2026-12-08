@@ -86,6 +86,7 @@ impl UpdateTrustedEntitySetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_trusted_entity_set::UpdateTrustedEntitySet::orchestrate(&runtime_plugins, input).await
     }
 

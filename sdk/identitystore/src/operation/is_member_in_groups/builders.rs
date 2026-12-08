@@ -88,6 +88,7 @@ impl IsMemberInGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::is_member_in_groups::IsMemberInGroups::orchestrate(&runtime_plugins, input).await
     }
 

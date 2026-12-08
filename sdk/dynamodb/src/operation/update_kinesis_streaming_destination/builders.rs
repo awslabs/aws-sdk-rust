@@ -86,6 +86,7 @@ impl UpdateKinesisStreamingDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_kinesis_streaming_destination::UpdateKinesisStreamingDestination::orchestrate(&runtime_plugins, input).await
     }
 

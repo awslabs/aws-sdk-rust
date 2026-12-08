@@ -86,6 +86,7 @@ impl ListMailboxPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_mailbox_permissions::ListMailboxPermissions::orchestrate(&runtime_plugins, input).await
     }
 

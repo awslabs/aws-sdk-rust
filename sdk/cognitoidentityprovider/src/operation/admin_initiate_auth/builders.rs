@@ -98,6 +98,7 @@ impl AdminInitiateAuthFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_initiate_auth::AdminInitiateAuth::orchestrate(&runtime_plugins, input).await
     }
 

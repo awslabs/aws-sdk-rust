@@ -86,6 +86,7 @@ impl ModifyTransitGatewayVpcAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_transit_gateway_vpc_attachment::ModifyTransitGatewayVpcAttachment::orchestrate(&runtime_plugins, input).await
     }
 

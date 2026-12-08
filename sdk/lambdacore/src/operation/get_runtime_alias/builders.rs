@@ -86,6 +86,7 @@ impl GetRuntimeAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_runtime_alias::GetRuntimeAlias::orchestrate(&runtime_plugins, input).await
     }
 

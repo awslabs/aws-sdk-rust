@@ -86,6 +86,7 @@ impl CreateAppImageConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_app_image_config::CreateAppImageConfig::orchestrate(&runtime_plugins, input).await
     }
 

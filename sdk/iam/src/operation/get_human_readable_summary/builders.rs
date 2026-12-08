@@ -88,6 +88,7 @@ impl GetHumanReadableSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_human_readable_summary::GetHumanReadableSummary::orchestrate(&runtime_plugins, input).await
     }
 

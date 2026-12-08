@@ -86,6 +86,7 @@ impl ListLegalHoldsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_legal_holds::ListLegalHolds::orchestrate(&runtime_plugins, input).await
     }
 

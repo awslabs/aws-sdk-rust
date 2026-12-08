@@ -86,6 +86,7 @@ impl GetSupportPermitFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_support_permit::GetSupportPermit::orchestrate(&runtime_plugins, input).await
     }
 

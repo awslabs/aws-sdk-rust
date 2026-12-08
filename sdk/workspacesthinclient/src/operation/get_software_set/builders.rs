@@ -86,6 +86,7 @@ impl GetSoftwareSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_software_set::GetSoftwareSet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetRepositoryLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_repository_link::GetRepositoryLink::orchestrate(&runtime_plugins, input).await
     }
 

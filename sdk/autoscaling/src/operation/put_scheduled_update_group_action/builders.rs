@@ -89,6 +89,7 @@ impl PutScheduledUpdateGroupActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_scheduled_update_group_action::PutScheduledUpdateGroupAction::orchestrate(&runtime_plugins, input).await
     }
 

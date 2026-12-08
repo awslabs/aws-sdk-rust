@@ -86,6 +86,7 @@ impl RedactRoomMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::redact_room_message::RedactRoomMessage::orchestrate(&runtime_plugins, input).await
     }
 

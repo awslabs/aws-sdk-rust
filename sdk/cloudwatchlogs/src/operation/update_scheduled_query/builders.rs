@@ -86,6 +86,7 @@ impl UpdateScheduledQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_scheduled_query::UpdateScheduledQuery::orchestrate(&runtime_plugins, input).await
     }
 

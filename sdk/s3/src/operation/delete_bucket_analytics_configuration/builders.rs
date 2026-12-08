@@ -102,6 +102,7 @@ impl DeleteBucketAnalyticsConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_bucket_analytics_configuration::DeleteBucketAnalyticsConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeImageScanFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_image_scan_findings::DescribeImageScanFindings::orchestrate(&runtime_plugins, input).await
     }
 

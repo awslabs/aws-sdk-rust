@@ -88,6 +88,7 @@ impl GetQualificationScoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_qualification_score::GetQualificationScore::orchestrate(&runtime_plugins, input).await
     }
 

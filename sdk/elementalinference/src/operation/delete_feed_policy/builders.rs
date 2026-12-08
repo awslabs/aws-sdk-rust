@@ -86,6 +86,7 @@ impl DeleteFeedPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_feed_policy::DeleteFeedPolicy::orchestrate(&runtime_plugins, input).await
     }
 

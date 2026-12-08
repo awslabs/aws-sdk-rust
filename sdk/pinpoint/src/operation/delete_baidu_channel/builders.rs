@@ -86,6 +86,7 @@ impl DeleteBaiduChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_baidu_channel::DeleteBaiduChannel::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl AddAttributesToFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_attributes_to_findings::AddAttributesToFindings::orchestrate(&runtime_plugins, input).await
     }
 

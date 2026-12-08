@@ -86,6 +86,7 @@ impl GetOfferingStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_offering_status::GetOfferingStatus::orchestrate(&runtime_plugins, input).await
     }
 

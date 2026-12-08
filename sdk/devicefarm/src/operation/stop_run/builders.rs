@@ -80,6 +80,7 @@ impl StopRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_run::StopRun::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RemoveWorkloadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_workload::RemoveWorkload::orchestrate(&runtime_plugins, input).await
     }
 

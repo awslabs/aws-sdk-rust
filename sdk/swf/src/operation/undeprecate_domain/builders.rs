@@ -99,6 +99,7 @@ impl UndeprecateDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::undeprecate_domain::UndeprecateDomain::orchestrate(&runtime_plugins, input).await
     }
 

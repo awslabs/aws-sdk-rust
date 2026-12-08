@@ -86,6 +86,7 @@ impl GetDesignationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_designation::GetDesignation::orchestrate(&runtime_plugins, input).await
     }
 

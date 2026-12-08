@@ -86,6 +86,7 @@ impl AssumeQueueRoleForUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_queue_role_for_user::AssumeQueueRoleForUser::orchestrate(&runtime_plugins, input).await
     }
 

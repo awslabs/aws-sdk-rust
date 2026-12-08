@@ -86,6 +86,7 @@ impl GetConnectionRecordingPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_connection_recording_preferences::GetConnectionRecordingPreferences::orchestrate(&runtime_plugins, input).await
     }
 

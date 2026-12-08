@@ -88,6 +88,7 @@ impl UpdateFeatureGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_feature_group::UpdateFeatureGroup::orchestrate(&runtime_plugins, input).await
     }
 

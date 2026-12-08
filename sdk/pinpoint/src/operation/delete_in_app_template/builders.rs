@@ -86,6 +86,7 @@ impl DeleteInAppTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_in_app_template::DeleteInAppTemplate::orchestrate(&runtime_plugins, input).await
     }
 

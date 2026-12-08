@@ -91,6 +91,7 @@ impl TerminateInstanceInAutoScalingGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::terminate_instance_in_auto_scaling_group::TerminateInstanceInAutoScalingGroup::orchestrate(&runtime_plugins, input).await
     }
 

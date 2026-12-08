@@ -86,6 +86,7 @@ impl ListRecoveryPlanExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recovery_plan_executions::ListRecoveryPlanExecutions::orchestrate(&runtime_plugins, input).await
     }
 

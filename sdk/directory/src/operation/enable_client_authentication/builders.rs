@@ -86,6 +86,7 @@ impl EnableClientAuthenticationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_client_authentication::EnableClientAuthentication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -93,6 +93,7 @@ impl ForgotPasswordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::forgot_password::ForgotPassword::orchestrate(&runtime_plugins, input).await
     }
 

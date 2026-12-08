@@ -90,6 +90,7 @@ impl SelectAggregateResourceConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::select_aggregate_resource_config::SelectAggregateResourceConfig::orchestrate(&runtime_plugins, input).await
     }
 

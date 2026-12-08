@@ -86,6 +86,7 @@ impl GetRestoreWindowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_restore_window::GetRestoreWindow::orchestrate(&runtime_plugins, input).await
     }
 

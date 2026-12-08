@@ -86,6 +86,7 @@ impl UpdateOutboundEmailContactMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_outbound_email_contact_message::UpdateOutboundEmailContactMessage::orchestrate(&runtime_plugins, input).await
     }
 

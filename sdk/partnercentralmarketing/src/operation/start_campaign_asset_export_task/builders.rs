@@ -86,6 +86,7 @@ impl StartCampaignAssetExportTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_campaign_asset_export_task::StartCampaignAssetExportTask::orchestrate(&runtime_plugins, input).await
     }
 

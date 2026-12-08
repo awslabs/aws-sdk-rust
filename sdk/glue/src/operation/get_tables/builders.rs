@@ -80,6 +80,7 @@ impl GetTablesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_tables::GetTables::orchestrate(&runtime_plugins, input).await
     }
 

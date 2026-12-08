@@ -88,6 +88,7 @@ impl DeleteQuerySuggestionsBlockListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_query_suggestions_block_list::DeleteQuerySuggestionsBlockList::orchestrate(&runtime_plugins, input).await
     }
 

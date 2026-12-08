@@ -86,6 +86,7 @@ impl GetCompatibleKafkaVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_compatible_kafka_versions::GetCompatibleKafkaVersions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl UpdateAgentProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_profile::UpdateAgentProfile::orchestrate(&runtime_plugins, input).await
     }
 

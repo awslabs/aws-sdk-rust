@@ -86,6 +86,7 @@ impl GetAccountPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_account_pool::GetAccountPool::orchestrate(&runtime_plugins, input).await
     }
 

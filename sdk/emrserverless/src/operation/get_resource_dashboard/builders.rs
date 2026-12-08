@@ -89,6 +89,7 @@ impl GetResourceDashboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_dashboard::GetResourceDashboard::orchestrate(&runtime_plugins, input).await
     }
 

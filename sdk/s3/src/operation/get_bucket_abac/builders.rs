@@ -86,6 +86,7 @@ impl GetBucketAbacFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bucket_abac::GetBucketAbac::orchestrate(&runtime_plugins, input).await
     }
 

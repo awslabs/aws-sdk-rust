@@ -86,6 +86,7 @@ impl DeleteChallengeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_challenge::DeleteChallenge::orchestrate(&runtime_plugins, input).await
     }
 

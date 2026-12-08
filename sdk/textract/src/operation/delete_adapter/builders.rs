@@ -86,6 +86,7 @@ impl DeleteAdapterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_adapter::DeleteAdapter::orchestrate(&runtime_plugins, input).await
     }
 

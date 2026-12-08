@@ -86,6 +86,7 @@ impl SendCommandFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_command::SendCommand::orchestrate(&runtime_plugins, input).await
     }
 

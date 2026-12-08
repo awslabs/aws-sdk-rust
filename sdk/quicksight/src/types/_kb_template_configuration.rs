@@ -2,7 +2,7 @@
 
 /// <p>The template configuration for a knowledge base. This object contains connector-specific configuration that defines how data is crawled and indexed.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct KbTemplateConfiguration {
     /// <p>The connector configuration for the knowledge base data source. The structure depends on the connector type of the data source referenced by <code>DataSourceArn</code>.</p>
     /// <p>The template must be a JSON object. All connector types share the following top-level keys. The value of <code>type</code> and the contents of <code>connectionConfiguration</code> vary by connector type.</p>
@@ -65,6 +65,7 @@ pub struct KbTemplateConfiguration {
     /// <p>In the <code>CreateKnowledgeBase</code> or <code>UpdateKnowledgeBase</code> request, set the top-level <code>AccessControlConfiguration.isACLEnabled</code> to <code>true</code>.</p></li>
     /// </ol>
     pub template: ::std::option::Option<::aws_smithy_types::Document>,
+    template_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl KbTemplateConfiguration {
     /// <p>The connector configuration for the knowledge base data source. The structure depends on the connector type of the data source referenced by <code>DataSourceArn</code>.</p>
@@ -131,6 +132,29 @@ impl KbTemplateConfiguration {
         self.template.as_ref()
     }
 }
+impl ::std::fmt::Debug for KbTemplateConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("KbTemplateConfiguration");
+        formatter.field("template", &self.template);
+        formatter.finish()
+    }
+}
+impl KbTemplateConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`, unless `template` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `template` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `template` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `template`.
+    pub fn template_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.template_v2.0.as_ref(), self.template.as_ref())
+    }
+}
 impl KbTemplateConfiguration {
     /// Creates a new builder-style object to manufacture [`KbTemplateConfiguration`](crate::types::KbTemplateConfiguration).
     pub fn builder() -> crate::types::builders::KbTemplateConfigurationBuilder {
@@ -139,10 +163,11 @@ impl KbTemplateConfiguration {
 }
 
 /// A builder for [`KbTemplateConfiguration`](crate::types::KbTemplateConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct KbTemplateConfigurationBuilder {
     pub(crate) template: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) template_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl KbTemplateConfigurationBuilder {
     /// <p>The connector configuration for the knowledge base data source. The structure depends on the connector type of the data source referenced by <code>DataSourceArn</code>.</p>
@@ -336,8 +361,39 @@ impl KbTemplateConfigurationBuilder {
     pub fn get_template(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.template
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `template` or [`set_template`](Self::set_template).
+    /// When it is set, the built value's `template` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn template_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.template_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`.
+    ///
+    /// Clearing it with `None` lets a value set with `template` or [`set_template`](Self::set_template) take effect again.
+    pub fn set_template_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.template_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `template`, if one was set.
+    pub fn get_template_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.template_v2
+    }
     /// Consumes the builder and constructs a [`KbTemplateConfiguration`](crate::types::KbTemplateConfiguration).
     pub fn build(self) -> crate::types::KbTemplateConfiguration {
-        crate::types::KbTemplateConfiguration { template: self.template }
+        crate::types::KbTemplateConfiguration {
+            template: crate::document_v2_slot::public_value(self.template_v2.as_ref(), self.template),
+            template_v2: crate::document_v2_slot::DocumentV2Slot(self.template_v2),
+        }
+    }
+}
+impl ::std::fmt::Debug for KbTemplateConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("KbTemplateConfigurationBuilder");
+        formatter.field("template", &self.template);
+        formatter.finish()
     }
 }

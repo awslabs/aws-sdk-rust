@@ -86,6 +86,7 @@ impl ValidateAwsAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_aws_associations::ValidateAwsAssociations::orchestrate(&runtime_plugins, input).await
     }
 

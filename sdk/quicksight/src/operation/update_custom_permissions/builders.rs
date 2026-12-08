@@ -86,6 +86,7 @@ impl UpdateCustomPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_custom_permissions::UpdateCustomPermissions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl ValidateResourcePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_resource_policy::ValidateResourcePolicy::orchestrate(&runtime_plugins, input).await
     }
 

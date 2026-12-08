@@ -86,6 +86,7 @@ impl DeleteAIWorkloadConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ai_workload_config::DeleteAIWorkloadConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateNotificationRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_notification_rule::CreateNotificationRule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ListFirewallRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_firewall_rules::ListFirewallRules::orchestrate(&runtime_plugins, input).await
     }
 

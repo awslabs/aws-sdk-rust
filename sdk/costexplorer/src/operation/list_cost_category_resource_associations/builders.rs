@@ -107,6 +107,7 @@ impl ListCostCategoryResourceAssociationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_cost_category_resource_associations::ListCostCategoryResourceAssociations::orchestrate(&runtime_plugins, input).await
     }
 

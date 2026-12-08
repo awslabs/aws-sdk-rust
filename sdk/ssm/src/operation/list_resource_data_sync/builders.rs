@@ -87,6 +87,7 @@ impl ListResourceDataSyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_data_sync::ListResourceDataSync::orchestrate(&runtime_plugins, input).await
     }
 

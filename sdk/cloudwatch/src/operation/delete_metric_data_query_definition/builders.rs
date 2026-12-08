@@ -89,6 +89,7 @@ impl DeleteMetricDataQueryDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_metric_data_query_definition::DeleteMetricDataQueryDefinition::orchestrate(&runtime_plugins, input).await
     }
 

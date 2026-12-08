@@ -86,6 +86,7 @@ impl PurchaseCapacityBlockExtensionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::purchase_capacity_block_extension::PurchaseCapacityBlockExtension::orchestrate(&runtime_plugins, input).await
     }
 

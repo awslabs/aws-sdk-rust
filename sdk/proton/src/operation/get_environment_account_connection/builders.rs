@@ -88,6 +88,7 @@ impl GetEnvironmentAccountConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_environment_account_connection::GetEnvironmentAccountConnection::orchestrate(&runtime_plugins, input).await
     }
 

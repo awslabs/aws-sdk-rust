@@ -90,6 +90,7 @@ impl GetVoiceConnectorEmergencyCallingConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_voice_connector_emergency_calling_configuration::GetVoiceConnectorEmergencyCallingConfiguration::orchestrate(
             &runtime_plugins,
             input,

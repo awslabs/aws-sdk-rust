@@ -86,6 +86,7 @@ impl GetSearchResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_search_results::GetSearchResults::orchestrate(&runtime_plugins, input).await
     }
 

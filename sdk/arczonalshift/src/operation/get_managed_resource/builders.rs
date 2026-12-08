@@ -86,6 +86,7 @@ impl GetManagedResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_managed_resource::GetManagedResource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetIpamPoolAllocationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ipam_pool_allocations::GetIpamPoolAllocations::orchestrate(&runtime_plugins, input).await
     }
 

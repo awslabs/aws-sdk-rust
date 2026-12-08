@@ -86,6 +86,7 @@ impl DescribeRuleGroupMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_rule_group_metadata::DescribeRuleGroupMetadata::orchestrate(&runtime_plugins, input).await
     }
 

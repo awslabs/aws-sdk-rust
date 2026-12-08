@@ -86,6 +86,7 @@ impl DeleteResiliencyGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resiliency_group::DeleteResiliencyGroup::orchestrate(&runtime_plugins, input).await
     }
 

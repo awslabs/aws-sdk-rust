@@ -88,6 +88,7 @@ impl UpdateAgentOrganizationalProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_organizational_profile::UpdateAgentOrganizationalProfile::orchestrate(&runtime_plugins, input).await
     }
 

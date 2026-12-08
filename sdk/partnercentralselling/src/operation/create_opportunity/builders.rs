@@ -97,6 +97,7 @@ impl CreateOpportunityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_opportunity::CreateOpportunity::orchestrate(&runtime_plugins, input).await
     }
 

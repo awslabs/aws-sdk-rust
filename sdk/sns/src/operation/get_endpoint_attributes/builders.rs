@@ -86,6 +86,7 @@ impl GetEndpointAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_endpoint_attributes::GetEndpointAttributes::orchestrate(&runtime_plugins, input).await
     }
 

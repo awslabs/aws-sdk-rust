@@ -86,6 +86,7 @@ impl GetIntrospectionSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_introspection_schema::GetIntrospectionSchema::orchestrate(&runtime_plugins, input).await
     }
 

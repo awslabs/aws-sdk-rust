@@ -86,6 +86,7 @@ impl PutProfileOutboundRequestBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_profile_outbound_request_batch::PutProfileOutboundRequestBatch::orchestrate(&runtime_plugins, input).await
     }
 

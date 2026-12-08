@@ -86,6 +86,7 @@ impl DescribeManagedRuleGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_managed_rule_group::DescribeManagedRuleGroup::orchestrate(&runtime_plugins, input).await
     }
 

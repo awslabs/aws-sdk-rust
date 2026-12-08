@@ -86,6 +86,7 @@ impl AttachTypedLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::attach_typed_link::AttachTypedLink::orchestrate(&runtime_plugins, input).await
     }
 

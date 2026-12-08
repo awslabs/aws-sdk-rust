@@ -87,6 +87,7 @@ impl DeleteInferenceRouterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_inference_router::DeleteInferenceRouter::orchestrate(&runtime_plugins, input).await
     }
 

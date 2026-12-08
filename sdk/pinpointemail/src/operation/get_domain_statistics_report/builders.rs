@@ -86,6 +86,7 @@ impl GetDomainStatisticsReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_statistics_report::GetDomainStatisticsReport::orchestrate(&runtime_plugins, input).await
     }
 

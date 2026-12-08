@@ -87,6 +87,7 @@ impl UpdateDynamicThingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_dynamic_thing_group::UpdateDynamicThingGroup::orchestrate(&runtime_plugins, input).await
     }
 

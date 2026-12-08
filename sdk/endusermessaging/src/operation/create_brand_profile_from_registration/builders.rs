@@ -86,6 +86,7 @@ impl CreateBrandProfileFromRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_brand_profile_from_registration::CreateBrandProfileFromRegistration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListDocumentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_documents::ListDocuments::orchestrate(&runtime_plugins, input).await
     }
 

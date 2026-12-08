@@ -86,6 +86,7 @@ impl DeleteAdminAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_admin_account::DeleteAdminAccount::orchestrate(&runtime_plugins, input).await
     }
 

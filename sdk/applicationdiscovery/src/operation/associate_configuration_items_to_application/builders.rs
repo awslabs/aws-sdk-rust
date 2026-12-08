@@ -89,6 +89,7 @@ impl AssociateConfigurationItemsToApplicationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::associate_configuration_items_to_application::AssociateConfigurationItemsToApplication::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -86,6 +86,7 @@ impl SubmitFeedbackFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::submit_feedback::SubmitFeedback::orchestrate(&runtime_plugins, input).await
     }
 

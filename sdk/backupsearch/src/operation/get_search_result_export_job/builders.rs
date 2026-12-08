@@ -88,6 +88,7 @@ impl GetSearchResultExportJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_search_result_export_job::GetSearchResultExportJob::orchestrate(&runtime_plugins, input).await
     }
 

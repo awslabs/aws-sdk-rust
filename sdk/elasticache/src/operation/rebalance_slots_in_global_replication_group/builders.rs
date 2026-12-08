@@ -89,6 +89,7 @@ impl RebalanceSlotsInGlobalReplicationGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::rebalance_slots_in_global_replication_group::RebalanceSlotsInGlobalReplicationGroup::orchestrate(&runtime_plugins, input)
             .await
     }

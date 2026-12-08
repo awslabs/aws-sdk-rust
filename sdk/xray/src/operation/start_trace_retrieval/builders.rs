@@ -89,6 +89,7 @@ impl StartTraceRetrievalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_trace_retrieval::StartTraceRetrieval::orchestrate(&runtime_plugins, input).await
     }
 

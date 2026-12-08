@@ -86,6 +86,7 @@ impl StartDataSourceIntrospectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_data_source_introspection::StartDataSourceIntrospection::orchestrate(&runtime_plugins, input).await
     }
 

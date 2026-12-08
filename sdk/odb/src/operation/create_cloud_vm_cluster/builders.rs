@@ -86,6 +86,7 @@ impl CreateCloudVmClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_cloud_vm_cluster::CreateCloudVmCluster::orchestrate(&runtime_plugins, input).await
     }
 

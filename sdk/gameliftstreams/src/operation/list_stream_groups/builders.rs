@@ -86,6 +86,7 @@ impl ListStreamGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stream_groups::ListStreamGroups::orchestrate(&runtime_plugins, input).await
     }
 

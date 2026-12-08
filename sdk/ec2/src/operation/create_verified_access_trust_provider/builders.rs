@@ -86,6 +86,7 @@ impl CreateVerifiedAccessTrustProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_verified_access_trust_provider::CreateVerifiedAccessTrustProvider::orchestrate(&runtime_plugins, input).await
     }
 

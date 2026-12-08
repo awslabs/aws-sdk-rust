@@ -87,6 +87,7 @@ impl GetImageFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_image_findings::GetImageFindings::orchestrate(&runtime_plugins, input).await
     }
 

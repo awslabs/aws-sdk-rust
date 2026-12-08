@@ -86,6 +86,7 @@ impl DescribeContainerAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_container_association::DescribeContainerAssociation::orchestrate(&runtime_plugins, input).await
     }
 

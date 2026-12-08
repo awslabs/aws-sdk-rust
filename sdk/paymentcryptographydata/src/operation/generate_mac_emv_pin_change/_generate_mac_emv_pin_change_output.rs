@@ -280,47 +280,56 @@ impl GenerateMacEmvPinChangeOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::generate_mac_emv_pin_change::GenerateMacEmvPinChangeOutput {
-                new_pin_pek_arn: self.new_pin_pek_arn
+                new_pin_pek_arn:
+                    self.new_pin_pek_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("new_pin_pek_arn", "new_pin_pek_arn was not specified but it is required when building GenerateMacEmvPinChangeOutput")
                     )?
                 ,
-                secure_messaging_integrity_key_arn: self.secure_messaging_integrity_key_arn
+                secure_messaging_integrity_key_arn:
+                    self.secure_messaging_integrity_key_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("secure_messaging_integrity_key_arn", "secure_messaging_integrity_key_arn was not specified but it is required when building GenerateMacEmvPinChangeOutput")
                     )?
                 ,
-                secure_messaging_confidentiality_key_arn: self.secure_messaging_confidentiality_key_arn
+                secure_messaging_confidentiality_key_arn:
+                    self.secure_messaging_confidentiality_key_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("secure_messaging_confidentiality_key_arn", "secure_messaging_confidentiality_key_arn was not specified but it is required when building GenerateMacEmvPinChangeOutput")
                     )?
                 ,
-                mac: self.mac
+                mac:
+                    self.mac
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("mac", "mac was not specified but it is required when building GenerateMacEmvPinChangeOutput")
                     )?
                 ,
-                encrypted_pin_block: self.encrypted_pin_block
+                encrypted_pin_block:
+                    self.encrypted_pin_block
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("encrypted_pin_block", "encrypted_pin_block was not specified but it is required when building GenerateMacEmvPinChangeOutput")
                     )?
                 ,
-                new_pin_pek_key_check_value: self.new_pin_pek_key_check_value
+                new_pin_pek_key_check_value:
+                    self.new_pin_pek_key_check_value
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("new_pin_pek_key_check_value", "new_pin_pek_key_check_value was not specified but it is required when building GenerateMacEmvPinChangeOutput")
                     )?
                 ,
-                secure_messaging_integrity_key_check_value: self.secure_messaging_integrity_key_check_value
+                secure_messaging_integrity_key_check_value:
+                    self.secure_messaging_integrity_key_check_value
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("secure_messaging_integrity_key_check_value", "secure_messaging_integrity_key_check_value was not specified but it is required when building GenerateMacEmvPinChangeOutput")
                     )?
                 ,
-                secure_messaging_confidentiality_key_check_value: self.secure_messaging_confidentiality_key_check_value
+                secure_messaging_confidentiality_key_check_value:
+                    self.secure_messaging_confidentiality_key_check_value
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("secure_messaging_confidentiality_key_check_value", "secure_messaging_confidentiality_key_check_value was not specified but it is required when building GenerateMacEmvPinChangeOutput")
                     )?
                 ,
-                visa_amex_derivation_outputs: self.visa_amex_derivation_outputs
+                visa_amex_derivation_outputs:
+                    self.visa_amex_derivation_outputs
                 ,
                 _request_id: self._request_id,
             }

@@ -93,6 +93,7 @@ impl StartMonitoringMemberFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_monitoring_member::StartMonitoringMember::orchestrate(&runtime_plugins, input).await
     }
 

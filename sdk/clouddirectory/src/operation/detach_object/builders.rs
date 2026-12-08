@@ -86,6 +86,7 @@ impl DetachObjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_object::DetachObject::orchestrate(&runtime_plugins, input).await
     }
 

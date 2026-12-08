@@ -110,6 +110,7 @@ impl UpdateXssMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_xss_match_set::UpdateXssMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

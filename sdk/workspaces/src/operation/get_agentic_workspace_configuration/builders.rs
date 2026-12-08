@@ -86,6 +86,7 @@ impl GetAgenticWorkspaceConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agentic_workspace_configuration::GetAgenticWorkspaceConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

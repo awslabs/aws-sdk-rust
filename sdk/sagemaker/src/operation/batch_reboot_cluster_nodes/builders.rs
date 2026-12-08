@@ -96,6 +96,7 @@ impl BatchRebootClusterNodesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_reboot_cluster_nodes::BatchRebootClusterNodes::orchestrate(&runtime_plugins, input).await
     }
 

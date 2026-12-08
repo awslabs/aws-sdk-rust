@@ -88,6 +88,7 @@ impl InvokeWebSearchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_web_search::InvokeWebSearch::orchestrate(&runtime_plugins, input).await
     }
 

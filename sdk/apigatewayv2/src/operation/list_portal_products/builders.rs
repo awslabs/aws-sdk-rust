@@ -86,6 +86,7 @@ impl ListPortalProductsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_portal_products::ListPortalProducts::orchestrate(&runtime_plugins, input).await
     }
 

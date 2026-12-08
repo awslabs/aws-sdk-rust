@@ -20,6 +20,7 @@ pub struct HarnessOpenAiModelConfig {
     pub api_format: ::std::option::Option<crate::types::HarnessOpenAiApiFormat>,
     /// <p>Provider-specific parameters passed through to the model provider unchanged.</p>
     pub additional_params: ::std::option::Option<::aws_smithy_types::Document>,
+    additional_params_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl HarnessOpenAiModelConfig {
     /// <p>The OpenAI model ID.</p>
@@ -72,6 +73,22 @@ impl ::std::fmt::Debug for HarnessOpenAiModelConfig {
     }
 }
 impl HarnessOpenAiModelConfig {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_params`, unless `additional_params` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `additional_params` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `additional_params` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `additional_params`.
+    pub fn additional_params_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.additional_params_v2.0.as_ref(), self.additional_params.as_ref())
+    }
+}
+impl HarnessOpenAiModelConfig {
     /// Creates a new builder-style object to manufacture [`HarnessOpenAiModelConfig`](crate::types::HarnessOpenAiModelConfig).
     pub fn builder() -> crate::types::builders::HarnessOpenAiModelConfigBuilder {
         crate::types::builders::HarnessOpenAiModelConfigBuilder::default()
@@ -90,6 +107,7 @@ pub struct HarnessOpenAiModelConfigBuilder {
     pub(crate) top_p: ::std::option::Option<f32>,
     pub(crate) api_format: ::std::option::Option<crate::types::HarnessOpenAiApiFormat>,
     pub(crate) additional_params: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) additional_params_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl HarnessOpenAiModelConfigBuilder {
     /// <p>The OpenAI model ID.</p>
@@ -206,6 +224,27 @@ impl HarnessOpenAiModelConfigBuilder {
     pub fn get_additional_params(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.additional_params
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_params`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_params` or [`set_additional_params`](Self::set_additional_params).
+    /// When it is set, the built value's `additional_params` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_params_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.additional_params_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_params`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_params` or [`set_additional_params`](Self::set_additional_params) take effect again.
+    pub fn set_additional_params_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.additional_params_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_params`, if one was set.
+    pub fn get_additional_params_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.additional_params_v2
+    }
     /// Consumes the builder and constructs a [`HarnessOpenAiModelConfig`](crate::types::HarnessOpenAiModelConfig).
     /// This method will fail if any of the following fields are not set:
     /// - [`model_id`](crate::types::builders::HarnessOpenAiModelConfigBuilder::model_id)
@@ -229,7 +268,8 @@ impl HarnessOpenAiModelConfigBuilder {
             temperature: self.temperature,
             top_p: self.top_p,
             api_format: self.api_format,
-            additional_params: self.additional_params,
+            additional_params: crate::document_v2_slot::public_value(self.additional_params_v2.as_ref(), self.additional_params),
+            additional_params_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_params_v2),
         })
     }
 }

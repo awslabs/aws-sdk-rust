@@ -86,6 +86,7 @@ impl ListInsightsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_insights::ListInsights::orchestrate(&runtime_plugins, input).await
     }
 

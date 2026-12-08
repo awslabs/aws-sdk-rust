@@ -90,6 +90,7 @@ impl ListRegionalBucketsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_regional_buckets::ListRegionalBuckets::orchestrate(&runtime_plugins, input).await
     }
 

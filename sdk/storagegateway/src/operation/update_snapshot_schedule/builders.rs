@@ -88,6 +88,7 @@ impl UpdateSnapshotScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_snapshot_schedule::UpdateSnapshotSchedule::orchestrate(&runtime_plugins, input).await
     }
 

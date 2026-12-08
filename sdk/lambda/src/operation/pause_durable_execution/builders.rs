@@ -87,6 +87,7 @@ impl PauseDurableExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::pause_durable_execution::PauseDurableExecution::orchestrate(&runtime_plugins, input).await
     }
 

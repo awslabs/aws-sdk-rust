@@ -86,6 +86,7 @@ impl ListPermissionSetAssignmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_permission_set_assignments::ListPermissionSetAssignments::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl UpdateTrafficDistributionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_traffic_distribution::UpdateTrafficDistribution::orchestrate(&runtime_plugins, input).await
     }
 

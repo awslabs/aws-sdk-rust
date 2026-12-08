@@ -86,6 +86,7 @@ impl GetOmniSloFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_omni_slo::GetOmniSlo::orchestrate(&runtime_plugins, input).await
     }
 

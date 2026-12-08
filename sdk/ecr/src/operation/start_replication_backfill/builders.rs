@@ -90,6 +90,7 @@ impl StartReplicationBackfillFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_replication_backfill::StartReplicationBackfill::orchestrate(&runtime_plugins, input).await
     }
 

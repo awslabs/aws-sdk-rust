@@ -86,6 +86,7 @@ impl StopEdgeDeploymentStageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_edge_deployment_stage::StopEdgeDeploymentStage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeSavingsPlanRatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_savings_plan_rates::DescribeSavingsPlanRates::orchestrate(&runtime_plugins, input).await
     }
 

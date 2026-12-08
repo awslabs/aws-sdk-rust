@@ -86,6 +86,7 @@ impl GetPersistentAppUIPresignedURLFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_persistent_app_ui_presigned_url::GetPersistentAppUIPresignedURL::orchestrate(&runtime_plugins, input).await
     }
 

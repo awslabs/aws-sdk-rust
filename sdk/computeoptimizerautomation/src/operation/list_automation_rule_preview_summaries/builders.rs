@@ -86,6 +86,7 @@ impl ListAutomationRulePreviewSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_automation_rule_preview_summaries::ListAutomationRulePreviewSummaries::orchestrate(&runtime_plugins, input).await
     }
 

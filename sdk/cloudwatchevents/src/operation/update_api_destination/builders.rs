@@ -86,6 +86,7 @@ impl UpdateApiDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_api_destination::UpdateApiDestination::orchestrate(&runtime_plugins, input).await
     }
 

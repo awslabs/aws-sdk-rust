@@ -86,6 +86,7 @@ impl StartCanaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_canary::StartCanary::orchestrate(&runtime_plugins, input).await
     }
 

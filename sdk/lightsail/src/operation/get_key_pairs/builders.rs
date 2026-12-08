@@ -86,6 +86,7 @@ impl GetKeyPairsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_key_pairs::GetKeyPairs::orchestrate(&runtime_plugins, input).await
     }
 

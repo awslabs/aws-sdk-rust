@@ -86,6 +86,7 @@ impl ListRunsInBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_runs_in_batch::ListRunsInBatch::orchestrate(&runtime_plugins, input).await
     }
 

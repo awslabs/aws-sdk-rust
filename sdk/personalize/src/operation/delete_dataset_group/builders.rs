@@ -94,6 +94,7 @@ impl DeleteDatasetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_dataset_group::DeleteDatasetGroup::orchestrate(&runtime_plugins, input).await
     }
 

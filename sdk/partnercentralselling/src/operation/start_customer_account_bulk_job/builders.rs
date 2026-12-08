@@ -87,6 +87,7 @@ impl StartCustomerAccountBulkJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_customer_account_bulk_job::StartCustomerAccountBulkJob::orchestrate(&runtime_plugins, input).await
     }
 

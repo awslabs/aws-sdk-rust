@@ -88,6 +88,7 @@ impl DeleteScalingPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_scaling_policy::DeleteScalingPolicy::orchestrate(&runtime_plugins, input).await
     }
 

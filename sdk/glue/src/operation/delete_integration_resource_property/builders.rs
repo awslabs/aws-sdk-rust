@@ -86,6 +86,7 @@ impl DeleteIntegrationResourcePropertyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_integration_resource_property::DeleteIntegrationResourceProperty::orchestrate(&runtime_plugins, input).await
     }
 

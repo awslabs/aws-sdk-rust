@@ -86,6 +86,7 @@ impl UpdateOtaTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ota_task::UpdateOtaTask::orchestrate(&runtime_plugins, input).await
     }
 

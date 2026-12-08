@@ -92,6 +92,7 @@ impl PutGroupConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_group_configuration::PutGroupConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

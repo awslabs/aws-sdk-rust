@@ -86,6 +86,7 @@ impl CancelProfileUpdateTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_profile_update_task::CancelProfileUpdateTask::orchestrate(&runtime_plugins, input).await
     }
 

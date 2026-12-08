@@ -88,6 +88,7 @@ impl GetOpenCypherQueryStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_open_cypher_query_status::GetOpenCypherQueryStatus::orchestrate(&runtime_plugins, input).await
     }
 

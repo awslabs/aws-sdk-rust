@@ -87,6 +87,7 @@ impl GetAccountSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_account_settings::GetAccountSettings::orchestrate(&runtime_plugins, input).await
     }
 

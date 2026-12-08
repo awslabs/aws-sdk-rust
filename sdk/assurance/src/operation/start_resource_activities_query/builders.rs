@@ -87,6 +87,7 @@ impl StartResourceActivitiesQueryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_resource_activities_query::StartResourceActivitiesQuery::orchestrate(&runtime_plugins, input).await
     }
 

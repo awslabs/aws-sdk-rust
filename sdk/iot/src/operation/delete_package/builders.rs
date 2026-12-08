@@ -88,6 +88,7 @@ impl DeletePackageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_package::DeletePackage::orchestrate(&runtime_plugins, input).await
     }
 

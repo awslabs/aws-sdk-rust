@@ -96,6 +96,7 @@ impl ImportFirewallDomainsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_firewall_domains::ImportFirewallDomains::orchestrate(&runtime_plugins, input).await
     }
 

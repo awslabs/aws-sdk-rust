@@ -87,6 +87,7 @@ impl CreateLinkRoutingRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_link_routing_rule::CreateLinkRoutingRule::orchestrate(&runtime_plugins, input).await
     }
 

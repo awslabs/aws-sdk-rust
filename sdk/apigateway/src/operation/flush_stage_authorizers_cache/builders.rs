@@ -86,6 +86,7 @@ impl FlushStageAuthorizersCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::flush_stage_authorizers_cache::FlushStageAuthorizersCache::orchestrate(&runtime_plugins, input).await
     }
 

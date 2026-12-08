@@ -86,6 +86,7 @@ impl TestParsingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_parsing::TestParsing::orchestrate(&runtime_plugins, input).await
     }
 

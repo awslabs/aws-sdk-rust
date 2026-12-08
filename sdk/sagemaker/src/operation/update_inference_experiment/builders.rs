@@ -86,6 +86,7 @@ impl UpdateInferenceExperimentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_inference_experiment::UpdateInferenceExperiment::orchestrate(&runtime_plugins, input).await
     }
 

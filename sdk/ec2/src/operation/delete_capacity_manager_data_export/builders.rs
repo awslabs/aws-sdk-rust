@@ -86,6 +86,7 @@ impl DeleteCapacityManagerDataExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_capacity_manager_data_export::DeleteCapacityManagerDataExport::orchestrate(&runtime_plugins, input).await
     }
 

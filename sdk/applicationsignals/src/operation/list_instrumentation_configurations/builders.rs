@@ -87,6 +87,7 @@ impl ListInstrumentationConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_instrumentation_configurations::ListInstrumentationConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -22,6 +22,7 @@ pub struct UpdateProfileEntryInput {
     pub settings: ::std::option::Option<::aws_smithy_types::Document>,
     /// The complete list of capability paths to approve, replacing the entry's current approvals. A capability left out of the list is no longer approved. Omit approve to keep the current approvals.
     pub approve: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    settings_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl UpdateProfileEntryInput {
     /// The identifier of the profile entry
@@ -79,6 +80,22 @@ impl ::std::fmt::Debug for UpdateProfileEntryInput {
     }
 }
 impl UpdateProfileEntryInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, unless `settings` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `settings` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `settings` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `settings`.
+    pub fn settings_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.settings_v2.0.as_ref(), self.settings.as_ref())
+    }
+}
+impl UpdateProfileEntryInput {
     /// Creates a new builder-style object to manufacture [`UpdateProfileEntryInput`](crate::operation::update_profile_entry::UpdateProfileEntryInput).
     pub fn builder() -> crate::operation::update_profile_entry::builders::UpdateProfileEntryInputBuilder {
         crate::operation::update_profile_entry::builders::UpdateProfileEntryInputBuilder::default()
@@ -98,6 +115,7 @@ pub struct UpdateProfileEntryInputBuilder {
     pub(crate) version_policy: ::std::option::Option<crate::types::VersionPolicy>,
     pub(crate) settings: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) approve: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    pub(crate) settings_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl UpdateProfileEntryInputBuilder {
     /// The identifier of the profile entry
@@ -243,6 +261,27 @@ impl UpdateProfileEntryInputBuilder {
     pub fn get_approve(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.approve
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `settings` or [`set_settings`](Self::set_settings).
+    /// When it is set, the built value's `settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn settings_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.settings_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `settings` or [`set_settings`](Self::set_settings) take effect again.
+    pub fn set_settings_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.settings_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `settings`, if one was set.
+    pub fn get_settings_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.settings_v2
+    }
     /// Consumes the builder and constructs a [`UpdateProfileEntryInput`](crate::operation::update_profile_entry::UpdateProfileEntryInput).
     pub fn build(
         self,
@@ -256,8 +295,9 @@ impl UpdateProfileEntryInputBuilder {
             interfaces: self.interfaces,
             execution_role: self.execution_role,
             version_policy: self.version_policy,
-            settings: self.settings,
+            settings: crate::document_v2_slot::public_value(self.settings_v2.as_ref(), self.settings),
             approve: self.approve,
+            settings_v2: crate::document_v2_slot::DocumentV2Slot(self.settings_v2),
         })
     }
 }

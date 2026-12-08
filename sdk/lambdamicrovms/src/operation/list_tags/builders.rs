@@ -80,6 +80,7 @@ impl ListTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tags::ListTags::orchestrate(&runtime_plugins, input).await
     }
 

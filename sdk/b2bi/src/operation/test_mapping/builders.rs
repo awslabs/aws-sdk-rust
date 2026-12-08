@@ -86,6 +86,7 @@ impl TestMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_mapping::TestMapping::orchestrate(&runtime_plugins, input).await
     }
 

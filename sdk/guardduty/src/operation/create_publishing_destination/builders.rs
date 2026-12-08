@@ -86,6 +86,7 @@ impl CreatePublishingDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_publishing_destination::CreatePublishingDestination::orchestrate(&runtime_plugins, input).await
     }
 

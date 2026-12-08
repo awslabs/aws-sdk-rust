@@ -86,6 +86,7 @@ impl GetVpcLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vpc_link::GetVpcLink::orchestrate(&runtime_plugins, input).await
     }
 

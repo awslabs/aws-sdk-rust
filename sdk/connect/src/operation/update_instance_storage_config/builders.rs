@@ -87,6 +87,7 @@ impl UpdateInstanceStorageConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_instance_storage_config::UpdateInstanceStorageConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteStreamKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_stream_key::DeleteStreamKey::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl DecreaseStreamRetentionPeriodFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::decrease_stream_retention_period::DecreaseStreamRetentionPeriod::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl DeleteReceiptRuleSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_receipt_rule_set::DeleteReceiptRuleSet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeIngestionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_ingestion::DescribeIngestion::orchestrate(&runtime_plugins, input).await
     }
 

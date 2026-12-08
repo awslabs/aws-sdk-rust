@@ -94,6 +94,7 @@ impl PutVectorBucketDefaultIndexModeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_vector_bucket_default_index_mode::PutVectorBucketDefaultIndexMode::orchestrate(&runtime_plugins, input).await
     }
 

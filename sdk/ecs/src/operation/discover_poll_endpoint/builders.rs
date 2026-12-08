@@ -89,6 +89,7 @@ impl DiscoverPollEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::discover_poll_endpoint::DiscoverPollEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

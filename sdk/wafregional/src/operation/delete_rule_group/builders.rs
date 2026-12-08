@@ -100,6 +100,7 @@ impl DeleteRuleGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_rule_group::DeleteRuleGroup::orchestrate(&runtime_plugins, input).await
     }
 

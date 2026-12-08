@@ -86,6 +86,7 @@ impl ListAIWorkloadConfigsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ai_workload_configs::ListAIWorkloadConfigs::orchestrate(&runtime_plugins, input).await
     }
 

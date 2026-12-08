@@ -86,6 +86,7 @@ impl GetUsageForecastFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_usage_forecast::GetUsageForecast::orchestrate(&runtime_plugins, input).await
     }
 

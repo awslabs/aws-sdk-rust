@@ -87,6 +87,7 @@ impl DeleteProvisioningArtifactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_provisioning_artifact::DeleteProvisioningArtifact::orchestrate(&runtime_plugins, input).await
     }
 

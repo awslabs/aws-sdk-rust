@@ -101,6 +101,7 @@ impl ListInstalledComponentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_installed_components::ListInstalledComponents::orchestrate(&runtime_plugins, input).await
     }
 

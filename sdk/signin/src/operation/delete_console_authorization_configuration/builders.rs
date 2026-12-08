@@ -89,6 +89,7 @@ impl DeleteConsoleAuthorizationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_console_authorization_configuration::DeleteConsoleAuthorizationConfiguration::orchestrate(&runtime_plugins, input)
             .await
     }

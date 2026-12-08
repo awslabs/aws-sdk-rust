@@ -86,6 +86,7 @@ impl DeleteDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_device::DeleteDevice::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateServiceFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_service_function::UpdateServiceFunction::orchestrate(&runtime_plugins, input).await
     }
 

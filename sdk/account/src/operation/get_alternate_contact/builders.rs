@@ -89,6 +89,7 @@ impl GetAlternateContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_alternate_contact::GetAlternateContact::orchestrate(&runtime_plugins, input).await
     }
 

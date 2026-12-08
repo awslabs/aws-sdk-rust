@@ -86,6 +86,7 @@ impl DeleteArchiveRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_archive_rule::DeleteArchiveRule::orchestrate(&runtime_plugins, input).await
     }
 

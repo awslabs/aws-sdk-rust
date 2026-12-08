@@ -86,6 +86,7 @@ impl ListInstanceProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_instance_profiles::ListInstanceProfiles::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListCasesForContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cases_for_contact::ListCasesForContact::orchestrate(&runtime_plugins, input).await
     }
 

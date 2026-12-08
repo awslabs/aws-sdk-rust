@@ -91,6 +91,7 @@ impl UpdateEventDataStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_event_data_store::UpdateEventDataStore::orchestrate(&runtime_plugins, input).await
     }
 

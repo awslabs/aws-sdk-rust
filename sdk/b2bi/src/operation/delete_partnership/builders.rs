@@ -86,6 +86,7 @@ impl DeletePartnershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_partnership::DeletePartnership::orchestrate(&runtime_plugins, input).await
     }
 

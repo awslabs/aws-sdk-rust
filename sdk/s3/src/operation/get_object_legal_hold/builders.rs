@@ -97,6 +97,7 @@ impl GetObjectLegalHoldFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_object_legal_hold::GetObjectLegalHold::orchestrate(&runtime_plugins, input).await
     }
 

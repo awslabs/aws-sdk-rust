@@ -86,6 +86,7 @@ impl ListDomainAssociationsForAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_domain_associations_for_account::ListDomainAssociationsForAccount::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeregisterMarketplaceModelEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_marketplace_model_endpoint::DeregisterMarketplaceModelEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

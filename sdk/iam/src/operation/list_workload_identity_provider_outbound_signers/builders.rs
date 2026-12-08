@@ -101,6 +101,7 @@ impl ListWorkloadIdentityProviderOutboundSignersFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::list_workload_identity_provider_outbound_signers::ListWorkloadIdentityProviderOutboundSigners::orchestrate(
             &runtime_plugins,
             input,

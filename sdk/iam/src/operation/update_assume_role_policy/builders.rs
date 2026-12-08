@@ -86,6 +86,7 @@ impl UpdateAssumeRolePolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_assume_role_policy::UpdateAssumeRolePolicy::orchestrate(&runtime_plugins, input).await
     }
 

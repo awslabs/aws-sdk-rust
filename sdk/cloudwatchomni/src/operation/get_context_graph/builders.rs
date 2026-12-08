@@ -86,6 +86,7 @@ impl GetContextGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_context_graph::GetContextGraph::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteRetentionPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_retention_policy::DeleteRetentionPolicy::orchestrate(&runtime_plugins, input).await
     }
 

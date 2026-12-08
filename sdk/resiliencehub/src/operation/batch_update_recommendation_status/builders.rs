@@ -86,6 +86,7 @@ impl BatchUpdateRecommendationStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_recommendation_status::BatchUpdateRecommendationStatus::orchestrate(&runtime_plugins, input).await
     }
 

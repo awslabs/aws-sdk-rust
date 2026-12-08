@@ -86,6 +86,7 @@ impl ReorderRecoveryPlanStepsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reorder_recovery_plan_steps::ReorderRecoveryPlanSteps::orchestrate(&runtime_plugins, input).await
     }
 

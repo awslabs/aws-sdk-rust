@@ -86,6 +86,7 @@ impl ListEntityPersonasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_entity_personas::ListEntityPersonas::orchestrate(&runtime_plugins, input).await
     }
 

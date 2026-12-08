@@ -86,6 +86,7 @@ impl RebootDbClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_db_cluster::RebootDbCluster::orchestrate(&runtime_plugins, input).await
     }
 

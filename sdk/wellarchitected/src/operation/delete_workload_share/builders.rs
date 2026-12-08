@@ -86,6 +86,7 @@ impl DeleteWorkloadShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workload_share::DeleteWorkloadShare::orchestrate(&runtime_plugins, input).await
     }
 

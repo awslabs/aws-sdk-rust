@@ -86,6 +86,7 @@ impl UpdateSystemTableConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_system_table_configuration::UpdateSystemTableConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

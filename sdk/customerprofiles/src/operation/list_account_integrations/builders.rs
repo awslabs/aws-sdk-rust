@@ -86,6 +86,7 @@ impl ListAccountIntegrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_account_integrations::ListAccountIntegrations::orchestrate(&runtime_plugins, input).await
     }
 

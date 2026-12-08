@@ -87,6 +87,7 @@ impl ReplaceTopicRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::replace_topic_rule::ReplaceTopicRule::orchestrate(&runtime_plugins, input).await
     }
 

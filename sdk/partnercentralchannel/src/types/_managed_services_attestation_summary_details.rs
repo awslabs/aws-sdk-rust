@@ -192,29 +192,35 @@ impl ManagedServicesAttestationSummaryDetailsBuilder {
     ) -> ::std::result::Result<crate::types::ManagedServicesAttestationSummaryDetails, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::ManagedServicesAttestationSummaryDetails {
-                legal_entity_name: self.legal_entity_name
+                legal_entity_name:
+                    self.legal_entity_name
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("legal_entity_name", "legal_entity_name was not specified but it is required when building ManagedServicesAttestationSummaryDetails")
                     )?
                 ,
-                relationship_identifier: self.relationship_identifier
+                relationship_identifier:
+                    self.relationship_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("relationship_identifier", "relationship_identifier was not specified but it is required when building ManagedServicesAttestationSummaryDetails")
                     )?
                 ,
-                program_management_account_identifier: self.program_management_account_identifier
+                program_management_account_identifier:
+                    self.program_management_account_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("program_management_account_identifier", "program_management_account_identifier was not specified but it is required when building ManagedServicesAttestationSummaryDetails")
                     )?
                 ,
-                member_account_ids: self.member_account_ids
+                member_account_ids:
+                    self.member_account_ids
                 ,
-                end_date: self.end_date
+                end_date:
+                    self.end_date
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("end_date", "end_date was not specified but it is required when building ManagedServicesAttestationSummaryDetails")
                     )?
                 ,
-                supported_services: self.supported_services
+                supported_services:
+                    self.supported_services
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("supported_services", "supported_services was not specified but it is required when building ManagedServicesAttestationSummaryDetails")
                     )?

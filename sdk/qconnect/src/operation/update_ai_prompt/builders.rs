@@ -86,6 +86,7 @@ impl UpdateAIPromptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ai_prompt::UpdateAIPrompt::orchestrate(&runtime_plugins, input).await
     }
 

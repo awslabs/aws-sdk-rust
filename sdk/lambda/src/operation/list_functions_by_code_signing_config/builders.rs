@@ -86,6 +86,7 @@ impl ListFunctionsByCodeSigningConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_functions_by_code_signing_config::ListFunctionsByCodeSigningConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateRegistrationAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_registration_association::CreateRegistrationAssociation::orchestrate(&runtime_plugins, input).await
     }
 

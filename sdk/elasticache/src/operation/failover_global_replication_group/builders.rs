@@ -86,6 +86,7 @@ impl FailoverGlobalReplicationGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::failover_global_replication_group::FailoverGlobalReplicationGroup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RestoreSnapshotFromRecycleBinFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_snapshot_from_recycle_bin::RestoreSnapshotFromRecycleBin::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DescribeWarmPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_warm_pool::DescribeWarmPool::orchestrate(&runtime_plugins, input).await
     }
 

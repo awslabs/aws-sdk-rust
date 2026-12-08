@@ -86,6 +86,7 @@ impl CreateTypedLinkFacetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_typed_link_facet::CreateTypedLinkFacet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl StopColumnStatisticsTaskRunScheduleFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::stop_column_statistics_task_run_schedule::StopColumnStatisticsTaskRunSchedule::orchestrate(&runtime_plugins, input).await
     }
 

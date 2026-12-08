@@ -86,6 +86,7 @@ impl UpdateOnlineEvaluationConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_online_evaluation_config::UpdateOnlineEvaluationConfig::orchestrate(&runtime_plugins, input).await
     }
 

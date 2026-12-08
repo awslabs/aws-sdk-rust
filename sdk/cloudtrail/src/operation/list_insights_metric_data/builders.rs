@@ -105,6 +105,7 @@ impl ListInsightsMetricDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_insights_metric_data::ListInsightsMetricData::orchestrate(&runtime_plugins, input).await
     }
 

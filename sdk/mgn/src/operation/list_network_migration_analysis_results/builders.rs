@@ -87,6 +87,7 @@ impl ListNetworkMigrationAnalysisResultsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_network_migration_analysis_results::ListNetworkMigrationAnalysisResults::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RejectDataShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_data_share::RejectDataShare::orchestrate(&runtime_plugins, input).await
     }
 

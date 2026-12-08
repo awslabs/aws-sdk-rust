@@ -87,6 +87,7 @@ impl UndeploySystemInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::undeploy_system_instance::UndeploySystemInstance::orchestrate(&runtime_plugins, input).await
     }
 

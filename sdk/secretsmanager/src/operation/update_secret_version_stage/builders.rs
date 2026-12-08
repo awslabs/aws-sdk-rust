@@ -93,6 +93,7 @@ impl UpdateSecretVersionStageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_secret_version_stage::UpdateSecretVersionStage::orchestrate(&runtime_plugins, input).await
     }
 

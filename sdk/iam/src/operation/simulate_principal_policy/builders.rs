@@ -95,6 +95,7 @@ impl SimulatePrincipalPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::simulate_principal_policy::SimulatePrincipalPolicy::orchestrate(&runtime_plugins, input).await
     }
 

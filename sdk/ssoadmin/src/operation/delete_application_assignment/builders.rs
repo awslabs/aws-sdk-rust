@@ -86,6 +86,7 @@ impl DeleteApplicationAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_application_assignment::DeleteApplicationAssignment::orchestrate(&runtime_plugins, input).await
     }
 

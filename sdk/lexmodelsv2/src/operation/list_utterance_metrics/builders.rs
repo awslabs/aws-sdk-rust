@@ -103,6 +103,7 @@ impl ListUtteranceMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_utterance_metrics::ListUtteranceMetrics::orchestrate(&runtime_plugins, input).await
     }
 

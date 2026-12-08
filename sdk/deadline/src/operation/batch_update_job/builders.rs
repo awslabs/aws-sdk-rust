@@ -90,6 +90,7 @@ impl BatchUpdateJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_update_job::BatchUpdateJob::orchestrate(&runtime_plugins, input).await
     }
 

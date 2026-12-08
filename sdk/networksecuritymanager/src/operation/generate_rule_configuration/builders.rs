@@ -86,6 +86,7 @@ impl GenerateRuleConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_rule_configuration::GenerateRuleConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

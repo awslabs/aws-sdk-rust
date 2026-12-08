@@ -86,6 +86,7 @@ impl DeleteAppAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_app_assessment::DeleteAppAssessment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeInputDeviceThumbnailFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_input_device_thumbnail::DescribeInputDeviceThumbnail::orchestrate(&runtime_plugins, input).await
     }
 

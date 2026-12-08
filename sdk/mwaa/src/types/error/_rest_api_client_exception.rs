@@ -11,6 +11,7 @@ pub struct RestApiClientException {
     #[allow(missing_docs)] // documentation missing in model
     pub message: ::std::option::Option<::std::string::String>,
     pub(crate) meta: ::aws_smithy_types::error::ErrorMetadata,
+    rest_api_response_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl RestApiClientException {
     /// <p>The HTTP status code returned by the Apache Airflow REST API call.</p>
@@ -30,6 +31,22 @@ impl ::std::fmt::Debug for RestApiClientException {
         formatter.field("message", &self.message);
         formatter.field("meta", &self.meta);
         formatter.finish()
+    }
+}
+impl RestApiClientException {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `rest_api_response`, unless `rest_api_response` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `rest_api_response` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `rest_api_response` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `rest_api_response`.
+    pub fn rest_api_response_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.rest_api_response_v2.0.as_ref(), self.rest_api_response.as_ref())
     }
 }
 impl RestApiClientException {
@@ -76,6 +93,7 @@ pub struct RestApiClientExceptionBuilder {
     pub(crate) rest_api_response: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) message: ::std::option::Option<::std::string::String>,
     meta: std::option::Option<::aws_smithy_types::error::ErrorMetadata>,
+    pub(crate) rest_api_response_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl RestApiClientExceptionBuilder {
     /// <p>The HTTP status code returned by the Apache Airflow REST API call.</p>
@@ -131,13 +149,35 @@ impl RestApiClientExceptionBuilder {
         self.meta = meta;
         self
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `rest_api_response`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `rest_api_response` or [`set_rest_api_response`](Self::set_rest_api_response).
+    /// When it is set, the built value's `rest_api_response` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn rest_api_response_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.rest_api_response_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `rest_api_response`.
+    ///
+    /// Clearing it with `None` lets a value set with `rest_api_response` or [`set_rest_api_response`](Self::set_rest_api_response) take effect again.
+    pub fn set_rest_api_response_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.rest_api_response_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `rest_api_response`, if one was set.
+    pub fn get_rest_api_response_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.rest_api_response_v2
+    }
     /// Consumes the builder and constructs a [`RestApiClientException`](crate::types::error::RestApiClientException).
     pub fn build(self) -> crate::types::error::RestApiClientException {
         crate::types::error::RestApiClientException {
             rest_api_status_code: self.rest_api_status_code,
-            rest_api_response: self.rest_api_response,
+            rest_api_response: crate::document_v2_slot::public_value(self.rest_api_response_v2.as_ref(), self.rest_api_response),
             message: self.message,
             meta: self.meta.unwrap_or_default(),
+            rest_api_response_v2: crate::document_v2_slot::DocumentV2Slot(self.rest_api_response_v2),
         }
     }
 }

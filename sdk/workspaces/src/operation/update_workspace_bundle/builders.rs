@@ -88,6 +88,7 @@ impl UpdateWorkspaceBundleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspace_bundle::UpdateWorkspaceBundle::orchestrate(&runtime_plugins, input).await
     }
 

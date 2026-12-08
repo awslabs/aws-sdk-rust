@@ -86,6 +86,7 @@ impl GetTriggerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_trigger::GetTrigger::orchestrate(&runtime_plugins, input).await
     }
 

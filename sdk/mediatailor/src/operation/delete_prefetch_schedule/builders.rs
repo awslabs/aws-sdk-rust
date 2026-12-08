@@ -86,6 +86,7 @@ impl DeletePrefetchScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_prefetch_schedule::DeletePrefetchSchedule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribeAssetModelCompositeModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_asset_model_composite_model::DescribeAssetModelCompositeModel::orchestrate(&runtime_plugins, input).await
     }
 

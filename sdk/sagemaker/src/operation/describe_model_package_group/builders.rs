@@ -86,6 +86,7 @@ impl DescribeModelPackageGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_model_package_group::DescribeModelPackageGroup::orchestrate(&runtime_plugins, input).await
     }
 

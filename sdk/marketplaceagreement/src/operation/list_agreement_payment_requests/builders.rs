@@ -88,6 +88,7 @@ impl ListAgreementPaymentRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agreement_payment_requests::ListAgreementPaymentRequests::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl ExecuteFastResetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_fast_reset::ExecuteFastReset::orchestrate(&runtime_plugins, input).await
     }
 

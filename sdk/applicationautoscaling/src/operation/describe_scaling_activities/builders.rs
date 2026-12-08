@@ -88,6 +88,7 @@ impl DescribeScalingActivitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_scaling_activities::DescribeScalingActivities::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetInvoicePDFFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_invoice_pdf::GetInvoicePDF::orchestrate(&runtime_plugins, input).await
     }
 

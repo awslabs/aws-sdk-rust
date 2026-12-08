@@ -86,6 +86,7 @@ impl ContainsPiiEntitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::contains_pii_entities::ContainsPiiEntities::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListCommonControlsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_common_controls::ListCommonControls::orchestrate(&runtime_plugins, input).await
     }
 

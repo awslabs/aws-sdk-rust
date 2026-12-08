@@ -86,6 +86,7 @@ impl DeleteAIPromptVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ai_prompt_version::DeleteAIPromptVersion::orchestrate(&runtime_plugins, input).await
     }
 

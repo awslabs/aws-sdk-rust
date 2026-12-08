@@ -92,6 +92,7 @@ impl PromoteResourceShareCreatedFromPolicyFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::promote_resource_share_created_from_policy::PromoteResourceShareCreatedFromPolicy::orchestrate(&runtime_plugins, input)
             .await
     }

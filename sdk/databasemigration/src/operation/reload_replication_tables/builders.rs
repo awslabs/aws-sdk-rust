@@ -87,6 +87,7 @@ impl ReloadReplicationTablesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reload_replication_tables::ReloadReplicationTables::orchestrate(&runtime_plugins, input).await
     }
 

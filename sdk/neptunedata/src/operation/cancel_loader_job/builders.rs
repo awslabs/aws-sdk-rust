@@ -87,6 +87,7 @@ impl CancelLoaderJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_loader_job::CancelLoaderJob::orchestrate(&runtime_plugins, input).await
     }
 

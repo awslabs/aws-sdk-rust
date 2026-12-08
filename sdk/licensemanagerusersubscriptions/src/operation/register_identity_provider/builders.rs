@@ -86,6 +86,7 @@ impl RegisterIdentityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_identity_provider::RegisterIdentityProvider::orchestrate(&runtime_plugins, input).await
     }
 

@@ -102,6 +102,7 @@ impl StartSigningJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_signing_job::StartSigningJob::orchestrate(&runtime_plugins, input).await
     }
 

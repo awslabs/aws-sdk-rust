@@ -86,6 +86,7 @@ impl ListDaemonDeploymentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_daemon_deployments::ListDaemonDeployments::orchestrate(&runtime_plugins, input).await
     }
 

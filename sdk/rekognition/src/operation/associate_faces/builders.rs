@@ -98,6 +98,7 @@ impl AssociateFacesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_faces::AssociateFaces::orchestrate(&runtime_plugins, input).await
     }
 

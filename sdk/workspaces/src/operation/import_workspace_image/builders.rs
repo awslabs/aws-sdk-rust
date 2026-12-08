@@ -86,6 +86,7 @@ impl ImportWorkspaceImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_workspace_image::ImportWorkspaceImage::orchestrate(&runtime_plugins, input).await
     }
 

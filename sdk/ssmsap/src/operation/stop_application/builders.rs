@@ -87,6 +87,7 @@ impl StopApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_application::StopApplication::orchestrate(&runtime_plugins, input).await
     }
 

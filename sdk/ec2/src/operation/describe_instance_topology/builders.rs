@@ -90,6 +90,7 @@ impl DescribeInstanceTopologyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_instance_topology::DescribeInstanceTopology::orchestrate(&runtime_plugins, input).await
     }
 

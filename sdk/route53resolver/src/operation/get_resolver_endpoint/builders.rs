@@ -86,6 +86,7 @@ impl GetResolverEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resolver_endpoint::GetResolverEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

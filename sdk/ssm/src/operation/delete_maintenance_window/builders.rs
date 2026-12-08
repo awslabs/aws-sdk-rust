@@ -86,6 +86,7 @@ impl DeleteMaintenanceWindowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_maintenance_window::DeleteMaintenanceWindow::orchestrate(&runtime_plugins, input).await
     }
 

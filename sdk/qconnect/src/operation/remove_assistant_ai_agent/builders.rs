@@ -86,6 +86,7 @@ impl RemoveAssistantAIAgentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_assistant_ai_agent::RemoveAssistantAIAgent::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeletePricingPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_pricing_plan::DeletePricingPlan::orchestrate(&runtime_plugins, input).await
     }
 

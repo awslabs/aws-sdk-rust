@@ -87,6 +87,7 @@ impl DeleteLandingZoneFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_landing_zone::DeleteLandingZone::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl InferRxNormFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::infer_rx_norm::InferRxNorm::orchestrate(&runtime_plugins, input).await
     }
 

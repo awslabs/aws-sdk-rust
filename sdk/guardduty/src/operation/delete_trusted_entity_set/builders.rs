@@ -86,6 +86,7 @@ impl DeleteTrustedEntitySetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_trusted_entity_set::DeleteTrustedEntitySet::orchestrate(&runtime_plugins, input).await
     }
 

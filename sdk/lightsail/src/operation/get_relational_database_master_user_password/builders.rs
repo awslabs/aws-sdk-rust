@@ -90,6 +90,7 @@ impl GetRelationalDatabaseMasterUserPasswordFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_relational_database_master_user_password::GetRelationalDatabaseMasterUserPassword::orchestrate(&runtime_plugins, input)
             .await
     }

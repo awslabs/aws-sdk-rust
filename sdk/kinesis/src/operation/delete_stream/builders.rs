@@ -94,6 +94,7 @@ impl DeleteStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_stream::DeleteStream::orchestrate(&runtime_plugins, input).await
     }
 

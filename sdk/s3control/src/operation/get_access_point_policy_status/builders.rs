@@ -89,6 +89,7 @@ impl GetAccessPointPolicyStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_access_point_policy_status::GetAccessPointPolicyStatus::orchestrate(&runtime_plugins, input).await
     }
 

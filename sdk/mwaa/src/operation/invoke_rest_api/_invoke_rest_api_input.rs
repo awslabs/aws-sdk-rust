@@ -13,6 +13,8 @@ pub struct InvokeRestApiInput {
     pub query_parameters: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>The request body for the Apache Airflow REST API call, provided as a JSON object.</p>
     pub body: ::std::option::Option<::aws_smithy_types::Document>,
+    query_parameters_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    body_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl InvokeRestApiInput {
     /// <p>The name of the Amazon MWAA environment. For example, <code>MyMWAAEnvironment</code>.</p>
@@ -48,6 +50,36 @@ impl ::std::fmt::Debug for InvokeRestApiInput {
     }
 }
 impl InvokeRestApiInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query_parameters`, unless `query_parameters` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `query_parameters` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `query_parameters` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `query_parameters`.
+    pub fn query_parameters_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.query_parameters_v2.0.as_ref(), self.query_parameters.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `body`, unless `body` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `body` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `body` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `body`.
+    pub fn body_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.body_v2.0.as_ref(), self.body.as_ref())
+    }
+}
+impl InvokeRestApiInput {
     /// Creates a new builder-style object to manufacture [`InvokeRestApiInput`](crate::operation::invoke_rest_api::InvokeRestApiInput).
     pub fn builder() -> crate::operation::invoke_rest_api::builders::InvokeRestApiInputBuilder {
         crate::operation::invoke_rest_api::builders::InvokeRestApiInputBuilder::default()
@@ -63,6 +95,8 @@ pub struct InvokeRestApiInputBuilder {
     pub(crate) method: ::std::option::Option<crate::types::RestApiMethod>,
     pub(crate) query_parameters: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) body: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) query_parameters_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) body_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl InvokeRestApiInputBuilder {
     /// <p>The name of the Amazon MWAA environment. For example, <code>MyMWAAEnvironment</code>.</p>
@@ -138,6 +172,48 @@ impl InvokeRestApiInputBuilder {
     pub fn get_body(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.body
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query_parameters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `query_parameters` or [`set_query_parameters`](Self::set_query_parameters).
+    /// When it is set, the built value's `query_parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn query_parameters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.query_parameters_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query_parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `query_parameters` or [`set_query_parameters`](Self::set_query_parameters) take effect again.
+    pub fn set_query_parameters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.query_parameters_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `query_parameters`, if one was set.
+    pub fn get_query_parameters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.query_parameters_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `body`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `body` or [`set_body`](Self::set_body).
+    /// When it is set, the built value's `body` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn body_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.body_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `body`.
+    ///
+    /// Clearing it with `None` lets a value set with `body` or [`set_body`](Self::set_body) take effect again.
+    pub fn set_body_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.body_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `body`, if one was set.
+    pub fn get_body_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.body_v2
+    }
     /// Consumes the builder and constructs a [`InvokeRestApiInput`](crate::operation::invoke_rest_api::InvokeRestApiInput).
     pub fn build(
         self,
@@ -146,8 +222,10 @@ impl InvokeRestApiInputBuilder {
             name: self.name,
             path: self.path,
             method: self.method,
-            query_parameters: self.query_parameters,
-            body: self.body,
+            query_parameters: crate::document_v2_slot::public_value(self.query_parameters_v2.as_ref(), self.query_parameters),
+            body: crate::document_v2_slot::public_value(self.body_v2.as_ref(), self.body),
+            query_parameters_v2: crate::document_v2_slot::DocumentV2Slot(self.query_parameters_v2),
+            body_v2: crate::document_v2_slot::DocumentV2Slot(self.body_v2),
         })
     }
 }

@@ -86,6 +86,7 @@ impl GetSparqlStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sparql_statistics::GetSparqlStatistics::orchestrate(&runtime_plugins, input).await
     }
 

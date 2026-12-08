@@ -86,6 +86,7 @@ impl DeleteSchemaMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_schema_mapping::DeleteSchemaMapping::orchestrate(&runtime_plugins, input).await
     }
 

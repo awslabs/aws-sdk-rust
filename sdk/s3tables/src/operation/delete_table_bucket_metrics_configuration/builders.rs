@@ -97,6 +97,7 @@ impl DeleteTableBucketMetricsConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_table_bucket_metrics_configuration::DeleteTableBucketMetricsConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

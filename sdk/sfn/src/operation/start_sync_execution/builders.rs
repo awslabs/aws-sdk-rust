@@ -88,6 +88,7 @@ impl StartSyncExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_sync_execution::StartSyncExecution::orchestrate(&runtime_plugins, input).await
     }
 

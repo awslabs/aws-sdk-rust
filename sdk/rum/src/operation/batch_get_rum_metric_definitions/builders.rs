@@ -86,6 +86,7 @@ impl BatchGetRumMetricDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_rum_metric_definitions::BatchGetRumMetricDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

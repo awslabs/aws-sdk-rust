@@ -86,6 +86,7 @@ impl DescribeSlotTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_slot_type::DescribeSlotType::orchestrate(&runtime_plugins, input).await
     }
 

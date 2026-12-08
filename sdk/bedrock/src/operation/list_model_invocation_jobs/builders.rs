@@ -86,6 +86,7 @@ impl ListModelInvocationJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_model_invocation_jobs::ListModelInvocationJobs::orchestrate(&runtime_plugins, input).await
     }
 

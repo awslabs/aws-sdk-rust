@@ -86,6 +86,7 @@ impl DescribeCapacityProvidersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_capacity_providers::DescribeCapacityProviders::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribePendingAggregationRequestsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_pending_aggregation_requests::DescribePendingAggregationRequests::orchestrate(&runtime_plugins, input).await
     }
 

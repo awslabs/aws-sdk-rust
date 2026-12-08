@@ -86,6 +86,7 @@ impl BatchGetControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_control::BatchGetControl::orchestrate(&runtime_plugins, input).await
     }
 

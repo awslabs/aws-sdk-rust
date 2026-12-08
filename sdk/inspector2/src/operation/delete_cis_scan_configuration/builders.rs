@@ -86,6 +86,7 @@ impl DeleteCisScanConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cis_scan_configuration::DeleteCisScanConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetMetricsSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_metrics_summary::GetMetricsSummary::orchestrate(&runtime_plugins, input).await
     }
 

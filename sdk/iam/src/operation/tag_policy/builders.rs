@@ -94,6 +94,7 @@ impl TagPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::tag_policy::TagPolicy::orchestrate(&runtime_plugins, input).await
     }
 

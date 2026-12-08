@@ -86,6 +86,7 @@ impl PurchaseReservedInstanceOfferingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::purchase_reserved_instance_offering::PurchaseReservedInstanceOffering::orchestrate(&runtime_plugins, input).await
     }
 

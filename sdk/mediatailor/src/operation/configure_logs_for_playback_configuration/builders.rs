@@ -89,6 +89,7 @@ impl ConfigureLogsForPlaybackConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::configure_logs_for_playback_configuration::ConfigureLogsForPlaybackConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

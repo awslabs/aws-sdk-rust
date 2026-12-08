@@ -112,6 +112,7 @@ impl CreateBucketFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_bucket::CreateBucket::orchestrate(&runtime_plugins, input).await
     }
 

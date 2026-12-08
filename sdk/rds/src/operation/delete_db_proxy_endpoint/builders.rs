@@ -86,6 +86,7 @@ impl DeleteDBProxyEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_db_proxy_endpoint::DeleteDBProxyEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetOrganizationDataRetentionStorageFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_organization_data_retention_storage::GetOrganizationDataRetentionStorage::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl CreateOptOutListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_opt_out_list::CreateOptOutList::orchestrate(&runtime_plugins, input).await
     }
 

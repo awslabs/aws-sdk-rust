@@ -87,6 +87,7 @@ impl UpdateRecoveryPointIndexSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_recovery_point_index_settings::UpdateRecoveryPointIndexSettings::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RebootBrokerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_broker::RebootBroker::orchestrate(&runtime_plugins, input).await
     }
 

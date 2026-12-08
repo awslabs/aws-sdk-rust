@@ -86,6 +86,7 @@ impl GetRestoreTestingInferredMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_restore_testing_inferred_metadata::GetRestoreTestingInferredMetadata::orchestrate(&runtime_plugins, input).await
     }
 

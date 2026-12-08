@@ -86,6 +86,7 @@ impl UpdateBotAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_bot_alias::UpdateBotAlias::orchestrate(&runtime_plugins, input).await
     }
 

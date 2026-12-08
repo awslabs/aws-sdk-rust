@@ -86,6 +86,7 @@ impl GetDataAutomationLibraryEntityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_automation_library_entity::GetDataAutomationLibraryEntity::orchestrate(&runtime_plugins, input).await
     }
 

@@ -95,6 +95,7 @@ impl AdminListGroupsForUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_list_groups_for_user::AdminListGroupsForUser::orchestrate(&runtime_plugins, input).await
     }
 

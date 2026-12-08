@@ -3,7 +3,7 @@
 /// <p>A deployment lifecycle hook runs custom logic or pauses the deployment at specific stages of the deployment process. You can use Lambda functions or pause hooks as hook targets.</p>
 /// <p>For more information, see <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-lifecycle-hooks.html">Lifecycle hooks for Amazon ECS service deployments</a> in the <i> Amazon Elastic Container Service Developer Guide</i>.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct DeploymentLifecycleHook {
     /// <p>The type of action the lifecycle hook performs. Valid values are:</p>
     /// <ul>
@@ -63,6 +63,7 @@ pub struct DeploymentLifecycleHook {
     pub hook_details: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>The timeout configuration for the lifecycle hook. This specifies how long Amazon ECS waits before taking the timeout action if the hook is not resolved.</p>
     pub timeout_configuration: ::std::option::Option<crate::types::DeploymentLifecycleHookTimeoutConfiguration>,
+    hook_details_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl DeploymentLifecycleHook {
     /// <p>The type of action the lifecycle hook performs. Valid values are:</p>
@@ -138,6 +139,34 @@ impl DeploymentLifecycleHook {
         self.timeout_configuration.as_ref()
     }
 }
+impl ::std::fmt::Debug for DeploymentLifecycleHook {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("DeploymentLifecycleHook");
+        formatter.field("target_type", &self.target_type);
+        formatter.field("hook_target_arn", &self.hook_target_arn);
+        formatter.field("role_arn", &self.role_arn);
+        formatter.field("lifecycle_stages", &self.lifecycle_stages);
+        formatter.field("hook_details", &self.hook_details);
+        formatter.field("timeout_configuration", &self.timeout_configuration);
+        formatter.finish()
+    }
+}
+impl DeploymentLifecycleHook {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `hook_details`, unless `hook_details` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `hook_details` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `hook_details` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `hook_details`.
+    pub fn hook_details_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.hook_details_v2.0.as_ref(), self.hook_details.as_ref())
+    }
+}
 impl DeploymentLifecycleHook {
     /// Creates a new builder-style object to manufacture [`DeploymentLifecycleHook`](crate::types::DeploymentLifecycleHook).
     pub fn builder() -> crate::types::builders::DeploymentLifecycleHookBuilder {
@@ -146,7 +175,7 @@ impl DeploymentLifecycleHook {
 }
 
 /// A builder for [`DeploymentLifecycleHook`](crate::types::DeploymentLifecycleHook).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct DeploymentLifecycleHookBuilder {
     pub(crate) target_type: ::std::option::Option<crate::types::DeploymentLifecycleHookTargetType>,
@@ -155,6 +184,7 @@ pub struct DeploymentLifecycleHookBuilder {
     pub(crate) lifecycle_stages: ::std::option::Option<::std::vec::Vec<crate::types::DeploymentLifecycleHookStage>>,
     pub(crate) hook_details: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) timeout_configuration: ::std::option::Option<crate::types::DeploymentLifecycleHookTimeoutConfiguration>,
+    pub(crate) hook_details_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl DeploymentLifecycleHookBuilder {
     /// <p>The type of action the lifecycle hook performs. Valid values are:</p>
@@ -385,6 +415,27 @@ impl DeploymentLifecycleHookBuilder {
     pub fn get_timeout_configuration(&self) -> &::std::option::Option<crate::types::DeploymentLifecycleHookTimeoutConfiguration> {
         &self.timeout_configuration
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `hook_details`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `hook_details` or [`set_hook_details`](Self::set_hook_details).
+    /// When it is set, the built value's `hook_details` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn hook_details_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.hook_details_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `hook_details`.
+    ///
+    /// Clearing it with `None` lets a value set with `hook_details` or [`set_hook_details`](Self::set_hook_details) take effect again.
+    pub fn set_hook_details_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.hook_details_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `hook_details`, if one was set.
+    pub fn get_hook_details_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.hook_details_v2
+    }
     /// Consumes the builder and constructs a [`DeploymentLifecycleHook`](crate::types::DeploymentLifecycleHook).
     pub fn build(self) -> crate::types::DeploymentLifecycleHook {
         crate::types::DeploymentLifecycleHook {
@@ -392,8 +443,21 @@ impl DeploymentLifecycleHookBuilder {
             hook_target_arn: self.hook_target_arn,
             role_arn: self.role_arn,
             lifecycle_stages: self.lifecycle_stages,
-            hook_details: self.hook_details,
+            hook_details: crate::document_v2_slot::public_value(self.hook_details_v2.as_ref(), self.hook_details),
             timeout_configuration: self.timeout_configuration,
+            hook_details_v2: crate::document_v2_slot::DocumentV2Slot(self.hook_details_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for DeploymentLifecycleHookBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("DeploymentLifecycleHookBuilder");
+        formatter.field("target_type", &self.target_type);
+        formatter.field("hook_target_arn", &self.hook_target_arn);
+        formatter.field("role_arn", &self.role_arn);
+        formatter.field("lifecycle_stages", &self.lifecycle_stages);
+        formatter.field("hook_details", &self.hook_details);
+        formatter.field("timeout_configuration", &self.timeout_configuration);
+        formatter.finish()
     }
 }

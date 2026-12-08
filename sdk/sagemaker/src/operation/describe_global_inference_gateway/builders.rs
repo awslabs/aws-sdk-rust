@@ -86,6 +86,7 @@ impl DescribeGlobalInferenceGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_global_inference_gateway::DescribeGlobalInferenceGateway::orchestrate(&runtime_plugins, input).await
     }
 

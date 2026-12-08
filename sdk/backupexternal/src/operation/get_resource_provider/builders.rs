@@ -86,6 +86,7 @@ impl GetResourceProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_resource_provider::GetResourceProvider::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl AdminConfirmSignUpFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_confirm_sign_up::AdminConfirmSignUp::orchestrate(&runtime_plugins, input).await
     }
 

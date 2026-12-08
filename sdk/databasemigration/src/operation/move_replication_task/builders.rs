@@ -86,6 +86,7 @@ impl MoveReplicationTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::move_replication_task::MoveReplicationTask::orchestrate(&runtime_plugins, input).await
     }
 

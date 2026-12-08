@@ -31,6 +31,7 @@ pub struct PromptConfiguration {
     /// <p>If the Converse or ConverseStream operations support the model, <code>additionalModelRequestFields</code> contains additional inference parameters, beyond the base set of inference parameters in the <code>inferenceConfiguration</code> field.</p>
     /// <p>For more information, see <i>Inference request parameters and response fields for foundation models</i> in the Amazon Bedrock user guide.</p>
     pub additional_model_request_fields: ::std::option::Option<::aws_smithy_types::Document>,
+    additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl PromptConfiguration {
     /// <p>The step in the agent sequence that this prompt configuration applies to.</p>
@@ -92,6 +93,25 @@ impl ::std::fmt::Debug for PromptConfiguration {
     }
 }
 impl PromptConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, unless `additional_model_request_fields` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `additional_model_request_fields` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `additional_model_request_fields` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `additional_model_request_fields`.
+    pub fn additional_model_request_fields_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(
+            self.additional_model_request_fields_v2.0.as_ref(),
+            self.additional_model_request_fields.as_ref(),
+        )
+    }
+}
+impl PromptConfiguration {
     /// Creates a new builder-style object to manufacture [`PromptConfiguration`](crate::types::PromptConfiguration).
     pub fn builder() -> crate::types::builders::PromptConfigurationBuilder {
         crate::types::builders::PromptConfigurationBuilder::default()
@@ -110,6 +130,7 @@ pub struct PromptConfigurationBuilder {
     pub(crate) parser_mode: ::std::option::Option<crate::types::CreationMode>,
     pub(crate) foundation_model: ::std::option::Option<::std::string::String>,
     pub(crate) additional_model_request_fields: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) additional_model_request_fields_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl PromptConfigurationBuilder {
     /// <p>The step in the agent sequence that this prompt configuration applies to.</p>
@@ -257,6 +278,27 @@ impl PromptConfigurationBuilder {
     pub fn get_additional_model_request_fields(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.additional_model_request_fields
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields).
+    /// When it is set, the built value's `additional_model_request_fields` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_model_request_fields_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.additional_model_request_fields_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields) take effect again.
+    pub fn set_additional_model_request_fields_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.additional_model_request_fields_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, if one was set.
+    pub fn get_additional_model_request_fields_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.additional_model_request_fields_v2
+    }
     /// Consumes the builder and constructs a [`PromptConfiguration`](crate::types::PromptConfiguration).
     pub fn build(self) -> crate::types::PromptConfiguration {
         crate::types::PromptConfiguration {
@@ -267,7 +309,11 @@ impl PromptConfigurationBuilder {
             inference_configuration: self.inference_configuration,
             parser_mode: self.parser_mode,
             foundation_model: self.foundation_model,
-            additional_model_request_fields: self.additional_model_request_fields,
+            additional_model_request_fields: crate::document_v2_slot::public_value(
+                self.additional_model_request_fields_v2.as_ref(),
+                self.additional_model_request_fields,
+            ),
+            additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_model_request_fields_v2),
         }
     }
 }

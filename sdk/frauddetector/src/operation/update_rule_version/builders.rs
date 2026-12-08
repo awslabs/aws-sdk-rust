@@ -86,6 +86,7 @@ impl UpdateRuleVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rule_version::UpdateRuleVersion::orchestrate(&runtime_plugins, input).await
     }
 

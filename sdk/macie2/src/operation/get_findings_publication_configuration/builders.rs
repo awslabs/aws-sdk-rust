@@ -87,6 +87,7 @@ impl GetFindingsPublicationConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_findings_publication_configuration::GetFindingsPublicationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

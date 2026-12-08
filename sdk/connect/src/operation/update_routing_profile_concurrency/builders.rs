@@ -86,6 +86,7 @@ impl UpdateRoutingProfileConcurrencyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_routing_profile_concurrency::UpdateRoutingProfileConcurrency::orchestrate(&runtime_plugins, input).await
     }
 

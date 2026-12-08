@@ -86,6 +86,7 @@ impl DeleteInvitationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_invitations::DeleteInvitations::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateWhatsAppFlowAssetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_whats_app_flow_assets::UpdateWhatsAppFlowAssets::orchestrate(&runtime_plugins, input).await
     }
 

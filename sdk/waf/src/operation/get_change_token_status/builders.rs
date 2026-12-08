@@ -98,6 +98,7 @@ impl GetChangeTokenStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_change_token_status::GetChangeTokenStatus::orchestrate(&runtime_plugins, input).await
     }
 

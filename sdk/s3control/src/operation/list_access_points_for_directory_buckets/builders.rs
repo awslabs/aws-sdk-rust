@@ -90,6 +90,7 @@ impl ListAccessPointsForDirectoryBucketsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_access_points_for_directory_buckets::ListAccessPointsForDirectoryBuckets::orchestrate(&runtime_plugins, input).await
     }
 

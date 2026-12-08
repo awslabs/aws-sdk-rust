@@ -86,6 +86,7 @@ impl DescribeSecondarySubnetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_secondary_subnets::DescribeSecondarySubnets::orchestrate(&runtime_plugins, input).await
     }
 

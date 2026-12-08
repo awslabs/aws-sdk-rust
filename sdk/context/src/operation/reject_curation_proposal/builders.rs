@@ -86,6 +86,7 @@ impl RejectCurationProposalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_curation_proposal::RejectCurationProposal::orchestrate(&runtime_plugins, input).await
     }
 

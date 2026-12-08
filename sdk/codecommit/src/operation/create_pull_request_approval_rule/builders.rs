@@ -86,6 +86,7 @@ impl CreatePullRequestApprovalRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_pull_request_approval_rule::CreatePullRequestApprovalRule::orchestrate(&runtime_plugins, input).await
     }
 

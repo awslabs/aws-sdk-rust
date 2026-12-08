@@ -87,6 +87,7 @@ impl SyncResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::sync_resource::SyncResource::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListOutpostResolversFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_outpost_resolvers::ListOutpostResolvers::orchestrate(&runtime_plugins, input).await
     }
 

@@ -114,17 +114,20 @@ impl GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_automated_reasoning_policy_build_workflow_result_assets::GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutput {
-                policy_arn: self.policy_arn
+                policy_arn:
+                    self.policy_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("policy_arn", "policy_arn was not specified but it is required when building GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutput")
                     )?
                 ,
-                build_workflow_id: self.build_workflow_id
+                build_workflow_id:
+                    self.build_workflow_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("build_workflow_id", "build_workflow_id was not specified but it is required when building GetAutomatedReasoningPolicyBuildWorkflowResultAssetsOutput")
                     )?
                 ,
-                build_workflow_assets: self.build_workflow_assets
+                build_workflow_assets:
+                    self.build_workflow_assets
                 ,
                 _request_id: self._request_id,
             }

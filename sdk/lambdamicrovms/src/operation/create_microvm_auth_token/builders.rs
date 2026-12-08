@@ -86,6 +86,7 @@ impl CreateMicrovmAuthTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_microvm_auth_token::CreateMicrovmAuthToken::orchestrate(&runtime_plugins, input).await
     }
 

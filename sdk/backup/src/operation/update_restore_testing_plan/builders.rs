@@ -99,6 +99,7 @@ impl UpdateRestoreTestingPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_restore_testing_plan::UpdateRestoreTestingPlan::orchestrate(&runtime_plugins, input).await
     }
 

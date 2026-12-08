@@ -97,6 +97,7 @@ impl PublishBatchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_batch::PublishBatch::orchestrate(&runtime_plugins, input).await
     }
 

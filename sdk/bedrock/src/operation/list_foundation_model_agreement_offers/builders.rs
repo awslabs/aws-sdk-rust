@@ -86,6 +86,7 @@ impl ListFoundationModelAgreementOffersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_foundation_model_agreement_offers::ListFoundationModelAgreementOffers::orchestrate(&runtime_plugins, input).await
     }
 

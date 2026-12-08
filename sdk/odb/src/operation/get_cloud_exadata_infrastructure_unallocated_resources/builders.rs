@@ -88,6 +88,7 @@ impl GetCloudExadataInfrastructureUnallocatedResourcesFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_cloud_exadata_infrastructure_unallocated_resources::GetCloudExadataInfrastructureUnallocatedResources::orchestrate(
             &runtime_plugins,
             input,

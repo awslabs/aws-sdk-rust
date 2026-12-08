@@ -89,6 +89,7 @@ impl UpdateSMBSecurityStrategyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_smb_security_strategy::UpdateSMBSecurityStrategy::orchestrate(&runtime_plugins, input).await
     }
 

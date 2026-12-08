@@ -87,6 +87,7 @@ impl DeleteTemplateSyncConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_template_sync_config::DeleteTemplateSyncConfig::orchestrate(&runtime_plugins, input).await
     }
 

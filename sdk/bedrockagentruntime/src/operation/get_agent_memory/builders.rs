@@ -86,6 +86,7 @@ impl GetAgentMemoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_memory::GetAgentMemory::orchestrate(&runtime_plugins, input).await
     }
 

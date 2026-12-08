@@ -86,6 +86,7 @@ impl ListEntitlementsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_entitlements::ListEntitlements::orchestrate(&runtime_plugins, input).await
     }
 

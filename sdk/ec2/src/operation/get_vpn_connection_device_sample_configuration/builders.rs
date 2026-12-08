@@ -89,6 +89,7 @@ impl GetVpnConnectionDeviceSampleConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_vpn_connection_device_sample_configuration::GetVpnConnectionDeviceSampleConfiguration::orchestrate(
             &runtime_plugins,
             input,

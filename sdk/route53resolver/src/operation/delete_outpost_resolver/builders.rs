@@ -88,6 +88,7 @@ impl DeleteOutpostResolverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_outpost_resolver::DeleteOutpostResolver::orchestrate(&runtime_plugins, input).await
     }
 

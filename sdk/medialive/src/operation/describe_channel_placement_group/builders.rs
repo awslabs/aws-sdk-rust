@@ -86,6 +86,7 @@ impl DescribeChannelPlacementGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_channel_placement_group::DescribeChannelPlacementGroup::orchestrate(&runtime_plugins, input).await
     }
 

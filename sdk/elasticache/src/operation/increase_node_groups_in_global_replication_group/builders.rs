@@ -89,6 +89,7 @@ impl IncreaseNodeGroupsInGlobalReplicationGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::increase_node_groups_in_global_replication_group::IncreaseNodeGroupsInGlobalReplicationGroup::orchestrate(
             &runtime_plugins,
             input,

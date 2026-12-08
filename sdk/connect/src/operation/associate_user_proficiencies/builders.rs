@@ -86,6 +86,7 @@ impl AssociateUserProficienciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_user_proficiencies::AssociateUserProficiencies::orchestrate(&runtime_plugins, input).await
     }
 

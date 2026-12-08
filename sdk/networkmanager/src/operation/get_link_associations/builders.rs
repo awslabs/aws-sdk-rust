@@ -86,6 +86,7 @@ impl GetLinkAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_link_associations::GetLinkAssociations::orchestrate(&runtime_plugins, input).await
     }
 

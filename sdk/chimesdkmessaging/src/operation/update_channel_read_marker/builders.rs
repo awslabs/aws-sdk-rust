@@ -88,6 +88,7 @@ impl UpdateChannelReadMarkerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_channel_read_marker::UpdateChannelReadMarker::orchestrate(&runtime_plugins, input).await
     }
 

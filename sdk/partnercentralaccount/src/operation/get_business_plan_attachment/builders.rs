@@ -86,6 +86,7 @@ impl GetBusinessPlanAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_business_plan_attachment::GetBusinessPlanAttachment::orchestrate(&runtime_plugins, input).await
     }
 

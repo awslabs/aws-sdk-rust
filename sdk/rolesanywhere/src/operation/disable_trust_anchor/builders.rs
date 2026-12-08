@@ -87,6 +87,7 @@ impl DisableTrustAnchorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_trust_anchor::DisableTrustAnchor::orchestrate(&runtime_plugins, input).await
     }
 

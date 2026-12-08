@@ -88,6 +88,7 @@ impl ListChangedBlocksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_changed_blocks::ListChangedBlocks::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetOnPremisesInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_on_premises_instance::GetOnPremisesInstance::orchestrate(&runtime_plugins, input).await
     }
 

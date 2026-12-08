@@ -86,6 +86,7 @@ impl StartSchemaMergeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_schema_merge::StartSchemaMerge::orchestrate(&runtime_plugins, input).await
     }
 

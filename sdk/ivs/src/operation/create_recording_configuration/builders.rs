@@ -88,6 +88,7 @@ impl CreateRecordingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_recording_configuration::CreateRecordingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

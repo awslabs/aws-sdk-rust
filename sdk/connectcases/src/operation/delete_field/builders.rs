@@ -113,6 +113,7 @@ impl DeleteFieldFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_field::DeleteField::orchestrate(&runtime_plugins, input).await
     }
 

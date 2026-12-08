@@ -88,6 +88,7 @@ impl DeleteServerlessCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_serverless_cache::DeleteServerlessCache::orchestrate(&runtime_plugins, input).await
     }
 

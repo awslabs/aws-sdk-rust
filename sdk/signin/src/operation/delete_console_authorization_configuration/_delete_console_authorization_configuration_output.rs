@@ -117,17 +117,20 @@ impl DeleteConsoleAuthorizationConfigurationOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::delete_console_authorization_configuration::DeleteConsoleAuthorizationConfigurationOutput {
-                target_id: self.target_id
+                target_id:
+                    self.target_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("target_id", "target_id was not specified but it is required when building DeleteConsoleAuthorizationConfigurationOutput")
                     )?
                 ,
-                scope: self.scope
+                scope:
+                    self.scope
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("scope", "scope was not specified but it is required when building DeleteConsoleAuthorizationConfigurationOutput")
                     )?
                 ,
-                console_authorization_enabled: self.console_authorization_enabled
+                console_authorization_enabled:
+                    self.console_authorization_enabled
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("console_authorization_enabled", "console_authorization_enabled was not specified but it is required when building DeleteConsoleAuthorizationConfigurationOutput")
                     )?

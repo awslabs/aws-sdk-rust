@@ -86,6 +86,7 @@ impl GetReportMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_report_metadata::GetReportMetadata::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl QuerySchemaVersionMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::query_schema_version_metadata::QuerySchemaVersionMetadata::orchestrate(&runtime_plugins, input).await
     }
 

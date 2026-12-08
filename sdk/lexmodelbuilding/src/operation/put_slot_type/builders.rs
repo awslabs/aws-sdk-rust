@@ -90,6 +90,7 @@ impl PutSlotTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_slot_type::PutSlotType::orchestrate(&runtime_plugins, input).await
     }
 

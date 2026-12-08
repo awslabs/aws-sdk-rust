@@ -100,6 +100,7 @@ impl VerifyDomainDkimFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_domain_dkim::VerifyDomainDkim::orchestrate(&runtime_plugins, input).await
     }
 

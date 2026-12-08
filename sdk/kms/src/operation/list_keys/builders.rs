@@ -98,6 +98,7 @@ impl ListKeysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_keys::ListKeys::orchestrate(&runtime_plugins, input).await
     }
 

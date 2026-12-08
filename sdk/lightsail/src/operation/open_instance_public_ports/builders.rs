@@ -87,6 +87,7 @@ impl OpenInstancePublicPortsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::open_instance_public_ports::OpenInstancePublicPorts::orchestrate(&runtime_plugins, input).await
     }
 

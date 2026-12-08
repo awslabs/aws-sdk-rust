@@ -86,6 +86,7 @@ impl GetPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_preferences::GetPreferences::orchestrate(&runtime_plugins, input).await
     }
 

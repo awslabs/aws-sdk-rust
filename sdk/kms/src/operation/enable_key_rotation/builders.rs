@@ -111,6 +111,7 @@ impl EnableKeyRotationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_key_rotation::EnableKeyRotation::orchestrate(&runtime_plugins, input).await
     }
 

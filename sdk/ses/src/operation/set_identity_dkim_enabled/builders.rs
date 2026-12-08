@@ -91,6 +91,7 @@ impl SetIdentityDkimEnabledFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_identity_dkim_enabled::SetIdentityDkimEnabled::orchestrate(&runtime_plugins, input).await
     }
 

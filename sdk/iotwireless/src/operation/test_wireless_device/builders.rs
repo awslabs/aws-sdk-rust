@@ -86,6 +86,7 @@ impl TestWirelessDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_wireless_device::TestWirelessDevice::orchestrate(&runtime_plugins, input).await
     }
 

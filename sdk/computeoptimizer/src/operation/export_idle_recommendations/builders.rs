@@ -88,6 +88,7 @@ impl ExportIdleRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_idle_recommendations::ExportIdleRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

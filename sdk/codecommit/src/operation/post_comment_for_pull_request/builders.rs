@@ -86,6 +86,7 @@ impl PostCommentForPullRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::post_comment_for_pull_request::PostCommentForPullRequest::orchestrate(&runtime_plugins, input).await
     }
 

@@ -98,6 +98,7 @@ impl BatchReplaceClusterNodesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_replace_cluster_nodes::BatchReplaceClusterNodes::orchestrate(&runtime_plugins, input).await
     }
 

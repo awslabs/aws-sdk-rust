@@ -96,6 +96,7 @@ impl InvokeEndpointWithResponseStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_endpoint_with_response_stream::InvokeEndpointWithResponseStream::orchestrate(&runtime_plugins, input).await
     }
 

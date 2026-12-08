@@ -86,6 +86,7 @@ impl DeleteRoutingControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_routing_control::DeleteRoutingControl::orchestrate(&runtime_plugins, input).await
     }
 

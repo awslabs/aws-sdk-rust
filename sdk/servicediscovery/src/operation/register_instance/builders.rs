@@ -107,6 +107,7 @@ impl RegisterInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_instance::RegisterInstance::orchestrate(&runtime_plugins, input).await
     }
 

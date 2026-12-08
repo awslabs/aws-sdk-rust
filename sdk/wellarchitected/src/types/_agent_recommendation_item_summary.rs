@@ -2,7 +2,7 @@
 
 /// <p>Summary of an agent recommendation item, representing an Amazon Web Services resource or recommendation affected by the optimization recommendation.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct AgentRecommendationItemSummary {
     /// <p>The unique identifier of the recommendation item.</p>
     pub id: ::std::string::String,
@@ -22,6 +22,7 @@ pub struct AgentRecommendationItemSummary {
     pub last_modified_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The optional per-resource auto-remediation for this affected resource, representing an SSM runbook execution. Present only when the item's check is backed by an SSM automation runbook.</p>
     pub auto_remediation: ::std::option::Option<crate::types::AutoRemediation>,
+    metadata_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl AgentRecommendationItemSummary {
     /// <p>The unique identifier of the recommendation item.</p>
@@ -64,6 +65,37 @@ impl AgentRecommendationItemSummary {
         self.auto_remediation.as_ref()
     }
 }
+impl ::std::fmt::Debug for AgentRecommendationItemSummary {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("AgentRecommendationItemSummary");
+        formatter.field("id", &self.id);
+        formatter.field("recommendation_arn", &self.recommendation_arn);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("metadata", &self.metadata);
+        formatter.field("created_by", &self.created_by);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("last_modified_by", &self.last_modified_by);
+        formatter.field("last_modified_at", &self.last_modified_at);
+        formatter.field("auto_remediation", &self.auto_remediation);
+        formatter.finish()
+    }
+}
+impl AgentRecommendationItemSummary {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, unless `metadata` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `metadata` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `metadata` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `metadata`.
+    pub fn metadata_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.metadata_v2.0.as_ref(), ::std::option::Option::Some(&self.metadata))
+    }
+}
 impl AgentRecommendationItemSummary {
     /// Creates a new builder-style object to manufacture [`AgentRecommendationItemSummary`](crate::types::AgentRecommendationItemSummary).
     pub fn builder() -> crate::types::builders::AgentRecommendationItemSummaryBuilder {
@@ -72,7 +104,7 @@ impl AgentRecommendationItemSummary {
 }
 
 /// A builder for [`AgentRecommendationItemSummary`](crate::types::AgentRecommendationItemSummary).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct AgentRecommendationItemSummaryBuilder {
     pub(crate) id: ::std::option::Option<::std::string::String>,
@@ -84,6 +116,7 @@ pub struct AgentRecommendationItemSummaryBuilder {
     pub(crate) last_modified_by: ::std::option::Option<::std::string::String>,
     pub(crate) last_modified_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) auto_remediation: ::std::option::Option<crate::types::AutoRemediation>,
+    pub(crate) metadata_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl AgentRecommendationItemSummaryBuilder {
     /// <p>The unique identifier of the recommendation item.</p>
@@ -218,6 +251,29 @@ impl AgentRecommendationItemSummaryBuilder {
     pub fn get_auto_remediation(&self) -> &::std::option::Option<crate::types::AutoRemediation> {
         &self.auto_remediation
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `metadata` or [`set_metadata`](Self::set_metadata).
+    /// When it is set, the built value's `metadata` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn metadata_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.metadata_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`.
+    ///
+    /// Clearing it with `None` lets a value set with `metadata` or [`set_metadata`](Self::set_metadata) take effect again.
+    pub fn set_metadata_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.metadata_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `metadata`, if one was set.
+    pub fn get_metadata_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.metadata_v2
+    }
     /// Consumes the builder and constructs a [`AgentRecommendationItemSummary`](crate::types::AgentRecommendationItemSummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](crate::types::builders::AgentRecommendationItemSummaryBuilder::id)
@@ -246,7 +302,7 @@ impl AgentRecommendationItemSummaryBuilder {
                     "r#type was not specified but it is required when building AgentRecommendationItemSummary",
                 )
             })?,
-            metadata: self.metadata.ok_or_else(|| {
+            metadata: crate::document_v2_slot::public_value(self.metadata_v2.as_ref(), self.metadata).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "metadata",
                     "metadata was not specified but it is required when building AgentRecommendationItemSummary",
@@ -267,6 +323,22 @@ impl AgentRecommendationItemSummaryBuilder {
             last_modified_by: self.last_modified_by,
             last_modified_at: self.last_modified_at,
             auto_remediation: self.auto_remediation,
+            metadata_v2: crate::document_v2_slot::DocumentV2Slot(self.metadata_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for AgentRecommendationItemSummaryBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("AgentRecommendationItemSummaryBuilder");
+        formatter.field("id", &self.id);
+        formatter.field("recommendation_arn", &self.recommendation_arn);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("metadata", &self.metadata);
+        formatter.field("created_by", &self.created_by);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("last_modified_by", &self.last_modified_by);
+        formatter.field("last_modified_at", &self.last_modified_at);
+        formatter.field("auto_remediation", &self.auto_remediation);
+        formatter.finish()
     }
 }

@@ -289,15 +289,20 @@ impl DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInputBuilder {
     pub fn build(self) -> ::std::result::Result<crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput, ::aws_smithy_types::error::operation::BuildError>{
         ::std::result::Result::Ok(
             crate::operation::describe_virtual_edge_network_gateway_route_table_associations::DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput {
-                virtual_edge_network_gateway_route_table_association_ids: self.virtual_edge_network_gateway_route_table_association_ids
+                virtual_edge_network_gateway_route_table_association_ids:
+                    self.virtual_edge_network_gateway_route_table_association_ids
                 ,
-                dry_run: self.dry_run
+                dry_run:
+                    self.dry_run
                 ,
-                filters: self.filters
+                filters:
+                    self.filters
                 ,
-                max_results: self.max_results
+                max_results:
+                    self.max_results
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
             }
         )

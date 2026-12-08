@@ -102,6 +102,7 @@ impl UpdateContactTaskTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_contact_task_template::UpdateContactTaskTemplate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl SetTypeDefaultVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_type_default_version::SetTypeDefaultVersion::orchestrate(&runtime_plugins, input).await
     }
 

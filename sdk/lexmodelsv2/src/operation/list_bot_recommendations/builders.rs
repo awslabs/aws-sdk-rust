@@ -86,6 +86,7 @@ impl ListBotRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bot_recommendations::ListBotRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

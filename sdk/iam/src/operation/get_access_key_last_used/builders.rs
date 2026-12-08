@@ -86,6 +86,7 @@ impl GetAccessKeyLastUsedFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_access_key_last_used::GetAccessKeyLastUsed::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateControlPanelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_control_panel::UpdateControlPanel::orchestrate(&runtime_plugins, input).await
     }
 

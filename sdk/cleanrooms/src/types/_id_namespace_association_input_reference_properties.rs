@@ -2,12 +2,13 @@
 
 /// <p>Provides the information for the ID namespace association input reference properties.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct IdNamespaceAssociationInputReferenceProperties {
     /// <p>The ID namespace type for this ID namespace association.</p>
     pub id_namespace_type: crate::types::IdNamespaceType,
     /// <p>Defines how ID mapping workflows are supported for this ID namespace association.</p>
     pub id_mapping_workflows_supported: ::std::vec::Vec<::aws_smithy_types::Document>,
+    id_mapping_workflows_supported_v2: crate::document_v2_slot::DocumentV2Slot<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
 }
 impl IdNamespaceAssociationInputReferenceProperties {
     /// <p>The ID namespace type for this ID namespace association.</p>
@@ -20,6 +21,34 @@ impl IdNamespaceAssociationInputReferenceProperties {
         self.id_mapping_workflows_supported.deref()
     }
 }
+impl ::std::fmt::Debug for IdNamespaceAssociationInputReferenceProperties {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("IdNamespaceAssociationInputReferenceProperties");
+        formatter.field("id_namespace_type", &self.id_namespace_type);
+        formatter.field("id_mapping_workflows_supported", &self.id_mapping_workflows_supported);
+        formatter.finish()
+    }
+}
+impl IdNamespaceAssociationInputReferenceProperties {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `id_mapping_workflows_supported`, unless `id_mapping_workflows_supported` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `id_mapping_workflows_supported` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `id_mapping_workflows_supported` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `id_mapping_workflows_supported`.
+    pub fn id_mapping_workflows_supported_v2(&self) -> ::std::option::Option<&[::aws_smithy_types::DocumentV2]> {
+        crate::document_v2_slot::current_companion(
+            self.id_mapping_workflows_supported_v2.0.as_ref(),
+            ::std::option::Option::Some(&self.id_mapping_workflows_supported),
+        )
+        .map(::std::ops::Deref::deref)
+    }
+}
 impl IdNamespaceAssociationInputReferenceProperties {
     /// Creates a new builder-style object to manufacture [`IdNamespaceAssociationInputReferenceProperties`](crate::types::IdNamespaceAssociationInputReferenceProperties).
     pub fn builder() -> crate::types::builders::IdNamespaceAssociationInputReferencePropertiesBuilder {
@@ -28,11 +57,12 @@ impl IdNamespaceAssociationInputReferenceProperties {
 }
 
 /// A builder for [`IdNamespaceAssociationInputReferenceProperties`](crate::types::IdNamespaceAssociationInputReferenceProperties).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct IdNamespaceAssociationInputReferencePropertiesBuilder {
     pub(crate) id_namespace_type: ::std::option::Option<crate::types::IdNamespaceType>,
     pub(crate) id_mapping_workflows_supported: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>>,
+    pub(crate) id_mapping_workflows_supported_v2: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
 }
 impl IdNamespaceAssociationInputReferencePropertiesBuilder {
     /// <p>The ID namespace type for this ID namespace association.</p>
@@ -70,6 +100,34 @@ impl IdNamespaceAssociationInputReferencePropertiesBuilder {
     pub fn get_id_mapping_workflows_supported(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>> {
         &self.id_mapping_workflows_supported
     }
+    /// Appends an item to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `id_mapping_workflows_supported`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_id_mapping_workflows_supported_v2`](Self::set_id_mapping_workflows_supported_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `id_mapping_workflows_supported` or [`set_id_mapping_workflows_supported`](Self::set_id_mapping_workflows_supported).
+    /// When it is set, the built value's `id_mapping_workflows_supported` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn id_mapping_workflows_supported_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut v = self.id_mapping_workflows_supported_v2.unwrap_or_default();
+        v.push(input);
+        self.id_mapping_workflows_supported_v2 = ::std::option::Option::Some(v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `id_mapping_workflows_supported`.
+    ///
+    /// Clearing it with `None` lets a value set with `id_mapping_workflows_supported` or [`set_id_mapping_workflows_supported`](Self::set_id_mapping_workflows_supported) take effect again.
+    pub fn set_id_mapping_workflows_supported_v2(mut self, input: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>) -> Self {
+        self.id_mapping_workflows_supported_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `id_mapping_workflows_supported`, if one was set.
+    pub fn get_id_mapping_workflows_supported_v2(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>> {
+        &self.id_mapping_workflows_supported_v2
+    }
     /// Consumes the builder and constructs a [`IdNamespaceAssociationInputReferenceProperties`](crate::types::IdNamespaceAssociationInputReferenceProperties).
     /// This method will fail if any of the following fields are not set:
     /// - [`id_namespace_type`](crate::types::builders::IdNamespaceAssociationInputReferencePropertiesBuilder::id_namespace_type)
@@ -79,17 +137,28 @@ impl IdNamespaceAssociationInputReferencePropertiesBuilder {
     ) -> ::std::result::Result<crate::types::IdNamespaceAssociationInputReferenceProperties, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::IdNamespaceAssociationInputReferenceProperties {
-                id_namespace_type: self.id_namespace_type
+                id_namespace_type:
+                    self.id_namespace_type
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("id_namespace_type", "id_namespace_type was not specified but it is required when building IdNamespaceAssociationInputReferenceProperties")
                     )?
                 ,
-                id_mapping_workflows_supported: self.id_mapping_workflows_supported
+                id_mapping_workflows_supported:
+                    crate::document_v2_slot::public_value(self.id_mapping_workflows_supported_v2.as_ref(), self.id_mapping_workflows_supported)
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("id_mapping_workflows_supported", "id_mapping_workflows_supported was not specified but it is required when building IdNamespaceAssociationInputReferenceProperties")
                     )?
                 ,
+                id_mapping_workflows_supported_v2: crate::document_v2_slot::DocumentV2Slot(self.id_mapping_workflows_supported_v2),
             }
         )
+    }
+}
+impl ::std::fmt::Debug for IdNamespaceAssociationInputReferencePropertiesBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("IdNamespaceAssociationInputReferencePropertiesBuilder");
+        formatter.field("id_namespace_type", &self.id_namespace_type);
+        formatter.field("id_mapping_workflows_supported", &self.id_mapping_workflows_supported);
+        formatter.finish()
     }
 }

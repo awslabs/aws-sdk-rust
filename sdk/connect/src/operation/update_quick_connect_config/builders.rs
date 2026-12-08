@@ -86,6 +86,7 @@ impl UpdateQuickConnectConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_quick_connect_config::UpdateQuickConnectConfig::orchestrate(&runtime_plugins, input).await
     }
 

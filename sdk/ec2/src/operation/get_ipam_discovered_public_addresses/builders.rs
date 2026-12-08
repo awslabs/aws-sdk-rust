@@ -86,6 +86,7 @@ impl GetIpamDiscoveredPublicAddressesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ipam_discovered_public_addresses::GetIpamDiscoveredPublicAddresses::orchestrate(&runtime_plugins, input).await
     }
 

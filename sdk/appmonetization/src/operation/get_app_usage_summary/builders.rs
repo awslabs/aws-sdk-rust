@@ -86,6 +86,7 @@ impl GetAppUsageSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_app_usage_summary::GetAppUsageSummary::orchestrate(&runtime_plugins, input).await
     }
 

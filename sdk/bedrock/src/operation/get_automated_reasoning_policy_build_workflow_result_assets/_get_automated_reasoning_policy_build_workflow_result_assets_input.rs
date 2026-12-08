@@ -115,13 +115,17 @@ impl GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_automated_reasoning_policy_build_workflow_result_assets::GetAutomatedReasoningPolicyBuildWorkflowResultAssetsInput {
-                policy_arn: self.policy_arn
+                policy_arn:
+                    self.policy_arn
                 ,
-                build_workflow_id: self.build_workflow_id
+                build_workflow_id:
+                    self.build_workflow_id
                 ,
-                asset_type: self.asset_type
+                asset_type:
+                    self.asset_type
                 ,
-                asset_id: self.asset_id
+                asset_id:
+                    self.asset_id
                 ,
             }
         )

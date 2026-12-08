@@ -87,6 +87,7 @@ impl StartCostAllocationTagBackfillFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_cost_allocation_tag_backfill::StartCostAllocationTagBackfill::orchestrate(&runtime_plugins, input).await
     }
 

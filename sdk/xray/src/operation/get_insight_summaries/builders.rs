@@ -86,6 +86,7 @@ impl GetInsightSummariesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_insight_summaries::GetInsightSummaries::orchestrate(&runtime_plugins, input).await
     }
 

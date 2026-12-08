@@ -89,6 +89,7 @@ impl DeleteCentralizationRuleForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_centralization_rule_for_organization::DeleteCentralizationRuleForOrganization::orchestrate(&runtime_plugins, input)
             .await
     }

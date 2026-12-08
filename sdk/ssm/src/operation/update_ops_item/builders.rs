@@ -87,6 +87,7 @@ impl UpdateOpsItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_ops_item::UpdateOpsItem::orchestrate(&runtime_plugins, input).await
     }
 

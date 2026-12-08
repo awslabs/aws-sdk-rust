@@ -88,6 +88,7 @@ impl CancelDeclarativePoliciesReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_declarative_policies_report::CancelDeclarativePoliciesReport::orchestrate(&runtime_plugins, input).await
     }
 

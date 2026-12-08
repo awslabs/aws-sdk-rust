@@ -86,6 +86,7 @@ impl UpdateCollectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_collection::UpdateCollection::orchestrate(&runtime_plugins, input).await
     }
 

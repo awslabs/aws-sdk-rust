@@ -86,6 +86,7 @@ impl SetDefaultPermissionVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_default_permission_version::SetDefaultPermissionVersion::orchestrate(&runtime_plugins, input).await
     }
 

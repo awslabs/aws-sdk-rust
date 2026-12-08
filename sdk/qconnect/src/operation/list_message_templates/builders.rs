@@ -86,6 +86,7 @@ impl ListMessageTemplatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_message_templates::ListMessageTemplates::orchestrate(&runtime_plugins, input).await
     }
 

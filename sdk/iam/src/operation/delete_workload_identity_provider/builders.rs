@@ -88,6 +88,7 @@ impl DeleteWorkloadIdentityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_workload_identity_provider::DeleteWorkloadIdentityProvider::orchestrate(&runtime_plugins, input).await
     }
 

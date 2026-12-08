@@ -101,6 +101,7 @@ impl GetCoreDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_core_device::GetCoreDevice::orchestrate(&runtime_plugins, input).await
     }
 

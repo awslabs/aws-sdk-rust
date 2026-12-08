@@ -80,6 +80,7 @@ impl GetVolumeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_volume::GetVolume::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateWorkspaceAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspace_alias::UpdateWorkspaceAlias::orchestrate(&runtime_plugins, input).await
     }
 

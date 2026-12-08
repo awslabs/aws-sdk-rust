@@ -87,6 +87,7 @@ impl DeleteIdentitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_identities::DeleteIdentities::orchestrate(&runtime_plugins, input).await
     }
 

@@ -113,6 +113,7 @@ impl GetDiscoveredResourceCountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_discovered_resource_counts::GetDiscoveredResourceCounts::orchestrate(&runtime_plugins, input).await
     }
 

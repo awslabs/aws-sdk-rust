@@ -86,6 +86,7 @@ impl UpdateBotLocaleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_bot_locale::UpdateBotLocale::orchestrate(&runtime_plugins, input).await
     }
 

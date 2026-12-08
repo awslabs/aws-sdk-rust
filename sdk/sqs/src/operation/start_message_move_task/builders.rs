@@ -95,6 +95,7 @@ impl StartMessageMoveTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_message_move_task::StartMessageMoveTask::orchestrate(&runtime_plugins, input).await
     }
 

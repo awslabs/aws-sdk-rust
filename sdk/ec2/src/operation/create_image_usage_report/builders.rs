@@ -87,6 +87,7 @@ impl CreateImageUsageReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_image_usage_report::CreateImageUsageReport::orchestrate(&runtime_plugins, input).await
     }
 

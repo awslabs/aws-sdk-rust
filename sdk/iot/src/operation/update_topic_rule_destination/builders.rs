@@ -87,6 +87,7 @@ impl UpdateTopicRuleDestinationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_topic_rule_destination::UpdateTopicRuleDestination::orchestrate(&runtime_plugins, input).await
     }
 

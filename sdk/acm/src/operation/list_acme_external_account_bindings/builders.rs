@@ -86,6 +86,7 @@ impl ListAcmeExternalAccountBindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_acme_external_account_bindings::ListAcmeExternalAccountBindings::orchestrate(&runtime_plugins, input).await
     }
 

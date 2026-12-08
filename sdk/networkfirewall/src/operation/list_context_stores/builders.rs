@@ -87,6 +87,7 @@ impl ListContextStoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_context_stores::ListContextStores::orchestrate(&runtime_plugins, input).await
     }
 

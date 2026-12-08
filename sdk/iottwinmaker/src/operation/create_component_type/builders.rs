@@ -86,6 +86,7 @@ impl CreateComponentTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_component_type::CreateComponentType::orchestrate(&runtime_plugins, input).await
     }
 

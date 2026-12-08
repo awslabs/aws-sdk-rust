@@ -86,6 +86,7 @@ impl RejectGrantFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_grant::RejectGrant::orchestrate(&runtime_plugins, input).await
     }
 

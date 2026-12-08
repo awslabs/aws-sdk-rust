@@ -86,6 +86,7 @@ impl GetScheduleGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_schedule_group::GetScheduleGroup::orchestrate(&runtime_plugins, input).await
     }
 

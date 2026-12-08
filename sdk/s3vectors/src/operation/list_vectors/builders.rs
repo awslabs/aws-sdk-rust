@@ -101,6 +101,7 @@ impl ListVectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_vectors::ListVectors::orchestrate(&runtime_plugins, input).await
     }
 

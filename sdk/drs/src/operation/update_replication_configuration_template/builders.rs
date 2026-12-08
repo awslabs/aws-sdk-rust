@@ -89,6 +89,7 @@ impl UpdateReplicationConfigurationTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_replication_configuration_template::UpdateReplicationConfigurationTemplate::orchestrate(&runtime_plugins, input)
             .await
     }

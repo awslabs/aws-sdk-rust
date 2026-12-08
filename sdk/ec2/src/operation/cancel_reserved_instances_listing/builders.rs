@@ -87,6 +87,7 @@ impl CancelReservedInstancesListingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_reserved_instances_listing::CancelReservedInstancesListing::orchestrate(&runtime_plugins, input).await
     }
 

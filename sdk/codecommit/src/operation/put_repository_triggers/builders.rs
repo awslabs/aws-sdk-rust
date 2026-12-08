@@ -86,6 +86,7 @@ impl PutRepositoryTriggersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_repository_triggers::PutRepositoryTriggers::orchestrate(&runtime_plugins, input).await
     }
 

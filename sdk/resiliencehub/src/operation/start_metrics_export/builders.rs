@@ -86,6 +86,7 @@ impl StartMetricsExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_metrics_export::StartMetricsExport::orchestrate(&runtime_plugins, input).await
     }
 

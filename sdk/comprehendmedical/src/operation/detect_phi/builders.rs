@@ -80,6 +80,7 @@ impl DetectPHIFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_phi::DetectPHI::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DisableImportFindingsForProductFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_import_findings_for_product::DisableImportFindingsForProduct::orchestrate(&runtime_plugins, input).await
     }
 

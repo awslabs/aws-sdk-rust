@@ -86,6 +86,7 @@ impl ListBrowsersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_browsers::ListBrowsers::orchestrate(&runtime_plugins, input).await
     }
 

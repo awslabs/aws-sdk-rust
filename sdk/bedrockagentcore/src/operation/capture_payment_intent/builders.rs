@@ -86,6 +86,7 @@ impl CapturePaymentIntentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::capture_payment_intent::CapturePaymentIntent::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListMedicalScribeJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_medical_scribe_jobs::ListMedicalScribeJobs::orchestrate(&runtime_plugins, input).await
     }
 

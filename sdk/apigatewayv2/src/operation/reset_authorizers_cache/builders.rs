@@ -86,6 +86,7 @@ impl ResetAuthorizersCacheFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_authorizers_cache::ResetAuthorizersCache::orchestrate(&runtime_plugins, input).await
     }
 

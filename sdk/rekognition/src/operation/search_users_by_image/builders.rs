@@ -88,6 +88,7 @@ impl SearchUsersByImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_users_by_image::SearchUsersByImage::orchestrate(&runtime_plugins, input).await
     }
 

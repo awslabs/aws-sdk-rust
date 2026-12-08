@@ -86,6 +86,7 @@ impl BatchGetJobEntityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_job_entity::BatchGetJobEntity::orchestrate(&runtime_plugins, input).await
     }
 

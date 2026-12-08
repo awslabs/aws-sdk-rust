@@ -86,6 +86,7 @@ impl ListWirelessGatewaysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_wireless_gateways::ListWirelessGateways::orchestrate(&runtime_plugins, input).await
     }
 

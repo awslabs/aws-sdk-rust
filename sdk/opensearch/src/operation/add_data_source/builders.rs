@@ -86,6 +86,7 @@ impl AddDataSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_data_source::AddDataSource::orchestrate(&runtime_plugins, input).await
     }
 

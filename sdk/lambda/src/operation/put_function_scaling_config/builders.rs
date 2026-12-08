@@ -86,6 +86,7 @@ impl PutFunctionScalingConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_function_scaling_config::PutFunctionScalingConfig::orchestrate(&runtime_plugins, input).await
     }
 

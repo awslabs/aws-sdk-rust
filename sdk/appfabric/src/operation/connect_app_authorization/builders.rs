@@ -86,6 +86,7 @@ impl ConnectAppAuthorizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::connect_app_authorization::ConnectAppAuthorization::orchestrate(&runtime_plugins, input).await
     }
 

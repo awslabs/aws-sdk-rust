@@ -86,6 +86,7 @@ impl CompleteExperimentRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_experiment_run::CompleteExperimentRun::orchestrate(&runtime_plugins, input).await
     }
 

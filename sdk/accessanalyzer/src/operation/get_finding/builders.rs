@@ -88,6 +88,7 @@ impl GetFindingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_finding::GetFinding::orchestrate(&runtime_plugins, input).await
     }
 

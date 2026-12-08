@@ -86,6 +86,7 @@ impl ListInferenceComponentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_inference_components::ListInferenceComponents::orchestrate(&runtime_plugins, input).await
     }
 

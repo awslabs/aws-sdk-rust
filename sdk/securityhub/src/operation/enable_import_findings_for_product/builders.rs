@@ -87,6 +87,7 @@ impl EnableImportFindingsForProductFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_import_findings_for_product::EnableImportFindingsForProduct::orchestrate(&runtime_plugins, input).await
     }
 

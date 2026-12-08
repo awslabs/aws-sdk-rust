@@ -86,6 +86,7 @@ impl ListTypedLinkFacetNamesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_typed_link_facet_names::ListTypedLinkFacetNames::orchestrate(&runtime_plugins, input).await
     }
 

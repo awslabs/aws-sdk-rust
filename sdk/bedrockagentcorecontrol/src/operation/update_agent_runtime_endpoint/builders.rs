@@ -86,6 +86,7 @@ impl UpdateAgentRuntimeEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_runtime_endpoint::UpdateAgentRuntimeEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

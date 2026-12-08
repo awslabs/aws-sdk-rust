@@ -86,6 +86,7 @@ impl EnableAlarmActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_alarm_actions::EnableAlarmActions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteIdentityPropagationConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_identity_propagation_config::DeleteIdentityPropagationConfig::orchestrate(&runtime_plugins, input).await
     }
 

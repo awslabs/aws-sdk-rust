@@ -96,12 +96,14 @@ impl GetWorkloadIdentityTemplateAttestationPolicyOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_workload_identity_template_attestation_policy::GetWorkloadIdentityTemplateAttestationPolicyOutput {
-                workload_identity_template_arn: self.workload_identity_template_arn
+                workload_identity_template_arn:
+                    self.workload_identity_template_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("workload_identity_template_arn", "workload_identity_template_arn was not specified but it is required when building GetWorkloadIdentityTemplateAttestationPolicyOutput")
                     )?
                 ,
-                attestation_policy: self.attestation_policy
+                attestation_policy:
+                    self.attestation_policy
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("attestation_policy", "attestation_policy was not specified but it is required when building GetWorkloadIdentityTemplateAttestationPolicyOutput")
                     )?

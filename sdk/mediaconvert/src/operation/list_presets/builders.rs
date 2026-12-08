@@ -86,6 +86,7 @@ impl ListPresetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_presets::ListPresets::orchestrate(&runtime_plugins, input).await
     }
 

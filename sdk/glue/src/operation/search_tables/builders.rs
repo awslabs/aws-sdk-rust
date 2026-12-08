@@ -87,6 +87,7 @@ impl SearchTablesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_tables::SearchTables::orchestrate(&runtime_plugins, input).await
     }
 

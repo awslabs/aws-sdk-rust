@@ -86,6 +86,7 @@ impl ListTopicReassignmentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_topic_reassignments::ListTopicReassignments::orchestrate(&runtime_plugins, input).await
     }
 

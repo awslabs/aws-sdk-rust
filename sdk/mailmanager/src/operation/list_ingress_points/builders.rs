@@ -86,6 +86,7 @@ impl ListIngressPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ingress_points::ListIngressPoints::orchestrate(&runtime_plugins, input).await
     }
 

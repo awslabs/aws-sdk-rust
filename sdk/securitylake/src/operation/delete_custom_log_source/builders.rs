@@ -86,6 +86,7 @@ impl DeleteCustomLogSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_custom_log_source::DeleteCustomLogSource::orchestrate(&runtime_plugins, input).await
     }
 

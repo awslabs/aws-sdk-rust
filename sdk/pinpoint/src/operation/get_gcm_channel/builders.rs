@@ -86,6 +86,7 @@ impl GetGcmChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_gcm_channel::GetGcmChannel::orchestrate(&runtime_plugins, input).await
     }
 

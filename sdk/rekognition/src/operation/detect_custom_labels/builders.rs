@@ -97,6 +97,7 @@ impl DetectCustomLabelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_custom_labels::DetectCustomLabels::orchestrate(&runtime_plugins, input).await
     }
 

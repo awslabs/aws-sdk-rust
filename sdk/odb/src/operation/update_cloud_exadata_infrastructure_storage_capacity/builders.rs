@@ -90,6 +90,7 @@ impl UpdateCloudExadataInfrastructureStorageCapacityFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::update_cloud_exadata_infrastructure_storage_capacity::UpdateCloudExadataInfrastructureStorageCapacity::orchestrate(
             &runtime_plugins,
             input,

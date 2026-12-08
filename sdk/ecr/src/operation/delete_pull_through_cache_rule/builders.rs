@@ -86,6 +86,7 @@ impl DeletePullThroughCacheRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_pull_through_cache_rule::DeletePullThroughCacheRule::orchestrate(&runtime_plugins, input).await
     }
 

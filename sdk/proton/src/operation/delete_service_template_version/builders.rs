@@ -88,6 +88,7 @@ impl DeleteServiceTemplateVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_service_template_version::DeleteServiceTemplateVersion::orchestrate(&runtime_plugins, input).await
     }
 

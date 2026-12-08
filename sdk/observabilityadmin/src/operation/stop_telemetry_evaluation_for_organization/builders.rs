@@ -89,6 +89,7 @@ impl StopTelemetryEvaluationForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::stop_telemetry_evaluation_for_organization::StopTelemetryEvaluationForOrganization::orchestrate(&runtime_plugins, input)
             .await
     }

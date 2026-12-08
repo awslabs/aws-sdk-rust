@@ -91,6 +91,7 @@ impl GetQueryStatusWorkloadInsightsTopContributorsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_query_status_workload_insights_top_contributors::GetQueryStatusWorkloadInsightsTopContributors::orchestrate(
             &runtime_plugins,
             input,

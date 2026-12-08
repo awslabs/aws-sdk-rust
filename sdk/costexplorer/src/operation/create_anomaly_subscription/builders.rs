@@ -86,6 +86,7 @@ impl CreateAnomalySubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_anomaly_subscription::CreateAnomalySubscription::orchestrate(&runtime_plugins, input).await
     }
 

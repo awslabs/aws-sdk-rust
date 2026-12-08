@@ -86,6 +86,7 @@ impl UpdateThemeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_theme::UpdateTheme::orchestrate(&runtime_plugins, input).await
     }
 

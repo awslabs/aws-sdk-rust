@@ -86,6 +86,7 @@ impl DescribeClusterOperationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_cluster_operation::DescribeClusterOperation::orchestrate(&runtime_plugins, input).await
     }
 

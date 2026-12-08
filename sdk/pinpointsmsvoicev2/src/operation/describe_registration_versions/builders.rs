@@ -86,6 +86,7 @@ impl DescribeRegistrationVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_registration_versions::DescribeRegistrationVersions::orchestrate(&runtime_plugins, input).await
     }
 

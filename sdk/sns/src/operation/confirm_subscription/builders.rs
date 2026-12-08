@@ -86,6 +86,7 @@ impl ConfirmSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::confirm_subscription::ConfirmSubscription::orchestrate(&runtime_plugins, input).await
     }
 

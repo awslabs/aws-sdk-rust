@@ -86,6 +86,7 @@ impl GetExternalModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_external_models::GetExternalModels::orchestrate(&runtime_plugins, input).await
     }
 

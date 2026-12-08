@@ -94,6 +94,7 @@ impl PutTableBucketLoggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_table_bucket_logging::PutTableBucketLogging::orchestrate(&runtime_plugins, input).await
     }
 

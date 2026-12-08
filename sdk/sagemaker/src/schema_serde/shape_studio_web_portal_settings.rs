@@ -96,6 +96,27 @@ static STUDIOWEBPORTALSETTINGS_MEMBER_EXECUTION_ROLE_SESSION_NAME_MODE: ::aws_sm
         "ExecutionRoleSessionNameMode",
         4,
     );
+static STUDIOWEBPORTALSETTINGS_MEMBER_HIDDEN_SPACE_FEATURES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#HiddenSpaceFeaturesList$member",
+        "com.amazonaws.sagemaker",
+        "HiddenSpaceFeaturesList",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static STUDIOWEBPORTALSETTINGS_MEMBER_HIDDEN_SPACE_FEATURES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sagemaker#StudioWebPortalSettings$HiddenSpaceFeatures",
+        "com.amazonaws.sagemaker",
+        "StudioWebPortalSettings",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "HiddenSpaceFeatures",
+    5,
+)
+.with_list_member(&STUDIOWEBPORTALSETTINGS_MEMBER_HIDDEN_SPACE_FEATURES_MEMBER);
 static STUDIOWEBPORTALSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sagemaker#StudioWebPortalSettings",
@@ -109,6 +130,7 @@ static STUDIOWEBPORTALSETTINGS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &STUDIOWEBPORTALSETTINGS_MEMBER_HIDDEN_INSTANCE_TYPES,
         &STUDIOWEBPORTALSETTINGS_MEMBER_HIDDEN_SAGE_MAKER_IMAGE_VERSION_ALIASES,
         &STUDIOWEBPORTALSETTINGS_MEMBER_EXECUTION_ROLE_SESSION_NAME_MODE,
+        &STUDIOWEBPORTALSETTINGS_MEMBER_HIDDEN_SPACE_FEATURES,
     ],
 );
 impl crate::types::StudioWebPortalSettings {
@@ -171,6 +193,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::StudioWebP
         }
         if let Some(ref val) = self.execution_role_session_name_mode {
             ser.write_string(&STUDIOWEBPORTALSETTINGS_MEMBER_EXECUTION_ROLE_SESSION_NAME_MODE, val.as_str())?;
+        }
+        if let Some(ref val) = self.hidden_space_features {
+            ser.write_list(
+                &STUDIOWEBPORTALSETTINGS_MEMBER_HIDDEN_SPACE_FEATURES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -257,6 +290,22 @@ impl crate::types::builders::StudioWebPortalSettingsBuilder {
                     } else {
                         self.execution_role_session_name_mode =
                             Some(crate::types::ExecutionRoleSessionNameMode::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.hidden_space_features = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::SpaceFeature::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

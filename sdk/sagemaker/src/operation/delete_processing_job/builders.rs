@@ -86,6 +86,7 @@ impl DeleteProcessingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_processing_job::DeleteProcessingJob::orchestrate(&runtime_plugins, input).await
     }
 

@@ -106,6 +106,7 @@ impl ListBucketIntelligentTieringConfigurationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_bucket_intelligent_tiering_configurations::ListBucketIntelligentTieringConfigurations::orchestrate(
             &runtime_plugins,
             input,

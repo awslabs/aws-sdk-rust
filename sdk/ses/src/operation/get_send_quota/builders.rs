@@ -87,6 +87,7 @@ impl GetSendQuotaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_send_quota::GetSendQuota::orchestrate(&runtime_plugins, input).await
     }
 

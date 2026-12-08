@@ -86,6 +86,7 @@ impl AbortEnvironmentUpdateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::abort_environment_update::AbortEnvironmentUpdate::orchestrate(&runtime_plugins, input).await
     }
 

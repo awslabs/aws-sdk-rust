@@ -95,6 +95,7 @@ impl AdminUpdateDeviceStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_update_device_status::AdminUpdateDeviceStatus::orchestrate(&runtime_plugins, input).await
     }
 

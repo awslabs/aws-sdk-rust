@@ -12,6 +12,8 @@ pub enum AgentTracesConfig {
     OnlineEvaluation(crate::types::OnlineEvaluationTraceConfig),
     /// <p>Agent traces provided as inline session spans in OpenTelemetry format.</p>
     SessionSpans(::std::vec::Vec<::aws_smithy_types::Document>),
+    /// Contains the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `sessionSpans` member.
+    SessionSpansV2(::std::vec::Vec<::aws_smithy_types::DocumentV2>),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -75,6 +77,18 @@ impl AgentTracesConfig {
     pub fn is_session_spans(&self) -> bool {
         self.as_session_spans().is_ok()
     }
+    /// Tries to extract the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `sessionSpans` member. Returns `Err(&Self)` for every other variant.
+    pub fn as_session_spans_v2(&self) -> ::std::result::Result<&::std::vec::Vec<::aws_smithy_types::DocumentV2>, &Self> {
+        if let Self::SessionSpansV2(value) = self {
+            ::std::result::Result::Ok(value)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is [`SessionSpansV2`](Self::SessionSpansV2).
+    pub fn is_session_spans_v2(&self) -> bool {
+        self.as_session_spans_v2().is_ok()
+    }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {
         matches!(self, Self::Unknown)
@@ -87,6 +101,7 @@ impl ::std::fmt::Debug for AgentTracesConfig {
             AgentTracesConfig::CloudwatchLogs(val) => f.debug_tuple("CloudwatchLogs").field(&val).finish(),
             AgentTracesConfig::OnlineEvaluation(val) => f.debug_tuple("OnlineEvaluation").field(&val).finish(),
             AgentTracesConfig::SessionSpans(_) => f.debug_tuple("*** Sensitive Data Redacted ***").finish(),
+            AgentTracesConfig::SessionSpansV2(_) => f.debug_tuple("*** Sensitive Data Redacted ***").finish(),
             AgentTracesConfig::Unknown => f.debug_tuple("Unknown").finish(),
         }
     }

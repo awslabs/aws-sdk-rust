@@ -86,6 +86,7 @@ impl CreateIntegrationConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_integration_connection::CreateIntegrationConnection::orchestrate(&runtime_plugins, input).await
     }
 

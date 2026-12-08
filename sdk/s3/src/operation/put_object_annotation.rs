@@ -162,7 +162,7 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for PutObje
                                     // From the httpChecksum trait
                                     let http_checksum_required = false;
 
-                                    let is_presigned_req = cfg.load::<crate::presigning::PresigningMarker>().is_some();
+                                    let is_presigned_req = cfg.load::<crate::presigning_marker::PresigningMarker>().is_some();
 
                                     // If the request is presigned we do not set a default.
                                     // If the RequestChecksumCalculation is WhenSupported and the user has not set a checksum value or algo

@@ -100,9 +100,11 @@ impl ListManagedNotificationConfigurationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_managed_notification_configurations::ListManagedNotificationConfigurationsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                managed_notification_configurations: self.managed_notification_configurations
+                managed_notification_configurations:
+                    self.managed_notification_configurations
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("managed_notification_configurations", "managed_notification_configurations was not specified but it is required when building ListManagedNotificationConfigurationsOutput")
                     )?

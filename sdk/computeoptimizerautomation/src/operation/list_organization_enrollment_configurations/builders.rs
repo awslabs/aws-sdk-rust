@@ -91,6 +91,7 @@ impl ListOrganizationEnrollmentConfigurationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_organization_enrollment_configurations::ListOrganizationEnrollmentConfigurations::orchestrate(&runtime_plugins, input)
             .await
     }

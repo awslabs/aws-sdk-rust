@@ -86,6 +86,7 @@ impl ModifyDBProxyTargetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_db_proxy_target_group::ModifyDBProxyTargetGroup::orchestrate(&runtime_plugins, input).await
     }
 

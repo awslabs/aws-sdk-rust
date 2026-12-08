@@ -87,6 +87,7 @@ impl GetEmailTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_email_template::GetEmailTemplate::orchestrate(&runtime_plugins, input).await
     }
 

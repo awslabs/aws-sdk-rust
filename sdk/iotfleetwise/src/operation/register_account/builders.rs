@@ -93,6 +93,7 @@ impl RegisterAccountFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_account::RegisterAccount::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetExadbVmClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_exadb_vm_cluster::GetExadbVmCluster::orchestrate(&runtime_plugins, input).await
     }
 

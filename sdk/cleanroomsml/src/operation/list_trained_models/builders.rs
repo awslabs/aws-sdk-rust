@@ -86,6 +86,7 @@ impl ListTrainedModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_trained_models::ListTrainedModels::orchestrate(&runtime_plugins, input).await
     }
 

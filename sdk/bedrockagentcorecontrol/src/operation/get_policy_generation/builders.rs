@@ -86,6 +86,7 @@ impl GetPolicyGenerationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_policy_generation::GetPolicyGeneration::orchestrate(&runtime_plugins, input).await
     }
 

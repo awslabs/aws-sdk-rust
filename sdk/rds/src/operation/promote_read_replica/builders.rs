@@ -93,6 +93,7 @@ impl PromoteReadReplicaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::promote_read_replica::PromoteReadReplica::orchestrate(&runtime_plugins, input).await
     }
 

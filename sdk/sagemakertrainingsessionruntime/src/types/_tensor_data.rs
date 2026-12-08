@@ -2,7 +2,7 @@
 
 /// <p>A tensor with data, data type, and shape metadata.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct TensorData {
     /// <p>The raw tensor data as JSON. The format is determined by the <code>dtype</code> field: integer arrays for <code>int64</code>, floating-point arrays for <code>float32</code>.</p>
     pub data: ::aws_smithy_types::Document,
@@ -10,6 +10,7 @@ pub struct TensorData {
     pub dtype: ::std::string::String,
     /// <p>The dimensions of the tensor, such as \[batch_size, seq_length\].</p>
     pub shape: ::std::option::Option<::std::vec::Vec<i32>>,
+    data_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl TensorData {
     /// <p>The raw tensor data as JSON. The format is determined by the <code>dtype</code> field: integer arrays for <code>int64</code>, floating-point arrays for <code>float32</code>.</p>
@@ -28,6 +29,31 @@ impl TensorData {
         self.shape.as_deref().unwrap_or_default()
     }
 }
+impl ::std::fmt::Debug for TensorData {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TensorData");
+        formatter.field("data", &self.data);
+        formatter.field("dtype", &self.dtype);
+        formatter.field("shape", &self.shape);
+        formatter.finish()
+    }
+}
+impl TensorData {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `data`, unless `data` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `data` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `data` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `data`.
+    pub fn data_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.data_v2.0.as_ref(), ::std::option::Option::Some(&self.data))
+    }
+}
 impl TensorData {
     /// Creates a new builder-style object to manufacture [`TensorData`](crate::types::TensorData).
     pub fn builder() -> crate::types::builders::TensorDataBuilder {
@@ -36,12 +62,13 @@ impl TensorData {
 }
 
 /// A builder for [`TensorData`](crate::types::TensorData).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct TensorDataBuilder {
     pub(crate) data: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) dtype: ::std::option::Option<::std::string::String>,
     pub(crate) shape: ::std::option::Option<::std::vec::Vec<i32>>,
+    pub(crate) data_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl TensorDataBuilder {
     /// <p>The raw tensor data as JSON. The format is determined by the <code>dtype</code> field: integer arrays for <code>int64</code>, floating-point arrays for <code>float32</code>.</p>
@@ -94,13 +121,36 @@ impl TensorDataBuilder {
     pub fn get_shape(&self) -> &::std::option::Option<::std::vec::Vec<i32>> {
         &self.shape
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `data`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `data` or [`set_data`](Self::set_data).
+    /// When it is set, the built value's `data` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn data_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.data_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `data`.
+    ///
+    /// Clearing it with `None` lets a value set with `data` or [`set_data`](Self::set_data) take effect again.
+    pub fn set_data_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.data_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `data`, if one was set.
+    pub fn get_data_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.data_v2
+    }
     /// Consumes the builder and constructs a [`TensorData`](crate::types::TensorData).
     /// This method will fail if any of the following fields are not set:
     /// - [`data`](crate::types::builders::TensorDataBuilder::data)
     /// - [`dtype`](crate::types::builders::TensorDataBuilder::dtype)
     pub fn build(self) -> ::std::result::Result<crate::types::TensorData, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::types::TensorData {
-            data: self.data.ok_or_else(|| {
+            data: crate::document_v2_slot::public_value(self.data_v2.as_ref(), self.data).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "data",
                     "data was not specified but it is required when building TensorData",
@@ -113,6 +163,16 @@ impl TensorDataBuilder {
                 )
             })?,
             shape: self.shape,
+            data_v2: crate::document_v2_slot::DocumentV2Slot(self.data_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for TensorDataBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TensorDataBuilder");
+        formatter.field("data", &self.data);
+        formatter.field("dtype", &self.dtype);
+        formatter.field("shape", &self.shape);
+        formatter.finish()
     }
 }

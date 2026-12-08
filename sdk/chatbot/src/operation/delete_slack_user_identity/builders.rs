@@ -86,6 +86,7 @@ impl DeleteSlackUserIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_slack_user_identity::DeleteSlackUserIdentity::orchestrate(&runtime_plugins, input).await
     }
 

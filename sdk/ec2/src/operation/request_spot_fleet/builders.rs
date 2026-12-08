@@ -94,6 +94,7 @@ impl RequestSpotFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::request_spot_fleet::RequestSpotFleet::orchestrate(&runtime_plugins, input).await
     }
 

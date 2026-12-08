@@ -86,6 +86,7 @@ impl DeactivateEvaluationFormFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deactivate_evaluation_form::DeactivateEvaluationForm::orchestrate(&runtime_plugins, input).await
     }
 

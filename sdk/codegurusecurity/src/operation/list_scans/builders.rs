@@ -80,6 +80,7 @@ impl ListScansFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_scans::ListScans::orchestrate(&runtime_plugins, input).await
     }
 

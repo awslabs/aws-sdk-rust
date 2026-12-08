@@ -86,6 +86,7 @@ impl DeleteVerifiedAccessGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_verified_access_group::DeleteVerifiedAccessGroup::orchestrate(&runtime_plugins, input).await
     }
 

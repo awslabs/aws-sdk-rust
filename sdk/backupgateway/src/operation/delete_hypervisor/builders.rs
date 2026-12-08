@@ -86,6 +86,7 @@ impl DeleteHypervisorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_hypervisor::DeleteHypervisor::orchestrate(&runtime_plugins, input).await
     }
 

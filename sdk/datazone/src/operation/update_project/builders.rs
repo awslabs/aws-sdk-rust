@@ -86,6 +86,7 @@ impl UpdateProjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_project::UpdateProject::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetVaultAccessPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_vault_access_policy::GetVaultAccessPolicy::orchestrate(&runtime_plugins, input).await
     }
 

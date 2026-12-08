@@ -86,6 +86,7 @@ impl ListExtensionVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_extension_versions::ListExtensionVersions::orchestrate(&runtime_plugins, input).await
     }
 

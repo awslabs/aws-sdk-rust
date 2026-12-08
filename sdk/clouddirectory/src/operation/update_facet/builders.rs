@@ -94,6 +94,7 @@ impl UpdateFacetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_facet::UpdateFacet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -81,6 +81,7 @@ impl EnableCrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_crl::EnableCrl::orchestrate(&runtime_plugins, input).await
     }
 

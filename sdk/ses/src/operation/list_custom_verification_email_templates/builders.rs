@@ -91,6 +91,7 @@ impl ListCustomVerificationEmailTemplatesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_custom_verification_email_templates::ListCustomVerificationEmailTemplates::orchestrate(&runtime_plugins, input).await
     }
 

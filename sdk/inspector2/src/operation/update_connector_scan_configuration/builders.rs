@@ -86,6 +86,7 @@ impl UpdateConnectorScanConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_connector_scan_configuration::UpdateConnectorScanConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

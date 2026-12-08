@@ -86,6 +86,7 @@ impl DeleteTelemetryRuleForOrganizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_telemetry_rule_for_organization::DeleteTelemetryRuleForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

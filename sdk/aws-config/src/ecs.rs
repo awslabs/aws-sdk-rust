@@ -126,20 +126,24 @@ impl EcsCredentialsProvider {
                 })
             })?)
         } else if let Some(auth_token) = env_token {
-            Some(HeaderValue::from_str(&auth_token).map_err(|err| {
-                tracing::warn!(
-                    token_length = auth_token.len(),
-                    ends_with_whitespace = auth_token
-                        .chars()
-                        .last()
-                        .map(|c| c.is_ascii_whitespace())
-                        .unwrap_or(false),
-                    "invalid auth token from env"
-                );
-                CredentialsError::invalid_configuration(EcsConfigurationError::InvalidAuthToken {
-                    err,
-                })
-            })?)
+            // Converted from bytes like the token file: `HeaderValue::from_str` rejects non-ASCII
+            // characters since `http` 1.6.0.
+            Some(
+                HeaderValue::from_bytes(auth_token.as_bytes()).map_err(|err| {
+                    tracing::warn!(
+                        token_length = auth_token.len(),
+                        ends_with_whitespace = auth_token
+                            .chars()
+                            .last()
+                            .map(|c| c.is_ascii_whitespace())
+                            .unwrap_or(false),
+                        "invalid auth token from env"
+                    );
+                    CredentialsError::invalid_configuration(
+                        EcsConfigurationError::InvalidAuthToken { err },
+                    )
+                })?,
+            )
         } else {
             None
         };
@@ -719,7 +723,7 @@ mod test {
     fn creds_request(uri: &str, auth: Option<&str>) -> http::Request<SdkBody> {
         let mut builder = http::Request::builder();
         if let Some(auth) = auth {
-            builder = builder.header(AUTHORIZATION, auth);
+            builder = builder.header(AUTHORIZATION, auth.as_bytes());
         }
         builder.uri(uri).body(SdkBody::empty()).unwrap()
     }
@@ -759,6 +763,25 @@ mod test {
         ]);
         let http_client = StaticReplayClient::new(vec![ReplayEvent::new(
             creds_request("http://169.254.170.2/credentials", Some("Basic password")),
+            ok_creds_response(),
+        )]);
+        let provider = provider(env, Fs::default(), http_client.clone());
+        let creds = provider
+            .provide_credentials()
+            .await
+            .expect("valid credentials");
+        assert_correct(creds);
+        http_client.assert_requests_match(&[]);
+    }
+
+    #[tokio::test]
+    async fn load_valid_creds_non_ascii_auth() {
+        let env = Env::from_slice(&[
+            ("AWS_CONTAINER_CREDENTIALS_RELATIVE_URI", "/credentials"),
+            ("AWS_CONTAINER_AUTHORIZATION_TOKEN", "Basic pässword"),
+        ]);
+        let http_client = StaticReplayClient::new(vec![ReplayEvent::new(
+            creds_request("http://169.254.170.2/credentials", Some("Basic pässword")),
             ok_creds_response(),
         )]);
         let provider = provider(env, Fs::default(), http_client.clone());

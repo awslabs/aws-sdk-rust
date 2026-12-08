@@ -88,6 +88,7 @@ impl ListOpenIDConnectProvidersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_open_id_connect_providers::ListOpenIDConnectProviders::orchestrate(&runtime_plugins, input).await
     }
 

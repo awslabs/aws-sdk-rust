@@ -86,6 +86,7 @@ impl ListBotVersionReplicasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bot_version_replicas::ListBotVersionReplicas::orchestrate(&runtime_plugins, input).await
     }
 

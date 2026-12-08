@@ -86,6 +86,7 @@ impl ListContributorInsightsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_contributor_insights::ListContributorInsights::orchestrate(&runtime_plugins, input).await
     }
 

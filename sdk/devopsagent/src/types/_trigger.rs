@@ -2,7 +2,7 @@
 
 /// <p>A Trigger fires on a schedule and invokes an agent</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct Trigger {
     /// <p>The unique identifier for this Trigger</p>
     pub trigger_id: ::std::string::String,
@@ -20,6 +20,7 @@ pub struct Trigger {
     pub created_at: ::aws_smithy_types::DateTime,
     /// <p>Timestamp when this Trigger was last updated</p>
     pub updated_at: ::aws_smithy_types::DateTime,
+    action_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl Trigger {
     /// <p>The unique identifier for this Trigger</p>
@@ -59,6 +60,36 @@ impl Trigger {
         &self.updated_at
     }
 }
+impl ::std::fmt::Debug for Trigger {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("Trigger");
+        formatter.field("trigger_id", &self.trigger_id);
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("condition", &self.condition);
+        formatter.field("action", &self.action);
+        formatter.field("status", &self.status);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.finish()
+    }
+}
+impl Trigger {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `action`, unless `action` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `action` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `action` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `action`.
+    pub fn action_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.action_v2.0.as_ref(), ::std::option::Option::Some(&self.action))
+    }
+}
 impl Trigger {
     /// Creates a new builder-style object to manufacture [`Trigger`](crate::types::Trigger).
     pub fn builder() -> crate::types::builders::TriggerBuilder {
@@ -67,7 +98,7 @@ impl Trigger {
 }
 
 /// A builder for [`Trigger`](crate::types::Trigger).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct TriggerBuilder {
     pub(crate) trigger_id: ::std::option::Option<::std::string::String>,
@@ -78,6 +109,7 @@ pub struct TriggerBuilder {
     pub(crate) status: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
+    pub(crate) action_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl TriggerBuilder {
     /// <p>The unique identifier for this Trigger</p>
@@ -200,6 +232,29 @@ impl TriggerBuilder {
     pub fn get_updated_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.updated_at
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `action`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `action` or [`set_action`](Self::set_action).
+    /// When it is set, the built value's `action` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn action_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.action_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `action`.
+    ///
+    /// Clearing it with `None` lets a value set with `action` or [`set_action`](Self::set_action) take effect again.
+    pub fn set_action_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.action_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `action`, if one was set.
+    pub fn get_action_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.action_v2
+    }
     /// Consumes the builder and constructs a [`Trigger`](crate::types::Trigger).
     /// This method will fail if any of the following fields are not set:
     /// - [`trigger_id`](crate::types::builders::TriggerBuilder::trigger_id)
@@ -230,7 +285,7 @@ impl TriggerBuilder {
                 )
             })?,
             condition: self.condition,
-            action: self.action.ok_or_else(|| {
+            action: crate::document_v2_slot::public_value(self.action_v2.as_ref(), self.action).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "action",
                     "action was not specified but it is required when building Trigger",
@@ -254,6 +309,21 @@ impl TriggerBuilder {
                     "updated_at was not specified but it is required when building Trigger",
                 )
             })?,
+            action_v2: crate::document_v2_slot::DocumentV2Slot(self.action_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for TriggerBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("TriggerBuilder");
+        formatter.field("trigger_id", &self.trigger_id);
+        formatter.field("agent_space_id", &self.agent_space_id);
+        formatter.field("r#type", &self.r#type);
+        formatter.field("condition", &self.condition);
+        formatter.field("action", &self.action);
+        formatter.field("status", &self.status);
+        formatter.field("created_at", &self.created_at);
+        formatter.field("updated_at", &self.updated_at);
+        formatter.finish()
     }
 }

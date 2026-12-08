@@ -86,6 +86,7 @@ impl StopJobUpgradeAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_job_upgrade_analysis::StopJobUpgradeAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

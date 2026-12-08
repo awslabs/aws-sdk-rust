@@ -88,6 +88,7 @@ impl DeleteEnvironmentConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_environment_connector::DeleteEnvironmentConnector::orchestrate(&runtime_plugins, input).await
     }
 

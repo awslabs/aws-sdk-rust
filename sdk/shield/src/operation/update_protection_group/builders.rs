@@ -86,6 +86,7 @@ impl UpdateProtectionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_protection_group::UpdateProtectionGroup::orchestrate(&runtime_plugins, input).await
     }
 

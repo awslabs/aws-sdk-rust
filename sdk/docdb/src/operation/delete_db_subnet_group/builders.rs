@@ -88,6 +88,7 @@ impl DeleteDBSubnetGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_db_subnet_group::DeleteDBSubnetGroup::orchestrate(&runtime_plugins, input).await
     }
 

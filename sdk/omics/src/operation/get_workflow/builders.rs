@@ -88,6 +88,7 @@ impl GetWorkflowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workflow::GetWorkflow::orchestrate(&runtime_plugins, input).await
     }
 

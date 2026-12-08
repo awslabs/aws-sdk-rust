@@ -86,6 +86,7 @@ impl UpdateIncidentRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_incident_record::UpdateIncidentRecord::orchestrate(&runtime_plugins, input).await
     }
 

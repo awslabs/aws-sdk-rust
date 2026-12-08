@@ -87,6 +87,7 @@ impl CloseInstancePublicPortsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::close_instance_public_ports::CloseInstancePublicPorts::orchestrate(&runtime_plugins, input).await
     }
 

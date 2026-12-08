@@ -86,6 +86,7 @@ impl AssumeFleetRoleForReadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_fleet_role_for_read::AssumeFleetRoleForRead::orchestrate(&runtime_plugins, input).await
     }
 

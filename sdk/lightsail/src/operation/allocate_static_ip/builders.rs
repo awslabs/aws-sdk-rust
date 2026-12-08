@@ -86,6 +86,7 @@ impl AllocateStaticIpFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::allocate_static_ip::AllocateStaticIp::orchestrate(&runtime_plugins, input).await
     }
 

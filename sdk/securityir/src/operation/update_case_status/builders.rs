@@ -106,6 +106,7 @@ impl UpdateCaseStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_case_status::UpdateCaseStatus::orchestrate(&runtime_plugins, input).await
     }
 

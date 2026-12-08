@@ -86,6 +86,7 @@ impl DeleteFHIRDatastoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_fhir_datastore::DeleteFHIRDatastore::orchestrate(&runtime_plugins, input).await
     }
 

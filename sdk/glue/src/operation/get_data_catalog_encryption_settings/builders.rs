@@ -86,6 +86,7 @@ impl GetDataCatalogEncryptionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_catalog_encryption_settings::GetDataCatalogEncryptionSettings::orchestrate(&runtime_plugins, input).await
     }
 

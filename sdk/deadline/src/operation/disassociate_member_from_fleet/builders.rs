@@ -86,6 +86,7 @@ impl DisassociateMemberFromFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_member_from_fleet::DisassociateMemberFromFleet::orchestrate(&runtime_plugins, input).await
     }
 

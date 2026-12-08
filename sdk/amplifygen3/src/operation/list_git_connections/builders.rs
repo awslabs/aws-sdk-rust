@@ -86,6 +86,7 @@ impl ListGitConnectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_git_connections::ListGitConnections::orchestrate(&runtime_plugins, input).await
     }
 

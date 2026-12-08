@@ -87,6 +87,7 @@ impl ListCertificateProvidersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_certificate_providers::ListCertificateProviders::orchestrate(&runtime_plugins, input).await
     }
 

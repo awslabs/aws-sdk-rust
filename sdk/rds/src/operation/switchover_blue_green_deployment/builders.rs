@@ -88,6 +88,7 @@ impl SwitchoverBlueGreenDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::switchover_blue_green_deployment::SwitchoverBlueGreenDeployment::orchestrate(&runtime_plugins, input).await
     }
 

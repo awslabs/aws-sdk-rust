@@ -89,6 +89,7 @@ impl UpdateProtectConfigurationCountryRuleSetFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_protect_configuration_country_rule_set::UpdateProtectConfigurationCountryRuleSet::orchestrate(
             &runtime_plugins,
             input,

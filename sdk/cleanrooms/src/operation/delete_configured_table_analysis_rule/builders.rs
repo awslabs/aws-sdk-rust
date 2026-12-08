@@ -86,6 +86,7 @@ impl DeleteConfiguredTableAnalysisRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_configured_table_analysis_rule::DeleteConfiguredTableAnalysisRule::orchestrate(&runtime_plugins, input).await
     }
 

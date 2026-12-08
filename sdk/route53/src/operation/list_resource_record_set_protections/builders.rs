@@ -87,6 +87,7 @@ impl ListResourceRecordSetProtectionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_resource_record_set_protections::ListResourceRecordSetProtections::orchestrate(&runtime_plugins, input).await
     }
 

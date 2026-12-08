@@ -86,6 +86,7 @@ impl AuthorizeEndpointAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::authorize_endpoint_access::AuthorizeEndpointAccess::orchestrate(&runtime_plugins, input).await
     }
 

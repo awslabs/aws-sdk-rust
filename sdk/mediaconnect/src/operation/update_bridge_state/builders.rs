@@ -86,6 +86,7 @@ impl UpdateBridgeStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_bridge_state::UpdateBridgeState::orchestrate(&runtime_plugins, input).await
     }
 

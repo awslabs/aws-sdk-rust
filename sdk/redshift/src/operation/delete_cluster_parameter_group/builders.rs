@@ -88,6 +88,7 @@ impl DeleteClusterParameterGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cluster_parameter_group::DeleteClusterParameterGroup::orchestrate(&runtime_plugins, input).await
     }
 

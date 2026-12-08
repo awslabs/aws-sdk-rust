@@ -86,6 +86,7 @@ impl DescribeProtectionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_protection_group::DescribeProtectionGroup::orchestrate(&runtime_plugins, input).await
     }
 

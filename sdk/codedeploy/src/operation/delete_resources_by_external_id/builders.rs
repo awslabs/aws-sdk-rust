@@ -88,6 +88,7 @@ impl DeleteResourcesByExternalIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resources_by_external_id::DeleteResourcesByExternalId::orchestrate(&runtime_plugins, input).await
     }
 

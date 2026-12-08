@@ -93,6 +93,7 @@ impl CancelContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_contact::CancelContact::orchestrate(&runtime_plugins, input).await
     }
 

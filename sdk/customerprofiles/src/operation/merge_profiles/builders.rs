@@ -111,6 +111,7 @@ impl MergeProfilesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::merge_profiles::MergeProfiles::orchestrate(&runtime_plugins, input).await
     }
 

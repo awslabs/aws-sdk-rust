@@ -100,6 +100,7 @@ impl GetTemporaryDataLocationCredentialsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_temporary_data_location_credentials::GetTemporaryDataLocationCredentials::orchestrate(&runtime_plugins, input).await
     }
 

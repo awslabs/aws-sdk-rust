@@ -95,6 +95,7 @@ impl DescribePointInTimeRecoveryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_point_in_time_recovery::DescribePointInTimeRecovery::orchestrate(&runtime_plugins, input).await
     }
 

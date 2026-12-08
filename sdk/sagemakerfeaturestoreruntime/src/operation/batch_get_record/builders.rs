@@ -86,6 +86,7 @@ impl BatchGetRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_record::BatchGetRecord::orchestrate(&runtime_plugins, input).await
     }
 

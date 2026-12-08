@@ -86,6 +86,7 @@ impl DisassociateQAppFromUserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_q_app_from_user::DisassociateQAppFromUser::orchestrate(&runtime_plugins, input).await
     }
 

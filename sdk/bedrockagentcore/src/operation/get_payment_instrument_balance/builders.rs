@@ -86,6 +86,7 @@ impl GetPaymentInstrumentBalanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_payment_instrument_balance::GetPaymentInstrumentBalance::orchestrate(&runtime_plugins, input).await
     }
 

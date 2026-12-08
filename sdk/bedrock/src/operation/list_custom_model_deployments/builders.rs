@@ -96,6 +96,7 @@ impl ListCustomModelDeploymentsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_custom_model_deployments::ListCustomModelDeployments::orchestrate(&runtime_plugins, input).await
     }
 

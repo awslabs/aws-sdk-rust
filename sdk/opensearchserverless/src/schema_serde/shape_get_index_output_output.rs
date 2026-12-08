@@ -33,7 +33,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_in
         &self,
         ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer,
     ) -> ::std::result::Result<(), ::aws_smithy_schema::serde::SerdeError> {
-        if let Some(ref val) = self.index_schema {
+        if let Some(val) = self.index_schema_v2() {
+            ser.write_document_v2(&GETINDEXOUTPUT_MEMBER_INDEX_SCHEMA, val)?;
+        } else if let Some(ref val) = self.index_schema {
             ser.write_document(&GETINDEXOUTPUT_MEMBER_INDEX_SCHEMA, val)?;
         }
         Ok(())
@@ -57,7 +59,7 @@ impl crate::operation::get_index::builders::GetIndexOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.index_schema = Some(deser.read_document(member)?);
+                        self.index_schema_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

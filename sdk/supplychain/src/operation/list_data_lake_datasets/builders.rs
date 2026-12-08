@@ -86,6 +86,7 @@ impl ListDataLakeDatasetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_data_lake_datasets::ListDataLakeDatasets::orchestrate(&runtime_plugins, input).await
     }
 

@@ -159,7 +159,7 @@ pub fn ser_create_session_headers(
     if let ::std::option::Option::Some(inner_1) = &input.session_mode {
         let formatted_2 = inner_1.as_str();
         let header_value = formatted_2;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "session_mode",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -170,7 +170,7 @@ pub fn ser_create_session_headers(
     if let ::std::option::Option::Some(inner_3) = &input.server_side_encryption {
         let formatted_4 = inner_3.as_str();
         let header_value = formatted_4;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "server_side_encryption",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -181,7 +181,7 @@ pub fn ser_create_session_headers(
     if let ::std::option::Option::Some(inner_5) = &input.ssekms_key_id {
         let formatted_6 = inner_5.as_str();
         let header_value = formatted_6;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "ssekms_key_id",
                 format!("`{}` cannot be used as a header value: {}", &"*** Sensitive Data Redacted ***", err),
@@ -192,7 +192,7 @@ pub fn ser_create_session_headers(
     if let ::std::option::Option::Some(inner_7) = &input.ssekms_encryption_context {
         let formatted_8 = inner_7.as_str();
         let header_value = formatted_8;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "ssekms_encryption_context",
                 format!("`{}` cannot be used as a header value: {}", &"*** Sensitive Data Redacted ***", err),
@@ -204,7 +204,7 @@ pub fn ser_create_session_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_9);
         let formatted_10 = encoder.encode();
         let header_value = formatted_10;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "bucket_key_enabled",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),

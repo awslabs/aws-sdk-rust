@@ -86,6 +86,7 @@ impl CreatePlatformVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_platform_version::CreatePlatformVersion::orchestrate(&runtime_plugins, input).await
     }
 

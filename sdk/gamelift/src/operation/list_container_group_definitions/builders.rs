@@ -99,6 +99,7 @@ impl ListContainerGroupDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_container_group_definitions::ListContainerGroupDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

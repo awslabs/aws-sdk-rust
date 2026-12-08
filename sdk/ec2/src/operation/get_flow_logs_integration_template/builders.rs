@@ -98,6 +98,7 @@ impl GetFlowLogsIntegrationTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_flow_logs_integration_template::GetFlowLogsIntegrationTemplate::orchestrate(&runtime_plugins, input).await
     }
 

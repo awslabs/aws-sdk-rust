@@ -92,11 +92,14 @@ impl ListCollaborationConfiguredModelAlgorithmAssociationsInputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_collaboration_configured_model_algorithm_associations::ListCollaborationConfiguredModelAlgorithmAssociationsInput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                max_results: self.max_results
+                max_results:
+                    self.max_results
                 ,
-                collaboration_identifier: self.collaboration_identifier
+                collaboration_identifier:
+                    self.collaboration_identifier
                 ,
             }
         )

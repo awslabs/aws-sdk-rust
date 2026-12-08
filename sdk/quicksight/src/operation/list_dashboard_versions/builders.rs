@@ -86,6 +86,7 @@ impl ListDashboardVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_dashboard_versions::ListDashboardVersions::orchestrate(&runtime_plugins, input).await
     }
 

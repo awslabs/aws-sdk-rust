@@ -217,6 +217,7 @@ impl PutBucketAclFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_bucket_acl::PutBucketAcl::orchestrate(&runtime_plugins, input).await
     }
 

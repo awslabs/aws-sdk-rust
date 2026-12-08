@@ -86,6 +86,7 @@ impl ListBillScenariosFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_bill_scenarios::ListBillScenarios::orchestrate(&runtime_plugins, input).await
     }
 

@@ -80,6 +80,7 @@ impl AddTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_tags::AddTags::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateConnectClientAddInFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_connect_client_add_in::UpdateConnectClientAddIn::orchestrate(&runtime_plugins, input).await
     }
 

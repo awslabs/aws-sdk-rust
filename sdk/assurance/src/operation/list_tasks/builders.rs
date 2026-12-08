@@ -80,6 +80,7 @@ impl ListTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_tasks::ListTasks::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl AssociateWirelessDeviceWithMulticastGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::associate_wireless_device_with_multicast_group::AssociateWirelessDeviceWithMulticastGroup::orchestrate(
             &runtime_plugins,
             input,

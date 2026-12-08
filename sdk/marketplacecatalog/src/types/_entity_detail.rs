@@ -2,7 +2,7 @@
 
 /// <p>An object that contains metadata and details about the entity.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct EntityDetail {
     /// <p>The entity type of the entity, in the format of <code>EntityType@Version</code>.</p>
     pub entity_type: ::std::option::Option<::std::string::String>,
@@ -14,6 +14,7 @@ pub struct EntityDetail {
     pub last_modified_date: ::std::option::Option<::std::string::String>,
     /// <p>An object that contains all the details of the entity.</p>
     pub details_document: ::std::option::Option<::aws_smithy_types::Document>,
+    details_document_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl EntityDetail {
     /// <p>The entity type of the entity, in the format of <code>EntityType@Version</code>.</p>
@@ -37,6 +38,33 @@ impl EntityDetail {
         self.details_document.as_ref()
     }
 }
+impl ::std::fmt::Debug for EntityDetail {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("EntityDetail");
+        formatter.field("entity_type", &self.entity_type);
+        formatter.field("entity_arn", &self.entity_arn);
+        formatter.field("entity_identifier", &self.entity_identifier);
+        formatter.field("last_modified_date", &self.last_modified_date);
+        formatter.field("details_document", &self.details_document);
+        formatter.finish()
+    }
+}
+impl EntityDetail {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `details_document`, unless `details_document` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `details_document` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `details_document` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `details_document`.
+    pub fn details_document_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.details_document_v2.0.as_ref(), self.details_document.as_ref())
+    }
+}
 impl EntityDetail {
     /// Creates a new builder-style object to manufacture [`EntityDetail`](crate::types::EntityDetail).
     pub fn builder() -> crate::types::builders::EntityDetailBuilder {
@@ -45,7 +73,7 @@ impl EntityDetail {
 }
 
 /// A builder for [`EntityDetail`](crate::types::EntityDetail).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct EntityDetailBuilder {
     pub(crate) entity_type: ::std::option::Option<::std::string::String>,
@@ -53,6 +81,7 @@ pub struct EntityDetailBuilder {
     pub(crate) entity_identifier: ::std::option::Option<::std::string::String>,
     pub(crate) last_modified_date: ::std::option::Option<::std::string::String>,
     pub(crate) details_document: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) details_document_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl EntityDetailBuilder {
     /// <p>The entity type of the entity, in the format of <code>EntityType@Version</code>.</p>
@@ -125,6 +154,27 @@ impl EntityDetailBuilder {
     pub fn get_details_document(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.details_document
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `details_document`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `details_document` or [`set_details_document`](Self::set_details_document).
+    /// When it is set, the built value's `details_document` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn details_document_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.details_document_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `details_document`.
+    ///
+    /// Clearing it with `None` lets a value set with `details_document` or [`set_details_document`](Self::set_details_document) take effect again.
+    pub fn set_details_document_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.details_document_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `details_document`, if one was set.
+    pub fn get_details_document_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.details_document_v2
+    }
     /// Consumes the builder and constructs a [`EntityDetail`](crate::types::EntityDetail).
     pub fn build(self) -> crate::types::EntityDetail {
         crate::types::EntityDetail {
@@ -132,7 +182,19 @@ impl EntityDetailBuilder {
             entity_arn: self.entity_arn,
             entity_identifier: self.entity_identifier,
             last_modified_date: self.last_modified_date,
-            details_document: self.details_document,
+            details_document: crate::document_v2_slot::public_value(self.details_document_v2.as_ref(), self.details_document),
+            details_document_v2: crate::document_v2_slot::DocumentV2Slot(self.details_document_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for EntityDetailBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("EntityDetailBuilder");
+        formatter.field("entity_type", &self.entity_type);
+        formatter.field("entity_arn", &self.entity_arn);
+        formatter.field("entity_identifier", &self.entity_identifier);
+        formatter.field("last_modified_date", &self.last_modified_date);
+        formatter.field("details_document", &self.details_document);
+        formatter.finish()
     }
 }

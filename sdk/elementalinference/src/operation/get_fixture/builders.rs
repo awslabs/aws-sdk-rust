@@ -86,6 +86,7 @@ impl GetFixtureFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_fixture::GetFixture::orchestrate(&runtime_plugins, input).await
     }
 

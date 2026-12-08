@@ -86,6 +86,7 @@ impl CancelSchemaExtensionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_schema_extension::CancelSchemaExtension::orchestrate(&runtime_plugins, input).await
     }
 

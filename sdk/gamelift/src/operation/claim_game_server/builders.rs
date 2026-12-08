@@ -100,6 +100,7 @@ impl ClaimGameServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::claim_game_server::ClaimGameServer::orchestrate(&runtime_plugins, input).await
     }
 

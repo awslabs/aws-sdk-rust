@@ -86,6 +86,7 @@ impl BatchGetMetricsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_metrics::BatchGetMetrics::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListGatewayClusterAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_gateway_cluster_associations::ListGatewayClusterAssociations::orchestrate(&runtime_plugins, input).await
     }
 

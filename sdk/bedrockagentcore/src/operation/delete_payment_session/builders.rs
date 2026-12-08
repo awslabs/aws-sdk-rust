@@ -86,6 +86,7 @@ impl DeletePaymentSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_payment_session::DeletePaymentSession::orchestrate(&runtime_plugins, input).await
     }
 

@@ -100,6 +100,7 @@ impl FailoverVolumesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::failover_volumes::FailoverVolumes::orchestrate(&runtime_plugins, input).await
     }
 

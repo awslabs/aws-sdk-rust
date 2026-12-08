@@ -89,6 +89,7 @@ impl CreateCustomDetectionRuleAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_custom_detection_rule_association::CreateCustomDetectionRuleAssociation::orchestrate(&runtime_plugins, input).await
     }
 

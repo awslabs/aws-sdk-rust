@@ -88,6 +88,7 @@ impl JoinStorageSessionAsViewerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::join_storage_session_as_viewer::JoinStorageSessionAsViewer::orchestrate(&runtime_plugins, input).await
     }
 

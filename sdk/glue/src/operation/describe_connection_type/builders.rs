@@ -87,6 +87,7 @@ impl DescribeConnectionTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_connection_type::DescribeConnectionType::orchestrate(&runtime_plugins, input).await
     }
 

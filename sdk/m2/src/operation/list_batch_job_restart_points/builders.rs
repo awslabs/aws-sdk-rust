@@ -86,6 +86,7 @@ impl ListBatchJobRestartPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_batch_job_restart_points::ListBatchJobRestartPoints::orchestrate(&runtime_plugins, input).await
     }
 

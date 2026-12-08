@@ -2,12 +2,13 @@
 
 /// <p>An object containing <code>providerConfiguration</code> and <code>providerServiceArn</code>.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct NamespaceProviderProperties {
     /// <p>The Amazon Resource Name (ARN) of the provider service.</p>
     pub provider_service_arn: ::std::string::String,
     /// <p>An object which defines any additional configurations required by the provider service.</p>
     pub provider_configuration: ::std::option::Option<::aws_smithy_types::Document>,
+    provider_configuration_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl NamespaceProviderProperties {
     /// <p>The Amazon Resource Name (ARN) of the provider service.</p>
@@ -20,6 +21,30 @@ impl NamespaceProviderProperties {
         self.provider_configuration.as_ref()
     }
 }
+impl ::std::fmt::Debug for NamespaceProviderProperties {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("NamespaceProviderProperties");
+        formatter.field("provider_service_arn", &self.provider_service_arn);
+        formatter.field("provider_configuration", &self.provider_configuration);
+        formatter.finish()
+    }
+}
+impl NamespaceProviderProperties {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_configuration`, unless `provider_configuration` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `provider_configuration` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `provider_configuration` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `provider_configuration`.
+    pub fn provider_configuration_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.provider_configuration_v2.0.as_ref(), self.provider_configuration.as_ref())
+    }
+}
 impl NamespaceProviderProperties {
     /// Creates a new builder-style object to manufacture [`NamespaceProviderProperties`](crate::types::NamespaceProviderProperties).
     pub fn builder() -> crate::types::builders::NamespaceProviderPropertiesBuilder {
@@ -28,11 +53,12 @@ impl NamespaceProviderProperties {
 }
 
 /// A builder for [`NamespaceProviderProperties`](crate::types::NamespaceProviderProperties).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct NamespaceProviderPropertiesBuilder {
     pub(crate) provider_service_arn: ::std::option::Option<::std::string::String>,
     pub(crate) provider_configuration: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) provider_configuration_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl NamespaceProviderPropertiesBuilder {
     /// <p>The Amazon Resource Name (ARN) of the provider service.</p>
@@ -64,6 +90,27 @@ impl NamespaceProviderPropertiesBuilder {
     pub fn get_provider_configuration(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.provider_configuration
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_configuration`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `provider_configuration` or [`set_provider_configuration`](Self::set_provider_configuration).
+    /// When it is set, the built value's `provider_configuration` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn provider_configuration_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.provider_configuration_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_configuration`.
+    ///
+    /// Clearing it with `None` lets a value set with `provider_configuration` or [`set_provider_configuration`](Self::set_provider_configuration) take effect again.
+    pub fn set_provider_configuration_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.provider_configuration_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_configuration`, if one was set.
+    pub fn get_provider_configuration_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.provider_configuration_v2
+    }
     /// Consumes the builder and constructs a [`NamespaceProviderProperties`](crate::types::NamespaceProviderProperties).
     /// This method will fail if any of the following fields are not set:
     /// - [`provider_service_arn`](crate::types::builders::NamespaceProviderPropertiesBuilder::provider_service_arn)
@@ -75,7 +122,16 @@ impl NamespaceProviderPropertiesBuilder {
                     "provider_service_arn was not specified but it is required when building NamespaceProviderProperties",
                 )
             })?,
-            provider_configuration: self.provider_configuration,
+            provider_configuration: crate::document_v2_slot::public_value(self.provider_configuration_v2.as_ref(), self.provider_configuration),
+            provider_configuration_v2: crate::document_v2_slot::DocumentV2Slot(self.provider_configuration_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for NamespaceProviderPropertiesBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("NamespaceProviderPropertiesBuilder");
+        formatter.field("provider_service_arn", &self.provider_service_arn);
+        formatter.field("provider_configuration", &self.provider_configuration);
+        formatter.finish()
     }
 }

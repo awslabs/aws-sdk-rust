@@ -80,6 +80,7 @@ impl GetSpaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_space::GetSpace::orchestrate(&runtime_plugins, input).await
     }
 

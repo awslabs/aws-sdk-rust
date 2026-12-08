@@ -86,6 +86,7 @@ impl BatchAssociateScramSecretFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_associate_scram_secret::BatchAssociateScramSecret::orchestrate(&runtime_plugins, input).await
     }
 

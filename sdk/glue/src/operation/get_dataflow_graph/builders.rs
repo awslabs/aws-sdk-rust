@@ -86,6 +86,7 @@ impl GetDataflowGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_dataflow_graph::GetDataflowGraph::orchestrate(&runtime_plugins, input).await
     }
 

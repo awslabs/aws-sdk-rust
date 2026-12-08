@@ -86,6 +86,7 @@ impl ListManagedApiEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_managed_api_events::ListManagedApiEvents::orchestrate(&runtime_plugins, input).await
     }
 

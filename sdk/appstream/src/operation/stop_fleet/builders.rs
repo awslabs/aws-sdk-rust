@@ -80,6 +80,7 @@ impl StopFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_fleet::StopFleet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateOmniDashboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_omni_dashboard::CreateOmniDashboard::orchestrate(&runtime_plugins, input).await
     }
 

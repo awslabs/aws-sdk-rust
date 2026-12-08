@@ -97,6 +97,7 @@ impl GetIdentityDkimAttributesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_identity_dkim_attributes::GetIdentityDkimAttributes::orchestrate(&runtime_plugins, input).await
     }
 

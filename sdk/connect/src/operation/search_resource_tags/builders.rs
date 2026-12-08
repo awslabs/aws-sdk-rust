@@ -86,6 +86,7 @@ impl SearchResourceTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_resource_tags::SearchResourceTags::orchestrate(&runtime_plugins, input).await
     }
 

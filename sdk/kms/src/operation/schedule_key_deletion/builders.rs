@@ -102,6 +102,7 @@ impl ScheduleKeyDeletionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::schedule_key_deletion::ScheduleKeyDeletion::orchestrate(&runtime_plugins, input).await
     }
 

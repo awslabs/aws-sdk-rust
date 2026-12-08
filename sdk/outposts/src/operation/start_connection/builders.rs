@@ -90,6 +90,7 @@ impl StartConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_connection::StartConnection::orchestrate(&runtime_plugins, input).await
     }
 

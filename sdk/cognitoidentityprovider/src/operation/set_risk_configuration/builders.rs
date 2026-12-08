@@ -98,6 +98,7 @@ impl SetRiskConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_risk_configuration::SetRiskConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RetryBuildFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retry_build::RetryBuild::orchestrate(&runtime_plugins, input).await
     }
 

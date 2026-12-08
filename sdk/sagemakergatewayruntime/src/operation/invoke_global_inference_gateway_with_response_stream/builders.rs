@@ -101,6 +101,7 @@ impl InvokeGlobalInferenceGatewayWithResponseStreamFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::invoke_global_inference_gateway_with_response_stream::InvokeGlobalInferenceGatewayWithResponseStream::orchestrate(
             &runtime_plugins,
             input,

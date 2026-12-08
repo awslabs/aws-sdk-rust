@@ -86,6 +86,7 @@ impl GetConfigurationPolicyAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_configuration_policy_association::GetConfigurationPolicyAssociation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetVerifiedAccessEndpointTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_verified_access_endpoint_targets::GetVerifiedAccessEndpointTargets::orchestrate(&runtime_plugins, input).await
     }
 

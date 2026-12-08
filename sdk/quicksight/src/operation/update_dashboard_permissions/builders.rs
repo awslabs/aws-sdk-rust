@@ -86,6 +86,7 @@ impl UpdateDashboardPermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_dashboard_permissions::UpdateDashboardPermissions::orchestrate(&runtime_plugins, input).await
     }
 

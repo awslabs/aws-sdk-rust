@@ -90,6 +90,7 @@ impl ListRateBasedRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_rate_based_rules::ListRateBasedRules::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl BatchGetBlueprintsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_blueprints::BatchGetBlueprints::orchestrate(&runtime_plugins, input).await
     }
 

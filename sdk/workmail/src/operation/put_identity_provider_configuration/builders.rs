@@ -86,6 +86,7 @@ impl PutIdentityProviderConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_identity_provider_configuration::PutIdentityProviderConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

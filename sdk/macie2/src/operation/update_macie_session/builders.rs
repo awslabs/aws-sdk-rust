@@ -86,6 +86,7 @@ impl UpdateMacieSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_macie_session::UpdateMacieSession::orchestrate(&runtime_plugins, input).await
     }
 

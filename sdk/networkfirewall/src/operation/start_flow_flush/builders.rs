@@ -88,6 +88,7 @@ impl StartFlowFlushFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_flow_flush::StartFlowFlush::orchestrate(&runtime_plugins, input).await
     }
 

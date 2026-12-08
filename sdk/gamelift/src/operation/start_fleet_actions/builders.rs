@@ -97,6 +97,7 @@ impl StartFleetActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_fleet_actions::StartFleetActions::orchestrate(&runtime_plugins, input).await
     }
 

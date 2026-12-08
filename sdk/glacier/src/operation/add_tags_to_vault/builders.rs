@@ -86,6 +86,7 @@ impl AddTagsToVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_tags_to_vault::AddTagsToVault::orchestrate(&runtime_plugins, input).await
     }
 

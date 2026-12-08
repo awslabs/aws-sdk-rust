@@ -86,6 +86,7 @@ impl DeleteApplianceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_appliance::DeleteAppliance::orchestrate(&runtime_plugins, input).await
     }
 

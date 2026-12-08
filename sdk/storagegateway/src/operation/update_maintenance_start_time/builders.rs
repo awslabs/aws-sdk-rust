@@ -89,6 +89,7 @@ impl UpdateMaintenanceStartTimeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_maintenance_start_time::UpdateMaintenanceStartTime::orchestrate(&runtime_plugins, input).await
     }
 

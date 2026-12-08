@@ -88,6 +88,7 @@ impl UpdateSharedVpcConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_shared_vpc_configuration::UpdateSharedVpcConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

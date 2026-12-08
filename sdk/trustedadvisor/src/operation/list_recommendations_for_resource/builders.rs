@@ -86,6 +86,7 @@ impl ListRecommendationsForResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recommendations_for_resource::ListRecommendationsForResource::orchestrate(&runtime_plugins, input).await
     }
 

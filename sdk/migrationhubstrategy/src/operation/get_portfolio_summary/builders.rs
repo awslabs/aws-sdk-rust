@@ -86,6 +86,7 @@ impl GetPortfolioSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_portfolio_summary::GetPortfolioSummary::orchestrate(&runtime_plugins, input).await
     }
 

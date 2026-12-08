@@ -95,6 +95,7 @@ impl GetCSVHeaderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_csv_header::GetCSVHeader::orchestrate(&runtime_plugins, input).await
     }
 

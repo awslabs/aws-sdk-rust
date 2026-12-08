@@ -119,6 +119,7 @@ impl BatchImportFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_import_findings::BatchImportFindings::orchestrate(&runtime_plugins, input).await
     }
 

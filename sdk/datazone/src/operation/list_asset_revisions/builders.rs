@@ -97,6 +97,7 @@ impl ListAssetRevisionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_asset_revisions::ListAssetRevisions::orchestrate(&runtime_plugins, input).await
     }
 

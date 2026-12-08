@@ -86,6 +86,7 @@ impl GetModelManifestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_model_manifest::GetModelManifest::orchestrate(&runtime_plugins, input).await
     }
 

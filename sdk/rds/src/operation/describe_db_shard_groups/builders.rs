@@ -86,6 +86,7 @@ impl DescribeDBShardGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_db_shard_groups::DescribeDBShardGroups::orchestrate(&runtime_plugins, input).await
     }
 

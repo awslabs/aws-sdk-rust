@@ -86,6 +86,7 @@ impl DeleteCustomVocabularyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_custom_vocabulary::DeleteCustomVocabulary::orchestrate(&runtime_plugins, input).await
     }
 

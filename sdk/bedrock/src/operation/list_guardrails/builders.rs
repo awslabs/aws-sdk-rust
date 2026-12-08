@@ -87,6 +87,7 @@ impl ListGuardrailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_guardrails::ListGuardrails::orchestrate(&runtime_plugins, input).await
     }
 

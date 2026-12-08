@@ -14,39 +14,3 @@ where
         .map_err(|error| ::aws_smithy_runtime_api::client::interceptors::context::Error::erase(error))
         .map_err(::std::convert::Into::into)
 }
-
-pub(crate) mod shape_get_media;
-
-pub fn parse_http_error_metadata(
-    _response_status: u16,
-    response_headers: &::aws_smithy_runtime_api::http::Headers,
-    response_body: &[u8],
-) -> ::std::result::Result<::aws_smithy_types::error::metadata::Builder, ::aws_smithy_json::deserialize::error::DeserializeError> {
-    crate::json_errors::parse_error_metadata(response_body, response_headers)
-}
-
-pub(crate) fn or_empty_doc(data: &[u8]) -> &[u8] {
-    if data.is_empty() {
-        b"{}"
-    } else {
-        data
-    }
-}
-
-pub(crate) mod shape_client_limit_exceeded_exception;
-
-pub(crate) mod shape_connection_limit_exceeded_exception;
-
-pub(crate) mod shape_get_media_input;
-
-pub(crate) mod shape_get_media_output;
-
-pub(crate) mod shape_invalid_argument_exception;
-
-pub(crate) mod shape_invalid_endpoint_exception;
-
-pub(crate) mod shape_not_authorized_exception;
-
-pub(crate) mod shape_resource_not_found_exception;
-
-pub(crate) mod shape_start_selector;

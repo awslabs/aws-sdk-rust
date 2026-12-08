@@ -86,6 +86,7 @@ impl CreateOntologyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_ontology::CreateOntology::orchestrate(&runtime_plugins, input).await
     }
 

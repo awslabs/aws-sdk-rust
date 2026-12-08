@@ -86,6 +86,7 @@ impl DeactivateCampaignAssetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deactivate_campaign_asset::DeactivateCampaignAsset::orchestrate(&runtime_plugins, input).await
     }
 

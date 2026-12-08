@@ -86,6 +86,7 @@ impl StartAuthorizationFlowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_authorization_flow::StartAuthorizationFlow::orchestrate(&runtime_plugins, input).await
     }
 

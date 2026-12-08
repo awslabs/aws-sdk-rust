@@ -88,6 +88,7 @@ impl DeleteBatchPredictionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_batch_prediction::DeleteBatchPrediction::orchestrate(&runtime_plugins, input).await
     }
 

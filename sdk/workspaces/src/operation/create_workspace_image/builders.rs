@@ -86,6 +86,7 @@ impl CreateWorkspaceImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_workspace_image::CreateWorkspaceImage::orchestrate(&runtime_plugins, input).await
     }
 

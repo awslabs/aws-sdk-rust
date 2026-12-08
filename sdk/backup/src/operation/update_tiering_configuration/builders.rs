@@ -95,6 +95,7 @@ impl UpdateTieringConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_tiering_configuration::UpdateTieringConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

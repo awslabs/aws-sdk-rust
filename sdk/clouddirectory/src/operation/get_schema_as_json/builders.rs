@@ -86,6 +86,7 @@ impl GetSchemaAsJsonFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_schema_as_json::GetSchemaAsJson::orchestrate(&runtime_plugins, input).await
     }
 

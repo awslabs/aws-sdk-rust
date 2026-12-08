@@ -86,6 +86,7 @@ impl ImportSignalCatalogFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_signal_catalog::ImportSignalCatalog::orchestrate(&runtime_plugins, input).await
     }
 

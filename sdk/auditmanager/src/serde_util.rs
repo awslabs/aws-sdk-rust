@@ -58,25 +58,3 @@ pub(crate) fn service_quota_exceeded_exception_correct_errors(
     }
     builder
 }
-
-pub(crate) fn role_correct_errors(mut builder: crate::types::builders::RoleBuilder) -> crate::types::builders::RoleBuilder {
-    if builder.role_type.is_none() {
-        builder.role_type = "no value was set".parse::<crate::types::RoleType>().ok()
-    }
-    if builder.role_arn.is_none() {
-        builder.role_arn = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn validation_exception_field_correct_errors(
-    mut builder: crate::types::builders::ValidationExceptionFieldBuilder,
-) -> crate::types::builders::ValidationExceptionFieldBuilder {
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
-    }
-    builder
-}

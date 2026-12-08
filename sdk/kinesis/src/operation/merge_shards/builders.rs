@@ -95,6 +95,7 @@ impl MergeShardsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::merge_shards::MergeShards::orchestrate(&runtime_plugins, input).await
     }
 

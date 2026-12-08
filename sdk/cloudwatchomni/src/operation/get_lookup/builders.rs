@@ -80,6 +80,7 @@ impl GetLookupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_lookup::GetLookup::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateDetectorVersionMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_detector_version_metadata::UpdateDetectorVersionMetadata::orchestrate(&runtime_plugins, input).await
     }
 

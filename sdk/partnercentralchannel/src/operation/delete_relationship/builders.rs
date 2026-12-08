@@ -86,6 +86,7 @@ impl DeleteRelationshipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_relationship::DeleteRelationship::orchestrate(&runtime_plugins, input).await
     }
 

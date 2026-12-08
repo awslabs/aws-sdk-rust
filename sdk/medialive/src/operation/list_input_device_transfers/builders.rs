@@ -86,6 +86,7 @@ impl ListInputDeviceTransfersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_input_device_transfers::ListInputDeviceTransfers::orchestrate(&runtime_plugins, input).await
     }
 

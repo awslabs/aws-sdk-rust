@@ -13,6 +13,8 @@ pub enum ReportData {
     /// <p>Use test values only, such as example.com and the IP address ranges reserved for documentation (192.0.2.0/24, 198.51.100.0/24 and 203.0.113.0/24). Don't add this tag to a real abuse report.</p>
     /// <p>Tag keys that begin with <code>aws:</code> are reserved.</p>
     Xarf(::aws_smithy_types::Document),
+    /// Contains the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `xarf` member.
+    XarfV2(::aws_smithy_types::DocumentV2),
     /// The `Unknown` variant represents cases where new union variant was received. Consider upgrading the SDK to the latest available version.
     /// An unknown enum variant
     ///
@@ -37,6 +39,18 @@ impl ReportData {
     /// Returns true if this is a [`Xarf`](crate::types::ReportData::Xarf).
     pub fn is_xarf(&self) -> bool {
         self.as_xarf().is_ok()
+    }
+    /// Tries to extract the [`DocumentV2`](::aws_smithy_types::DocumentV2) representation of the modeled `xarf` member. Returns `Err(&Self)` for every other variant.
+    pub fn as_xarf_v2(&self) -> ::std::result::Result<&::aws_smithy_types::DocumentV2, &Self> {
+        if let Self::XarfV2(value) = self {
+            ::std::result::Result::Ok(value)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is [`XarfV2`](Self::XarfV2).
+    pub fn is_xarf_v2(&self) -> bool {
+        self.as_xarf_v2().is_ok()
     }
     /// Returns true if the enum instance is the `Unknown` variant.
     pub fn is_unknown(&self) -> bool {

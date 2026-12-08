@@ -80,6 +80,7 @@ impl ListHITsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_hits::ListHITs::orchestrate(&runtime_plugins, input).await
     }
 

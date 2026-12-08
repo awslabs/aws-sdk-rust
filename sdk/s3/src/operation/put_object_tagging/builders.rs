@@ -113,6 +113,7 @@ impl PutObjectTaggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_object_tagging::PutObjectTagging::orchestrate(&runtime_plugins, input).await
     }
 

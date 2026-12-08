@@ -81,7 +81,8 @@ impl BatchUpdateRecommendationResourceExclusionOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::batch_update_recommendation_resource_exclusion::BatchUpdateRecommendationResourceExclusionOutput {
-                batch_update_recommendation_resource_exclusion_errors: self.batch_update_recommendation_resource_exclusion_errors
+                batch_update_recommendation_resource_exclusion_errors:
+                    self.batch_update_recommendation_resource_exclusion_errors
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("batch_update_recommendation_resource_exclusion_errors", "batch_update_recommendation_resource_exclusion_errors was not specified but it is required when building BatchUpdateRecommendationResourceExclusionOutput")
                     )?

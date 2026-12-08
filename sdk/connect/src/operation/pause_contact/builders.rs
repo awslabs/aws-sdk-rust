@@ -86,6 +86,7 @@ impl PauseContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::pause_contact::PauseContact::orchestrate(&runtime_plugins, input).await
     }
 

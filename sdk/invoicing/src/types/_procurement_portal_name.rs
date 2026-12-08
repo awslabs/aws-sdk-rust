@@ -13,6 +13,7 @@
 /// # let procurementportalname = unimplemented!();
 /// match procurementportalname {
 ///     ProcurementPortalName::Coupa => { /* ... */ },
+///     ProcurementPortalName::Custom => { /* ... */ },
 ///     ProcurementPortalName::SapBusinessNetwork => { /* ... */ },
 ///     ProcurementPortalName::Zip => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -46,6 +47,8 @@ pub enum ProcurementPortalName {
     #[allow(missing_docs)] // documentation missing in model
     Coupa,
     #[allow(missing_docs)] // documentation missing in model
+    Custom,
+    #[allow(missing_docs)] // documentation missing in model
     SapBusinessNetwork,
     #[allow(missing_docs)] // documentation missing in model
     Zip,
@@ -57,6 +60,7 @@ impl ::std::convert::From<&str> for ProcurementPortalName {
     fn from(s: &str) -> Self {
         match s {
             "COUPA" => ProcurementPortalName::Coupa,
+            "CUSTOM" => ProcurementPortalName::Custom,
             "SAP_BUSINESS_NETWORK" => ProcurementPortalName::SapBusinessNetwork,
             "ZIP" => ProcurementPortalName::Zip,
             other => ProcurementPortalName::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -75,6 +79,7 @@ impl ProcurementPortalName {
     pub fn as_str(&self) -> &str {
         match self {
             ProcurementPortalName::Coupa => "COUPA",
+            ProcurementPortalName::Custom => "CUSTOM",
             ProcurementPortalName::SapBusinessNetwork => "SAP_BUSINESS_NETWORK",
             ProcurementPortalName::Zip => "ZIP",
             ProcurementPortalName::Unknown(value) => value.as_str(),
@@ -82,7 +87,7 @@ impl ProcurementPortalName {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["COUPA", "SAP_BUSINESS_NETWORK", "ZIP"]
+        &["COUPA", "CUSTOM", "SAP_BUSINESS_NETWORK", "ZIP"]
     }
 }
 impl ::std::convert::AsRef<str> for ProcurementPortalName {
@@ -106,6 +111,7 @@ impl ::std::fmt::Display for ProcurementPortalName {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
             ProcurementPortalName::Coupa => write!(f, "COUPA"),
+            ProcurementPortalName::Custom => write!(f, "CUSTOM"),
             ProcurementPortalName::SapBusinessNetwork => write!(f, "SAP_BUSINESS_NETWORK"),
             ProcurementPortalName::Zip => write!(f, "ZIP"),
             ProcurementPortalName::Unknown(value) => write!(f, "{value}"),

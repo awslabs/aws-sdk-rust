@@ -86,6 +86,7 @@ impl DeleteAggregationAuthorizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_aggregation_authorization::DeleteAggregationAuthorization::orchestrate(&runtime_plugins, input).await
     }
 

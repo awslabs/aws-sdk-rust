@@ -88,6 +88,7 @@ impl ListEmailIdentityCertificatesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_email_identity_certificates::ListEmailIdentityCertificates::orchestrate(&runtime_plugins, input).await
     }
 

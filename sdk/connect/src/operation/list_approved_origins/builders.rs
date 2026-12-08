@@ -87,6 +87,7 @@ impl ListApprovedOriginsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_approved_origins::ListApprovedOrigins::orchestrate(&runtime_plugins, input).await
     }
 

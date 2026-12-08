@@ -86,6 +86,7 @@ impl DeleteContextStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_context_store::DeleteContextStore::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl RegisterGameServerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_game_server::RegisterGameServer::orchestrate(&runtime_plugins, input).await
     }
 

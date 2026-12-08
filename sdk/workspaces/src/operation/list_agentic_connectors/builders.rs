@@ -86,6 +86,7 @@ impl ListAgenticConnectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agentic_connectors::ListAgenticConnectors::orchestrate(&runtime_plugins, input).await
     }
 

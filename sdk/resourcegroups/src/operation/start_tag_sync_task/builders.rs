@@ -97,6 +97,7 @@ impl StartTagSyncTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_tag_sync_task::StartTagSyncTask::orchestrate(&runtime_plugins, input).await
     }
 

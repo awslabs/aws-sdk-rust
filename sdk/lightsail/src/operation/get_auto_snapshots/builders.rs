@@ -86,6 +86,7 @@ impl GetAutoSnapshotsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_auto_snapshots::GetAutoSnapshots::orchestrate(&runtime_plugins, input).await
     }
 

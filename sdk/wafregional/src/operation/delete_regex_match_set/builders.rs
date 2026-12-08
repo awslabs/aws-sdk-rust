@@ -100,6 +100,7 @@ impl DeleteRegexMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_regex_match_set::DeleteRegexMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

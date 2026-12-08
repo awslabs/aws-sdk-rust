@@ -86,6 +86,7 @@ impl ListAccountAssignmentsForPrincipalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_account_assignments_for_principal::ListAccountAssignmentsForPrincipal::orchestrate(&runtime_plugins, input).await
     }
 

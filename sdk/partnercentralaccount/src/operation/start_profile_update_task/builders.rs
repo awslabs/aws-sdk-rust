@@ -86,6 +86,7 @@ impl StartProfileUpdateTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_profile_update_task::StartProfileUpdateTask::orchestrate(&runtime_plugins, input).await
     }
 

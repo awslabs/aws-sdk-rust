@@ -86,6 +86,7 @@ impl ListMonitoringAlertHistoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_monitoring_alert_history::ListMonitoringAlertHistory::orchestrate(&runtime_plugins, input).await
     }
 

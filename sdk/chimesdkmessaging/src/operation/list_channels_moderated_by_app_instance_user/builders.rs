@@ -91,6 +91,7 @@ impl ListChannelsModeratedByAppInstanceUserFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_channels_moderated_by_app_instance_user::ListChannelsModeratedByAppInstanceUser::orchestrate(&runtime_plugins, input)
             .await
     }

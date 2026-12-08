@@ -86,6 +86,7 @@ impl DeletePolicyAssignmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_policy_assignment::DeletePolicyAssignment::orchestrate(&runtime_plugins, input).await
     }
 

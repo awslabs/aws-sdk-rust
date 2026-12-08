@@ -86,6 +86,7 @@ impl UpdateScraperLoggingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_scraper_logging_configuration::UpdateScraperLoggingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

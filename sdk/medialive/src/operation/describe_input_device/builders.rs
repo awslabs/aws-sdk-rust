@@ -86,6 +86,7 @@ impl DescribeInputDeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_input_device::DescribeInputDevice::orchestrate(&runtime_plugins, input).await
     }
 

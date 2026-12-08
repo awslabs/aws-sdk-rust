@@ -86,6 +86,7 @@ impl ListGatewayTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_gateway_targets::ListGatewayTargets::orchestrate(&runtime_plugins, input).await
     }
 

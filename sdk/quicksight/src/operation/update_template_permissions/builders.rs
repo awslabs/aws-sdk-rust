@@ -86,6 +86,7 @@ impl UpdateTemplatePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_template_permissions::UpdateTemplatePermissions::orchestrate(&runtime_plugins, input).await
     }
 

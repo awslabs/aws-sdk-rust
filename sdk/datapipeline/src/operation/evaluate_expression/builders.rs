@@ -93,6 +93,7 @@ impl EvaluateExpressionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::evaluate_expression::EvaluateExpression::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RevokeAcmeExternalAccountBindingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_acme_external_account_binding::RevokeAcmeExternalAccountBinding::orchestrate(&runtime_plugins, input).await
     }
 

@@ -99,6 +99,7 @@ impl SearchPlaceIndexForPositionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_place_index_for_position::SearchPlaceIndexForPosition::orchestrate(&runtime_plugins, input).await
     }
 

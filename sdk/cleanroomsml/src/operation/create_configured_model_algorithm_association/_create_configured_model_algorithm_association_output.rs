@@ -70,7 +70,8 @@ impl CreateConfiguredModelAlgorithmAssociationOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::create_configured_model_algorithm_association::CreateConfiguredModelAlgorithmAssociationOutput {
-                configured_model_algorithm_association_arn: self.configured_model_algorithm_association_arn
+                configured_model_algorithm_association_arn:
+                    self.configured_model_algorithm_association_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_model_algorithm_association_arn", "configured_model_algorithm_association_arn was not specified but it is required when building CreateConfiguredModelAlgorithmAssociationOutput")
                     )?

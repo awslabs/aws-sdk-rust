@@ -113,6 +113,7 @@ impl ReplicateKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::replicate_key::ReplicateKey::orchestrate(&runtime_plugins, input).await
     }
 

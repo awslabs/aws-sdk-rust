@@ -87,6 +87,7 @@ impl DeleteAccountAuditConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_account_audit_configuration::DeleteAccountAuditConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

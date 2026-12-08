@@ -86,6 +86,7 @@ impl GetCollaborationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_collaboration::GetCollaboration::orchestrate(&runtime_plugins, input).await
     }
 

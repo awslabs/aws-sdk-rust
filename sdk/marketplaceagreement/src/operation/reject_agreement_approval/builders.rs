@@ -86,6 +86,7 @@ impl RejectAgreementApprovalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_agreement_approval::RejectAgreementApproval::orchestrate(&runtime_plugins, input).await
     }
 

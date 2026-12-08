@@ -86,6 +86,7 @@ impl DescribePermissionSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_permission_set::DescribePermissionSet::orchestrate(&runtime_plugins, input).await
     }
 

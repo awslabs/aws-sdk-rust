@@ -86,6 +86,7 @@ impl RestoreTableFromSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_table_from_snapshot::RestoreTableFromSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

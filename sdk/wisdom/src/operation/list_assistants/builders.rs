@@ -86,6 +86,7 @@ impl ListAssistantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_assistants::ListAssistants::orchestrate(&runtime_plugins, input).await
     }
 

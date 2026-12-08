@@ -105,6 +105,7 @@ impl UpdateRuleGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rule_group::UpdateRuleGroup::orchestrate(&runtime_plugins, input).await
     }
 

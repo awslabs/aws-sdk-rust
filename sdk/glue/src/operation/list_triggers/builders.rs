@@ -87,6 +87,7 @@ impl ListTriggersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_triggers::ListTriggers::orchestrate(&runtime_plugins, input).await
     }
 

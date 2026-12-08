@@ -87,6 +87,7 @@ impl StartBotAnalyzerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_bot_analyzer::StartBotAnalyzer::orchestrate(&runtime_plugins, input).await
     }
 

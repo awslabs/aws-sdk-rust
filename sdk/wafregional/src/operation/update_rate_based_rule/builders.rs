@@ -111,6 +111,7 @@ impl UpdateRateBasedRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rate_based_rule::UpdateRateBasedRule::orchestrate(&runtime_plugins, input).await
     }
 

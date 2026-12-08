@@ -86,6 +86,7 @@ impl ListCoreDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_core_definitions::ListCoreDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

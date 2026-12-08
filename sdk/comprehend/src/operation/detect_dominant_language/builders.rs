@@ -86,6 +86,7 @@ impl DetectDominantLanguageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_dominant_language::DetectDominantLanguage::orchestrate(&runtime_plugins, input).await
     }
 

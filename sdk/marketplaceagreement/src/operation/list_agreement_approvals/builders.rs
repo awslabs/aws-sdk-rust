@@ -86,6 +86,7 @@ impl ListAgreementApprovalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agreement_approvals::ListAgreementApprovals::orchestrate(&runtime_plugins, input).await
     }
 

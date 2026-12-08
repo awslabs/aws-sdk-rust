@@ -89,6 +89,7 @@ impl GetCollaborationPrivacyBudgetTemplateFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_collaboration_privacy_budget_template::GetCollaborationPrivacyBudgetTemplate::orchestrate(&runtime_plugins, input).await
     }
 

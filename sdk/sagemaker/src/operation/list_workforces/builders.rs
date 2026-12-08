@@ -86,6 +86,7 @@ impl ListWorkforcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workforces::ListWorkforces::orchestrate(&runtime_plugins, input).await
     }
 

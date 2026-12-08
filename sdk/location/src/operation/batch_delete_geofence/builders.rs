@@ -88,6 +88,7 @@ impl BatchDeleteGeofenceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_geofence::BatchDeleteGeofence::orchestrate(&runtime_plugins, input).await
     }
 

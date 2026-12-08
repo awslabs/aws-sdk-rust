@@ -86,6 +86,7 @@ impl UpdateDeliveryConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_delivery_configuration::UpdateDeliveryConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

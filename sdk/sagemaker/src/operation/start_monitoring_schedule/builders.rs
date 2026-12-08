@@ -88,6 +88,7 @@ impl StartMonitoringScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_monitoring_schedule::StartMonitoringSchedule::orchestrate(&runtime_plugins, input).await
     }
 

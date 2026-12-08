@@ -99,6 +99,7 @@ impl DescribeEventDetailsForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_event_details_for_organization::DescribeEventDetailsForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

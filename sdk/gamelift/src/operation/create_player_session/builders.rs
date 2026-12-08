@@ -92,6 +92,7 @@ impl CreatePlayerSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_player_session::CreatePlayerSession::orchestrate(&runtime_plugins, input).await
     }
 

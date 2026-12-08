@@ -86,6 +86,7 @@ impl ReturnSavingsPlanFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::return_savings_plan::ReturnSavingsPlan::orchestrate(&runtime_plugins, input).await
     }
 

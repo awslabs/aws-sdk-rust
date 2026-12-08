@@ -88,6 +88,7 @@ impl DeleteKeyGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_key_group::DeleteKeyGroup::orchestrate(&runtime_plugins, input).await
     }
 

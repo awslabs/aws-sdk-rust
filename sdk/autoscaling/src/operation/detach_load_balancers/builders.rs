@@ -91,6 +91,7 @@ impl DetachLoadBalancersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_load_balancers::DetachLoadBalancers::orchestrate(&runtime_plugins, input).await
     }
 

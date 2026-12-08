@@ -88,6 +88,7 @@ impl DescribeDeliveryChannelStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_delivery_channel_status::DescribeDeliveryChannelStatus::orchestrate(&runtime_plugins, input).await
     }
 

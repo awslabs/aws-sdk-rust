@@ -86,6 +86,7 @@ impl GetPlaybackRestrictionPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_playback_restriction_policy::GetPlaybackRestrictionPolicy::orchestrate(&runtime_plugins, input).await
     }
 

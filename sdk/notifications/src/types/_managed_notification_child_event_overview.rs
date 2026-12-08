@@ -189,34 +189,41 @@ impl ManagedNotificationChildEventOverviewBuilder {
     ) -> ::std::result::Result<crate::types::ManagedNotificationChildEventOverview, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::ManagedNotificationChildEventOverview {
-                arn: self.arn
+                arn:
+                    self.arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("arn", "arn was not specified but it is required when building ManagedNotificationChildEventOverview")
                     )?
                 ,
-                managed_notification_configuration_arn: self.managed_notification_configuration_arn
+                managed_notification_configuration_arn:
+                    self.managed_notification_configuration_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("managed_notification_configuration_arn", "managed_notification_configuration_arn was not specified but it is required when building ManagedNotificationChildEventOverview")
                     )?
                 ,
-                related_account: self.related_account
+                related_account:
+                    self.related_account
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("related_account", "related_account was not specified but it is required when building ManagedNotificationChildEventOverview")
                     )?
                 ,
-                creation_time: self.creation_time
+                creation_time:
+                    self.creation_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("creation_time", "creation_time was not specified but it is required when building ManagedNotificationChildEventOverview")
                     )?
                 ,
-                child_event: self.child_event
+                child_event:
+                    self.child_event
                 ,
-                aggregate_managed_notification_event_arn: self.aggregate_managed_notification_event_arn
+                aggregate_managed_notification_event_arn:
+                    self.aggregate_managed_notification_event_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("aggregate_managed_notification_event_arn", "aggregate_managed_notification_event_arn was not specified but it is required when building ManagedNotificationChildEventOverview")
                     )?
                 ,
-                organizational_unit_id: self.organizational_unit_id
+                organizational_unit_id:
+                    self.organizational_unit_id
                 ,
             }
         )

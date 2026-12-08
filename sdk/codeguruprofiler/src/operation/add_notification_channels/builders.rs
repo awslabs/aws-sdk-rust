@@ -86,6 +86,7 @@ impl AddNotificationChannelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_notification_channels::AddNotificationChannels::orchestrate(&runtime_plugins, input).await
     }
 

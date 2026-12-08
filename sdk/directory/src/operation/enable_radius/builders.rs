@@ -86,6 +86,7 @@ impl EnableRadiusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_radius::EnableRadius::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl PutBackupVaultNotificationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_backup_vault_notifications::PutBackupVaultNotifications::orchestrate(&runtime_plugins, input).await
     }
 

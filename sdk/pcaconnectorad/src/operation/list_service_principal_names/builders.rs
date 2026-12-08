@@ -86,6 +86,7 @@ impl ListServicePrincipalNamesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_service_principal_names::ListServicePrincipalNames::orchestrate(&runtime_plugins, input).await
     }
 

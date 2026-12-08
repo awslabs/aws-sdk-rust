@@ -86,6 +86,7 @@ impl StopImageBuilderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_image_builder::StopImageBuilder::orchestrate(&runtime_plugins, input).await
     }
 

@@ -115,6 +115,7 @@ impl UpdateContainerFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_container_fleet::UpdateContainerFleet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateThreatIntelSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_threat_intel_set::CreateThreatIntelSet::orchestrate(&runtime_plugins, input).await
     }
 

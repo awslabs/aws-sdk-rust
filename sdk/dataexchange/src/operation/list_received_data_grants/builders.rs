@@ -86,6 +86,7 @@ impl ListReceivedDataGrantsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_received_data_grants::ListReceivedDataGrants::orchestrate(&runtime_plugins, input).await
     }
 

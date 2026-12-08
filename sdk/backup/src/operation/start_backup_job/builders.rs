@@ -86,6 +86,7 @@ impl StartBackupJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_backup_job::StartBackupJob::orchestrate(&runtime_plugins, input).await
     }
 

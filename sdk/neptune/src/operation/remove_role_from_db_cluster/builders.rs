@@ -86,6 +86,7 @@ impl RemoveRoleFromDBClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_role_from_db_cluster::RemoveRoleFromDBCluster::orchestrate(&runtime_plugins, input).await
     }
 

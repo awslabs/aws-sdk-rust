@@ -86,6 +86,7 @@ impl DeleteBrowserFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_browser::DeleteBrowser::orchestrate(&runtime_plugins, input).await
     }
 

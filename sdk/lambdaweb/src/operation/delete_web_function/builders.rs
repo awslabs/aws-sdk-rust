@@ -87,6 +87,7 @@ impl DeleteWebFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_web_function::DeleteWebFunction::orchestrate(&runtime_plugins, input).await
     }
 

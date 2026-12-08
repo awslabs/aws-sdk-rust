@@ -87,6 +87,7 @@ impl TestAuthorizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_authorization::TestAuthorization::orchestrate(&runtime_plugins, input).await
     }
 

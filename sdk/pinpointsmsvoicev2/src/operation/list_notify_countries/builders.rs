@@ -86,6 +86,7 @@ impl ListNotifyCountriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_notify_countries::ListNotifyCountries::orchestrate(&runtime_plugins, input).await
     }
 

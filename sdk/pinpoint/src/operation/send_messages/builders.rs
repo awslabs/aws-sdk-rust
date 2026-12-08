@@ -86,6 +86,7 @@ impl SendMessagesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_messages::SendMessages::orchestrate(&runtime_plugins, input).await
     }
 

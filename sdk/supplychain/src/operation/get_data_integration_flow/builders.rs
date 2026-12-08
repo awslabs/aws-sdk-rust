@@ -86,6 +86,7 @@ impl GetDataIntegrationFlowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_data_integration_flow::GetDataIntegrationFlow::orchestrate(&runtime_plugins, input).await
     }
 

@@ -44,7 +44,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_1) = &input.request_route {
         let formatted_2 = inner_1.as_str();
         let header_value = formatted_2;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "request_route",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -55,7 +55,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_3) = &input.request_token {
         let formatted_4 = inner_3.as_str();
         let header_value = formatted_4;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "request_token",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -67,7 +67,7 @@ pub fn ser_write_get_object_response_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_5);
         let formatted_6 = encoder.encode();
         let header_value = formatted_6;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "status_code",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -78,7 +78,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_7) = &input.error_code {
         let formatted_8 = inner_7.as_str();
         let header_value = formatted_8;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "error_code",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -89,7 +89,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_9) = &input.error_message {
         let formatted_10 = inner_9.as_str();
         let header_value = formatted_10;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "error_message",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -100,7 +100,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_11) = &input.accept_ranges {
         let formatted_12 = inner_11.as_str();
         let header_value = formatted_12;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "accept_ranges",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -111,7 +111,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_13) = &input.cache_control {
         let formatted_14 = inner_13.as_str();
         let header_value = formatted_14;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "cache_control",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -122,7 +122,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_15) = &input.content_disposition {
         let formatted_16 = inner_15.as_str();
         let header_value = formatted_16;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "content_disposition",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -133,7 +133,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_17) = &input.content_encoding {
         let formatted_18 = inner_17.as_str();
         let header_value = formatted_18;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "content_encoding",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -144,7 +144,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_19) = &input.content_language {
         let formatted_20 = inner_19.as_str();
         let header_value = formatted_20;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "content_language",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -156,7 +156,7 @@ pub fn ser_write_get_object_response_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_21);
         let formatted_22 = encoder.encode();
         let header_value = formatted_22;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "content_length",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -167,7 +167,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_23) = &input.content_range {
         let formatted_24 = inner_23.as_str();
         let header_value = formatted_24;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "content_range",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -178,7 +178,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_25) = &input.content_type {
         let formatted_26 = inner_25.as_str();
         let header_value = formatted_26;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "content_type",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -189,7 +189,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_27) = &input.checksum_crc32 {
         let formatted_28 = inner_27.as_str();
         let header_value = formatted_28;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_crc32",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -200,7 +200,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_29) = &input.checksum_crc32_c {
         let formatted_30 = inner_29.as_str();
         let header_value = formatted_30;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_crc32_c",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -211,7 +211,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_31) = &input.checksum_crc64_nvme {
         let formatted_32 = inner_31.as_str();
         let header_value = formatted_32;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_crc64_nvme",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -222,7 +222,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_33) = &input.checksum_sha1 {
         let formatted_34 = inner_33.as_str();
         let header_value = formatted_34;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_sha1",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -233,7 +233,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_35) = &input.checksum_sha256 {
         let formatted_36 = inner_35.as_str();
         let header_value = formatted_36;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_sha256",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -244,7 +244,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_37) = &input.checksum_sha512 {
         let formatted_38 = inner_37.as_str();
         let header_value = formatted_38;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_sha512",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -255,7 +255,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_39) = &input.checksum_md5 {
         let formatted_40 = inner_39.as_str();
         let header_value = formatted_40;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_md5",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -266,7 +266,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_41) = &input.checksum_xxhash64 {
         let formatted_42 = inner_41.as_str();
         let header_value = formatted_42;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_xxhash64",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -277,7 +277,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_43) = &input.checksum_xxhash3 {
         let formatted_44 = inner_43.as_str();
         let header_value = formatted_44;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_xxhash3",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -288,7 +288,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_45) = &input.checksum_xxhash128 {
         let formatted_46 = inner_45.as_str();
         let header_value = formatted_46;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "checksum_xxhash128",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -300,7 +300,7 @@ pub fn ser_write_get_object_response_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_47);
         let formatted_48 = encoder.encode();
         let header_value = formatted_48;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "delete_marker",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -311,7 +311,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_49) = &input.e_tag {
         let formatted_50 = inner_49.as_str();
         let header_value = formatted_50;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "e_tag",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -322,7 +322,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_51) = &input.expires {
         let formatted_52 = inner_51.fmt(::aws_smithy_types::date_time::Format::HttpDate)?;
         let header_value = formatted_52;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "expires",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -333,7 +333,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_53) = &input.expiration {
         let formatted_54 = inner_53.as_str();
         let header_value = formatted_54;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "expiration",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -344,7 +344,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_55) = &input.last_modified {
         let formatted_56 = inner_55.fmt(::aws_smithy_types::date_time::Format::HttpDate)?;
         let header_value = formatted_56;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "last_modified",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -356,7 +356,7 @@ pub fn ser_write_get_object_response_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_57);
         let formatted_58 = encoder.encode();
         let header_value = formatted_58;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "missing_meta",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -367,7 +367,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_59) = &input.object_lock_mode {
         let formatted_60 = inner_59.as_str();
         let header_value = formatted_60;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "object_lock_mode",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -378,7 +378,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_61) = &input.object_lock_legal_hold_status {
         let formatted_62 = inner_61.as_str();
         let header_value = formatted_62;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "object_lock_legal_hold_status",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -389,7 +389,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_63) = &input.object_lock_retain_until_date {
         let formatted_64 = inner_63.fmt(::aws_smithy_types::date_time::Format::DateTime)?;
         let header_value = formatted_64;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "object_lock_retain_until_date",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -401,7 +401,7 @@ pub fn ser_write_get_object_response_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_65);
         let formatted_66 = encoder.encode();
         let header_value = formatted_66;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "parts_count",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -412,7 +412,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_67) = &input.replication_status {
         let formatted_68 = inner_67.as_str();
         let header_value = formatted_68;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "replication_status",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -423,7 +423,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_69) = &input.request_charged {
         let formatted_70 = inner_69.as_str();
         let header_value = formatted_70;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "request_charged",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -434,7 +434,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_71) = &input.restore {
         let formatted_72 = inner_71.as_str();
         let header_value = formatted_72;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "restore",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -445,7 +445,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_73) = &input.server_side_encryption {
         let formatted_74 = inner_73.as_str();
         let header_value = formatted_74;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "server_side_encryption",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -456,7 +456,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_75) = &input.sse_customer_algorithm {
         let formatted_76 = inner_75.as_str();
         let header_value = formatted_76;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "sse_customer_algorithm",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -467,7 +467,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_77) = &input.ssekms_key_id {
         let formatted_78 = inner_77.as_str();
         let header_value = formatted_78;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "ssekms_key_id",
                 format!("`{}` cannot be used as a header value: {}", &"*** Sensitive Data Redacted ***", err),
@@ -478,7 +478,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_79) = &input.sse_customer_key_md5 {
         let formatted_80 = inner_79.as_str();
         let header_value = formatted_80;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "sse_customer_key_md5",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -489,7 +489,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_81) = &input.storage_class {
         let formatted_82 = inner_81.as_str();
         let header_value = formatted_82;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "storage_class",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -501,7 +501,7 @@ pub fn ser_write_get_object_response_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_83);
         let formatted_84 = encoder.encode();
         let header_value = formatted_84;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "tag_count",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -512,7 +512,7 @@ pub fn ser_write_get_object_response_headers(
     if let ::std::option::Option::Some(inner_85) = &input.version_id {
         let formatted_86 = inner_85.as_str();
         let header_value = formatted_86;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "version_id",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -524,7 +524,7 @@ pub fn ser_write_get_object_response_headers(
         let mut encoder = ::aws_smithy_types::primitive::Encoder::from(*inner_87);
         let formatted_88 = encoder.encode();
         let header_value = formatted_88;
-        let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+        let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
             ::aws_smithy_types::error::operation::BuildError::invalid_field(
                 "bucket_key_enabled",
                 format!("`{}` cannot be used as a header value: {}", &header_value, err),
@@ -543,7 +543,7 @@ pub fn ser_write_get_object_response_headers(
                     )
                 })?;
                 let header_value = v.as_str();
-                let header_value: ::http_1x::HeaderValue = header_value.parse().map_err(|err| {
+                let header_value = ::http_1x::HeaderValue::from_bytes(header_value.as_bytes()).map_err(|err| {
                     ::aws_smithy_types::error::operation::BuildError::invalid_field(
                         "metadata",
                         format!("`{v}` cannot be used as a header value: {err}"),

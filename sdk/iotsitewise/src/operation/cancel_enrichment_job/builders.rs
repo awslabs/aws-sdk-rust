@@ -104,6 +104,7 @@ impl CancelEnrichmentJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_enrichment_job::CancelEnrichmentJob::orchestrate(&runtime_plugins, input).await
     }
 

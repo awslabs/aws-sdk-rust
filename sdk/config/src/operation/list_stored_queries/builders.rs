@@ -86,6 +86,7 @@ impl ListStoredQueriesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stored_queries::ListStoredQueries::orchestrate(&runtime_plugins, input).await
     }
 

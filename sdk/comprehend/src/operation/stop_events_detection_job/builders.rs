@@ -86,6 +86,7 @@ impl StopEventsDetectionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_events_detection_job::StopEventsDetectionJob::orchestrate(&runtime_plugins, input).await
     }
 

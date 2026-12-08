@@ -86,6 +86,7 @@ impl ListPlansInRegionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_plans_in_region::ListPlansInRegion::orchestrate(&runtime_plugins, input).await
     }
 

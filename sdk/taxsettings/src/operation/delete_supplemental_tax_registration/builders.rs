@@ -86,6 +86,7 @@ impl DeleteSupplementalTaxRegistrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_supplemental_tax_registration::DeleteSupplementalTaxRegistration::orchestrate(&runtime_plugins, input).await
     }
 

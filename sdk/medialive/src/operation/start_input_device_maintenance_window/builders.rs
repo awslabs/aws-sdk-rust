@@ -86,6 +86,7 @@ impl StartInputDeviceMaintenanceWindowFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_input_device_maintenance_window::StartInputDeviceMaintenanceWindow::orchestrate(&runtime_plugins, input).await
     }
 

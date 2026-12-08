@@ -89,6 +89,7 @@ impl GetTransitGatewayAttachmentPropagationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_transit_gateway_attachment_propagations::GetTransitGatewayAttachmentPropagations::orchestrate(&runtime_plugins, input)
             .await
     }

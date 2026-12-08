@@ -116,6 +116,7 @@ impl CreateBrokerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_broker::CreateBroker::orchestrate(&runtime_plugins, input).await
     }
 

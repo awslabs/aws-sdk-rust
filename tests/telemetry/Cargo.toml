@@ -9,7 +9,7 @@ repository = "https://github.com/smithy-lang/smithy-rs"
 publish = false
 
 [dev-dependencies]
-http = "0.2.0"
+http = "1"
 serial_test = "3.1.1"
 tracing = "0.1.40"
 tracing-subscriber = "0.3.18"
@@ -18,22 +18,22 @@ tracing-fluent-assertions = "0.3.0"
 [dev-dependencies.aws-config]
 path = "../../sdk/aws-config"
 features = ["test-util", "behavior-version-latest"]
-version = "1.13.4"
+version = "1.14.0"
 
 [dev-dependencies.aws-runtime]
 path = "../../sdk/aws-runtime"
 features = ["test-util"]
-version = "1.10.4"
+version = "1.11.0"
 
 [dev-dependencies.aws-sdk-dynamodb]
 path = "../../sdk/dynamodb"
 features = ["test-util", "behavior-version-latest"]
-version = "1.141.0"
+version = "1.142.0"
 
 [dev-dependencies.aws-sdk-s3]
 path = "../../sdk/s3"
 features = ["test-util", "behavior-version-latest"]
-version = "1.163.0"
+version = "1.164.0"
 
 [dev-dependencies.aws-smithy-observability]
 path = "../../sdk/aws-smithy-observability"
@@ -46,11 +46,11 @@ version = "0.2.3"
 [dev-dependencies.aws-smithy-runtime]
 path = "../../sdk/aws-smithy-runtime"
 features = ["client", "test-util"]
-version = "1.16.4"
+version = "1.17.0"
 
 [dev-dependencies.aws-smithy-types]
 path = "../../sdk/aws-smithy-types"
-version = "1.9.5"
+version = "1.10.0"
 
 [dev-dependencies.opentelemetry]
 version = "0.26.0"

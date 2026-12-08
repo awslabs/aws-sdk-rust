@@ -83,6 +83,7 @@ impl GetApiKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_api_key::GetApiKey::orchestrate(&runtime_plugins, input).await
     }
 

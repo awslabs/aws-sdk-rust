@@ -87,6 +87,7 @@ impl CreateLicenseManagerReportGeneratorFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_license_manager_report_generator::CreateLicenseManagerReportGenerator::orchestrate(&runtime_plugins, input).await
     }
 

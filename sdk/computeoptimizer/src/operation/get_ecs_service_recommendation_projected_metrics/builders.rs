@@ -88,6 +88,7 @@ impl GetECSServiceRecommendationProjectedMetricsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_ecs_service_recommendation_projected_metrics::GetECSServiceRecommendationProjectedMetrics::orchestrate(
             &runtime_plugins,
             input,

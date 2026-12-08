@@ -86,6 +86,7 @@ impl UpdateRevisionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_revision::UpdateRevision::orchestrate(&runtime_plugins, input).await
     }
 

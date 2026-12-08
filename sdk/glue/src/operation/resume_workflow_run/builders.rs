@@ -86,6 +86,7 @@ impl ResumeWorkflowRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_workflow_run::ResumeWorkflowRun::orchestrate(&runtime_plugins, input).await
     }
 

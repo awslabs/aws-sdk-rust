@@ -86,6 +86,7 @@ impl ListImageScanFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_image_scan_findings::ListImageScanFindings::orchestrate(&runtime_plugins, input).await
     }
 

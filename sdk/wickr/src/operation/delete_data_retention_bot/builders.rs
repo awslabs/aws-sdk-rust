@@ -86,6 +86,7 @@ impl DeleteDataRetentionBotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_retention_bot::DeleteDataRetentionBot::orchestrate(&runtime_plugins, input).await
     }
 

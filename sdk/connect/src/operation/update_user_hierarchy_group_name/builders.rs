@@ -86,6 +86,7 @@ impl UpdateUserHierarchyGroupNameFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_user_hierarchy_group_name::UpdateUserHierarchyGroupName::orchestrate(&runtime_plugins, input).await
     }
 

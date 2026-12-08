@@ -86,6 +86,7 @@ impl MonitorContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::monitor_contact::MonitorContact::orchestrate(&runtime_plugins, input).await
     }
 

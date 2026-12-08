@@ -90,6 +90,7 @@ impl CreateDimensionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_dimension::CreateDimension::orchestrate(&runtime_plugins, input).await
     }
 

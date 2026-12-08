@@ -293,7 +293,9 @@ fn apply_signing_instructions(
 ) -> Result<(), BoxError> {
     let (new_headers, new_query) = instructions.into_parts();
     for header in new_headers.into_iter() {
-        let mut value = http_1x::HeaderValue::from_str(header.value()).unwrap();
+        // Not `from_str`, which rejects non-ASCII characters since `http` 1.6.0. aws-sigv4 accepts
+        // them (e.g. in a session token), so this matches `SigningInstructions::apply_to_request_http1x`.
+        let mut value = http_1x::HeaderValue::from_bytes(header.value().as_bytes())?;
         value.set_sensitive(header.sensitive());
         request.headers_mut().insert(header.name(), value);
     }

@@ -86,6 +86,7 @@ impl BatchStopJobRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_stop_job_run::BatchStopJobRun::orchestrate(&runtime_plugins, input).await
     }
 

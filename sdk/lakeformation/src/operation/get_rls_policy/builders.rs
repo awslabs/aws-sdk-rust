@@ -86,6 +86,7 @@ impl GetRLSPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_rls_policy::GetRLSPolicy::orchestrate(&runtime_plugins, input).await
     }
 

@@ -113,6 +113,7 @@ impl PutBucketCorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_bucket_cors::PutBucketCors::orchestrate(&runtime_plugins, input).await
     }
 

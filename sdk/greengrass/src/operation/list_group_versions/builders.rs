@@ -86,6 +86,7 @@ impl ListGroupVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_group_versions::ListGroupVersions::orchestrate(&runtime_plugins, input).await
     }
 

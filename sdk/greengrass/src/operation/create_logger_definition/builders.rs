@@ -86,6 +86,7 @@ impl CreateLoggerDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_logger_definition::CreateLoggerDefinition::orchestrate(&runtime_plugins, input).await
     }
 

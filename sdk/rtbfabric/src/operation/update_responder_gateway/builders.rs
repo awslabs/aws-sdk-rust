@@ -87,6 +87,7 @@ impl UpdateResponderGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_responder_gateway::UpdateResponderGateway::orchestrate(&runtime_plugins, input).await
     }
 

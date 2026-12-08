@@ -18,6 +18,8 @@ pub struct TestRunSummary {
     pub service_arn: ::std::option::Option<::std::string::String>,
     /// <p>A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.</p>
     pub error_message: ::std::option::Option<::std::string::String>,
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub reason_code: ::std::option::Option<crate::types::TestRunReasonCode>,
     /// <p>Indicates whether the test run targets resources in a single AWS account or across multiple accounts.</p>
     pub account_targeting: ::std::option::Option<crate::types::AccountTargeting>,
 }
@@ -52,6 +54,10 @@ impl TestRunSummary {
     pub fn error_message(&self) -> ::std::option::Option<&str> {
         self.error_message.as_deref()
     }
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub fn reason_code(&self) -> ::std::option::Option<&crate::types::TestRunReasonCode> {
+        self.reason_code.as_ref()
+    }
     /// <p>Indicates whether the test run targets resources in a single AWS account or across multiple accounts.</p>
     pub fn account_targeting(&self) -> ::std::option::Option<&crate::types::AccountTargeting> {
         self.account_targeting.as_ref()
@@ -75,6 +81,7 @@ pub struct TestRunSummaryBuilder {
     pub(crate) test_template_arn: ::std::option::Option<::std::string::String>,
     pub(crate) service_arn: ::std::option::Option<::std::string::String>,
     pub(crate) error_message: ::std::option::Option<::std::string::String>,
+    pub(crate) reason_code: ::std::option::Option<crate::types::TestRunReasonCode>,
     pub(crate) account_targeting: ::std::option::Option<crate::types::AccountTargeting>,
 }
 impl TestRunSummaryBuilder {
@@ -180,6 +187,20 @@ impl TestRunSummaryBuilder {
     pub fn get_error_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.error_message
     }
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub fn reason_code(mut self, input: crate::types::TestRunReasonCode) -> Self {
+        self.reason_code = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub fn set_reason_code(mut self, input: ::std::option::Option<crate::types::TestRunReasonCode>) -> Self {
+        self.reason_code = input;
+        self
+    }
+    /// <p>Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.</p>
+    pub fn get_reason_code(&self) -> &::std::option::Option<crate::types::TestRunReasonCode> {
+        &self.reason_code
+    }
     /// <p>Indicates whether the test run targets resources in a single AWS account or across multiple accounts.</p>
     pub fn account_targeting(mut self, input: crate::types::AccountTargeting) -> Self {
         self.account_targeting = ::std::option::Option::Some(input);
@@ -229,6 +250,7 @@ impl TestRunSummaryBuilder {
             })?,
             service_arn: self.service_arn,
             error_message: self.error_message,
+            reason_code: self.reason_code,
             account_targeting: self.account_targeting,
         })
     }

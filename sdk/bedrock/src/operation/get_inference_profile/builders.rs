@@ -86,6 +86,7 @@ impl GetInferenceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_inference_profile::GetInferenceProfile::orchestrate(&runtime_plugins, input).await
     }
 

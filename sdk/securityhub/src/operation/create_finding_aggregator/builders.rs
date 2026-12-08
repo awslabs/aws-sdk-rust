@@ -90,6 +90,7 @@ impl CreateFindingAggregatorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_finding_aggregator::CreateFindingAggregator::orchestrate(&runtime_plugins, input).await
     }
 

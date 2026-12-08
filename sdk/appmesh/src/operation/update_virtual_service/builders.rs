@@ -86,6 +86,7 @@ impl UpdateVirtualServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_virtual_service::UpdateVirtualService::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListCertificatesByCAFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_certificates_by_ca::ListCertificatesByCA::orchestrate(&runtime_plugins, input).await
     }
 

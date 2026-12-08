@@ -86,6 +86,7 @@ impl DiscardRegistrationVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::discard_registration_version::DiscardRegistrationVersion::orchestrate(&runtime_plugins, input).await
     }
 

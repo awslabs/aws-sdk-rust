@@ -86,6 +86,7 @@ impl CreateConfiguredTableAnalysisRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_configured_table_analysis_rule::CreateConfiguredTableAnalysisRule::orchestrate(&runtime_plugins, input).await
     }
 

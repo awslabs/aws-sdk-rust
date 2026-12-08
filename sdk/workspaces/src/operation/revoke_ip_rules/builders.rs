@@ -86,6 +86,7 @@ impl RevokeIpRulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_ip_rules::RevokeIpRules::orchestrate(&runtime_plugins, input).await
     }
 

@@ -13,6 +13,7 @@ pub struct StartAsyncInvokeInput {
     pub output_data_config: ::std::option::Option<crate::types::AsyncInvokeOutputDataConfig>,
     /// <p>Tags to apply to the invocation.</p>
     pub tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    model_input_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl StartAsyncInvokeInput {
     /// <p>Specify idempotency token to ensure that requests are not duplicated.</p>
@@ -50,6 +51,22 @@ impl ::std::fmt::Debug for StartAsyncInvokeInput {
     }
 }
 impl StartAsyncInvokeInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_input`, unless `model_input` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `model_input` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `model_input` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `model_input`.
+    pub fn model_input_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.model_input_v2.0.as_ref(), self.model_input.as_ref())
+    }
+}
+impl StartAsyncInvokeInput {
     /// Creates a new builder-style object to manufacture [`StartAsyncInvokeInput`](crate::operation::start_async_invoke::StartAsyncInvokeInput).
     pub fn builder() -> crate::operation::start_async_invoke::builders::StartAsyncInvokeInputBuilder {
         crate::operation::start_async_invoke::builders::StartAsyncInvokeInputBuilder::default()
@@ -65,6 +82,7 @@ pub struct StartAsyncInvokeInputBuilder {
     pub(crate) model_input: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) output_data_config: ::std::option::Option<crate::types::AsyncInvokeOutputDataConfig>,
     pub(crate) tags: ::std::option::Option<::std::vec::Vec<crate::types::Tag>>,
+    pub(crate) model_input_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl StartAsyncInvokeInputBuilder {
     /// <p>Specify idempotency token to ensure that requests are not duplicated.</p>
@@ -146,6 +164,29 @@ impl StartAsyncInvokeInputBuilder {
     pub fn get_tags(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Tag>> {
         &self.tags
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_input`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `model_input` or [`set_model_input`](Self::set_model_input).
+    /// When it is set, the built value's `model_input` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn model_input_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.model_input_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_input`.
+    ///
+    /// Clearing it with `None` lets a value set with `model_input` or [`set_model_input`](Self::set_model_input) take effect again.
+    pub fn set_model_input_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.model_input_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `model_input`, if one was set.
+    pub fn get_model_input_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.model_input_v2
+    }
     /// Consumes the builder and constructs a [`StartAsyncInvokeInput`](crate::operation::start_async_invoke::StartAsyncInvokeInput).
     pub fn build(
         self,
@@ -153,9 +194,10 @@ impl StartAsyncInvokeInputBuilder {
         ::std::result::Result::Ok(crate::operation::start_async_invoke::StartAsyncInvokeInput {
             client_request_token: self.client_request_token,
             model_id: self.model_id,
-            model_input: self.model_input,
+            model_input: crate::document_v2_slot::public_value(self.model_input_v2.as_ref(), self.model_input),
             output_data_config: self.output_data_config,
             tags: self.tags,
+            model_input_v2: crate::document_v2_slot::DocumentV2Slot(self.model_input_v2),
         })
     }
 }

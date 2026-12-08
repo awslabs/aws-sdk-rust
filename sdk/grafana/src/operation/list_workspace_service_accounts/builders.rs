@@ -87,6 +87,7 @@ impl ListWorkspaceServiceAccountsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workspace_service_accounts::ListWorkspaceServiceAccounts::orchestrate(&runtime_plugins, input).await
     }
 

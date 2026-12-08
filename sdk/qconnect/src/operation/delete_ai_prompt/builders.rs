@@ -86,6 +86,7 @@ impl DeleteAIPromptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_ai_prompt::DeleteAIPrompt::orchestrate(&runtime_plugins, input).await
     }
 

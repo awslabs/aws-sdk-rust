@@ -94,6 +94,7 @@ impl RegisterImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_image::RegisterImage::orchestrate(&runtime_plugins, input).await
     }
 

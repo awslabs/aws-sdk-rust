@@ -86,6 +86,7 @@ impl DeregisterNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_namespace::DeregisterNamespace::orchestrate(&runtime_plugins, input).await
     }
 

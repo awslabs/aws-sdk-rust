@@ -9,6 +9,7 @@ pub struct UpdateDatasetExamplesInput {
     pub client_token: ::std::option::Option<::std::string::String>,
     /// <p>Examples to update. Each element is a JSON object containing a required <code>exampleId</code> field identifying the existing example, plus the replacement fields. Maximum 1000 examples per call.</p>
     pub examples: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>>,
+    examples_v2: crate::document_v2_slot::DocumentV2Slot<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
 }
 impl UpdateDatasetExamplesInput {
     /// <p>The unique identifier of the dataset.</p>
@@ -36,6 +37,22 @@ impl ::std::fmt::Debug for UpdateDatasetExamplesInput {
     }
 }
 impl UpdateDatasetExamplesInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`, unless `examples` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `examples` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `examples` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `examples`.
+    pub fn examples_v2(&self) -> ::std::option::Option<&[::aws_smithy_types::DocumentV2]> {
+        crate::document_v2_slot::current_companion(self.examples_v2.0.as_ref(), self.examples.as_ref()).map(::std::ops::Deref::deref)
+    }
+}
+impl UpdateDatasetExamplesInput {
     /// Creates a new builder-style object to manufacture [`UpdateDatasetExamplesInput`](crate::operation::update_dataset_examples::UpdateDatasetExamplesInput).
     pub fn builder() -> crate::operation::update_dataset_examples::builders::UpdateDatasetExamplesInputBuilder {
         crate::operation::update_dataset_examples::builders::UpdateDatasetExamplesInputBuilder::default()
@@ -49,6 +66,7 @@ pub struct UpdateDatasetExamplesInputBuilder {
     pub(crate) dataset_id: ::std::option::Option<::std::string::String>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
     pub(crate) examples: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>>,
+    pub(crate) examples_v2: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>,
 }
 impl UpdateDatasetExamplesInputBuilder {
     /// <p>The unique identifier of the dataset.</p>
@@ -100,6 +118,34 @@ impl UpdateDatasetExamplesInputBuilder {
     pub fn get_examples(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::Document>> {
         &self.examples
     }
+    /// Appends an item to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_examples_v2`](Self::set_examples_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `examples` or [`set_examples`](Self::set_examples).
+    /// When it is set, the built value's `examples` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn examples_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        let mut v = self.examples_v2.unwrap_or_default();
+        v.push(input);
+        self.examples_v2 = ::std::option::Option::Some(v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`.
+    ///
+    /// Clearing it with `None` lets a value set with `examples` or [`set_examples`](Self::set_examples) take effect again.
+    pub fn set_examples_v2(mut self, input: ::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>>) -> Self {
+        self.examples_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `examples`, if one was set.
+    pub fn get_examples_v2(&self) -> &::std::option::Option<::std::vec::Vec<::aws_smithy_types::DocumentV2>> {
+        &self.examples_v2
+    }
     /// Consumes the builder and constructs a [`UpdateDatasetExamplesInput`](crate::operation::update_dataset_examples::UpdateDatasetExamplesInput).
     pub fn build(
         self,
@@ -108,7 +154,8 @@ impl UpdateDatasetExamplesInputBuilder {
         ::std::result::Result::Ok(crate::operation::update_dataset_examples::UpdateDatasetExamplesInput {
             dataset_id: self.dataset_id,
             client_token: self.client_token,
-            examples: self.examples,
+            examples: crate::document_v2_slot::public_value(self.examples_v2.as_ref(), self.examples),
+            examples_v2: crate::document_v2_slot::DocumentV2Slot(self.examples_v2),
         })
     }
 }

@@ -87,6 +87,7 @@ impl StopMonitoringMembersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_monitoring_members::StopMonitoringMembers::orchestrate(&runtime_plugins, input).await
     }
 

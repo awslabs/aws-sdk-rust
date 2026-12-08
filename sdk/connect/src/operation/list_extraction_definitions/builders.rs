@@ -86,6 +86,7 @@ impl ListExtractionDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_extraction_definitions::ListExtractionDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DescribePartnerAppFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_partner_app::DescribePartnerApp::orchestrate(&runtime_plugins, input).await
     }
 

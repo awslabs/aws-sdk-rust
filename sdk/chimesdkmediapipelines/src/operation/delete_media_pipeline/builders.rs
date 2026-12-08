@@ -86,6 +86,7 @@ impl DeleteMediaPipelineFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_media_pipeline::DeleteMediaPipeline::orchestrate(&runtime_plugins, input).await
     }
 

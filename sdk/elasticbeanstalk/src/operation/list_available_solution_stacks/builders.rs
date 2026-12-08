@@ -89,6 +89,7 @@ impl ListAvailableSolutionStacksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_available_solution_stacks::ListAvailableSolutionStacks::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetTokensFromRefreshTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_tokens_from_refresh_token::GetTokensFromRefreshToken::orchestrate(&runtime_plugins, input).await
     }
 

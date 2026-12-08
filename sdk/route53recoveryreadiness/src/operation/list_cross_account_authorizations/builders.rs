@@ -86,6 +86,7 @@ impl ListCrossAccountAuthorizationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_cross_account_authorizations::ListCrossAccountAuthorizations::orchestrate(&runtime_plugins, input).await
     }
 

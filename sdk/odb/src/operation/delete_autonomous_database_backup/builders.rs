@@ -86,6 +86,7 @@ impl DeleteAutonomousDatabaseBackupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_autonomous_database_backup::DeleteAutonomousDatabaseBackup::orchestrate(&runtime_plugins, input).await
     }
 

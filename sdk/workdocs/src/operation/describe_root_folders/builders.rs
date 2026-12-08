@@ -87,6 +87,7 @@ impl DescribeRootFoldersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_root_folders::DescribeRootFolders::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetOrganizationStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_organization_statistics::GetOrganizationStatistics::orchestrate(&runtime_plugins, input).await
     }
 

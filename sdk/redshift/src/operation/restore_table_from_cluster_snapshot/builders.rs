@@ -88,6 +88,7 @@ impl RestoreTableFromClusterSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_table_from_cluster_snapshot::RestoreTableFromClusterSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

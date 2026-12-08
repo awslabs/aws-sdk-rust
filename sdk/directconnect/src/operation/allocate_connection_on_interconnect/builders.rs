@@ -93,6 +93,7 @@ impl AllocateConnectionOnInterconnectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::allocate_connection_on_interconnect::AllocateConnectionOnInterconnect::orchestrate(&runtime_plugins, input).await
     }
 

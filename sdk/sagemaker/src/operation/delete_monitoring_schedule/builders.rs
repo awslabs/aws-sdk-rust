@@ -86,6 +86,7 @@ impl DeleteMonitoringScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_monitoring_schedule::DeleteMonitoringSchedule::orchestrate(&runtime_plugins, input).await
     }
 

@@ -262,49 +262,59 @@ impl CollaborationConfiguredAudienceModelAssociationBuilder {
     ) -> ::std::result::Result<crate::types::CollaborationConfiguredAudienceModelAssociation, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(
             crate::types::CollaborationConfiguredAudienceModelAssociation {
-                id: self.id
+                id:
+                    self.id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("id", "id was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?
                 ,
-                arn: self.arn
+                arn:
+                    self.arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("arn", "arn was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?
                 ,
-                collaboration_id: self.collaboration_id
+                collaboration_id:
+                    self.collaboration_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_id", "collaboration_id was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?
                 ,
-                collaboration_arn: self.collaboration_arn
+                collaboration_arn:
+                    self.collaboration_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_arn", "collaboration_arn was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?
                 ,
-                configured_audience_model_arn: self.configured_audience_model_arn
+                configured_audience_model_arn:
+                    self.configured_audience_model_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("configured_audience_model_arn", "configured_audience_model_arn was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?
                 ,
-                name: self.name
+                name:
+                    self.name
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("name", "name was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?
                 ,
-                description: self.description
+                description:
+                    self.description
                 ,
-                creator_account_id: self.creator_account_id
+                creator_account_id:
+                    self.creator_account_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("creator_account_id", "creator_account_id was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?
                 ,
-                create_time: self.create_time
+                create_time:
+                    self.create_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("create_time", "create_time was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?
                 ,
-                update_time: self.update_time
+                update_time:
+                    self.update_time
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("update_time", "update_time was not specified but it is required when building CollaborationConfiguredAudienceModelAssociation")
                     )?

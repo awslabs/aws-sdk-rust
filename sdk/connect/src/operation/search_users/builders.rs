@@ -88,6 +88,7 @@ impl SearchUsersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_users::SearchUsers::orchestrate(&runtime_plugins, input).await
     }
 

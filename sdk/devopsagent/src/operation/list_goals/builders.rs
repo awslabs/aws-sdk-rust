@@ -80,6 +80,7 @@ impl ListGoalsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_goals::ListGoals::orchestrate(&runtime_plugins, input).await
     }
 

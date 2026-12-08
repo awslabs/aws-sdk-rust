@@ -86,6 +86,7 @@ impl DeleteStudioLifecycleConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_studio_lifecycle_config::DeleteStudioLifecycleConfig::orchestrate(&runtime_plugins, input).await
     }
 

@@ -91,6 +91,7 @@ impl GenerateEmbedUrlForRegisteredUserWithIdentityFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::generate_embed_url_for_registered_user_with_identity::GenerateEmbedUrlForRegisteredUserWithIdentity::orchestrate(
             &runtime_plugins,
             input,

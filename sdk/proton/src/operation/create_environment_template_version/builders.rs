@@ -87,6 +87,7 @@ impl CreateEnvironmentTemplateVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_environment_template_version::CreateEnvironmentTemplateVersion::orchestrate(&runtime_plugins, input).await
     }
 

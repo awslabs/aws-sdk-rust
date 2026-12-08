@@ -89,6 +89,7 @@ impl RemoveThingFromBillingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_thing_from_billing_group::RemoveThingFromBillingGroup::orchestrate(&runtime_plugins, input).await
     }
 

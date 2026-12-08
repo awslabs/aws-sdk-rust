@@ -86,6 +86,7 @@ impl GetRecordingConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_recording_configuration::GetRecordingConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

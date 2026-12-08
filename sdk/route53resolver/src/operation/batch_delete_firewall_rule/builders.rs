@@ -86,6 +86,7 @@ impl BatchDeleteFirewallRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_firewall_rule::BatchDeleteFirewallRule::orchestrate(&runtime_plugins, input).await
     }
 

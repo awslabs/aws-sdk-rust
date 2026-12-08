@@ -86,6 +86,7 @@ impl ListProvisionedModelThroughputsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_provisioned_model_throughputs::ListProvisionedModelThroughputs::orchestrate(&runtime_plugins, input).await
     }
 

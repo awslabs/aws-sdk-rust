@@ -87,6 +87,7 @@ impl GetTrustStoreRevocationContentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_trust_store_revocation_content::GetTrustStoreRevocationContent::orchestrate(&runtime_plugins, input).await
     }
 

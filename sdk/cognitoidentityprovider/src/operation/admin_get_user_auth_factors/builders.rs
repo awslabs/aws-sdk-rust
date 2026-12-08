@@ -101,6 +101,7 @@ impl AdminGetUserAuthFactorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::admin_get_user_auth_factors::AdminGetUserAuthFactors::orchestrate(&runtime_plugins, input).await
     }
 

@@ -47,6 +47,14 @@ pub use crate::types::_dependency_insights_error_code::DependencyInsightsErrorCo
 
 pub use crate::types::_finding::Finding;
 
+pub use crate::types::_scoring_signals::ScoringSignals;
+
+pub use crate::types::_score_thresholds::ScoreThresholds;
+
+pub use crate::types::_resilience_score::ResilienceScore;
+
+pub use crate::types::_scoring_configuration::ScoringConfiguration;
+
 pub use crate::types::_test_run::TestRun;
 
 pub use crate::types::_test_template::TestTemplate;
@@ -76,6 +84,10 @@ pub use crate::types::_assessment_status::AssessmentStatus;
 pub use crate::types::_test_run_source_type::TestRunSourceType;
 
 pub use crate::types::_test_source_type::TestSourceType;
+
+pub use crate::types::_enablement_status::EnablementStatus;
+
+pub use crate::types::_scoring_configuration_scope::ScoringConfigurationScope;
 
 pub use crate::types::_test_run_status::TestRunStatus;
 
@@ -113,6 +125,16 @@ pub use crate::types::_dependency_insight::DependencyInsight;
 
 pub use crate::types::_policy_component::PolicyComponent;
 
+pub use crate::types::_failure_mode_assessment_signals::FailureModeAssessmentSignals;
+
+pub use crate::types::_resilience_testing_signals::ResilienceTestingSignals;
+
+pub use crate::types::_score_band::ScoreBand;
+
+pub use crate::types::_scoring_configuration_source::ScoringConfigurationSource;
+
+pub use crate::types::_test_run_reason_code::TestRunReasonCode;
+
 pub use crate::types::_test_run_report_configuration::TestRunReportConfiguration;
 
 pub use crate::types::_test_run_policy_snapshot::TestRunPolicySnapshot;
@@ -146,6 +168,8 @@ pub use crate::types::_service_event_type::ServiceEventType;
 pub use crate::types::_service_event::ServiceEvent;
 
 pub use crate::types::_service_summary::ServiceSummary;
+
+pub use crate::types::_service_score_event::ServiceScoreEvent;
 
 pub use crate::types::_service_topology_edge_summary::ServiceTopologyEdgeSummary;
 
@@ -219,6 +243,18 @@ pub use crate::types::_observability_recommendation::ObservabilityRecommendation
 
 pub use crate::types::_testing_recommendation::TestingRecommendation;
 
+pub use crate::types::_failure_mode_finding_severity_signal::FailureModeFindingSeveritySignal;
+
+pub use crate::types::_failure_mode_finding_resolution_rate_signal::FailureModeFindingResolutionRateSignal;
+
+pub use crate::types::_policy_achievability_signal::PolicyAchievabilitySignal;
+
+pub use crate::types::_failure_mode_assessment_recency_signal::FailureModeAssessmentRecencySignal;
+
+pub use crate::types::_test_run_success_rate_signal::TestRunSuccessRateSignal;
+
+pub use crate::types::_score_signal::ScoreSignal;
+
 pub use crate::types::_experiment_details::ExperimentDetails;
 
 pub use crate::types::_dev_ops_agent_verdict::DevOpsAgentVerdict;
@@ -245,6 +281,12 @@ pub use crate::types::_resource::Resource;
 
 pub use crate::types::_service_event_details::ServiceEventDetails;
 
+pub use crate::types::_resilience_score_summary::ResilienceScoreSummary;
+
+pub use crate::types::_service_score_event_type::ServiceScoreEventType;
+
+pub use crate::types::_service_score_event_details::ServiceScoreEventDetails;
+
 pub use crate::types::_system_event_details::SystemEventDetails;
 
 pub use crate::types::_test_run_dependency_source::TestRunDependencySource;
@@ -267,6 +309,12 @@ pub use crate::types::_s3_report_output_configuration::S3ReportOutputConfigurati
 
 pub use crate::types::_policy_value_source::PolicyValueSource;
 
+pub use crate::types::_score_signal_name::ScoreSignalName;
+
+pub use crate::types::_score_signal_status::ScoreSignalStatus;
+
+pub use crate::types::_score_signal_details::ScoreSignalDetails;
+
 pub use crate::types::_parameter_type::ParameterType;
 
 pub use crate::types::_actor_type::ActorType;
@@ -286,6 +334,12 @@ pub use crate::types::_test_run_source_event_error::TestRunSourceEventError;
 pub use crate::types::_test_source_outcome::TestSourceOutcome;
 
 pub use crate::types::_eks_label_selector_requirement::EksLabelSelectorRequirement;
+
+pub use crate::types::_failure_mode_finding_severity_details::FailureModeFindingSeverityDetails;
+
+pub use crate::types::_failure_mode_finding_resolution_rate_details::FailureModeFindingResolutionRateDetails;
+
+pub use crate::types::_test_run_success_rate_details::TestRunSuccessRateDetails;
 
 pub use crate::types::_query_data_point::QueryDataPoint;
 
@@ -459,6 +513,8 @@ mod _eks_label_selector_requirement;
 
 mod _eks_source;
 
+mod _enablement_status;
+
 mod _event_actor;
 
 mod _experiment_details;
@@ -466,6 +522,18 @@ mod _experiment_details;
 mod _failed_report_output;
 
 mod _failure_category;
+
+mod _failure_mode_assessment_recency_signal;
+
+mod _failure_mode_assessment_signals;
+
+mod _failure_mode_finding_resolution_rate_details;
+
+mod _failure_mode_finding_resolution_rate_signal;
+
+mod _failure_mode_finding_severity_details;
+
+mod _failure_mode_finding_severity_signal;
 
 mod _finding;
 
@@ -506,6 +574,8 @@ mod _parameter_type;
 mod _permission_model;
 
 mod _policy;
+
+mod _policy_achievability_signal;
 
 mod _policy_attached_to_service_metadata;
 
@@ -549,6 +619,12 @@ mod _report_output_configuration;
 
 mod _report_type;
 
+mod _resilience_score;
+
+mod _resilience_score_summary;
+
+mod _resilience_testing_signals;
+
 mod _resolved_target_resource;
 
 mod _resource;
@@ -566,6 +642,26 @@ mod _resource_tag;
 mod _s3_report_output;
 
 mod _s3_report_output_configuration;
+
+mod _score_band;
+
+mod _score_signal;
+
+mod _score_signal_details;
+
+mod _score_signal_name;
+
+mod _score_signal_status;
+
+mod _score_thresholds;
+
+mod _scoring_configuration;
+
+mod _scoring_configuration_scope;
+
+mod _scoring_configuration_source;
+
+mod _scoring_signals;
 
 mod _service;
 
@@ -616,6 +712,12 @@ mod _service_resource;
 mod _service_resources_associated_metadata;
 
 mod _service_resources_disassociated_metadata;
+
+mod _service_score_event;
+
+mod _service_score_event_details;
+
+mod _service_score_event_type;
 
 mod _service_summary;
 
@@ -691,6 +793,8 @@ mod _test_run_observability_alarm_summary;
 
 mod _test_run_policy_snapshot;
 
+mod _test_run_reason_code;
+
 mod _test_run_report_configuration;
 
 mod _test_run_source_event;
@@ -710,6 +814,10 @@ mod _test_run_source_type;
 mod _test_run_status;
 
 mod _test_run_success_criteria_alarm_summary;
+
+mod _test_run_success_rate_details;
+
+mod _test_run_success_rate_signal;
 
 mod _test_run_summary;
 

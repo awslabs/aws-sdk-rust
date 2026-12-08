@@ -87,6 +87,7 @@ impl UpdateResponsibilityTransferFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_responsibility_transfer::UpdateResponsibilityTransfer::orchestrate(&runtime_plugins, input).await
     }
 

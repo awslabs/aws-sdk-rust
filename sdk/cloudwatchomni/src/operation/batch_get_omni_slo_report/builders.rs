@@ -86,6 +86,7 @@ impl BatchGetOmniSloReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_omni_slo_report::BatchGetOmniSloReport::orchestrate(&runtime_plugins, input).await
     }
 

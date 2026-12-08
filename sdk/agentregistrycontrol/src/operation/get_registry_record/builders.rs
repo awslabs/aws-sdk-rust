@@ -86,6 +86,7 @@ impl GetRegistryRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_registry_record::GetRegistryRecord::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl RegisterClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_cluster::RegisterCluster::orchestrate(&runtime_plugins, input).await
     }
 

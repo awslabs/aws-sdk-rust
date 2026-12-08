@@ -86,6 +86,7 @@ impl UpdateNodeStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_node_state::UpdateNodeState::orchestrate(&runtime_plugins, input).await
     }
 

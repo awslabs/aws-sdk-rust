@@ -86,6 +86,7 @@ impl ListLineageEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_lineage_events::ListLineageEvents::orchestrate(&runtime_plugins, input).await
     }
 

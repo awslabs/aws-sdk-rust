@@ -86,6 +86,7 @@ impl DeleteSlotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_slot::DeleteSlot::orchestrate(&runtime_plugins, input).await
     }
 

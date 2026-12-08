@@ -86,6 +86,7 @@ impl SetLogDeliveryConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_log_delivery_configuration::SetLogDeliveryConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

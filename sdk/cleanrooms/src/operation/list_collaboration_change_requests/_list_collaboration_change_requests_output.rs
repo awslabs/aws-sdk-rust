@@ -100,12 +100,14 @@ impl ListCollaborationChangeRequestsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_collaboration_change_requests::ListCollaborationChangeRequestsOutput {
-                collaboration_change_request_summaries: self.collaboration_change_request_summaries
+                collaboration_change_request_summaries:
+                    self.collaboration_change_request_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("collaboration_change_request_summaries", "collaboration_change_request_summaries was not specified but it is required when building ListCollaborationChangeRequestsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

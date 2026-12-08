@@ -89,6 +89,7 @@ impl CreateContractualInvestmentAttestationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_contractual_investment_attestation::CreateContractualInvestmentAttestation::orchestrate(&runtime_plugins, input)
             .await
     }

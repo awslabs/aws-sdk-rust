@@ -86,6 +86,7 @@ impl DeleteServiceLevelObjectiveFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_service_level_objective::DeleteServiceLevelObjective::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DisassociateApplicationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disassociate_applications::DisassociateApplications::orchestrate(&runtime_plugins, input).await
     }
 

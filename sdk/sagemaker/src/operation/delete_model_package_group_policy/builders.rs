@@ -86,6 +86,7 @@ impl DeleteModelPackageGroupPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_model_package_group_policy::DeleteModelPackageGroupPolicy::orchestrate(&runtime_plugins, input).await
     }
 

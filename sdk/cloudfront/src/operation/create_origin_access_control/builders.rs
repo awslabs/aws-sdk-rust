@@ -88,6 +88,7 @@ impl CreateOriginAccessControlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_origin_access_control::CreateOriginAccessControl::orchestrate(&runtime_plugins, input).await
     }
 

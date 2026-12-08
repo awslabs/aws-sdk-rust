@@ -86,6 +86,7 @@ impl GetMembershipFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_membership::GetMembership::orchestrate(&runtime_plugins, input).await
     }
 

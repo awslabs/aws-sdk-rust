@@ -86,6 +86,7 @@ impl RegisterDBProxyTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::register_db_proxy_targets::RegisterDBProxyTargets::orchestrate(&runtime_plugins, input).await
     }
 

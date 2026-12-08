@@ -109,6 +109,7 @@ impl RotateKeyOnDemandFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rotate_key_on_demand::RotateKeyOnDemand::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteEventSourceMappingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_event_source_mapping::DeleteEventSourceMapping::orchestrate(&runtime_plugins, input).await
     }
 

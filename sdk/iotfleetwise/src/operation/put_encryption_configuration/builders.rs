@@ -86,6 +86,7 @@ impl PutEncryptionConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_encryption_configuration::PutEncryptionConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

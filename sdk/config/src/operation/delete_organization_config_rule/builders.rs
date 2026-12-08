@@ -93,6 +93,7 @@ impl DeleteOrganizationConfigRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_organization_config_rule::DeleteOrganizationConfigRule::orchestrate(&runtime_plugins, input).await
     }
 

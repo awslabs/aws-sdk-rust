@@ -100,6 +100,7 @@ impl UpdateContainerInstancesStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_container_instances_state::UpdateContainerInstancesState::orchestrate(&runtime_plugins, input).await
     }
 

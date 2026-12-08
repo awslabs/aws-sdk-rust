@@ -108,6 +108,7 @@ impl GetBucketOwnershipControlsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bucket_ownership_controls::GetBucketOwnershipControls::orchestrate(&runtime_plugins, input).await
     }
 

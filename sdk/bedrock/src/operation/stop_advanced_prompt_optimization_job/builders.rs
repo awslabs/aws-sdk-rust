@@ -86,6 +86,7 @@ impl StopAdvancedPromptOptimizationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_advanced_prompt_optimization_job::StopAdvancedPromptOptimizationJob::orchestrate(&runtime_plugins, input).await
     }
 

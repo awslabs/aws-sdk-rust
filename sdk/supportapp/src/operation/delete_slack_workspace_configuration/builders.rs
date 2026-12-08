@@ -86,6 +86,7 @@ impl DeleteSlackWorkspaceConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_slack_workspace_configuration::DeleteSlackWorkspaceConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

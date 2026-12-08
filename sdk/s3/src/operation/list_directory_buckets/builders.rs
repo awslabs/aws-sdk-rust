@@ -106,6 +106,7 @@ impl ListDirectoryBucketsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_directory_buckets::ListDirectoryBuckets::orchestrate(&runtime_plugins, input).await
     }
 

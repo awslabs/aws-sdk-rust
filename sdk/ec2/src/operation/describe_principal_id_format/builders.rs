@@ -88,6 +88,7 @@ impl DescribePrincipalIdFormatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_principal_id_format::DescribePrincipalIdFormat::orchestrate(&runtime_plugins, input).await
     }
 

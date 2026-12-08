@@ -86,6 +86,7 @@ impl GetOauth2CredentialProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_oauth2_credential_provider::GetOauth2CredentialProvider::orchestrate(&runtime_plugins, input).await
     }
 

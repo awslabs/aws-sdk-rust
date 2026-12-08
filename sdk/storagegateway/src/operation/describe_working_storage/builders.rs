@@ -89,6 +89,7 @@ impl DescribeWorkingStorageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_working_storage::DescribeWorkingStorage::orchestrate(&runtime_plugins, input).await
     }
 

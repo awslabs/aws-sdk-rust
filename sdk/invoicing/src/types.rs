@@ -17,6 +17,8 @@ pub use crate::types::_einvoice_delivery_preference::EinvoiceDeliveryPreference;
 
 pub use crate::types::_marketplace_punch_out_preference::MarketplacePunchOutPreference;
 
+pub use crate::types::_document_format::DocumentFormat;
+
 pub use crate::types::_invoice_pdf::InvoicePdf;
 
 pub use crate::types::_procurement_portal_preference::ProcurementPortalPreference;
@@ -134,6 +136,8 @@ mod _date_interval;
 mod _discounts_breakdown;
 
 mod _discounts_breakdown_amount;
+
+mod _document_format;
 
 mod _einvoice_delivery_attachment_type;
 

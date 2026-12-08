@@ -86,6 +86,7 @@ impl SearchProductsAsAdminFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_products_as_admin::SearchProductsAsAdmin::orchestrate(&runtime_plugins, input).await
     }
 

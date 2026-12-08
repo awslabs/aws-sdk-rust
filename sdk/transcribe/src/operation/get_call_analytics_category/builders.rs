@@ -87,6 +87,7 @@ impl GetCallAnalyticsCategoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_call_analytics_category::GetCallAnalyticsCategory::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ResumeCampaignFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_campaign::ResumeCampaign::orchestrate(&runtime_plugins, input).await
     }
 

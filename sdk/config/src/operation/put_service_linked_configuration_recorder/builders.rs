@@ -97,6 +97,7 @@ impl PutServiceLinkedConfigurationRecorderFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::put_service_linked_configuration_recorder::PutServiceLinkedConfigurationRecorder::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetWhatsAppBusinessPublicKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_whats_app_business_public_key::GetWhatsAppBusinessPublicKey::orchestrate(&runtime_plugins, input).await
     }
 

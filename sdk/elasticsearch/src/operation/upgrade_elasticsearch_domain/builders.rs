@@ -86,6 +86,7 @@ impl UpgradeElasticsearchDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::upgrade_elasticsearch_domain::UpgradeElasticsearchDomain::orchestrate(&runtime_plugins, input).await
     }
 

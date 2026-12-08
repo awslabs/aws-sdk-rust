@@ -87,6 +87,7 @@ impl DescribeAlarmsForMetricFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_alarms_for_metric::DescribeAlarmsForMetric::orchestrate(&runtime_plugins, input).await
     }
 

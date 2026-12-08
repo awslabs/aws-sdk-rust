@@ -86,6 +86,7 @@ impl ListRestoreTestingPlansFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_restore_testing_plans::ListRestoreTestingPlans::orchestrate(&runtime_plugins, input).await
     }
 

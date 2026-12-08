@@ -86,6 +86,7 @@ impl UpdateTrackerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_tracker::UpdateTracker::orchestrate(&runtime_plugins, input).await
     }
 

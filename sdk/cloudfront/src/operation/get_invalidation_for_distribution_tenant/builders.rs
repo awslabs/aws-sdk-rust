@@ -89,6 +89,7 @@ impl GetInvalidationForDistributionTenantFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_invalidation_for_distribution_tenant::GetInvalidationForDistributionTenant::orchestrate(&runtime_plugins, input).await
     }
 

@@ -37,6 +37,7 @@ pub struct ConverseFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
     inner: crate::operation::converse::builders::ConverseInputBuilder,
     config_override: ::std::option::Option<crate::config::Builder>,
+    document_union_decode_mode: ::std::option::Option<::aws_smithy_schema::serde::DocumentUnionDecodeMode>,
 }
 impl crate::client::customize::internal::CustomizableSend<crate::operation::converse::ConverseOutput, crate::operation::converse::ConverseError>
     for ConverseFluentBuilder
@@ -57,6 +58,7 @@ impl ConverseFluentBuilder {
             handle,
             inner: ::std::default::Default::default(),
             config_override: ::std::option::Option::None,
+            document_union_decode_mode: ::std::option::Option::None,
         }
     }
     /// Access the Converse as a reference.
@@ -89,6 +91,12 @@ impl ConverseFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+        let runtime_plugins = match self.document_union_decode_mode {
+            ::std::option::Option::Some(mode) => {
+                runtime_plugins.with_operation_plugin(crate::document_union_decode_mode::document_union_decode_mode_plugin(mode))
+            }
+            ::std::option::Option::None => runtime_plugins,
+        };
         crate::operation::converse::Converse::orchestrate(&runtime_plugins, input).await
     }
 
@@ -107,6 +115,34 @@ impl ConverseFluentBuilder {
     pub(crate) fn set_config_override(&mut self, config_override: ::std::option::Option<crate::config::Builder>) -> &mut Self {
         self.config_override = config_override;
         self
+    }
+    /// Sets how this operation's response reads union members that hold documents.
+    ///
+    /// This operation's response holds unions with a member whose value holds documents. Such a member has two
+    /// variants, such as `Json(Document)` and `JsonV2(DocumentV2)`. With
+    /// [`DocumentUnionDecodeMode::V1`](::aws_smithy_schema::serde::DocumentUnionDecodeMode::V1), the default, the response uses the original variant. With
+    /// [`DocumentUnionDecodeMode::V2`](::aws_smithy_schema::serde::DocumentUnionDecodeMode::V2), it uses the `DocumentV2` variant for every such member,
+    /// including a value that a `Document` could hold. The mode applies to the whole response, including nested
+    /// unions, modeled errors, and the events of an event stream. Requests accept either variant regardless of the
+    /// mode.
+    pub fn document_union_decode_mode(mut self, input: ::aws_smithy_schema::serde::DocumentUnionDecodeMode) -> Self {
+        self.document_union_decode_mode = ::std::option::Option::Some(input);
+        self
+    }
+
+    /// Sets or clears how this operation's response reads union members that hold documents.
+    ///
+    /// `None` uses the default, [`DocumentUnionDecodeMode::V1`](::aws_smithy_schema::serde::DocumentUnionDecodeMode::V1). See
+    /// [`document_union_decode_mode`](Self::document_union_decode_mode).
+    pub fn set_document_union_decode_mode(mut self, input: ::std::option::Option<::aws_smithy_schema::serde::DocumentUnionDecodeMode>) -> Self {
+        self.document_union_decode_mode = input;
+        self
+    }
+
+    /// Returns how this operation's response reads union members that hold documents, if it was set. See
+    /// [`document_union_decode_mode`](Self::document_union_decode_mode).
+    pub fn get_document_union_decode_mode(&self) -> &::std::option::Option<::aws_smithy_schema::serde::DocumentUnionDecodeMode> {
+        &self.document_union_decode_mode
     }
     /// <p>Specifies the model or throughput with which to run inference, or the prompt resource to use in inference. The value depends on the resource that you use:</p>
     /// <ul>
@@ -274,6 +310,27 @@ impl ConverseFluentBuilder {
     /// <p>Additional inference parameters that the model supports, beyond the base set of inference parameters that <code>Converse</code> and <code>ConverseStream</code> support in the <code>inferenceConfig</code> field. For more information, see <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters.html">Model parameters</a>.</p>
     pub fn get_additional_model_request_fields(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_additional_model_request_fields()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields).
+    /// When it is set, the built value's `additional_model_request_fields` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_model_request_fields_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.additional_model_request_fields_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields) take effect again.
+    pub fn set_additional_model_request_fields_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_additional_model_request_fields_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, if one was set.
+    pub fn get_additional_model_request_fields_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_additional_model_request_fields_v2()
     }
     ///
     /// Adds a key-value pair to `promptVariables`.

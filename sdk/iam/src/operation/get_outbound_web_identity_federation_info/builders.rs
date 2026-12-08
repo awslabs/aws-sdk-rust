@@ -89,6 +89,7 @@ impl GetOutboundWebIdentityFederationInfoFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_outbound_web_identity_federation_info::GetOutboundWebIdentityFederationInfo::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl CreateMonitoringSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_monitoring_subscription::CreateMonitoringSubscription::orchestrate(&runtime_plugins, input).await
     }
 

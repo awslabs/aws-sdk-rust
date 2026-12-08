@@ -89,6 +89,7 @@ impl ListApplicationOperationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_application_operations::ListApplicationOperations::orchestrate(&runtime_plugins, input).await
     }
 

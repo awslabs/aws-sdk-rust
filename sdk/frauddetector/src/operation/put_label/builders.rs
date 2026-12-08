@@ -80,6 +80,7 @@ impl PutLabelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_label::PutLabel::orchestrate(&runtime_plugins, input).await
     }
 

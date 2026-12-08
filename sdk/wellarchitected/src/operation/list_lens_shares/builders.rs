@@ -86,6 +86,7 @@ impl ListLensSharesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_lens_shares::ListLensShares::orchestrate(&runtime_plugins, input).await
     }
 

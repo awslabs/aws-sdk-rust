@@ -88,6 +88,7 @@ impl CreateAirflowUiUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_airflow_ui_url::CreateAirflowUiUrl::orchestrate(&runtime_plugins, input).await
     }
 

@@ -103,6 +103,7 @@ impl DeletePlaceIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_place_index::DeletePlaceIndex::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteLineageEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_lineage_event::DeleteLineageEvent::orchestrate(&runtime_plugins, input).await
     }
 

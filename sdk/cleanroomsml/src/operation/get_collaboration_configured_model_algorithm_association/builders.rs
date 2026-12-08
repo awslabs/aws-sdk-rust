@@ -83,6 +83,7 @@ impl GetCollaborationConfiguredModelAlgorithmAssociationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_collaboration_configured_model_algorithm_association::GetCollaborationConfiguredModelAlgorithmAssociation::orchestrate(
             &runtime_plugins,
             input,

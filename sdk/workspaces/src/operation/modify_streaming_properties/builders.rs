@@ -86,6 +86,7 @@ impl ModifyStreamingPropertiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_streaming_properties::ModifyStreamingProperties::orchestrate(&runtime_plugins, input).await
     }
 

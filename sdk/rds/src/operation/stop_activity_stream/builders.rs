@@ -87,6 +87,7 @@ impl StopActivityStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_activity_stream::StopActivityStream::orchestrate(&runtime_plugins, input).await
     }
 

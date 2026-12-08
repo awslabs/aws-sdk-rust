@@ -2,7 +2,7 @@
 
 /// <p>A per-run configuration that overrides or merges with fields from <code>DefaultRunSetting</code> for a specific run.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct InlineSetting {
     /// <p>A customer-provided unique identifier for this run configuration within the batch. After submission, use <code>ListRunsInBatch</code> to map each <code>runSettingId</code> to the HealthOmics-generated <code>runId</code>.</p>
     pub run_setting_id: ::std::string::String,
@@ -20,6 +20,8 @@ pub struct InlineSetting {
     pub run_tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     /// <p>Per-run engine-specific settings. Use this field to specify configuration options that are specific to the workflow engine (for example, Nextflow profiles, Nextflow runtime configuration). Overrides <code>defaultRunSetting.engineSettings</code> for this run.</p>
     pub engine_settings: ::std::option::Option<::aws_smithy_types::Document>,
+    parameters_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    engine_settings_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl InlineSetting {
     /// <p>A customer-provided unique identifier for this run configuration within the batch. After submission, use <code>ListRunsInBatch</code> to map each <code>runSettingId</code> to the HealthOmics-generated <code>runId</code>.</p>
@@ -56,6 +58,50 @@ impl InlineSetting {
         self.engine_settings.as_ref()
     }
 }
+impl ::std::fmt::Debug for InlineSetting {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("InlineSetting");
+        formatter.field("run_setting_id", &self.run_setting_id);
+        formatter.field("name", &self.name);
+        formatter.field("output_uri", &self.output_uri);
+        formatter.field("priority", &self.priority);
+        formatter.field("parameters", &self.parameters);
+        formatter.field("output_bucket_owner_id", &self.output_bucket_owner_id);
+        formatter.field("run_tags", &self.run_tags);
+        formatter.field("engine_settings", &self.engine_settings);
+        formatter.finish()
+    }
+}
+impl InlineSetting {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`, unless `parameters` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `parameters` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `parameters` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `parameters`.
+    pub fn parameters_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.parameters_v2.0.as_ref(), self.parameters.as_ref())
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`, unless `engine_settings` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `engine_settings` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `engine_settings` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `engine_settings`.
+    pub fn engine_settings_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.engine_settings_v2.0.as_ref(), self.engine_settings.as_ref())
+    }
+}
 impl InlineSetting {
     /// Creates a new builder-style object to manufacture [`InlineSetting`](crate::types::InlineSetting).
     pub fn builder() -> crate::types::builders::InlineSettingBuilder {
@@ -64,7 +110,7 @@ impl InlineSetting {
 }
 
 /// A builder for [`InlineSetting`](crate::types::InlineSetting).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct InlineSettingBuilder {
     pub(crate) run_setting_id: ::std::option::Option<::std::string::String>,
@@ -75,6 +121,8 @@ pub struct InlineSettingBuilder {
     pub(crate) output_bucket_owner_id: ::std::option::Option<::std::string::String>,
     pub(crate) run_tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) engine_settings: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) parameters_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) engine_settings_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl InlineSettingBuilder {
     /// <p>A customer-provided unique identifier for this run configuration within the batch. After submission, use <code>ListRunsInBatch</code> to map each <code>runSettingId</code> to the HealthOmics-generated <code>runId</code>.</p>
@@ -196,6 +244,48 @@ impl InlineSettingBuilder {
     pub fn get_engine_settings(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.engine_settings
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `parameters` or [`set_parameters`](Self::set_parameters).
+    /// When it is set, the built value's `parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn parameters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.parameters_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `parameters` or [`set_parameters`](Self::set_parameters) take effect again.
+    pub fn set_parameters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.parameters_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`, if one was set.
+    pub fn get_parameters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.parameters_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `engine_settings` or [`set_engine_settings`](Self::set_engine_settings).
+    /// When it is set, the built value's `engine_settings` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn engine_settings_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.engine_settings_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`.
+    ///
+    /// Clearing it with `None` lets a value set with `engine_settings` or [`set_engine_settings`](Self::set_engine_settings) take effect again.
+    pub fn set_engine_settings_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.engine_settings_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `engine_settings`, if one was set.
+    pub fn get_engine_settings_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.engine_settings_v2
+    }
     /// Consumes the builder and constructs a [`InlineSetting`](crate::types::InlineSetting).
     /// This method will fail if any of the following fields are not set:
     /// - [`run_setting_id`](crate::types::builders::InlineSettingBuilder::run_setting_id)
@@ -210,10 +300,26 @@ impl InlineSettingBuilder {
             name: self.name,
             output_uri: self.output_uri,
             priority: self.priority,
-            parameters: self.parameters,
+            parameters: crate::document_v2_slot::public_value(self.parameters_v2.as_ref(), self.parameters),
             output_bucket_owner_id: self.output_bucket_owner_id,
             run_tags: self.run_tags,
-            engine_settings: self.engine_settings,
+            engine_settings: crate::document_v2_slot::public_value(self.engine_settings_v2.as_ref(), self.engine_settings),
+            parameters_v2: crate::document_v2_slot::DocumentV2Slot(self.parameters_v2),
+            engine_settings_v2: crate::document_v2_slot::DocumentV2Slot(self.engine_settings_v2),
         })
+    }
+}
+impl ::std::fmt::Debug for InlineSettingBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("InlineSettingBuilder");
+        formatter.field("run_setting_id", &self.run_setting_id);
+        formatter.field("name", &self.name);
+        formatter.field("output_uri", &self.output_uri);
+        formatter.field("priority", &self.priority);
+        formatter.field("parameters", &self.parameters);
+        formatter.field("output_bucket_owner_id", &self.output_bucket_owner_id);
+        formatter.field("run_tags", &self.run_tags);
+        formatter.field("engine_settings", &self.engine_settings);
+        formatter.finish()
     }
 }

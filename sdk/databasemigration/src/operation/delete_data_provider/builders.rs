@@ -89,6 +89,7 @@ impl DeleteDataProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_data_provider::DeleteDataProvider::orchestrate(&runtime_plugins, input).await
     }
 

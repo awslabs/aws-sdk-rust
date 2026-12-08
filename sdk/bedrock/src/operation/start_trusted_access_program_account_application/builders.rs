@@ -88,6 +88,7 @@ impl StartTrustedAccessProgramAccountApplicationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::start_trusted_access_program_account_application::StartTrustedAccessProgramAccountApplication::orchestrate(
             &runtime_plugins,
             input,

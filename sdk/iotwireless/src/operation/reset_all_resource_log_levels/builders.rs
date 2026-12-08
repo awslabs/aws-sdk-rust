@@ -86,6 +86,7 @@ impl ResetAllResourceLogLevelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_all_resource_log_levels::ResetAllResourceLogLevels::orchestrate(&runtime_plugins, input).await
     }
 

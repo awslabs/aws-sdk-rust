@@ -86,6 +86,7 @@ impl RestoreGraphFromSnapshotFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_graph_from_snapshot::RestoreGraphFromSnapshot::orchestrate(&runtime_plugins, input).await
     }
 

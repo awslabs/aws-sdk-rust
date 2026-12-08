@@ -87,6 +87,7 @@ impl ListVolumeRecoveryPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_volume_recovery_points::ListVolumeRecoveryPoints::orchestrate(&runtime_plugins, input).await
     }
 

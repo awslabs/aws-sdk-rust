@@ -88,6 +88,7 @@ impl ExecuteCommandFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::execute_command::ExecuteCommand::orchestrate(&runtime_plugins, input).await
     }
 

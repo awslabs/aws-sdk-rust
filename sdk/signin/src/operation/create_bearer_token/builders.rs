@@ -86,6 +86,7 @@ impl CreateBearerTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_bearer_token::CreateBearerToken::orchestrate(&runtime_plugins, input).await
     }
 

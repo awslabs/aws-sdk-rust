@@ -71,7 +71,8 @@ impl CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutputBuilder {
     /// Consumes the builder and constructs a [`CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput`](crate::operation::create_local_gateway_route_table_virtual_interface_group_association::CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput).
     pub fn build(self) -> crate::operation::create_local_gateway_route_table_virtual_interface_group_association::CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput{
         crate::operation::create_local_gateway_route_table_virtual_interface_group_association::CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociationOutput {
-            local_gateway_route_table_virtual_interface_group_association: self.local_gateway_route_table_virtual_interface_group_association
+            local_gateway_route_table_virtual_interface_group_association:
+                self.local_gateway_route_table_virtual_interface_group_association
             ,
             _request_id: self._request_id,
         }

@@ -86,6 +86,7 @@ impl UntagWorkloadIdentityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::untag_workload_identity_provider::UntagWorkloadIdentityProvider::orchestrate(&runtime_plugins, input).await
     }
 

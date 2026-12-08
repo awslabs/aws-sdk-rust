@@ -86,6 +86,7 @@ impl GetDatastoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_datastore::GetDatastore::orchestrate(&runtime_plugins, input).await
     }
 

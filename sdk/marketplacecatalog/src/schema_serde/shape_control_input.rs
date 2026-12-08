@@ -46,7 +46,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ControlInp
             let val = &self.control_id;
             ser.write_string(&CONTROLINPUT_MEMBER_CONTROL_ID, val)?;
         }
-        if let Some(ref val) = self.input {
+        if let Some(val) = self.input_v2() {
+            ser.write_document_v2(&CONTROLINPUT_MEMBER_INPUT, val)?;
+        } else if let Some(ref val) = self.input {
             ser.write_document(&CONTROLINPUT_MEMBER_INPUT, val)?;
         }
         Ok(())
@@ -73,7 +75,7 @@ impl crate::types::builders::ControlInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.input = Some(deser.read_document(member)?);
+                        self.input_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

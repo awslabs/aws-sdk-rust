@@ -88,6 +88,7 @@ impl ListRecoveryPointsByResourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_recovery_points_by_resource::ListRecoveryPointsByResource::orchestrate(&runtime_plugins, input).await
     }
 

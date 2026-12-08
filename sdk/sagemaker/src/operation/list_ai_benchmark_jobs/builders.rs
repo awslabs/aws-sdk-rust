@@ -86,6 +86,7 @@ impl ListAIBenchmarkJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ai_benchmark_jobs::ListAIBenchmarkJobs::orchestrate(&runtime_plugins, input).await
     }
 

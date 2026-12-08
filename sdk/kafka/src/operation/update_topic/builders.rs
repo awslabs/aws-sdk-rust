@@ -86,6 +86,7 @@ impl UpdateTopicFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_topic::UpdateTopic::orchestrate(&runtime_plugins, input).await
     }
 

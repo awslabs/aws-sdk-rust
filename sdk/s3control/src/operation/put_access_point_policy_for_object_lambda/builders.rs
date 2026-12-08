@@ -99,6 +99,7 @@ impl PutAccessPointPolicyForObjectLambdaFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::put_access_point_policy_for_object_lambda::PutAccessPointPolicyForObjectLambda::orchestrate(&runtime_plugins, input).await
     }
 

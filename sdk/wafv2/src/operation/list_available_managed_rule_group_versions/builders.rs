@@ -89,6 +89,7 @@ impl ListAvailableManagedRuleGroupVersionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_available_managed_rule_group_versions::ListAvailableManagedRuleGroupVersions::orchestrate(&runtime_plugins, input)
             .await
     }

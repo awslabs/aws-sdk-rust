@@ -95,6 +95,7 @@ impl GetDefaultKeyReplicationRegionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_default_key_replication_regions::GetDefaultKeyReplicationRegions::orchestrate(&runtime_plugins, input).await
     }
 

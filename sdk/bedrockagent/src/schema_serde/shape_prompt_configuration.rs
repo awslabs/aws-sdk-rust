@@ -132,7 +132,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::PromptConf
         if let Some(ref val) = self.foundation_model {
             ser.write_string(&PROMPTCONFIGURATION_MEMBER_FOUNDATION_MODEL, val)?;
         }
-        if let Some(ref val) = self.additional_model_request_fields {
+        if let Some(val) = self.additional_model_request_fields_v2() {
+            ser.write_document_v2(&PROMPTCONFIGURATION_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
+        } else if let Some(ref val) = self.additional_model_request_fields {
             ser.write_document(&PROMPTCONFIGURATION_MEMBER_ADDITIONAL_MODEL_REQUEST_FIELDS, val)?;
         }
         Ok(())
@@ -205,7 +207,7 @@ impl crate::types::builders::PromptConfigurationBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.additional_model_request_fields = Some(deser.read_document(member)?);
+                        self.additional_model_request_fields_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

@@ -44,6 +44,8 @@ pub struct ServiceSummary {
     pub ou_id: ::std::option::Option<::std::string::String>,
     /// <p>Displayed only if caller has access.</p>
     pub account_id: ::std::option::Option<::std::string::String>,
+    /// <p>The resilience score of the service, without its signals.</p>
+    pub resilience_score: ::std::option::Option<crate::types::ResilienceScoreSummary>,
     /// <p>The timestamp when the service was created.</p>
     pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The timestamp when the service was last updated.</p>
@@ -126,6 +128,10 @@ impl ServiceSummary {
     pub fn account_id(&self) -> ::std::option::Option<&str> {
         self.account_id.as_deref()
     }
+    /// <p>The resilience score of the service, without its signals.</p>
+    pub fn resilience_score(&self) -> ::std::option::Option<&crate::types::ResilienceScoreSummary> {
+        self.resilience_score.as_ref()
+    }
     /// <p>The timestamp when the service was created.</p>
     pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.created_at.as_ref()
@@ -161,6 +167,7 @@ pub struct ServiceSummaryBuilder {
     pub(crate) organization_id: ::std::option::Option<::std::string::String>,
     pub(crate) ou_id: ::std::option::Option<::std::string::String>,
     pub(crate) account_id: ::std::option::Option<::std::string::String>,
+    pub(crate) resilience_score: ::std::option::Option<crate::types::ResilienceScoreSummary>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
@@ -419,6 +426,20 @@ impl ServiceSummaryBuilder {
     pub fn get_account_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.account_id
     }
+    /// <p>The resilience score of the service, without its signals.</p>
+    pub fn resilience_score(mut self, input: crate::types::ResilienceScoreSummary) -> Self {
+        self.resilience_score = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The resilience score of the service, without its signals.</p>
+    pub fn set_resilience_score(mut self, input: ::std::option::Option<crate::types::ResilienceScoreSummary>) -> Self {
+        self.resilience_score = input;
+        self
+    }
+    /// <p>The resilience score of the service, without its signals.</p>
+    pub fn get_resilience_score(&self) -> &::std::option::Option<crate::types::ResilienceScoreSummary> {
+        &self.resilience_score
+    }
     /// <p>The timestamp when the service was created.</p>
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
@@ -478,6 +499,7 @@ impl ServiceSummaryBuilder {
             organization_id: self.organization_id,
             ou_id: self.ou_id,
             account_id: self.account_id,
+            resilience_score: self.resilience_score,
             created_at: self.created_at,
             updated_at: self.updated_at,
         })

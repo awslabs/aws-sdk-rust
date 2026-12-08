@@ -86,6 +86,7 @@ impl DescribeApplicationAssociationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_application_associations::DescribeApplicationAssociations::orchestrate(&runtime_plugins, input).await
     }
 

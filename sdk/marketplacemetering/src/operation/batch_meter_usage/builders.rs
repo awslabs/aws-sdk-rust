@@ -100,6 +100,7 @@ impl BatchMeterUsageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_meter_usage::BatchMeterUsage::orchestrate(&runtime_plugins, input).await
     }
 

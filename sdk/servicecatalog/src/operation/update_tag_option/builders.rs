@@ -86,6 +86,7 @@ impl UpdateTagOptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_tag_option::UpdateTagOption::orchestrate(&runtime_plugins, input).await
     }
 

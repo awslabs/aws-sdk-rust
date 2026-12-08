@@ -86,6 +86,7 @@ impl DeleteRefreshScheduleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_refresh_schedule::DeleteRefreshSchedule::orchestrate(&runtime_plugins, input).await
     }
 

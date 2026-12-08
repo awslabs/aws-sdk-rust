@@ -87,6 +87,7 @@ impl ImportDecoderManifestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_decoder_manifest::ImportDecoderManifest::orchestrate(&runtime_plugins, input).await
     }
 

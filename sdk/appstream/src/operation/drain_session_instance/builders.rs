@@ -86,6 +86,7 @@ impl DrainSessionInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::drain_session_instance::DrainSessionInstance::orchestrate(&runtime_plugins, input).await
     }
 

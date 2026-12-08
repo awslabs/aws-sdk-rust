@@ -90,6 +90,7 @@ impl DeleteDimensionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_dimension::DeleteDimension::orchestrate(&runtime_plugins, input).await
     }
 

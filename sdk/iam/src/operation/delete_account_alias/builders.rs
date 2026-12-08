@@ -86,6 +86,7 @@ impl DeleteAccountAliasFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_account_alias::DeleteAccountAlias::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetHealthCheckLastFailureReasonFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_health_check_last_failure_reason::GetHealthCheckLastFailureReason::orchestrate(&runtime_plugins, input).await
     }
 

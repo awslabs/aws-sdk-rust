@@ -86,6 +86,7 @@ impl CancelSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_subscription::CancelSubscription::orchestrate(&runtime_plugins, input).await
     }
 

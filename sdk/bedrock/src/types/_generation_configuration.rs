@@ -2,7 +2,7 @@
 
 /// <p>The configuration details for response generation based on retrieved text chunks.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct GenerationConfiguration {
     /// <p>Contains the template for the prompt that's sent to the model for response generation.</p>
     pub prompt_template: ::std::option::Option<crate::types::PromptTemplate>,
@@ -12,6 +12,8 @@ pub struct GenerationConfiguration {
     pub kb_inference_config: ::std::option::Option<crate::types::KbInferenceConfig>,
     /// <p>Additional model parameters and corresponding values not included in the <code>textInferenceConfig</code> structure for a knowledge base. This allows you to provide custom model parameters specific to the language model being used.</p>
     pub additional_model_request_fields: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
+    additional_model_request_fields_v2:
+        crate::document_v2_slot::DocumentV2Slot<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl GenerationConfiguration {
     /// <p>Contains the template for the prompt that's sent to the model for response generation.</p>
@@ -33,6 +35,37 @@ impl GenerationConfiguration {
         self.additional_model_request_fields.as_ref()
     }
 }
+impl ::std::fmt::Debug for GenerationConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("GenerationConfiguration");
+        formatter.field("prompt_template", &self.prompt_template);
+        formatter.field("guardrail_configuration", &self.guardrail_configuration);
+        formatter.field("kb_inference_config", &self.kb_inference_config);
+        formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.finish()
+    }
+}
+impl GenerationConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, unless `additional_model_request_fields` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `additional_model_request_fields` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `additional_model_request_fields` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `additional_model_request_fields`.
+    pub fn additional_model_request_fields_v2(
+        &self,
+    ) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        crate::document_v2_slot::current_companion(
+            self.additional_model_request_fields_v2.0.as_ref(),
+            self.additional_model_request_fields.as_ref(),
+        )
+    }
+}
 impl GenerationConfiguration {
     /// Creates a new builder-style object to manufacture [`GenerationConfiguration`](crate::types::GenerationConfiguration).
     pub fn builder() -> crate::types::builders::GenerationConfigurationBuilder {
@@ -41,7 +74,7 @@ impl GenerationConfiguration {
 }
 
 /// A builder for [`GenerationConfiguration`](crate::types::GenerationConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct GenerationConfigurationBuilder {
     pub(crate) prompt_template: ::std::option::Option<crate::types::PromptTemplate>,
@@ -49,6 +82,8 @@ pub struct GenerationConfigurationBuilder {
     pub(crate) kb_inference_config: ::std::option::Option<crate::types::KbInferenceConfig>,
     pub(crate) additional_model_request_fields:
         ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>>,
+    pub(crate) additional_model_request_fields_v2:
+        ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
 }
 impl GenerationConfigurationBuilder {
     /// <p>Contains the template for the prompt that's sent to the model for response generation.</p>
@@ -118,13 +153,62 @@ impl GenerationConfigurationBuilder {
     ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>> {
         &self.additional_model_request_fields
     }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_additional_model_request_fields_v2`](Self::set_additional_model_request_fields_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields).
+    /// When it is set, the built value's `additional_model_request_fields` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn additional_model_request_fields_v2(
+        mut self,
+        k: impl ::std::convert::Into<::std::string::String>,
+        v: ::aws_smithy_types::DocumentV2,
+    ) -> Self {
+        let mut hash_map = self.additional_model_request_fields_v2.unwrap_or_default();
+        hash_map.insert(k.into(), v);
+        self.additional_model_request_fields_v2 = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`.
+    ///
+    /// Clearing it with `None` lets a value set with `additional_model_request_fields` or [`set_additional_model_request_fields`](Self::set_additional_model_request_fields) take effect again.
+    pub fn set_additional_model_request_fields_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.additional_model_request_fields_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `additional_model_request_fields`, if one was set.
+    pub fn get_additional_model_request_fields_v2(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        &self.additional_model_request_fields_v2
+    }
     /// Consumes the builder and constructs a [`GenerationConfiguration`](crate::types::GenerationConfiguration).
     pub fn build(self) -> crate::types::GenerationConfiguration {
         crate::types::GenerationConfiguration {
             prompt_template: self.prompt_template,
             guardrail_configuration: self.guardrail_configuration,
             kb_inference_config: self.kb_inference_config,
-            additional_model_request_fields: self.additional_model_request_fields,
+            additional_model_request_fields: crate::document_v2_slot::public_value(
+                self.additional_model_request_fields_v2.as_ref(),
+                self.additional_model_request_fields,
+            ),
+            additional_model_request_fields_v2: crate::document_v2_slot::DocumentV2Slot(self.additional_model_request_fields_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for GenerationConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("GenerationConfigurationBuilder");
+        formatter.field("prompt_template", &self.prompt_template);
+        formatter.field("guardrail_configuration", &self.guardrail_configuration);
+        formatter.field("kb_inference_config", &self.kb_inference_config);
+        formatter.field("additional_model_request_fields", &self.additional_model_request_fields);
+        formatter.finish()
     }
 }

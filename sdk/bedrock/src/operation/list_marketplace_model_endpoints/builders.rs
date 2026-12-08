@@ -86,6 +86,7 @@ impl ListMarketplaceModelEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_marketplace_model_endpoints::ListMarketplaceModelEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

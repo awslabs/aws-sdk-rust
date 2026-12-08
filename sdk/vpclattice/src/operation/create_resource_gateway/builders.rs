@@ -86,6 +86,7 @@ impl CreateResourceGatewayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_resource_gateway::CreateResourceGateway::orchestrate(&runtime_plugins, input).await
     }
 

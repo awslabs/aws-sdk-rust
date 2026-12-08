@@ -86,6 +86,7 @@ impl ListSourceEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_source_endpoints::ListSourceEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

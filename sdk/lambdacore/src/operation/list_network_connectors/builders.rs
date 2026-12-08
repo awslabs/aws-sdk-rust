@@ -87,6 +87,7 @@ impl ListNetworkConnectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_network_connectors::ListNetworkConnectors::orchestrate(&runtime_plugins, input).await
     }
 

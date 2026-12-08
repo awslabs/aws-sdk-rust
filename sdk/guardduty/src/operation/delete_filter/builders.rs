@@ -86,6 +86,7 @@ impl DeleteFilterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_filter::DeleteFilter::orchestrate(&runtime_plugins, input).await
     }
 

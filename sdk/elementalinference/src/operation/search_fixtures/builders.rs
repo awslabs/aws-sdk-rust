@@ -86,6 +86,7 @@ impl SearchFixturesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_fixtures::SearchFixtures::orchestrate(&runtime_plugins, input).await
     }
 

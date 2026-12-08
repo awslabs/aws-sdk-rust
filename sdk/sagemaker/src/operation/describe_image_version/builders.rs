@@ -86,6 +86,7 @@ impl DescribeImageVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_image_version::DescribeImageVersion::orchestrate(&runtime_plugins, input).await
     }
 

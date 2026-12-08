@@ -86,6 +86,7 @@ impl GetDomainNameFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_domain_name::GetDomainName::orchestrate(&runtime_plugins, input).await
     }
 

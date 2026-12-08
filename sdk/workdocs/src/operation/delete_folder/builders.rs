@@ -86,6 +86,7 @@ impl DeleteFolderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_folder::DeleteFolder::orchestrate(&runtime_plugins, input).await
     }
 

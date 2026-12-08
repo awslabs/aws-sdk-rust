@@ -86,6 +86,7 @@ impl DeleteIntermediateTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_intermediate_table::DeleteIntermediateTable::orchestrate(&runtime_plugins, input).await
     }
 

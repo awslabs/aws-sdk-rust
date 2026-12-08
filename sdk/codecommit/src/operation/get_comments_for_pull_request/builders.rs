@@ -88,6 +88,7 @@ impl GetCommentsForPullRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_comments_for_pull_request::GetCommentsForPullRequest::orchestrate(&runtime_plugins, input).await
     }
 

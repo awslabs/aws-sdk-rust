@@ -89,6 +89,7 @@ impl DecreaseNodeGroupsInGlobalReplicationGroupFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::decrease_node_groups_in_global_replication_group::DecreaseNodeGroupsInGlobalReplicationGroup::orchestrate(
             &runtime_plugins,
             input,

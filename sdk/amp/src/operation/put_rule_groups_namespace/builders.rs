@@ -90,6 +90,7 @@ impl PutRuleGroupsNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_rule_groups_namespace::PutRuleGroupsNamespace::orchestrate(&runtime_plugins, input).await
     }
 

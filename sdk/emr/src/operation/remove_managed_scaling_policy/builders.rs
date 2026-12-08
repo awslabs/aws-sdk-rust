@@ -86,6 +86,7 @@ impl RemoveManagedScalingPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::remove_managed_scaling_policy::RemoveManagedScalingPolicy::orchestrate(&runtime_plugins, input).await
     }
 

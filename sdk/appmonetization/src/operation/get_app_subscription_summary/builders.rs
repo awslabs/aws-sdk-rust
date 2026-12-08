@@ -86,6 +86,7 @@ impl GetAppSubscriptionSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_app_subscription_summary::GetAppSubscriptionSummary::orchestrate(&runtime_plugins, input).await
     }
 

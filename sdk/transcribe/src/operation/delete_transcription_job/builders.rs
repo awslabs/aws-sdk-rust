@@ -86,6 +86,7 @@ impl DeleteTranscriptionJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_transcription_job::DeleteTranscriptionJob::orchestrate(&runtime_plugins, input).await
     }
 

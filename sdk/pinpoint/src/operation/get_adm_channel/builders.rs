@@ -86,6 +86,7 @@ impl GetAdmChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_adm_channel::GetAdmChannel::orchestrate(&runtime_plugins, input).await
     }
 

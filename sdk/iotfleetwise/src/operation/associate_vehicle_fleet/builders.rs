@@ -86,6 +86,7 @@ impl AssociateVehicleFleetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_vehicle_fleet::AssociateVehicleFleet::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateCustomLogSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_custom_log_source::CreateCustomLogSource::orchestrate(&runtime_plugins, input).await
     }
 

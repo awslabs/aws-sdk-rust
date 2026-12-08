@@ -86,6 +86,7 @@ impl ListAppInstanceUserEndpointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_app_instance_user_endpoints::ListAppInstanceUserEndpoints::orchestrate(&runtime_plugins, input).await
     }
 

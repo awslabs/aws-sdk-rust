@@ -26,6 +26,8 @@ pub struct ExtractedInformation {
     /// <p><code>MAX_PACKAGE_FEATURE_ONLY</code>: Information extraction is only available in Amazon Connect Customer instances.</p></li>
     /// </ul>
     pub failure_code: ::std::option::Option<crate::types::ExtractedInformationFailureCode>,
+    /// <p>The stage of the contact from which the information was extracted. For extracted information, the value is <code>AGENT_INTERACTION</code>: the part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p>
+    pub interaction_stage: ::std::option::Option<crate::types::InteractionStage>,
 }
 impl ExtractedInformation {
     /// <p>The identifier of the extraction definition that produced this result.</p>
@@ -62,6 +64,10 @@ impl ExtractedInformation {
     pub fn failure_code(&self) -> ::std::option::Option<&crate::types::ExtractedInformationFailureCode> {
         self.failure_code.as_ref()
     }
+    /// <p>The stage of the contact from which the information was extracted. For extracted information, the value is <code>AGENT_INTERACTION</code>: the part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p>
+    pub fn interaction_stage(&self) -> ::std::option::Option<&crate::types::InteractionStage> {
+        self.interaction_stage.as_ref()
+    }
 }
 impl ExtractedInformation {
     /// Creates a new builder-style object to manufacture [`ExtractedInformation`](crate::types::ExtractedInformation).
@@ -79,6 +85,7 @@ pub struct ExtractedInformationBuilder {
     pub(crate) extraction_definition_display_label: ::std::option::Option<::std::string::String>,
     pub(crate) extracted_values: ::std::option::Option<::std::vec::Vec<crate::types::ExtractedInformationValue>>,
     pub(crate) failure_code: ::std::option::Option<crate::types::ExtractedInformationFailureCode>,
+    pub(crate) interaction_stage: ::std::option::Option<crate::types::InteractionStage>,
 }
 impl ExtractedInformationBuilder {
     /// <p>The identifier of the extraction definition that produced this result.</p>
@@ -195,6 +202,20 @@ impl ExtractedInformationBuilder {
     pub fn get_failure_code(&self) -> &::std::option::Option<crate::types::ExtractedInformationFailureCode> {
         &self.failure_code
     }
+    /// <p>The stage of the contact from which the information was extracted. For extracted information, the value is <code>AGENT_INTERACTION</code>: the part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p>
+    pub fn interaction_stage(mut self, input: crate::types::InteractionStage) -> Self {
+        self.interaction_stage = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The stage of the contact from which the information was extracted. For extracted information, the value is <code>AGENT_INTERACTION</code>: the part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p>
+    pub fn set_interaction_stage(mut self, input: ::std::option::Option<crate::types::InteractionStage>) -> Self {
+        self.interaction_stage = input;
+        self
+    }
+    /// <p>The stage of the contact from which the information was extracted. For extracted information, the value is <code>AGENT_INTERACTION</code>: the part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).</p>
+    pub fn get_interaction_stage(&self) -> &::std::option::Option<crate::types::InteractionStage> {
+        &self.interaction_stage
+    }
     /// Consumes the builder and constructs a [`ExtractedInformation`](crate::types::ExtractedInformation).
     pub fn build(self) -> crate::types::ExtractedInformation {
         crate::types::ExtractedInformation {
@@ -203,6 +224,7 @@ impl ExtractedInformationBuilder {
             extraction_definition_display_label: self.extraction_definition_display_label,
             extracted_values: self.extracted_values,
             failure_code: self.failure_code,
+            interaction_stage: self.interaction_stage,
         }
     }
 }

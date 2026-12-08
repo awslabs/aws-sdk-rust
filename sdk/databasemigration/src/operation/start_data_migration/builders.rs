@@ -86,6 +86,7 @@ impl StartDataMigrationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_data_migration::StartDataMigration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl ListSqlInjectionMatchSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_sql_injection_match_sets::ListSqlInjectionMatchSets::orchestrate(&runtime_plugins, input).await
     }
 

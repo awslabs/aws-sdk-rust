@@ -86,6 +86,7 @@ impl GetAuthorizersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_authorizers::GetAuthorizers::orchestrate(&runtime_plugins, input).await
     }
 

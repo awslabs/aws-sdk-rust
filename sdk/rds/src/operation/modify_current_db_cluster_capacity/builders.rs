@@ -93,6 +93,7 @@ impl ModifyCurrentDBClusterCapacityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_current_db_cluster_capacity::ModifyCurrentDBClusterCapacity::orchestrate(&runtime_plugins, input).await
     }
 

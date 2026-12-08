@@ -86,6 +86,7 @@ impl ValidateCloudConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_cloud_connector::ValidateCloudConnector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -94,6 +94,7 @@ impl UpdateMediaStorageConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_media_storage_configuration::UpdateMediaStorageConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

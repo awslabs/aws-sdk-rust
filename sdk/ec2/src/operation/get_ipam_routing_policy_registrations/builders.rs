@@ -86,6 +86,7 @@ impl GetIpamRoutingPolicyRegistrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ipam_routing_policy_registrations::GetIpamRoutingPolicyRegistrations::orchestrate(&runtime_plugins, input).await
     }
 

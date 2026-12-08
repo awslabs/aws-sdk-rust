@@ -87,6 +87,7 @@ impl DeleteScheduledAuditFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_scheduled_audit::DeleteScheduledAudit::orchestrate(&runtime_plugins, input).await
     }
 

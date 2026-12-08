@@ -86,6 +86,7 @@ impl SearchPublicRecordsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_public_records::SearchPublicRecords::orchestrate(&runtime_plugins, input).await
     }
 
@@ -141,6 +142,27 @@ impl SearchPublicRecordsFluentBuilder {
     /// Structured filter narrowing the results, in the grammar of Agent Registry's SearchDiscoverableRegistryRecords `filters`: `$eq`, `$ne` and `$in` on a field, with `$and` or `$or` over single-condition objects, never nested. Fields are `identifier`, `domain`, `recordType`, `descriptorType`, `provenance` and `recordVersion`, and `identifier` also takes `$prefix`. For example `{"recordType": {"$eq": "AGENT"}}` or `{"$or": \[{"recordType": {"$eq": "MCP"}}, {"domain": {"$eq": "acme.com"}}\]}`. Limits, the same ones Agent Registry applies: at most 10 conditions, `$in` takes 1-25 values, values are strings of 1-512 characters, and `{}` is invalid. A `document` can't carry `@length`, so the service enforces these and answers a filter past them with a ValidationException, as Agent Registry does.
     pub fn get_filters(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         self.inner.get_filters()
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `filters` or [`set_filters`](Self::set_filters).
+    /// When it is set, the built value's `filters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn filters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.filters_v2(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`.
+    ///
+    /// Clearing it with `None` lets a value set with `filters` or [`set_filters`](Self::set_filters) take effect again.
+    pub fn set_filters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.inner = self.inner.set_filters_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `filters`, if one was set.
+    pub fn get_filters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        self.inner.get_filters_v2()
     }
     /// Max records per page. Default 20, max 100.
     pub fn max_results(mut self, input: i32) -> Self {

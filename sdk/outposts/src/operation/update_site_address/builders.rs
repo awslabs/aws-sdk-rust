@@ -88,6 +88,7 @@ impl UpdateSiteAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_site_address::UpdateSiteAddress::orchestrate(&runtime_plugins, input).await
     }
 

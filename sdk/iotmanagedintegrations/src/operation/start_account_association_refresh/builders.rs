@@ -86,6 +86,7 @@ impl StartAccountAssociationRefreshFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_account_association_refresh::StartAccountAssociationRefresh::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteAnomalySubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_anomaly_subscription::DeleteAnomalySubscription::orchestrate(&runtime_plugins, input).await
     }
 

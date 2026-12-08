@@ -86,6 +86,7 @@ impl GetGraphqlApiFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_graphql_api::GetGraphqlApi::orchestrate(&runtime_plugins, input).await
     }
 

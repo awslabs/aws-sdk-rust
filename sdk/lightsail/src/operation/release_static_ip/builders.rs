@@ -86,6 +86,7 @@ impl ReleaseStaticIpFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::release_static_ip::ReleaseStaticIp::orchestrate(&runtime_plugins, input).await
     }
 

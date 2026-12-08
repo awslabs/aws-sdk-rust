@@ -86,6 +86,7 @@ impl DeleteUsageProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_usage_profile::DeleteUsageProfile::orchestrate(&runtime_plugins, input).await
     }
 

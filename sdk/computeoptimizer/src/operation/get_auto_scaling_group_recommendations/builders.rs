@@ -87,6 +87,7 @@ impl GetAutoScalingGroupRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_auto_scaling_group_recommendations::GetAutoScalingGroupRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

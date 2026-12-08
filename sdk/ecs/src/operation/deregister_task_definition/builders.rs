@@ -90,6 +90,7 @@ impl DeregisterTaskDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_task_definition::DeregisterTaskDefinition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartTelemetryQuerySessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_telemetry_query_session::StartTelemetryQuerySession::orchestrate(&runtime_plugins, input).await
     }
 

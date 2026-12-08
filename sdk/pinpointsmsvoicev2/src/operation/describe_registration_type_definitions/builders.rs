@@ -87,6 +87,7 @@ impl DescribeRegistrationTypeDefinitionsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_registration_type_definitions::DescribeRegistrationTypeDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

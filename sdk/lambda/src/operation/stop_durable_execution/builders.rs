@@ -86,6 +86,7 @@ impl StopDurableExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_durable_execution::StopDurableExecution::orchestrate(&runtime_plugins, input).await
     }
 

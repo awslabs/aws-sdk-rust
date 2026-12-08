@@ -87,6 +87,7 @@ impl StartSearchJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_search_job::StartSearchJob::orchestrate(&runtime_plugins, input).await
     }
 

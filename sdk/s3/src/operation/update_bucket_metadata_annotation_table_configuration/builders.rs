@@ -96,6 +96,7 @@ impl UpdateBucketMetadataAnnotationTableConfigurationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::update_bucket_metadata_annotation_table_configuration::UpdateBucketMetadataAnnotationTableConfiguration::orchestrate(
             &runtime_plugins,
             input,

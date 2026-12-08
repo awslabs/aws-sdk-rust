@@ -86,6 +86,7 @@ impl GetServiceSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_service_settings::GetServiceSettings::orchestrate(&runtime_plugins, input).await
     }
 

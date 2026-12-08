@@ -87,6 +87,7 @@ impl DeleteReplicationTaskAssessmentRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_replication_task_assessment_run::DeleteReplicationTaskAssessmentRun::orchestrate(&runtime_plugins, input).await
     }
 

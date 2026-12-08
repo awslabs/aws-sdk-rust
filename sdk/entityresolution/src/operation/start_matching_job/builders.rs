@@ -86,6 +86,7 @@ impl StartMatchingJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_matching_job::StartMatchingJob::orchestrate(&runtime_plugins, input).await
     }
 

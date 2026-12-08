@@ -88,6 +88,7 @@ impl AssociateResourcesToSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_resources_to_subscription::AssociateResourcesToSubscription::orchestrate(&runtime_plugins, input).await
     }
 

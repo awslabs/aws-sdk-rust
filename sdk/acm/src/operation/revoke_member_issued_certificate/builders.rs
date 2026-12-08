@@ -86,6 +86,7 @@ impl RevokeMemberIssuedCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_member_issued_certificate::RevokeMemberIssuedCertificate::orchestrate(&runtime_plugins, input).await
     }
 

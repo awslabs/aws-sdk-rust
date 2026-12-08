@@ -86,6 +86,7 @@ impl PutSyslogConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_syslog_configuration::PutSyslogConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

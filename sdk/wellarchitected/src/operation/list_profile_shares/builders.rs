@@ -86,6 +86,7 @@ impl ListProfileSharesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_profile_shares::ListProfileShares::orchestrate(&runtime_plugins, input).await
     }
 

@@ -90,6 +90,7 @@ impl GetRepositorySyncStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_repository_sync_status::GetRepositorySyncStatus::orchestrate(&runtime_plugins, input).await
     }
 

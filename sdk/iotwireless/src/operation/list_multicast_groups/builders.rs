@@ -86,6 +86,7 @@ impl ListMulticastGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_multicast_groups::ListMulticastGroups::orchestrate(&runtime_plugins, input).await
     }
 

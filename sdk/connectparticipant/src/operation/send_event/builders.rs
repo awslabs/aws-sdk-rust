@@ -87,6 +87,7 @@ impl SendEventFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_event::SendEvent::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl CreateCentralizationRuleForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_centralization_rule_for_organization::CreateCentralizationRuleForOrganization::orchestrate(&runtime_plugins, input)
             .await
     }

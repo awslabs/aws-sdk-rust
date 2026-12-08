@@ -88,6 +88,7 @@ impl SetDefaultPolicyVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_default_policy_version::SetDefaultPolicyVersion::orchestrate(&runtime_plugins, input).await
     }
 

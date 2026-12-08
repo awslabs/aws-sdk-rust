@@ -86,6 +86,7 @@ impl DeleteImageRecipeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_image_recipe::DeleteImageRecipe::orchestrate(&runtime_plugins, input).await
     }
 

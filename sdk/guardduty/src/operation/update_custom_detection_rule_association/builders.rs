@@ -89,6 +89,7 @@ impl UpdateCustomDetectionRuleAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_custom_detection_rule_association::UpdateCustomDetectionRuleAssociation::orchestrate(&runtime_plugins, input).await
     }
 

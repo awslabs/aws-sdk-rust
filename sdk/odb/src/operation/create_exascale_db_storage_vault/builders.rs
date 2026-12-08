@@ -87,6 +87,7 @@ impl CreateExascaleDbStorageVaultFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_exascale_db_storage_vault::CreateExascaleDbStorageVault::orchestrate(&runtime_plugins, input).await
     }
 

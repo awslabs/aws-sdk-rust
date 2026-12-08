@@ -86,6 +86,7 @@ impl GetRecommendationReportDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_recommendation_report_details::GetRecommendationReportDetails::orchestrate(&runtime_plugins, input).await
     }
 

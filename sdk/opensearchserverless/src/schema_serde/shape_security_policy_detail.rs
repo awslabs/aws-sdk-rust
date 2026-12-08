@@ -112,7 +112,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::SecurityPo
         if let Some(ref val) = self.description {
             ser.write_string(&SECURITYPOLICYDETAIL_MEMBER_DESCRIPTION, val)?;
         }
-        if let Some(ref val) = self.policy {
+        if let Some(val) = self.policy_v2() {
+            ser.write_document_v2(&SECURITYPOLICYDETAIL_MEMBER_POLICY, val)?;
+        } else if let Some(ref val) = self.policy {
             ser.write_document(&SECURITYPOLICYDETAIL_MEMBER_POLICY, val)?;
         }
         if let Some(ref val) = self.created_date {
@@ -170,7 +172,7 @@ impl crate::types::builders::SecurityPolicyDetailBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.policy = Some(deser.read_document(member)?);
+                        self.policy_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(5) => {

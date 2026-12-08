@@ -86,6 +86,7 @@ impl UpdateAppImageConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_app_image_config::UpdateAppImageConfig::orchestrate(&runtime_plugins, input).await
     }
 

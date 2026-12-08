@@ -87,6 +87,7 @@ impl DeleteClientBrandingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_client_branding::DeleteClientBranding::orchestrate(&runtime_plugins, input).await
     }
 

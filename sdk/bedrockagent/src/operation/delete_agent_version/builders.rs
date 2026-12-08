@@ -86,6 +86,7 @@ impl DeleteAgentVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_agent_version::DeleteAgentVersion::orchestrate(&runtime_plugins, input).await
     }
 

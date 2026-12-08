@@ -86,6 +86,7 @@ impl ListGroupingStatusesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_grouping_statuses::ListGroupingStatuses::orchestrate(&runtime_plugins, input).await
     }
 

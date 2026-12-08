@@ -86,6 +86,7 @@ impl ListSavingsPlansPurchaseRecommendationGenerationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::list_savings_plans_purchase_recommendation_generation::ListSavingsPlansPurchaseRecommendationGeneration::orchestrate(
             &runtime_plugins,
             input,

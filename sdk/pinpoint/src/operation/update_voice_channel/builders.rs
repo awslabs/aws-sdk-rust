@@ -86,6 +86,7 @@ impl UpdateVoiceChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_voice_channel::UpdateVoiceChannel::orchestrate(&runtime_plugins, input).await
     }
 

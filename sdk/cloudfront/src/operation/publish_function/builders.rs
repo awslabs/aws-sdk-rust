@@ -88,6 +88,7 @@ impl PublishFunctionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::publish_function::PublishFunction::orchestrate(&runtime_plugins, input).await
     }
 

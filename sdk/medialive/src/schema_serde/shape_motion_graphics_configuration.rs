@@ -21,6 +21,29 @@ static MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_SETTINGS: ::aws_smithy
     1,
 )
 .with_json_name("motionGraphicsSettings");
+static MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_OVERLAYS_MEMBER: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.medialive#__listOfMotionGraphicsOverlay$member",
+            "com.amazonaws.medialive",
+            "__listOfMotionGraphicsOverlay",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "member",
+        0,
+    );
+static MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_OVERLAYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.medialive#MotionGraphicsConfiguration$MotionGraphicsOverlays",
+        "com.amazonaws.medialive",
+        "MotionGraphicsConfiguration",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "MotionGraphicsOverlays",
+    2,
+)
+.with_json_name("motionGraphicsOverlays")
+.with_list_member(&MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_OVERLAYS_MEMBER);
 static MOTIONGRAPHICSCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.medialive#MotionGraphicsConfiguration",
@@ -31,6 +54,7 @@ static MOTIONGRAPHICSCONFIGURATION_SCHEMA: ::aws_smithy_schema::Schema<'static> 
     &[
         &MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_INSERTION,
         &MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_SETTINGS,
+        &MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_OVERLAYS,
     ],
 );
 impl crate::types::MotionGraphicsConfiguration {
@@ -52,6 +76,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::MotionGrap
         }
         if let Some(ref val) = self.motion_graphics_settings {
             ser.write_struct(&MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_SETTINGS, val)?;
+        }
+        if let Some(ref val) = self.motion_graphics_overlays {
+            ser.write_list(
+                &MOTIONGRAPHICSCONFIGURATION_MEMBER_MOTION_GRAPHICS_OVERLAYS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_struct(crate::types::MotionGraphicsOverlay::SCHEMA, item)?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -82,6 +117,20 @@ impl crate::types::builders::MotionGraphicsConfigurationBuilder {
                         deser.read_null()?;
                     } else {
                         self.motion_graphics_settings = Some(crate::types::MotionGraphicsSettings::deserialize(deser)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.motion_graphics_overlays = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::MotionGraphicsOverlay::deserialize(deser)?);
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

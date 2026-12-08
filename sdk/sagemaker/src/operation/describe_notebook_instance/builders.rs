@@ -86,6 +86,7 @@ impl DescribeNotebookInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_notebook_instance::DescribeNotebookInstance::orchestrate(&runtime_plugins, input).await
     }
 

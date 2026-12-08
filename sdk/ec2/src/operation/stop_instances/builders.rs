@@ -92,6 +92,7 @@ impl StopInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_instances::StopInstances::orchestrate(&runtime_plugins, input).await
     }
 

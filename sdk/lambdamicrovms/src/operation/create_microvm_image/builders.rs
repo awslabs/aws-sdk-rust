@@ -86,6 +86,7 @@ impl CreateMicrovmImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_microvm_image::CreateMicrovmImage::orchestrate(&runtime_plugins, input).await
     }
 

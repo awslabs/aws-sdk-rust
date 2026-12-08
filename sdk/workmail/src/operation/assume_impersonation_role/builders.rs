@@ -86,6 +86,7 @@ impl AssumeImpersonationRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::assume_impersonation_role::AssumeImpersonationRole::orchestrate(&runtime_plugins, input).await
     }
 

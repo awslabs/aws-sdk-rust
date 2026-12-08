@@ -89,6 +89,7 @@ impl UpdateAutomatedDiscoveryConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_automated_discovery_configuration::UpdateAutomatedDiscoveryConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

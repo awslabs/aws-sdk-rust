@@ -87,6 +87,7 @@ impl TestEventPatternFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::test_event_pattern::TestEventPattern::orchestrate(&runtime_plugins, input).await
     }
 

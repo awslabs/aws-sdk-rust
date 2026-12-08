@@ -86,6 +86,7 @@ impl SearchQuickResponsesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_quick_responses::SearchQuickResponses::orchestrate(&runtime_plugins, input).await
     }
 

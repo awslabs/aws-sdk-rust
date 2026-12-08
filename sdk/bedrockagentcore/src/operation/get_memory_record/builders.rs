@@ -87,6 +87,7 @@ impl GetMemoryRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_memory_record::GetMemoryRecord::orchestrate(&runtime_plugins, input).await
     }
 

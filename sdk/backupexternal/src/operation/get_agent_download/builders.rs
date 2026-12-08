@@ -86,6 +86,7 @@ impl GetAgentDownloadFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agent_download::GetAgentDownload::orchestrate(&runtime_plugins, input).await
     }
 

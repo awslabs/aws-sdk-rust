@@ -101,6 +101,7 @@ impl DecryptDataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::decrypt_data::DecryptData::orchestrate(&runtime_plugins, input).await
     }
 

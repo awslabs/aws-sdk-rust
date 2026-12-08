@@ -86,6 +86,7 @@ impl BatchGetTargetDomainsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_target_domains::BatchGetTargetDomains::orchestrate(&runtime_plugins, input).await
     }
 

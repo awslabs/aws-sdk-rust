@@ -86,6 +86,7 @@ impl UpdateAgentActionGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_agent_action_group::UpdateAgentActionGroup::orchestrate(&runtime_plugins, input).await
     }
 

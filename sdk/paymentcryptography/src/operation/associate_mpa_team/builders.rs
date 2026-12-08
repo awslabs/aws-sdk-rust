@@ -94,6 +94,7 @@ impl AssociateMpaTeamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_mpa_team::AssociateMpaTeam::orchestrate(&runtime_plugins, input).await
     }
 

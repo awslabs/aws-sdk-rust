@@ -89,6 +89,7 @@ impl GetRDSDatabaseRecommendationProjectedMetricsFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_rds_database_recommendation_projected_metrics::GetRDSDatabaseRecommendationProjectedMetrics::orchestrate(
             &runtime_plugins,
             input,

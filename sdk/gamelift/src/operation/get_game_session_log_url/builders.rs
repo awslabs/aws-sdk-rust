@@ -90,6 +90,7 @@ impl GetGameSessionLogUrlFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_game_session_log_url::GetGameSessionLogUrl::orchestrate(&runtime_plugins, input).await
     }
 

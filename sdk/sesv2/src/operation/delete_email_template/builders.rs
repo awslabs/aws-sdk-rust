@@ -87,6 +87,7 @@ impl DeleteEmailTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_email_template::DeleteEmailTemplate::orchestrate(&runtime_plugins, input).await
     }
 

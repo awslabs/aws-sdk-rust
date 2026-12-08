@@ -88,6 +88,7 @@ impl DeleteExpressGatewayServiceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_express_gateway_service::DeleteExpressGatewayService::orchestrate(&runtime_plugins, input).await
     }
 

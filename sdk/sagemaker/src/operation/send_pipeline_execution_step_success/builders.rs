@@ -86,6 +86,7 @@ impl SendPipelineExecutionStepSuccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_pipeline_execution_step_success::SendPipelineExecutionStepSuccess::orchestrate(&runtime_plugins, input).await
     }
 

@@ -89,6 +89,7 @@ impl CreateRuleGroupsNamespaceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_rule_groups_namespace::CreateRuleGroupsNamespace::orchestrate(&runtime_plugins, input).await
     }
 

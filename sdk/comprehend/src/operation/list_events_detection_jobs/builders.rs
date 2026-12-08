@@ -86,6 +86,7 @@ impl ListEventsDetectionJobsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_events_detection_jobs::ListEventsDetectionJobs::orchestrate(&runtime_plugins, input).await
     }
 

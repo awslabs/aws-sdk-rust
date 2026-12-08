@@ -86,6 +86,7 @@ impl DescribeLiveSourceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_live_source::DescribeLiveSource::orchestrate(&runtime_plugins, input).await
     }
 

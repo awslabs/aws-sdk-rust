@@ -86,6 +86,7 @@ impl StartReplayFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_replay::StartReplay::orchestrate(&runtime_plugins, input).await
     }
 

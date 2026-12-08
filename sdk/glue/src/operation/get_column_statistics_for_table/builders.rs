@@ -87,6 +87,7 @@ impl GetColumnStatisticsForTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_column_statistics_for_table::GetColumnStatisticsForTable::orchestrate(&runtime_plugins, input).await
     }
 

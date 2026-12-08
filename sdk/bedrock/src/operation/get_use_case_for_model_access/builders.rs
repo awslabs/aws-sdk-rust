@@ -86,6 +86,7 @@ impl GetUseCaseForModelAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_use_case_for_model_access::GetUseCaseForModelAccess::orchestrate(&runtime_plugins, input).await
     }
 

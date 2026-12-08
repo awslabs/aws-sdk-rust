@@ -86,6 +86,7 @@ impl UpdateChatControlsConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_chat_controls_configuration::UpdateChatControlsConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

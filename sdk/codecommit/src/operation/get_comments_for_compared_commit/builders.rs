@@ -88,6 +88,7 @@ impl GetCommentsForComparedCommitFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_comments_for_compared_commit::GetCommentsForComparedCommit::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetContractInformationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_contract_information::GetContractInformation::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl InvokeEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::invoke_endpoint::InvokeEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

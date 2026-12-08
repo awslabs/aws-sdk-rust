@@ -86,6 +86,7 @@ impl ListPolicyEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_policy_events::ListPolicyEvents::orchestrate(&runtime_plugins, input).await
     }
 

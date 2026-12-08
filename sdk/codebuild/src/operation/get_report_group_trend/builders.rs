@@ -86,6 +86,7 @@ impl GetReportGroupTrendFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_report_group_trend::GetReportGroupTrend::orchestrate(&runtime_plugins, input).await
     }
 

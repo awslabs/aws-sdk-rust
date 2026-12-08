@@ -117,14 +117,17 @@ impl DeleteWorkloadIdentityProviderOutboundSignerOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::delete_workload_identity_provider_outbound_signer::DeleteWorkloadIdentityProviderOutboundSignerOutput {
-                workload_identity_provider_arn: self.workload_identity_provider_arn
+                workload_identity_provider_arn:
+                    self.workload_identity_provider_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("workload_identity_provider_arn", "workload_identity_provider_arn was not specified but it is required when building DeleteWorkloadIdentityProviderOutboundSignerOutput")
                     )?
                 ,
-                outbound_signer: self.outbound_signer
+                outbound_signer:
+                    self.outbound_signer
                 ,
-                status: self.status
+                status:
+                    self.status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("status", "status was not specified but it is required when building DeleteWorkloadIdentityProviderOutboundSignerOutput")
                     )?

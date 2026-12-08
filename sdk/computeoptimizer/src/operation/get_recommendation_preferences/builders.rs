@@ -88,6 +88,7 @@ impl GetRecommendationPreferencesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_recommendation_preferences::GetRecommendationPreferences::orchestrate(&runtime_plugins, input).await
     }
 

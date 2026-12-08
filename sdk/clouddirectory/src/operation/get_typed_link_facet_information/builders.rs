@@ -86,6 +86,7 @@ impl GetTypedLinkFacetInformationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_typed_link_facet_information::GetTypedLinkFacetInformation::orchestrate(&runtime_plugins, input).await
     }
 

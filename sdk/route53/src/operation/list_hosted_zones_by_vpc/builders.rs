@@ -105,6 +105,7 @@ impl ListHostedZonesByVPCFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_hosted_zones_by_vpc::ListHostedZonesByVPC::orchestrate(&runtime_plugins, input).await
     }
 

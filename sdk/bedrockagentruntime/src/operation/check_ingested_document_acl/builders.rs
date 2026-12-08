@@ -86,6 +86,7 @@ impl CheckIngestedDocumentAclFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::check_ingested_document_acl::CheckIngestedDocumentAcl::orchestrate(&runtime_plugins, input).await
     }
 

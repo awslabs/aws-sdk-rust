@@ -86,6 +86,7 @@ impl ListRetrievalInstructionVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_retrieval_instruction_versions::ListRetrievalInstructionVersions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -97,6 +97,7 @@ impl CountPendingActivityTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::count_pending_activity_tasks::CountPendingActivityTasks::orchestrate(&runtime_plugins, input).await
     }
 

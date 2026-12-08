@@ -102,6 +102,7 @@ impl PutSinkPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_sink_policy::PutSinkPolicy::orchestrate(&runtime_plugins, input).await
     }
 

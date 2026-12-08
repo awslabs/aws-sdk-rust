@@ -87,6 +87,7 @@ impl GetNetworkConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_network_connector::GetNetworkConnector::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl DisableFastLaunchFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_fast_launch::DisableFastLaunch::orchestrate(&runtime_plugins, input).await
     }
 

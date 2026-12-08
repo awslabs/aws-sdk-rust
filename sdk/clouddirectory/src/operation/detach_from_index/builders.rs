@@ -86,6 +86,7 @@ impl DetachFromIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detach_from_index::DetachFromIndex::orchestrate(&runtime_plugins, input).await
     }
 

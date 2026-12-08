@@ -91,6 +91,7 @@ impl UpdateConfigurationSetReputationMetricsEnabledFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::update_configuration_set_reputation_metrics_enabled::UpdateConfigurationSetReputationMetricsEnabled::orchestrate(
             &runtime_plugins,
             input,

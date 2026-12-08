@@ -80,6 +80,7 @@ impl GetProxyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_proxy::GetProxy::orchestrate(&runtime_plugins, input).await
     }
 

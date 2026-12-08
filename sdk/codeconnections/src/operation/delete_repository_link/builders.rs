@@ -86,6 +86,7 @@ impl DeleteRepositoryLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_repository_link::DeleteRepositoryLink::orchestrate(&runtime_plugins, input).await
     }
 

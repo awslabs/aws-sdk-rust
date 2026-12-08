@@ -86,6 +86,7 @@ impl ListSegmentDefinitionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_segment_definitions::ListSegmentDefinitions::orchestrate(&runtime_plugins, input).await
     }
 

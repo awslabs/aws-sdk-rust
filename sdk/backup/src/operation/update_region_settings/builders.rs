@@ -87,6 +87,7 @@ impl UpdateRegionSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_region_settings::UpdateRegionSettings::orchestrate(&runtime_plugins, input).await
     }
 

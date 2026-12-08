@@ -86,6 +86,7 @@ impl GetDurableExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_durable_execution::GetDurableExecution::orchestrate(&runtime_plugins, input).await
     }
 

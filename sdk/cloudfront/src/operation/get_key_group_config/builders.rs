@@ -87,6 +87,7 @@ impl GetKeyGroupConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_key_group_config::GetKeyGroupConfig::orchestrate(&runtime_plugins, input).await
     }
 

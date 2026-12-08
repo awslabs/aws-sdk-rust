@@ -86,6 +86,7 @@ impl ListRoutesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_routes::ListRoutes::orchestrate(&runtime_plugins, input).await
     }
 

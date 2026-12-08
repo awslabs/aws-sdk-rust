@@ -82,6 +82,7 @@ impl PutSchemaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_schema::PutSchema::orchestrate(&runtime_plugins, input).await
     }
 

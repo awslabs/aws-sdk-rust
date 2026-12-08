@@ -86,6 +86,7 @@ impl ListDevicePoolsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_device_pools::ListDevicePools::orchestrate(&runtime_plugins, input).await
     }
 

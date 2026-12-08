@@ -86,6 +86,7 @@ impl StartWorkflowRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_workflow_run::StartWorkflowRun::orchestrate(&runtime_plugins, input).await
     }
 
@@ -159,6 +160,35 @@ impl StartWorkflowRunFluentBuilder {
         &self,
     ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::Document>> {
         self.inner.get_override_parameters()
+    }
+    /// Adds a key-value pair to the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `override_parameters`.
+    ///
+    /// To override the contents of this collection use
+    /// [`set_override_parameters_v2`](Self::set_override_parameters_v2).
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `override_parameters` or [`set_override_parameters`](Self::set_override_parameters).
+    /// When it is set, the built value's `override_parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn override_parameters_v2(mut self, k: impl ::std::convert::Into<::std::string::String>, v: ::aws_smithy_types::DocumentV2) -> Self {
+        self.inner = self.inner.override_parameters_v2(k.into(), v);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `override_parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `override_parameters` or [`set_override_parameters`](Self::set_override_parameters) take effect again.
+    pub fn set_override_parameters_v2(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>>,
+    ) -> Self {
+        self.inner = self.inner.set_override_parameters_v2(input);
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `override_parameters`, if one was set.
+    pub fn get_override_parameters_v2(
+        &self,
+    ) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::aws_smithy_types::DocumentV2>> {
+        self.inner.get_override_parameters_v2()
     }
     /// <p>Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.</p>
     pub fn workflow_version(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {

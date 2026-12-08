@@ -89,6 +89,7 @@ impl DeactivateTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deactivate_type::DeactivateType::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListMailDomainsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_mail_domains::ListMailDomains::orchestrate(&runtime_plugins, input).await
     }
 

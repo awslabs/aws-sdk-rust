@@ -88,6 +88,7 @@ impl RevokeTokenFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_token::RevokeToken::orchestrate(&runtime_plugins, input).await
     }
 

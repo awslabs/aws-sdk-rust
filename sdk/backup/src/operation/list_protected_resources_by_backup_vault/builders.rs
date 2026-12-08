@@ -87,6 +87,7 @@ impl ListProtectedResourcesByBackupVaultFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_protected_resources_by_backup_vault::ListProtectedResourcesByBackupVault::orchestrate(&runtime_plugins, input).await
     }
 

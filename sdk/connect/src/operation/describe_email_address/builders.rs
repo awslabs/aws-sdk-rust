@@ -86,6 +86,7 @@ impl DescribeEmailAddressFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_email_address::DescribeEmailAddress::orchestrate(&runtime_plugins, input).await
     }
 

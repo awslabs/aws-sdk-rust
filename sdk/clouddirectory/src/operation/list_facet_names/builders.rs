@@ -86,6 +86,7 @@ impl ListFacetNamesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_facet_names::ListFacetNames::orchestrate(&runtime_plugins, input).await
     }
 

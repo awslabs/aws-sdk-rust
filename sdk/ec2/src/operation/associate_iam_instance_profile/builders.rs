@@ -86,6 +86,7 @@ impl AssociateIamInstanceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_iam_instance_profile::AssociateIamInstanceProfile::orchestrate(&runtime_plugins, input).await
     }
 

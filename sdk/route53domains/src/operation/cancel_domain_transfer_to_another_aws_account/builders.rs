@@ -92,6 +92,7 @@ impl CancelDomainTransferToAnotherAwsAccountFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::cancel_domain_transfer_to_another_aws_account::CancelDomainTransferToAnotherAwsAccount::orchestrate(&runtime_plugins, input)
             .await
     }

@@ -86,6 +86,7 @@ impl DescribeElasticsearchDomainFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_elasticsearch_domain::DescribeElasticsearchDomain::orchestrate(&runtime_plugins, input).await
     }
 

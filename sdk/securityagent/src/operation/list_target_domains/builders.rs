@@ -86,6 +86,7 @@ impl ListTargetDomainsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_target_domains::ListTargetDomains::orchestrate(&runtime_plugins, input).await
     }
 

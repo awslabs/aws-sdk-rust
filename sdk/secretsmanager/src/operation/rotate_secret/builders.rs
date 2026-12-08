@@ -89,6 +89,7 @@ impl RotateSecretFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::rotate_secret::RotateSecret::orchestrate(&runtime_plugins, input).await
     }
 

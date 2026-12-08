@@ -88,6 +88,7 @@ impl PutInlinePolicyToPermissionSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_inline_policy_to_permission_set::PutInlinePolicyToPermissionSet::orchestrate(&runtime_plugins, input).await
     }
 

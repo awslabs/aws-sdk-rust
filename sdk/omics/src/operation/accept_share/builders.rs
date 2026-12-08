@@ -86,6 +86,7 @@ impl AcceptShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_share::AcceptShare::orchestrate(&runtime_plugins, input).await
     }
 

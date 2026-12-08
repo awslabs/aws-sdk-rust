@@ -87,6 +87,7 @@ impl ListUniqueProblemsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_unique_problems::ListUniqueProblems::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CancelChannelContractFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_channel_contract::CancelChannelContract::orchestrate(&runtime_plugins, input).await
     }
 

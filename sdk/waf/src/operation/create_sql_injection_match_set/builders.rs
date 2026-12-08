@@ -102,6 +102,7 @@ impl CreateSqlInjectionMatchSetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_sql_injection_match_set::CreateSqlInjectionMatchSet::orchestrate(&runtime_plugins, input).await
     }
 

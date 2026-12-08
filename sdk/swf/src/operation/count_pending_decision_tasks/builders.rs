@@ -97,6 +97,7 @@ impl CountPendingDecisionTasksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::count_pending_decision_tasks::CountPendingDecisionTasks::orchestrate(&runtime_plugins, input).await
     }
 

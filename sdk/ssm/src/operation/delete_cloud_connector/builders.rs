@@ -86,6 +86,7 @@ impl DeleteCloudConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cloud_connector::DeleteCloudConnector::orchestrate(&runtime_plugins, input).await
     }
 

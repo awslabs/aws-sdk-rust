@@ -86,6 +86,7 @@ impl StartAutomationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_automation_job::StartAutomationJob::orchestrate(&runtime_plugins, input).await
     }
 

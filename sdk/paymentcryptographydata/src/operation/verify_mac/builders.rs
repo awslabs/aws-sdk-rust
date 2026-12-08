@@ -88,6 +88,7 @@ impl VerifyMacFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_mac::VerifyMac::orchestrate(&runtime_plugins, input).await
     }
 

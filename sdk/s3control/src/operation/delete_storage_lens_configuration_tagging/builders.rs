@@ -94,6 +94,7 @@ impl DeleteStorageLensConfigurationTaggingFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_storage_lens_configuration_tagging::DeleteStorageLensConfigurationTagging::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl RevokeRevisionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::revoke_revision::RevokeRevision::orchestrate(&runtime_plugins, input).await
     }
 

@@ -119,6 +119,7 @@ impl LookupEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::lookup_events::LookupEvents::orchestrate(&runtime_plugins, input).await
     }
 

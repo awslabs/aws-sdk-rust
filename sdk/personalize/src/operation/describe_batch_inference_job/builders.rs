@@ -86,6 +86,7 @@ impl DescribeBatchInferenceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_batch_inference_job::DescribeBatchInferenceJob::orchestrate(&runtime_plugins, input).await
     }
 

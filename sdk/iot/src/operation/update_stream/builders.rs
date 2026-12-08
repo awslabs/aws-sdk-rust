@@ -87,6 +87,7 @@ impl UpdateStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_stream::UpdateStream::orchestrate(&runtime_plugins, input).await
     }
 

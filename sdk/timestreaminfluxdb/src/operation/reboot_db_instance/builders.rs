@@ -86,6 +86,7 @@ impl RebootDbInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reboot_db_instance::RebootDbInstance::orchestrate(&runtime_plugins, input).await
     }
 

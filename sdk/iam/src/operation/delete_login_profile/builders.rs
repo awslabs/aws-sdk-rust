@@ -89,6 +89,7 @@ impl DeleteLoginProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_login_profile::DeleteLoginProfile::orchestrate(&runtime_plugins, input).await
     }
 

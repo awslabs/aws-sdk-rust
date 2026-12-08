@@ -86,6 +86,7 @@ impl ModifyClusterDbRevisionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_cluster_db_revision::ModifyClusterDbRevision::orchestrate(&runtime_plugins, input).await
     }
 

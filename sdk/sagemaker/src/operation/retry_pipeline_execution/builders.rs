@@ -86,6 +86,7 @@ impl RetryPipelineExecutionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::retry_pipeline_execution::RetryPipelineExecution::orchestrate(&runtime_plugins, input).await
     }
 

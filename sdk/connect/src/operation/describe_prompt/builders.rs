@@ -86,6 +86,7 @@ impl DescribePromptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_prompt::DescribePrompt::orchestrate(&runtime_plugins, input).await
     }
 

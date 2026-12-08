@@ -86,6 +86,7 @@ impl CancelOntologyInductionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_ontology_induction::CancelOntologyInduction::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListReleaseLabelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_release_labels::ListReleaseLabels::orchestrate(&runtime_plugins, input).await
     }
 

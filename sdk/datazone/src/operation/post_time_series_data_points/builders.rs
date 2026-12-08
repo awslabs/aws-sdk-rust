@@ -86,6 +86,7 @@ impl PostTimeSeriesDataPointsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::post_time_series_data_points::PostTimeSeriesDataPoints::orchestrate(&runtime_plugins, input).await
     }
 

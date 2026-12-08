@@ -95,6 +95,7 @@ impl ListIdentityProvidersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_identity_providers::ListIdentityProviders::orchestrate(&runtime_plugins, input).await
     }
 

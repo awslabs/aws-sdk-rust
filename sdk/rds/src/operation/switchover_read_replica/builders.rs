@@ -86,6 +86,7 @@ impl SwitchoverReadReplicaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::switchover_read_replica::SwitchoverReadReplica::orchestrate(&runtime_plugins, input).await
     }
 

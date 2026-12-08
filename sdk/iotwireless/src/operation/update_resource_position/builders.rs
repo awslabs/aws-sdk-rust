@@ -86,6 +86,7 @@ impl UpdateResourcePositionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resource_position::UpdateResourcePosition::orchestrate(&runtime_plugins, input).await
     }
 

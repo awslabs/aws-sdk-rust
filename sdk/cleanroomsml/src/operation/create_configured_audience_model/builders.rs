@@ -86,6 +86,7 @@ impl CreateConfiguredAudienceModelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_configured_audience_model::CreateConfiguredAudienceModel::orchestrate(&runtime_plugins, input).await
     }
 

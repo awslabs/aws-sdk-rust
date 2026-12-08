@@ -86,6 +86,7 @@ impl UpdateRLSPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_rls_policy::UpdateRLSPolicy::orchestrate(&runtime_plugins, input).await
     }
 

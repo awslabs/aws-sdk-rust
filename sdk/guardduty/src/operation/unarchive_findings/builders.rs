@@ -86,6 +86,7 @@ impl UnarchiveFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unarchive_findings::UnarchiveFindings::orchestrate(&runtime_plugins, input).await
     }
 

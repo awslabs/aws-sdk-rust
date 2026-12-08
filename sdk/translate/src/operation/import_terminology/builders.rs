@@ -87,6 +87,7 @@ impl ImportTerminologyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_terminology::ImportTerminology::orchestrate(&runtime_plugins, input).await
     }
 

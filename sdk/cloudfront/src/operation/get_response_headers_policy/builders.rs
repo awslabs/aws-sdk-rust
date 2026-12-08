@@ -87,6 +87,7 @@ impl GetResponseHeadersPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_response_headers_policy::GetResponseHeadersPolicy::orchestrate(&runtime_plugins, input).await
     }
 

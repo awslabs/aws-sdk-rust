@@ -95,6 +95,7 @@ impl AssociateTargetsWithJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_targets_with_job::AssociateTargetsWithJob::orchestrate(&runtime_plugins, input).await
     }
 

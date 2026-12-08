@@ -26,6 +26,7 @@ pub struct FlowDetail {
     pub flow_definition: ::aws_smithy_types::Document,
     /// <p>A list of step alias mappings for the flow.</p>
     pub step_aliases: ::std::option::Option<::std::vec::Vec<crate::types::StepAliasMapping>>,
+    flow_definition_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl FlowDetail {
     /// <p>The Amazon Resource Name (ARN) of the flow.</p>
@@ -96,6 +97,22 @@ impl ::std::fmt::Debug for FlowDetail {
     }
 }
 impl FlowDetail {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`, unless `flow_definition` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `flow_definition` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `flow_definition` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `flow_definition`.
+    pub fn flow_definition_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.flow_definition_v2.0.as_ref(), ::std::option::Option::Some(&self.flow_definition))
+    }
+}
+impl FlowDetail {
     /// Creates a new builder-style object to manufacture [`FlowDetail`](crate::types::FlowDetail).
     pub fn builder() -> crate::types::builders::FlowDetailBuilder {
         crate::types::builders::FlowDetailBuilder::default()
@@ -117,6 +134,7 @@ pub struct FlowDetailBuilder {
     pub(crate) last_updated_by: ::std::option::Option<::std::string::String>,
     pub(crate) flow_definition: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) step_aliases: ::std::option::Option<::std::vec::Vec<crate::types::StepAliasMapping>>,
+    pub(crate) flow_definition_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl FlowDetailBuilder {
     /// <p>The Amazon Resource Name (ARN) of the flow.</p>
@@ -285,6 +303,29 @@ impl FlowDetailBuilder {
     pub fn get_step_aliases(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::StepAliasMapping>> {
         &self.step_aliases
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `flow_definition` or [`set_flow_definition`](Self::set_flow_definition).
+    /// When it is set, the built value's `flow_definition` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn flow_definition_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.flow_definition_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`.
+    ///
+    /// Clearing it with `None` lets a value set with `flow_definition` or [`set_flow_definition`](Self::set_flow_definition) take effect again.
+    pub fn set_flow_definition_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.flow_definition_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`, if one was set.
+    pub fn get_flow_definition_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.flow_definition_v2
+    }
     /// Consumes the builder and constructs a [`FlowDetail`](crate::types::FlowDetail).
     /// This method will fail if any of the following fields are not set:
     /// - [`arn`](crate::types::builders::FlowDetailBuilder::arn)
@@ -329,13 +370,14 @@ impl FlowDetailBuilder {
             created_by: self.created_by,
             last_updated_time: self.last_updated_time,
             last_updated_by: self.last_updated_by,
-            flow_definition: self.flow_definition.ok_or_else(|| {
+            flow_definition: crate::document_v2_slot::public_value(self.flow_definition_v2.as_ref(), self.flow_definition).ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "flow_definition",
                     "flow_definition was not specified but it is required when building FlowDetail",
                 )
             })?,
             step_aliases: self.step_aliases,
+            flow_definition_v2: crate::document_v2_slot::DocumentV2Slot(self.flow_definition_v2),
         })
     }
 }

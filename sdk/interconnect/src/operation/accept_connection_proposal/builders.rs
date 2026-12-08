@@ -88,6 +88,7 @@ impl AcceptConnectionProposalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_connection_proposal::AcceptConnectionProposal::orchestrate(&runtime_plugins, input).await
     }
 

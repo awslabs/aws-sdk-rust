@@ -86,6 +86,7 @@ impl DiscoverInstancesRevisionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::discover_instances_revision::DiscoverInstancesRevision::orchestrate(&runtime_plugins, input).await
     }
 

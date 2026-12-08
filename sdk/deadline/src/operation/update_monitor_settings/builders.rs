@@ -86,6 +86,7 @@ impl UpdateMonitorSettingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_monitor_settings::UpdateMonitorSettings::orchestrate(&runtime_plugins, input).await
     }
 

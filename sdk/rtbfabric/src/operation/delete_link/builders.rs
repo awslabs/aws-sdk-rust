@@ -87,6 +87,7 @@ impl DeleteLinkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_link::DeleteLink::orchestrate(&runtime_plugins, input).await
     }
 

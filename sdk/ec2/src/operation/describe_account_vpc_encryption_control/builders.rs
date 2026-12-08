@@ -88,6 +88,7 @@ impl DescribeAccountVpcEncryptionControlFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_account_vpc_encryption_control::DescribeAccountVpcEncryptionControl::orchestrate(&runtime_plugins, input).await
     }
 

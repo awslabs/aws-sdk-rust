@@ -102,6 +102,7 @@ impl CompleteLifecycleActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::complete_lifecycle_action::CompleteLifecycleAction::orchestrate(&runtime_plugins, input).await
     }
 

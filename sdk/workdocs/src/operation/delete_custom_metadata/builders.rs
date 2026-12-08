@@ -86,6 +86,7 @@ impl DeleteCustomMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_custom_metadata::DeleteCustomMetadata::orchestrate(&runtime_plugins, input).await
     }
 

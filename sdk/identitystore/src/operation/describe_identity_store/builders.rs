@@ -86,6 +86,7 @@ impl DescribeIdentityStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_identity_store::DescribeIdentityStore::orchestrate(&runtime_plugins, input).await
     }
 

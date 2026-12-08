@@ -86,6 +86,7 @@ impl ImportTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::import_table::ImportTable::orchestrate(&runtime_plugins, input).await
     }
 

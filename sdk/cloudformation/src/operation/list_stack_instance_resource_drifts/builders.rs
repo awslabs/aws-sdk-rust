@@ -88,6 +88,7 @@ impl ListStackInstanceResourceDriftsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_stack_instance_resource_drifts::ListStackInstanceResourceDrifts::orchestrate(&runtime_plugins, input).await
     }
 

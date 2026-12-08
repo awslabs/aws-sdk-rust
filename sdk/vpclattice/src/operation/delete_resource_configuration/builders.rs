@@ -86,6 +86,7 @@ impl DeleteResourceConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resource_configuration::DeleteResourceConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

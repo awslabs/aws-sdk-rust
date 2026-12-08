@@ -88,6 +88,7 @@ impl ListChannelBansFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_channel_bans::ListChannelBans::orchestrate(&runtime_plugins, input).await
     }
 

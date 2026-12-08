@@ -89,6 +89,7 @@ impl DisassociateWirelessDeviceFromFuotaTaskFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::disassociate_wireless_device_from_fuota_task::DisassociateWirelessDeviceFromFuotaTask::orchestrate(&runtime_plugins, input)
             .await
     }

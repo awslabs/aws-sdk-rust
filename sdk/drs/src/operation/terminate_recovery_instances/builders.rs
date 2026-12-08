@@ -86,6 +86,7 @@ impl TerminateRecoveryInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::terminate_recovery_instances::TerminateRecoveryInstances::orchestrate(&runtime_plugins, input).await
     }
 

@@ -96,6 +96,7 @@ impl GetAssetTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_asset_type::GetAssetType::orchestrate(&runtime_plugins, input).await
     }
 

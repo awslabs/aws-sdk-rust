@@ -92,6 +92,7 @@ impl CreateGlobalReplicationGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_global_replication_group::CreateGlobalReplicationGroup::orchestrate(&runtime_plugins, input).await
     }
 

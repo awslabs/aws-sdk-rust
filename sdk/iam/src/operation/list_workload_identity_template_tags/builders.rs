@@ -87,6 +87,7 @@ impl ListWorkloadIdentityTemplateTagsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workload_identity_template_tags::ListWorkloadIdentityTemplateTags::orchestrate(&runtime_plugins, input).await
     }
 

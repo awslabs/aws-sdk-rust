@@ -86,6 +86,7 @@ impl ListGroundStationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_ground_stations::ListGroundStations::orchestrate(&runtime_plugins, input).await
     }
 

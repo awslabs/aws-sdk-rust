@@ -96,6 +96,7 @@ impl CancelEnvironmentDeploymentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_environment_deployment::CancelEnvironmentDeployment::orchestrate(&runtime_plugins, input).await
     }
 

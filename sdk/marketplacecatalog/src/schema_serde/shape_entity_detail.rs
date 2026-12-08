@@ -90,7 +90,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::EntityDeta
         if let Some(ref val) = self.last_modified_date {
             ser.write_string(&ENTITYDETAIL_MEMBER_LAST_MODIFIED_DATE, val)?;
         }
-        if let Some(ref val) = self.details_document {
+        if let Some(val) = self.details_document_v2() {
+            ser.write_document_v2(&ENTITYDETAIL_MEMBER_DETAILS_DOCUMENT, val)?;
+        } else if let Some(ref val) = self.details_document {
             ser.write_document(&ENTITYDETAIL_MEMBER_DETAILS_DOCUMENT, val)?;
         }
         Ok(())
@@ -142,7 +144,7 @@ impl crate::types::builders::EntityDetailBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.details_document = Some(deser.read_document(member)?);
+                        self.details_document_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 _ => {}

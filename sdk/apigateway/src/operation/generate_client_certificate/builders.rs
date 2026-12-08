@@ -86,6 +86,7 @@ impl GenerateClientCertificateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_client_certificate::GenerateClientCertificate::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopQAppSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_q_app_session::StopQAppSession::orchestrate(&runtime_plugins, input).await
     }
 

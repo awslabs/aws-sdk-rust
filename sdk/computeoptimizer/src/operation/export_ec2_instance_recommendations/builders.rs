@@ -88,6 +88,7 @@ impl ExportEC2InstanceRecommendationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::export_ec2_instance_recommendations::ExportEC2InstanceRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

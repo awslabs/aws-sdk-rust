@@ -96,6 +96,7 @@ impl CreateLogStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_log_stream::CreateLogStream::orchestrate(&runtime_plugins, input).await
     }
 

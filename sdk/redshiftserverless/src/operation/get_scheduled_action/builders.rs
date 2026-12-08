@@ -86,6 +86,7 @@ impl GetScheduledActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_scheduled_action::GetScheduledAction::orchestrate(&runtime_plugins, input).await
     }
 

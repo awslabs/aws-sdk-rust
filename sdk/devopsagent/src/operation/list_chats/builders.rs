@@ -80,6 +80,7 @@ impl ListChatsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_chats::ListChats::orchestrate(&runtime_plugins, input).await
     }
 

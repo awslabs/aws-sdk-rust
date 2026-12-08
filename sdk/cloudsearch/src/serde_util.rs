@@ -293,52 +293,6 @@ pub(crate) fn access_policies_status_correct_errors(
     builder
 }
 
-pub(crate) fn availability_options_status_correct_errors(
-    mut builder: crate::types::builders::AvailabilityOptionsStatusBuilder,
-) -> crate::types::builders::AvailabilityOptionsStatusBuilder {
-    if builder.options.is_none() {
-        builder.options = Some(Default::default())
-    }
-    if builder.status.is_none() {
-        builder.status = {
-            let builder = crate::types::builders::OptionStatusBuilder::default();
-            crate::serde_util::option_status_correct_errors(builder).build().ok()
-        }
-    }
-    builder
-}
-
-pub(crate) fn domain_endpoint_options_status_correct_errors(
-    mut builder: crate::types::builders::DomainEndpointOptionsStatusBuilder,
-) -> crate::types::builders::DomainEndpointOptionsStatusBuilder {
-    if builder.options.is_none() {
-        builder.options = {
-            let builder = crate::types::builders::DomainEndpointOptionsBuilder::default();
-            Some(builder.build())
-        }
-    }
-    if builder.status.is_none() {
-        builder.status = {
-            let builder = crate::types::builders::OptionStatusBuilder::default();
-            crate::serde_util::option_status_correct_errors(builder).build().ok()
-        }
-    }
-    builder
-}
-
-pub(crate) fn domain_status_correct_errors(mut builder: crate::types::builders::DomainStatusBuilder) -> crate::types::builders::DomainStatusBuilder {
-    if builder.domain_id.is_none() {
-        builder.domain_id = Some(Default::default())
-    }
-    if builder.domain_name.is_none() {
-        builder.domain_name = Some(Default::default())
-    }
-    if builder.requires_index_documents.is_none() {
-        builder.requires_index_documents = Some(Default::default())
-    }
-    builder
-}
-
 pub(crate) fn analysis_scheme_correct_errors(
     mut builder: crate::types::builders::AnalysisSchemeBuilder,
 ) -> crate::types::builders::AnalysisSchemeBuilder {
@@ -393,16 +347,6 @@ pub(crate) fn suggester_correct_errors(mut builder: crate::types::builders::Sugg
             let builder = crate::types::builders::DocumentSuggesterOptionsBuilder::default();
             crate::serde_util::document_suggester_options_correct_errors(builder).build().ok()
         }
-    }
-    builder
-}
-
-pub(crate) fn limits_correct_errors(mut builder: crate::types::builders::LimitsBuilder) -> crate::types::builders::LimitsBuilder {
-    if builder.maximum_replication_count.is_none() {
-        builder.maximum_replication_count = Some(Default::default())
-    }
-    if builder.maximum_partition_count.is_none() {
-        builder.maximum_partition_count = Some(Default::default())
     }
     builder
 }

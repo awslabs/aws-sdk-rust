@@ -471,7 +471,7 @@ impl TestRequest {
             .uri(&self.uri)
             .method(http::Method::from_bytes(self.method.as_bytes()).unwrap());
         for (k, v) in &self.headers {
-            builder = builder.header(k, v);
+            builder = builder.header(k, http::HeaderValue::from_bytes(v.as_bytes()).unwrap());
         }
         builder.body("body").unwrap()
     }

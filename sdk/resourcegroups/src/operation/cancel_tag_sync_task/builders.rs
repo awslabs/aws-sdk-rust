@@ -94,6 +94,7 @@ impl CancelTagSyncTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_tag_sync_task::CancelTagSyncTask::orchestrate(&runtime_plugins, input).await
     }
 

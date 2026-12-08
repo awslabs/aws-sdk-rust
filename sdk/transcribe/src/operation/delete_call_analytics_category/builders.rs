@@ -86,6 +86,7 @@ impl DeleteCallAnalyticsCategoryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_call_analytics_category::DeleteCallAnalyticsCategory::orchestrate(&runtime_plugins, input).await
     }
 

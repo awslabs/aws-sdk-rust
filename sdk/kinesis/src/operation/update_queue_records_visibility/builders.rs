@@ -88,6 +88,7 @@ impl UpdateQueueRecordsVisibilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_queue_records_visibility::UpdateQueueRecordsVisibility::orchestrate(&runtime_plugins, input).await
     }
 

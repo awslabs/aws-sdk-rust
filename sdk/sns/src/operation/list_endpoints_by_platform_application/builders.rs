@@ -87,6 +87,7 @@ impl ListEndpointsByPlatformApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_endpoints_by_platform_application::ListEndpointsByPlatformApplication::orchestrate(&runtime_plugins, input).await
     }
 

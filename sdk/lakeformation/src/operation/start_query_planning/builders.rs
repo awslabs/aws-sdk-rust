@@ -87,6 +87,7 @@ impl StartQueryPlanningFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_query_planning::StartQueryPlanning::orchestrate(&runtime_plugins, input).await
     }
 

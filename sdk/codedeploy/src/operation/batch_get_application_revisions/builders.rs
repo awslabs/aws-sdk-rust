@@ -86,6 +86,7 @@ impl BatchGetApplicationRevisionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_application_revisions::BatchGetApplicationRevisions::orchestrate(&runtime_plugins, input).await
     }
 

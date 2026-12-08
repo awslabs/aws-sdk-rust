@@ -87,6 +87,7 @@ impl AddReplicationPeerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::add_replication_peer::AddReplicationPeer::orchestrate(&runtime_plugins, input).await
     }
 

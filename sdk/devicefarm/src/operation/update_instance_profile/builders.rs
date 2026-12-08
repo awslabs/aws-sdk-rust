@@ -86,6 +86,7 @@ impl UpdateInstanceProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_instance_profile::UpdateInstanceProfile::orchestrate(&runtime_plugins, input).await
     }
 

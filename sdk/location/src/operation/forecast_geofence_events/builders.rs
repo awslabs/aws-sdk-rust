@@ -91,6 +91,7 @@ impl ForecastGeofenceEventsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::forecast_geofence_events::ForecastGeofenceEvents::orchestrate(&runtime_plugins, input).await
     }
 

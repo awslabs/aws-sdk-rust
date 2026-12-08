@@ -87,6 +87,7 @@ impl CancelReplicationTaskAssessmentRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_replication_task_assessment_run::CancelReplicationTaskAssessmentRun::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl StartSpeechSynthesisStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_speech_synthesis_stream::StartSpeechSynthesisStream::orchestrate(&runtime_plugins, input).await
     }
 

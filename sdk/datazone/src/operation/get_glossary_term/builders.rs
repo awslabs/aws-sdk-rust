@@ -95,6 +95,7 @@ impl GetGlossaryTermFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_glossary_term::GetGlossaryTerm::orchestrate(&runtime_plugins, input).await
     }
 

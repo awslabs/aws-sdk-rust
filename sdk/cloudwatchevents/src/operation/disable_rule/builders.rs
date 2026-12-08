@@ -87,6 +87,7 @@ impl DisableRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_rule::DisableRule::orchestrate(&runtime_plugins, input).await
     }
 

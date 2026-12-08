@@ -80,6 +80,7 @@ impl DeleteLagFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_lag::DeleteLag::orchestrate(&runtime_plugins, input).await
     }
 

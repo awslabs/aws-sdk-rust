@@ -89,6 +89,7 @@ impl StartContentModerationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_content_moderation::StartContentModeration::orchestrate(&runtime_plugins, input).await
     }
 

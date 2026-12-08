@@ -334,51 +334,62 @@ impl DescribeAssetModelCompositeModelOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::describe_asset_model_composite_model::DescribeAssetModelCompositeModelOutput {
-                asset_model_id: self.asset_model_id
+                asset_model_id:
+                    self.asset_model_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("asset_model_id", "asset_model_id was not specified but it is required when building DescribeAssetModelCompositeModelOutput")
                     )?
                 ,
-                asset_model_composite_model_id: self.asset_model_composite_model_id
+                asset_model_composite_model_id:
+                    self.asset_model_composite_model_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("asset_model_composite_model_id", "asset_model_composite_model_id was not specified but it is required when building DescribeAssetModelCompositeModelOutput")
                     )?
                 ,
-                asset_model_composite_model_external_id: self.asset_model_composite_model_external_id
+                asset_model_composite_model_external_id:
+                    self.asset_model_composite_model_external_id
                 ,
-                asset_model_composite_model_path: self.asset_model_composite_model_path
+                asset_model_composite_model_path:
+                    self.asset_model_composite_model_path
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("asset_model_composite_model_path", "asset_model_composite_model_path was not specified but it is required when building DescribeAssetModelCompositeModelOutput")
                     )?
                 ,
-                asset_model_composite_model_name: self.asset_model_composite_model_name
+                asset_model_composite_model_name:
+                    self.asset_model_composite_model_name
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("asset_model_composite_model_name", "asset_model_composite_model_name was not specified but it is required when building DescribeAssetModelCompositeModelOutput")
                     )?
                 ,
-                asset_model_composite_model_description: self.asset_model_composite_model_description
+                asset_model_composite_model_description:
+                    self.asset_model_composite_model_description
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("asset_model_composite_model_description", "asset_model_composite_model_description was not specified but it is required when building DescribeAssetModelCompositeModelOutput")
                     )?
                 ,
-                asset_model_composite_model_type: self.asset_model_composite_model_type
+                asset_model_composite_model_type:
+                    self.asset_model_composite_model_type
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("asset_model_composite_model_type", "asset_model_composite_model_type was not specified but it is required when building DescribeAssetModelCompositeModelOutput")
                     )?
                 ,
-                asset_model_composite_model_properties: self.asset_model_composite_model_properties
+                asset_model_composite_model_properties:
+                    self.asset_model_composite_model_properties
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("asset_model_composite_model_properties", "asset_model_composite_model_properties was not specified but it is required when building DescribeAssetModelCompositeModelOutput")
                     )?
                 ,
-                composition_details: self.composition_details
+                composition_details:
+                    self.composition_details
                 ,
-                asset_model_composite_model_summaries: self.asset_model_composite_model_summaries
+                asset_model_composite_model_summaries:
+                    self.asset_model_composite_model_summaries
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("asset_model_composite_model_summaries", "asset_model_composite_model_summaries was not specified but it is required when building DescribeAssetModelCompositeModelOutput")
                     )?
                 ,
-                action_definitions: self.action_definitions
+                action_definitions:
+                    self.action_definitions
                 ,
                 _request_id: self._request_id,
             }

@@ -86,6 +86,7 @@ impl DeleteScopeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_scope::DeleteScope::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl SearchLocalGatewayRoutesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_local_gateway_routes::SearchLocalGatewayRoutes::orchestrate(&runtime_plugins, input).await
     }
 

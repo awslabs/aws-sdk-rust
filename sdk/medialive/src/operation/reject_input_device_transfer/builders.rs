@@ -86,6 +86,7 @@ impl RejectInputDeviceTransferFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_input_device_transfer::RejectInputDeviceTransfer::orchestrate(&runtime_plugins, input).await
     }
 

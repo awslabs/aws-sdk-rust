@@ -88,6 +88,7 @@ impl DeregisterScalableTargetFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::deregister_scalable_target::DeregisterScalableTarget::orchestrate(&runtime_plugins, input).await
     }
 

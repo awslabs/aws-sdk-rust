@@ -86,6 +86,7 @@ impl ListReadinessChecksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_readiness_checks::ListReadinessChecks::orchestrate(&runtime_plugins, input).await
     }
 

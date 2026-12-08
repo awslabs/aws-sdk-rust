@@ -96,6 +96,7 @@ impl ListOpportunitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_opportunities::ListOpportunities::orchestrate(&runtime_plugins, input).await
     }
 

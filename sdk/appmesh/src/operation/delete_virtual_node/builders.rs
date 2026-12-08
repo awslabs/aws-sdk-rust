@@ -87,6 +87,7 @@ impl DeleteVirtualNodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_virtual_node::DeleteVirtualNode::orchestrate(&runtime_plugins, input).await
     }
 

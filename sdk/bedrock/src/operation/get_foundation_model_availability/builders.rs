@@ -86,6 +86,7 @@ impl GetFoundationModelAvailabilityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_foundation_model_availability::GetFoundationModelAvailability::orchestrate(&runtime_plugins, input).await
     }
 

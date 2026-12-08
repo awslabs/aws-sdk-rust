@@ -114,6 +114,7 @@ impl CalculateRouteMatrixFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::calculate_route_matrix::CalculateRouteMatrix::orchestrate(&runtime_plugins, input).await
     }
 

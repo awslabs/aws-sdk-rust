@@ -87,6 +87,7 @@ impl ModifyDataGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_data_group::ModifyDataGroup::orchestrate(&runtime_plugins, input).await
     }
 

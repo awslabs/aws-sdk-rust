@@ -112,7 +112,7 @@ async fn should_emit_business_metric_for_waiter_in_user_agent() {
     waiter_task.await.unwrap().unwrap();
 
     // Verify the corresponding business metric value has been emitted
-    let actual_requests = http_client.take_requests().await;
+    let actual_requests = http_client.take_requests_http_1x().await;
     let user_agent_in_last_request = actual_requests
         .last()
         .unwrap()

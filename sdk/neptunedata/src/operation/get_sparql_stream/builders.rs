@@ -91,6 +91,7 @@ impl GetSparqlStreamFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_sparql_stream::GetSparqlStream::orchestrate(&runtime_plugins, input).await
     }
 

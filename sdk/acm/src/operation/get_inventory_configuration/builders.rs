@@ -86,6 +86,7 @@ impl GetInventoryConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_inventory_configuration::GetInventoryConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateRetrieverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_retriever::UpdateRetriever::orchestrate(&runtime_plugins, input).await
     }
 

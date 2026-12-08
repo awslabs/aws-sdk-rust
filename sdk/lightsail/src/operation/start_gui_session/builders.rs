@@ -86,6 +86,7 @@ impl StartGUISessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_gui_session::StartGUISession::orchestrate(&runtime_plugins, input).await
     }
 

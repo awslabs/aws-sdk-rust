@@ -167,7 +167,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::FlowDetail
         if let Some(ref val) = self.last_updated_by {
             ser.write_string(&FLOWDETAIL_MEMBER_LAST_UPDATED_BY, val)?;
         }
-        {
+        if let Some(val) = self.flow_definition_v2() {
+            ser.write_document_v2(&FLOWDETAIL_MEMBER_FLOW_DEFINITION, val)?;
+        } else {
             let val = &self.flow_definition;
             ser.write_document(&FLOWDETAIL_MEMBER_FLOW_DEFINITION, val)?;
         }
@@ -243,7 +245,7 @@ impl crate::types::builders::FlowDetailBuilder {
                     }
                 }
                 Some(9) => {
-                    self.flow_definition = Some(deser.read_document(member)?);
+                    self.flow_definition_v2 = Some(deser.read_document_v2(member)?);
                 }
                 Some(10) => {
                     if deser.is_null() {

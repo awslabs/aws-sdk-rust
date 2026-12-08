@@ -86,6 +86,7 @@ impl ListScheduledActionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_scheduled_actions::ListScheduledActions::orchestrate(&runtime_plugins, input).await
     }
 

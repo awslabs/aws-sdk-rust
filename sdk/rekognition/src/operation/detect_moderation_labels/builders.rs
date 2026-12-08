@@ -90,6 +90,7 @@ impl DetectModerationLabelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::detect_moderation_labels::DetectModerationLabels::orchestrate(&runtime_plugins, input).await
     }
 

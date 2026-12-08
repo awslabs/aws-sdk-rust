@@ -86,6 +86,7 @@ impl BatchApplyUpdateActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_apply_update_action::BatchApplyUpdateAction::orchestrate(&runtime_plugins, input).await
     }
 

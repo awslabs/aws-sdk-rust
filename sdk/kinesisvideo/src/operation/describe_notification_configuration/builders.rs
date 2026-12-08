@@ -86,6 +86,7 @@ impl DescribeNotificationConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_notification_configuration::DescribeNotificationConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

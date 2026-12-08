@@ -88,6 +88,7 @@ impl ResumeSessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resume_session::ResumeSession::orchestrate(&runtime_plugins, input).await
     }
 

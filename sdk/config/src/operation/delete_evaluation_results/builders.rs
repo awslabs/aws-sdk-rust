@@ -86,6 +86,7 @@ impl DeleteEvaluationResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_evaluation_results::DeleteEvaluationResults::orchestrate(&runtime_plugins, input).await
     }
 

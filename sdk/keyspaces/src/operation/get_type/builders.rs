@@ -81,6 +81,7 @@ impl GetTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_type::GetType::orchestrate(&runtime_plugins, input).await
     }
 

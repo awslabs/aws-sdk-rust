@@ -86,6 +86,7 @@ impl DefineExpressionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::define_expression::DefineExpression::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl DeleteDefaultMessageTypeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_default_message_type::DeleteDefaultMessageType::orchestrate(&runtime_plugins, input).await
     }
 

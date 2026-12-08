@@ -86,6 +86,7 @@ impl EnableDirectoryDataAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_directory_data_access::EnableDirectoryDataAccess::orchestrate(&runtime_plugins, input).await
     }
 

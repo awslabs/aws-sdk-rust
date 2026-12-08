@@ -86,6 +86,7 @@ impl CancelTraceRetrievalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_trace_retrieval::CancelTraceRetrieval::orchestrate(&runtime_plugins, input).await
     }
 

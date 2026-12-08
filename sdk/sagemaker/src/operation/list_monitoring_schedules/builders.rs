@@ -86,6 +86,7 @@ impl ListMonitoringSchedulesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_monitoring_schedules::ListMonitoringSchedules::orchestrate(&runtime_plugins, input).await
     }
 

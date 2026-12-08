@@ -86,6 +86,7 @@ impl StopResourceSnapshotJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_resource_snapshot_job::StopResourceSnapshotJob::orchestrate(&runtime_plugins, input).await
     }
 

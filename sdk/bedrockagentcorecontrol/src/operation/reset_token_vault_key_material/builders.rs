@@ -89,6 +89,7 @@ impl ResetTokenVaultKeyMaterialFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reset_token_vault_key_material::ResetTokenVaultKeyMaterial::orchestrate(&runtime_plugins, input).await
     }
 

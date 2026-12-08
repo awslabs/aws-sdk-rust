@@ -89,6 +89,7 @@ impl ExportLambdaFunctionRecommendationsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::export_lambda_function_recommendations::ExportLambdaFunctionRecommendations::orchestrate(&runtime_plugins, input).await
     }
 

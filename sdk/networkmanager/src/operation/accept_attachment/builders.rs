@@ -87,6 +87,7 @@ impl AcceptAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::accept_attachment::AcceptAttachment::orchestrate(&runtime_plugins, input).await
     }
 

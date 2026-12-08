@@ -120,6 +120,7 @@ impl GetBucketInventoryConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_bucket_inventory_configuration::GetBucketInventoryConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

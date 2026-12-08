@@ -87,6 +87,7 @@ impl CreateOAuth2TokenWithTokenExchangeFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_o_auth2_token_with_token_exchange::CreateOAuth2TokenWithTokenExchange::orchestrate(&runtime_plugins, input).await
     }
 

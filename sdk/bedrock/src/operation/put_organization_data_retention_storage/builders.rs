@@ -88,6 +88,7 @@ impl PutOrganizationDataRetentionStorageFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::put_organization_data_retention_storage::PutOrganizationDataRetentionStorage::orchestrate(&runtime_plugins, input).await
     }
 

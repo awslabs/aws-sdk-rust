@@ -86,6 +86,7 @@ impl GetRecoveryGroupReadinessSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_recovery_group_readiness_summary::GetRecoveryGroupReadinessSummary::orchestrate(&runtime_plugins, input).await
     }
 

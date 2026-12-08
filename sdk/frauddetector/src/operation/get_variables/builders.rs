@@ -86,6 +86,7 @@ impl GetVariablesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_variables::GetVariables::orchestrate(&runtime_plugins, input).await
     }
 

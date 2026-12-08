@@ -86,6 +86,7 @@ impl GetWorkloadIdentityProviderFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_workload_identity_provider::GetWorkloadIdentityProvider::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListRepositoryLinksFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_repository_links::ListRepositoryLinks::orchestrate(&runtime_plugins, input).await
     }
 

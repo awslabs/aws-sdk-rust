@@ -86,6 +86,7 @@ impl PopulateIdMappingTableFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::populate_id_mapping_table::PopulateIdMappingTable::orchestrate(&runtime_plugins, input).await
     }
 

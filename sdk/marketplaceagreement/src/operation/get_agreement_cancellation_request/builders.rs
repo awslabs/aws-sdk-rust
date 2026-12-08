@@ -86,6 +86,7 @@ impl GetAgreementCancellationRequestFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_agreement_cancellation_request::GetAgreementCancellationRequest::orchestrate(&runtime_plugins, input).await
     }
 

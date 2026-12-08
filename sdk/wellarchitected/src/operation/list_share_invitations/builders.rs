@@ -87,6 +87,7 @@ impl ListShareInvitationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_share_invitations::ListShareInvitations::orchestrate(&runtime_plugins, input).await
     }
 

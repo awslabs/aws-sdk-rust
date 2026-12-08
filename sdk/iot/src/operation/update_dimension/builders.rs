@@ -90,6 +90,7 @@ impl UpdateDimensionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_dimension::UpdateDimension::orchestrate(&runtime_plugins, input).await
     }
 

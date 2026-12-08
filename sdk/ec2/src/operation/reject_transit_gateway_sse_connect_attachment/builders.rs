@@ -90,6 +90,7 @@ impl RejectTransitGatewaySseConnectAttachmentFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::reject_transit_gateway_sse_connect_attachment::RejectTransitGatewaySseConnectAttachment::orchestrate(
             &runtime_plugins,
             input,

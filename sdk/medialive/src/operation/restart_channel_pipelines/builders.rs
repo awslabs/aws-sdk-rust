@@ -86,6 +86,7 @@ impl RestartChannelPipelinesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restart_channel_pipelines::RestartChannelPipelines::orchestrate(&runtime_plugins, input).await
     }
 

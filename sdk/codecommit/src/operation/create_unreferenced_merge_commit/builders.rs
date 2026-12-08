@@ -88,6 +88,7 @@ impl CreateUnreferencedMergeCommitFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_unreferenced_merge_commit::CreateUnreferencedMergeCommit::orchestrate(&runtime_plugins, input).await
     }
 

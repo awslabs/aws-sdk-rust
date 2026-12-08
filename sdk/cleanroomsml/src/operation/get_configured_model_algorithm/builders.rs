@@ -86,6 +86,7 @@ impl GetConfiguredModelAlgorithmFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_configured_model_algorithm::GetConfiguredModelAlgorithm::orchestrate(&runtime_plugins, input).await
     }
 

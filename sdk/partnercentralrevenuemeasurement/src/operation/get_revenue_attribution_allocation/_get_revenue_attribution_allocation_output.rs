@@ -395,69 +395,83 @@ impl GetRevenueAttributionAllocationOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::get_revenue_attribution_allocation::GetRevenueAttributionAllocationOutput {
-                revenue_attribution_allocation_id: self.revenue_attribution_allocation_id
+                revenue_attribution_allocation_id:
+                    self.revenue_attribution_allocation_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("revenue_attribution_allocation_id", "revenue_attribution_allocation_id was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                revenue_attribution_identifier: self.revenue_attribution_identifier
+                revenue_attribution_identifier:
+                    self.revenue_attribution_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("revenue_attribution_identifier", "revenue_attribution_identifier was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                entity_type: self.entity_type
+                entity_type:
+                    self.entity_type
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("entity_type", "entity_type was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                entity_identifier: self.entity_identifier
+                entity_identifier:
+                    self.entity_identifier
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("entity_identifier", "entity_identifier was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                entity_name: self.entity_name
+                entity_name:
+                    self.entity_name
                 ,
-                customer_aws_account_id: self.customer_aws_account_id
+                customer_aws_account_id:
+                    self.customer_aws_account_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("customer_aws_account_id", "customer_aws_account_id was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                revenue_share_percent: self.revenue_share_percent
+                revenue_share_percent:
+                    self.revenue_share_percent
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("revenue_share_percent", "revenue_share_percent was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                effective_from: self.effective_from
+                effective_from:
+                    self.effective_from
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("effective_from", "effective_from was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                effective_until: self.effective_until
+                effective_until:
+                    self.effective_until
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("effective_until", "effective_until was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                status: self.status
+                status:
+                    self.status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("status", "status was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                created_date: self.created_date
+                created_date:
+                    self.created_date
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("created_date", "created_date was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                last_modified_date: self.last_modified_date
+                last_modified_date:
+                    self.last_modified_date
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("last_modified_date", "last_modified_date was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                revenue_attribution_revision: self.revenue_attribution_revision
+                revenue_attribution_revision:
+                    self.revenue_attribution_revision
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("revenue_attribution_revision", "revenue_attribution_revision was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?
                 ,
-                revenue_attribution_latest_revision: self.revenue_attribution_latest_revision
+                revenue_attribution_latest_revision:
+                    self.revenue_attribution_latest_revision
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("revenue_attribution_latest_revision", "revenue_attribution_latest_revision was not specified but it is required when building GetRevenueAttributionAllocationOutput")
                     )?

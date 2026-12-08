@@ -110,7 +110,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         if let Some(ref val) = self.description {
             ser.write_string(&UPDATEFLOWINPUT_MEMBER_DESCRIPTION, val)?;
         }
-        if let Some(ref val) = self.flow_definition {
+        if let Some(val) = self.flow_definition_v2() {
+            ser.write_document_v2(&UPDATEFLOWINPUT_MEMBER_FLOW_DEFINITION, val)?;
+        } else if let Some(ref val) = self.flow_definition {
             ser.write_document(&UPDATEFLOWINPUT_MEMBER_FLOW_DEFINITION, val)?;
         }
         if let Some(ref val) = self.client_token {
@@ -165,7 +167,7 @@ impl crate::operation::update_flow::builders::UpdateFlowInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.flow_definition = Some(deser.read_document(member)?);
+                        self.flow_definition_v2 = Some(deser.read_document_v2(member)?);
                     }
                 }
                 Some(5) => {

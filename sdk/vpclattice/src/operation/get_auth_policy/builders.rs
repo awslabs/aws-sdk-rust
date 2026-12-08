@@ -86,6 +86,7 @@ impl GetAuthPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_auth_policy::GetAuthPolicy::orchestrate(&runtime_plugins, input).await
     }
 

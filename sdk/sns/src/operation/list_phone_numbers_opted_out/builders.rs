@@ -87,6 +87,7 @@ impl ListPhoneNumbersOptedOutFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_phone_numbers_opted_out::ListPhoneNumbersOptedOut::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateDomainEndpointOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_domain_endpoint_options::UpdateDomainEndpointOptions::orchestrate(&runtime_plugins, input).await
     }
 

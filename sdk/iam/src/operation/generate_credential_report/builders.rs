@@ -86,6 +86,7 @@ impl GenerateCredentialReportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_credential_report::GenerateCredentialReport::orchestrate(&runtime_plugins, input).await
     }
 

@@ -88,6 +88,7 @@ impl GetSpotPlacementScoresFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_spot_placement_scores::GetSpotPlacementScores::orchestrate(&runtime_plugins, input).await
     }
 

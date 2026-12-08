@@ -89,6 +89,7 @@ impl ListResourceTelemetryForOrganizationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::list_resource_telemetry_for_organization::ListResourceTelemetryForOrganization::orchestrate(&runtime_plugins, input).await
     }
 

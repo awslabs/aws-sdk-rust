@@ -86,6 +86,7 @@ impl ListComputeNodeGroupsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_compute_node_groups::ListComputeNodeGroups::orchestrate(&runtime_plugins, input).await
     }
 

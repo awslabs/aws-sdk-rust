@@ -86,6 +86,7 @@ impl BatchGetDiscoverableRegistryRecordFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_discoverable_registry_record::BatchGetDiscoverableRegistryRecord::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StopOTelEnrichmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_o_tel_enrichment::StopOTelEnrichment::orchestrate(&runtime_plugins, input).await
     }
 

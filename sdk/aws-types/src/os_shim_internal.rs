@@ -151,24 +151,32 @@ impl Fs {
     }
 
     /// Write a slice as the entire contents of a file.
-    ///
-    /// This is equivalent to `std::fs::write`.
+    /// A new file gets [`FilePermissions::UserReadWrite`].
     pub async fn write(
         &self,
         path: impl AsRef<Path>,
         contents: impl AsRef<[u8]>,
     ) -> std::io::Result<()> {
+        self.write_with_permissions(path, contents, FilePermissions::UserReadWrite)
+            .await
+    }
+
+    /// Write a slice as the entire contents of a file.
+    /// A new file gets `permissions`; an existing file keeps its own.
+    pub async fn write_with_permissions(
+        &self,
+        path: impl AsRef<Path>,
+        contents: impl AsRef<[u8]>,
+        permissions: FilePermissions,
+    ) -> std::io::Result<()> {
         use fs::Inner;
         match &self.0 {
             // TODO(https://github.com/awslabs/aws-sdk-rust/issues/867): Use async IO below
             Inner::Real => {
-                std::fs::write(&path, contents)?;
+                use std::io::Write;
 
-                #[cfg(unix)]
-                {
-                    use std::os::unix::fs::PermissionsExt;
-                    std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))?;
-                }
+                let mut file = fs::open_options(permissions).open(path)?;
+                file.write_all(contents.as_ref())?;
             }
             Inner::Fake(fake) => match fake.as_ref() {
                 Fake::MapFs(fs) => {
@@ -212,6 +220,34 @@ mod fs {
             namespaced_to: PathBuf,
         },
     }
+
+    /// Options that open a file to replace its contents, creating it if it doesn't exist.
+    ///
+    /// On unix, with [`super::FilePermissions::UserReadWrite`], a missing file is created with
+    /// mode `0o600` by the same call that creates it. An existing file keeps its mode.
+    pub(super) fn open_options(permissions: super::FilePermissions) -> std::fs::OpenOptions {
+        let mut options = std::fs::OpenOptions::new();
+        options.write(true).create(true).truncate(true);
+        #[cfg(unix)]
+        if permissions == super::FilePermissions::UserReadWrite {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(0o600);
+        }
+        #[cfg(not(unix))]
+        let _ = permissions;
+        options
+    }
+}
+
+/// Permissions for a file created by [`Fs::write_with_permissions`].
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum FilePermissions {
+    /// Owner read and write only (`0o600`) on unix.
+    #[default]
+    UserReadWrite,
+    /// The platform default (on unix, `0o666` minus the umask).
+    Unrestricted,
 }
 
 /// Environment variable abstraction
@@ -290,7 +326,7 @@ mod env {
 mod test {
     use std::env::VarError;
 
-    use crate::os_shim_internal::{Env, Fs};
+    use crate::os_shim_internal::{Env, FilePermissions, Fs};
 
     #[test]
     fn env_works() {
@@ -349,5 +385,151 @@ mod test {
             .mode()
             & 0o777; // mask off file type bits, keep only permission bits
         assert_eq!(mode, 0o600, "file should be owner read/write only");
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn new_files_are_created_without_group_or_other_access() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = tempfile::tempdir().expect("create temp dir");
+        let file = super::fs::open_options(FilePermissions::UserReadWrite)
+            .open(dir.path().join("new.txt"))
+            .expect("create file");
+
+        // The mode comes from the call that created the file, and nothing changes it afterwards
+        let mode = file.metadata().expect("metadata").permissions().mode() & 0o777;
+        assert_eq!(mode & 0o077, 0, "created with mode {mode:o}");
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn real_fs_write_keeps_the_mode_of_an_existing_file() {
+        use std::os::unix::fs::{MetadataExt, PermissionsExt};
+
+        // Neither setting narrows a broader mode or widens a narrower one
+        for (permissions, existing_mode) in [
+            (FilePermissions::UserReadWrite, 0o644),
+            (FilePermissions::Unrestricted, 0o600),
+        ] {
+            let dir = tempfile::tempdir().expect("create temp dir");
+            let path = dir.path().join("shared.txt");
+            std::fs::write(&path, b"previous contents").expect("create existing file");
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(existing_mode))
+                .expect("set permissions");
+            let inode = std::fs::metadata(&path).expect("metadata").ino();
+            // Writing in place doesn't need write access to the directory
+            std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o555))
+                .expect("set directory permissions");
+
+            let result = Fs::real()
+                .write_with_permissions(&path, b"new", permissions)
+                .await;
+            std::fs::set_permissions(dir.path(), std::fs::Permissions::from_mode(0o755))
+                .expect("restore directory permissions");
+
+            result.expect("write succeeds");
+            assert_eq!(b"new", &std::fs::read(&path).expect("read file")[..]);
+            let metadata = std::fs::metadata(&path).expect("metadata");
+            assert_eq!(inode, metadata.ino(), "file should be written in place");
+            assert_eq!(
+                metadata.permissions().mode() & 0o777,
+                existing_mode,
+                "{permissions:?}: an existing file keeps the mode its owner set"
+            );
+        }
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn unrestricted_new_files_get_the_default_mode() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = tempfile::tempdir().expect("create temp dir");
+        // `std::fs::write` creates a file with the default mode for this process's umask
+        let reference = dir.path().join("reference.txt");
+        std::fs::write(&reference, b"x").expect("create reference file");
+        let path = dir.path().join("unrestricted.txt");
+
+        Fs::real()
+            .write_with_permissions(&path, b"x", FilePermissions::Unrestricted)
+            .await
+            .expect("write succeeds");
+
+        let mode = |path: &std::path::Path| {
+            std::fs::metadata(path)
+                .expect("metadata")
+                .permissions()
+                .mode()
+                & 0o777
+        };
+        assert_eq!(mode(&reference), mode(&path));
+    }
+
+    #[test]
+    fn file_permissions_default_to_user_read_write() {
+        assert_eq!(FilePermissions::UserReadWrite, FilePermissions::default());
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn real_fs_write_fails_on_an_existing_read_only_file() {
+        use std::os::unix::fs::{MetadataExt, PermissionsExt};
+
+        let dir = tempfile::tempdir().expect("create temp dir");
+        let path = dir.path().join("read-only.txt");
+        std::fs::write(&path, b"previous").expect("create existing file");
+        if std::fs::metadata(&path).expect("metadata").uid() == 0 {
+            // root can write any file, so there is nothing to check
+            return;
+        }
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o400))
+            .expect("set permissions");
+
+        let err = Fs::real()
+            .write(&path, b"new")
+            .await
+            .expect_err("write fails");
+
+        assert_eq!(std::io::ErrorKind::PermissionDenied, err.kind());
+        assert_eq!(b"previous", &std::fs::read(&path).expect("read file")[..]);
+        let mode = std::fs::metadata(&path)
+            .expect("metadata")
+            .permissions()
+            .mode()
+            & 0o777;
+        assert_eq!(
+            0o400, mode,
+            "the mode isn't changed to make the write succeed"
+        );
+    }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn real_fs_write_through_a_symlink_keeps_the_target_mode() {
+        use std::os::unix::fs::PermissionsExt;
+
+        let dir = tempfile::tempdir().expect("create temp dir");
+        let target = dir.path().join("target.txt");
+        std::fs::write(&target, b"previous contents").expect("create target");
+        std::fs::set_permissions(&target, std::fs::Permissions::from_mode(0o640))
+            .expect("set permissions");
+        let link = dir.path().join("link.txt");
+        std::os::unix::fs::symlink(&target, &link).expect("create symlink");
+
+        Fs::real()
+            .write(&link, b"new")
+            .await
+            .expect("write succeeds");
+
+        let link_metadata = std::fs::symlink_metadata(&link).expect("link metadata");
+        assert!(link_metadata.file_type().is_symlink(), "the link is kept");
+        assert_eq!(b"new", &std::fs::read(&target).expect("read target")[..]);
+        let mode = std::fs::metadata(&target)
+            .expect("metadata")
+            .permissions()
+            .mode()
+            & 0o777;
+        assert_eq!(0o640, mode, "the target keeps its mode");
     }
 }

@@ -87,6 +87,7 @@ impl DeleteConnectionRecordingPreferencesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::delete_connection_recording_preferences::DeleteConnectionRecordingPreferences::orchestrate(&runtime_plugins, input).await
     }
 

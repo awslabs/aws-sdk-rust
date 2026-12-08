@@ -88,6 +88,7 @@ impl AssociateConnectionWithLagFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::associate_connection_with_lag::AssociateConnectionWithLag::orchestrate(&runtime_plugins, input).await
     }
 

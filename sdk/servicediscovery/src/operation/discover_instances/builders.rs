@@ -86,6 +86,7 @@ impl DiscoverInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::discover_instances::DiscoverInstances::orchestrate(&runtime_plugins, input).await
     }
 

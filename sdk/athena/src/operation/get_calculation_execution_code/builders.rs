@@ -86,6 +86,7 @@ impl GetCalculationExecutionCodeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_calculation_execution_code::GetCalculationExecutionCode::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl CancelFlowExecutionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_flow_executions::CancelFlowExecutions::orchestrate(&runtime_plugins, input).await
     }
 

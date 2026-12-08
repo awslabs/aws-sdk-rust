@@ -89,6 +89,7 @@ impl DescribeTransitGatewayMulticastDomainsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_transit_gateway_multicast_domains::DescribeTransitGatewayMulticastDomains::orchestrate(&runtime_plugins, input)
             .await
     }

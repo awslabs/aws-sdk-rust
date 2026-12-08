@@ -87,6 +87,7 @@ impl DisableTopicRuleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_topic_rule::DisableTopicRule::orchestrate(&runtime_plugins, input).await
     }
 

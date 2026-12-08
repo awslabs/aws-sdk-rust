@@ -86,6 +86,7 @@ impl CreateAgentProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_agent_profile::CreateAgentProfile::orchestrate(&runtime_plugins, input).await
     }
 

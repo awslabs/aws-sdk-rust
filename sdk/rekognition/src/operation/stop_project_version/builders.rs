@@ -90,6 +90,7 @@ impl StopProjectVersionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_project_version::StopProjectVersion::orchestrate(&runtime_plugins, input).await
     }
 

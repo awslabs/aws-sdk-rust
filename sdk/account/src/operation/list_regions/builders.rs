@@ -86,6 +86,7 @@ impl ListRegionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_regions::ListRegions::orchestrate(&runtime_plugins, input).await
     }
 

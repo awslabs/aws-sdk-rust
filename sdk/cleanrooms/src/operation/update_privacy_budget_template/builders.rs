@@ -86,6 +86,7 @@ impl UpdatePrivacyBudgetTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_privacy_budget_template::UpdatePrivacyBudgetTemplate::orchestrate(&runtime_plugins, input).await
     }
 

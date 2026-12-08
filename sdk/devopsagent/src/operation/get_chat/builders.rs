@@ -80,6 +80,7 @@ impl GetChatFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_chat::GetChat::orchestrate(&runtime_plugins, input).await
     }
 

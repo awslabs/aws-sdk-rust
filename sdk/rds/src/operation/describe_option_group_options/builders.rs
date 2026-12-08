@@ -86,6 +86,7 @@ impl DescribeOptionGroupOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_option_group_options::DescribeOptionGroupOptions::orchestrate(&runtime_plugins, input).await
     }
 

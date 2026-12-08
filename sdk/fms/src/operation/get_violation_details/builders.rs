@@ -86,6 +86,7 @@ impl GetViolationDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_violation_details::GetViolationDetails::orchestrate(&runtime_plugins, input).await
     }
 

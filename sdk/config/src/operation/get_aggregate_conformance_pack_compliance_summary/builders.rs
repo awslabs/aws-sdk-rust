@@ -91,6 +91,7 @@ impl GetAggregateConformancePackComplianceSummaryFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::get_aggregate_conformance_pack_compliance_summary::GetAggregateConformancePackComplianceSummary::orchestrate(
             &runtime_plugins,
             input,

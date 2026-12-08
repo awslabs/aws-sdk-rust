@@ -86,6 +86,7 @@ impl DeleteAppImageConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_app_image_config::DeleteAppImageConfig::orchestrate(&runtime_plugins, input).await
     }
 

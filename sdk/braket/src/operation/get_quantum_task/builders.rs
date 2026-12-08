@@ -86,6 +86,7 @@ impl GetQuantumTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_quantum_task::GetQuantumTask::orchestrate(&runtime_plugins, input).await
     }
 

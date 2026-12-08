@@ -87,6 +87,7 @@ impl CreateProvisioningTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_provisioning_template::CreateProvisioningTemplate::orchestrate(&runtime_plugins, input).await
     }
 

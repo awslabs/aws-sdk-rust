@@ -95,6 +95,7 @@ impl ListStorageLensConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_storage_lens_configurations::ListStorageLensConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

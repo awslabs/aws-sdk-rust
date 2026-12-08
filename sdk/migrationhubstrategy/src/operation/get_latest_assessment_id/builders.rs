@@ -86,6 +86,7 @@ impl GetLatestAssessmentIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_latest_assessment_id::GetLatestAssessmentId::orchestrate(&runtime_plugins, input).await
     }
 

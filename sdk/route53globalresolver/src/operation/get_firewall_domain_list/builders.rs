@@ -88,6 +88,7 @@ impl GetFirewallDomainListFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_firewall_domain_list::GetFirewallDomainList::orchestrate(&runtime_plugins, input).await
     }
 

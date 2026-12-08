@@ -86,6 +86,7 @@ impl BatchDeleteThreatModelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_delete_threat_models::BatchDeleteThreatModels::orchestrate(&runtime_plugins, input).await
     }
 

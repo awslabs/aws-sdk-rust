@@ -86,6 +86,7 @@ impl GetTrailStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_trail_status::GetTrailStatus::orchestrate(&runtime_plugins, input).await
     }
 

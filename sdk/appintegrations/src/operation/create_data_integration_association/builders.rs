@@ -86,6 +86,7 @@ impl CreateDataIntegrationAssociationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_data_integration_association::CreateDataIntegrationAssociation::orchestrate(&runtime_plugins, input).await
     }
 

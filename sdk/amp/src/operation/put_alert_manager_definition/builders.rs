@@ -86,6 +86,7 @@ impl PutAlertManagerDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_alert_manager_definition::PutAlertManagerDefinition::orchestrate(&runtime_plugins, input).await
     }
 

@@ -26,6 +26,21 @@ pub(crate) fn delete_procurement_portal_preference_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_einvoice_document_output_output_correct_errors(
+    mut builder: crate::operation::get_einvoice_document::builders::GetEinvoiceDocumentOutputBuilder,
+) -> crate::operation::get_einvoice_document::builders::GetEinvoiceDocumentOutputBuilder {
+    if builder.einvoice_id.is_none() {
+        builder.einvoice_id = Some(Default::default())
+    }
+    if builder.document_format.is_none() {
+        builder.document_format = "no value was set".parse::<crate::types::DocumentFormat>().ok()
+    }
+    if builder.document.is_none() {
+        builder.document = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn get_procurement_portal_preference_output_output_correct_errors(
     mut builder: crate::operation::get_procurement_portal_preference::builders::GetProcurementPortalPreferenceOutputBuilder,
 ) -> crate::operation::get_procurement_portal_preference::builders::GetProcurementPortalPreferenceOutputBuilder {
@@ -139,142 +154,6 @@ pub(crate) fn procurement_portal_preference_correct_errors(
     }
     if builder.last_update_date.is_none() {
         builder.last_update_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    builder
-}
-
-pub(crate) fn einvoice_delivery_preference_correct_errors(
-    mut builder: crate::types::builders::EinvoiceDeliveryPreferenceBuilder,
-) -> crate::types::builders::EinvoiceDeliveryPreferenceBuilder {
-    if builder.einvoice_delivery_document_types.is_none() {
-        builder.einvoice_delivery_document_types = Some(Default::default())
-    }
-    if builder.protocol.is_none() {
-        builder.protocol = "no value was set".parse::<crate::types::Protocol>().ok()
-    }
-    if builder.purchase_order_data_sources.is_none() {
-        builder.purchase_order_data_sources = Some(Default::default())
-    }
-    if builder.connection_testing_method.is_none() {
-        builder.connection_testing_method = "no value was set".parse::<crate::types::ConnectionTestingMethod>().ok()
-    }
-    if builder.einvoice_delivery_activation_date.is_none() {
-        builder.einvoice_delivery_activation_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    builder
-}
-
-pub(crate) fn procurement_portal_correct_errors(
-    mut builder: crate::types::builders::ProcurementPortalBuilder,
-) -> crate::types::builders::ProcurementPortalBuilder {
-    if builder.portal_identifier.is_none() {
-        builder.portal_identifier = Some(Default::default())
-    }
-    if builder.portal_name.is_none() {
-        builder.portal_name = "no value was set".parse::<crate::types::ProcurementPortalName>().ok()
-    }
-    builder
-}
-
-pub(crate) fn procurement_portal_preference_summary_correct_errors(
-    mut builder: crate::types::builders::ProcurementPortalPreferenceSummaryBuilder,
-) -> crate::types::builders::ProcurementPortalPreferenceSummaryBuilder {
-    if builder.aws_account_id.is_none() {
-        builder.aws_account_id = Some(Default::default())
-    }
-    if builder.procurement_portal_preference_arn.is_none() {
-        builder.procurement_portal_preference_arn = Some(Default::default())
-    }
-    if builder.procurement_portal_name.is_none() {
-        builder.procurement_portal_name = "no value was set".parse::<crate::types::ProcurementPortalName>().ok()
-    }
-    if builder.buyer_domain.is_none() {
-        builder.buyer_domain = "no value was set".parse::<crate::types::BuyerDomain>().ok()
-    }
-    if builder.buyer_identifier.is_none() {
-        builder.buyer_identifier = Some(Default::default())
-    }
-    if builder.supplier_domain.is_none() {
-        builder.supplier_domain = "no value was set".parse::<crate::types::SupplierDomain>().ok()
-    }
-    if builder.supplier_identifier.is_none() {
-        builder.supplier_identifier = Some(Default::default())
-    }
-    if builder.einvoice_delivery_enabled.is_none() {
-        builder.einvoice_delivery_enabled = Some(Default::default())
-    }
-    if builder.purchase_order_retrieval_enabled.is_none() {
-        builder.purchase_order_retrieval_enabled = Some(Default::default())
-    }
-    if builder.version.is_none() {
-        builder.version = Some(Default::default())
-    }
-    if builder.create_date.is_none() {
-        builder.create_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    if builder.last_update_date.is_none() {
-        builder.last_update_date = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
-    }
-    builder
-}
-
-pub(crate) fn procurement_portal_supplier_correct_errors(
-    mut builder: crate::types::builders::ProcurementPortalSupplierBuilder,
-) -> crate::types::builders::ProcurementPortalSupplierBuilder {
-    if builder.supplier_identifier.is_none() {
-        builder.supplier_identifier = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn resource_tag_correct_errors(mut builder: crate::types::builders::ResourceTagBuilder) -> crate::types::builders::ResourceTagBuilder {
-    if builder.key.is_none() {
-        builder.key = Some(Default::default())
-    }
-    if builder.value.is_none() {
-        builder.value = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn test_env_preference_correct_errors(
-    mut builder: crate::types::builders::TestEnvPreferenceBuilder,
-) -> crate::types::builders::TestEnvPreferenceBuilder {
-    if builder.buyer_domain.is_none() {
-        builder.buyer_domain = "no value was set".parse::<crate::types::BuyerDomain>().ok()
-    }
-    if builder.buyer_identifier.is_none() {
-        builder.buyer_identifier = Some(Default::default())
-    }
-    if builder.supplier_domain.is_none() {
-        builder.supplier_domain = "no value was set".parse::<crate::types::SupplierDomain>().ok()
-    }
-    if builder.supplier_identifier.is_none() {
-        builder.supplier_identifier = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn validation_exception_field_correct_errors(
-    mut builder: crate::types::builders::ValidationExceptionFieldBuilder,
-) -> crate::types::builders::ValidationExceptionFieldBuilder {
-    if builder.name.is_none() {
-        builder.name = Some(Default::default())
-    }
-    if builder.message.is_none() {
-        builder.message = Some(Default::default())
-    }
-    builder
-}
-
-pub(crate) fn billing_period_correct_errors(
-    mut builder: crate::types::builders::BillingPeriodBuilder,
-) -> crate::types::builders::BillingPeriodBuilder {
-    if builder.month.is_none() {
-        builder.month = Some(Default::default())
-    }
-    if builder.year.is_none() {
-        builder.year = Some(Default::default())
     }
     builder
 }

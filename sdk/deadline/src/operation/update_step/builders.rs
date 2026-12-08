@@ -86,6 +86,7 @@ impl UpdateStepFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_step::UpdateStep::orchestrate(&runtime_plugins, input).await
     }
 

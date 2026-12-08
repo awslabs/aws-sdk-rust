@@ -88,6 +88,7 @@ impl ListPublicKeysFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_public_keys::ListPublicKeys::orchestrate(&runtime_plugins, input).await
     }
 

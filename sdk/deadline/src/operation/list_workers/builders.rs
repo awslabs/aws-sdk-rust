@@ -86,6 +86,7 @@ impl ListWorkersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_workers::ListWorkers::orchestrate(&runtime_plugins, input).await
     }
 

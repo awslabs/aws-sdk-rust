@@ -86,6 +86,7 @@ impl BatchDetectEntitiesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_detect_entities::BatchDetectEntities::orchestrate(&runtime_plugins, input).await
     }
 

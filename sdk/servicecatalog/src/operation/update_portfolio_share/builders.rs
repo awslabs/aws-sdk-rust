@@ -92,6 +92,7 @@ impl UpdatePortfolioShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_portfolio_share::UpdatePortfolioShare::orchestrate(&runtime_plugins, input).await
     }
 

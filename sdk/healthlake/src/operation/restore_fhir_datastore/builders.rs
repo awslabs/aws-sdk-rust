@@ -86,6 +86,7 @@ impl RestoreFHIRDatastoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::restore_fhir_datastore::RestoreFHIRDatastore::orchestrate(&runtime_plugins, input).await
     }
 

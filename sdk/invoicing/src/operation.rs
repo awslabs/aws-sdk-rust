@@ -16,6 +16,9 @@ pub mod delete_invoice_unit;
 /// Types for the `DeleteProcurementPortalPreference` operation.
 pub mod delete_procurement_portal_preference;
 
+/// Types for the `GetEinvoiceDocument` operation.
+pub mod get_einvoice_document;
+
 /// Types for the `GetInvoicePDF` operation.
 pub mod get_invoice_pdf;
 

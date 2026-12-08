@@ -88,6 +88,7 @@ impl ListFileTransferResultsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_file_transfer_results::ListFileTransferResults::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl ListEdgeAgentConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_edge_agent_configurations::ListEdgeAgentConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

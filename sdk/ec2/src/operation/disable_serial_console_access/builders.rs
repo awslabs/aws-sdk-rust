@@ -86,6 +86,7 @@ impl DisableSerialConsoleAccessFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disable_serial_console_access::DisableSerialConsoleAccess::orchestrate(&runtime_plugins, input).await
     }
 

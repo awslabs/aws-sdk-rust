@@ -115,6 +115,7 @@ impl ResizeClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resize_cluster::ResizeCluster::orchestrate(&runtime_plugins, input).await
     }
 

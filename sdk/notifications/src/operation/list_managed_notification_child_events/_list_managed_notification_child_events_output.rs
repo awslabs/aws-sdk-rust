@@ -100,9 +100,11 @@ impl ListManagedNotificationChildEventsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_managed_notification_child_events::ListManagedNotificationChildEventsOutput {
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
-                managed_notification_child_events: self.managed_notification_child_events
+                managed_notification_child_events:
+                    self.managed_notification_child_events
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("managed_notification_child_events", "managed_notification_child_events was not specified but it is required when building ListManagedNotificationChildEventsOutput")
                     )?

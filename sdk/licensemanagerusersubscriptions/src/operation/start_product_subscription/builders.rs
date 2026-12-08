@@ -88,6 +88,7 @@ impl StartProductSubscriptionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_product_subscription::StartProductSubscription::orchestrate(&runtime_plugins, input).await
     }
 

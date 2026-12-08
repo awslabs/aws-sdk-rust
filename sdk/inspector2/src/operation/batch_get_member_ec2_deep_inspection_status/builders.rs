@@ -89,6 +89,7 @@ impl BatchGetMemberEc2DeepInspectionStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_get_member_ec2_deep_inspection_status::BatchGetMemberEc2DeepInspectionStatus::orchestrate(&runtime_plugins, input)
             .await
     }

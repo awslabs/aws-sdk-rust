@@ -86,6 +86,7 @@ impl UpdateMessageTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_message_template::UpdateMessageTemplate::orchestrate(&runtime_plugins, input).await
     }
 

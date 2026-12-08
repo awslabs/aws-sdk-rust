@@ -86,6 +86,7 @@ impl GetUICustomizationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_ui_customization::GetUICustomization::orchestrate(&runtime_plugins, input).await
     }
 

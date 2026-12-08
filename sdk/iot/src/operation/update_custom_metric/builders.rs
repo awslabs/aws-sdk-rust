@@ -90,6 +90,7 @@ impl UpdateCustomMetricFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_custom_metric::UpdateCustomMetric::orchestrate(&runtime_plugins, input).await
     }
 

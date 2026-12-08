@@ -90,6 +90,7 @@ impl CancelDetectMitigationActionsTaskFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::cancel_detect_mitigation_actions_task::CancelDetectMitigationActionsTask::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeletePromptFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_prompt::DeletePrompt::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl ListEventTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_event_types::ListEventTypes::orchestrate(&runtime_plugins, input).await
     }
 

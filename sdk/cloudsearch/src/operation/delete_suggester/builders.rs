@@ -86,6 +86,7 @@ impl DeleteSuggesterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_suggester::DeleteSuggester::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl SearchSystemInstancesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::search_system_instances::SearchSystemInstances::orchestrate(&runtime_plugins, input).await
     }
 

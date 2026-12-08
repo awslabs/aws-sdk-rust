@@ -86,6 +86,7 @@ impl StartAccessLoggingFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_access_logging::StartAccessLogging::orchestrate(&runtime_plugins, input).await
     }
 

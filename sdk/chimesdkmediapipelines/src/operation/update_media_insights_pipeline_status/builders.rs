@@ -86,6 +86,7 @@ impl UpdateMediaInsightsPipelineStatusFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_media_insights_pipeline_status::UpdateMediaInsightsPipelineStatus::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl GetLibraryItemFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_library_item::GetLibraryItem::orchestrate(&runtime_plugins, input).await
     }
 

@@ -80,6 +80,7 @@ impl BatchStopFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_stop::BatchStop::orchestrate(&runtime_plugins, input).await
     }
 

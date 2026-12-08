@@ -97,6 +97,7 @@ impl UpdateGlossaryTermFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_glossary_term::UpdateGlossaryTerm::orchestrate(&runtime_plugins, input).await
     }
 

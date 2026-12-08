@@ -86,6 +86,7 @@ impl GetCloudConnectorFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_cloud_connector::GetCloudConnector::orchestrate(&runtime_plugins, input).await
     }
 

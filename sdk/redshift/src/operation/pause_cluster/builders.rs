@@ -86,6 +86,7 @@ impl PauseClusterFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::pause_cluster::PauseCluster::orchestrate(&runtime_plugins, input).await
     }
 

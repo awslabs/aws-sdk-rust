@@ -86,6 +86,7 @@ impl GetQueryRuntimeStatisticsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_query_runtime_statistics::GetQueryRuntimeStatistics::orchestrate(&runtime_plugins, input).await
     }
 

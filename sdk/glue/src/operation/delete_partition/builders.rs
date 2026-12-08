@@ -86,6 +86,7 @@ impl DeletePartitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_partition::DeletePartition::orchestrate(&runtime_plugins, input).await
     }
 

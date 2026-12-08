@@ -87,6 +87,7 @@ impl UnsubscribeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unsubscribe::Unsubscribe::orchestrate(&runtime_plugins, input).await
     }
 

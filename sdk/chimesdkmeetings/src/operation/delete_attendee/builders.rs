@@ -86,6 +86,7 @@ impl DeleteAttendeeFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_attendee::DeleteAttendee::orchestrate(&runtime_plugins, input).await
     }
 

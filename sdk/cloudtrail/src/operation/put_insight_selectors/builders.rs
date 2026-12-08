@@ -98,6 +98,7 @@ impl PutInsightSelectorsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::put_insight_selectors::PutInsightSelectors::orchestrate(&runtime_plugins, input).await
     }
 

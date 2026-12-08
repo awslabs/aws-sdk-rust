@@ -86,6 +86,7 @@ impl StartTrustedAccessProgramOrganizationApplicationFluentBuilder {
                             &self.handle.conf,
                             self.config_override,
                         );
+
         crate::operation::start_trusted_access_program_organization_application::StartTrustedAccessProgramOrganizationApplication::orchestrate(
             &runtime_plugins,
             input,

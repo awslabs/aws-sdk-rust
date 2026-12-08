@@ -86,6 +86,7 @@ impl GetPortalServiceProviderMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_portal_service_provider_metadata::GetPortalServiceProviderMetadata::orchestrate(&runtime_plugins, input).await
     }
 

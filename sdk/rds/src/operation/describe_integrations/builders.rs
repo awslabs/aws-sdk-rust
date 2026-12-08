@@ -86,6 +86,7 @@ impl DescribeIntegrationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_integrations::DescribeIntegrations::orchestrate(&runtime_plugins, input).await
     }
 

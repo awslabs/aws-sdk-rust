@@ -86,6 +86,7 @@ impl UpdateOperatorAppIdpConfigFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_operator_app_idp_config::UpdateOperatorAppIdpConfig::orchestrate(&runtime_plugins, input).await
     }
 

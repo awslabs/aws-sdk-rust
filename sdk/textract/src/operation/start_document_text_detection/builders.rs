@@ -89,6 +89,7 @@ impl StartDocumentTextDetectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_document_text_detection::StartDocumentTextDetection::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl DeleteTrustStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_trust_store::DeleteTrustStore::orchestrate(&runtime_plugins, input).await
     }
 

@@ -106,6 +106,7 @@ impl CreatePlatformApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_platform_application::CreatePlatformApplication::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl UpdateSpacePermissionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_space_permissions::UpdateSpacePermissions::orchestrate(&runtime_plugins, input).await
     }
 

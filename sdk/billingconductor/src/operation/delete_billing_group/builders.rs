@@ -86,6 +86,7 @@ impl DeleteBillingGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_billing_group::DeleteBillingGroup::orchestrate(&runtime_plugins, input).await
     }
 

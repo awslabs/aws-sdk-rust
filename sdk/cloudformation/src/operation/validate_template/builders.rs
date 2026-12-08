@@ -86,6 +86,7 @@ impl ValidateTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::validate_template::ValidateTemplate::orchestrate(&runtime_plugins, input).await
     }
 

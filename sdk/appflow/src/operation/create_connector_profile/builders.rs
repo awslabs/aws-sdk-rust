@@ -86,6 +86,7 @@ impl CreateConnectorProfileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_connector_profile::CreateConnectorProfile::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateConnectionInvitationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_connection_invitation::CreateConnectionInvitation::orchestrate(&runtime_plugins, input).await
     }
 

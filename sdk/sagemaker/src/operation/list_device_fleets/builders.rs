@@ -86,6 +86,7 @@ impl ListDeviceFleetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_device_fleets::ListDeviceFleets::orchestrate(&runtime_plugins, input).await
     }
 

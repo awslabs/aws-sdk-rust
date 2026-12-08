@@ -86,6 +86,7 @@ impl BatchGetIncidentFindingsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_get_incident_findings::BatchGetIncidentFindings::orchestrate(&runtime_plugins, input).await
     }
 

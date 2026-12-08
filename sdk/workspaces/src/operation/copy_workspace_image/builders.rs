@@ -90,6 +90,7 @@ impl CopyWorkspaceImageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::copy_workspace_image::CopyWorkspaceImage::orchestrate(&runtime_plugins, input).await
     }
 

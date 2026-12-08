@@ -87,6 +87,7 @@ impl DeleteScheduleActionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_schedule_action::DeleteScheduleAction::orchestrate(&runtime_plugins, input).await
     }
 

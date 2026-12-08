@@ -86,6 +86,7 @@ impl DescribeInferenceComponentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_inference_component::DescribeInferenceComponent::orchestrate(&runtime_plugins, input).await
     }
 

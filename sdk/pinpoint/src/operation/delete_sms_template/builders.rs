@@ -86,6 +86,7 @@ impl DeleteSmsTemplateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_sms_template::DeleteSmsTemplate::orchestrate(&runtime_plugins, input).await
     }
 

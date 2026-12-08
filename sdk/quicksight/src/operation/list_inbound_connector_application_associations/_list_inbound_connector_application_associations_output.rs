@@ -149,22 +149,26 @@ impl ListInboundConnectorApplicationAssociationsOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::list_inbound_connector_application_associations::ListInboundConnectorApplicationAssociationsOutput {
-                status: self.status
+                status:
+                    self.status
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("status", "status was not specified but it is required when building ListInboundConnectorApplicationAssociationsOutput")
                     )?
                 ,
-                request_id: self.request_id
+                request_id:
+                    self.request_id
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("request_id", "request_id was not specified but it is required when building ListInboundConnectorApplicationAssociationsOutput")
                     )?
                 ,
-                application_associations: self.application_associations
+                application_associations:
+                    self.application_associations
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("application_associations", "application_associations was not specified but it is required when building ListInboundConnectorApplicationAssociationsOutput")
                     )?
                 ,
-                next_token: self.next_token
+                next_token:
+                    self.next_token
                 ,
                 _request_id: self._request_id,
             }

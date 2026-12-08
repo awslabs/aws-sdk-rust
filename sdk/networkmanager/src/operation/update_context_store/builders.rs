@@ -86,6 +86,7 @@ impl UpdateContextStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_context_store::UpdateContextStore::orchestrate(&runtime_plugins, input).await
     }
 

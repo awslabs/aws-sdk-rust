@@ -96,6 +96,7 @@ impl GenerateAuthRequestCryptogramFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_auth_request_cryptogram::GenerateAuthRequestCryptogram::orchestrate(&runtime_plugins, input).await
     }
 

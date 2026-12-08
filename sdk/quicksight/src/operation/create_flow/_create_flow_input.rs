@@ -17,6 +17,7 @@ pub struct CreateFlowInput {
     pub permissions: ::std::option::Option<::std::vec::Vec<crate::types::Permission>>,
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
+    flow_definition_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CreateFlowInput {
     /// <p>The ID of the Amazon Web Services account where you want to create the flow.</p>
@@ -61,6 +62,22 @@ impl ::std::fmt::Debug for CreateFlowInput {
     }
 }
 impl CreateFlowInput {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`, unless `flow_definition` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `flow_definition` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `flow_definition` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `flow_definition`.
+    pub fn flow_definition_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.flow_definition_v2.0.as_ref(), self.flow_definition.as_ref())
+    }
+}
+impl CreateFlowInput {
     /// Creates a new builder-style object to manufacture [`CreateFlowInput`](crate::operation::create_flow::CreateFlowInput).
     pub fn builder() -> crate::operation::create_flow::builders::CreateFlowInputBuilder {
         crate::operation::create_flow::builders::CreateFlowInputBuilder::default()
@@ -77,6 +94,7 @@ pub struct CreateFlowInputBuilder {
     pub(crate) flow_definition: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) permissions: ::std::option::Option<::std::vec::Vec<crate::types::Permission>>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
+    pub(crate) flow_definition_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CreateFlowInputBuilder {
     /// <p>The ID of the Amazon Web Services account where you want to create the flow.</p>
@@ -178,15 +196,39 @@ impl CreateFlowInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `flow_definition` or [`set_flow_definition`](Self::set_flow_definition).
+    /// When it is set, the built value's `flow_definition` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    ///
+    /// This field is required. Setting either form satisfies the requirement.
+    pub fn flow_definition_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.flow_definition_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`.
+    ///
+    /// Clearing it with `None` lets a value set with `flow_definition` or [`set_flow_definition`](Self::set_flow_definition) take effect again.
+    pub fn set_flow_definition_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.flow_definition_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `flow_definition`, if one was set.
+    pub fn get_flow_definition_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.flow_definition_v2
+    }
     /// Consumes the builder and constructs a [`CreateFlowInput`](crate::operation::create_flow::CreateFlowInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::create_flow::CreateFlowInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::create_flow::CreateFlowInput {
             aws_account_id: self.aws_account_id,
             name: self.name,
             description: self.description,
-            flow_definition: self.flow_definition,
+            flow_definition: crate::document_v2_slot::public_value(self.flow_definition_v2.as_ref(), self.flow_definition),
             permissions: self.permissions,
             client_token: self.client_token,
+            flow_definition_v2: crate::document_v2_slot::DocumentV2Slot(self.flow_definition_v2),
         })
     }
 }

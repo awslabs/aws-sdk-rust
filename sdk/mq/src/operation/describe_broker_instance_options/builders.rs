@@ -86,6 +86,7 @@ impl DescribeBrokerInstanceOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_broker_instance_options::DescribeBrokerInstanceOptions::orchestrate(&runtime_plugins, input).await
     }
 

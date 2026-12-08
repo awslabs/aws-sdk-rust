@@ -86,6 +86,7 @@ impl UpdateRewardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_reward::UpdateReward::orchestrate(&runtime_plugins, input).await
     }
 

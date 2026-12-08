@@ -91,6 +91,7 @@ impl QueryForecastFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::query_forecast::QueryForecast::orchestrate(&runtime_plugins, input).await
     }
 

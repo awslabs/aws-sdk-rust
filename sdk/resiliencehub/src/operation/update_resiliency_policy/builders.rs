@@ -88,6 +88,7 @@ impl UpdateResiliencyPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_resiliency_policy::UpdateResiliencyPolicy::orchestrate(&runtime_plugins, input).await
     }
 

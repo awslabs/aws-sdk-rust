@@ -232,7 +232,7 @@ impl SigningInstructions {
         // allocations
         let (new_headers, new_query) = self.into_parts();
         for header in new_headers.into_iter() {
-            let mut value = http::HeaderValue::from_str(&header.value).unwrap();
+            let mut value = http::HeaderValue::from_bytes(header.value.as_bytes()).unwrap();
             value.set_sensitive(header.sensitive);
             request.headers_mut().insert(header.key, value);
         }
@@ -800,7 +800,10 @@ mod tests {
 
         let original = http::Request::builder()
             .uri("https://some-endpoint.some-region.amazonaws.com")
-            .header("some-header", HeaderValue::from_str("テスト").unwrap())
+            .header(
+                "some-header",
+                HeaderValue::from_bytes("テスト".as_bytes()).unwrap(),
+            )
             .body("")
             .unwrap()
             .into();
@@ -816,7 +819,10 @@ mod tests {
 
         let expected = http::Request::builder()
             .uri("https://some-endpoint.some-region.amazonaws.com")
-            .header("some-header", HeaderValue::from_str("テスト").unwrap())
+            .header(
+                "some-header",
+                HeaderValue::from_bytes("テスト".as_bytes()).unwrap(),
+            )
             .header(
                 "x-amz-date",
                 HeaderValue::from_str("20150830T123600Z").unwrap(),
@@ -917,7 +923,7 @@ mod tests {
             .uri("https://some-endpoint.some-region.amazonaws.com")
             .header(
                 "some-header",
-                HeaderValue::from_str("  test  test   ").unwrap(),
+                HeaderValue::from_bytes("  test  test   ".as_bytes()).unwrap(),
             )
             .body("")
             .unwrap()
@@ -936,7 +942,7 @@ mod tests {
             .uri("https://some-endpoint.some-region.amazonaws.com")
             .header(
                 "some-header",
-                HeaderValue::from_str("  test  test   ").unwrap(),
+                HeaderValue::from_bytes("  test  test   ".as_bytes()).unwrap(),
             )
             .header(
                 "x-amz-date",

@@ -88,6 +88,7 @@ impl DeleteFeatureGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_feature_group::DeleteFeatureGroup::orchestrate(&runtime_plugins, input).await
     }
 

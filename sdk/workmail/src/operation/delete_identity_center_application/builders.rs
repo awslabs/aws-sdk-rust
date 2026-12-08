@@ -86,6 +86,7 @@ impl DeleteIdentityCenterApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_identity_center_application::DeleteIdentityCenterApplication::orchestrate(&runtime_plugins, input).await
     }
 

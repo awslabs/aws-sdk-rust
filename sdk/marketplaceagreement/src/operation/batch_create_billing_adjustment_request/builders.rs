@@ -89,6 +89,7 @@ impl BatchCreateBillingAdjustmentRequestFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::batch_create_billing_adjustment_request::BatchCreateBillingAdjustmentRequest::orchestrate(&runtime_plugins, input).await
     }
 

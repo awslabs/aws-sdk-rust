@@ -87,6 +87,7 @@ impl DescribeEventConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_event_configurations::DescribeEventConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

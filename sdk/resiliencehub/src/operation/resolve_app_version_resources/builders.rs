@@ -86,6 +86,7 @@ impl ResolveAppVersionResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::resolve_app_version_resources::ResolveAppVersionResources::orchestrate(&runtime_plugins, input).await
     }
 

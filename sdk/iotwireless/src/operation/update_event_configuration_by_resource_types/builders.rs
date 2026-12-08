@@ -89,6 +89,7 @@ impl UpdateEventConfigurationByResourceTypesFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::update_event_configuration_by_resource_types::UpdateEventConfigurationByResourceTypes::orchestrate(&runtime_plugins, input)
             .await
     }

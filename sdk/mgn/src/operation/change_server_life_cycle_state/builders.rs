@@ -86,6 +86,7 @@ impl ChangeServerLifeCycleStateFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::change_server_life_cycle_state::ChangeServerLifeCycleState::orchestrate(&runtime_plugins, input).await
     }
 

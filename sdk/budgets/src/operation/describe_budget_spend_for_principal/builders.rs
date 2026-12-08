@@ -87,6 +87,7 @@ impl DescribeBudgetSpendForPrincipalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_budget_spend_for_principal::DescribeBudgetSpendForPrincipal::orchestrate(&runtime_plugins, input).await
     }
 

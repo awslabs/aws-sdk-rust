@@ -88,6 +88,7 @@ impl DescribeServiceRevisionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_service_revisions::DescribeServiceRevisions::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl UpdateOriginEndpointFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_origin_endpoint::UpdateOriginEndpoint::orchestrate(&runtime_plugins, input).await
     }
 

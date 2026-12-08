@@ -86,6 +86,7 @@ impl ListControlResourcesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_control_resources::ListControlResources::orchestrate(&runtime_plugins, input).await
     }
 

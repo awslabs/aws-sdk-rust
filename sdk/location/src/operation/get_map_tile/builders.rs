@@ -102,6 +102,7 @@ impl GetMapTileFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_map_tile::GetMapTile::orchestrate(&runtime_plugins, input).await
     }
 

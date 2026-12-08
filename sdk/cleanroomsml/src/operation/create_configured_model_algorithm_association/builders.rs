@@ -89,6 +89,7 @@ impl CreateConfiguredModelAlgorithmAssociationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_configured_model_algorithm_association::CreateConfiguredModelAlgorithmAssociation::orchestrate(
             &runtime_plugins,
             input,

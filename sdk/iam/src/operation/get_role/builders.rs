@@ -82,6 +82,7 @@ impl GetRoleFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_role::GetRole::orchestrate(&runtime_plugins, input).await
     }
 

@@ -80,6 +80,7 @@ impl ListActsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_acts::ListActs::orchestrate(&runtime_plugins, input).await
     }
 

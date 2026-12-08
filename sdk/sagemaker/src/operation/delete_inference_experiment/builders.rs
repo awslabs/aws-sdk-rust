@@ -88,6 +88,7 @@ impl DeleteInferenceExperimentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_inference_experiment::DeleteInferenceExperiment::orchestrate(&runtime_plugins, input).await
     }
 

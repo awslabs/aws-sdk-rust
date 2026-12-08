@@ -86,6 +86,7 @@ impl GetSchemaByDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_schema_by_definition::GetSchemaByDefinition::orchestrate(&runtime_plugins, input).await
     }
 

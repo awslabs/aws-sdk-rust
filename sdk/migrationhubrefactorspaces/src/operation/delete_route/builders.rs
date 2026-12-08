@@ -86,6 +86,7 @@ impl DeleteRouteFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_route::DeleteRoute::orchestrate(&runtime_plugins, input).await
     }
 

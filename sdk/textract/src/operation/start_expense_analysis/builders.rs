@@ -89,6 +89,7 @@ impl StartExpenseAnalysisFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_expense_analysis::StartExpenseAnalysis::orchestrate(&runtime_plugins, input).await
     }
 

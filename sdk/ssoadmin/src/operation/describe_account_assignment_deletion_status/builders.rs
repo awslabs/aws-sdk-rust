@@ -89,6 +89,7 @@ impl DescribeAccountAssignmentDeletionStatusFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::describe_account_assignment_deletion_status::DescribeAccountAssignmentDeletionStatus::orchestrate(&runtime_plugins, input)
             .await
     }

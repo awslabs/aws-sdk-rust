@@ -86,6 +86,7 @@ impl DeleteResolverFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_resolver::DeleteResolver::orchestrate(&runtime_plugins, input).await
     }
 

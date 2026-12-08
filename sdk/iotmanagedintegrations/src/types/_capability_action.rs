@@ -12,6 +12,7 @@ pub struct CapabilityAction {
     pub action_trace_id: ::std::option::Option<::std::string::String>,
     /// <p>Describe a capability action with a capability property.</p>
     pub parameters: ::std::option::Option<::aws_smithy_types::Document>,
+    parameters_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl CapabilityAction {
     /// <p>Describe a capability action with a name.</p>
@@ -43,6 +44,22 @@ impl ::std::fmt::Debug for CapabilityAction {
     }
 }
 impl CapabilityAction {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`, unless `parameters` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `parameters` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `parameters` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `parameters`.
+    pub fn parameters_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(self.parameters_v2.0.as_ref(), self.parameters.as_ref())
+    }
+}
+impl CapabilityAction {
     /// Creates a new builder-style object to manufacture [`CapabilityAction`](crate::types::CapabilityAction).
     pub fn builder() -> crate::types::builders::CapabilityActionBuilder {
         crate::types::builders::CapabilityActionBuilder::default()
@@ -57,6 +74,7 @@ pub struct CapabilityActionBuilder {
     pub(crate) r#ref: ::std::option::Option<::std::string::String>,
     pub(crate) action_trace_id: ::std::option::Option<::std::string::String>,
     pub(crate) parameters: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) parameters_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl CapabilityActionBuilder {
     /// <p>Describe a capability action with a name.</p>
@@ -116,6 +134,27 @@ impl CapabilityActionBuilder {
     pub fn get_parameters(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.parameters
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `parameters` or [`set_parameters`](Self::set_parameters).
+    /// When it is set, the built value's `parameters` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn parameters_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.parameters_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`.
+    ///
+    /// Clearing it with `None` lets a value set with `parameters` or [`set_parameters`](Self::set_parameters) take effect again.
+    pub fn set_parameters_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.parameters_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `parameters`, if one was set.
+    pub fn get_parameters_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.parameters_v2
+    }
     /// Consumes the builder and constructs a [`CapabilityAction`](crate::types::CapabilityAction).
     /// This method will fail if any of the following fields are not set:
     /// - [`name`](crate::types::builders::CapabilityActionBuilder::name)
@@ -129,7 +168,8 @@ impl CapabilityActionBuilder {
             })?,
             r#ref: self.r#ref,
             action_trace_id: self.action_trace_id,
-            parameters: self.parameters,
+            parameters: crate::document_v2_slot::public_value(self.parameters_v2.as_ref(), self.parameters),
+            parameters_v2: crate::document_v2_slot::DocumentV2Slot(self.parameters_v2),
         })
     }
 }

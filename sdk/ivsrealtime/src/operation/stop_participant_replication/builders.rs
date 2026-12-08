@@ -86,6 +86,7 @@ impl StopParticipantReplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::stop_participant_replication::StopParticipantReplication::orchestrate(&runtime_plugins, input).await
     }
 

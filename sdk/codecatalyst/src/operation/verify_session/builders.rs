@@ -86,6 +86,7 @@ impl VerifySessionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_session::VerifySession::orchestrate(&runtime_plugins, input).await
     }
 

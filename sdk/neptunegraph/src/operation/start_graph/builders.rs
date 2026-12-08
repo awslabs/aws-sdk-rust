@@ -88,6 +88,7 @@ impl StartGraphFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_graph::StartGraph::orchestrate(&runtime_plugins, input).await
     }
 

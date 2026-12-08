@@ -87,6 +87,7 @@ impl DeleteDaemonTaskDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_daemon_task_definition::DeleteDaemonTaskDefinition::orchestrate(&runtime_plugins, input).await
     }
 

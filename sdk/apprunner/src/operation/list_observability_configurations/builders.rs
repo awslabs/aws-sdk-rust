@@ -87,6 +87,7 @@ impl ListObservabilityConfigurationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_observability_configurations::ListObservabilityConfigurations::orchestrate(&runtime_plugins, input).await
     }
 

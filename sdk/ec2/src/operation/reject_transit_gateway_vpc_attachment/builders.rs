@@ -87,6 +87,7 @@ impl RejectTransitGatewayVpcAttachmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::reject_transit_gateway_vpc_attachment::RejectTransitGatewayVpcAttachment::orchestrate(&runtime_plugins, input).await
     }
 

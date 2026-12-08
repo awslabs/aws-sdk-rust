@@ -89,6 +89,7 @@ impl EnableSagemakerServicecatalogPortfolioFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::enable_sagemaker_servicecatalog_portfolio::EnableSagemakerServicecatalogPortfolio::orchestrate(&runtime_plugins, input)
             .await
     }

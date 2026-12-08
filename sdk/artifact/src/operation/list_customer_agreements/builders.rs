@@ -86,6 +86,7 @@ impl ListCustomerAgreementsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_customer_agreements::ListCustomerAgreements::orchestrate(&runtime_plugins, input).await
     }
 

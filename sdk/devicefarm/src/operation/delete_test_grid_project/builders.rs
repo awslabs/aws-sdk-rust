@@ -88,6 +88,7 @@ impl DeleteTestGridProjectFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_test_grid_project::DeleteTestGridProject::orchestrate(&runtime_plugins, input).await
     }
 

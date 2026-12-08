@@ -87,6 +87,7 @@ impl GetDocumentPathFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_document_path::GetDocumentPath::orchestrate(&runtime_plugins, input).await
     }
 

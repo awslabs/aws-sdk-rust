@@ -89,6 +89,7 @@ impl RegisterServerlessDataRetentionPortfolioFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::register_serverless_data_retention_portfolio::RegisterServerlessDataRetentionPortfolio::orchestrate(&runtime_plugins, input)
             .await
     }

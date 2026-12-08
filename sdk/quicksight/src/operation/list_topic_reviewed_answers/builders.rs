@@ -86,6 +86,7 @@ impl ListTopicReviewedAnswersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_topic_reviewed_answers::ListTopicReviewedAnswers::orchestrate(&runtime_plugins, input).await
     }
 

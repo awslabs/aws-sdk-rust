@@ -86,6 +86,7 @@ impl GetSupportedResourceTypesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_supported_resource_types::GetSupportedResourceTypes::orchestrate(&runtime_plugins, input).await
     }
 

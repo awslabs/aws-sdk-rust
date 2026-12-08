@@ -87,6 +87,7 @@ impl ListZonalShiftsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_zonal_shifts::ListZonalShifts::orchestrate(&runtime_plugins, input).await
     }
 

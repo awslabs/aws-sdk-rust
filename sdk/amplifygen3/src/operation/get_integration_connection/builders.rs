@@ -86,6 +86,7 @@ impl GetIntegrationConnectionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_integration_connection::GetIntegrationConnection::orchestrate(&runtime_plugins, input).await
     }
 

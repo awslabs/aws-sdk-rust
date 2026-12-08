@@ -88,6 +88,7 @@ impl DeleteVirtualMFADeviceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_virtual_mfa_device::DeleteVirtualMFADevice::orchestrate(&runtime_plugins, input).await
     }
 

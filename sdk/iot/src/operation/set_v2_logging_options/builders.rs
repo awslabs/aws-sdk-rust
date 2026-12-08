@@ -87,6 +87,7 @@ impl SetV2LoggingOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::set_v2_logging_options::SetV2LoggingOptions::orchestrate(&runtime_plugins, input).await
     }
 

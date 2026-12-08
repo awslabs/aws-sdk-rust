@@ -87,6 +87,7 @@ impl DescribeAddonVersionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_addon_versions::DescribeAddonVersions::orchestrate(&runtime_plugins, input).await
     }
 

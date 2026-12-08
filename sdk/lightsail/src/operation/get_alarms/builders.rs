@@ -81,6 +81,7 @@ impl GetAlarmsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_alarms::GetAlarms::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl UpdateExportFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_export::UpdateExport::orchestrate(&runtime_plugins, input).await
     }
 

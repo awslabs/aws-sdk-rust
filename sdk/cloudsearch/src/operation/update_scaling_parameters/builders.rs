@@ -86,6 +86,7 @@ impl UpdateScalingParametersFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_scaling_parameters::UpdateScalingParameters::orchestrate(&runtime_plugins, input).await
     }
 

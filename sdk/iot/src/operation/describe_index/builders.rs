@@ -87,6 +87,7 @@ impl DescribeIndexFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_index::DescribeIndex::orchestrate(&runtime_plugins, input).await
     }
 

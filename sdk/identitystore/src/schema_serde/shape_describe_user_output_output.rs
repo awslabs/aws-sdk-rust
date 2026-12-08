@@ -532,7 +532,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         if let Some(ref val) = self.updated_by {
             ser.write_string(&DESCRIBEUSEROUTPUT_MEMBER_UPDATED_BY, val)?;
         }
-        if let Some(ref val) = self.extensions {
+        if let Some(val) = self.extensions_v2() {
+            ser.write_map(
+                &DESCRIBEUSEROUTPUT_MEMBER_EXTENSIONS,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for (key, value) in val {
+                        ser.write_string(&::aws_smithy_schema::prelude::STRING, key)?;
+                        ser.write_document_v2(&::aws_smithy_schema::prelude::DOCUMENT, value)?;
+                    }
+                    Ok(())
+                },
+            )?;
+        } else if let Some(ref val) = self.extensions {
             ser.write_map(
                 &DESCRIBEUSEROUTPUT_MEMBER_EXTENSIONS,
                 &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
@@ -780,10 +791,10 @@ impl crate::operation::describe_user::builders::DescribeUserOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.extensions = Some({
+                        self.extensions_v2 = Some({
                             let mut container = std::collections::HashMap::new();
                             deser.read_map(member, &mut |key, deser| {
-                                container.insert(key, deser.read_document(&::aws_smithy_schema::prelude::DOCUMENT)?);
+                                container.insert(key, deser.read_document_v2(&::aws_smithy_schema::prelude::DOCUMENT)?);
                                 Ok(())
                             })?;
                             container

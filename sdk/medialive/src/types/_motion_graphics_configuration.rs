@@ -8,6 +8,8 @@ pub struct MotionGraphicsConfiguration {
     pub motion_graphics_insertion: ::std::option::Option<crate::types::MotionGraphicsInsertion>,
     /// Motion Graphics Settings
     pub motion_graphics_settings: ::std::option::Option<crate::types::MotionGraphicsSettings>,
+    /// Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay.
+    pub motion_graphics_overlays: ::std::option::Option<::std::vec::Vec<crate::types::MotionGraphicsOverlay>>,
 }
 impl MotionGraphicsConfiguration {
     /// Motion Graphics Insertion
@@ -17,6 +19,12 @@ impl MotionGraphicsConfiguration {
     /// Motion Graphics Settings
     pub fn motion_graphics_settings(&self) -> ::std::option::Option<&crate::types::MotionGraphicsSettings> {
         self.motion_graphics_settings.as_ref()
+    }
+    /// Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay.
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.motion_graphics_overlays.is_none()`.
+    pub fn motion_graphics_overlays(&self) -> &[crate::types::MotionGraphicsOverlay] {
+        self.motion_graphics_overlays.as_deref().unwrap_or_default()
     }
 }
 impl MotionGraphicsConfiguration {
@@ -32,6 +40,7 @@ impl MotionGraphicsConfiguration {
 pub struct MotionGraphicsConfigurationBuilder {
     pub(crate) motion_graphics_insertion: ::std::option::Option<crate::types::MotionGraphicsInsertion>,
     pub(crate) motion_graphics_settings: ::std::option::Option<crate::types::MotionGraphicsSettings>,
+    pub(crate) motion_graphics_overlays: ::std::option::Option<::std::vec::Vec<crate::types::MotionGraphicsOverlay>>,
 }
 impl MotionGraphicsConfigurationBuilder {
     /// Motion Graphics Insertion
@@ -63,11 +72,32 @@ impl MotionGraphicsConfigurationBuilder {
     pub fn get_motion_graphics_settings(&self) -> &::std::option::Option<crate::types::MotionGraphicsSettings> {
         &self.motion_graphics_settings
     }
+    /// Appends an item to `motion_graphics_overlays`.
+    ///
+    /// To override the contents of this collection use [`set_motion_graphics_overlays`](Self::set_motion_graphics_overlays).
+    ///
+    /// Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay.
+    pub fn motion_graphics_overlays(mut self, input: crate::types::MotionGraphicsOverlay) -> Self {
+        let mut v = self.motion_graphics_overlays.unwrap_or_default();
+        v.push(input);
+        self.motion_graphics_overlays = ::std::option::Option::Some(v);
+        self
+    }
+    /// Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay.
+    pub fn set_motion_graphics_overlays(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::MotionGraphicsOverlay>>) -> Self {
+        self.motion_graphics_overlays = input;
+        self
+    }
+    /// Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame overlay.
+    pub fn get_motion_graphics_overlays(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MotionGraphicsOverlay>> {
+        &self.motion_graphics_overlays
+    }
     /// Consumes the builder and constructs a [`MotionGraphicsConfiguration`](crate::types::MotionGraphicsConfiguration).
     pub fn build(self) -> crate::types::MotionGraphicsConfiguration {
         crate::types::MotionGraphicsConfiguration {
             motion_graphics_insertion: self.motion_graphics_insertion,
             motion_graphics_settings: self.motion_graphics_settings,
+            motion_graphics_overlays: self.motion_graphics_overlays,
         }
     }
 }

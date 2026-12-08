@@ -86,6 +86,7 @@ impl DeleteOptimizationJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_optimization_job::DeleteOptimizationJob::orchestrate(&runtime_plugins, input).await
     }
 

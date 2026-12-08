@@ -87,6 +87,7 @@ impl GetFolderPathFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_folder_path::GetFolderPath::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl GetDecryptedAPIKeyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_decrypted_api_key::GetDecryptedAPIKey::orchestrate(&runtime_plugins, input).await
     }
 

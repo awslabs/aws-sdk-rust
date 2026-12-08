@@ -86,6 +86,7 @@ impl ListServiceDependenciesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_service_dependencies::ListServiceDependencies::orchestrate(&runtime_plugins, input).await
     }
 

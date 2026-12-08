@@ -86,6 +86,7 @@ impl ListFulfillmentOptionsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_fulfillment_options::ListFulfillmentOptions::orchestrate(&runtime_plugins, input).await
     }
 

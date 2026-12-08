@@ -86,6 +86,7 @@ impl StartVirtualMachinesMetadataSyncFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_virtual_machines_metadata_sync::StartVirtualMachinesMetadataSync::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl CreateReportGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_report_group::CreateReportGroup::orchestrate(&runtime_plugins, input).await
     }
 

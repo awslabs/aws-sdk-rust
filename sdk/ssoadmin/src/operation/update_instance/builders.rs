@@ -96,6 +96,7 @@ impl UpdateInstanceFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_instance::UpdateInstance::orchestrate(&runtime_plugins, input).await
     }
 

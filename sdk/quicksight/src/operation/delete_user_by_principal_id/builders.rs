@@ -86,6 +86,7 @@ impl DeleteUserByPrincipalIdFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_user_by_principal_id::DeleteUserByPrincipalId::orchestrate(&runtime_plugins, input).await
     }
 

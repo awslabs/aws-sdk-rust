@@ -86,6 +86,7 @@ impl UpdateFlywheelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_flywheel::UpdateFlywheel::orchestrate(&runtime_plugins, input).await
     }
 

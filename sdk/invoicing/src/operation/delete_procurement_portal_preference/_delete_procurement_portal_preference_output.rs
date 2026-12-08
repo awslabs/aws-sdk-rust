@@ -69,7 +69,8 @@ impl DeleteProcurementPortalPreferenceOutputBuilder {
     > {
         ::std::result::Result::Ok(
             crate::operation::delete_procurement_portal_preference::DeleteProcurementPortalPreferenceOutput {
-                procurement_portal_preference_arn: self.procurement_portal_preference_arn
+                procurement_portal_preference_arn:
+                    self.procurement_portal_preference_arn
                     .ok_or_else(||
                         ::aws_smithy_types::error::operation::BuildError::missing_field("procurement_portal_preference_arn", "procurement_portal_preference_arn was not specified but it is required when building DeleteProcurementPortalPreferenceOutput")
                     )?

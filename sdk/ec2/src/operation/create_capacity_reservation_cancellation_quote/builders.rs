@@ -89,6 +89,7 @@ impl CreateCapacityReservationCancellationQuoteFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::create_capacity_reservation_cancellation_quote::CreateCapacityReservationCancellationQuote::orchestrate(
             &runtime_plugins,
             input,

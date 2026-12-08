@@ -91,6 +91,7 @@ impl BatchExecuteStatementFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::batch_execute_statement::BatchExecuteStatement::orchestrate(&runtime_plugins, input).await
     }
 

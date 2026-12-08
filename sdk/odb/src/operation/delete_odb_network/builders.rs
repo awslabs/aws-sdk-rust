@@ -86,6 +86,7 @@ impl DeleteOdbNetworkFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_odb_network::DeleteOdbNetwork::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartSNOMEDCTInferenceJobFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_snomedct_inference_job::StartSNOMEDCTInferenceJob::orchestrate(&runtime_plugins, input).await
     }
 

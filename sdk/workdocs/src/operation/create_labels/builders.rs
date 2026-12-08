@@ -86,6 +86,7 @@ impl CreateLabelsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_labels::CreateLabels::orchestrate(&runtime_plugins, input).await
     }
 

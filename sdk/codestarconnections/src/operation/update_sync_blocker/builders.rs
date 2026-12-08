@@ -86,6 +86,7 @@ impl UpdateSyncBlockerFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_sync_blocker::UpdateSyncBlocker::orchestrate(&runtime_plugins, input).await
     }
 

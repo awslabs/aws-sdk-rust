@@ -86,6 +86,7 @@ impl UpdateWorkspaceMetadataFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_workspace_metadata::UpdateWorkspaceMetadata::orchestrate(&runtime_plugins, input).await
     }
 

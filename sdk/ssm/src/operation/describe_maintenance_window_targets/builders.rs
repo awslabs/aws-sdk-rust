@@ -86,6 +86,7 @@ impl DescribeMaintenanceWindowTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_maintenance_window_targets::DescribeMaintenanceWindowTargets::orchestrate(&runtime_plugins, input).await
     }
 

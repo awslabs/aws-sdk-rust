@@ -92,6 +92,7 @@ impl DescribeMatchmakingRuleSetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_matchmaking_rule_sets::DescribeMatchmakingRuleSets::orchestrate(&runtime_plugins, input).await
     }
 

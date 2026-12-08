@@ -80,6 +80,7 @@ impl GetPortalFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_portal::GetPortal::orchestrate(&runtime_plugins, input).await
     }
 

@@ -92,6 +92,7 @@ impl ModifyApplicationStatusCheckFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::modify_application_status_check::ModifyApplicationStatusCheck::orchestrate(&runtime_plugins, input).await
     }
 

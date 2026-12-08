@@ -89,6 +89,7 @@ impl GetTemporaryGluePartitionCredentialsFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::get_temporary_glue_partition_credentials::GetTemporaryGluePartitionCredentials::orchestrate(&runtime_plugins, input).await
     }
 

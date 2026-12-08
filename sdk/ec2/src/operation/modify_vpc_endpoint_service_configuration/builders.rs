@@ -90,6 +90,7 @@ impl ModifyVpcEndpointServiceConfigurationFluentBuilder {
                 &self.handle.conf,
                 self.config_override,
             );
+
         crate::operation::modify_vpc_endpoint_service_configuration::ModifyVpcEndpointServiceConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

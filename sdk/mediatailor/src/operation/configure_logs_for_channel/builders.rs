@@ -86,6 +86,7 @@ impl ConfigureLogsForChannelFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::configure_logs_for_channel::ConfigureLogsForChannel::orchestrate(&runtime_plugins, input).await
     }
 

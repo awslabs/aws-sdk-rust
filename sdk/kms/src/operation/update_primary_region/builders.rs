@@ -109,6 +109,7 @@ impl UpdatePrimaryRegionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_primary_region::UpdatePrimaryRegion::orchestrate(&runtime_plugins, input).await
     }
 

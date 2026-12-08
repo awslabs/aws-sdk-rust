@@ -86,6 +86,7 @@ impl GetProductSharingPolicyFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_product_sharing_policy::GetProductSharingPolicy::orchestrate(&runtime_plugins, input).await
     }
 

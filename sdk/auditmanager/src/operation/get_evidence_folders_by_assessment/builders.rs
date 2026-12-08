@@ -86,6 +86,7 @@ impl GetEvidenceFoldersByAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_evidence_folders_by_assessment::GetEvidenceFoldersByAssessment::orchestrate(&runtime_plugins, input).await
     }
 

@@ -86,6 +86,7 @@ impl StartFailureModeAssessmentFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_failure_mode_assessment::StartFailureModeAssessment::orchestrate(&runtime_plugins, input).await
     }
 

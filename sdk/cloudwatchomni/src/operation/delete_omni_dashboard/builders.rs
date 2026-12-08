@@ -86,6 +86,7 @@ impl DeleteOmniDashboardFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_omni_dashboard::DeleteOmniDashboard::orchestrate(&runtime_plugins, input).await
     }
 

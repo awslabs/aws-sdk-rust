@@ -101,6 +101,7 @@ impl GenerateServiceLastAccessedDetailsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::generate_service_last_accessed_details::GenerateServiceLastAccessedDetails::orchestrate(&runtime_plugins, input).await
     }
 

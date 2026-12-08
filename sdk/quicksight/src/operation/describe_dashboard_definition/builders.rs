@@ -88,6 +88,7 @@ impl DescribeDashboardDefinitionFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_dashboard_definition::DescribeDashboardDefinition::orchestrate(&runtime_plugins, input).await
     }
 

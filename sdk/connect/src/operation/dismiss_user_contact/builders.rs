@@ -86,6 +86,7 @@ impl DismissUserContactFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::dismiss_user_contact::DismissUserContact::orchestrate(&runtime_plugins, input).await
     }
 

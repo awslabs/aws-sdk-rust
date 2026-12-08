@@ -87,6 +87,7 @@ impl UpdateAttachmentNatConfigurationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::update_attachment_nat_configuration::UpdateAttachmentNatConfiguration::orchestrate(&runtime_plugins, input).await
     }
 

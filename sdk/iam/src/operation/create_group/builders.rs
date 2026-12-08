@@ -87,6 +87,7 @@ impl CreateGroupFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::create_group::CreateGroup::orchestrate(&runtime_plugins, input).await
     }
 

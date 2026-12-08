@@ -86,6 +86,7 @@ impl DescribeTrafficMirrorTargetsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::describe_traffic_mirror_targets::DescribeTrafficMirrorTargets::orchestrate(&runtime_plugins, input).await
     }
 

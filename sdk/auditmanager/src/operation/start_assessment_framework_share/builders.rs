@@ -103,6 +103,7 @@ impl StartAssessmentFrameworkShareFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_assessment_framework_share::StartAssessmentFrameworkShare::orchestrate(&runtime_plugins, input).await
     }
 

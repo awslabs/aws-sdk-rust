@@ -86,6 +86,7 @@ impl GetAppRevenueSummaryFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_app_revenue_summary::GetAppRevenueSummary::orchestrate(&runtime_plugins, input).await
     }
 

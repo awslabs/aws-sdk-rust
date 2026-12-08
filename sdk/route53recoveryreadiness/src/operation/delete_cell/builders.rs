@@ -86,6 +86,7 @@ impl DeleteCellFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_cell::DeleteCell::orchestrate(&runtime_plugins, input).await
     }
 

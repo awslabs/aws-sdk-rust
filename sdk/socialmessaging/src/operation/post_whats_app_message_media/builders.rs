@@ -86,6 +86,7 @@ impl PostWhatsAppMessageMediaFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::post_whats_app_message_media::PostWhatsAppMessageMedia::orchestrate(&runtime_plugins, input).await
     }
 

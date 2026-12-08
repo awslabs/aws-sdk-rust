@@ -86,6 +86,7 @@ impl DeleteCoipPoolFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::delete_coip_pool::DeleteCoipPool::orchestrate(&runtime_plugins, input).await
     }
 

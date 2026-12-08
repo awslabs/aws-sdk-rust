@@ -86,6 +86,7 @@ impl SendRcsMessageFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::send_rcs_message::SendRcsMessage::orchestrate(&runtime_plugins, input).await
     }
 

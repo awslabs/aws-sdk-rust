@@ -86,6 +86,7 @@ impl StartColumnStatisticsTaskRunFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::start_column_statistics_task_run::StartColumnStatisticsTaskRun::orchestrate(&runtime_plugins, input).await
     }
 

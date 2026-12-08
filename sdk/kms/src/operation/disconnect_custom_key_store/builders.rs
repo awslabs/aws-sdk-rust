@@ -108,6 +108,7 @@ impl DisconnectCustomKeyStoreFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::disconnect_custom_key_store::DisconnectCustomKeyStore::orchestrate(&runtime_plugins, input).await
     }
 

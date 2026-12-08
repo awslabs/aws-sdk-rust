@@ -35,7 +35,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-partnercentralaccount = "1.39.0"
+//! aws-sdk-partnercentralaccount = "1.40.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!
@@ -177,6 +177,8 @@ pub mod error;
 
 mod error_meta;
 
+mod error_type_registry;
+
 /// Information about this crate.
 pub mod meta;
 
@@ -186,28 +188,28 @@ pub mod operation;
 /// Primitives such as `Blob` or `DateTime` used by other types.
 pub mod primitives;
 
+mod type_registry;
+
 /// Data structures used by operation inputs/outputs.
 pub mod types;
 
 pub(crate) mod client_idempotency_token;
 
+mod document_v2_slot;
+
 mod idempotency_token;
 
 mod observability_feature;
 
-pub(crate) mod protocol_serde;
-
 mod sdk_feature_tracker;
 
-mod serialization_settings;
+mod serde_util;
 
 mod endpoint_lib;
 
 mod lens;
 
-mod serde_util;
-
-mod json_errors;
+pub(crate) mod schema_serde;
 
 #[doc(inline)]
 pub use client::Client;

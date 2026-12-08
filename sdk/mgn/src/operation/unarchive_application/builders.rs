@@ -86,6 +86,7 @@ impl UnarchiveApplicationFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::unarchive_application::UnarchiveApplication::orchestrate(&runtime_plugins, input).await
     }
 

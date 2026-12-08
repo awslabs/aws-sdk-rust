@@ -86,6 +86,7 @@ impl EnableSecurityHubV2FluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::enable_security_hub_v2::EnableSecurityHubV2::orchestrate(&runtime_plugins, input).await
     }
 

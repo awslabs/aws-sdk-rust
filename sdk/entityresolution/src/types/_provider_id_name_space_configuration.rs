@@ -2,7 +2,7 @@
 
 /// <p>The provider configuration required for different ID namespace types.</p>
 #[non_exhaustive]
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq)]
 pub struct ProviderIdNameSpaceConfiguration {
     /// <p>The description of the ID namespace.</p>
     pub description: ::std::option::Option<::std::string::String>,
@@ -10,6 +10,8 @@ pub struct ProviderIdNameSpaceConfiguration {
     pub provider_target_configuration_definition: ::std::option::Option<::aws_smithy_types::Document>,
     /// <p>Configurations required for the source ID namespace.</p>
     pub provider_source_configuration_definition: ::std::option::Option<::aws_smithy_types::Document>,
+    provider_target_configuration_definition_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
+    provider_source_configuration_definition_v2: crate::document_v2_slot::DocumentV2Slot<::aws_smithy_types::DocumentV2>,
 }
 impl ProviderIdNameSpaceConfiguration {
     /// <p>The description of the ID namespace.</p>
@@ -25,6 +27,51 @@ impl ProviderIdNameSpaceConfiguration {
         self.provider_source_configuration_definition.as_ref()
     }
 }
+impl ::std::fmt::Debug for ProviderIdNameSpaceConfiguration {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ProviderIdNameSpaceConfiguration");
+        formatter.field("description", &self.description);
+        formatter.field("provider_target_configuration_definition", &self.provider_target_configuration_definition);
+        formatter.field("provider_source_configuration_definition", &self.provider_source_configuration_definition);
+        formatter.finish()
+    }
+}
+impl ProviderIdNameSpaceConfiguration {
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_target_configuration_definition`, unless `provider_target_configuration_definition` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `provider_target_configuration_definition` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `provider_target_configuration_definition` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `provider_target_configuration_definition`.
+    pub fn provider_target_configuration_definition_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(
+            self.provider_target_configuration_definition_v2.0.as_ref(),
+            self.provider_target_configuration_definition.as_ref(),
+        )
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_source_configuration_definition`, unless `provider_source_configuration_definition` was changed
+    /// after this value was built or read.
+    ///
+    /// A value read from a response has it, and so does a value built with the
+    /// `DocumentV2` builder methods. Reading or building the value sets the `provider_source_configuration_definition` field
+    /// to the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy).
+    ///
+    /// This returns `None` once `provider_source_configuration_definition` no longer holds that conversion. While this returns
+    /// `Some`, serializing this value, for example as part of a request, writes this exact
+    /// form. Otherwise it writes `provider_source_configuration_definition`.
+    pub fn provider_source_configuration_definition_v2(&self) -> ::std::option::Option<&::aws_smithy_types::DocumentV2> {
+        crate::document_v2_slot::current_companion(
+            self.provider_source_configuration_definition_v2.0.as_ref(),
+            self.provider_source_configuration_definition.as_ref(),
+        )
+    }
+}
 impl ProviderIdNameSpaceConfiguration {
     /// Creates a new builder-style object to manufacture [`ProviderIdNameSpaceConfiguration`](crate::types::ProviderIdNameSpaceConfiguration).
     pub fn builder() -> crate::types::builders::ProviderIdNameSpaceConfigurationBuilder {
@@ -33,12 +80,14 @@ impl ProviderIdNameSpaceConfiguration {
 }
 
 /// A builder for [`ProviderIdNameSpaceConfiguration`](crate::types::ProviderIdNameSpaceConfiguration).
-#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
+#[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default)]
 #[non_exhaustive]
 pub struct ProviderIdNameSpaceConfigurationBuilder {
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) provider_target_configuration_definition: ::std::option::Option<::aws_smithy_types::Document>,
     pub(crate) provider_source_configuration_definition: ::std::option::Option<::aws_smithy_types::Document>,
+    pub(crate) provider_target_configuration_definition_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
+    pub(crate) provider_source_configuration_definition_v2: ::std::option::Option<::aws_smithy_types::DocumentV2>,
 }
 impl ProviderIdNameSpaceConfigurationBuilder {
     /// <p>The description of the ID namespace.</p>
@@ -83,12 +132,71 @@ impl ProviderIdNameSpaceConfigurationBuilder {
     pub fn get_provider_source_configuration_definition(&self) -> &::std::option::Option<::aws_smithy_types::Document> {
         &self.provider_source_configuration_definition
     }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_target_configuration_definition`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `provider_target_configuration_definition` or [`set_provider_target_configuration_definition`](Self::set_provider_target_configuration_definition).
+    /// When it is set, the built value's `provider_target_configuration_definition` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn provider_target_configuration_definition_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.provider_target_configuration_definition_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_target_configuration_definition`.
+    ///
+    /// Clearing it with `None` lets a value set with `provider_target_configuration_definition` or [`set_provider_target_configuration_definition`](Self::set_provider_target_configuration_definition) take effect again.
+    pub fn set_provider_target_configuration_definition_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.provider_target_configuration_definition_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_target_configuration_definition`, if one was set.
+    pub fn get_provider_target_configuration_definition_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.provider_target_configuration_definition_v2
+    }
+    /// Sets the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_source_configuration_definition`.
+    ///
+    /// The `DocumentV2` form takes priority over a value set with `provider_source_configuration_definition` or [`set_provider_source_configuration_definition`](Self::set_provider_source_configuration_definition).
+    /// When it is set, the built value's `provider_source_configuration_definition` field holds the same value with each `DocumentV2` converted by
+    /// [`DocumentV2::to_document_lossy`](::aws_smithy_types::DocumentV2::to_document_lossy). If that field is changed after the
+    /// value is built, the change takes priority instead.
+    pub fn provider_source_configuration_definition_v2(mut self, input: ::aws_smithy_types::DocumentV2) -> Self {
+        self.provider_source_configuration_definition_v2 = ::std::option::Option::Some(input);
+        self
+    }
+    /// Sets or clears the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_source_configuration_definition`.
+    ///
+    /// Clearing it with `None` lets a value set with `provider_source_configuration_definition` or [`set_provider_source_configuration_definition`](Self::set_provider_source_configuration_definition) take effect again.
+    pub fn set_provider_source_configuration_definition_v2(mut self, input: ::std::option::Option<::aws_smithy_types::DocumentV2>) -> Self {
+        self.provider_source_configuration_definition_v2 = input;
+        self
+    }
+    /// Returns the [`DocumentV2`](::aws_smithy_types::DocumentV2) form of `provider_source_configuration_definition`, if one was set.
+    pub fn get_provider_source_configuration_definition_v2(&self) -> &::std::option::Option<::aws_smithy_types::DocumentV2> {
+        &self.provider_source_configuration_definition_v2
+    }
     /// Consumes the builder and constructs a [`ProviderIdNameSpaceConfiguration`](crate::types::ProviderIdNameSpaceConfiguration).
     pub fn build(self) -> crate::types::ProviderIdNameSpaceConfiguration {
         crate::types::ProviderIdNameSpaceConfiguration {
             description: self.description,
-            provider_target_configuration_definition: self.provider_target_configuration_definition,
-            provider_source_configuration_definition: self.provider_source_configuration_definition,
+            provider_target_configuration_definition: crate::document_v2_slot::public_value(
+                self.provider_target_configuration_definition_v2.as_ref(),
+                self.provider_target_configuration_definition,
+            ),
+            provider_source_configuration_definition: crate::document_v2_slot::public_value(
+                self.provider_source_configuration_definition_v2.as_ref(),
+                self.provider_source_configuration_definition,
+            ),
+            provider_target_configuration_definition_v2: crate::document_v2_slot::DocumentV2Slot(self.provider_target_configuration_definition_v2),
+            provider_source_configuration_definition_v2: crate::document_v2_slot::DocumentV2Slot(self.provider_source_configuration_definition_v2),
         }
+    }
+}
+impl ::std::fmt::Debug for ProviderIdNameSpaceConfigurationBuilder {
+    fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
+        let mut formatter = f.debug_struct("ProviderIdNameSpaceConfigurationBuilder");
+        formatter.field("description", &self.description);
+        formatter.field("provider_target_configuration_definition", &self.provider_target_configuration_definition);
+        formatter.field("provider_source_configuration_definition", &self.provider_source_configuration_definition);
+        formatter.finish()
     }
 }

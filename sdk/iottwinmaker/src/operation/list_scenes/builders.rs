@@ -86,6 +86,7 @@ impl ListScenesFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_scenes::ListScenes::orchestrate(&runtime_plugins, input).await
     }
 

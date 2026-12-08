@@ -89,6 +89,7 @@ impl ListAgentRecommendationGenerationsFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::list_agent_recommendation_generations::ListAgentRecommendationGenerations::orchestrate(&runtime_plugins, input).await
     }
 

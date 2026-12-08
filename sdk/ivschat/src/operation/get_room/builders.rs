@@ -80,6 +80,7 @@ impl GetRoomFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::get_room::GetRoom::orchestrate(&runtime_plugins, input).await
     }
 

@@ -87,6 +87,7 @@ impl VerifyEmailIdentityFluentBuilder {
             &self.handle.conf,
             self.config_override,
         );
+
         crate::operation::verify_email_identity::VerifyEmailIdentity::orchestrate(&runtime_plugins, input).await
     }
 
