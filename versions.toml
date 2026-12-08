@@ -2939,6 +2939,10 @@ source_hash = 'a50bc9837abf6f51c56cc99cccb98412b8fd2bc7898ea59c736709d6723e2f0a'
 category = 'AwsRuntime'
 version = '0.0.0'
 source_hash = '65e44b5253f422633843dc98d52bfae82da13ffc86eba4a884db9e5a25649d37'
+
+[release]
+tag = 'release-2026-12-08'
+
 [release.crates]
 aws-config = '1.14.0'
 aws-credential-types = '1.3.2'

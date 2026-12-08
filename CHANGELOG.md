@@ -1,4 +1,784 @@
 <!-- Do not manually edit this file. Use the `changelogger` tool. -->
+December 8th, 2026
+==================
+**Breaking Changes:**
+- :warning: ([smithy-rs#4805](https://github.com/smithy-lang/smithy-rs/issues/4805), [smithy-rs#4828](https://github.com/smithy-lang/smithy-rs/issues/4828), @yychen23) Generated AWS SDK crates no longer enable the legacy `rustls` feature by default, so a default build no longer compiles the `hyper` 0.14 / `http` 0.2.x stack. Combined with the companion change making `http` 0.2.x opt-in across the runtime crates, a crate that depends on a generated SDK crate with default features has no `http` 0.2.x in its dependency tree, in either normal or dev scope. A default S3 client drops 12 packages, and only the 1.x generation resolves: `rustls` 0.23, `rustls-webpki` 0.103, `hyper` 1.x, `http` 1.x.
+
+    Several opt-in features still reach `http` 0.2.x: `legacy-https-client` (the `hyper` 0.14.x stack) and `legacy-test-util` (the pre-1.x test helpers) on every crate, and `http-02x` (the deprecated `PresignedRequest::*_http_02x_request` methods) on crates with presignable operations.
+
+    This applies to the AWS SDK only. Clients smithy-rs generates for other Smithy services still enable `rustls` by default and still build the legacy stack.
+
+    The feature layout matches what `aws-config` already uses:
+
+    - `default-https-client` (the `hyper` 1.x client) remains a default feature.
+    - `rustls` is now a **synonym for `default-https-client`** and no longer a default feature. It was only ever a proxy for "give me an HTTPS client", so existing `features = ["rustls"]` call sites keep resolving and keep getting a working client, now the `hyper` 1.x one.
+    - The `hyper` 0.14.x + `rustls` 0.21.x stack is reachable only through the opt-in **`legacy-https-client`** feature, which already exists — it was added earlier as a second name for the same stack so call sites could pin it before `rustls` changed meaning. If you already use it, this change does not affect you.
+
+    **Breaking change:** if you use a `BehaviorVersion` older than `v2026_01_12` and rely on default features, your default HTTP client changes from the `hyper` 0.14 stack to `hyper` 1.x — a different TLS implementation, with different connection-pooling and timeout behavior. The same applies to `features = ["rustls"]`, which now selects the 1.x stack. This also affects you if you implement `HttpConnector`/`SharedHttpClient` against `http` 0.2.x types. To keep the legacy client:
+
+    ```toml
+    aws-sdk-s3 = { version = "...", features = ["legacy-https-client"] }
+    ```
+
+    **Breaking change:** with `default-features = false`, `features = ["rustls"]` now selects the `hyper` 1.x client on **every** behavior version, not just the old ones, since that spelling used to mean `tls-rustls` and enabled no `default-https-client`. It also builds `aws-lc-rs`/`aws-lc-sys` and its C build dependencies, where the old meaning resolved only `ring`; generated crates offer no `hyper` 1.x + `ring` alternative. Use `legacy-https-client` to keep the previous `ring`-based stack.
+
+    **Breaking change:** `aws-config`'s `legacy-client` feature is now a no-op. It supplied the legacy `hyper` 0.14.x client that behavior versions older than `v2026_01_12` selected; those now fall back to `hyper` 1.x, so enabling it no longer gets you that stack. It is still declared, so builds naming it keep resolving. To get the legacy stack, depend on `aws-smithy-runtime` directly:
+
+    ```toml
+    aws-smithy-runtime = { version = "...", features = ["client", "tls-rustls"] }
+    ```
+
+    `aws-smithy-runtime`'s `tls-rustls` no longer enables `aws-smithy-runtime-api/legacy-client`, which is likewise a deprecated no-op that gates no code. It stays declared, and still expands to `client` so that enabling `legacy-client` by itself keeps compiling. If you enable it directly, switch to `client`.
+
+    The advance-notice warning that announced this change is removed, since the change has now happened. A build that expected the legacy client but does not enable it gets the existing fallback warning instead, which reports the substitution rather than predicting it. That warning now fires the first time the substituted client is asked for a connector, once per process, so it no longer repeats for every client and operation and no longer appears for callers who supply their own `http_client`.
+- :warning: ([smithy-rs#5067](https://github.com/smithy-lang/smithy-rs/issues/5067), @yychen23) Generated crates no longer pull `http` 0.2.x into their dev-dependencies unasked: with default features, or with none, they resolve only the 1.x generation in both normal and dev scope. Reaching the pre-1.x crates now takes one of the opt-in features (`legacy-test-util`, `legacy-https-client`, or `http-02x`), so a `--all-features` build still compiles them. Two things previously put them in the dev tree unconditionally:
+
+    - Generated crates with integration tests carried a dev-dependency on `aws-smithy-http-client` with `legacy-test-util`, because `dvr::ReplayingClient::take_requests` returns `http_02x::Request`. It is replaced by **`take_requests_http_1x`**, which returns the requests as recorded, under plain `test-util`.
+    - `aws-smithy-protocol-test` defaults to its `http-02x` feature. `aws-smithy-http-client`'s `test-util` and every http 1.x generated crate now turn those defaults off and ask for `http-1x` instead.
+
+    `take_requests` is deprecated and renamed to **`take_requests_http_02x`**; it still converts to `http` 0.2.x and still lives behind `legacy-test-util`. Migrate to `take_requests_http_1x` to skip the conversion, or to `take_requests_http_02x` to keep the old return type.
+
+    **Breaking change:** `aws-smithy-http-client`'s `test-util` now selects the other generation of `aws-smithy-protocol-test`'s header helpers. Passing an `http` 1.x `HeaderMap` to a helper such as `validate_headers` compiles where it previously did not; passing an `http` 0.2.x one no longer compiles, failing with an unsatisfied `GetNormalizedHeader` bound. Enable `legacy-test-util`, which asks `aws-smithy-protocol-test` for its 0.2.x helpers as well, or name the feature yourself:
+
+    ```toml
+    aws-smithy-protocol-test = { version = "...", features = ["http-02x"] }
+    ```
+
+    The same applies to a hand-written test in a generated crate, which gets `aws-smithy-protocol-test` with `http-1x` instead of the default.
+
+**New this release:**
+- :tada: ([smithy-rs#4853](https://github.com/smithy-lang/smithy-rs/issues/4853), [smithy-rs#5003](https://github.com/smithy-lang/smithy-rs/issues/5003)) Added `DocumentV2` to `aws-smithy-types`. `DocumentV2` represents the whole
+    Smithy data model. `Document` is unchanged.
+
+    - **Variants:** `DocumentV2` adds `Blob`, `Timestamp`, `BigInteger`, and
+      `BigDecimal` variants, keeps object entries in insertion order with the new
+      `DocumentObject` type, and is `#[non_exhaustive]`.
+    - **Conversions:** `From` converts a `Document` to a `DocumentV2` without loss.
+      `DocumentV2::to_document_lossy` converts back, encoding blobs as base64
+      strings, timestamps as epoch-seconds numbers, and arbitrary-precision numbers
+      as numbers, as `Document` reads them from JSON.
+      `DocumentV2::try_to_document` returns an error for those values instead.
+    - **Serde:** with `--cfg aws_sdk_unstable` and the `serde-serialize` or
+      `serde-deserialize` feature, `DocumentV2` implements serde's traits.
+      `document::to_document_v2` and `document::from_document_v2` convert between it
+      and other serde types, like `to_document` and `from_document` do for
+      `Document`.
+    - **`DiscriminatedDocument`:** it's now generic over the document it wraps, with
+      `Document` as the default. Use `DiscriminatedDocument::new_v2` to wrap a
+      `DocumentV2`, and the sealed `DocumentTrait` to write code that accepts either.
+      Existing uses of `DiscriminatedDocument` keep their meaning.
+- :tada: ([smithy-rs#4853](https://github.com/smithy-lang/smithy-rs/issues/4853), [smithy-rs#5007](https://github.com/smithy-lang/smithy-rs/issues/5007)) Schema serde can now write and read `DocumentV2` values.
+
+    - **Serializer and deserializer traits:** in `aws-smithy-schema`, the new
+      `ShapeSerializer::write_document_v2` and `ShapeDeserializer::read_document_v2`
+      methods write and read a `DocumentV2`. Their default implementations call
+      `write_document` and `read_document`, so existing implementations of the
+      traits keep compiling. A default write returns an error for a value that
+      `Document` can't represent.
+    - **Typed shapes:** `DocumentV2ShapeSerializer`, `DocumentV2ShapeDeserializer`,
+      and the `DiscriminatedDocumentV2Ext` trait (`from_struct_v2`, `as_shape_v2`,
+      and `shape_type_v2`) convert between typed shapes and
+      `DiscriminatedDocument<DocumentV2>`. They keep blobs, timestamps, and
+      arbitrary-precision numbers as native values, and members in order. Numbers
+      read from a `DocumentV2` follow its `coerce_*` methods' rules, which truncate
+      fractions.
+    - **Type registries:** `TypeRegistry::deserialize_document` accepts either
+      wrapper, through the new sealed `SchemaDocument` trait.
+      `DocumentShapeSerializer` stores a `DocumentV2` value as its
+      `to_document_lossy` conversion.
+    - **Union decode mode:** `DocumentUnionDecodeMode` selects whether a generated
+      client union reads a member that holds documents into its original variant
+      (`V1`, the default) or its `DocumentV2` variant (`V2`). The new
+      `ShapeDeserializer::document_union_decode_mode` method reports the mode and
+      returns `V1` by default, so existing implementations keep compiling.
+      `DocumentUnionDecodeMode::read_with` makes every value a read reaches report
+      the mode, without changes to the deserializers it reads through.
+    - **JSON:** in `aws-smithy-json`, `JsonSerializer` and `JsonDeserializer`
+      implement the new methods. Objects keep their member order. Blobs are written
+      as base64 strings, timestamps in the codec's default format, and
+      arbitrary-precision numbers as their exact text. A number read from JSON
+      becomes a `BigInteger` or `BigDecimal` when no `u64`, `i64`, or `f64` holds it
+      exactly. `JsonSerializer::write_discriminated_document_v2` and
+      `JsonDeserializer::read_discriminated_document_v2` write and read the `__type`
+      discriminator.
+    - **Timestamps from big decimals:** reading a timestamp from a `DocumentV2`
+      accepts a `BigDecimal`, which is how JSON epoch seconds with nanoseconds such
+      as `1700000000.123456789` are read. The new provided method
+      `DocumentSettings::coerce_big_decimal_to_timestamp` in `aws-smithy-types`
+      converts it when settings are attached. Its default rounds to the nearest
+      number and calls `coerce_number_to_timestamp`, and `JsonCodecSettings` reads
+      the exact epoch seconds. Without settings, epoch-seconds text is read exactly.
+    - **CBOR, XML, and Query:** the `aws-smithy-cbor`, `aws-smithy-xml`, and
+      `aws-smithy-query` serializers reject every `DocumentV2` value with the same
+      error as a `Document`, because their protocols have no document encoding.
+- :bug::tada: On unix, new SSO token cache and login credentials cache files are now created with owner-only
+    (`0o600`) permissions by the same call that creates them, and the SDK no longer changes the
+    permissions of an existing cache file. Set `AWS_RESTRICT_FILE_PERMISSIONS=UNRESTRICTED` to create
+    these files with the default permissions for your umask instead.
+- :tada: ([smithy-rs#4853](https://github.com/smithy-lang/smithy-rs/issues/4853)) In clients generated with schema serde, structures now have a `DocumentV2` form
+    of each member that holds `Document` values. For a member
+    `payload: Option<Document>`, the structure gets a `payload_v2()` getter, and its
+    builder and the operation's fluent builder get `payload_v2`, `set_payload_v2`,
+    and `get_payload_v2`. Lists and maps of documents get the same methods with
+    `DocumentV2` elements. The `Document` field and methods are unchanged. Requests
+    send the `DocumentV2` form when it is set and the `Document` field still holds
+    its `DocumentV2::to_document_lossy` conversion, and the `Document` field
+    otherwise. So a change to the `Document` field of a value read from a response
+    is sent, and an unchanged value is sent in its exact `DocumentV2` form. After
+    such a change, `payload_v2()` returns `None`.
+    Responses are read into the `DocumentV2` form, which keeps numbers that don't
+    fit in a `u64`, `i64`, or `f64` exactly, and the order of object members. The
+    `Document` field holds its `DocumentV2::to_document_lossy` conversion, which is
+    the value it held before. When the `DocumentV2` form is set on a builder,
+    `build()` sets the `Document` field the same way, and either form satisfies a
+    required member. Clearing the `DocumentV2` form with `set_payload_v2(None)` lets
+    a value set with the `Document` methods take effect again. Equality and `Debug`
+    output still cover only the `Document` fields. An ordinary union member that
+    directly holds documents also gets an additive variant such as
+    `JsonV2(DocumentV2)`, with `as_json_v2` and `is_json_v2` methods. The original
+    and V2 variants serialize as the same Smithy member. Responses use the original
+    `Json(Document)` variant by default. An operation whose response can hold such a
+    union gets a `document_union_decode_mode` fluent builder method:
+    `.document_union_decode_mode(DocumentUnionDecodeMode::V2)` makes that
+    invocation's response, including nested unions, modeled errors, every page of
+    its paginator, and its event stream events, use the `DocumentV2` variant for
+    every such member. `DocumentUnionDecodeMode` is re-exported from the client's
+    `config` module. Other clients are unchanged.
+- :tada: The following AWS SDK client now uses schema-based serialization and
+    deserialization instead of the legacy per-shape `protocol_serde` code.
+
+    `awsQuery`:
+
+    - `aws-sdk-cloudsearch`
+
+    No change in behavior or public API is expected.
+- :tada: ([smithy-rs#4681](https://github.com/smithy-lang/smithy-rs/issues/4681), @yychen23) Request signing, request checksums, and TLS can now be routed through the FIPS 140-3 validated build of [AWS-LC](https://github.com/aws/aws-lc) with a single feature on your service crate. This covers SigV4 HMAC-SHA256 signing, SigV4a ECDSA-P256 signing and its SP 800-108 key derivation, and SHA-1/SHA-256 request checksums, which were previously computed by the RustCrypto crates.
+
+    **A default build signs and checksums exactly as before.** RustCrypto remains the default backend; its SigV4a signatures are pinned byte for byte against the path they replace, and both backends are held to the same known-answer vectors for SHA-256, HMAC-SHA256, SigV4 signatures and the SigV4a derived key. The SigV4a signature itself is not deterministic on AWS-LC, so it is verified rather than compared. It stays the default because the AWS-LC backends do not cover every target the SDK builds.
+
+    ```toml
+    aws-sdk-s3 = { version = "...", features = ["aws-lc-fips"] }
+    ```
+
+    One feature on the service crate is all you need: it covers signing, checksums and TLS. `aws-config` has an `aws-lc-fips` feature too, but it reaches only signing and TLS, since checksums are a service-crate dependency -- so enabling it there *instead* is not equivalent.
+
+    That routes the cryptography through the validated module but leaves the RustCrypto crates compiled. To keep them out of the build as well, set the `aws_sdk_fips_only` cfg:
+
+    ```sh
+    RUSTFLAGS="--cfg aws_sdk_fips_only" cargo build
+    ```
+
+    Or, to check it in, `.cargo/config.toml`:
+
+    ```toml
+    [build]
+    rustflags = ["--cfg", "aws_sdk_fips_only"]
+    ```
+
+    **These two are alternatives, not additive.** Cargo takes the highest-precedence flag source and ignores the rest, so a `RUSTFLAGS` in the environment -- the `-D warnings` many pipelines set -- silently disables the config form: the build succeeds and `hmac` and `sha2` are back in the graph. Where a pipeline already sets `RUSTFLAGS`, append rather than assign, with `RUSTFLAGS="${RUSTFLAGS:-} --cfg aws_sdk_fips_only"`.
+
+    `hmac`, `sha2`, `sha1` and `md-5` are declared under `cfg(not(aws_sdk_fips_only))` in `aws-sigv4` and `aws-smithy-checksums`, so that flag drops them from the build and from `cargo tree -e normal`. (`aws-sigv4` also lists `sha2` as a dev-dependency for one test, so a plain `cargo tree` still shows it.) `RUSTFLAGS` is global, so one flag covers both crates; it is a cfg rather than a feature because features are additive, and "RustCrypto unless AWS-LC" cannot be expressed as one. On a service crate, also omit `rustls` when you turn default features off: that is the *legacy* TLS stack and pulls `ring` in. `aws-config`'s `rustls` is a synonym for `default-https-client` and is unaffected; its legacy stack is `legacy-client`.
+
+    Three cases stay regardless, since the cfg reaches only `aws-sigv4` and `aws-smithy-checksums`. Neither of the first two signs a request or computes a checksum: `sigv4a` declares `p256` and `ecdsa`, which bring `sha2` and `hmac` with them but are never called because the backend they serve isn't compiled, and `aws-sdk-s3` declares `hmac` and `sha2` to key an in-memory cache, which obfuscates rather than protects. The third is `aws-config` itself, which declares `sha1` and `sha2` to name its `sso` and `credentials-login` cache files, and `p256` to sign DPoP proofs under `credentials-login`. `sso` is on by default, so a default `aws-config` with the cfg set still links `sha1` 0.10.
+
+    `aws-sigv4` and `aws-smithy-checksums` declare `aws-lc-rs = "1.18.1"`, on the same `1.18` line `rustls` declares so that signing, checksums and TLS all ask for the same AWS-LC. If your own manifest pins `aws-lc-rs` below that, raise it.
+
+    **Which FIPS module you get.** The `1.18.1` floor requires `aws-lc-fips-sys` `^0.14.2`, which is the AWS-LC-FIPS module 4 line; it excludes 0.14.0 and 0.14.1, which do not build with Clang 20 or newer. NIST validated module 4 under certificates [#5595](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5595) (dynamic library) and [#5596](https://csrc.nist.gov/projects/cryptographic-module-validation-program/certificate/5596) (static library). [aws/aws-lc#3826](https://github.com/aws/aws-lc/pull/3826) is the documentation update for those and is still open, so [FIPS.md](https://github.com/aws/aws-lc/blob/main/crypto/fipsmodule/FIPS.md) lists module 4 as in process until it merges. Note also that an `aws-lc-fips-sys` release may vendor a later 4.x than a certificate names: 0.14.4 vendors AWS-LC 4.2.0. `aws-lc-rs` moves to a new module in a minor release and Cargo takes that automatically inside `1.x`; we set no upper bound, so bound your own requirement if your compliance posture is tied to one module.
+
+    **Limits of the guarantee.** TLS is only made FIPS for the hyper 1.x client, `aws-lc-rs-fips` covers a narrower set of targets than `aws-lc-rs` (notably not i686, WASM, iOS or Android), and `aws-config`'s `credentials-login` DPoP signing is not routed through AWS-LC. [Full announcement](https://github.com/awslabs/aws-sdk-rust/discussions/1464).
+
+    ## Compatibility
+
+    Nothing breaks: `default-features = false` means what it always meant, and the new features are additive.
+
+    | crate | from | to | what is new |
+    |---|---|---|---|
+    | `aws-sigv4` | 1.6.6 | 1.7.0 | `aws-lc-rs`, `aws-lc-rs-fips` |
+    | `aws-smithy-checksums` | 0.65.1 | 0.65.2 | `aws-lc-rs`, `aws-lc-rs-fips` |
+    | `aws-runtime` | 1.10.4 | 1.11.0 | `aws-lc-fips` |
+    | `aws-config` | 1.13.4 | 1.14.0 | `aws-lc-fips` |
+    | `aws-smithy-runtime` | 1.16.4 | 1.17.0 | `aws-lc-fips` |
+
+    Of the documented configurations, the only one that does not compile is `--cfg aws_sdk_fips_only` with no AWS-LC feature enabled, since that removes the RustCrypto backend without selecting a replacement. It fails with a message naming the fix, reported ahead of the unresolved imports that the same missing backend causes.
+- :tada: AWS SDK clients that use the `awsJson1_0` or `restJson1` protocol now use
+    schema-based serialization and deserialization instead of the legacy per-shape
+    `protocol_serde` code.
+
+    These protocols are now fully enabled. Every client that uses them, including
+    clients added in the future, uses schema-based serde.
+
+    No change in behavior or public API is expected.
+- :tada: ([smithy-rs#4853](https://github.com/smithy-lang/smithy-rs/issues/4853)) The new `TypeRegistry::serialize_document` writes a discriminated document as
+    the shape its discriminator names. It reads the document into that shape, then
+    passes the value to the new `ShapeSerializer::write_typed_document`, so the
+    protocol writes the members by the shape's schema, with traits such as
+    `@jsonName` and `@timestampFormat`, and writes the discriminator by its own
+    convention. The JSON codec writes the discriminator as a leading `__type`
+    member, and so writes the same bytes as for the typed value plus `__type`. A
+    document built with `DiscriminatedDocument::from_struct` or `from_struct_v2`
+    can now be sent over restJson1 and read back. The default
+    `write_typed_document` returns an unsupported-operation error, so protocols
+    without document support keep rejecting documents. Registry entries opt in
+    with the new `RegistryEntry::with_serializable`, and the registries of clients
+    generated with schema serde set it on every entry.
+- :bug: The `auth_token` modules in `aws-sdk-dsql` and `aws-sdk-rds` now check the config when it is built. `Config::builder().build()` returns an error for a hostname that is not a host name or IP address (DSQL also accepts a `:port` suffix) and for an RDS port above 65535. The RDS generator percent-encodes the username in the token, so usernames that contain characters such as `+`, `%` or a space are signed as given. Both generators now sign the host as it is written in the token. Before, a hostname with uppercase letters, or an IP address or port written another way such as `127.1` or `:05432`, gave a token signed for a different host. Token generation returns an error instead of panicking when the token URL cannot be built.
+- :bug: HTTP clients built with `aws_smithy_http_client::Builder` or `hyper_014::HyperClientBuilder` keep a connector, with its own connection pool, for each combination of connect and read timeouts they are used with. They now keep at most 32 of these connectors, removing one of the least recently used to make room for a new one. Previously they kept every connector until the client was dropped.
+- :bug: ([smithy-rs#4853](https://github.com/smithy-lang/smithy-rs/issues/4853)) The error registries of clients generated with schema serde now match error
+    codes the way the operation's own error dispatch does, including
+    `@awsQueryError` codes in awsQueryCompatible services. Each entry whose code
+    differs from its shape name sets it with the new
+    `RegistryEntry::with_error_code`, and `TypeRegistry::entry_for_error_code`
+    matches these codes before shape names. When several entries match the same way,
+    it picks the smallest shape ID instead of depending on map order. An operation
+    that models no errors now also uses the service-wide error registry: when a
+    response's error code matches an error modeled elsewhere in the service, the
+    unhandled error's `source()` is that error.
+- :bug: ([aws-sdk-rust#1482](https://github.com/awslabs/aws-sdk-rust/issues/1482)) `EnvConfigValue` in `aws-runtime` now treats an environment variable or shared config file value that is empty or only whitespace as unset, and checks the next source in precedence order instead. This applies to every setting `aws-config` and generated clients load through it: endpoint URLs, retry settings, the bearer token from `AWS_BEARER_TOKEN_<SERVICE>`, `s3_disable_express_session_auth`, and the FIPS, dual-stack, account ID endpoint mode, checksum, request compression, auth scheme preference, SigV4a signing region set, clock skew, app ID and `ignore_configured_endpoint_urls` settings. Before, an empty `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_<SERVICE>`, profile `endpoint_url` or `services` section `endpoint_url` panicked with `URL was unset` during endpoint resolution, including inside credential providers that call STS, and an empty `AWS_MAX_ATTEMPTS` or `AWS_RETRY_MODE` panicked while loading config. An empty `AWS_BEARER_TOKEN_<SERVICE>` used to switch the client to bearer auth with an empty token; it is now ignored like an unset variable, so the client uses `AWS_BEARER_TOKEN` if that is set and otherwise its other credentials. Settings that rejected an empty value with a warning now ignore it without a warning. Errors and logs for a service-specific environment variable now name the variable instead of repeating its value. Settings that `aws-config` reads directly, such as `AWS_REGION` and the IMDS and container credential settings, are unchanged.
+- :bug: `EndpointPrefix::new` in `aws-smithy-runtime-api` now only accepts host-name characters (ASCII letters, digits, `-`, and `.`). A prefix with any other character returns an `InvalidEndpointError`.
+- :bug: ([smithy-rs#4853](https://github.com/smithy-lang/smithy-rs/issues/4853)) Reading a typed shape from a document read over a JSON protocol that honors
+    `@jsonName`, such as restJson1, now matches the document's keys to members the
+    way the protocol does. Before, `TypeRegistry::deserialize_document`,
+    `DiscriminatedDocumentExt::as_shape`, and `DiscriminatedDocumentV2Ext::as_shape_v2`
+    matched every key against Smithy member names, so they skipped the members that
+    `@jsonName` renames. The new `DocumentSettings::use_json_name` method tells
+    them which names a document uses. It defaults to `false`, and `JsonCodecSettings`
+    returns its `use_json_name` setting. A document built from a typed shape, such
+    as with `DiscriminatedDocument::from_struct`, has no settings and still uses
+    member names.
+- :bug: ([smithy-rs#5111](https://github.com/smithy-lang/smithy-rs/issues/5111), [smithy-rs#5115](https://github.com/smithy-lang/smithy-rs/issues/5115), [smithy-rs#708](https://github.com/smithy-lang/smithy-rs/issues/708), @dnsmth) Header values that contain non-ASCII characters, such as S3 user metadata, can be sent and signed again when built against `http` 1.6.0. `http` 1.6.0 made `HeaderValue`'s string conversions reject non-ASCII characters, which broke these values in several places. Each now converts the value's UTF-8 bytes, which accepts the same values as `http` 1.5.0:
+
+    - **Generated serializers:** `@httpHeader` and `@httpPrefixHeaders` values failed with an `InvalidField` build error in clients and servers.
+    - **`aws-smithy-http-server`:** schema-based servers failed to serialize a response with a non-ASCII `@httpHeader` or `@httpPrefixHeaders` value.
+    - **`aws-smithy-runtime-api`:** `Headers::try_insert` and `try_append` returned an error for a non-ASCII value, and `insert` and `append` panicked on a non-ASCII `String`. `HeaderValue`'s `FromStr` and `TryFrom<String>` failed the same way.
+    - **`aws-smithy-runtime`:** applying an endpoint whose headers contain a non-ASCII value failed with `invalid header value`, and HTTP bearer auth rejected a non-ASCII token.
+    - **`aws-sigv4`:** building the canonical request failed with `InvalidHeaderValue`.
+    - **`aws-runtime`:** applying the signature panicked on a session token that contains a non-ASCII character. Every request failed when `AWS_EXECUTION_ENV` contained a non-ASCII character, and `InvocationId::new` panicked on a non-ASCII value.
+    - **`aws-config`:** the ECS credentials provider rejected a non-ASCII `AWS_CONTAINER_AUTHORIZATION_TOKEN`. A token read from `AWS_CONTAINER_AUTHORIZATION_TOKEN_FILE` was already accepted.
+    - **`aws-smithy-http-client`:** the `test-util` DVR `ReplayingClient` panicked when replaying a recorded non-ASCII header value.
+- (@yychen23) For a service with more than 250 operations, the `From` impls converting operation errors into the crate's top-level `Error` are now generated into each operation's own module, next to the operation error they convert, instead of all together in `error_meta.rs`. Using `Error` is unchanged and no files are added. For `aws-sdk-ec2` this takes `error_meta.rs` from 1.02 MiB to under 3 KB, back below the 1 MiB limit on generated files. Services at or below 250 operations are unaffected.
+- ([aws-sdk-rust#85](https://github.com/awslabs/aws-sdk-rust/issues/85)) S3 and S3 Control now validate that `Region` is a valid host label when constructing endpoints, as other services already do. The check also applies when `endpoint_url` is set or the bucket is an ARN, so a `Region` that is not a valid host label, for example an empty string, now fails with an `InvalidParams` error when the request is constructed.
+
+**Service Features:**
+- `aws-sdk-connectcontactlens` (1.129.0): Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments.
+- `aws-sdk-evs` (1.57.0): Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl.
+- `aws-sdk-invoicing` (1.82.0): Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences.
+- `aws-sdk-lambda` (1.164.0): Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed.
+- `aws-sdk-medialive` (1.174.0): AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions.
+- `aws-sdk-resiliencehubv2` (1.29.0): AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass.
+- `aws-sdk-s3tables` (1.84.0): Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it.
+- `aws-sdk-sagemaker` (1.261.0): Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio.
+- `aws-sdk-startups` (1.0.0): Initial release of the AWS Startups service
+
+**Contributors**
+Thank you for your contributions! ❤
+- @dnsmth ([smithy-rs#5111](https://github.com/smithy-lang/smithy-rs/issues/5111), [smithy-rs#5115](https://github.com/smithy-lang/smithy-rs/issues/5115), [smithy-rs#708](https://github.com/smithy-lang/smithy-rs/issues/708))
+- @yychen23 ([smithy-rs#4681](https://github.com/smithy-lang/smithy-rs/issues/4681), [smithy-rs#4805](https://github.com/smithy-lang/smithy-rs/issues/4805), [smithy-rs#4828](https://github.com/smithy-lang/smithy-rs/issues/4828), [smithy-rs#5067](https://github.com/smithy-lang/smithy-rs/issues/5067))
+
+**Crate Versions**
+<details>
+<summary>Click to expand to view crate versions...</summary>
+
+|Crate|Version|
+|-|-|
+|aws-config|1.14.0|
+|aws-credential-types|1.3.2|
+|aws-runtime|1.11.0|
+|aws-runtime-api|1.2.0|
+|aws-sdk-abusesignal|1.2.0|
+|aws-sdk-accessanalyzer|1.133.0|
+|aws-sdk-account|1.131.0|
+|aws-sdk-accountaccess|1.20.0|
+|aws-sdk-accountaccessruntime|1.5.0|
+|aws-sdk-acm|1.133.0|
+|aws-sdk-acmpca|1.133.0|
+|aws-sdk-agentdiscovery|1.2.0|
+|aws-sdk-agentregistry|1.24.0|
+|aws-sdk-agentregistrycontrol|1.26.0|
+|aws-sdk-aiops|1.53.0|
+|aws-sdk-amp|1.134.0|
+|aws-sdk-amplify|1.136.0|
+|aws-sdk-amplifybackend|1.125.0|
+|aws-sdk-amplifygen3|1.1.0|
+|aws-sdk-amplifyuibuilder|1.124.0|
+|aws-sdk-apigateway|1.130.0|
+|aws-sdk-apigatewaymanagement|1.125.0|
+|aws-sdk-apigatewayv2|1.128.0|
+|aws-sdk-apiportal|1.2.0|
+|aws-sdk-appconfig|1.130.0|
+|aws-sdk-appconfigcloudextension|1.1.0|
+|aws-sdk-appconfigdata|1.125.0|
+|aws-sdk-appfabric|1.126.0|
+|aws-sdk-appflow|1.126.0|
+|aws-sdk-appintegrations|1.132.0|
+|aws-sdk-applicationautoscaling|1.132.0|
+|aws-sdk-applicationcostprofiler|1.124.0|
+|aws-sdk-applicationdiscovery|1.127.0|
+|aws-sdk-applicationinsights|1.127.0|
+|aws-sdk-applicationsignals|1.106.0|
+|aws-sdk-appmesh|1.125.0|
+|aws-sdk-appmonetization|1.1.0|
+|aws-sdk-apprunner|1.125.0|
+|aws-sdk-appstream|1.145.0|
+|aws-sdk-appsync|1.138.0|
+|aws-sdk-arcregionswitch|1.53.0|
+|aws-sdk-arczonalshift|1.129.0|
+|aws-sdk-artifact|1.117.0|
+|aws-sdk-assurance|1.2.0|
+|aws-sdk-athena|1.135.0|
+|aws-sdk-auditmanager|1.129.0|
+|aws-sdk-autoscaling|1.147.0|
+|aws-sdk-autoscalingplans|1.125.0|
+|aws-sdk-b2bi|1.131.0|
+|aws-sdk-backup|1.140.0|
+|aws-sdk-backupexternal|1.1.0|
+|aws-sdk-backupgateway|1.127.0|
+|aws-sdk-backupsearch|1.73.0|
+|aws-sdk-batch|1.143.0|
+|aws-sdk-bcmdashboards|1.44.0|
+|aws-sdk-bcmdataexports|1.125.0|
+|aws-sdk-bcmpricingcalculator|1.83.0|
+|aws-sdk-bcmrecommendedactions|1.45.0|
+|aws-sdk-bedrock|1.172.0|
+|aws-sdk-bedrockagent|1.163.0|
+|aws-sdk-bedrockagentcore|1.92.0|
+|aws-sdk-bedrockagentcorecontrol|1.109.0|
+|aws-sdk-bedrockagentruntime|1.157.0|
+|aws-sdk-bedrockdataautomation|1.81.0|
+|aws-sdk-bedrockdataautomationruntime|1.78.0|
+|aws-sdk-bedrockruntime|1.159.0|
+|aws-sdk-billing|1.85.0|
+|aws-sdk-billingconductor|1.130.0|
+|aws-sdk-braket|1.131.0|
+|aws-sdk-budgets|1.136.0|
+|aws-sdk-chatbot|1.114.0|
+|aws-sdk-chime|1.126.0|
+|aws-sdk-chimesdkidentity|1.124.0|
+|aws-sdk-chimesdkmediapipelines|1.126.0|
+|aws-sdk-chimesdkmeetings|1.126.0|
+|aws-sdk-chimesdkmessaging|1.125.0|
+|aws-sdk-chimesdkvoice|1.131.0|
+|aws-sdk-cleanrooms|1.154.0|
+|aws-sdk-cleanroomsml|1.132.0|
+|aws-sdk-cloud9|1.125.0|
+|aws-sdk-cloudcontrol|1.125.0|
+|aws-sdk-clouddirectory|1.125.0|
+|aws-sdk-cloudextensions|1.1.0|
+|aws-sdk-cloudformation|1.145.0|
+|aws-sdk-cloudfront|1.149.0|
+|aws-sdk-cloudfrontkeyvaluestore|1.124.0|
+|aws-sdk-cloudhsm|1.125.0|
+|aws-sdk-cloudhsmv2|1.130.0|
+|aws-sdk-cloudsearch|1.125.0|
+|aws-sdk-cloudsearchdomain|1.125.0|
+|aws-sdk-cloudtrail|1.135.0|
+|aws-sdk-cloudtraildata|1.125.0|
+|aws-sdk-cloudwatch|1.147.0|
+|aws-sdk-cloudwatchevents|1.125.0|
+|aws-sdk-cloudwatchlogs|1.168.0|
+|aws-sdk-cloudwatchomni|1.16.0|
+|aws-sdk-codeartifact|1.127.0|
+|aws-sdk-codebuild|1.151.0|
+|aws-sdk-codecatalyst|1.125.0|
+|aws-sdk-codecommit|1.128.0|
+|aws-sdk-codeconnections|1.111.0|
+|aws-sdk-codedeploy|1.130.0|
+|aws-sdk-codeguruprofiler|1.124.0|
+|aws-sdk-codegurureviewer|1.124.0|
+|aws-sdk-codegurusecurity|1.125.0|
+|aws-sdk-codepipeline|1.137.0|
+|aws-sdk-codestarconnections|1.126.0|
+|aws-sdk-codestarnotifications|1.125.0|
+|aws-sdk-cognitoidentity|1.126.0|
+|aws-sdk-cognitoidentityprovider|1.154.0|
+|aws-sdk-cognitosync|1.125.0|
+|aws-sdk-comprehend|1.125.0|
+|aws-sdk-comprehendmedical|1.125.0|
+|aws-sdk-computeoptimizer|1.134.0|
+|aws-sdk-computeoptimizerautomation|1.37.0|
+|aws-sdk-config|1.137.0|
+|aws-sdk-connect|1.233.0|
+|aws-sdk-connectcampaigns|1.127.0|
+|aws-sdk-connectcampaignsv2|1.85.0|
+|aws-sdk-connectcases|1.142.0|
+|aws-sdk-connectcontactlens|1.129.0|
+|aws-sdk-connecthealth|1.33.0|
+|aws-sdk-connectparticipant|1.131.0|
+|aws-sdk-connectscheduling|1.3.0|
+|aws-sdk-context|1.1.0|
+|aws-sdk-continuum|1.8.0|
+|aws-sdk-controlcatalog|1.111.0|
+|aws-sdk-controltower|1.133.0|
+|aws-sdk-costandusagereport|1.126.0|
+|aws-sdk-costexplorer|1.145.0|
+|aws-sdk-costoptimizationhub|1.132.0|
+|aws-sdk-credentialbroker|1.1.0|
+|aws-sdk-credentialbrokercontrol|1.1.0|
+|aws-sdk-customerprofiles|1.143.0|
+|aws-sdk-databasemigration|1.138.0|
+|aws-sdk-databrew|1.125.0|
+|aws-sdk-dataexchange|1.128.0|
+|aws-sdk-datapipeline|1.125.0|
+|aws-sdk-datasync|1.139.0|
+|aws-sdk-datazone|1.174.0|
+|aws-sdk-dax|1.126.0|
+|aws-sdk-deadline|1.131.0|
+|aws-sdk-detective|1.125.0|
+|aws-sdk-devicefarm|1.133.0|
+|aws-sdk-devopsagent|1.40.0|
+|aws-sdk-devopsguru|1.124.0|
+|aws-sdk-directconnect|1.133.0|
+|aws-sdk-directory|1.131.0|
+|aws-sdk-directoryservicedata|1.82.0|
+|aws-sdk-dlm|1.126.0|
+|aws-sdk-docdb|1.133.0|
+|aws-sdk-docdbelastic|1.126.0|
+|aws-sdk-drs|1.134.0|
+|aws-sdk-dsql|1.85.0|
+|aws-sdk-dynamodb|1.142.0|
+|aws-sdk-dynamodbstreams|1.128.0|
+|aws-sdk-ebs|1.124.0|
+|aws-sdk-ec2|1.287.0|
+|aws-sdk-ec2instanceconnect|1.125.0|
+|aws-sdk-ecr|1.145.0|
+|aws-sdk-ecrpublic|1.128.0|
+|aws-sdk-ecs|1.163.0|
+|aws-sdk-efs|1.130.0|
+|aws-sdk-eks|1.166.0|
+|aws-sdk-eksauth|1.123.0|
+|aws-sdk-elasticache|1.134.0|
+|aws-sdk-elasticbeanstalk|1.128.0|
+|aws-sdk-elasticloadbalancing|1.126.0|
+|aws-sdk-elasticloadbalancingv2|1.140.0|
+|aws-sdk-elasticsearch|1.133.0|
+|aws-sdk-elastictranscoder|1.124.0|
+|aws-sdk-elbproxy|1.1.0|
+|aws-sdk-elementalinference|1.36.0|
+|aws-sdk-emr|1.139.0|
+|aws-sdk-emrcontainers|1.135.0|
+|aws-sdk-emrserverless|1.138.0|
+|aws-sdk-endusermessaging|1.10.0|
+|aws-sdk-entityresolution|1.137.0|
+|aws-sdk-eventbridge|1.132.0|
+|aws-sdk-eventbridgev2|1.13.0|
+|aws-sdk-evs|1.57.0|
+|aws-sdk-firehose|1.133.0|
+|aws-sdk-fis|1.127.0|
+|aws-sdk-fms|1.129.0|
+|aws-sdk-forecast|1.124.0|
+|aws-sdk-forecastquery|1.124.0|
+|aws-sdk-frauddetector|1.124.0|
+|aws-sdk-freetier|1.122.0|
+|aws-sdk-fsx|1.140.0|
+|aws-sdk-gamelift|1.142.0|
+|aws-sdk-gameliftstreams|1.74.0|
+|aws-sdk-geomaps|1.81.0|
+|aws-sdk-geoplaces|1.79.0|
+|aws-sdk-georoutes|1.81.0|
+|aws-sdk-glacier|1.126.0|
+|aws-sdk-globalaccelerator|1.127.0|
+|aws-sdk-glue|1.192.0|
+|aws-sdk-grafana|1.128.0|
+|aws-sdk-greengrass|1.125.0|
+|aws-sdk-greengrassv2|1.125.0|
+|aws-sdk-groundstation|1.132.0|
+|aws-sdk-guardduty|1.160.0|
+|aws-sdk-health|1.132.0|
+|aws-sdk-healthlake|1.132.0|
+|aws-sdk-iam|1.143.0|
+|aws-sdk-iamtoolbox|1.17.0|
+|aws-sdk-identitystore|1.128.0|
+|aws-sdk-imagebuilder|1.144.0|
+|aws-sdk-inspector|1.125.0|
+|aws-sdk-inspector2|1.145.0|
+|aws-sdk-inspectorscan|1.126.0|
+|aws-sdk-interconnect|1.28.0|
+|aws-sdk-internetmonitor|1.129.0|
+|aws-sdk-invoicing|1.82.0|
+|aws-sdk-iot|1.140.0|
+|aws-sdk-iotdataplane|1.125.0|
+|aws-sdk-iotdeviceadvisor|1.125.0|
+|aws-sdk-iotfleetwise|1.131.0|
+|aws-sdk-iotjobsdataplane|1.125.0|
+|aws-sdk-iotmanagedintegrations|1.69.0|
+|aws-sdk-iotsecuretunneling|1.126.0|
+|aws-sdk-iotsitewise|1.135.0|
+|aws-sdk-iotthingsgraph|1.124.0|
+|aws-sdk-iottwinmaker|1.124.0|
+|aws-sdk-iotwireless|1.135.0|
+|aws-sdk-ivs|1.136.0|
+|aws-sdk-ivschat|1.125.0|
+|aws-sdk-ivsrealtime|1.138.0|
+|aws-sdk-kafka|1.140.0|
+|aws-sdk-kafkaconnect|1.130.0|
+|aws-sdk-kendra|1.127.0|
+|aws-sdk-kendraranking|1.124.0|
+|aws-sdk-keyspaces|1.131.0|
+|aws-sdk-keyspacesstreams|1.52.0|
+|aws-sdk-kinesis|1.135.0|
+|aws-sdk-kinesisanalytics|1.125.0|
+|aws-sdk-kinesisanalyticsv2|1.131.0|
+|aws-sdk-kinesisvideo|1.127.0|
+|aws-sdk-kinesisvideoarchivedmedia|1.125.0|
+|aws-sdk-kinesisvideomedia|1.125.0|
+|aws-sdk-kinesisvideosignaling|1.124.0|
+|aws-sdk-kinesisvideowebrtcstorage|1.125.0|
+|aws-sdk-kms|1.135.0|
+|aws-sdk-lakeformation|1.133.0|
+|aws-sdk-lambda|1.164.0|
+|aws-sdk-lambdacore|1.25.0|
+|aws-sdk-lambdamicrovms|1.25.0|
+|aws-sdk-lambdaweb|1.12.0|
+|aws-sdk-launchwizard|1.127.0|
+|aws-sdk-lexmodelbuilding|1.126.0|
+|aws-sdk-lexmodelsv2|1.137.0|
+|aws-sdk-lexruntime|1.124.0|
+|aws-sdk-lexruntimev2|1.125.0|
+|aws-sdk-licensemanager|1.129.0|
+|aws-sdk-licensemanagerlinuxsubscriptions|1.125.0|
+|aws-sdk-licensemanagerusersubscriptions|1.128.0|
+|aws-sdk-lightsail|1.142.0|
+|aws-sdk-location|1.129.0|
+|aws-sdk-lookoutequipment|1.127.0|
+|aws-sdk-m2|1.128.0|
+|aws-sdk-machinelearning|1.125.0|
+|aws-sdk-macie2|1.129.0|
+|aws-sdk-mailmanager|1.111.0|
+|aws-sdk-managedblockchain|1.124.0|
+|aws-sdk-managedblockchainquery|1.127.0|
+|aws-sdk-marketplaceagreement|1.130.0|
+|aws-sdk-marketplacecatalog|1.138.0|
+|aws-sdk-marketplacecommerceanalytics|1.125.0|
+|aws-sdk-marketplacedeployment|1.122.0|
+|aws-sdk-marketplacediscovery|1.32.0|
+|aws-sdk-marketplaceentitlement|1.131.0|
+|aws-sdk-marketplacemetering|1.130.0|
+|aws-sdk-marketplacereporting|1.81.0|
+|aws-sdk-mediaconnect|1.139.0|
+|aws-sdk-mediaconvert|1.160.0|
+|aws-sdk-medialive|1.174.0|
+|aws-sdk-mediapackage|1.125.0|
+|aws-sdk-mediapackagev2|1.146.0|
+|aws-sdk-mediapackagevod|1.125.0|
+|aws-sdk-mediastore|1.124.0|
+|aws-sdk-mediastoredata|1.125.0|
+|aws-sdk-mediatailor|1.144.0|
+|aws-sdk-medicalimaging|1.133.0|
+|aws-sdk-memorydb|1.129.0|
+|aws-sdk-mgn|1.133.0|
+|aws-sdk-migrationhub|1.125.0|
+|aws-sdk-migrationhubconfig|1.124.0|
+|aws-sdk-migrationhuborchestrator|1.125.0|
+|aws-sdk-migrationhubrefactorspaces|1.124.0|
+|aws-sdk-migrationhubstrategy|1.124.0|
+|aws-sdk-mpa|1.53.0|
+|aws-sdk-mq|1.130.0|
+|aws-sdk-mturk|1.124.0|
+|aws-sdk-mwaa|1.134.0|
+|aws-sdk-mwaaserverless|1.40.0|
+|aws-sdk-neptune|1.130.0|
+|aws-sdk-neptunedata|1.127.0|
+|aws-sdk-neptunegraph|1.125.0|
+|aws-sdk-networkfirewall|1.145.0|
+|aws-sdk-networkflowmonitor|1.81.0|
+|aws-sdk-networkmanager|1.132.0|
+|aws-sdk-networkmonitor|1.115.0|
+|aws-sdk-networksecuritymanager|1.13.0|
+|aws-sdk-notifications|1.78.0|
+|aws-sdk-notificationscontacts|1.75.0|
+|aws-sdk-novaact|1.34.0|
+|aws-sdk-oam|1.127.0|
+|aws-sdk-observabilityadmin|1.92.0|
+|aws-sdk-odb|1.63.0|
+|aws-sdk-omics|1.143.0|
+|aws-sdk-opensearch|1.163.0|
+|aws-sdk-opensearchmemory|1.3.0|
+|aws-sdk-opensearchserverless|1.134.0|
+|aws-sdk-organizations|1.144.0|
+|aws-sdk-osis|1.129.0|
+|aws-sdk-outposts|1.142.0|
+|aws-sdk-partnercentralaccount|1.40.0|
+|aws-sdk-partnercentralanalytics|1.1.0|
+|aws-sdk-partnercentralbenefits|1.34.0|
+|aws-sdk-partnercentralchannel|1.37.0|
+|aws-sdk-partnercentralmarketing|1.2.0|
+|aws-sdk-partnercentralrevenuemeasurement|1.23.0|
+|aws-sdk-partnercentralselling|1.90.0|
+|aws-sdk-paymentcryptography|1.135.0|
+|aws-sdk-paymentcryptographydata|1.134.0|
+|aws-sdk-payments|1.2.0|
+|aws-sdk-pcaconnectorad|1.125.0|
+|aws-sdk-pcaconnectorscep|1.95.0|
+|aws-sdk-pcs|1.105.0|
+|aws-sdk-personalize|1.129.0|
+|aws-sdk-personalizeevents|1.125.0|
+|aws-sdk-personalizeruntime|1.124.0|
+|aws-sdk-pi|1.127.0|
+|aws-sdk-pinpoint|1.126.0|
+|aws-sdk-pinpointemail|1.124.0|
+|aws-sdk-pinpointsmsvoice|1.125.0|
+|aws-sdk-pinpointsmsvoicev2|1.139.0|
+|aws-sdk-pipes|1.127.0|
+|aws-sdk-polly|1.134.0|
+|aws-sdk-pricing|1.128.0|
+|aws-sdk-pricingplanmanager|1.19.0|
+|aws-sdk-proton|1.124.0|
+|aws-sdk-qapps|1.92.0|
+|aws-sdk-qbusiness|1.141.0|
+|aws-sdk-qconnect|1.143.0|
+|aws-sdk-quicksight|1.175.0|
+|aws-sdk-ram|1.127.0|
+|aws-sdk-rbin|1.127.0|
+|aws-sdk-rds|1.168.0|
+|aws-sdk-rdsdata|1.127.0|
+|aws-sdk-redshift|1.134.0|
+|aws-sdk-redshiftdata|1.131.0|
+|aws-sdk-redshiftserverless|1.136.0|
+|aws-sdk-rekognition|1.128.0|
+|aws-sdk-repostspace|1.123.0|
+|aws-sdk-resiliencehub|1.128.0|
+|aws-sdk-resiliencehubv2|1.29.0|
+|aws-sdk-resourceexplorer2|1.129.0|
+|aws-sdk-resourcegroups|1.128.0|
+|aws-sdk-resourcegroupstagging|1.125.0|
+|aws-sdk-rolesanywhere|1.133.0|
+|aws-sdk-route53|1.140.0|
+|aws-sdk-route53domains|1.132.0|
+|aws-sdk-route53globalresolver|1.37.0|
+|aws-sdk-route53profiles|1.104.0|
+|aws-sdk-route53recoverycluster|1.125.0|
+|aws-sdk-route53recoverycontrolconfig|1.125.0|
+|aws-sdk-route53recoveryreadiness|1.125.0|
+|aws-sdk-route53resolver|1.136.0|
+|aws-sdk-rtbfabric|1.44.0|
+|aws-sdk-rum|1.127.0|
+|aws-sdk-s3|1.164.0|
+|aws-sdk-s3control|1.144.0|
+|aws-sdk-s3files|1.29.0|
+|aws-sdk-s3outposts|1.125.0|
+|aws-sdk-s3tables|1.84.0|
+|aws-sdk-s3vectors|1.53.0|
+|aws-sdk-sagemaker|1.261.0|
+|aws-sdk-sagemakera2iruntime|1.124.0|
+|aws-sdk-sagemakeredge|1.124.0|
+|aws-sdk-sagemakerfeaturestoreruntime|1.127.0|
+|aws-sdk-sagemakergatewayruntime|1.2.0|
+|aws-sdk-sagemakergeospatial|1.124.0|
+|aws-sdk-sagemakerinferencerouterruntime|1.3.0|
+|aws-sdk-sagemakerjobruntime|1.23.0|
+|aws-sdk-sagemakermetrics|1.126.0|
+|aws-sdk-sagemakerruntime|1.128.0|
+|aws-sdk-sagemakerruntimehttp2|1.35.0|
+|aws-sdk-sagemakertrainingsessionruntime|1.10.0|
+|aws-sdk-savingsplans|1.127.0|
+|aws-sdk-scheduler|1.125.0|
+|aws-sdk-schemas|1.124.0|
+|aws-sdk-secretsmanager|1.131.0|
+|aws-sdk-securityagent|1.47.0|
+|aws-sdk-securityhub|1.144.0|
+|aws-sdk-securityir|1.80.0|
+|aws-sdk-securitylake|1.128.0|
+|aws-sdk-serverlessapplicationrepository|1.124.0|
+|aws-sdk-servicecatalog|1.127.0|
+|aws-sdk-servicecatalogappregistry|1.124.0|
+|aws-sdk-servicediscovery|1.126.0|
+|aws-sdk-servicequotas|1.126.0|
+|aws-sdk-ses|1.128.0|
+|aws-sdk-sesv2|1.151.0|
+|aws-sdk-sfn|1.130.0|
+|aws-sdk-shield|1.125.0|
+|aws-sdk-signer|1.125.0|
+|aws-sdk-signerdata|1.30.0|
+|aws-sdk-signin|1.39.0|
+|aws-sdk-simpledbv2|1.28.0|
+|aws-sdk-snowball|1.124.0|
+|aws-sdk-snowdevicemanagement|1.125.0|
+|aws-sdk-sns|1.126.0|
+|aws-sdk-socialmessaging|1.86.0|
+|aws-sdk-sqs|1.124.0|
+|aws-sdk-ssm|1.141.0|
+|aws-sdk-ssmcontacts|1.123.0|
+|aws-sdk-ssmguiconnect|1.60.0|
+|aws-sdk-ssmincidents|1.124.0|
+|aws-sdk-ssmquicksetup|1.88.0|
+|aws-sdk-ssmsap|1.129.0|
+|aws-sdk-sso|1.124.0|
+|aws-sdk-ssoadmin|1.131.0|
+|aws-sdk-ssooidc|1.126.0|
+|aws-sdk-startups|1.0.0|
+|aws-sdk-storagegateway|1.133.0|
+|aws-sdk-sts|1.132.0|
+|aws-sdk-supplychain|1.119.0|
+|aws-sdk-support|1.127.0|
+|aws-sdk-supportapp|1.124.0|
+|aws-sdk-supportauthz|1.22.0|
+|aws-sdk-sustainability|1.29.0|
+|aws-sdk-swf|1.126.0|
+|aws-sdk-synthetics|1.135.0|
+|aws-sdk-taxsettings|1.108.0|
+|aws-sdk-textract|1.126.0|
+|aws-sdk-timestreaminfluxdb|1.118.0|
+|aws-sdk-timestreamquery|1.129.0|
+|aws-sdk-timestreamwrite|1.126.0|
+|aws-sdk-transcribe|1.134.0|
+|aws-sdk-transcribestreaming|1.131.0|
+|aws-sdk-transfer|1.145.0|
+|aws-sdk-translate|1.125.0|
+|aws-sdk-trustedadvisor|1.127.0|
+|aws-sdk-uxc|1.28.0|
+|aws-sdk-verifiedpermissions|1.137.0|
+|aws-sdk-voiceid|1.124.0|
+|aws-sdk-vpclattice|1.134.0|
+|aws-sdk-waf|1.124.0|
+|aws-sdk-wafregional|1.126.0|
+|aws-sdk-wafv2|1.148.0|
+|aws-sdk-wellarchitected|1.127.0|
+|aws-sdk-wickr|1.36.0|
+|aws-sdk-wisdom|1.126.0|
+|aws-sdk-workdocs|1.125.0|
+|aws-sdk-workmail|1.126.0|
+|aws-sdk-workmailmessageflow|1.124.0|
+|aws-sdk-workspaces|1.154.0|
+|aws-sdk-workspacesinstances|1.56.0|
+|aws-sdk-workspacesthinclient|1.130.0|
+|aws-sdk-workspacesweb|1.135.0|
+|aws-sdk-xray|1.126.0|
+|aws-sigv4|1.7.0|
+|aws-smithy-async|1.3.1|
+|aws-smithy-cbor|0.64.3|
+|aws-smithy-cbor-fuzz|0.0.0|
+|aws-smithy-checksums|0.65.2|
+|aws-smithy-compression|0.2.0|
+|aws-smithy-dns|0.2.4|
+|aws-smithy-eventstream|0.61.6|
+|aws-smithy-eventstream-fuzz|0.1.0|
+|aws-smithy-experimental|0.3.0|
+|aws-smithy-http|0.64.3|
+|aws-smithy-http-client|1.6.0|
+|aws-smithy-http-fuzz|0.0.0|
+|aws-smithy-json|0.65.2|
+|aws-smithy-json-fuzz|0.0.0|
+|aws-smithy-legacy-http|0.63.4|
+|aws-smithy-mocks|0.3.0|
+|aws-smithy-observability|0.3.1|
+|aws-smithy-observability-otel|0.2.3|
+|aws-smithy-protocol-test|0.64.0|
+|aws-smithy-query|0.64.1|
+|aws-smithy-query-fuzz|0.0.0|
+|aws-smithy-runtime|1.17.0|
+|aws-smithy-runtime-api|1.22.2|
+|aws-smithy-runtime-api-macros|1.2.0|
+|aws-smithy-schema|1.3.0|
+|aws-smithy-types|1.10.0|
+|aws-smithy-types-convert|0.62.0|
+|aws-smithy-types-fuzz|0.0.0|
+|aws-smithy-wasm|0.2.0|
+|aws-smithy-xml|0.64.2|
+|aws-smithy-xml-fuzz|0.0.0|
+|aws-types|1.8.0|
+|aws-types-fuzz|0.0.0|
+</details>
+
+
 December 7th, 2026
 ==================
 **Service Features:**
