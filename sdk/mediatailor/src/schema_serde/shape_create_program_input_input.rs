@@ -103,6 +103,16 @@ static CREATEPROGRAMINPUT_MEMBER_AUDIENCE_MEDIA: ::aws_smithy_schema::Schema<'st
     7,
 )
 .with_list_member(&CREATEPROGRAMINPUT_MEMBER_AUDIENCE_MEDIA_MEMBER);
+static CREATEPROGRAMINPUT_MEMBER_SCTE35_MARKERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediatailor.synthetic#CreateProgramInput$Scte35Markers",
+        "com.amazonaws.mediatailor.synthetic",
+        "CreateProgramInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "Scte35Markers",
+    8,
+);
 static CREATEPROGRAMINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediatailor#__mapOf__string$key",
@@ -131,7 +141,7 @@ static CREATEPROGRAMINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "Tags",
-    8,
+    9,
 )
 .with_json_name("tags")
 .with_map_members(&CREATEPROGRAMINPUT_MEMBER_TAGS_KEY, &CREATEPROGRAMINPUT_MEMBER_TAGS_VALUE);
@@ -151,6 +161,7 @@ static CREATEPROGRAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &CREATEPROGRAMINPUT_MEMBER_SOURCE_LOCATION_NAME,
         &CREATEPROGRAMINPUT_MEMBER_VOD_SOURCE_NAME,
         &CREATEPROGRAMINPUT_MEMBER_AUDIENCE_MEDIA,
+        &CREATEPROGRAMINPUT_MEMBER_SCTE35_MARKERS,
         &CREATEPROGRAMINPUT_MEMBER_TAGS,
     ],
 )
@@ -214,6 +225,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.scte35_markers {
+            ser.write_struct(&CREATEPROGRAMINPUT_MEMBER_SCTE35_MARKERS, val)?;
         }
         if let Some(ref val) = self.tags {
             ser.write_map(
@@ -315,6 +329,13 @@ impl crate::operation::create_program::builders::CreateProgramInputBuilder {
                     }
                 }
                 Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.scte35_markers = Some(crate::types::Scte35Markers::deserialize(deser)?);
+                    }
+                }
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

@@ -3,23 +3,23 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListInvestigationsInput {
-    /// <p>Investigation performed by an agent for a security incident request</p>
+    /// <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
-    /// <p>Investigation performed by an agent for a security incident request, returning max results</p>
+    /// <p>Optional element for ListInvestigations to limit the number of responses.</p>
     pub max_results: ::std::option::Option<i32>,
-    /// <p>Investigation performed by an agent for a security incident per caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
     pub case_id: ::std::option::Option<::std::string::String>,
 }
 impl ListInvestigationsInput {
-    /// <p>Investigation performed by an agent for a security incident request</p>
+    /// <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
     }
-    /// <p>Investigation performed by an agent for a security incident request, returning max results</p>
+    /// <p>Optional element for ListInvestigations to limit the number of responses.</p>
     pub fn max_results(&self) -> ::std::option::Option<i32> {
         self.max_results
     }
-    /// <p>Investigation performed by an agent for a security incident per caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
     pub fn case_id(&self) -> ::std::option::Option<&str> {
         self.case_id.as_deref()
     }
@@ -40,46 +40,46 @@ pub struct ListInvestigationsInputBuilder {
     pub(crate) case_id: ::std::option::Option<::std::string::String>,
 }
 impl ListInvestigationsInputBuilder {
-    /// <p>Investigation performed by an agent for a security incident request</p>
+    /// <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.next_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Investigation performed by an agent for a security incident request</p>
+    /// <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
     pub fn set_next_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.next_token = input;
         self
     }
-    /// <p>Investigation performed by an agent for a security incident request</p>
+    /// <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
-    /// <p>Investigation performed by an agent for a security incident request, returning max results</p>
+    /// <p>Optional element for ListInvestigations to limit the number of responses.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.max_results = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Investigation performed by an agent for a security incident request, returning max results</p>
+    /// <p>Optional element for ListInvestigations to limit the number of responses.</p>
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.max_results = input;
         self
     }
-    /// <p>Investigation performed by an agent for a security incident request, returning max results</p>
+    /// <p>Optional element for ListInvestigations to limit the number of responses.</p>
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         &self.max_results
     }
-    /// <p>Investigation performed by an agent for a security incident per caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
     /// This field is required.
     pub fn case_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.case_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Investigation performed by an agent for a security incident per caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
     pub fn set_case_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.case_id = input;
         self
     }
-    /// <p>Investigation performed by an agent for a security incident per caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
     pub fn get_case_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.case_id
     }

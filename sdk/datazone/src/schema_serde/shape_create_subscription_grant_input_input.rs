@@ -72,6 +72,26 @@ static CREATESUBSCRIPTIONGRANTINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Sc
     "clientToken",
     5,
 );
+static CREATESUBSCRIPTIONGRANTINPUT_MEMBER_SUBSCRIBED_PRINCIPAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.datazone.synthetic#CreateSubscriptionGrantInput$subscribedPrincipal",
+        "com.amazonaws.datazone.synthetic",
+        "CreateSubscriptionGrantInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "subscribedPrincipal",
+    6,
+);
+static CREATESUBSCRIPTIONGRANTINPUT_MEMBER_SUBSCRIBED_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.datazone.synthetic#CreateSubscriptionGrantInput$subscribedLocation",
+        "com.amazonaws.datazone.synthetic",
+        "CreateSubscriptionGrantInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "subscribedLocation",
+    7,
+);
 static CREATESUBSCRIPTIONGRANTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateSubscriptionGrantInput",
@@ -86,6 +106,8 @@ static CREATESUBSCRIPTIONGRANTINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static>
         &CREATESUBSCRIPTIONGRANTINPUT_MEMBER_GRANTED_ENTITY,
         &CREATESUBSCRIPTIONGRANTINPUT_MEMBER_ASSET_TARGET_NAMES,
         &CREATESUBSCRIPTIONGRANTINPUT_MEMBER_CLIENT_TOKEN,
+        &CREATESUBSCRIPTIONGRANTINPUT_MEMBER_SUBSCRIBED_PRINCIPAL,
+        &CREATESUBSCRIPTIONGRANTINPUT_MEMBER_SUBSCRIBED_LOCATION,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -134,6 +156,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.client_token {
             ser.write_string(&CREATESUBSCRIPTIONGRANTINPUT_MEMBER_CLIENT_TOKEN, val)?;
+        }
+        if let Some(ref val) = self.subscribed_principal {
+            ser.write_struct(&CREATESUBSCRIPTIONGRANTINPUT_MEMBER_SUBSCRIBED_PRINCIPAL, val)?;
+        }
+        if let Some(ref val) = self.subscribed_location {
+            ser.write_struct(&CREATESUBSCRIPTIONGRANTINPUT_MEMBER_SUBSCRIBED_LOCATION, val)?;
         }
         Ok(())
     }
@@ -199,6 +227,20 @@ impl crate::operation::create_subscription_grant::builders::CreateSubscriptionGr
                         deser.read_null()?;
                     } else {
                         self.client_token = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subscribed_principal = Some(crate::types::SubscribedPrincipalInput::deserialize(deser)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subscribed_location = Some(crate::types::SubscribedLocation::deserialize(deser)?);
                     }
                 }
                 _ => {}

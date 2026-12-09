@@ -80,6 +80,16 @@ static ALTERNATEMEDIA_MEMBER_DURATION_MILLIS: ::aws_smithy_schema::Schema<'stati
     "DurationMillis",
     6,
 );
+static ALTERNATEMEDIA_MEMBER_SCTE35_MARKERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediatailor#AlternateMedia$Scte35Markers",
+        "com.amazonaws.mediatailor",
+        "AlternateMedia",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "Scte35Markers",
+    7,
+);
 static ALTERNATEMEDIA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mediatailor#AlternateMedia", "com.amazonaws.mediatailor", "AlternateMedia"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -91,6 +101,7 @@ static ALTERNATEMEDIA_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
         &ALTERNATEMEDIA_MEMBER_SCHEDULED_START_TIME_MILLIS,
         &ALTERNATEMEDIA_MEMBER_AD_BREAKS,
         &ALTERNATEMEDIA_MEMBER_DURATION_MILLIS,
+        &ALTERNATEMEDIA_MEMBER_SCTE35_MARKERS,
     ],
 );
 impl crate::types::AlternateMedia {
@@ -135,6 +146,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::AlternateM
         }
         if let Some(ref val) = self.duration_millis {
             ser.write_long(&ALTERNATEMEDIA_MEMBER_DURATION_MILLIS, *val)?;
+        }
+        if let Some(ref val) = self.scte35_markers {
+            ser.write_struct(&ALTERNATEMEDIA_MEMBER_SCTE35_MARKERS, val)?;
         }
         Ok(())
     }
@@ -207,6 +221,13 @@ impl crate::types::builders::AlternateMediaBuilder {
                         deser.read_null()?;
                     } else {
                         self.duration_millis = Some(deser.read_long(member)?);
+                    }
+                }
+                Some(7) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.scte35_markers = Some(crate::types::Scte35Markers::deserialize(deser)?);
                     }
                 }
                 _ => {}

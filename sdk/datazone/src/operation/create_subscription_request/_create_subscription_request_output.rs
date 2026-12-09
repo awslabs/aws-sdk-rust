@@ -31,6 +31,8 @@ pub struct CreateSubscriptionRequestOutput {
     pub existing_subscription_id: ::std::option::Option<::std::string::String>,
     /// <p>The metadata form included in the subscription request.</p>
     pub metadata_forms: ::std::option::Option<::std::vec::Vec<crate::types::FormOutput>>,
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub default_subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
     _request_id: Option<String>,
 }
 impl CreateSubscriptionRequestOutput {
@@ -98,6 +100,10 @@ impl CreateSubscriptionRequestOutput {
     pub fn metadata_forms(&self) -> &[crate::types::FormOutput] {
         self.metadata_forms.as_deref().unwrap_or_default()
     }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub fn default_subscribed_location(&self) -> ::std::option::Option<&crate::types::SubscribedLocation> {
+        self.default_subscribed_location.as_ref()
+    }
 }
 impl ::std::fmt::Debug for CreateSubscriptionRequestOutput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -116,6 +122,7 @@ impl ::std::fmt::Debug for CreateSubscriptionRequestOutput {
         formatter.field("decision_comment", &"*** Sensitive Data Redacted ***");
         formatter.field("existing_subscription_id", &self.existing_subscription_id);
         formatter.field("metadata_forms", &self.metadata_forms);
+        formatter.field("default_subscribed_location", &self.default_subscribed_location);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }
@@ -150,6 +157,7 @@ pub struct CreateSubscriptionRequestOutputBuilder {
     pub(crate) decision_comment: ::std::option::Option<::std::string::String>,
     pub(crate) existing_subscription_id: ::std::option::Option<::std::string::String>,
     pub(crate) metadata_forms: ::std::option::Option<::std::vec::Vec<crate::types::FormOutput>>,
+    pub(crate) default_subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
     _request_id: Option<String>,
 }
 impl CreateSubscriptionRequestOutputBuilder {
@@ -374,6 +382,20 @@ impl CreateSubscriptionRequestOutputBuilder {
     pub fn get_metadata_forms(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::FormOutput>> {
         &self.metadata_forms
     }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub fn default_subscribed_location(mut self, input: crate::types::SubscribedLocation) -> Self {
+        self.default_subscribed_location = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub fn set_default_subscribed_location(mut self, input: ::std::option::Option<crate::types::SubscribedLocation>) -> Self {
+        self.default_subscribed_location = input;
+        self
+    }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub fn get_default_subscribed_location(&self) -> &::std::option::Option<crate::types::SubscribedLocation> {
+        &self.default_subscribed_location
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -460,6 +482,7 @@ impl CreateSubscriptionRequestOutputBuilder {
             decision_comment: self.decision_comment,
             existing_subscription_id: self.existing_subscription_id,
             metadata_forms: self.metadata_forms,
+            default_subscribed_location: self.default_subscribed_location,
             _request_id: self._request_id,
         })
     }
@@ -481,6 +504,7 @@ impl ::std::fmt::Debug for CreateSubscriptionRequestOutputBuilder {
         formatter.field("decision_comment", &"*** Sensitive Data Redacted ***");
         formatter.field("existing_subscription_id", &self.existing_subscription_id);
         formatter.field("metadata_forms", &self.metadata_forms);
+        formatter.field("default_subscribed_location", &self.default_subscribed_location);
         formatter.field("_request_id", &self._request_id);
         formatter.finish()
     }

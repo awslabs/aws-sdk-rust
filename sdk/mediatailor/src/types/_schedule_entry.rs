@@ -26,6 +26,8 @@ pub struct ScheduleEntry {
     pub vod_source_name: ::std::option::Option<::std::string::String>,
     /// <p>The list of audiences defined in ScheduleEntry.</p>
     pub audiences: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    /// <p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>
+    pub scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
 }
 impl ScheduleEntry {
     /// <p>The approximate duration of this program, in seconds.</p>
@@ -80,6 +82,10 @@ impl ScheduleEntry {
     pub fn audiences(&self) -> &[::std::string::String] {
         self.audiences.as_deref().unwrap_or_default()
     }
+    /// <p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>
+    pub fn scte35_markers(&self) -> ::std::option::Option<&crate::types::Scte35Markers> {
+        self.scte35_markers.as_ref()
+    }
 }
 impl ScheduleEntry {
     /// Creates a new builder-style object to manufacture [`ScheduleEntry`](crate::types::ScheduleEntry).
@@ -103,6 +109,7 @@ pub struct ScheduleEntryBuilder {
     pub(crate) source_location_name: ::std::option::Option<::std::string::String>,
     pub(crate) vod_source_name: ::std::option::Option<::std::string::String>,
     pub(crate) audiences: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    pub(crate) scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
 }
 impl ScheduleEntryBuilder {
     /// <p>The approximate duration of this program, in seconds.</p>
@@ -275,6 +282,20 @@ impl ScheduleEntryBuilder {
     pub fn get_audiences(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.audiences
     }
+    /// <p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>
+    pub fn scte35_markers(mut self, input: crate::types::Scte35Markers) -> Self {
+        self.scte35_markers = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>
+    pub fn set_scte35_markers(mut self, input: ::std::option::Option<crate::types::Scte35Markers>) -> Self {
+        self.scte35_markers = input;
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program in this schedule entry, if configured.</p>
+    pub fn get_scte35_markers(&self) -> &::std::option::Option<crate::types::Scte35Markers> {
+        &self.scte35_markers
+    }
     /// Consumes the builder and constructs a [`ScheduleEntry`](crate::types::ScheduleEntry).
     /// This method will fail if any of the following fields are not set:
     /// - [`arn`](crate::types::builders::ScheduleEntryBuilder::arn)
@@ -314,6 +335,7 @@ impl ScheduleEntryBuilder {
             })?,
             vod_source_name: self.vod_source_name,
             audiences: self.audiences,
+            scte35_markers: self.scte35_markers,
         })
     }
 }

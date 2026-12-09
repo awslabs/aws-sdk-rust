@@ -167,17 +167,17 @@ impl CreateMembershipFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_opt_in_features`](Self::set_opt_in_features).
     ///
-    /// <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+    /// <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
     pub fn opt_in_features(mut self, input: crate::types::OptInFeature) -> Self {
         self.inner = self.inner.opt_in_features(input);
         self
     }
-    /// <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+    /// <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
     pub fn set_opt_in_features(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::OptInFeature>>) -> Self {
         self.inner = self.inner.set_opt_in_features(input);
         self
     }
-    /// <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+    /// <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
     pub fn get_opt_in_features(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::OptInFeature>> {
         self.inner.get_opt_in_features()
     }

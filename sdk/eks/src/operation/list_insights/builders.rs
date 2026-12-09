@@ -29,6 +29,8 @@ impl crate::operation::list_insights::builders::ListInsightsInputBuilder {
 /// <p><code>UPGRADE_READINESS</code>: Amazon EKS identifies issues that could impact your ability to upgrade to new versions of Kubernetes. These are called upgrade insights.</p></li>
 /// <li>
 /// <p><code>MISCONFIGURATION</code>: Amazon EKS identifies misconfiguration in your EKS Hybrid Nodes setup that could impair functionality of your cluster or workloads. These are called configuration insights.</p></li>
+/// <li>
+/// <p><code>CA_ROTATION</code>: Amazon EKS identifies issues that could impact your ability to complete a cluster certificate authority (CA) rotation. These are called CA rotation insights.</p></li>
 /// </ul>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListInsightsFluentBuilder {

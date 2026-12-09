@@ -194,6 +194,7 @@ impl ::aws_smithy_runtime_api::client::runtime_plugin::RuntimePlugin for ListSub
                 .expect("required fields set"),
         ));
 
+        cfg.store_put(::aws_smithy_runtime_api::client::orchestrator::SensitiveOutput);
         cfg.store_put(::aws_smithy_runtime_api::client::orchestrator::Metadata::new(
             "ListSubscriptionGrants",
             "DataZone",
@@ -320,6 +321,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for ListSubscript
         if requested.should_capture("owningGroupId") {
             if let ::std::option::Option::Some(value) = input.owning_group_id.as_deref() {
                 captured.insert("owningGroupId", value);
+            }
+        }
+        if requested.should_capture("requesterId") {
+            if let ::std::option::Option::Some(value) = input.requester_id.as_deref() {
+                captured.insert("requesterId", value);
             }
         }
         if requested.should_capture("nextToken") {

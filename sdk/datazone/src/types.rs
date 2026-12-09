@@ -101,6 +101,8 @@ pub use crate::types::_accept_rule::AcceptRule;
 
 pub use crate::types::_subscription_request_status::SubscriptionRequestStatus;
 
+pub use crate::types::_subscribed_location::SubscribedLocation;
+
 pub use crate::types::_data_zone_entity_type::DataZoneEntityType;
 
 pub use crate::types::_owner_properties::OwnerProperties;
@@ -172,6 +174,8 @@ pub use crate::types::_user_designation::UserDesignation;
 pub use crate::types::_status::Status;
 
 pub use crate::types::_granted_entity_input::GrantedEntityInput;
+
+pub use crate::types::_subscribed_principal_input::SubscribedPrincipalInput;
 
 pub use crate::types::_granted_entity::GrantedEntity;
 
@@ -489,11 +493,17 @@ pub use crate::types::_listing_revision_input::ListingRevisionInput;
 
 pub use crate::types::_asset_target_name_map::AssetTargetNameMap;
 
+pub use crate::types::_subscribed_project_input::SubscribedProjectInput;
+
+pub use crate::types::_subscribed_user_input::SubscribedUserInput;
+
+pub use crate::types::_subscribed_group_input::SubscribedGroupInput;
+
+pub use crate::types::_subscribed_iam_principal_input::SubscribedIamPrincipalInput;
+
 pub use crate::types::_listing_revision::ListingRevision;
 
 pub use crate::types::_subscribed_asset::SubscribedAsset;
-
-pub use crate::types::_subscribed_principal_input::SubscribedPrincipalInput;
 
 pub use crate::types::_subscribed_listing_input::SubscribedListingInput;
 
@@ -738,14 +748,6 @@ pub use crate::types::_aws_account::AwsAccount;
 pub use crate::types::_region::Region;
 
 pub use crate::types::_asset_scope::AssetScope;
-
-pub use crate::types::_subscribed_project_input::SubscribedProjectInput;
-
-pub use crate::types::_subscribed_user_input::SubscribedUserInput;
-
-pub use crate::types::_subscribed_group_input::SubscribedGroupInput;
-
-pub use crate::types::_subscribed_iam_principal_input::SubscribedIamPrincipalInput;
 
 pub use crate::types::_lineage_sql_query_run_details::LineageSqlQueryRunDetails;
 
@@ -1764,6 +1766,8 @@ mod _subscribed_listing;
 mod _subscribed_listing_input;
 
 mod _subscribed_listing_item;
+
+mod _subscribed_location;
 
 mod _subscribed_principal;
 

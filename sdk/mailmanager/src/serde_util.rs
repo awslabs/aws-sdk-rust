@@ -296,6 +296,18 @@ pub(crate) fn import_data_format_correct_errors(
     builder
 }
 
+pub(crate) fn archive_message_thread_correct_errors(
+    mut builder: crate::types::builders::ArchiveMessageThreadBuilder,
+) -> crate::types::builders::ArchiveMessageThreadBuilder {
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::ArchiveThreadStatus>().ok()
+    }
+    if builder.messages.is_none() {
+        builder.messages = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn address_list_correct_errors(mut builder: crate::types::builders::AddressListBuilder) -> crate::types::builders::AddressListBuilder {
     if builder.address_list_id.is_none() {
         builder.address_list_id = Some(Default::default())
@@ -434,6 +446,21 @@ pub(crate) fn traffic_policy_correct_errors(
     }
     if builder.default_action.is_none() {
         builder.default_action = "no value was set".parse::<crate::types::AcceptAction>().ok()
+    }
+    builder
+}
+
+pub(crate) fn archive_thread_message_correct_errors(
+    mut builder: crate::types::builders::ArchiveThreadMessageBuilder,
+) -> crate::types::builders::ArchiveThreadMessageBuilder {
+    if builder.archived_message_id.is_none() {
+        builder.archived_message_id = Some(Default::default())
+    }
+    if builder.received_timestamp.is_none() {
+        builder.received_timestamp = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.link_state.is_none() {
+        builder.link_state = "no value was set".parse::<crate::types::ArchiveThreadLinkState>().ok()
     }
     builder
 }
@@ -633,6 +660,19 @@ pub(crate) fn relay_action_correct_errors(mut builder: crate::types::builders::R
     builder
 }
 
+pub(crate) fn reply_action_correct_errors(mut builder: crate::types::builders::ReplyActionBuilder) -> crate::types::builders::ReplyActionBuilder {
+    if builder.role_arn.is_none() {
+        builder.role_arn = Some(Default::default())
+    }
+    if builder.engine.is_none() {
+        builder.engine = Some(crate::types::ReplyEngine::Unknown)
+    }
+    if builder.from_email_address.is_none() {
+        builder.from_email_address = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn rule_boolean_expression_correct_errors(
     mut builder: crate::types::builders::RuleBooleanExpressionBuilder,
 ) -> crate::types::builders::RuleBooleanExpressionBuilder {
@@ -744,6 +784,24 @@ pub(crate) fn sns_action_correct_errors(mut builder: crate::types::builders::Sns
     builder
 }
 
+pub(crate) fn agent_core_harness_reply_engine_correct_errors(
+    mut builder: crate::types::builders::AgentCoreHarnessReplyEngineBuilder,
+) -> crate::types::builders::AgentCoreHarnessReplyEngineBuilder {
+    if builder.agent_harness_arn.is_none() {
+        builder.agent_harness_arn = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn agent_core_runtime_reply_engine_correct_errors(
+    mut builder: crate::types::builders::AgentCoreRuntimeReplyEngineBuilder,
+) -> crate::types::builders::AgentCoreRuntimeReplyEngineBuilder {
+    if builder.agent_runtime_arn.is_none() {
+        builder.agent_runtime_arn = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn analysis_correct_errors(mut builder: crate::types::builders::AnalysisBuilder) -> crate::types::builders::AnalysisBuilder {
     if builder.analyzer.is_none() {
         builder.analyzer = Some(Default::default())
@@ -774,6 +832,15 @@ pub(crate) fn ingress_is_in_address_list_correct_errors(
     }
     if builder.address_lists.is_none() {
         builder.address_lists = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn lambda_reply_engine_correct_errors(
+    mut builder: crate::types::builders::LambdaReplyEngineBuilder,
+) -> crate::types::builders::LambdaReplyEngineBuilder {
+    if builder.function_arn.is_none() {
+        builder.function_arn = Some(Default::default())
     }
     builder
 }

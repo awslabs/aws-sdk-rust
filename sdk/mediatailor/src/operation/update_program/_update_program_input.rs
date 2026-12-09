@@ -13,6 +13,8 @@ pub struct UpdateProgramInput {
     pub schedule_configuration: ::std::option::Option<crate::types::UpdateProgramScheduleConfiguration>,
     /// <p>The list of AudienceMedia defined in program.</p>
     pub audience_media: ::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>>,
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>
+    pub scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
 }
 impl UpdateProgramInput {
     /// <p>The ad break configuration settings.</p>
@@ -39,6 +41,10 @@ impl UpdateProgramInput {
     pub fn audience_media(&self) -> &[crate::types::AudienceMedia] {
         self.audience_media.as_deref().unwrap_or_default()
     }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>
+    pub fn scte35_markers(&self) -> ::std::option::Option<&crate::types::Scte35Markers> {
+        self.scte35_markers.as_ref()
+    }
 }
 impl UpdateProgramInput {
     /// Creates a new builder-style object to manufacture [`UpdateProgramInput`](crate::operation::update_program::UpdateProgramInput).
@@ -56,6 +62,7 @@ pub struct UpdateProgramInputBuilder {
     pub(crate) program_name: ::std::option::Option<::std::string::String>,
     pub(crate) schedule_configuration: ::std::option::Option<crate::types::UpdateProgramScheduleConfiguration>,
     pub(crate) audience_media: ::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>>,
+    pub(crate) scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
 }
 impl UpdateProgramInputBuilder {
     /// Appends an item to `ad_breaks`.
@@ -143,6 +150,20 @@ impl UpdateProgramInputBuilder {
     pub fn get_audience_media(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>> {
         &self.audience_media
     }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>
+    pub fn scte35_markers(mut self, input: crate::types::Scte35Markers) -> Self {
+        self.scte35_markers = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>
+    pub fn set_scte35_markers(mut self, input: ::std::option::Option<crate::types::Scte35Markers>) -> Self {
+        self.scte35_markers = input;
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. Omitting <code>Scte35Markers</code> removes any existing marker configuration from the program.</p>
+    pub fn get_scte35_markers(&self) -> &::std::option::Option<crate::types::Scte35Markers> {
+        &self.scte35_markers
+    }
     /// Consumes the builder and constructs a [`UpdateProgramInput`](crate::operation::update_program::UpdateProgramInput).
     pub fn build(
         self,
@@ -153,6 +174,7 @@ impl UpdateProgramInputBuilder {
             program_name: self.program_name,
             schedule_configuration: self.schedule_configuration,
             audience_media: self.audience_media,
+            scte35_markers: self.scte35_markers,
         })
     }
 }

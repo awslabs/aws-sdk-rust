@@ -15,6 +15,10 @@ pub struct CreateSubscriptionGrantInput {
     pub asset_target_names: ::std::option::Option<::std::vec::Vec<crate::types::AssetTargetNameMap>>,
     /// <p>A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
+    /// <p>The principal to which the subscription grant is given.</p>
+    pub subscribed_principal: ::std::option::Option<crate::types::SubscribedPrincipalInput>,
+    /// <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+    pub subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
 }
 impl CreateSubscriptionGrantInput {
     /// <p>The ID of the Amazon DataZone domain in which the subscription grant is created.</p>
@@ -43,6 +47,14 @@ impl CreateSubscriptionGrantInput {
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
     }
+    /// <p>The principal to which the subscription grant is given.</p>
+    pub fn subscribed_principal(&self) -> ::std::option::Option<&crate::types::SubscribedPrincipalInput> {
+        self.subscribed_principal.as_ref()
+    }
+    /// <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+    pub fn subscribed_location(&self) -> ::std::option::Option<&crate::types::SubscribedLocation> {
+        self.subscribed_location.as_ref()
+    }
 }
 impl CreateSubscriptionGrantInput {
     /// Creates a new builder-style object to manufacture [`CreateSubscriptionGrantInput`](crate::operation::create_subscription_grant::CreateSubscriptionGrantInput).
@@ -61,6 +73,8 @@ pub struct CreateSubscriptionGrantInputBuilder {
     pub(crate) granted_entity: ::std::option::Option<crate::types::GrantedEntityInput>,
     pub(crate) asset_target_names: ::std::option::Option<::std::vec::Vec<crate::types::AssetTargetNameMap>>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
+    pub(crate) subscribed_principal: ::std::option::Option<crate::types::SubscribedPrincipalInput>,
+    pub(crate) subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
 }
 impl CreateSubscriptionGrantInputBuilder {
     /// <p>The ID of the Amazon DataZone domain in which the subscription grant is created.</p>
@@ -156,6 +170,34 @@ impl CreateSubscriptionGrantInputBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.client_token
     }
+    /// <p>The principal to which the subscription grant is given.</p>
+    pub fn subscribed_principal(mut self, input: crate::types::SubscribedPrincipalInput) -> Self {
+        self.subscribed_principal = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The principal to which the subscription grant is given.</p>
+    pub fn set_subscribed_principal(mut self, input: ::std::option::Option<crate::types::SubscribedPrincipalInput>) -> Self {
+        self.subscribed_principal = input;
+        self
+    }
+    /// <p>The principal to which the subscription grant is given.</p>
+    pub fn get_subscribed_principal(&self) -> &::std::option::Option<crate::types::SubscribedPrincipalInput> {
+        &self.subscribed_principal
+    }
+    /// <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+    pub fn subscribed_location(mut self, input: crate::types::SubscribedLocation) -> Self {
+        self.subscribed_location = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+    pub fn set_subscribed_location(mut self, input: ::std::option::Option<crate::types::SubscribedLocation>) -> Self {
+        self.subscribed_location = input;
+        self
+    }
+    /// <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+    pub fn get_subscribed_location(&self) -> &::std::option::Option<crate::types::SubscribedLocation> {
+        &self.subscribed_location
+    }
     /// Consumes the builder and constructs a [`CreateSubscriptionGrantInput`](crate::operation::create_subscription_grant::CreateSubscriptionGrantInput).
     pub fn build(
         self,
@@ -170,6 +212,8 @@ impl CreateSubscriptionGrantInputBuilder {
             granted_entity: self.granted_entity,
             asset_target_names: self.asset_target_names,
             client_token: self.client_token,
+            subscribed_principal: self.subscribed_principal,
+            subscribed_location: self.subscribed_location,
         })
     }
 }

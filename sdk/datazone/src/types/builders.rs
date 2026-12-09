@@ -47,6 +47,8 @@ pub use crate::types::_rule_scope::RuleScopeBuilder;
 
 pub use crate::types::_accept_rule::AcceptRuleBuilder;
 
+pub use crate::types::_subscribed_location::SubscribedLocationBuilder;
+
 pub use crate::types::_subscribed_listing::SubscribedListingBuilder;
 
 pub use crate::types::_aws_location::AwsLocationBuilder;
@@ -267,6 +269,14 @@ pub use crate::types::_listing_revision_input::ListingRevisionInputBuilder;
 
 pub use crate::types::_asset_target_name_map::AssetTargetNameMapBuilder;
 
+pub use crate::types::_subscribed_project_input::SubscribedProjectInputBuilder;
+
+pub use crate::types::_subscribed_user_input::SubscribedUserInputBuilder;
+
+pub use crate::types::_subscribed_group_input::SubscribedGroupInputBuilder;
+
+pub use crate::types::_subscribed_iam_principal_input::SubscribedIamPrincipalInputBuilder;
+
 pub use crate::types::_listing_revision::ListingRevisionBuilder;
 
 pub use crate::types::_subscribed_asset::SubscribedAssetBuilder;
@@ -454,14 +464,6 @@ pub use crate::types::_environment_resolved_account::EnvironmentResolvedAccountB
 pub use crate::types::_environment_configuration_parameters_details::EnvironmentConfigurationParametersDetailsBuilder;
 
 pub use crate::types::_asset_scope::AssetScopeBuilder;
-
-pub use crate::types::_subscribed_project_input::SubscribedProjectInputBuilder;
-
-pub use crate::types::_subscribed_user_input::SubscribedUserInputBuilder;
-
-pub use crate::types::_subscribed_group_input::SubscribedGroupInputBuilder;
-
-pub use crate::types::_subscribed_iam_principal_input::SubscribedIamPrincipalInputBuilder;
 
 pub use crate::types::_lineage_sql_query_run_details::LineageSqlQueryRunDetailsBuilder;
 

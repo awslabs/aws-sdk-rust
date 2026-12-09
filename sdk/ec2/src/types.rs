@@ -599,6 +599,8 @@ pub use crate::types::_metric_type::MetricType;
 
 pub use crate::types::_statistic_type::StatisticType;
 
+pub use crate::types::_aws_organizations_feature::AwsOrganizationsFeature;
+
 pub use crate::types::_capacity_manager_status::CapacityManagerStatus;
 
 pub use crate::types::_fast_launch_resource_type::FastLaunchResourceType;
@@ -640,6 +642,8 @@ pub use crate::types::_verified_access_instance_user_trust_provider_client_confi
 pub use crate::types::_active_vpn_tunnel_status::ActiveVpnTunnelStatus;
 
 pub use crate::types::_managed_by::ManagedBy;
+
+pub use crate::types::_aws_organizations_feature_state_value::AwsOrganizationsFeatureStateValue;
 
 pub use crate::types::_ingestion_status::IngestionStatus;
 
@@ -2785,6 +2789,8 @@ pub use crate::types::_resource_type_option::ResourceTypeOption;
 
 pub use crate::types::_image_watermark::ImageWatermark;
 
+pub use crate::types::_owner_organization_path::OwnerOrganizationPath;
+
 pub use crate::types::_image_usage_resource_type::ImageUsageResourceType;
 
 pub use crate::types::_instance_state_name::InstanceStateName;
@@ -3372,6 +3378,10 @@ mod _availability_zone_state;
 mod _availability_zone_sub_geography;
 
 mod _available_capacity;
+
+mod _aws_organizations_feature;
+
+mod _aws_organizations_feature_state_value;
 
 mod _bandwidth_weighting_type;
 
@@ -5106,6 +5116,8 @@ mod _operator_response;
 mod _outpost_lag;
 
 mod _output_format;
+
+mod _owner_organization_path;
 
 mod _packet_header_statement;
 

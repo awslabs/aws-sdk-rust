@@ -178,6 +178,20 @@ impl CreatePipelineFluentBuilder {
     pub fn get_environment_variables(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.inner.get_environment_variables()
     }
+    /// <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+    pub fn artifacts_persistence_configuration(mut self, input: crate::types::ArtifactsPersistenceConfiguration) -> Self {
+        self.inner = self.inner.artifacts_persistence_configuration(input);
+        self
+    }
+    /// <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+    pub fn set_artifacts_persistence_configuration(mut self, input: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>) -> Self {
+        self.inner = self.inner.set_artifacts_persistence_configuration(input);
+        self
+    }
+    /// <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+    pub fn get_artifacts_persistence_configuration(&self) -> &::std::option::Option<crate::types::ArtifactsPersistenceConfiguration> {
+        self.inner.get_artifacts_persistence_configuration()
+    }
     ///
     /// Appends an item to `computations`.
     ///

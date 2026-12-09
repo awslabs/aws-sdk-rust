@@ -313,6 +313,8 @@ impl ImageExistsFluentBuilder {
     /// <li>
     /// <p><code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p></li>
     /// <li>
+    /// <p><code>owner-organization-path</code> - The organization path of the owning account, in the format of the <code>aws:PrincipalOrgPaths</code> condition key (for example, <code>o-123/r-xxx/ou-def/ou-abc/</code>).</p></li>
+    /// <li>
     /// <p><code>platform</code> - The platform. The only supported value is <code>windows</code>.</p></li>
     /// <li>
     /// <p><code>product-code</code> - The product code.</p></li>
@@ -438,6 +440,8 @@ impl ImageExistsFluentBuilder {
     /// <li>
     /// <p><code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p></li>
     /// <li>
+    /// <p><code>owner-organization-path</code> - The organization path of the owning account, in the format of the <code>aws:PrincipalOrgPaths</code> condition key (for example, <code>o-123/r-xxx/ou-def/ou-abc/</code>).</p></li>
+    /// <li>
     /// <p><code>platform</code> - The platform. The only supported value is <code>windows</code>.</p></li>
     /// <li>
     /// <p><code>product-code</code> - The product code.</p></li>
@@ -562,6 +566,8 @@ impl ImageExistsFluentBuilder {
     /// <p><code>owner-alias</code> - The owner alias (<code>amazon</code> | <code>aws-backup-vault</code> | <code>aws-marketplace</code>). The valid aliases are defined in an Amazon-maintained list. This is not the Amazon Web Services account alias that can be set using the IAM console. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p></li>
     /// <li>
     /// <p><code>owner-id</code> - The Amazon Web Services account ID of the owner. We recommend that you use the <b>Owner</b> request parameter instead of this filter.</p></li>
+    /// <li>
+    /// <p><code>owner-organization-path</code> - The organization path of the owning account, in the format of the <code>aws:PrincipalOrgPaths</code> condition key (for example, <code>o-123/r-xxx/ou-def/ou-abc/</code>).</p></li>
     /// <li>
     /// <p><code>platform</code> - The platform. The only supported value is <code>windows</code>.</p></li>
     /// <li>

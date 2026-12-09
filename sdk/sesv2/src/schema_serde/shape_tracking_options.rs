@@ -19,10 +19,24 @@ static TRACKINGOPTIONS_MEMBER_HTTPS_POLICY: ::aws_smithy_schema::Schema<'static>
     "HttpsPolicy",
     1,
 );
+static TRACKINGOPTIONS_MEMBER_MESSAGE_THREADING: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2#TrackingOptions$MessageThreading",
+        "com.amazonaws.sesv2",
+        "TrackingOptions",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "MessageThreading",
+    2,
+);
 static TRACKINGOPTIONS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.sesv2#TrackingOptions", "com.amazonaws.sesv2", "TrackingOptions"),
     ::aws_smithy_schema::ShapeType::Structure,
-    &[&TRACKINGOPTIONS_MEMBER_CUSTOM_REDIRECT_DOMAIN, &TRACKINGOPTIONS_MEMBER_HTTPS_POLICY],
+    &[
+        &TRACKINGOPTIONS_MEMBER_CUSTOM_REDIRECT_DOMAIN,
+        &TRACKINGOPTIONS_MEMBER_HTTPS_POLICY,
+        &TRACKINGOPTIONS_MEMBER_MESSAGE_THREADING,
+    ],
 );
 impl crate::types::TrackingOptions {
     /// The schema for this shape.
@@ -44,6 +58,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::TrackingOp
         }
         if let Some(ref val) = self.https_policy {
             ser.write_string(&TRACKINGOPTIONS_MEMBER_HTTPS_POLICY, val.as_str())?;
+        }
+        if let Some(ref val) = self.message_threading {
+            ser.write_struct(&TRACKINGOPTIONS_MEMBER_MESSAGE_THREADING, val)?;
         }
         Ok(())
     }
@@ -72,6 +89,13 @@ impl crate::types::builders::TrackingOptionsBuilder {
                         self.https_policy = Some(crate::types::HttpsPolicy::from(deser.read_string(member)?.as_str()));
                     }
                 }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.message_threading = Some(crate::types::MessageThreading::deserialize(deser)?);
+                    }
+                }
                 _ => {}
             }
             Ok(())
@@ -86,7 +110,6 @@ impl crate::types::TrackingOptions {
     ) -> ::std::result::Result<Self, ::aws_smithy_schema::serde::SerdeError> {
         let mut builder = Self::builder();
         builder.deserialize_members(deserializer)?;
-        builder.custom_redirect_domain = builder.custom_redirect_domain.or(Some(String::new()));
-        builder.build().map_err(|e| aws_smithy_schema::serde::SerdeError::custom(e.to_string()))
+        Ok(builder.build())
     }
 }

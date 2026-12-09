@@ -128,6 +128,16 @@ static SCHEDULEENTRY_MEMBER_AUDIENCES: ::aws_smithy_schema::Schema<'static> = ::
     10,
 )
 .with_list_member(&SCHEDULEENTRY_MEMBER_AUDIENCES_MEMBER);
+static SCHEDULEENTRY_MEMBER_SCTE35_MARKERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediatailor#ScheduleEntry$Scte35Markers",
+        "com.amazonaws.mediatailor",
+        "ScheduleEntry",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "Scte35Markers",
+    11,
+);
 static SCHEDULEENTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.mediatailor#ScheduleEntry", "com.amazonaws.mediatailor", "ScheduleEntry"),
     ::aws_smithy_schema::ShapeType::Structure,
@@ -143,6 +153,7 @@ static SCHEDULEENTRY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy
         &SCHEDULEENTRY_MEMBER_SOURCE_LOCATION_NAME,
         &SCHEDULEENTRY_MEMBER_VOD_SOURCE_NAME,
         &SCHEDULEENTRY_MEMBER_AUDIENCES,
+        &SCHEDULEENTRY_MEMBER_SCTE35_MARKERS,
     ],
 );
 impl crate::types::ScheduleEntry {
@@ -211,6 +222,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ScheduleEn
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.scte35_markers {
+            ser.write_struct(&SCHEDULEENTRY_MEMBER_SCTE35_MARKERS, val)?;
         }
         Ok(())
     }
@@ -295,6 +309,13 @@ impl crate::types::builders::ScheduleEntryBuilder {
                         deser.read_null()?;
                     } else {
                         self.audiences = Some(deser.read_string_list(member)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.scte35_markers = Some(crate::types::Scte35Markers::deserialize(deser)?);
                     }
                 }
                 _ => {}

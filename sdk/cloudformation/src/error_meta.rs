@@ -70,6 +70,10 @@ pub enum Error {
     TypeConfigurationNotFoundException(crate::types::error::TypeConfigurationNotFoundException),
     /// <p>The specified extension doesn't exist in the CloudFormation registry.</p>
     TypeNotFoundException(crate::types::error::TypeNotFoundException),
+    /// <p>The specified resource type doesn't have a type policy. To create one, use <code>PutTypePolicy</code>.</p>
+    TypePolicyNotFoundException(crate::types::error::TypePolicyNotFoundException),
+    /// <p>The request isn't valid. For example, the type policy document doesn't meet the requirements for <code>PutTypePolicy</code>.</p>
+    ValidationException(crate::types::error::ValidationException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \
     variable wildcard pattern and check `.code()`:
@@ -111,6 +115,8 @@ impl ::std::fmt::Display for Error {
             Error::TokenAlreadyExistsException(inner) => inner.fmt(f),
             Error::TypeConfigurationNotFoundException(inner) => inner.fmt(f),
             Error::TypeNotFoundException(inner) => inner.fmt(f),
+            Error::TypePolicyNotFoundException(inner) => inner.fmt(f),
+            Error::ValidationException(inner) => inner.fmt(f),
             Error::Unhandled(_) => {
                 if let ::std::option::Option::Some(code) = ::aws_smithy_types::error::metadata::ProvideErrorMetadata::code(self) {
                     write!(f, "unhandled error ({code})")
@@ -161,6 +167,8 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
             Self::TokenAlreadyExistsException(inner) => inner.meta(),
             Self::TypeConfigurationNotFoundException(inner) => inner.meta(),
             Self::TypeNotFoundException(inner) => inner.meta(),
+            Self::TypePolicyNotFoundException(inner) => inner.meta(),
+            Self::ValidationException(inner) => inner.meta(),
             Self::Unhandled(inner) => &inner.meta,
         }
     }
@@ -663,6 +671,29 @@ impl From<crate::operation::delete_stack_set::DeleteStackSetError> for Error {
             }
             crate::operation::delete_stack_set::DeleteStackSetError::StackSetNotEmptyException(inner) => Error::StackSetNotEmptyException(inner),
             crate::operation::delete_stack_set::DeleteStackSetError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_type_policy::DeleteTypePolicyError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_type_policy::DeleteTypePolicyError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_type_policy::DeleteTypePolicyError> for Error {
+    fn from(err: crate::operation::delete_type_policy::DeleteTypePolicyError) -> Self {
+        match err {
+            crate::operation::delete_type_policy::DeleteTypePolicyError::CfnRegistryException(inner) => Error::CfnRegistryException(inner),
+            crate::operation::delete_type_policy::DeleteTypePolicyError::TypeNotFoundException(inner) => Error::TypeNotFoundException(inner),
+            crate::operation::delete_type_policy::DeleteTypePolicyError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1457,6 +1488,30 @@ impl From<crate::operation::get_template_summary::GetTemplateSummaryError> for E
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_type_policy::GetTypePolicyError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_type_policy::GetTypePolicyError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_type_policy::GetTypePolicyError> for Error {
+    fn from(err: crate::operation::get_type_policy::GetTypePolicyError) -> Self {
+        match err {
+            crate::operation::get_type_policy::GetTypePolicyError::CfnRegistryException(inner) => Error::CfnRegistryException(inner),
+            crate::operation::get_type_policy::GetTypePolicyError::TypeNotFoundException(inner) => Error::TypeNotFoundException(inner),
+            crate::operation::get_type_policy::GetTypePolicyError::TypePolicyNotFoundException(inner) => Error::TypePolicyNotFoundException(inner),
+            crate::operation::get_type_policy::GetTypePolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::import_stacks_to_stack_set::ImportStacksToStackSetError, R>>
     for Error
 where
@@ -2065,6 +2120,30 @@ impl From<crate::operation::publish_type::PublishTypeError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_type_policy::PutTypePolicyError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_type_policy::PutTypePolicyError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_type_policy::PutTypePolicyError> for Error {
+    fn from(err: crate::operation::put_type_policy::PutTypePolicyError) -> Self {
+        match err {
+            crate::operation::put_type_policy::PutTypePolicyError::CfnRegistryException(inner) => Error::CfnRegistryException(inner),
+            crate::operation::put_type_policy::PutTypePolicyError::TypeNotFoundException(inner) => Error::TypeNotFoundException(inner),
+            crate::operation::put_type_policy::PutTypePolicyError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::put_type_policy::PutTypePolicyError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::record_handler_progress::RecordHandlerProgressError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -2595,6 +2674,8 @@ impl ::std::error::Error for Error {
             Error::TokenAlreadyExistsException(inner) => inner.source(),
             Error::TypeConfigurationNotFoundException(inner) => inner.source(),
             Error::TypeNotFoundException(inner) => inner.source(),
+            Error::TypePolicyNotFoundException(inner) => inner.source(),
+            Error::ValidationException(inner) => inner.source(),
             Error::Unhandled(inner) => ::std::option::Option::Some(&*inner.source),
         }
     }
@@ -2631,6 +2712,8 @@ impl ::aws_types::request_id::RequestId for Error {
             Self::TokenAlreadyExistsException(e) => e.request_id(),
             Self::TypeConfigurationNotFoundException(e) => e.request_id(),
             Self::TypeNotFoundException(e) => e.request_id(),
+            Self::TypePolicyNotFoundException(e) => e.request_id(),
+            Self::ValidationException(e) => e.request_id(),
             Self::Unhandled(e) => e.meta.request_id(),
         }
     }

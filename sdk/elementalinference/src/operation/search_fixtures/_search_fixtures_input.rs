@@ -3,7 +3,17 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct SearchFixturesInput {
-    /// <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).</p>
+    /// <p>The sport to search for fixtures. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>basketball</p></li>
+    /// <li>
+    /// <p>american-football</p></li>
+    /// <li>
+    /// <p>ice-hockey</p></li>
+    /// <li>
+    /// <p>soccer</p></li>
+    /// </ul>
     pub sport: ::std::option::Option<crate::types::DataSourceSport>,
     /// <p>The first day of the search window, in UTC. The search includes fixtures that are scheduled on this day.</p>
     /// <p>Specify the date in ISO 8601 format, as <code>YYYY-MM-DD</code>. For example, 2026-03-14.</p>
@@ -22,7 +32,17 @@ pub struct SearchFixturesInput {
     pub next_token: ::std::option::Option<::std::string::String>,
 }
 impl SearchFixturesInput {
-    /// <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).</p>
+    /// <p>The sport to search for fixtures. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>basketball</p></li>
+    /// <li>
+    /// <p>american-football</p></li>
+    /// <li>
+    /// <p>ice-hockey</p></li>
+    /// <li>
+    /// <p>soccer</p></li>
+    /// </ul>
     pub fn sport(&self) -> ::std::option::Option<&crate::types::DataSourceSport> {
         self.sport.as_ref()
     }
@@ -73,18 +93,48 @@ pub struct SearchFixturesInputBuilder {
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
 }
 impl SearchFixturesInputBuilder {
-    /// <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).</p>
+    /// <p>The sport to search for fixtures. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>basketball</p></li>
+    /// <li>
+    /// <p>american-football</p></li>
+    /// <li>
+    /// <p>ice-hockey</p></li>
+    /// <li>
+    /// <p>soccer</p></li>
+    /// </ul>
     /// This field is required.
     pub fn sport(mut self, input: crate::types::DataSourceSport) -> Self {
         self.sport = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).</p>
+    /// <p>The sport to search for fixtures. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>basketball</p></li>
+    /// <li>
+    /// <p>american-football</p></li>
+    /// <li>
+    /// <p>ice-hockey</p></li>
+    /// <li>
+    /// <p>soccer</p></li>
+    /// </ul>
     pub fn set_sport(mut self, input: ::std::option::Option<crate::types::DataSourceSport>) -> Self {
         self.sport = input;
         self
     }
-    /// <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).</p>
+    /// <p>The sport to search for fixtures. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>basketball</p></li>
+    /// <li>
+    /// <p>american-football</p></li>
+    /// <li>
+    /// <p>ice-hockey</p></li>
+    /// <li>
+    /// <p>soccer</p></li>
+    /// </ul>
     pub fn get_sport(&self) -> &::std::option::Option<crate::types::DataSourceSport> {
         &self.sport
     }

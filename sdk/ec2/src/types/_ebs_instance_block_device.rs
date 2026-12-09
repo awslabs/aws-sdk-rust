@@ -21,7 +21,7 @@ pub struct EbsInstanceBlockDevice {
     pub operator: ::std::option::Option<crate::types::OperatorResponse>,
     /// <p>The index of the EBS card. Some instance types support multiple EBS cards. The default EBS card index is 0.</p>
     pub ebs_card_index: ::std::option::Option<i32>,
-    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    /// <p>Reserved for future use.</p>
     pub multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
     /// <p>A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's <code>TrimOnAttach</code> setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set <code>TrimState</code> directly. To change it, modify <code>TrimOnAttach</code>, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own <code>TrimState</code>. This value isn't returned for unattached volumes.</p>
     /// <p>Valid values:</p>
@@ -67,7 +67,7 @@ impl EbsInstanceBlockDevice {
     pub fn ebs_card_index(&self) -> ::std::option::Option<i32> {
         self.ebs_card_index
     }
-    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    /// <p>Reserved for future use.</p>
     pub fn multi_availability_zone_configuration(&self) -> ::std::option::Option<&crate::types::MultiAvailabilityZoneVolumeConfiguration> {
         self.multi_availability_zone_configuration.as_ref()
     }
@@ -221,12 +221,12 @@ impl EbsInstanceBlockDeviceBuilder {
     pub fn get_ebs_card_index(&self) -> &::std::option::Option<i32> {
         &self.ebs_card_index
     }
-    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    /// <p>Reserved for future use.</p>
     pub fn multi_availability_zone_configuration(mut self, input: crate::types::MultiAvailabilityZoneVolumeConfiguration) -> Self {
         self.multi_availability_zone_configuration = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    /// <p>Reserved for future use.</p>
     pub fn set_multi_availability_zone_configuration(
         mut self,
         input: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
@@ -234,7 +234,7 @@ impl EbsInstanceBlockDeviceBuilder {
         self.multi_availability_zone_configuration = input;
         self
     }
-    /// <p>The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.</p>
+    /// <p>Reserved for future use.</p>
     pub fn get_multi_availability_zone_configuration(&self) -> &::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration> {
         &self.multi_availability_zone_configuration
     }

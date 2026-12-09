@@ -19,6 +19,8 @@ pub struct CreateProgramInput {
     pub vod_source_name: ::std::option::Option<::std::string::String>,
     /// <p>The list of AudienceMedia defined in program.</p>
     pub audience_media: ::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>>,
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+    pub scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
     /// <p>The tags to assign to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
@@ -59,6 +61,10 @@ impl CreateProgramInput {
     pub fn audience_media(&self) -> &[crate::types::AudienceMedia] {
         self.audience_media.as_deref().unwrap_or_default()
     }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+    pub fn scte35_markers(&self) -> ::std::option::Option<&crate::types::Scte35Markers> {
+        self.scte35_markers.as_ref()
+    }
     /// <p>The tags to assign to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
@@ -83,6 +89,7 @@ pub struct CreateProgramInputBuilder {
     pub(crate) source_location_name: ::std::option::Option<::std::string::String>,
     pub(crate) vod_source_name: ::std::option::Option<::std::string::String>,
     pub(crate) audience_media: ::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>>,
+    pub(crate) scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
 }
 impl CreateProgramInputBuilder {
@@ -214,6 +221,20 @@ impl CreateProgramInputBuilder {
     pub fn get_audience_media(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>> {
         &self.audience_media
     }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+    pub fn scte35_markers(mut self, input: crate::types::Scte35Markers) -> Self {
+        self.scte35_markers = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+    pub fn set_scte35_markers(mut self, input: ::std::option::Option<crate::types::Scte35Markers>) -> Self {
+        self.scte35_markers = input;
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+    pub fn get_scte35_markers(&self) -> &::std::option::Option<crate::types::Scte35Markers> {
+        &self.scte35_markers
+    }
     /// Adds a key-value pair to `tags`.
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
@@ -247,6 +268,7 @@ impl CreateProgramInputBuilder {
             source_location_name: self.source_location_name,
             vod_source_name: self.vod_source_name,
             audience_media: self.audience_media,
+            scte35_markers: self.scte35_markers,
             tags: self.tags,
         })
     }

@@ -47,9 +47,13 @@ pub use crate::types::error::_stack_refactor_not_found_exception::StackRefactorN
 
 pub use crate::types::error::_hook_result_not_found_exception::HookResultNotFoundException;
 
+pub use crate::types::error::_type_policy_not_found_exception::TypePolicyNotFoundException;
+
 pub use crate::types::error::_stack_not_found_exception::StackNotFoundException;
 
 pub use crate::types::error::_resource_scan_in_progress_exception::ResourceScanInProgressException;
+
+pub use crate::types::error::_validation_exception::ValidationException;
 
 pub use crate::types::error::_invalid_state_transition_exception::InvalidStateTransitionException;
 
@@ -114,6 +118,10 @@ mod _token_already_exists_exception;
 mod _type_configuration_not_found_exception;
 
 mod _type_not_found_exception;
+
+mod _type_policy_not_found_exception;
+
+mod _validation_exception;
 
 /// Builders
 pub mod builders;

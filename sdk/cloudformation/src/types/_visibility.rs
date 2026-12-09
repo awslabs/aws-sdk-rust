@@ -12,6 +12,7 @@
 /// ```text
 /// # let visibility = unimplemented!();
 /// match visibility {
+///     Visibility::Org => { /* ... */ },
 ///     Visibility::Private => { /* ... */ },
 ///     Visibility::Public => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -43,6 +44,8 @@
 )]
 pub enum Visibility {
     #[allow(missing_docs)] // documentation missing in model
+    Org,
+    #[allow(missing_docs)] // documentation missing in model
     Private,
     #[allow(missing_docs)] // documentation missing in model
     Public,
@@ -53,6 +56,7 @@ pub enum Visibility {
 impl ::std::convert::From<&str> for Visibility {
     fn from(s: &str) -> Self {
         match s {
+            "ORG" => Visibility::Org,
             "PRIVATE" => Visibility::Private,
             "PUBLIC" => Visibility::Public,
             other => Visibility::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -70,6 +74,7 @@ impl Visibility {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            Visibility::Org => "ORG",
             Visibility::Private => "PRIVATE",
             Visibility::Public => "PUBLIC",
             Visibility::Unknown(value) => value.as_str(),
@@ -77,7 +82,7 @@ impl Visibility {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["PRIVATE", "PUBLIC"]
+        &["ORG", "PRIVATE", "PUBLIC"]
     }
 }
 impl ::std::convert::AsRef<str> for Visibility {
@@ -100,6 +105,7 @@ impl Visibility {
 impl ::std::fmt::Display for Visibility {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            Visibility::Org => write!(f, "ORG"),
             Visibility::Private => write!(f, "PRIVATE"),
             Visibility::Public => write!(f, "PUBLIC"),
             Visibility::Unknown(value) => write!(f, "{value}"),

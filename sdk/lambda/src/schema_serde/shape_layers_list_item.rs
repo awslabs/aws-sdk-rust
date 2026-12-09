@@ -11,6 +11,22 @@ static LAYERSLISTITEM_MEMBER_LAYER_ARN: ::aws_smithy_schema::Schema<'static> = :
     "LayerArn",
     1,
 );
+static LAYERSLISTITEM_MEMBER_DESCRIPTION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.lambda#LayersListItem$Description",
+        "com.amazonaws.lambda",
+        "LayersListItem",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "Description",
+    2,
+);
+static LAYERSLISTITEM_MEMBER_STATE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#LayersListItem$State", "com.amazonaws.lambda", "LayersListItem"),
+    ::aws_smithy_schema::ShapeType::String,
+    "State",
+    3,
+);
 static LAYERSLISTITEM_MEMBER_LATEST_MATCHING_VERSION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda#LayersListItem$LatestMatchingVersion",
@@ -19,7 +35,7 @@ static LAYERSLISTITEM_MEMBER_LATEST_MATCHING_VERSION: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "LatestMatchingVersion",
-    2,
+    4,
 );
 static LAYERSLISTITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.lambda#LayersListItem", "com.amazonaws.lambda", "LayersListItem"),
@@ -27,6 +43,8 @@ static LAYERSLISTITEM_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smith
     &[
         &LAYERSLISTITEM_MEMBER_LAYER_NAME,
         &LAYERSLISTITEM_MEMBER_LAYER_ARN,
+        &LAYERSLISTITEM_MEMBER_DESCRIPTION,
+        &LAYERSLISTITEM_MEMBER_STATE,
         &LAYERSLISTITEM_MEMBER_LATEST_MATCHING_VERSION,
     ],
 );
@@ -49,6 +67,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::LayersList
         }
         if let Some(ref val) = self.layer_arn {
             ser.write_string(&LAYERSLISTITEM_MEMBER_LAYER_ARN, val)?;
+        }
+        if let Some(ref val) = self.description {
+            ser.write_string(&LAYERSLISTITEM_MEMBER_DESCRIPTION, val)?;
+        }
+        if let Some(ref val) = self.state {
+            ser.write_string(&LAYERSLISTITEM_MEMBER_STATE, val.as_str())?;
         }
         if let Some(ref val) = self.latest_matching_version {
             ser.write_struct(&LAYERSLISTITEM_MEMBER_LATEST_MATCHING_VERSION, val)?;
@@ -85,6 +109,20 @@ impl crate::types::builders::LayersListItemBuilder {
                     }
                 }
                 Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.description = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(3) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.state = Some(crate::types::LayerState::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(4) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

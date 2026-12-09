@@ -23,6 +23,12 @@ pub(crate) fn de_ingress_point(
             "ARecord" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_a_record(Some(decoder.string()?))))?
             }
+            "RuleSetId" => {
+                ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_rule_set_id(Some(decoder.string()?))))?
+            }
+            "TrafficPolicyId" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_traffic_policy_id(Some(decoder.string()?)))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

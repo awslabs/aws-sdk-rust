@@ -11,6 +11,9 @@ pub struct UpdateInstanceAttributeInput {
     /// <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN resource.</p>
     /// </note> <note>
     /// <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't change their mute state while on hold.</p>
+    /// </note> <note>
+    /// <p>If you set the attribute type <code>LIVE_SCREEN_MONITORING</code> to <code>true</code>, Amazon Connect records live screen monitoring sessions. The instance must also have a storage configuration for the <code>SCREEN_RECORDINGS</code> resource type.</p>
+    /// <p>For more information about storage configurations, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html">AssociateInstanceStorageConfig</a>.</p>
     /// </note>
     pub attribute_type: ::std::option::Option<crate::types::InstanceAttributeType>,
     /// <p>The value for the attribute. Maximum character limit is 100.</p>
@@ -29,6 +32,9 @@ impl UpdateInstanceAttributeInput {
     /// <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN resource.</p>
     /// </note> <note>
     /// <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't change their mute state while on hold.</p>
+    /// </note> <note>
+    /// <p>If you set the attribute type <code>LIVE_SCREEN_MONITORING</code> to <code>true</code>, Amazon Connect records live screen monitoring sessions. The instance must also have a storage configuration for the <code>SCREEN_RECORDINGS</code> resource type.</p>
+    /// <p>For more information about storage configurations, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html">AssociateInstanceStorageConfig</a>.</p>
     /// </note>
     pub fn attribute_type(&self) -> ::std::option::Option<&crate::types::InstanceAttributeType> {
         self.attribute_type.as_ref()
@@ -80,6 +86,9 @@ impl UpdateInstanceAttributeInputBuilder {
     /// <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN resource.</p>
     /// </note> <note>
     /// <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't change their mute state while on hold.</p>
+    /// </note> <note>
+    /// <p>If you set the attribute type <code>LIVE_SCREEN_MONITORING</code> to <code>true</code>, Amazon Connect records live screen monitoring sessions. The instance must also have a storage configuration for the <code>SCREEN_RECORDINGS</code> resource type.</p>
+    /// <p>For more information about storage configurations, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html">AssociateInstanceStorageConfig</a>.</p>
     /// </note>
     /// This field is required.
     pub fn attribute_type(mut self, input: crate::types::InstanceAttributeType) -> Self {
@@ -92,6 +101,9 @@ impl UpdateInstanceAttributeInputBuilder {
     /// <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN resource.</p>
     /// </note> <note>
     /// <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't change their mute state while on hold.</p>
+    /// </note> <note>
+    /// <p>If you set the attribute type <code>LIVE_SCREEN_MONITORING</code> to <code>true</code>, Amazon Connect records live screen monitoring sessions. The instance must also have a storage configuration for the <code>SCREEN_RECORDINGS</code> resource type.</p>
+    /// <p>For more information about storage configurations, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html">AssociateInstanceStorageConfig</a>.</p>
     /// </note>
     pub fn set_attribute_type(mut self, input: ::std::option::Option<crate::types::InstanceAttributeType>) -> Self {
         self.attribute_type = input;
@@ -103,6 +115,9 @@ impl UpdateInstanceAttributeInputBuilder {
     /// <p>If you set the attribute type as <code>MESSAGE_STREAMING</code>, you need to update the Lex bot alias resource based policy to include the <code>lex:RecognizeMessageAsync</code> action for the connect instance ARN resource.</p>
     /// </note> <note>
     /// <p>If you set the attribute type <code>AUTO_MUTE_AGENT_ON_HOLD</code> to <code>true</code>, the system automatically mutes agents while they're on hold and unmutes them when they resume the contact. Agents can't change their mute state while on hold.</p>
+    /// </note> <note>
+    /// <p>If you set the attribute type <code>LIVE_SCREEN_MONITORING</code> to <code>true</code>, Amazon Connect records live screen monitoring sessions. The instance must also have a storage configuration for the <code>SCREEN_RECORDINGS</code> resource type.</p>
+    /// <p>For more information about storage configurations, see <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateInstanceStorageConfig.html">AssociateInstanceStorageConfig</a>.</p>
     /// </note>
     pub fn get_attribute_type(&self) -> &::std::option::Option<crate::types::InstanceAttributeType> {
         &self.attribute_type

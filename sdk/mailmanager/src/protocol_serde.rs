@@ -277,6 +277,8 @@ pub(crate) mod shape_address_lists;
 
 pub(crate) mod shape_archive_filters;
 
+pub(crate) mod shape_archive_message_thread;
+
 pub(crate) mod shape_archive_retention;
 
 pub(crate) mod shape_archives_list;
@@ -345,6 +347,8 @@ pub(crate) mod shape_archive_filter_condition;
 
 pub(crate) mod shape_archive_filter_conditions;
 
+pub(crate) mod shape_archive_thread_message_list;
+
 pub(crate) mod shape_export_summary;
 
 pub(crate) mod shape_import_job;
@@ -391,6 +395,8 @@ pub(crate) mod shape_archive_boolean_expression;
 
 pub(crate) mod shape_archive_string_expression;
 
+pub(crate) mod shape_archive_thread_message;
+
 pub(crate) mod shape_bounce_action;
 
 pub(crate) mod shape_deliver_to_mailbox_action;
@@ -400,6 +406,10 @@ pub(crate) mod shape_deliver_to_q_business_action;
 pub(crate) mod shape_drop_action;
 
 pub(crate) mod shape_email_received_headers_list;
+
+pub(crate) mod shape_email_references_list;
+
+pub(crate) mod shape_email_reply_to_list;
 
 pub(crate) mod shape_ingress_boolean_expression;
 
@@ -418,6 +428,8 @@ pub(crate) mod shape_policy_conditions;
 pub(crate) mod shape_relay_action;
 
 pub(crate) mod shape_replace_recipient_action;
+
+pub(crate) mod shape_reply_action;
 
 pub(crate) mod shape_rule_actions;
 
@@ -457,6 +469,8 @@ pub(crate) mod shape_ingress_string_to_evaluate;
 
 pub(crate) mod shape_ingress_tls_protocol_to_evaluate;
 
+pub(crate) mod shape_reply_engine;
+
 pub(crate) mod shape_rule_boolean_to_evaluate;
 
 pub(crate) mod shape_rule_ip_to_evaluate;
@@ -467,11 +481,17 @@ pub(crate) mod shape_rule_string_to_evaluate;
 
 pub(crate) mod shape_rule_verdict_to_evaluate;
 
+pub(crate) mod shape_agent_core_harness_reply_engine;
+
+pub(crate) mod shape_agent_core_runtime_reply_engine;
+
 pub(crate) mod shape_analysis;
 
 pub(crate) mod shape_ingress_analysis;
 
 pub(crate) mod shape_ingress_is_in_address_list;
+
+pub(crate) mod shape_lambda_reply_engine;
 
 pub(crate) mod shape_rule_is_in_address_list;
 

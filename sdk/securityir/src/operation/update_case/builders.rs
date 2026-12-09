@@ -400,17 +400,17 @@ impl UpdateCaseFluentBuilder {
     ///
     /// To override the contents of this collection use [`set_case_metadata`](Self::set_case_metadata).
     ///
-    /// <p>Update the case request with case metadata</p>
+    /// <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
     pub fn case_metadata(mut self, input: crate::types::CaseMetadataEntry) -> Self {
         self.inner = self.inner.case_metadata(input);
         self
     }
-    /// <p>Update the case request with case metadata</p>
+    /// <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
     pub fn set_case_metadata(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CaseMetadataEntry>>) -> Self {
         self.inner = self.inner.set_case_metadata(input);
         self
     }
-    /// <p>Update the case request with case metadata</p>
+    /// <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
     pub fn get_case_metadata(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CaseMetadataEntry>> {
         self.inner.get_case_metadata()
     }

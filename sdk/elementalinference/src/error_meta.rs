@@ -375,6 +375,7 @@ impl From<crate::operation::delete_feed_policy::DeleteFeedPolicyError> for Error
     fn from(err: crate::operation::delete_feed_policy::DeleteFeedPolicyError) -> Self {
         match err {
             crate::operation::delete_feed_policy::DeleteFeedPolicyError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_feed_policy::DeleteFeedPolicyError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::delete_feed_policy::DeleteFeedPolicyError::InternalServerErrorException(inner) => {
                 Error::InternalServerErrorException(inner)
             }

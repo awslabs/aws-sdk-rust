@@ -151,6 +151,12 @@ pub use crate::types::_alias_routing_configuration::AliasRoutingConfiguration;
 
 pub use crate::types::_architecture::Architecture;
 
+pub use crate::types::_layer_state::LayerState;
+
+pub use crate::types::_layer_state_reason_code::LayerStateReasonCode;
+
+pub use crate::types::_layer_last_update_status_reason_code::LayerLastUpdateStatusReasonCode;
+
 pub use crate::types::_layer_version_content_output::LayerVersionContentOutput;
 
 pub use crate::types::_layer_version_content_input::LayerVersionContentInput;
@@ -234,6 +240,8 @@ pub use crate::types::_execution::Execution;
 pub use crate::types::_function_url_config::FunctionUrlConfig;
 
 pub use crate::types::_alias_configuration::AliasConfiguration;
+
+pub use crate::types::_layer_state_filter::LayerStateFilter;
 
 pub use crate::types::_layers_list_item::LayersListItem;
 
@@ -588,6 +596,14 @@ mod _last_update_status;
 mod _last_update_status_reason_code;
 
 mod _layer;
+
+mod _layer_last_update_status_reason_code;
+
+mod _layer_state;
+
+mod _layer_state_filter;
+
+mod _layer_state_reason_code;
 
 mod _layer_version_content_input;
 

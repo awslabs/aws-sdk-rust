@@ -11,7 +11,7 @@ pub struct CreateMembershipInput {
     pub membership_name: ::std::option::Option<::std::string::String>,
     /// <p>Required element used in combination with CreateMembership to add customer incident response team members and trusted partners to the membership.</p>
     pub incident_response_team: ::std::option::Option<::std::vec::Vec<crate::types::IncidentResponder>>,
-    /// <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+    /// <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
     pub opt_in_features: ::std::option::Option<::std::vec::Vec<crate::types::OptInFeature>>,
     /// <p>Optional element for customer configured tags.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
@@ -42,7 +42,7 @@ impl CreateMembershipInput {
     pub fn incident_response_team(&self) -> &[crate::types::IncidentResponder] {
         self.incident_response_team.as_deref().unwrap_or_default()
     }
-    /// <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+    /// <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.opt_in_features.is_none()`.
     pub fn opt_in_features(&self) -> &[crate::types::OptInFeature] {
@@ -154,19 +154,19 @@ impl CreateMembershipInputBuilder {
     ///
     /// To override the contents of this collection use [`set_opt_in_features`](Self::set_opt_in_features).
     ///
-    /// <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+    /// <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
     pub fn opt_in_features(mut self, input: crate::types::OptInFeature) -> Self {
         let mut v = self.opt_in_features.unwrap_or_default();
         v.push(input);
         self.opt_in_features = ::std::option::Option::Some(v);
         self
     }
-    /// <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+    /// <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
     pub fn set_opt_in_features(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::OptInFeature>>) -> Self {
         self.opt_in_features = input;
         self
     }
-    /// <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+    /// <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
     pub fn get_opt_in_features(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::OptInFeature>> {
         &self.opt_in_features
     }

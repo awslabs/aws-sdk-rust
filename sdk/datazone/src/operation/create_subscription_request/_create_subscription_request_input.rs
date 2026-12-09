@@ -19,6 +19,8 @@ pub struct CreateSubscriptionRequestInput {
     pub asset_permissions: ::std::option::Option<::std::vec::Vec<crate::types::AssetPermission>>,
     /// <p>The asset scopes of the subscription request.</p>
     pub asset_scopes: ::std::option::Option<::std::vec::Vec<crate::types::AcceptedAssetScope>>,
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+    pub default_subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
 }
 impl CreateSubscriptionRequestInput {
     /// <p>The ID of the Amazon DataZone domain in which the subscription request is created.</p>
@@ -63,6 +65,10 @@ impl CreateSubscriptionRequestInput {
     pub fn asset_scopes(&self) -> &[crate::types::AcceptedAssetScope] {
         self.asset_scopes.as_deref().unwrap_or_default()
     }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+    pub fn default_subscribed_location(&self) -> ::std::option::Option<&crate::types::SubscribedLocation> {
+        self.default_subscribed_location.as_ref()
+    }
 }
 impl ::std::fmt::Debug for CreateSubscriptionRequestInput {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -75,6 +81,7 @@ impl ::std::fmt::Debug for CreateSubscriptionRequestInput {
         formatter.field("metadata_forms", &"*** Sensitive Data Redacted ***");
         formatter.field("asset_permissions", &self.asset_permissions);
         formatter.field("asset_scopes", &self.asset_scopes);
+        formatter.field("default_subscribed_location", &self.default_subscribed_location);
         formatter.finish()
     }
 }
@@ -97,6 +104,7 @@ pub struct CreateSubscriptionRequestInputBuilder {
     pub(crate) metadata_forms: ::std::option::Option<::std::vec::Vec<crate::types::FormInput>>,
     pub(crate) asset_permissions: ::std::option::Option<::std::vec::Vec<crate::types::AssetPermission>>,
     pub(crate) asset_scopes: ::std::option::Option<::std::vec::Vec<crate::types::AcceptedAssetScope>>,
+    pub(crate) default_subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
 }
 impl CreateSubscriptionRequestInputBuilder {
     /// <p>The ID of the Amazon DataZone domain in which the subscription request is created.</p>
@@ -243,6 +251,20 @@ impl CreateSubscriptionRequestInputBuilder {
     pub fn get_asset_scopes(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AcceptedAssetScope>> {
         &self.asset_scopes
     }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+    pub fn default_subscribed_location(mut self, input: crate::types::SubscribedLocation) -> Self {
+        self.default_subscribed_location = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+    pub fn set_default_subscribed_location(mut self, input: ::std::option::Option<crate::types::SubscribedLocation>) -> Self {
+        self.default_subscribed_location = input;
+        self
+    }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+    pub fn get_default_subscribed_location(&self) -> &::std::option::Option<crate::types::SubscribedLocation> {
+        &self.default_subscribed_location
+    }
     /// Consumes the builder and constructs a [`CreateSubscriptionRequestInput`](crate::operation::create_subscription_request::CreateSubscriptionRequestInput).
     pub fn build(
         self,
@@ -259,6 +281,7 @@ impl CreateSubscriptionRequestInputBuilder {
             metadata_forms: self.metadata_forms,
             asset_permissions: self.asset_permissions,
             asset_scopes: self.asset_scopes,
+            default_subscribed_location: self.default_subscribed_location,
         })
     }
 }
@@ -273,6 +296,7 @@ impl ::std::fmt::Debug for CreateSubscriptionRequestInputBuilder {
         formatter.field("metadata_forms", &"*** Sensitive Data Redacted ***");
         formatter.field("asset_permissions", &self.asset_permissions);
         formatter.field("asset_scopes", &self.asset_scopes);
+        formatter.field("default_subscribed_location", &self.default_subscribed_location);
         formatter.finish()
     }
 }

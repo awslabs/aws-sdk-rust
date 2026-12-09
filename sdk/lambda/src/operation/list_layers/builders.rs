@@ -177,4 +177,23 @@ impl ListLayersFluentBuilder {
     pub fn get_max_items(&self) -> &::std::option::Option<i32> {
         self.inner.get_max_items()
     }
+    ///
+    /// Appends an item to `States`.
+    ///
+    /// To override the contents of this collection use [`set_states`](Self::set_states).
+    ///
+    /// <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+    pub fn states(mut self, input: crate::types::LayerStateFilter) -> Self {
+        self.inner = self.inner.states(input);
+        self
+    }
+    /// <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+    pub fn set_states(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::LayerStateFilter>>) -> Self {
+        self.inner = self.inner.set_states(input);
+        self
+    }
+    /// <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+    pub fn get_states(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::LayerStateFilter>> {
+        self.inner.get_states()
+    }
 }

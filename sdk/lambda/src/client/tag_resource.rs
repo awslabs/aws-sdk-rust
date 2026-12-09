@@ -3,7 +3,7 @@ impl super::Client {
     /// Constructs a fluent builder for the [`TagResource`](crate::operation::tag_resource::builders::TagResourceFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`resource(impl Into<String>)`](crate::operation::tag_resource::builders::TagResourceFluentBuilder::resource) / [`set_resource(Option<String>)`](crate::operation::tag_resource::builders::TagResourceFluentBuilder::set_resource):<br>required: **true**<br><p>The resource's Amazon Resource Name (ARN).</p><br>
+    ///   - [`resource(impl Into<String>)`](crate::operation::tag_resource::builders::TagResourceFluentBuilder::resource) / [`set_resource(Option<String>)`](crate::operation::tag_resource::builders::TagResourceFluentBuilder::set_resource):<br>required: **true**<br><p>The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases.</p><br>
     ///   - [`tags(impl Into<String>, impl Into<String>)`](crate::operation::tag_resource::builders::TagResourceFluentBuilder::tags) / [`set_tags(Option<HashMap::<String, String>>)`](crate::operation::tag_resource::builders::TagResourceFluentBuilder::set_tags):<br>required: **true**<br><p>A list of tags to apply to the resource.</p><br>
     /// - On success, responds with [`TagResourceOutput`](crate::operation::tag_resource::TagResourceOutput)
     /// - On failure, responds with [`SdkError<TagResourceError>`](crate::operation::tag_resource::TagResourceError)

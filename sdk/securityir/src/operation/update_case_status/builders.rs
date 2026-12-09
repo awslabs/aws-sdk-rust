@@ -28,6 +28,10 @@ impl crate::operation::update_case_status::builders::UpdateCaseStatusInputBuilde
 /// <li>
 /// <p>Submitted → Detection and Analysis</p></li>
 /// <li>
+/// <p>Submitted → Post-incident Activities</p></li>
+/// <li>
+/// <p>Submitted → Containment, Eradication, and Recovery</p></li>
+/// <li>
 /// <p>Detection and Analysis → Containment, Eradication, and Recovery</p></li>
 /// <li>
 /// <p>Detection and Analysis → Post-incident Activities</p></li>

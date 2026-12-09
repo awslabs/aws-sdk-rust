@@ -316,6 +316,11 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for ListSubscript
                 captured.insert("approverProjectId", value);
             }
         }
+        if requested.should_capture("requesterId") {
+            if let ::std::option::Option::Some(value) = input.requester_id.as_deref() {
+                captured.insert("requesterId", value);
+            }
+        }
         if requested.should_capture("nextToken") {
             if let ::std::option::Option::Some(value) = input.next_token.as_deref() {
                 captured.insert("nextToken", value);

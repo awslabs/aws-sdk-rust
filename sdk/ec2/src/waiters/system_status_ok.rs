@@ -207,6 +207,12 @@ impl SystemStatusOkFluentBuilder {
     /// <p><code>attached-ebs-status.status</code> - The status of the attached EBS volume for the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
     /// <li>
     /// <p><code>application-status.status</code> - The application status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.status</code> - The performance status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.impaired-since</code> - The date and time when the performance status became impaired (for example, <code>2014-09-15T17:15:20.000Z</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.remediation</code> - The recommended action to remediate the impaired instance, if one is available (for example, <code>reboot</code>).</p></li>
     /// </ul>
     pub fn filters(mut self, input: crate::types::Filter) -> Self {
         self.inner = self.inner.filters(input);
@@ -250,6 +256,12 @@ impl SystemStatusOkFluentBuilder {
     /// <p><code>attached-ebs-status.status</code> - The status of the attached EBS volume for the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
     /// <li>
     /// <p><code>application-status.status</code> - The application status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.status</code> - The performance status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.impaired-since</code> - The date and time when the performance status became impaired (for example, <code>2014-09-15T17:15:20.000Z</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.remediation</code> - The recommended action to remediate the impaired instance, if one is available (for example, <code>reboot</code>).</p></li>
     /// </ul>
     pub fn set_filters(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::Filter>>) -> Self {
         self.inner = self.inner.set_filters(input);
@@ -293,6 +305,12 @@ impl SystemStatusOkFluentBuilder {
     /// <p><code>attached-ebs-status.status</code> - The status of the attached EBS volume for the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
     /// <li>
     /// <p><code>application-status.status</code> - The application status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.status</code> - The performance status of the instance (<code>ok</code> | <code>impaired</code> | <code>initializing</code> | <code>insufficient-data</code> | <code>not-applicable</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.impaired-since</code> - The date and time when the performance status became impaired (for example, <code>2014-09-15T17:15:20.000Z</code>).</p></li>
+    /// <li>
+    /// <p><code>performance-status.remediation</code> - The recommended action to remediate the impaired instance, if one is available (for example, <code>reboot</code>).</p></li>
     /// </ul>
     pub fn get_filters(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::Filter>> {
         self.inner.get_filters()

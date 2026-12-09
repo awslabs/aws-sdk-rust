@@ -55,6 +55,9 @@ pub mod delete_stack_instances;
 /// Types for the `DeleteStackSet` operation.
 pub mod delete_stack_set;
 
+/// Types for the `DeleteTypePolicy` operation.
+pub mod delete_type_policy;
+
 /// Types for the `DeregisterType` operation.
 pub mod deregister_type;
 
@@ -151,6 +154,9 @@ pub mod get_template;
 /// Types for the `GetTemplateSummary` operation.
 pub mod get_template_summary;
 
+/// Types for the `GetTypePolicy` operation.
+pub mod get_type_policy;
+
 /// Types for the `ImportStacksToStackSet` operation.
 pub mod import_stacks_to_stack_set;
 
@@ -219,6 +225,9 @@ pub mod list_types;
 
 /// Types for the `PublishType` operation.
 pub mod publish_type;
+
+/// Types for the `PutTypePolicy` operation.
+pub mod put_type_policy;
 
 /// Types for the `RecordHandlerProgress` operation.
 pub mod record_handler_progress;

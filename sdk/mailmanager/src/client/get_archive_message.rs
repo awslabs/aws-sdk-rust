@@ -8,6 +8,7 @@ impl super::Client {
     ///   - [`message_download_link(Option<String>)`](crate::operation::get_archive_message::GetArchiveMessageOutput::message_download_link): <p>A pre-signed URL to temporarily download the full message content.</p>
     ///   - [`metadata(Option<Metadata>)`](crate::operation::get_archive_message::GetArchiveMessageOutput::metadata): <p>The metadata about the email.</p>
     ///   - [`envelope(Option<Envelope>)`](crate::operation::get_archive_message::GetArchiveMessageOutput::envelope): <p>The SMTP envelope information of the email.</p>
+    ///   - [`thread(Option<ArchiveMessageThread>)`](crate::operation::get_archive_message::GetArchiveMessageOutput::thread): <p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>
     /// - On failure, responds with [`SdkError<GetArchiveMessageError>`](crate::operation::get_archive_message::GetArchiveMessageError)
     pub fn get_archive_message(&self) -> crate::operation::get_archive_message::builders::GetArchiveMessageFluentBuilder {
         crate::operation::get_archive_message::builders::GetArchiveMessageFluentBuilder::new(self.handle.clone())

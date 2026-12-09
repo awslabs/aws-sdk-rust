@@ -8,6 +8,7 @@ pub struct UpdateResolverTypeOutput {
     /// <p>Response element for UpdateResolver identifying the current status of the case.</p>
     pub case_status: ::std::option::Option<crate::types::CaseStatus>,
     /// <p>Response element for UpdateResolver identifying the current resolver of the case.</p>
+    /// <p>This value will be <code>AWS</code> after a successful transition from Self-managed to AWS-supported.</p>
     pub resolver_type: ::std::option::Option<crate::types::ResolverType>,
     _request_id: Option<String>,
 }
@@ -22,6 +23,7 @@ impl UpdateResolverTypeOutput {
         self.case_status.as_ref()
     }
     /// <p>Response element for UpdateResolver identifying the current resolver of the case.</p>
+    /// <p>This value will be <code>AWS</code> after a successful transition from Self-managed to AWS-supported.</p>
     pub fn resolver_type(&self) -> ::std::option::Option<&crate::types::ResolverType> {
         self.resolver_type.as_ref()
     }
@@ -78,16 +80,19 @@ impl UpdateResolverTypeOutputBuilder {
         &self.case_status
     }
     /// <p>Response element for UpdateResolver identifying the current resolver of the case.</p>
+    /// <p>This value will be <code>AWS</code> after a successful transition from Self-managed to AWS-supported.</p>
     pub fn resolver_type(mut self, input: crate::types::ResolverType) -> Self {
         self.resolver_type = ::std::option::Option::Some(input);
         self
     }
     /// <p>Response element for UpdateResolver identifying the current resolver of the case.</p>
+    /// <p>This value will be <code>AWS</code> after a successful transition from Self-managed to AWS-supported.</p>
     pub fn set_resolver_type(mut self, input: ::std::option::Option<crate::types::ResolverType>) -> Self {
         self.resolver_type = input;
         self
     }
     /// <p>Response element for UpdateResolver identifying the current resolver of the case.</p>
+    /// <p>This value will be <code>AWS</code> after a successful transition from Self-managed to AWS-supported.</p>
     pub fn get_resolver_type(&self) -> &::std::option::Option<crate::types::ResolverType> {
         &self.resolver_type
     }

@@ -120,6 +120,26 @@ static DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_ASSETS: ::aws_smithy_schema::Schema<
     10,
 )
 .with_list_member(&DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_ASSETS_MEMBER);
+static DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_PRINCIPAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.datazone.synthetic#DeleteSubscriptionGrantOutput$subscribedPrincipal",
+        "com.amazonaws.datazone.synthetic",
+        "DeleteSubscriptionGrantOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "subscribedPrincipal",
+    11,
+);
+static DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.datazone.synthetic#DeleteSubscriptionGrantOutput$subscribedLocation",
+        "com.amazonaws.datazone.synthetic",
+        "DeleteSubscriptionGrantOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "subscribedLocation",
+    12,
+);
 static DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIPTION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#DeleteSubscriptionGrantOutput$subscriptionId",
@@ -128,7 +148,7 @@ static DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIPTION_ID: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "subscriptionId",
-    11,
+    13,
 );
 static DELETESUBSCRIPTIONGRANTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -149,6 +169,8 @@ static DELETESUBSCRIPTIONGRANTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static
         &DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_GRANTED_ENTITY,
         &DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_STATUS,
         &DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_ASSETS,
+        &DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_PRINCIPAL,
+        &DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_LOCATION,
         &DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIPTION_ID,
     ],
 )
@@ -214,6 +236,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::delete
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.subscribed_principal {
+            ser.write_struct(&DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_PRINCIPAL, val)?;
+        }
+        if let Some(ref val) = self.subscribed_location {
+            ser.write_struct(&DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_LOCATION, val)?;
         }
         if let Some(ref val) = self.subscription_id {
             ser.write_string(&DELETESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIPTION_ID, val)?;
@@ -292,6 +320,20 @@ impl crate::operation::delete_subscription_grant::builders::DeleteSubscriptionGr
                     }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subscribed_principal = Some(crate::types::SubscribedPrincipal::deserialize(deser)?);
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subscribed_location = Some(crate::types::SubscribedLocation::deserialize(deser)?);
+                    }
+                }
+                Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

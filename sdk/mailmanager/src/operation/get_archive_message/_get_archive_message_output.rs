@@ -10,6 +10,8 @@ pub struct GetArchiveMessageOutput {
     pub metadata: ::std::option::Option<crate::types::Metadata>,
     /// <p>The SMTP envelope information of the email.</p>
     pub envelope: ::std::option::Option<crate::types::Envelope>,
+    /// <p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>
+    pub thread: ::std::option::Option<crate::types::ArchiveMessageThread>,
     _request_id: Option<String>,
 }
 impl GetArchiveMessageOutput {
@@ -24,6 +26,10 @@ impl GetArchiveMessageOutput {
     /// <p>The SMTP envelope information of the email.</p>
     pub fn envelope(&self) -> ::std::option::Option<&crate::types::Envelope> {
         self.envelope.as_ref()
+    }
+    /// <p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>
+    pub fn thread(&self) -> ::std::option::Option<&crate::types::ArchiveMessageThread> {
+        self.thread.as_ref()
     }
 }
 impl ::aws_types::request_id::RequestId for GetArchiveMessageOutput {
@@ -45,6 +51,7 @@ pub struct GetArchiveMessageOutputBuilder {
     pub(crate) message_download_link: ::std::option::Option<::std::string::String>,
     pub(crate) metadata: ::std::option::Option<crate::types::Metadata>,
     pub(crate) envelope: ::std::option::Option<crate::types::Envelope>,
+    pub(crate) thread: ::std::option::Option<crate::types::ArchiveMessageThread>,
     _request_id: Option<String>,
 }
 impl GetArchiveMessageOutputBuilder {
@@ -90,6 +97,20 @@ impl GetArchiveMessageOutputBuilder {
     pub fn get_envelope(&self) -> &::std::option::Option<crate::types::Envelope> {
         &self.envelope
     }
+    /// <p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>
+    pub fn thread(mut self, input: crate::types::ArchiveMessageThread) -> Self {
+        self.thread = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>
+    pub fn set_thread(mut self, input: ::std::option::Option<crate::types::ArchiveMessageThread>) -> Self {
+        self.thread = input;
+        self
+    }
+    /// <p>The conversation of the message in this archive. This member is absent when the message has no conversation.</p>
+    pub fn get_thread(&self) -> &::std::option::Option<crate::types::ArchiveMessageThread> {
+        &self.thread
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -105,6 +126,7 @@ impl GetArchiveMessageOutputBuilder {
             message_download_link: self.message_download_link,
             metadata: self.metadata,
             envelope: self.envelope,
+            thread: self.thread,
             _request_id: self._request_id,
         }
     }

@@ -14,6 +14,8 @@ pub struct StartPipelineExecutionInput {
     pub execution_mount_overrides: ::std::option::Option<crate::types::MountOverrides>,
     /// <p>Scheduling priority for the execution. Lower values indicate higher priority. Defaults to 2 when not specified.</p>
     pub execution_priority: ::std::option::Option<i32>,
+    /// <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+    pub execution_artifacts_persistence_configuration_overrides: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
     pub client_token: ::std::option::Option<::std::string::String>,
 }
@@ -38,6 +40,10 @@ impl StartPipelineExecutionInput {
     pub fn execution_priority(&self) -> ::std::option::Option<i32> {
         self.execution_priority
     }
+    /// <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+    pub fn execution_artifacts_persistence_configuration_overrides(&self) -> ::std::option::Option<&crate::types::ArtifactsPersistenceConfiguration> {
+        self.execution_artifacts_persistence_configuration_overrides.as_ref()
+    }
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
     pub fn client_token(&self) -> ::std::option::Option<&str> {
         self.client_token.as_deref()
@@ -51,6 +57,10 @@ impl ::std::fmt::Debug for StartPipelineExecutionInput {
         formatter.field("execution_environment_variable_overrides", &"*** Sensitive Data Redacted ***");
         formatter.field("execution_mount_overrides", &self.execution_mount_overrides);
         formatter.field("execution_priority", &self.execution_priority);
+        formatter.field(
+            "execution_artifacts_persistence_configuration_overrides",
+            &self.execution_artifacts_persistence_configuration_overrides,
+        );
         formatter.field("client_token", &self.client_token);
         formatter.finish()
     }
@@ -71,6 +81,7 @@ pub struct StartPipelineExecutionInputBuilder {
     pub(crate) execution_environment_variable_overrides: ::std::option::Option<crate::types::ExecutionEnvironmentVariables>,
     pub(crate) execution_mount_overrides: ::std::option::Option<crate::types::MountOverrides>,
     pub(crate) execution_priority: ::std::option::Option<i32>,
+    pub(crate) execution_artifacts_persistence_configuration_overrides: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
 }
 impl StartPipelineExecutionInputBuilder {
@@ -146,6 +157,25 @@ impl StartPipelineExecutionInputBuilder {
     pub fn get_execution_priority(&self) -> &::std::option::Option<i32> {
         &self.execution_priority
     }
+    /// <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+    pub fn execution_artifacts_persistence_configuration_overrides(mut self, input: crate::types::ArtifactsPersistenceConfiguration) -> Self {
+        self.execution_artifacts_persistence_configuration_overrides = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+    pub fn set_execution_artifacts_persistence_configuration_overrides(
+        mut self,
+        input: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
+    ) -> Self {
+        self.execution_artifacts_persistence_configuration_overrides = input;
+        self
+    }
+    /// <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+    pub fn get_execution_artifacts_persistence_configuration_overrides(
+        &self,
+    ) -> &::std::option::Option<crate::types::ArtifactsPersistenceConfiguration> {
+        &self.execution_artifacts_persistence_configuration_overrides
+    }
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.client_token = ::std::option::Option::Some(input.into());
@@ -173,6 +203,7 @@ impl StartPipelineExecutionInputBuilder {
             execution_environment_variable_overrides: self.execution_environment_variable_overrides,
             execution_mount_overrides: self.execution_mount_overrides,
             execution_priority: self.execution_priority,
+            execution_artifacts_persistence_configuration_overrides: self.execution_artifacts_persistence_configuration_overrides,
             client_token: self.client_token,
         })
     }
@@ -185,6 +216,10 @@ impl ::std::fmt::Debug for StartPipelineExecutionInputBuilder {
         formatter.field("execution_environment_variable_overrides", &"*** Sensitive Data Redacted ***");
         formatter.field("execution_mount_overrides", &self.execution_mount_overrides);
         formatter.field("execution_priority", &self.execution_priority);
+        formatter.field(
+            "execution_artifacts_persistence_configuration_overrides",
+            &self.execution_artifacts_persistence_configuration_overrides,
+        );
         formatter.field("client_token", &self.client_token);
         formatter.finish()
     }

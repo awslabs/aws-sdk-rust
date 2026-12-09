@@ -17,6 +17,7 @@ impl super::Client {
     ///   - [`subscribed_listing(Option<SubscribedListing>)`](crate::operation::cancel_subscription::CancelSubscriptionOutput::subscribed_listing): <p>The asset to which a subscription is being cancelled.</p>
     ///   - [`subscription_request_id(Option<String>)`](crate::operation::cancel_subscription::CancelSubscriptionOutput::subscription_request_id): <p>The unique ID of the subscripton request for the subscription that is being cancelled.</p>
     ///   - [`retain_permissions(Option<bool>)`](crate::operation::cancel_subscription::CancelSubscriptionOutput::retain_permissions): <p>Specifies whether the permissions to the asset are retained after the subscription is cancelled.</p>
+    ///   - [`default_subscribed_location(Option<SubscribedLocation>)`](crate::operation::cancel_subscription::CancelSubscriptionOutput::default_subscribed_location): <p>The default location in which grants for this subscription are fulfilled.</p>
     /// - On failure, responds with [`SdkError<CancelSubscriptionError>`](crate::operation::cancel_subscription::CancelSubscriptionError)
     pub fn cancel_subscription(&self) -> crate::operation::cancel_subscription::builders::CancelSubscriptionFluentBuilder {
         crate::operation::cancel_subscription::builders::CancelSubscriptionFluentBuilder::new(self.handle.clone())

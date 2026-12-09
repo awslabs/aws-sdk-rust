@@ -118,6 +118,18 @@ pub(crate) mod error_registry {
                             ).with_serializable::<crate::types::error::AccessDeniedException>(),
                 )
 .insert(
+                    crate::types::error::ConflictException::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new_error(
+                                crate::types::error::ConflictException::SCHEMA,
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ConflictException::deserialize(d)?))
+                        },
+                                |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::std::boxed::Box<dyn ::std::error::Error + ::std::marker::Send + ::std::marker::Sync>, ::aws_smithy_schema::serde::SerdeError> {
+                                    ::std::result::Result::Ok(::std::boxed::Box::new(crate::types::error::ConflictException::deserialize(d)?))
+                                },
+                            ).with_serializable::<crate::types::error::ConflictException>(),
+                )
+.insert(
                     crate::types::error::InternalServerErrorException::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new_error(
                                 crate::types::error::InternalServerErrorException::SCHEMA,
@@ -343,6 +355,25 @@ impl ::aws_smithy_runtime_api::client::ser_de::DeserializeResponse for DeleteFee
                         ))
                     })?
                 }),
+                "ConflictException" => crate::operation::delete_feed_policy::DeleteFeedPolicyError::ConflictException({
+                    let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let mut tmp = <crate::types::error::builders::ConflictExceptionBuilder>::default();
+                    tmp.deserialize_members(&mut *deser).map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?;
+                    let tmp = tmp.meta(generic);
+                    crate::serde_util::conflict_exception_correct_errors(tmp).build().map_err(|e| {
+                        ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
+                            e,
+                        ))
+                    })?
+                }),
                 "InternalServerErrorException" => crate::operation::delete_feed_policy::DeleteFeedPolicyError::InternalServerErrorException({
                     let mut deser = protocol.deserialize_error_response(response, _cfg).map_err(|e| {
                         ::aws_smithy_runtime_api::client::orchestrator::OrchestratorError::other(::aws_smithy_runtime_api::box_error::BoxError::from(
@@ -552,6 +583,8 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for DeleteFeedPol
 pub enum DeleteFeedPolicyError {
     /// <p>You do not have sufficient access to perform this action.</p>
     AccessDeniedException(crate::types::error::AccessDeniedException),
+    /// <p>The request could not be completed due to a conflict.</p>
+    ConflictException(crate::types::error::ConflictException),
     /// <p>An internal server error occurred. This is a temporary condition and the request can be retried. If the problem persists, contact AWS Support.</p>
     InternalServerErrorException(crate::types::error::InternalServerErrorException),
     /// <p>The resource specified in the action doesn't exist.</p>
@@ -594,6 +627,7 @@ impl DeleteFeedPolicyError {
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::AccessDeniedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::ConflictException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InternalServerErrorException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::ResourceNotFoundException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::TooManyRequestException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
@@ -604,6 +638,10 @@ impl DeleteFeedPolicyError {
     /// Returns `true` if the error kind is `DeleteFeedPolicyError::AccessDeniedException`.
     pub fn is_access_denied_exception(&self) -> bool {
         matches!(self, Self::AccessDeniedException(_))
+    }
+    /// Returns `true` if the error kind is `DeleteFeedPolicyError::ConflictException`.
+    pub fn is_conflict_exception(&self) -> bool {
+        matches!(self, Self::ConflictException(_))
     }
     /// Returns `true` if the error kind is `DeleteFeedPolicyError::InternalServerErrorException`.
     pub fn is_internal_server_error_exception(&self) -> bool {
@@ -626,6 +664,7 @@ impl ::std::error::Error for DeleteFeedPolicyError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
             Self::AccessDeniedException(_inner) => ::std::option::Option::Some(_inner),
+            Self::ConflictException(_inner) => ::std::option::Option::Some(_inner),
             Self::InternalServerErrorException(_inner) => ::std::option::Option::Some(_inner),
             Self::ResourceNotFoundException(_inner) => ::std::option::Option::Some(_inner),
             Self::TooManyRequestException(_inner) => ::std::option::Option::Some(_inner),
@@ -638,6 +677,7 @@ impl ::std::fmt::Display for DeleteFeedPolicyError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
             Self::AccessDeniedException(_inner) => _inner.fmt(f),
+            Self::ConflictException(_inner) => _inner.fmt(f),
             Self::InternalServerErrorException(_inner) => _inner.fmt(f),
             Self::ResourceNotFoundException(_inner) => _inner.fmt(f),
             Self::TooManyRequestException(_inner) => _inner.fmt(f),
@@ -658,6 +698,7 @@ impl ::aws_smithy_types::retry::ProvideErrorKind for DeleteFeedPolicyError {
     }
     fn retryable_error_kind(&self) -> ::std::option::Option<::aws_smithy_types::retry::ErrorKind> {
         match self {
+            Self::ConflictException(inner) => ::std::option::Option::Some(inner.retryable_error_kind()),
             Self::InternalServerErrorException(inner) => ::std::option::Option::Some(inner.retryable_error_kind()),
             Self::TooManyRequestException(inner) => ::std::option::Option::Some(inner.retryable_error_kind()),
             _ => ::std::option::Option::None,
@@ -668,6 +709,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for DeleteFeedPol
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::AccessDeniedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::ConflictException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InternalServerErrorException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::ResourceNotFoundException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::TooManyRequestException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

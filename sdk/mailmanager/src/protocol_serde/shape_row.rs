@@ -43,6 +43,22 @@ pub(crate) fn de_row(
             "InReplyTo" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_in_reply_to(Some(decoder.string()?))))?
             }
+            "ReplyTo" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(
+                    builder.set_reply_to(Some(crate::protocol_serde::shape_email_reply_to_list::de_email_reply_to_list(
+                        decoder,
+                        depth + 1,
+                    )?)),
+                )
+            })?,
+            "References" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(
+                    builder.set_references(Some(crate::protocol_serde::shape_email_references_list::de_email_references_list(
+                        decoder,
+                        depth + 1,
+                    )?)),
+                )
+            })?,
             "XMailer" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_x_mailer(Some(decoder.string()?))))?
             }

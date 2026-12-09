@@ -233,6 +233,20 @@ impl ListSubscriptionRequestsFluentBuilder {
     pub fn get_owning_group_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_owning_group_id()
     }
+    /// <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.</p>
+    pub fn requester_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.requester_id(input.into());
+        self
+    }
+    /// <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.</p>
+    pub fn set_requester_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.inner = self.inner.set_requester_id(input);
+        self
+    }
+    /// <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.</p>
+    pub fn get_requester_id(&self) -> &::std::option::Option<::std::string::String> {
+        self.inner.get_requester_id()
+    }
     /// <p>Specifies the way to sort the results of this action.</p>
     #[deprecated(note = "Results are always sorted by updatedAt", since = "Jan 31 2026")]
     pub fn sort_by(mut self, input: crate::types::SortKey) -> Self {

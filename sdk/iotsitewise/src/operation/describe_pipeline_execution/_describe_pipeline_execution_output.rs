@@ -24,6 +24,12 @@ pub struct DescribePipelineExecutionOutput {
     pub request_mount_overrides: ::std::option::Option<crate::types::MountOverrides>,
     /// <p>Scheduling priority for the execution. When not specified, defaults to lowest priority.</p>
     pub execution_priority: ::std::option::Option<i32>,
+    /// <p>The effective artifacts persistence configuration captured when this execution was started. This value is unaffected by subsequent updates to the pipeline.</p>
+    pub artifacts_persistence_configuration: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
+    /// <p>The current status of the pipeline execution's retained artifacts. Use this value to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent for executions that do not participate in retained-artifact lifecycle management.</p>
+    pub artifacts_persistence_status: ::std::option::Option<crate::types::ArtifactsPersistenceStatus>,
+    /// <p>The timestamp when the pipeline execution's retained artifacts expire. This field is present after an expiration time has been assigned to the execution.</p>
+    pub artifacts_persistence_expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>A list of compute node execution details within this pipeline execution.</p>
     pub compute_node_execution_details: ::std::vec::Vec<crate::types::ComputeNodeExecutionDetails>,
     /// <p>The token to be used for the next set of paginated results.</p>
@@ -75,6 +81,18 @@ impl DescribePipelineExecutionOutput {
     pub fn execution_priority(&self) -> ::std::option::Option<i32> {
         self.execution_priority
     }
+    /// <p>The effective artifacts persistence configuration captured when this execution was started. This value is unaffected by subsequent updates to the pipeline.</p>
+    pub fn artifacts_persistence_configuration(&self) -> ::std::option::Option<&crate::types::ArtifactsPersistenceConfiguration> {
+        self.artifacts_persistence_configuration.as_ref()
+    }
+    /// <p>The current status of the pipeline execution's retained artifacts. Use this value to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent for executions that do not participate in retained-artifact lifecycle management.</p>
+    pub fn artifacts_persistence_status(&self) -> ::std::option::Option<&crate::types::ArtifactsPersistenceStatus> {
+        self.artifacts_persistence_status.as_ref()
+    }
+    /// <p>The timestamp when the pipeline execution's retained artifacts expire. This field is present after an expiration time has been assigned to the execution.</p>
+    pub fn artifacts_persistence_expires_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.artifacts_persistence_expires_at.as_ref()
+    }
     /// <p>A list of compute node execution details within this pipeline execution.</p>
     pub fn compute_node_execution_details(&self) -> &[crate::types::ComputeNodeExecutionDetails] {
         use std::ops::Deref;
@@ -98,6 +116,9 @@ impl ::std::fmt::Debug for DescribePipelineExecutionOutput {
         formatter.field("request_environment_variables", &"*** Sensitive Data Redacted ***");
         formatter.field("request_mount_overrides", &self.request_mount_overrides);
         formatter.field("execution_priority", &self.execution_priority);
+        formatter.field("artifacts_persistence_configuration", &self.artifacts_persistence_configuration);
+        formatter.field("artifacts_persistence_status", &self.artifacts_persistence_status);
+        formatter.field("artifacts_persistence_expires_at", &self.artifacts_persistence_expires_at);
         formatter.field("compute_node_execution_details", &self.compute_node_execution_details);
         formatter.field("next_token", &self.next_token);
         formatter.field("_request_id", &self._request_id);
@@ -130,6 +151,9 @@ pub struct DescribePipelineExecutionOutputBuilder {
     pub(crate) request_environment_variables: ::std::option::Option<crate::types::ExecutionEnvironmentVariables>,
     pub(crate) request_mount_overrides: ::std::option::Option<crate::types::MountOverrides>,
     pub(crate) execution_priority: ::std::option::Option<i32>,
+    pub(crate) artifacts_persistence_configuration: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
+    pub(crate) artifacts_persistence_status: ::std::option::Option<crate::types::ArtifactsPersistenceStatus>,
+    pub(crate) artifacts_persistence_expires_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) compute_node_execution_details: ::std::option::Option<::std::vec::Vec<crate::types::ComputeNodeExecutionDetails>>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
@@ -281,6 +305,48 @@ impl DescribePipelineExecutionOutputBuilder {
     pub fn get_execution_priority(&self) -> &::std::option::Option<i32> {
         &self.execution_priority
     }
+    /// <p>The effective artifacts persistence configuration captured when this execution was started. This value is unaffected by subsequent updates to the pipeline.</p>
+    pub fn artifacts_persistence_configuration(mut self, input: crate::types::ArtifactsPersistenceConfiguration) -> Self {
+        self.artifacts_persistence_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The effective artifacts persistence configuration captured when this execution was started. This value is unaffected by subsequent updates to the pipeline.</p>
+    pub fn set_artifacts_persistence_configuration(mut self, input: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>) -> Self {
+        self.artifacts_persistence_configuration = input;
+        self
+    }
+    /// <p>The effective artifacts persistence configuration captured when this execution was started. This value is unaffected by subsequent updates to the pipeline.</p>
+    pub fn get_artifacts_persistence_configuration(&self) -> &::std::option::Option<crate::types::ArtifactsPersistenceConfiguration> {
+        &self.artifacts_persistence_configuration
+    }
+    /// <p>The current status of the pipeline execution's retained artifacts. Use this value to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent for executions that do not participate in retained-artifact lifecycle management.</p>
+    pub fn artifacts_persistence_status(mut self, input: crate::types::ArtifactsPersistenceStatus) -> Self {
+        self.artifacts_persistence_status = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The current status of the pipeline execution's retained artifacts. Use this value to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent for executions that do not participate in retained-artifact lifecycle management.</p>
+    pub fn set_artifacts_persistence_status(mut self, input: ::std::option::Option<crate::types::ArtifactsPersistenceStatus>) -> Self {
+        self.artifacts_persistence_status = input;
+        self
+    }
+    /// <p>The current status of the pipeline execution's retained artifacts. Use this value to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent for executions that do not participate in retained-artifact lifecycle management.</p>
+    pub fn get_artifacts_persistence_status(&self) -> &::std::option::Option<crate::types::ArtifactsPersistenceStatus> {
+        &self.artifacts_persistence_status
+    }
+    /// <p>The timestamp when the pipeline execution's retained artifacts expire. This field is present after an expiration time has been assigned to the execution.</p>
+    pub fn artifacts_persistence_expires_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.artifacts_persistence_expires_at = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The timestamp when the pipeline execution's retained artifacts expire. This field is present after an expiration time has been assigned to the execution.</p>
+    pub fn set_artifacts_persistence_expires_at(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.artifacts_persistence_expires_at = input;
+        self
+    }
+    /// <p>The timestamp when the pipeline execution's retained artifacts expire. This field is present after an expiration time has been assigned to the execution.</p>
+    pub fn get_artifacts_persistence_expires_at(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.artifacts_persistence_expires_at
+    }
     /// Appends an item to `compute_node_execution_details`.
     ///
     /// To override the contents of this collection use [`set_compute_node_execution_details`](Self::set_compute_node_execution_details).
@@ -371,6 +437,9 @@ impl DescribePipelineExecutionOutputBuilder {
             request_environment_variables: self.request_environment_variables,
             request_mount_overrides: self.request_mount_overrides,
             execution_priority: self.execution_priority,
+            artifacts_persistence_configuration: self.artifacts_persistence_configuration,
+            artifacts_persistence_status: self.artifacts_persistence_status,
+            artifacts_persistence_expires_at: self.artifacts_persistence_expires_at,
             compute_node_execution_details: self.compute_node_execution_details.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "compute_node_execution_details",
@@ -395,6 +464,9 @@ impl ::std::fmt::Debug for DescribePipelineExecutionOutputBuilder {
         formatter.field("request_environment_variables", &"*** Sensitive Data Redacted ***");
         formatter.field("request_mount_overrides", &self.request_mount_overrides);
         formatter.field("execution_priority", &self.execution_priority);
+        formatter.field("artifacts_persistence_configuration", &self.artifacts_persistence_configuration);
+        formatter.field("artifacts_persistence_status", &self.artifacts_persistence_status);
+        formatter.field("artifacts_persistence_expires_at", &self.artifacts_persistence_expires_at);
         formatter.field("compute_node_execution_details", &self.compute_node_execution_details);
         formatter.field("next_token", &self.next_token);
         formatter.field("_request_id", &self._request_id);

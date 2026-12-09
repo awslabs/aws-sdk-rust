@@ -22,7 +22,7 @@ impl crate::operation::get_finding_metrics::builders::GetFindingMetricsInputBuil
 }
 /// Fluent builder constructing a request to `GetFindingMetrics`.
 ///
-/// Returns finding-lifecycle metrics for a membership over a date range.
+/// <p>Returns finding-lifecycle metrics for a membership over a specified date range. This read-only operation provides aggregate counts that describe how security findings progressed through the finding lifecycle, from ingestion through triage, investigation, and escalation, including false-positive, true-positive, and in-progress counts. The metrics are scoped to a single membership and to a day-aligned UTC date range.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct GetFindingMetricsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,45 +109,45 @@ impl GetFindingMetricsFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// The membership ID to retrieve metrics for.
+    /// <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
     pub fn membership_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.membership_id(input.into());
         self
     }
-    /// The membership ID to retrieve metrics for.
+    /// <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
     pub fn set_membership_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_membership_id(input);
         self
     }
-    /// The membership ID to retrieve metrics for.
+    /// <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
     pub fn get_membership_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_membership_id()
     }
-    /// The start of the day-aligned UTC window, inclusive.
+    /// <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
     pub fn start_date(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.inner = self.inner.start_date(input);
         self
     }
-    /// The start of the day-aligned UTC window, inclusive.
+    /// <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
     pub fn set_start_date(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.inner = self.inner.set_start_date(input);
         self
     }
-    /// The start of the day-aligned UTC window, inclusive.
+    /// <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
     pub fn get_start_date(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         self.inner.get_start_date()
     }
-    /// The end of the day-aligned UTC window, inclusive.
+    /// <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
     pub fn end_date(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.inner = self.inner.end_date(input);
         self
     }
-    /// The end of the day-aligned UTC window, inclusive.
+    /// <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
     pub fn set_end_date(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.inner = self.inner.set_end_date(input);
         self
     }
-    /// The end of the day-aligned UTC window, inclusive.
+    /// <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
     pub fn get_end_date(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         self.inner.get_end_date()
     }

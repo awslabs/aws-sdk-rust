@@ -7,6 +7,8 @@ pub use crate::types::_relay_authentication::RelayAuthentication;
 
 pub use crate::types::_import_data_format::ImportDataFormat;
 
+pub use crate::types::_validation_exception_reason::ValidationExceptionReason;
+
 pub use crate::types::_import_job_status::ImportJobStatus;
 
 pub use crate::types::_archive_filters::ArchiveFilters;
@@ -18,6 +20,8 @@ pub use crate::types::_export_status::ExportStatus;
 pub use crate::types::_metadata::Metadata;
 
 pub use crate::types::_envelope::Envelope;
+
+pub use crate::types::_archive_message_thread::ArchiveMessageThread;
 
 pub use crate::types::_message_body::MessageBody;
 
@@ -57,6 +61,8 @@ pub use crate::types::_s3_export_destination_configuration::S3ExportDestinationC
 
 pub use crate::types::_export_state::ExportState;
 
+pub use crate::types::_archive_thread_status::ArchiveThreadStatus;
+
 pub use crate::types::_search_state::SearchState;
 
 pub use crate::types::_row::Row;
@@ -89,6 +95,8 @@ pub use crate::types::_ingress_point_password_configuration::IngressPointPasswor
 
 pub use crate::types::_relay::Relay;
 
+pub use crate::types::_rule_set_filter_key::RuleSetFilterKey;
+
 pub use crate::types::_rule_set::RuleSet;
 
 pub use crate::types::_traffic_policy::TrafficPolicy;
@@ -96,6 +104,8 @@ pub use crate::types::_traffic_policy::TrafficPolicy;
 pub use crate::types::_policy_statement::PolicyStatement;
 
 pub use crate::types::_archive_filter_condition::ArchiveFilterCondition;
+
+pub use crate::types::_archive_thread_message::ArchiveThreadMessage;
 
 pub use crate::types::_rule_condition::RuleCondition;
 
@@ -108,6 +118,8 @@ pub use crate::types::_ip_type::IpType;
 pub use crate::types::_archive_string_expression::ArchiveStringExpression;
 
 pub use crate::types::_archive_boolean_expression::ArchiveBooleanExpression;
+
+pub use crate::types::_archive_thread_link_state::ArchiveThreadLinkState;
 
 pub use crate::types::_rule_boolean_expression::RuleBooleanExpression;
 
@@ -144,6 +156,8 @@ pub use crate::types::_sns_action::SnsAction;
 pub use crate::types::_bounce_action::BounceAction;
 
 pub use crate::types::_invoke_lambda_action::InvokeLambdaAction;
+
+pub use crate::types::_reply_action::ReplyAction;
 
 pub use crate::types::_policy_condition::PolicyCondition;
 
@@ -187,6 +201,8 @@ pub use crate::types::_sns_notification_payload_type::SnsNotificationPayloadType
 
 pub use crate::types::_lambda_invocation_type::LambdaInvocationType;
 
+pub use crate::types::_reply_engine::ReplyEngine;
+
 pub use crate::types::_ingress_string_expression::IngressStringExpression;
 
 pub use crate::types::_ingress_ipv4_expression::IngressIpv4Expression;
@@ -220,6 +236,12 @@ pub use crate::types::_rule_verdict_attribute::RuleVerdictAttribute;
 pub use crate::types::_rule_verdict::RuleVerdict;
 
 pub use crate::types::_rule_dmarc_policy::RuleDmarcPolicy;
+
+pub use crate::types::_lambda_reply_engine::LambdaReplyEngine;
+
+pub use crate::types::_agent_core_runtime_reply_engine::AgentCoreRuntimeReplyEngine;
+
+pub use crate::types::_agent_core_harness_reply_engine::AgentCoreHarnessReplyEngine;
 
 pub use crate::types::_ingress_string_to_evaluate::IngressStringToEvaluate;
 
@@ -271,6 +293,10 @@ mod _address_filter;
 
 mod _address_list;
 
+mod _agent_core_harness_reply_engine;
+
+mod _agent_core_runtime_reply_engine;
+
 mod _analysis;
 
 mod _archive;
@@ -289,6 +315,8 @@ mod _archive_filter_condition;
 
 mod _archive_filters;
 
+mod _archive_message_thread;
+
 mod _archive_retention;
 
 mod _archive_state;
@@ -300,6 +328,12 @@ mod _archive_string_expression;
 mod _archive_string_operator;
 
 mod _archive_string_to_evaluate;
+
+mod _archive_thread_link_state;
+
+mod _archive_thread_message;
+
+mod _archive_thread_status;
 
 mod _bounce_action;
 
@@ -391,6 +425,8 @@ mod _ip_type;
 
 mod _lambda_invocation_type;
 
+mod _lambda_reply_engine;
+
 mod _mail_from;
 
 mod _message_body;
@@ -416,6 +452,10 @@ mod _relay_action;
 mod _relay_authentication;
 
 mod _replace_recipient_action;
+
+mod _reply_action;
+
+mod _reply_engine;
 
 mod _retention_period;
 
@@ -464,6 +504,8 @@ mod _rule_number_operator;
 mod _rule_number_to_evaluate;
 
 mod _rule_set;
+
+mod _rule_set_filter_key;
 
 mod _rule_string_email_attribute;
 
@@ -514,6 +556,8 @@ mod _traffic_policy;
 mod _trust_store;
 
 mod _trust_store_response_option;
+
+mod _validation_exception_reason;
 
 /// Builders
 pub mod builders;

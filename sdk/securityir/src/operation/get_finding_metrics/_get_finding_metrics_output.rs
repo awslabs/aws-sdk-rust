@@ -4,74 +4,92 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetFindingMetricsOutput {
-    /// The number of findings ingested from AWS Security Hub during the requested date range.
+    /// <p>The number of findings ingested from AWS Security Hub during the requested date range.</p>
     pub findings_ingested_security_hub: i64,
-    /// The number of findings ingested from Amazon GuardDuty during the requested date range.
+    /// <p>The number of findings ingested from Amazon GuardDuty during the requested date range.</p>
     pub findings_ingested_guard_duty: i64,
-    /// The number of findings triaged during the requested date range.
+    /// <p>The number of findings triaged during the requested date range.</p>
     pub findings_triaged: i64,
-    /// The number of triaged findings that were closed as false positives during the requested date range.
+    /// <p>The number of triaged findings that were closed as false positives during the requested date range.</p>
     pub findings_triaged_false_positive: i64,
-    /// The number of findings investigated during the requested date range.
+    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub total_findings_investigated: ::std::option::Option<i64>,
+    /// <p>The number of findings investigated during the requested date range.</p>
     pub findings_investigated: i64,
-    /// The number of investigated findings that were closed as false positives during the requested date range.
+    /// <p>The number of investigated findings that were closed as false positives during the requested date range.</p>
     pub findings_investigated_false_positive: i64,
-    /// The number of findings escalated during the requested date range.
+    /// <p>The number of findings escalated during the requested date range.</p>
     pub findings_escalated: i64,
-    /// The number of escalated findings that were closed as false positives during the requested date range.
+    /// <p>The number of escalated findings that were closed as false positives during the requested date range.</p>
     pub findings_escalated_false_positive: i64,
-    /// The number of findings confirmed as true positives during the requested date range.
+    /// <p>The number of findings confirmed as true positives during the requested date range.</p>
     pub findings_true_positive: i64,
-    /// The number of findings whose investigation was in progress during the requested date range.
+    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub findings_triaged_in_progress: ::std::option::Option<i64>,
+    /// <p>The number of findings whose investigation was in progress during the requested date range.</p>
     pub findings_investigated_in_progress: i64,
-    /// The number of findings whose escalation was in progress during the requested date range.
+    /// <p>The number of findings whose escalation was in progress during the requested date range.</p>
     pub findings_escalated_in_progress: i64,
+    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub posture_findings: ::std::option::Option<i64>,
     _request_id: Option<String>,
 }
 impl GetFindingMetricsOutput {
-    /// The number of findings ingested from AWS Security Hub during the requested date range.
+    /// <p>The number of findings ingested from AWS Security Hub during the requested date range.</p>
     pub fn findings_ingested_security_hub(&self) -> i64 {
         self.findings_ingested_security_hub
     }
-    /// The number of findings ingested from Amazon GuardDuty during the requested date range.
+    /// <p>The number of findings ingested from Amazon GuardDuty during the requested date range.</p>
     pub fn findings_ingested_guard_duty(&self) -> i64 {
         self.findings_ingested_guard_duty
     }
-    /// The number of findings triaged during the requested date range.
+    /// <p>The number of findings triaged during the requested date range.</p>
     pub fn findings_triaged(&self) -> i64 {
         self.findings_triaged
     }
-    /// The number of triaged findings that were closed as false positives during the requested date range.
+    /// <p>The number of triaged findings that were closed as false positives during the requested date range.</p>
     pub fn findings_triaged_false_positive(&self) -> i64 {
         self.findings_triaged_false_positive
     }
-    /// The number of findings investigated during the requested date range.
+    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn total_findings_investigated(&self) -> ::std::option::Option<i64> {
+        self.total_findings_investigated
+    }
+    /// <p>The number of findings investigated during the requested date range.</p>
     pub fn findings_investigated(&self) -> i64 {
         self.findings_investigated
     }
-    /// The number of investigated findings that were closed as false positives during the requested date range.
+    /// <p>The number of investigated findings that were closed as false positives during the requested date range.</p>
     pub fn findings_investigated_false_positive(&self) -> i64 {
         self.findings_investigated_false_positive
     }
-    /// The number of findings escalated during the requested date range.
+    /// <p>The number of findings escalated during the requested date range.</p>
     pub fn findings_escalated(&self) -> i64 {
         self.findings_escalated
     }
-    /// The number of escalated findings that were closed as false positives during the requested date range.
+    /// <p>The number of escalated findings that were closed as false positives during the requested date range.</p>
     pub fn findings_escalated_false_positive(&self) -> i64 {
         self.findings_escalated_false_positive
     }
-    /// The number of findings confirmed as true positives during the requested date range.
+    /// <p>The number of findings confirmed as true positives during the requested date range.</p>
     pub fn findings_true_positive(&self) -> i64 {
         self.findings_true_positive
     }
-    /// The number of findings whose investigation was in progress during the requested date range.
+    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn findings_triaged_in_progress(&self) -> ::std::option::Option<i64> {
+        self.findings_triaged_in_progress
+    }
+    /// <p>The number of findings whose investigation was in progress during the requested date range.</p>
     pub fn findings_investigated_in_progress(&self) -> i64 {
         self.findings_investigated_in_progress
     }
-    /// The number of findings whose escalation was in progress during the requested date range.
+    /// <p>The number of findings whose escalation was in progress during the requested date range.</p>
     pub fn findings_escalated_in_progress(&self) -> i64 {
         self.findings_escalated_in_progress
+    }
+    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn posture_findings(&self) -> ::std::option::Option<i64> {
+        self.posture_findings
     }
 }
 impl ::aws_types::request_id::RequestId for GetFindingMetricsOutput {
@@ -94,180 +112,225 @@ pub struct GetFindingMetricsOutputBuilder {
     pub(crate) findings_ingested_guard_duty: ::std::option::Option<i64>,
     pub(crate) findings_triaged: ::std::option::Option<i64>,
     pub(crate) findings_triaged_false_positive: ::std::option::Option<i64>,
+    pub(crate) total_findings_investigated: ::std::option::Option<i64>,
     pub(crate) findings_investigated: ::std::option::Option<i64>,
     pub(crate) findings_investigated_false_positive: ::std::option::Option<i64>,
     pub(crate) findings_escalated: ::std::option::Option<i64>,
     pub(crate) findings_escalated_false_positive: ::std::option::Option<i64>,
     pub(crate) findings_true_positive: ::std::option::Option<i64>,
+    pub(crate) findings_triaged_in_progress: ::std::option::Option<i64>,
     pub(crate) findings_investigated_in_progress: ::std::option::Option<i64>,
     pub(crate) findings_escalated_in_progress: ::std::option::Option<i64>,
+    pub(crate) posture_findings: ::std::option::Option<i64>,
     _request_id: Option<String>,
 }
 impl GetFindingMetricsOutputBuilder {
-    /// The number of findings ingested from AWS Security Hub during the requested date range.
+    /// <p>The number of findings ingested from AWS Security Hub during the requested date range.</p>
     /// This field is required.
     pub fn findings_ingested_security_hub(mut self, input: i64) -> Self {
         self.findings_ingested_security_hub = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings ingested from AWS Security Hub during the requested date range.
+    /// <p>The number of findings ingested from AWS Security Hub during the requested date range.</p>
     pub fn set_findings_ingested_security_hub(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_ingested_security_hub = input;
         self
     }
-    /// The number of findings ingested from AWS Security Hub during the requested date range.
+    /// <p>The number of findings ingested from AWS Security Hub during the requested date range.</p>
     pub fn get_findings_ingested_security_hub(&self) -> &::std::option::Option<i64> {
         &self.findings_ingested_security_hub
     }
-    /// The number of findings ingested from Amazon GuardDuty during the requested date range.
+    /// <p>The number of findings ingested from Amazon GuardDuty during the requested date range.</p>
     /// This field is required.
     pub fn findings_ingested_guard_duty(mut self, input: i64) -> Self {
         self.findings_ingested_guard_duty = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings ingested from Amazon GuardDuty during the requested date range.
+    /// <p>The number of findings ingested from Amazon GuardDuty during the requested date range.</p>
     pub fn set_findings_ingested_guard_duty(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_ingested_guard_duty = input;
         self
     }
-    /// The number of findings ingested from Amazon GuardDuty during the requested date range.
+    /// <p>The number of findings ingested from Amazon GuardDuty during the requested date range.</p>
     pub fn get_findings_ingested_guard_duty(&self) -> &::std::option::Option<i64> {
         &self.findings_ingested_guard_duty
     }
-    /// The number of findings triaged during the requested date range.
+    /// <p>The number of findings triaged during the requested date range.</p>
     /// This field is required.
     pub fn findings_triaged(mut self, input: i64) -> Self {
         self.findings_triaged = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings triaged during the requested date range.
+    /// <p>The number of findings triaged during the requested date range.</p>
     pub fn set_findings_triaged(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_triaged = input;
         self
     }
-    /// The number of findings triaged during the requested date range.
+    /// <p>The number of findings triaged during the requested date range.</p>
     pub fn get_findings_triaged(&self) -> &::std::option::Option<i64> {
         &self.findings_triaged
     }
-    /// The number of triaged findings that were closed as false positives during the requested date range.
+    /// <p>The number of triaged findings that were closed as false positives during the requested date range.</p>
     /// This field is required.
     pub fn findings_triaged_false_positive(mut self, input: i64) -> Self {
         self.findings_triaged_false_positive = ::std::option::Option::Some(input);
         self
     }
-    /// The number of triaged findings that were closed as false positives during the requested date range.
+    /// <p>The number of triaged findings that were closed as false positives during the requested date range.</p>
     pub fn set_findings_triaged_false_positive(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_triaged_false_positive = input;
         self
     }
-    /// The number of triaged findings that were closed as false positives during the requested date range.
+    /// <p>The number of triaged findings that were closed as false positives during the requested date range.</p>
     pub fn get_findings_triaged_false_positive(&self) -> &::std::option::Option<i64> {
         &self.findings_triaged_false_positive
     }
-    /// The number of findings investigated during the requested date range.
+    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn total_findings_investigated(mut self, input: i64) -> Self {
+        self.total_findings_investigated = ::std::option::Option::Some(input);
+        self
+    }
+    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn set_total_findings_investigated(mut self, input: ::std::option::Option<i64>) -> Self {
+        self.total_findings_investigated = input;
+        self
+    }
+    /// The total number of findings attached to an investigation during the requested date range, before deduplicating to origin findings. This is the wide end of the investigation flow; `findingsInvestigated` is the deduplicated (origin-finding) subset. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn get_total_findings_investigated(&self) -> &::std::option::Option<i64> {
+        &self.total_findings_investigated
+    }
+    /// <p>The number of findings investigated during the requested date range.</p>
     /// This field is required.
     pub fn findings_investigated(mut self, input: i64) -> Self {
         self.findings_investigated = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings investigated during the requested date range.
+    /// <p>The number of findings investigated during the requested date range.</p>
     pub fn set_findings_investigated(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_investigated = input;
         self
     }
-    /// The number of findings investigated during the requested date range.
+    /// <p>The number of findings investigated during the requested date range.</p>
     pub fn get_findings_investigated(&self) -> &::std::option::Option<i64> {
         &self.findings_investigated
     }
-    /// The number of investigated findings that were closed as false positives during the requested date range.
+    /// <p>The number of investigated findings that were closed as false positives during the requested date range.</p>
     /// This field is required.
     pub fn findings_investigated_false_positive(mut self, input: i64) -> Self {
         self.findings_investigated_false_positive = ::std::option::Option::Some(input);
         self
     }
-    /// The number of investigated findings that were closed as false positives during the requested date range.
+    /// <p>The number of investigated findings that were closed as false positives during the requested date range.</p>
     pub fn set_findings_investigated_false_positive(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_investigated_false_positive = input;
         self
     }
-    /// The number of investigated findings that were closed as false positives during the requested date range.
+    /// <p>The number of investigated findings that were closed as false positives during the requested date range.</p>
     pub fn get_findings_investigated_false_positive(&self) -> &::std::option::Option<i64> {
         &self.findings_investigated_false_positive
     }
-    /// The number of findings escalated during the requested date range.
+    /// <p>The number of findings escalated during the requested date range.</p>
     /// This field is required.
     pub fn findings_escalated(mut self, input: i64) -> Self {
         self.findings_escalated = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings escalated during the requested date range.
+    /// <p>The number of findings escalated during the requested date range.</p>
     pub fn set_findings_escalated(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_escalated = input;
         self
     }
-    /// The number of findings escalated during the requested date range.
+    /// <p>The number of findings escalated during the requested date range.</p>
     pub fn get_findings_escalated(&self) -> &::std::option::Option<i64> {
         &self.findings_escalated
     }
-    /// The number of escalated findings that were closed as false positives during the requested date range.
+    /// <p>The number of escalated findings that were closed as false positives during the requested date range.</p>
     /// This field is required.
     pub fn findings_escalated_false_positive(mut self, input: i64) -> Self {
         self.findings_escalated_false_positive = ::std::option::Option::Some(input);
         self
     }
-    /// The number of escalated findings that were closed as false positives during the requested date range.
+    /// <p>The number of escalated findings that were closed as false positives during the requested date range.</p>
     pub fn set_findings_escalated_false_positive(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_escalated_false_positive = input;
         self
     }
-    /// The number of escalated findings that were closed as false positives during the requested date range.
+    /// <p>The number of escalated findings that were closed as false positives during the requested date range.</p>
     pub fn get_findings_escalated_false_positive(&self) -> &::std::option::Option<i64> {
         &self.findings_escalated_false_positive
     }
-    /// The number of findings confirmed as true positives during the requested date range.
+    /// <p>The number of findings confirmed as true positives during the requested date range.</p>
     /// This field is required.
     pub fn findings_true_positive(mut self, input: i64) -> Self {
         self.findings_true_positive = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings confirmed as true positives during the requested date range.
+    /// <p>The number of findings confirmed as true positives during the requested date range.</p>
     pub fn set_findings_true_positive(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_true_positive = input;
         self
     }
-    /// The number of findings confirmed as true positives during the requested date range.
+    /// <p>The number of findings confirmed as true positives during the requested date range.</p>
     pub fn get_findings_true_positive(&self) -> &::std::option::Option<i64> {
         &self.findings_true_positive
     }
-    /// The number of findings whose investigation was in progress during the requested date range.
+    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn findings_triaged_in_progress(mut self, input: i64) -> Self {
+        self.findings_triaged_in_progress = ::std::option::Option::Some(input);
+        self
+    }
+    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn set_findings_triaged_in_progress(mut self, input: ::std::option::Option<i64>) -> Self {
+        self.findings_triaged_in_progress = input;
+        self
+    }
+    /// The number of findings whose triage was in progress during the requested date range. These are findings that have been triaged but do not yet have a triage outcome: they have not been sent to investigation, classified as posture, or closed as a triage false positive. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn get_findings_triaged_in_progress(&self) -> &::std::option::Option<i64> {
+        &self.findings_triaged_in_progress
+    }
+    /// <p>The number of findings whose investigation was in progress during the requested date range.</p>
     /// This field is required.
     pub fn findings_investigated_in_progress(mut self, input: i64) -> Self {
         self.findings_investigated_in_progress = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings whose investigation was in progress during the requested date range.
+    /// <p>The number of findings whose investigation was in progress during the requested date range.</p>
     pub fn set_findings_investigated_in_progress(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_investigated_in_progress = input;
         self
     }
-    /// The number of findings whose investigation was in progress during the requested date range.
+    /// <p>The number of findings whose investigation was in progress during the requested date range.</p>
     pub fn get_findings_investigated_in_progress(&self) -> &::std::option::Option<i64> {
         &self.findings_investigated_in_progress
     }
-    /// The number of findings whose escalation was in progress during the requested date range.
+    /// <p>The number of findings whose escalation was in progress during the requested date range.</p>
     /// This field is required.
     pub fn findings_escalated_in_progress(mut self, input: i64) -> Self {
         self.findings_escalated_in_progress = ::std::option::Option::Some(input);
         self
     }
-    /// The number of findings whose escalation was in progress during the requested date range.
+    /// <p>The number of findings whose escalation was in progress during the requested date range.</p>
     pub fn set_findings_escalated_in_progress(mut self, input: ::std::option::Option<i64>) -> Self {
         self.findings_escalated_in_progress = input;
         self
     }
-    /// The number of findings whose escalation was in progress during the requested date range.
+    /// <p>The number of findings whose escalation was in progress during the requested date range.</p>
     pub fn get_findings_escalated_in_progress(&self) -> &::std::option::Option<i64> {
         &self.findings_escalated_in_progress
+    }
+    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn posture_findings(mut self, input: i64) -> Self {
+        self.posture_findings = ::std::option::Option::Some(input);
+        self
+    }
+    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn set_posture_findings(mut self, input: ::std::option::Option<i64>) -> Self {
+        self.posture_findings = input;
+        self
+    }
+    /// The number of findings triaged as posture or low-fidelity during the requested date range. These are findings that were triaged out as posture/low-fidelity (triage result "Other") rather than progressing to an investigation. Optional (additive): older producers deployed before the Clio service change will omit it.
+    pub fn get_posture_findings(&self) -> &::std::option::Option<i64> {
+        &self.posture_findings
     }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
@@ -319,6 +382,7 @@ impl GetFindingMetricsOutputBuilder {
                     "findings_triaged_false_positive was not specified but it is required when building GetFindingMetricsOutput",
                 )
             })?,
+            total_findings_investigated: self.total_findings_investigated,
             findings_investigated: self.findings_investigated.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "findings_investigated",
@@ -349,6 +413,7 @@ impl GetFindingMetricsOutputBuilder {
                     "findings_true_positive was not specified but it is required when building GetFindingMetricsOutput",
                 )
             })?,
+            findings_triaged_in_progress: self.findings_triaged_in_progress,
             findings_investigated_in_progress: self.findings_investigated_in_progress.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "findings_investigated_in_progress",
@@ -361,6 +426,7 @@ impl GetFindingMetricsOutputBuilder {
                     "findings_escalated_in_progress was not specified but it is required when building GetFindingMetricsOutput",
                 )
             })?,
+            posture_findings: self.posture_findings,
             _request_id: self._request_id,
         })
     }

@@ -39,6 +39,16 @@ static COMPUTENODEEXECUTIONDETAILS_MEMBER_TASK_VERSION: ::aws_smithy_schema::Sch
     "taskVersion",
     3,
 );
+static COMPUTENODEEXECUTIONDETAILS_MEMBER_ATTEMPT_NUMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.iotsitewise#ComputeNodeExecutionDetails$attemptNumber",
+        "com.amazonaws.iotsitewise",
+        "ComputeNodeExecutionDetails",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "attemptNumber",
+    4,
+);
 static COMPUTENODEEXECUTIONDETAILS_MEMBER_DEPENDS_ON_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise#ComputeNodeNameList$member",
@@ -57,7 +67,7 @@ static COMPUTENODEEXECUTIONDETAILS_MEMBER_DEPENDS_ON: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::List,
     "dependsOn",
-    4,
+    5,
 )
 .with_list_member(&COMPUTENODEEXECUTIONDETAILS_MEMBER_DEPENDS_ON_MEMBER);
 static COMPUTENODEEXECUTIONDETAILS_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -68,7 +78,7 @@ static COMPUTENODEEXECUTIONDETAILS_MEMBER_STATUS: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "status",
-    5,
+    6,
 );
 static COMPUTENODEEXECUTIONDETAILS_MEMBER_START_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -78,7 +88,7 @@ static COMPUTENODEEXECUTIONDETAILS_MEMBER_START_TIME: ::aws_smithy_schema::Schem
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "startTime",
-    6,
+    7,
 );
 static COMPUTENODEEXECUTIONDETAILS_MEMBER_END_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -88,7 +98,7 @@ static COMPUTENODEEXECUTIONDETAILS_MEMBER_END_TIME: ::aws_smithy_schema::Schema<
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "endTime",
-    7,
+    8,
 );
 static COMPUTENODEEXECUTIONDETAILS_MEMBER_EXECUTION_ENVIRONMENT_VARIABLES_KEY: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -121,7 +131,7 @@ static COMPUTENODEEXECUTIONDETAILS_MEMBER_EXECUTION_ENVIRONMENT_VARIABLES: ::aws
         ),
         ::aws_smithy_schema::ShapeType::Map,
         "executionEnvironmentVariables",
-        8,
+        9,
     )
     .with_map_members(
         &COMPUTENODEEXECUTIONDETAILS_MEMBER_EXECUTION_ENVIRONMENT_VARIABLES_KEY,
@@ -141,7 +151,7 @@ static COMPUTENODEEXECUTIONDETAILS_MEMBER_EXECUTION_MOUNTS: ::aws_smithy_schema:
     ),
     ::aws_smithy_schema::ShapeType::List,
     "executionMounts",
-    9,
+    10,
 )
 .with_list_member(&COMPUTENODEEXECUTIONDETAILS_MEMBER_EXECUTION_MOUNTS_MEMBER);
 static COMPUTENODEEXECUTIONDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -156,6 +166,7 @@ static COMPUTENODEEXECUTIONDETAILS_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         &COMPUTENODEEXECUTIONDETAILS_MEMBER_TASK_NAME,
         &COMPUTENODEEXECUTIONDETAILS_MEMBER_TASK_ARN,
         &COMPUTENODEEXECUTIONDETAILS_MEMBER_TASK_VERSION,
+        &COMPUTENODEEXECUTIONDETAILS_MEMBER_ATTEMPT_NUMBER,
         &COMPUTENODEEXECUTIONDETAILS_MEMBER_DEPENDS_ON,
         &COMPUTENODEEXECUTIONDETAILS_MEMBER_STATUS,
         &COMPUTENODEEXECUTIONDETAILS_MEMBER_START_TIME,
@@ -193,6 +204,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::ComputeNod
         {
             let val = &self.task_version;
             ser.write_string(&COMPUTENODEEXECUTIONDETAILS_MEMBER_TASK_VERSION, val)?;
+        }
+        if let Some(ref val) = self.attempt_number {
+            ser.write_integer(&COMPUTENODEEXECUTIONDETAILS_MEMBER_ATTEMPT_NUMBER, *val)?;
         }
         {
             let val = &self.depends_on;
@@ -269,37 +283,44 @@ impl crate::types::builders::ComputeNodeExecutionDetailsBuilder {
                     self.task_version = Some(deser.read_string(member)?);
                 }
                 Some(4) => {
-                    self.depends_on = Some(deser.read_string_list(member)?);
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.attempt_number = Some(deser.read_integer(member)?);
+                    }
                 }
                 Some(5) => {
+                    self.depends_on = Some(deser.read_string_list(member)?);
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.status = Some(crate::types::ComputeNodeExecutionStatus::deserialize(deser)?);
                     }
                 }
-                Some(6) => {
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.start_time = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(7) => {
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.end_time = Some(deser.read_timestamp(member)?);
                     }
                 }
-                Some(8) => {
+                Some(9) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.execution_environment_variables = Some(deser.read_string_string_map(member)?);
                     }
                 }
-                Some(9) => {
+                Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

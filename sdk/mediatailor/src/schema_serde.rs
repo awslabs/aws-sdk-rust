@@ -245,6 +245,8 @@ pub(crate) mod shape_prefetch_retrieval;
 
 pub(crate) mod shape_prefetch_schedule;
 
+pub(crate) mod shape_program_start_end_markers;
+
 pub(crate) mod shape_put_channel_policy_input_input;
 
 pub(crate) mod shape_put_channel_policy_output_output;
@@ -272,6 +274,8 @@ pub(crate) mod shape_schedule_ad_break;
 pub(crate) mod shape_schedule_configuration;
 
 pub(crate) mod shape_schedule_entry;
+
+pub(crate) mod shape_scte35_markers;
 
 pub(crate) mod shape_secrets_manager_access_token_configuration;
 

@@ -26,6 +26,10 @@ pub struct Row {
     pub received_headers: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The email message ID this is a reply to.</p>
     pub in_reply_to: ::std::option::Option<::std::string::String>,
+    /// <p>The email addresses in the Reply-To header. The list has at most 100 entries.</p>
+    pub reply_to: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    /// <p>The message IDs in the References header. The list has at most 100 entries.</p>
+    pub references: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     /// <p>The user agent that sent the email.</p>
     pub x_mailer: ::std::option::Option<::std::string::String>,
     /// <p>The original user agent that sent the email.</p>
@@ -95,6 +99,18 @@ impl Row {
     pub fn in_reply_to(&self) -> ::std::option::Option<&str> {
         self.in_reply_to.as_deref()
     }
+    /// <p>The email addresses in the Reply-To header. The list has at most 100 entries.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.reply_to.is_none()`.
+    pub fn reply_to(&self) -> &[::std::string::String] {
+        self.reply_to.as_deref().unwrap_or_default()
+    }
+    /// <p>The message IDs in the References header. The list has at most 100 entries.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.references.is_none()`.
+    pub fn references(&self) -> &[::std::string::String] {
+        self.references.as_deref().unwrap_or_default()
+    }
     /// <p>The user agent that sent the email.</p>
     pub fn x_mailer(&self) -> ::std::option::Option<&str> {
         self.x_mailer.as_deref()
@@ -147,6 +163,8 @@ impl ::std::fmt::Debug for Row {
         formatter.field("has_attachments", &self.has_attachments);
         formatter.field("received_headers", &self.received_headers);
         formatter.field("in_reply_to", &self.in_reply_to);
+        formatter.field("reply_to", &self.reply_to);
+        formatter.field("references", &self.references);
         formatter.field("x_mailer", &self.x_mailer);
         formatter.field("x_original_mailer", &self.x_original_mailer);
         formatter.field("x_priority", &self.x_priority);
@@ -180,6 +198,8 @@ pub struct RowBuilder {
     pub(crate) has_attachments: ::std::option::Option<bool>,
     pub(crate) received_headers: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) in_reply_to: ::std::option::Option<::std::string::String>,
+    pub(crate) reply_to: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
+    pub(crate) references: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) x_mailer: ::std::option::Option<::std::string::String>,
     pub(crate) x_original_mailer: ::std::option::Option<::std::string::String>,
     pub(crate) x_priority: ::std::option::Option<::std::string::String>,
@@ -350,6 +370,46 @@ impl RowBuilder {
     pub fn get_in_reply_to(&self) -> &::std::option::Option<::std::string::String> {
         &self.in_reply_to
     }
+    /// Appends an item to `reply_to`.
+    ///
+    /// To override the contents of this collection use [`set_reply_to`](Self::set_reply_to).
+    ///
+    /// <p>The email addresses in the Reply-To header. The list has at most 100 entries.</p>
+    pub fn reply_to(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.reply_to.unwrap_or_default();
+        v.push(input.into());
+        self.reply_to = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The email addresses in the Reply-To header. The list has at most 100 entries.</p>
+    pub fn set_reply_to(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.reply_to = input;
+        self
+    }
+    /// <p>The email addresses in the Reply-To header. The list has at most 100 entries.</p>
+    pub fn get_reply_to(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.reply_to
+    }
+    /// Appends an item to `references`.
+    ///
+    /// To override the contents of this collection use [`set_references`](Self::set_references).
+    ///
+    /// <p>The message IDs in the References header. The list has at most 100 entries.</p>
+    pub fn references(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut v = self.references.unwrap_or_default();
+        v.push(input.into());
+        self.references = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The message IDs in the References header. The list has at most 100 entries.</p>
+    pub fn set_references(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
+        self.references = input;
+        self
+    }
+    /// <p>The message IDs in the References header. The list has at most 100 entries.</p>
+    pub fn get_references(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
+        &self.references
+    }
     /// <p>The user agent that sent the email.</p>
     pub fn x_mailer(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.x_mailer = ::std::option::Option::Some(input.into());
@@ -491,6 +551,8 @@ impl RowBuilder {
             has_attachments: self.has_attachments,
             received_headers: self.received_headers,
             in_reply_to: self.in_reply_to,
+            reply_to: self.reply_to,
+            references: self.references,
             x_mailer: self.x_mailer,
             x_original_mailer: self.x_original_mailer,
             x_priority: self.x_priority,
@@ -516,6 +578,8 @@ impl ::std::fmt::Debug for RowBuilder {
         formatter.field("has_attachments", &self.has_attachments);
         formatter.field("received_headers", &self.received_headers);
         formatter.field("in_reply_to", &self.in_reply_to);
+        formatter.field("reply_to", &self.reply_to);
+        formatter.field("references", &self.references);
         formatter.field("x_mailer", &self.x_mailer);
         formatter.field("x_original_mailer", &self.x_original_mailer);
         formatter.field("x_priority", &self.x_priority);

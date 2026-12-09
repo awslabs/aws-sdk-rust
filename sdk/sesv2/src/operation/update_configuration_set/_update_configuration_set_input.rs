@@ -8,6 +8,9 @@ pub struct UpdateConfigurationSetInput {
     pub configuration_set_name: ::std::option::Option<::std::string::String>,
     /// <p>The security options that apply to the MIME message itself for messages sent with the configuration set.</p>
     pub message_security_options: ::std::option::Option<crate::types::MessageSecurityOptions>,
+    /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
+    /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+    pub tracking_options: ::std::option::Option<crate::types::TrackingOptions>,
 }
 impl UpdateConfigurationSetInput {
     /// <p>The name of the configuration set to update.</p>
@@ -17,6 +20,11 @@ impl UpdateConfigurationSetInput {
     /// <p>The security options that apply to the MIME message itself for messages sent with the configuration set.</p>
     pub fn message_security_options(&self) -> ::std::option::Option<&crate::types::MessageSecurityOptions> {
         self.message_security_options.as_ref()
+    }
+    /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
+    /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+    pub fn tracking_options(&self) -> ::std::option::Option<&crate::types::TrackingOptions> {
+        self.tracking_options.as_ref()
     }
 }
 impl UpdateConfigurationSetInput {
@@ -32,6 +40,7 @@ impl UpdateConfigurationSetInput {
 pub struct UpdateConfigurationSetInputBuilder {
     pub(crate) configuration_set_name: ::std::option::Option<::std::string::String>,
     pub(crate) message_security_options: ::std::option::Option<crate::types::MessageSecurityOptions>,
+    pub(crate) tracking_options: ::std::option::Option<crate::types::TrackingOptions>,
 }
 impl UpdateConfigurationSetInputBuilder {
     /// <p>The name of the configuration set to update.</p>
@@ -63,6 +72,23 @@ impl UpdateConfigurationSetInputBuilder {
     pub fn get_message_security_options(&self) -> &::std::option::Option<crate::types::MessageSecurityOptions> {
         &self.message_security_options
     }
+    /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
+    /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+    pub fn tracking_options(mut self, input: crate::types::TrackingOptions) -> Self {
+        self.tracking_options = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
+    /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+    pub fn set_tracking_options(mut self, input: ::std::option::Option<crate::types::TrackingOptions>) -> Self {
+        self.tracking_options = input;
+        self
+    }
+    /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
+    /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+    pub fn get_tracking_options(&self) -> &::std::option::Option<crate::types::TrackingOptions> {
+        &self.tracking_options
+    }
     /// Consumes the builder and constructs a [`UpdateConfigurationSetInput`](crate::operation::update_configuration_set::UpdateConfigurationSetInput).
     pub fn build(
         self,
@@ -73,6 +99,7 @@ impl UpdateConfigurationSetInputBuilder {
         ::std::result::Result::Ok(crate::operation::update_configuration_set::UpdateConfigurationSetInput {
             configuration_set_name: self.configuration_set_name,
             message_security_options: self.message_security_options,
+            tracking_options: self.tracking_options,
         })
     }
 }

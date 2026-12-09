@@ -95,6 +95,10 @@ pub(crate) mod shape_delete_stack_set;
 
 pub(crate) mod shape_delete_stack_set_input;
 
+pub(crate) mod shape_delete_type_policy;
+
+pub(crate) mod shape_delete_type_policy_input;
+
 pub(crate) mod shape_deregister_type;
 
 pub(crate) mod shape_deregister_type_input;
@@ -223,6 +227,10 @@ pub(crate) mod shape_get_template_summary;
 
 pub(crate) mod shape_get_template_summary_input;
 
+pub(crate) mod shape_get_type_policy;
+
+pub(crate) mod shape_get_type_policy_input;
+
 pub(crate) mod shape_import_stacks_to_stack_set;
 
 pub(crate) mod shape_import_stacks_to_stack_set_input;
@@ -314,6 +322,10 @@ pub(crate) mod shape_list_types_input;
 pub(crate) mod shape_publish_type;
 
 pub(crate) mod shape_publish_type_input;
+
+pub(crate) mod shape_put_type_policy;
+
+pub(crate) mod shape_put_type_policy_input;
 
 pub(crate) mod shape_record_handler_progress;
 
@@ -492,6 +504,10 @@ pub(crate) mod shape_type_configuration_not_found_exception;
 pub(crate) mod shape_type_filters;
 
 pub(crate) mod shape_type_not_found_exception;
+
+pub(crate) mod shape_type_policy_not_found_exception;
+
+pub(crate) mod shape_validation_exception;
 
 pub(crate) mod shape_account_limit_list;
 

@@ -65,6 +65,16 @@ static UPDATEPIPELINEINPUT_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Sc
     &UPDATEPIPELINEINPUT_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &UPDATEPIPELINEINPUT_MEMBER_ENVIRONMENT_VARIABLES_VALUE,
 );
+static UPDATEPIPELINEINPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.iotsitewise.synthetic#UpdatePipelineInput$artifactsPersistenceConfiguration",
+        "com.amazonaws.iotsitewise.synthetic",
+        "UpdatePipelineInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "artifactsPersistenceConfiguration",
+    4,
+);
 static UPDATEPIPELINEINPUT_MEMBER_COMPUTATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise#ComputeNodeList$member",
@@ -83,7 +93,7 @@ static UPDATEPIPELINEINPUT_MEMBER_COMPUTATIONS: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::List,
     "computations",
-    4,
+    5,
 )
 .with_list_member(&UPDATEPIPELINEINPUT_MEMBER_COMPUTATIONS_MEMBER);
 static UPDATEPIPELINEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -98,6 +108,7 @@ static UPDATEPIPELINEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &UPDATEPIPELINEINPUT_MEMBER_PIPELINE_NAME,
         &UPDATEPIPELINEINPUT_MEMBER_DESCRIPTION,
         &UPDATEPIPELINEINPUT_MEMBER_ENVIRONMENT_VARIABLES,
+        &UPDATEPIPELINEINPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION,
         &UPDATEPIPELINEINPUT_MEMBER_COMPUTATIONS,
     ],
 )
@@ -142,6 +153,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.artifacts_persistence_configuration {
+            ser.write_struct(&UPDATEPIPELINEINPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.computations {
             ser.write_list(
@@ -200,6 +214,13 @@ impl crate::operation::update_pipeline::builders::UpdatePipelineInputBuilder {
                     }
                 }
                 Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.artifacts_persistence_configuration = Some(crate::types::ArtifactsPersistenceConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(5) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

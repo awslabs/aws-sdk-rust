@@ -25,6 +25,8 @@ pub use crate::types::_export_error_report_location::ExportErrorReportLocationBu
 
 pub use crate::types::_gateway_platform::GatewayPlatformBuilder;
 
+pub use crate::types::_artifacts_persistence_configuration::ArtifactsPersistenceConfigurationBuilder;
+
 pub use crate::types::_resource_status::ResourceStatusBuilder;
 
 pub use crate::types::_image_file::ImageFileBuilder;

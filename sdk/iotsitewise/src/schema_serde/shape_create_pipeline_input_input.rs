@@ -64,6 +64,16 @@ static CREATEPIPELINEINPUT_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema::Sc
     &CREATEPIPELINEINPUT_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &CREATEPIPELINEINPUT_MEMBER_ENVIRONMENT_VARIABLES_VALUE,
 );
+static CREATEPIPELINEINPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.iotsitewise.synthetic#CreatePipelineInput$artifactsPersistenceConfiguration",
+        "com.amazonaws.iotsitewise.synthetic",
+        "CreatePipelineInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "artifactsPersistenceConfiguration",
+    4,
+);
 static CREATEPIPELINEINPUT_MEMBER_COMPUTATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise#ComputeNodeList$member",
@@ -82,7 +92,7 @@ static CREATEPIPELINEINPUT_MEMBER_COMPUTATIONS: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::List,
     "computations",
-    4,
+    5,
 )
 .with_list_member(&CREATEPIPELINEINPUT_MEMBER_COMPUTATIONS_MEMBER);
 static CREATEPIPELINEINPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -105,7 +115,7 @@ static CREATEPIPELINEINPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = :
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "tags",
-    5,
+    6,
 )
 .with_map_members(&CREATEPIPELINEINPUT_MEMBER_TAGS_KEY, &CREATEPIPELINEINPUT_MEMBER_TAGS_VALUE);
 static CREATEPIPELINEINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -116,7 +126,7 @@ static CREATEPIPELINEINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::String,
     "clientToken",
-    6,
+    7,
 );
 static CREATEPIPELINEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -130,6 +140,7 @@ static CREATEPIPELINEINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &CREATEPIPELINEINPUT_MEMBER_PIPELINE_NAME,
         &CREATEPIPELINEINPUT_MEMBER_DESCRIPTION,
         &CREATEPIPELINEINPUT_MEMBER_ENVIRONMENT_VARIABLES,
+        &CREATEPIPELINEINPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION,
         &CREATEPIPELINEINPUT_MEMBER_COMPUTATIONS,
         &CREATEPIPELINEINPUT_MEMBER_TAGS,
         &CREATEPIPELINEINPUT_MEMBER_CLIENT_TOKEN,
@@ -176,6 +187,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.artifacts_persistence_configuration {
+            ser.write_struct(&CREATEPIPELINEINPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION, val)?;
         }
         if let Some(ref val) = self.computations {
             ser.write_list(
@@ -252,6 +266,13 @@ impl crate::operation::create_pipeline::builders::CreatePipelineInputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
+                        self.artifacts_persistence_configuration = Some(crate::types::ArtifactsPersistenceConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
                         self.computations = Some({
                             let mut container = Vec::new();
                             deser.read_list(member, &mut |deser| {
@@ -262,14 +283,14 @@ impl crate::operation::create_pipeline::builders::CreatePipelineInputBuilder {
                         });
                     }
                 }
-                Some(5) => {
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
-                Some(6) => {
+                Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

@@ -312,3 +312,129 @@ pub(crate) fn match_get_function_189e2de3db97bdc77(
         })
         .unwrap_or_default()
 }
+
+/// Matcher union: {"output":{"path":"State","expected":"Active","comparator":"stringEquals"}}
+pub(crate) fn match_get_layer_9fb739f92fd5b515a(
+    _result: ::std::result::Result<&crate::operation::get_layer::GetLayerOutput, &crate::operation::get_layer::GetLayerError>,
+) -> bool {
+    fn path_traversal<'a>(_output: &'a crate::operation::get_layer::GetLayerOutput) -> ::std::option::Option<&'a crate::types::LayerState> {
+        let _fld_1 = _output.state.as_ref()?;
+        ::std::option::Option::Some(_fld_1)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            let _tmp_2 = value.as_str();
+            let right = "Active";
+            let _cmp_1 = _tmp_2 == right;
+            _cmp_1
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"State","expected":"Failed","comparator":"stringEquals"}}
+pub(crate) fn match_get_layer_87a1a2d4cc2e2d1e1(
+    _result: ::std::result::Result<&crate::operation::get_layer::GetLayerOutput, &crate::operation::get_layer::GetLayerError>,
+) -> bool {
+    fn path_traversal<'a>(_output: &'a crate::operation::get_layer::GetLayerOutput) -> ::std::option::Option<&'a crate::types::LayerState> {
+        let _fld_1 = _output.state.as_ref()?;
+        ::std::option::Option::Some(_fld_1)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            let _tmp_2 = value.as_str();
+            let right = "Failed";
+            let _cmp_1 = _tmp_2 == right;
+            _cmp_1
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"State","expected":"Pending","comparator":"stringEquals"}}
+pub(crate) fn match_get_layer_ff08d54fec9077aeb(
+    _result: ::std::result::Result<&crate::operation::get_layer::GetLayerOutput, &crate::operation::get_layer::GetLayerError>,
+) -> bool {
+    fn path_traversal<'a>(_output: &'a crate::operation::get_layer::GetLayerOutput) -> ::std::option::Option<&'a crate::types::LayerState> {
+        let _fld_1 = _output.state.as_ref()?;
+        ::std::option::Option::Some(_fld_1)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            let _tmp_2 = value.as_str();
+            let right = "Pending";
+            let _cmp_1 = _tmp_2 == right;
+            _cmp_1
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"LastUpdateStatus","expected":"Successful","comparator":"stringEquals"}}
+pub(crate) fn match_get_layer_72b8f2e5744091428(
+    _result: ::std::result::Result<&crate::operation::get_layer::GetLayerOutput, &crate::operation::get_layer::GetLayerError>,
+) -> bool {
+    fn path_traversal<'a>(_output: &'a crate::operation::get_layer::GetLayerOutput) -> ::std::option::Option<&'a crate::types::LastUpdateStatus> {
+        let _fld_1 = _output.last_update_status.as_ref()?;
+        ::std::option::Option::Some(_fld_1)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            let _tmp_2 = value.as_str();
+            let right = "Successful";
+            let _cmp_1 = _tmp_2 == right;
+            _cmp_1
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"LastUpdateStatus","expected":"Failed","comparator":"stringEquals"}}
+pub(crate) fn match_get_layer_4a2442d74e6aa2cc0(
+    _result: ::std::result::Result<&crate::operation::get_layer::GetLayerOutput, &crate::operation::get_layer::GetLayerError>,
+) -> bool {
+    fn path_traversal<'a>(_output: &'a crate::operation::get_layer::GetLayerOutput) -> ::std::option::Option<&'a crate::types::LastUpdateStatus> {
+        let _fld_1 = _output.last_update_status.as_ref()?;
+        ::std::option::Option::Some(_fld_1)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            let _tmp_2 = value.as_str();
+            let right = "Failed";
+            let _cmp_1 = _tmp_2 == right;
+            _cmp_1
+        })
+        .unwrap_or_default()
+}
+
+/// Matcher union: {"output":{"path":"LastUpdateStatus","expected":"InProgress","comparator":"stringEquals"}}
+pub(crate) fn match_get_layer_ee72e8a7f6fced7db(
+    _result: ::std::result::Result<&crate::operation::get_layer::GetLayerOutput, &crate::operation::get_layer::GetLayerError>,
+) -> bool {
+    fn path_traversal<'a>(_output: &'a crate::operation::get_layer::GetLayerOutput) -> ::std::option::Option<&'a crate::types::LastUpdateStatus> {
+        let _fld_1 = _output.last_update_status.as_ref()?;
+        ::std::option::Option::Some(_fld_1)
+    }
+    _result
+        .as_ref()
+        .ok()
+        .and_then(|output| path_traversal(output))
+        .map(|value| {
+            let _tmp_2 = value.as_str();
+            let right = "InProgress";
+            let _cmp_1 = _tmp_2 == right;
+            _cmp_1
+        })
+        .unwrap_or_default()
+}

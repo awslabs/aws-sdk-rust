@@ -83,6 +83,17 @@ static DESCRIBEPIPELINEOUTPUT_MEMBER_ENVIRONMENT_VARIABLES: ::aws_smithy_schema:
     &DESCRIBEPIPELINEOUTPUT_MEMBER_ENVIRONMENT_VARIABLES_KEY,
     &DESCRIBEPIPELINEOUTPUT_MEMBER_ENVIRONMENT_VARIABLES_VALUE,
 );
+static DESCRIBEPIPELINEOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.iotsitewise.synthetic#DescribePipelineOutput$artifactsPersistenceConfiguration",
+            "com.amazonaws.iotsitewise.synthetic",
+            "DescribePipelineOutput",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "artifactsPersistenceConfiguration",
+        6,
+    );
 static DESCRIBEPIPELINEOUTPUT_MEMBER_COMPUTATIONS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise#ComputeNodeList$member",
@@ -101,7 +112,7 @@ static DESCRIBEPIPELINEOUTPUT_MEMBER_COMPUTATIONS: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::List,
     "computations",
-    6,
+    7,
 )
 .with_list_member(&DESCRIBEPIPELINEOUTPUT_MEMBER_COMPUTATIONS_MEMBER);
 static DESCRIBEPIPELINEOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -112,7 +123,7 @@ static DESCRIBEPIPELINEOUTPUT_MEMBER_STATUS: ::aws_smithy_schema::Schema<'static
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "status",
-    7,
+    8,
 );
 static DESCRIBEPIPELINEOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -122,7 +133,7 @@ static DESCRIBEPIPELINEOUTPUT_MEMBER_CREATED_AT: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "createdAt",
-    8,
+    9,
 );
 static DESCRIBEPIPELINEOUTPUT_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -132,7 +143,7 @@ static DESCRIBEPIPELINEOUTPUT_MEMBER_UPDATED_AT: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::Timestamp,
     "updatedAt",
-    9,
+    10,
 );
 static DESCRIBEPIPELINEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -148,6 +159,7 @@ static DESCRIBEPIPELINEOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &DESCRIBEPIPELINEOUTPUT_MEMBER_PIPELINE_ARN,
         &DESCRIBEPIPELINEOUTPUT_MEMBER_VERSION,
         &DESCRIBEPIPELINEOUTPUT_MEMBER_ENVIRONMENT_VARIABLES,
+        &DESCRIBEPIPELINEOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION,
         &DESCRIBEPIPELINEOUTPUT_MEMBER_COMPUTATIONS,
         &DESCRIBEPIPELINEOUTPUT_MEMBER_STATUS,
         &DESCRIBEPIPELINEOUTPUT_MEMBER_CREATED_AT,
@@ -199,6 +211,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.artifacts_persistence_configuration {
+            ser.write_struct(&DESCRIBEPIPELINEOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION, val)?;
         }
         {
             let val = &self.computations;
@@ -268,6 +283,13 @@ impl crate::operation::describe_pipeline::builders::DescribePipelineOutputBuilde
                     }
                 }
                 Some(6) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.artifacts_persistence_configuration = Some(crate::types::ArtifactsPersistenceConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(7) => {
                     self.computations = Some({
                         let mut container = Vec::new();
                         deser.read_list(member, &mut |deser| {
@@ -277,17 +299,17 @@ impl crate::operation::describe_pipeline::builders::DescribePipelineOutputBuilde
                         container
                     });
                 }
-                Some(7) => {
+                Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
                         self.status = Some(crate::types::ResourceStatus::deserialize(deser)?);
                     }
                 }
-                Some(8) => {
+                Some(9) => {
                     self.created_at = Some(deser.read_timestamp(member)?);
                 }
-                Some(9) => {
+                Some(10) => {
                     self.updated_at = Some(deser.read_timestamp(member)?);
                 }
                 _ => {}

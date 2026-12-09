@@ -17,6 +17,8 @@ pub struct ImageCriterion {
     /// <li>
     /// <p>12-digit account ID: Allow AMIs created by this account. One or more account IDs can be specified.</p></li>
     /// <li>
+    /// <p>Organization path: Allow AMIs whose owning account is in the specified organization or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code> condition key, for example <code>o-123/*</code> for an organization or <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an organization path. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p></li>
+    /// <li>
     /// <p><code>none</code>: Allow AMIs created by your own account only.</p></li>
     /// </ul>
     /// <p>Maximum: 200 values</p>
@@ -63,6 +65,8 @@ impl ImageCriterion {
     /// <p><code>aws-backup-vault</code>: Allow AMIs created by Amazon Web Services Backup.</p></li>
     /// <li>
     /// <p>12-digit account ID: Allow AMIs created by this account. One or more account IDs can be specified.</p></li>
+    /// <li>
+    /// <p>Organization path: Allow AMIs whose owning account is in the specified organization or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code> condition key, for example <code>o-123/*</code> for an organization or <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an organization path. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p></li>
     /// <li>
     /// <p><code>none</code>: Allow AMIs created by your own account only.</p></li>
     /// </ul>
@@ -156,6 +160,8 @@ impl ImageCriterionBuilder {
     /// <li>
     /// <p>12-digit account ID: Allow AMIs created by this account. One or more account IDs can be specified.</p></li>
     /// <li>
+    /// <p>Organization path: Allow AMIs whose owning account is in the specified organization or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code> condition key, for example <code>o-123/*</code> for an organization or <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an organization path. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p></li>
+    /// <li>
     /// <p><code>none</code>: Allow AMIs created by your own account only.</p></li>
     /// </ul>
     /// <p>Maximum: 200 values</p>
@@ -177,6 +183,8 @@ impl ImageCriterionBuilder {
     /// <li>
     /// <p>12-digit account ID: Allow AMIs created by this account. One or more account IDs can be specified.</p></li>
     /// <li>
+    /// <p>Organization path: Allow AMIs whose owning account is in the specified organization or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code> condition key, for example <code>o-123/*</code> for an organization or <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an organization path. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p></li>
+    /// <li>
     /// <p><code>none</code>: Allow AMIs created by your own account only.</p></li>
     /// </ul>
     /// <p>Maximum: 200 values</p>
@@ -195,6 +203,8 @@ impl ImageCriterionBuilder {
     /// <p><code>aws-backup-vault</code>: Allow AMIs created by Amazon Web Services Backup.</p></li>
     /// <li>
     /// <p>12-digit account ID: Allow AMIs created by this account. One or more account IDs can be specified.</p></li>
+    /// <li>
+    /// <p>Organization path: Allow AMIs whose owning account is in the specified organization or organizational unit (OU). Use the format of the <code>aws:PrincipalOrgPaths</code> condition key, for example <code>o-123/*</code> for an organization or <code>o-123/r-xxx/ou-def/</code> for an OU. An AMI matches only if it has an organization path. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html#ami-organization-path-allowed-amis">Allow AMIs by organization path</a> in the <i>Amazon EC2 User Guide</i>.</p></li>
     /// <li>
     /// <p><code>none</code>: Allow AMIs created by your own account only.</p></li>
     /// </ul>

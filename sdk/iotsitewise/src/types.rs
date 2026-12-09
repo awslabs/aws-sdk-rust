@@ -47,6 +47,8 @@ pub use crate::types::_enrichment_job_configuration::EnrichmentJobConfiguration;
 
 pub use crate::types::_gateway_platform::GatewayPlatform;
 
+pub use crate::types::_artifacts_persistence_configuration::ArtifactsPersistenceConfiguration;
+
 pub use crate::types::_resource_status::ResourceStatus;
 
 pub use crate::types::_image_file::ImageFile;
@@ -64,6 +66,8 @@ pub use crate::types::_task_configuration::TaskConfiguration;
 pub use crate::types::_workspace_encryption_configuration::WorkspaceEncryptionConfiguration;
 
 pub use crate::types::_workspace_status::WorkspaceStatus;
+
+pub use crate::types::_artifacts_persistence_status::ArtifactsPersistenceStatus;
 
 pub use crate::types::_target_resource::TargetResource;
 
@@ -618,6 +622,10 @@ mod _annotation;
 mod _application_status;
 
 mod _application_summary;
+
+mod _artifacts_persistence_configuration;
+
+mod _artifacts_persistence_status;
 
 mod _asset_binding_value_filter;
 

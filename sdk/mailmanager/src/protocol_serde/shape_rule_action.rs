@@ -53,6 +53,10 @@ pub fn ser_rule_action(
             encoder.str("InvokeLambda");
             crate::protocol_serde::shape_invoke_lambda_action::ser_invoke_lambda_action(encoder, inner)?;
         }
+        crate::types::RuleAction::Reply(inner) => {
+            encoder.str("Reply");
+            crate::protocol_serde::shape_reply_action::ser_reply_action(encoder, inner)?;
+        }
         crate::types::RuleAction::Unknown => {
             return ::std::result::Result::Err(::aws_smithy_types::error::operation::SerializationError::unknown_variant("RuleAction"))
         }
@@ -100,6 +104,7 @@ pub(crate) fn de_rule_action(
                 decoder,
                 depth + 1,
             )?),
+            "Reply" => crate::types::RuleAction::Reply(crate::protocol_serde::shape_reply_action::de_reply_action(decoder, depth + 1)?),
             _ => {
                 decoder.skip()?;
                 crate::types::RuleAction::Unknown

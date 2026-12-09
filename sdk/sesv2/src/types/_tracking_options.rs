@@ -2,16 +2,19 @@
 
 /// <p>An object that defines the tracking options for a configuration set. When you use the Amazon SES API v2 to send an email, it contains an invisible image that's used to track when recipients open your email. If your email contains links, those links are changed slightly in order to track when recipients click them.</p>
 /// <p>These images and links include references to a domain operated by Amazon Web Services. You can optionally configure the Amazon SES to use a domain that you operate for these images and links.</p>
+/// <p>This object also holds the message threading options of the configuration set. You must specify <code>CustomRedirectDomain</code>, <code>MessageThreading</code>, or both.</p>
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct TrackingOptions {
-    /// <p>The domain to use for tracking open and click events.</p>
+    /// <p>The domain to use for tracking open and click events. This value is optional when you specify <code>MessageThreading</code>.</p>
     pub custom_redirect_domain: ::std::string::String,
     /// <p>The https policy to use for tracking open and click events.</p>
     pub https_policy: ::std::option::Option<crate::types::HttpsPolicy>,
+    /// <p>An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a <code>Reply-To</code> header and an <code>X-SES-CONVERSATION-ID</code> header to each email. Replies from your recipients go to the Mail Manager rule set that you specify.</p>
+    pub message_threading: ::std::option::Option<crate::types::MessageThreading>,
 }
 impl TrackingOptions {
-    /// <p>The domain to use for tracking open and click events.</p>
+    /// <p>The domain to use for tracking open and click events. This value is optional when you specify <code>MessageThreading</code>.</p>
     pub fn custom_redirect_domain(&self) -> &str {
         use std::ops::Deref;
         self.custom_redirect_domain.deref()
@@ -19,6 +22,10 @@ impl TrackingOptions {
     /// <p>The https policy to use for tracking open and click events.</p>
     pub fn https_policy(&self) -> ::std::option::Option<&crate::types::HttpsPolicy> {
         self.https_policy.as_ref()
+    }
+    /// <p>An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a <code>Reply-To</code> header and an <code>X-SES-CONVERSATION-ID</code> header to each email. Replies from your recipients go to the Mail Manager rule set that you specify.</p>
+    pub fn message_threading(&self) -> ::std::option::Option<&crate::types::MessageThreading> {
+        self.message_threading.as_ref()
     }
 }
 impl TrackingOptions {
@@ -34,20 +41,20 @@ impl TrackingOptions {
 pub struct TrackingOptionsBuilder {
     pub(crate) custom_redirect_domain: ::std::option::Option<::std::string::String>,
     pub(crate) https_policy: ::std::option::Option<crate::types::HttpsPolicy>,
+    pub(crate) message_threading: ::std::option::Option<crate::types::MessageThreading>,
 }
 impl TrackingOptionsBuilder {
-    /// <p>The domain to use for tracking open and click events.</p>
-    /// This field is required.
+    /// <p>The domain to use for tracking open and click events. This value is optional when you specify <code>MessageThreading</code>.</p>
     pub fn custom_redirect_domain(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.custom_redirect_domain = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The domain to use for tracking open and click events.</p>
+    /// <p>The domain to use for tracking open and click events. This value is optional when you specify <code>MessageThreading</code>.</p>
     pub fn set_custom_redirect_domain(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.custom_redirect_domain = input;
         self
     }
-    /// <p>The domain to use for tracking open and click events.</p>
+    /// <p>The domain to use for tracking open and click events. This value is optional when you specify <code>MessageThreading</code>.</p>
     pub fn get_custom_redirect_domain(&self) -> &::std::option::Option<::std::string::String> {
         &self.custom_redirect_domain
     }
@@ -65,18 +72,26 @@ impl TrackingOptionsBuilder {
     pub fn get_https_policy(&self) -> &::std::option::Option<crate::types::HttpsPolicy> {
         &self.https_policy
     }
+    /// <p>An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a <code>Reply-To</code> header and an <code>X-SES-CONVERSATION-ID</code> header to each email. Replies from your recipients go to the Mail Manager rule set that you specify.</p>
+    pub fn message_threading(mut self, input: crate::types::MessageThreading) -> Self {
+        self.message_threading = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a <code>Reply-To</code> header and an <code>X-SES-CONVERSATION-ID</code> header to each email. Replies from your recipients go to the Mail Manager rule set that you specify.</p>
+    pub fn set_message_threading(mut self, input: ::std::option::Option<crate::types::MessageThreading>) -> Self {
+        self.message_threading = input;
+        self
+    }
+    /// <p>An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a <code>Reply-To</code> header and an <code>X-SES-CONVERSATION-ID</code> header to each email. Replies from your recipients go to the Mail Manager rule set that you specify.</p>
+    pub fn get_message_threading(&self) -> &::std::option::Option<crate::types::MessageThreading> {
+        &self.message_threading
+    }
     /// Consumes the builder and constructs a [`TrackingOptions`](crate::types::TrackingOptions).
-    /// This method will fail if any of the following fields are not set:
-    /// - [`custom_redirect_domain`](crate::types::builders::TrackingOptionsBuilder::custom_redirect_domain)
-    pub fn build(self) -> ::std::result::Result<crate::types::TrackingOptions, ::aws_smithy_types::error::operation::BuildError> {
-        ::std::result::Result::Ok(crate::types::TrackingOptions {
-            custom_redirect_domain: self.custom_redirect_domain.ok_or_else(|| {
-                ::aws_smithy_types::error::operation::BuildError::missing_field(
-                    "custom_redirect_domain",
-                    "custom_redirect_domain was not specified but it is required when building TrackingOptions",
-                )
-            })?,
+    pub fn build(self) -> crate::types::TrackingOptions {
+        crate::types::TrackingOptions {
+            custom_redirect_domain: self.custom_redirect_domain.unwrap_or_default(),
             https_policy: self.https_policy,
-        })
+            message_threading: self.message_threading,
+        }
     }
 }

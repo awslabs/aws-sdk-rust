@@ -12,6 +12,7 @@
 /// ```text
 /// # let category = unimplemented!();
 /// match category {
+///     Category::CaRotation => { /* ... */ },
 ///     Category::Misconfiguration => { /* ... */ },
 ///     Category::RollbackReadiness => { /* ... */ },
 ///     Category::UpgradeReadiness => { /* ... */ },
@@ -44,6 +45,8 @@
 )]
 pub enum Category {
     #[allow(missing_docs)] // documentation missing in model
+    CaRotation,
+    #[allow(missing_docs)] // documentation missing in model
     Misconfiguration,
     #[allow(missing_docs)] // documentation missing in model
     RollbackReadiness,
@@ -56,6 +59,7 @@ pub enum Category {
 impl ::std::convert::From<&str> for Category {
     fn from(s: &str) -> Self {
         match s {
+            "CA_ROTATION" => Category::CaRotation,
             "MISCONFIGURATION" => Category::Misconfiguration,
             "ROLLBACK_READINESS" => Category::RollbackReadiness,
             "UPGRADE_READINESS" => Category::UpgradeReadiness,
@@ -74,6 +78,7 @@ impl Category {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            Category::CaRotation => "CA_ROTATION",
             Category::Misconfiguration => "MISCONFIGURATION",
             Category::RollbackReadiness => "ROLLBACK_READINESS",
             Category::UpgradeReadiness => "UPGRADE_READINESS",
@@ -82,7 +87,7 @@ impl Category {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["MISCONFIGURATION", "ROLLBACK_READINESS", "UPGRADE_READINESS"]
+        &["CA_ROTATION", "MISCONFIGURATION", "ROLLBACK_READINESS", "UPGRADE_READINESS"]
     }
 }
 impl ::std::convert::AsRef<str> for Category {
@@ -105,6 +110,7 @@ impl Category {
 impl ::std::fmt::Display for Category {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            Category::CaRotation => write!(f, "CA_ROTATION"),
             Category::Misconfiguration => write!(f, "MISCONFIGURATION"),
             Category::RollbackReadiness => write!(f, "ROLLBACK_READINESS"),
             Category::UpgradeReadiness => write!(f, "UPGRADE_READINESS"),

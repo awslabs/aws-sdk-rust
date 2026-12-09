@@ -685,7 +685,8 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for GetFindingMet
 pub enum GetFindingMetricsError {
     /// <p></p>
     AccessDeniedException(crate::types::error::AccessDeniedException),
-    /// <p></p>
+    /// <p>Returned when there is a conflict with the current state of the resource.</p>
+    /// <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
     ConflictException(crate::types::error::ConflictException),
     /// <p></p>
     InternalServerException(crate::types::error::InternalServerException),
@@ -699,7 +700,8 @@ pub enum GetFindingMetricsError {
     ServiceQuotaExceededException(crate::types::error::ServiceQuotaExceededException),
     /// <p></p>
     ThrottlingException(crate::types::error::ThrottlingException),
-    /// <p></p>
+    /// <p>Returned when the request contains invalid parameters.</p>
+    /// <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
     ValidationException(crate::types::error::ValidationException),
     /// An unexpected error occurred (e.g., invalid JSON returned by the service or an unknown error code).
     #[deprecated(note = "Matching `Unhandled` directly is not forwards compatible. Instead, match using a \

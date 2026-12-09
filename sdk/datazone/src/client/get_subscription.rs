@@ -17,6 +17,7 @@ impl super::Client {
     ///   - [`subscribed_listing(Option<SubscribedListing>)`](crate::operation::get_subscription::GetSubscriptionOutput::subscribed_listing): <p>The details of the published asset for which the subscription grant is created.</p>
     ///   - [`subscription_request_id(Option<String>)`](crate::operation::get_subscription::GetSubscriptionOutput::subscription_request_id): <p>The ID of the subscription request.</p>
     ///   - [`retain_permissions(Option<bool>)`](crate::operation::get_subscription::GetSubscriptionOutput::retain_permissions): <p>The retain permissions of the subscription.</p>
+    ///   - [`default_subscribed_location(Option<SubscribedLocation>)`](crate::operation::get_subscription::GetSubscriptionOutput::default_subscribed_location): <p>The default location in which grants for this subscription are fulfilled.</p>
     /// - On failure, responds with [`SdkError<GetSubscriptionError>`](crate::operation::get_subscription::GetSubscriptionError)
     pub fn get_subscription(&self) -> crate::operation::get_subscription::builders::GetSubscriptionFluentBuilder {
         crate::operation::get_subscription::builders::GetSubscriptionFluentBuilder::new(self.handle.clone())

@@ -12,6 +12,8 @@ pub struct UpdatePipelineInput {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>Updated environment variables shared across all compute nodes.</p>
     pub environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    /// <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+    pub artifacts_persistence_configuration: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
     /// <p>Updated list of compute nodes forming the pipeline DAG.</p>
     pub computations: ::std::option::Option<::std::vec::Vec<crate::types::ComputeNode>>,
 }
@@ -32,6 +34,10 @@ impl UpdatePipelineInput {
     pub fn environment_variables(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.environment_variables.as_ref()
     }
+    /// <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+    pub fn artifacts_persistence_configuration(&self) -> ::std::option::Option<&crate::types::ArtifactsPersistenceConfiguration> {
+        self.artifacts_persistence_configuration.as_ref()
+    }
     /// <p>Updated list of compute nodes forming the pipeline DAG.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.computations.is_none()`.
@@ -46,6 +52,7 @@ impl ::std::fmt::Debug for UpdatePipelineInput {
         formatter.field("pipeline_name", &self.pipeline_name);
         formatter.field("description", &self.description);
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
+        formatter.field("artifacts_persistence_configuration", &self.artifacts_persistence_configuration);
         formatter.field("computations", &self.computations);
         formatter.finish()
     }
@@ -65,6 +72,7 @@ pub struct UpdatePipelineInputBuilder {
     pub(crate) pipeline_name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    pub(crate) artifacts_persistence_configuration: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
     pub(crate) computations: ::std::option::Option<::std::vec::Vec<crate::types::ComputeNode>>,
 }
 impl UpdatePipelineInputBuilder {
@@ -139,6 +147,20 @@ impl UpdatePipelineInputBuilder {
     pub fn get_environment_variables(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.environment_variables
     }
+    /// <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+    pub fn artifacts_persistence_configuration(mut self, input: crate::types::ArtifactsPersistenceConfiguration) -> Self {
+        self.artifacts_persistence_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+    pub fn set_artifacts_persistence_configuration(mut self, input: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>) -> Self {
+        self.artifacts_persistence_configuration = input;
+        self
+    }
+    /// <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+    pub fn get_artifacts_persistence_configuration(&self) -> &::std::option::Option<crate::types::ArtifactsPersistenceConfiguration> {
+        &self.artifacts_persistence_configuration
+    }
     /// Appends an item to `computations`.
     ///
     /// To override the contents of this collection use [`set_computations`](Self::set_computations).
@@ -168,6 +190,7 @@ impl UpdatePipelineInputBuilder {
             pipeline_name: self.pipeline_name,
             description: self.description,
             environment_variables: self.environment_variables,
+            artifacts_persistence_configuration: self.artifacts_persistence_configuration,
             computations: self.computations,
         })
     }
@@ -179,6 +202,7 @@ impl ::std::fmt::Debug for UpdatePipelineInputBuilder {
         formatter.field("pipeline_name", &self.pipeline_name);
         formatter.field("description", &self.description);
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
+        formatter.field("artifacts_persistence_configuration", &self.artifacts_persistence_configuration);
         formatter.field("computations", &self.computations);
         formatter.finish()
     }

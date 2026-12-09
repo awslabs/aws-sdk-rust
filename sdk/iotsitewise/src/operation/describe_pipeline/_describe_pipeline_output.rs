@@ -16,6 +16,8 @@ pub struct DescribePipelineOutput {
     pub version: ::std::string::String,
     /// <p>The environment variables shared across all compute nodes in the pipeline.</p>
     pub environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    /// <p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>
+    pub artifacts_persistence_configuration: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
     /// <p>The list of compute nodes that form the pipeline DAG.</p>
     pub computations: ::std::vec::Vec<crate::types::ComputeNode>,
     /// <p>The current lifecycle status of the pipeline.</p>
@@ -55,6 +57,10 @@ impl DescribePipelineOutput {
     pub fn environment_variables(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.environment_variables.as_ref()
     }
+    /// <p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>
+    pub fn artifacts_persistence_configuration(&self) -> ::std::option::Option<&crate::types::ArtifactsPersistenceConfiguration> {
+        self.artifacts_persistence_configuration.as_ref()
+    }
     /// <p>The list of compute nodes that form the pipeline DAG.</p>
     pub fn computations(&self) -> &[crate::types::ComputeNode] {
         use std::ops::Deref;
@@ -82,6 +88,7 @@ impl ::std::fmt::Debug for DescribePipelineOutput {
         formatter.field("pipeline_arn", &self.pipeline_arn);
         formatter.field("version", &self.version);
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
+        formatter.field("artifacts_persistence_configuration", &self.artifacts_persistence_configuration);
         formatter.field("computations", &self.computations);
         formatter.field("status", &self.status);
         formatter.field("created_at", &self.created_at);
@@ -112,6 +119,7 @@ pub struct DescribePipelineOutputBuilder {
     pub(crate) pipeline_arn: ::std::option::Option<::std::string::String>,
     pub(crate) version: ::std::option::Option<::std::string::String>,
     pub(crate) environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    pub(crate) artifacts_persistence_configuration: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
     pub(crate) computations: ::std::option::Option<::std::vec::Vec<crate::types::ComputeNode>>,
     pub(crate) status: ::std::option::Option<crate::types::ResourceStatus>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -219,6 +227,20 @@ impl DescribePipelineOutputBuilder {
     /// <p>The environment variables shared across all compute nodes in the pipeline.</p>
     pub fn get_environment_variables(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.environment_variables
+    }
+    /// <p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>
+    pub fn artifacts_persistence_configuration(mut self, input: crate::types::ArtifactsPersistenceConfiguration) -> Self {
+        self.artifacts_persistence_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>
+    pub fn set_artifacts_persistence_configuration(mut self, input: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>) -> Self {
+        self.artifacts_persistence_configuration = input;
+        self
+    }
+    /// <p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>
+    pub fn get_artifacts_persistence_configuration(&self) -> &::std::option::Option<crate::types::ArtifactsPersistenceConfiguration> {
+        &self.artifacts_persistence_configuration
     }
     /// Appends an item to `computations`.
     ///
@@ -333,6 +355,7 @@ impl DescribePipelineOutputBuilder {
                 )
             })?,
             environment_variables: self.environment_variables,
+            artifacts_persistence_configuration: self.artifacts_persistence_configuration,
             computations: self.computations.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "computations",
@@ -365,6 +388,7 @@ impl ::std::fmt::Debug for DescribePipelineOutputBuilder {
         formatter.field("pipeline_arn", &self.pipeline_arn);
         formatter.field("version", &self.version);
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
+        formatter.field("artifacts_persistence_configuration", &self.artifacts_persistence_configuration);
         formatter.field("computations", &self.computations);
         formatter.field("status", &self.status);
         formatter.field("created_at", &self.created_at);

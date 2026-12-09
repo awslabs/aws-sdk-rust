@@ -6,6 +6,7 @@ pub struct UpdateResolverTypeInput {
     /// <p>Required element for UpdateResolverType to identify the case to update.</p>
     pub case_id: ::std::option::Option<::std::string::String>,
     /// <p>Required element for UpdateResolverType to identify the new resolver.</p>
+    /// <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
     pub resolver_type: ::std::option::Option<crate::types::ResolverType>,
 }
 impl UpdateResolverTypeInput {
@@ -14,6 +15,7 @@ impl UpdateResolverTypeInput {
         self.case_id.as_deref()
     }
     /// <p>Required element for UpdateResolverType to identify the new resolver.</p>
+    /// <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
     pub fn resolver_type(&self) -> ::std::option::Option<&crate::types::ResolverType> {
         self.resolver_type.as_ref()
     }
@@ -49,17 +51,20 @@ impl UpdateResolverTypeInputBuilder {
         &self.case_id
     }
     /// <p>Required element for UpdateResolverType to identify the new resolver.</p>
+    /// <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
     /// This field is required.
     pub fn resolver_type(mut self, input: crate::types::ResolverType) -> Self {
         self.resolver_type = ::std::option::Option::Some(input);
         self
     }
     /// <p>Required element for UpdateResolverType to identify the new resolver.</p>
+    /// <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
     pub fn set_resolver_type(mut self, input: ::std::option::Option<crate::types::ResolverType>) -> Self {
         self.resolver_type = input;
         self
     }
     /// <p>Required element for UpdateResolverType to identify the new resolver.</p>
+    /// <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
     pub fn get_resolver_type(&self) -> &::std::option::Option<crate::types::ResolverType> {
         &self.resolver_type
     }

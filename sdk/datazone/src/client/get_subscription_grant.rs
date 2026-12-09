@@ -17,6 +17,8 @@ impl super::Client {
     ///   - [`granted_entity(Option<GrantedEntity>)`](crate::operation::get_subscription_grant::GetSubscriptionGrantOutput::granted_entity): <p>The entity to which the subscription is granted.</p>
     ///   - [`status(SubscriptionGrantOverallStatus)`](crate::operation::get_subscription_grant::GetSubscriptionGrantOutput::status): <p>The status of the subscription grant.</p>
     ///   - [`assets(Option<Vec::<SubscribedAsset>>)`](crate::operation::get_subscription_grant::GetSubscriptionGrantOutput::assets): <p>The assets for which the subscription grant is created.</p>
+    ///   - [`subscribed_principal(Option<SubscribedPrincipal>)`](crate::operation::get_subscription_grant::GetSubscriptionGrantOutput::subscribed_principal): <p>The principal that has the subscription grant.</p>
+    ///   - [`subscribed_location(Option<SubscribedLocation>)`](crate::operation::get_subscription_grant::GetSubscriptionGrantOutput::subscribed_location): <p>The location in which the subscription grant is fulfilled.</p>
     ///   - [`subscription_id(Option<String>)`](crate::operation::get_subscription_grant::GetSubscriptionGrantOutput::subscription_id): <p>The identifier of the subscription.</p>
     /// - On failure, responds with [`SdkError<GetSubscriptionGrantError>`](crate::operation::get_subscription_grant::GetSubscriptionGrantError)
     pub fn get_subscription_grant(&self) -> crate::operation::get_subscription_grant::builders::GetSubscriptionGrantFluentBuilder {

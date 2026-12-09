@@ -231,6 +231,20 @@ impl CreateProgramFluentBuilder {
     pub fn get_audience_media(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>> {
         self.inner.get_audience_media()
     }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+    pub fn scte35_markers(mut self, input: crate::types::Scte35Markers) -> Self {
+        self.inner = self.inner.scte35_markers(input);
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+    pub fn set_scte35_markers(mut self, input: ::std::option::Option<crate::types::Scte35Markers>) -> Self {
+        self.inner = self.inner.set_scte35_markers(input);
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify <code>ProgramStartEndMarkers</code>. To disable markers, omit <code>Scte35Markers</code> or include it without <code>ProgramStartEndMarkers</code>.</p>
+    pub fn get_scte35_markers(&self) -> &::std::option::Option<crate::types::Scte35Markers> {
+        self.inner.get_scte35_markers()
+    }
     ///
     /// Adds a key-value pair to `Tags`.
     ///

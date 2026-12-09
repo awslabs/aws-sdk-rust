@@ -152,6 +152,10 @@ pub trait Waiters {
     fn wait_until_function_updated(&self) -> crate::waiters::function_updated::FunctionUpdatedFluentBuilder;
     /// Waits for the published version's State to be Active. This waiter uses GetFunctionConfiguration API. This should be used after new version is published.
     fn wait_until_published_version_active(&self) -> crate::waiters::published_version_active::PublishedVersionActiveFluentBuilder;
+    /// Waits for the layer's State to be Active. This waiter uses GetLayer API. This should be used after new layer creation.
+    fn wait_until_layer_active(&self) -> crate::waiters::layer_active::LayerActiveFluentBuilder;
+    /// Waits for the layer's LastUpdateStatus to be Successful. This waiter uses GetLayer API. This should be used after layer updates.
+    fn wait_until_layer_updated(&self) -> crate::waiters::layer_updated::LayerUpdatedFluentBuilder;
 }
 impl Waiters for Client {
     fn wait_until_function_active_v2(&self) -> crate::waiters::function_active_v2::FunctionActiveV2FluentBuilder {
@@ -171,6 +175,12 @@ impl Waiters for Client {
     }
     fn wait_until_published_version_active(&self) -> crate::waiters::published_version_active::PublishedVersionActiveFluentBuilder {
         crate::waiters::published_version_active::PublishedVersionActiveFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_layer_active(&self) -> crate::waiters::layer_active::LayerActiveFluentBuilder {
+        crate::waiters::layer_active::LayerActiveFluentBuilder::new(self.handle.clone())
+    }
+    fn wait_until_layer_updated(&self) -> crate::waiters::layer_updated::LayerUpdatedFluentBuilder {
+        crate::waiters::layer_updated::LayerUpdatedFluentBuilder::new(self.handle.clone())
     }
 }
 
@@ -249,6 +259,8 @@ mod create_function;
 
 mod create_function_url_config;
 
+mod create_layer;
+
 /// Operation customization and supporting types.
 ///
 /// The underlying HTTP requests made during an operation can be customized
@@ -296,6 +308,8 @@ mod delete_function_event_invoke_config;
 
 mod delete_function_url_config;
 
+mod delete_layer;
+
 mod delete_layer_version;
 
 mod delete_provisioned_concurrency_config;
@@ -333,6 +347,8 @@ mod get_function_recursion_config;
 mod get_function_scaling_config;
 
 mod get_function_url_config;
+
+mod get_layer;
 
 mod get_layer_version;
 
@@ -439,3 +455,5 @@ mod update_function_configuration;
 mod update_function_event_invoke_config;
 
 mod update_function_url_config;
+
+mod update_layer;

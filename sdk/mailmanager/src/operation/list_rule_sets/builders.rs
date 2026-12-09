@@ -115,6 +115,28 @@ impl ListRuleSetsFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_rule_sets::paginator::ListRuleSetsPaginator {
         crate::operation::list_rule_sets::paginator::ListRuleSetsPaginator::new(self.handle, self.inner)
     }
+    ///
+    /// Adds a key-value pair to `Filter`.
+    ///
+    /// To override the contents of this collection use [`set_filter`](Self::set_filter).
+    ///
+    /// <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+    pub fn filter(mut self, k: crate::types::RuleSetFilterKey, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.inner = self.inner.filter(k, v.into());
+        self
+    }
+    /// <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+    pub fn set_filter(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<crate::types::RuleSetFilterKey, ::std::string::String>>,
+    ) -> Self {
+        self.inner = self.inner.set_filter(input);
+        self
+    }
+    /// <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+    pub fn get_filter(&self) -> &::std::option::Option<::std::collections::HashMap<crate::types::RuleSetFilterKey, ::std::string::String>> {
+        self.inner.get_filter()
+    }
     /// <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.next_token(input.into());

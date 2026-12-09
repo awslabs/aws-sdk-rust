@@ -382,20 +382,17 @@ pub fn de_image(
                 builder = builder.set_instance_type_specification(var_29);
             }
             ,
-            s if s.matches("imageId") /* ImageId com.amazonaws.ec2#Image$ImageId */ =>  {
+            s if s.matches("ownerOrganizationPathSet") /* OwnerOrganizationPaths com.amazonaws.ec2#Image$OwnerOrganizationPaths */ =>  {
                 let var_30 =
                     Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
+                        crate::protocol_serde::shape_owner_organization_path_list::de_owner_organization_path_list(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_image_id(var_30);
+                builder = builder.set_owner_organization_paths(var_30);
             }
             ,
-            s if s.matches("imageLocation") /* ImageLocation com.amazonaws.ec2#Image$ImageLocation */ =>  {
+            s if s.matches("imageId") /* ImageId com.amazonaws.ec2#Image$ImageId */ =>  {
                 let var_31 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -405,11 +402,24 @@ pub fn de_image(
                         ?
                     )
                 ;
-                builder = builder.set_image_location(var_31);
+                builder = builder.set_image_id(var_31);
+            }
+            ,
+            s if s.matches("imageLocation") /* ImageLocation com.amazonaws.ec2#Image$ImageLocation */ =>  {
+                let var_32 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_image_location(var_32);
             }
             ,
             s if s.matches("imageState") /* State com.amazonaws.ec2#Image$State */ =>  {
-                let var_32 =
+                let var_33 =
                     Some(
                         Result::<crate::types::ImageState, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::ImageState::from(
@@ -419,23 +429,10 @@ pub fn de_image(
                         ?
                     )
                 ;
-                builder = builder.set_state(var_32);
+                builder = builder.set_state(var_33);
             }
             ,
             s if s.matches("imageOwnerId") /* OwnerId com.amazonaws.ec2#Image$OwnerId */ =>  {
-                let var_33 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_owner_id(var_33);
-            }
-            ,
-            s if s.matches("creationDate") /* CreationDate com.amazonaws.ec2#Image$CreationDate */ =>  {
                 let var_34 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -445,11 +442,24 @@ pub fn de_image(
                         ?
                     )
                 ;
-                builder = builder.set_creation_date(var_34);
+                builder = builder.set_owner_id(var_34);
+            }
+            ,
+            s if s.matches("creationDate") /* CreationDate com.amazonaws.ec2#Image$CreationDate */ =>  {
+                let var_35 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_creation_date(var_35);
             }
             ,
             s if s.matches("isPublic") /* Public com.amazonaws.ec2#Image$Public */ =>  {
-                let var_35 =
+                let var_36 =
                     Some(
                          {
                             <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -460,21 +470,21 @@ pub fn de_image(
                         ?
                     )
                 ;
-                builder = builder.set_public(var_35);
+                builder = builder.set_public(var_36);
             }
             ,
             s if s.matches("productCodes") /* ProductCodes com.amazonaws.ec2#Image$ProductCodes */ =>  {
-                let var_36 =
+                let var_37 =
                     Some(
                         crate::protocol_serde::shape_product_code_list::de_product_code_list(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_product_codes(var_36);
+                builder = builder.set_product_codes(var_37);
             }
             ,
             s if s.matches("architecture") /* Architecture com.amazonaws.ec2#Image$Architecture */ =>  {
-                let var_37 =
+                let var_38 =
                     Some(
                         Result::<crate::types::ArchitectureValues, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::ArchitectureValues::from(
@@ -484,11 +494,11 @@ pub fn de_image(
                         ?
                     )
                 ;
-                builder = builder.set_architecture(var_37);
+                builder = builder.set_architecture(var_38);
             }
             ,
             s if s.matches("imageType") /* ImageType com.amazonaws.ec2#Image$ImageType */ =>  {
-                let var_38 =
+                let var_39 =
                     Some(
                         Result::<crate::types::ImageTypeValues, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::ImageTypeValues::from(
@@ -498,23 +508,10 @@ pub fn de_image(
                         ?
                     )
                 ;
-                builder = builder.set_image_type(var_38);
+                builder = builder.set_image_type(var_39);
             }
             ,
             s if s.matches("kernelId") /* KernelId com.amazonaws.ec2#Image$KernelId */ =>  {
-                let var_39 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_kernel_id(var_39);
-            }
-            ,
-            s if s.matches("ramdiskId") /* RamdiskId com.amazonaws.ec2#Image$RamdiskId */ =>  {
                 let var_40 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -524,11 +521,24 @@ pub fn de_image(
                         ?
                     )
                 ;
-                builder = builder.set_ramdisk_id(var_40);
+                builder = builder.set_kernel_id(var_40);
+            }
+            ,
+            s if s.matches("ramdiskId") /* RamdiskId com.amazonaws.ec2#Image$RamdiskId */ =>  {
+                let var_41 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_ramdisk_id(var_41);
             }
             ,
             s if s.matches("platform") /* Platform com.amazonaws.ec2#Image$Platform */ =>  {
-                let var_41 =
+                let var_42 =
                     Some(
                         Result::<crate::types::PlatformValues, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             crate::types::PlatformValues::from(
@@ -538,7 +548,7 @@ pub fn de_image(
                         ?
                     )
                 ;
-                builder = builder.set_platform(var_41);
+                builder = builder.set_platform(var_42);
             }
             ,
             _ => {}

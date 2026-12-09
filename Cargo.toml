@@ -1,11 +1,11 @@
 [workspace]
 resolver = "2"
 exclude = [
-    "tests/webassembly-wstd",
+    "tests/no-http-02x",
+    "tests/telemetry",
     "tests/no-default-features",
     "tests/webassembly-no-os",
-    "tests/telemetry",
-    "tests/no-http-02x"
+    "tests/webassembly-wstd"
 ]
 members = [
     "sdk/abusesignal",

@@ -6,7 +6,35 @@
 pub struct ValidationException {
     #[allow(missing_docs)] // documentation missing in model
     pub message: ::std::option::Option<::std::string::String>,
+    /// <p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p></li>
+    /// <li>
+    /// <p><code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p></li>
+    /// </ul>
+    pub reason: ::std::option::Option<crate::types::ValidationExceptionReason>,
     pub(crate) meta: ::aws_smithy_types::error::ErrorMetadata,
+}
+impl ValidationException {
+    /// <p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p></li>
+    /// <li>
+    /// <p><code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p></li>
+    /// </ul>
+    pub fn reason(&self) -> ::std::option::Option<&crate::types::ValidationExceptionReason> {
+        self.reason.as_ref()
+    }
 }
 impl ValidationException {
     /// Returns the error message.
@@ -49,6 +77,7 @@ impl ValidationException {
 #[non_exhaustive]
 pub struct ValidationExceptionBuilder {
     pub(crate) message: ::std::option::Option<::std::string::String>,
+    pub(crate) reason: ::std::option::Option<crate::types::ValidationExceptionReason>,
     meta: std::option::Option<::aws_smithy_types::error::ErrorMetadata>,
 }
 impl ValidationExceptionBuilder {
@@ -66,6 +95,50 @@ impl ValidationExceptionBuilder {
     pub fn get_message(&self) -> &::std::option::Option<::std::string::String> {
         &self.message
     }
+    /// <p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p></li>
+    /// <li>
+    /// <p><code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p></li>
+    /// </ul>
+    pub fn reason(mut self, input: crate::types::ValidationExceptionReason) -> Self {
+        self.reason = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p></li>
+    /// <li>
+    /// <p><code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p></li>
+    /// </ul>
+    pub fn set_reason(mut self, input: ::std::option::Option<crate::types::ValidationExceptionReason>) -> Self {
+        self.reason = input;
+        self
+    }
+    /// <p>The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p><code>SECRET_NOT_FOUND</code> – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_ACCESS_SECRET</code> – The resource policy of the secret does not allow access to the secret.</p></li>
+    /// <li>
+    /// <p><code>CANNOT_DECRYPT_SECRET</code> – The KMS key of the secret cannot decrypt the secret.</p></li>
+    /// <li>
+    /// <p><code>SECRET_HAS_INCORRECT_FORMAT</code> – The content of the secret is in a format that Amazon SES does not understand.</p></li>
+    /// </ul>
+    pub fn get_reason(&self) -> &::std::option::Option<crate::types::ValidationExceptionReason> {
+        &self.reason
+    }
     /// Sets error metadata
     pub fn meta(mut self, meta: ::aws_smithy_types::error::ErrorMetadata) -> Self {
         self.meta = Some(meta);
@@ -81,6 +154,7 @@ impl ValidationExceptionBuilder {
     pub fn build(self) -> crate::types::error::ValidationException {
         crate::types::error::ValidationException {
             message: self.message,
+            reason: self.reason,
             meta: self.meta.unwrap_or_default(),
         }
     }

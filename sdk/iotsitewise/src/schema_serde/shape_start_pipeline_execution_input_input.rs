@@ -52,6 +52,17 @@ static STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_PRIORITY: ::aws_smithy_schem
     "executionPriority",
     4,
 );
+static STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_ARTIFACTS_PERSISTENCE_CONFIGURATION_OVERRIDES: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.iotsitewise.synthetic#StartPipelineExecutionInput$executionArtifactsPersistenceConfigurationOverrides",
+            "com.amazonaws.iotsitewise.synthetic",
+            "StartPipelineExecutionInput",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "executionArtifactsPersistenceConfigurationOverrides",
+        5,
+    );
 static STARTPIPELINEEXECUTIONINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.iotsitewise.synthetic#StartPipelineExecutionInput$clientToken",
@@ -60,7 +71,7 @@ static STARTPIPELINEEXECUTIONINPUT_MEMBER_CLIENT_TOKEN: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::String,
     "clientToken",
-    5,
+    6,
 );
 static STARTPIPELINEEXECUTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -75,6 +86,7 @@ static STARTPIPELINEEXECUTIONINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> 
         &STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_ENVIRONMENT_VARIABLE_OVERRIDES,
         &STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_MOUNT_OVERRIDES,
         &STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_PRIORITY,
+        &STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_ARTIFACTS_PERSISTENCE_CONFIGURATION_OVERRIDES,
         &STARTPIPELINEEXECUTIONINPUT_MEMBER_CLIENT_TOKEN,
     ],
 )
@@ -113,6 +125,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::start_
         }
         if let Some(ref val) = self.execution_priority {
             ser.write_integer(&STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_PRIORITY, *val)?;
+        }
+        if let Some(ref val) = self.execution_artifacts_persistence_configuration_overrides {
+            ser.write_struct(
+                &STARTPIPELINEEXECUTIONINPUT_MEMBER_EXECUTION_ARTIFACTS_PERSISTENCE_CONFIGURATION_OVERRIDES,
+                val,
+            )?;
         }
         if let Some(ref val) = self.client_token {
             ser.write_string(&STARTPIPELINEEXECUTIONINPUT_MEMBER_CLIENT_TOKEN, val)?;
@@ -170,6 +188,14 @@ impl crate::operation::start_pipeline_execution::builders::StartPipelineExecutio
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.execution_artifacts_persistence_configuration_overrides =
+                            Some(crate::types::ArtifactsPersistenceConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

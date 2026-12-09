@@ -3,12 +3,18 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListRuleSetsInput {
+    /// <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+    pub filter: ::std::option::Option<::std::collections::HashMap<crate::types::RuleSetFilterKey, ::std::string::String>>,
     /// <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
     /// <p>The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.</p>
     pub page_size: ::std::option::Option<i32>,
 }
 impl ListRuleSetsInput {
+    /// <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+    pub fn filter(&self) -> ::std::option::Option<&::std::collections::HashMap<crate::types::RuleSetFilterKey, ::std::string::String>> {
+        self.filter.as_ref()
+    }
     /// <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
@@ -29,10 +35,34 @@ impl ListRuleSetsInput {
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::default::Default, ::std::fmt::Debug)]
 #[non_exhaustive]
 pub struct ListRuleSetsInputBuilder {
+    pub(crate) filter: ::std::option::Option<::std::collections::HashMap<crate::types::RuleSetFilterKey, ::std::string::String>>,
     pub(crate) next_token: ::std::option::Option<::std::string::String>,
     pub(crate) page_size: ::std::option::Option<i32>,
 }
 impl ListRuleSetsInputBuilder {
+    /// Adds a key-value pair to `filter`.
+    ///
+    /// To override the contents of this collection use [`set_filter`](Self::set_filter).
+    ///
+    /// <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+    pub fn filter(mut self, k: crate::types::RuleSetFilterKey, v: impl ::std::convert::Into<::std::string::String>) -> Self {
+        let mut hash_map = self.filter.unwrap_or_default();
+        hash_map.insert(k, v.into());
+        self.filter = ::std::option::Option::Some(hash_map);
+        self
+    }
+    /// <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+    pub fn set_filter(
+        mut self,
+        input: ::std::option::Option<::std::collections::HashMap<crate::types::RuleSetFilterKey, ::std::string::String>>,
+    ) -> Self {
+        self.filter = input;
+        self
+    }
+    /// <p>The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is <code>CONTAINS_ACTION_TYPE</code>. For example, the key <code>CONTAINS_ACTION_TYPE</code> with the value <code>REPLY</code> returns only the rule sets that contain at least one Reply action.</p>
+    pub fn get_filter(&self) -> &::std::option::Option<::std::collections::HashMap<crate::types::RuleSetFilterKey, ::std::string::String>> {
+        &self.filter
+    }
     /// <p>If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.next_token = ::std::option::Option::Some(input.into());
@@ -66,6 +96,7 @@ impl ListRuleSetsInputBuilder {
         self,
     ) -> ::std::result::Result<crate::operation::list_rule_sets::ListRuleSetsInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::list_rule_sets::ListRuleSetsInput {
+            filter: self.filter,
             next_token: self.next_token,
             page_size: self.page_size,
         })

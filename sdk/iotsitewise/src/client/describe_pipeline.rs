@@ -13,6 +13,7 @@ impl super::Client {
     ///   - [`pipeline_arn(String)`](crate::operation::describe_pipeline::DescribePipelineOutput::pipeline_arn): <p>The ARN of the pipeline.</p>
     ///   - [`version(String)`](crate::operation::describe_pipeline::DescribePipelineOutput::version): <p>The version of the pipeline.</p>
     ///   - [`environment_variables(Option<HashMap::<String, String>>)`](crate::operation::describe_pipeline::DescribePipelineOutput::environment_variables): <p>The environment variables shared across all compute nodes in the pipeline.</p>
+    ///   - [`artifacts_persistence_configuration(Option<ArtifactsPersistenceConfiguration>)`](crate::operation::describe_pipeline::DescribePipelineOutput::artifacts_persistence_configuration): <p>The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.</p>
     ///   - [`computations(Vec::<ComputeNode>)`](crate::operation::describe_pipeline::DescribePipelineOutput::computations): <p>The list of compute nodes that form the pipeline DAG.</p>
     ///   - [`status(Option<ResourceStatus>)`](crate::operation::describe_pipeline::DescribePipelineOutput::status): <p>The current lifecycle status of the pipeline.</p>
     ///   - [`created_at(DateTime)`](crate::operation::describe_pipeline::DescribePipelineOutput::created_at): <p>The time the pipeline was created, in Unix epoch time.</p>

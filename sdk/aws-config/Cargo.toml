@@ -53,7 +53,7 @@ version = "1.11.0"
 [dependencies.aws-sdk-sts]
 path = "../sts"
 default-features = false
-version = "1.132.0"
+version = "1.133.0"
 
 [dependencies.aws-smithy-async]
 path = "../aws-smithy-async"
@@ -104,7 +104,7 @@ version = "0.1"
 path = "../sso"
 default-features = false
 optional = true
-version = "1.124.0"
+version = "1.125.0"
 
 [dependencies.sha1]
 version = "0.10"
@@ -122,7 +122,7 @@ optional = true
 path = "../ssooidc"
 default-features = false
 optional = true
-version = "1.126.0"
+version = "1.127.0"
 
 [dependencies.p256]
 version = "0.14.0"
@@ -136,7 +136,7 @@ optional = true
 path = "../signin"
 default-features = false
 optional = true
-version = "1.39.0"
+version = "1.40.0"
 
 [dependencies.base64-simd]
 version = "0.8.0"

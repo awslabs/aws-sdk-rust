@@ -23,7 +23,7 @@ impl crate::operation::update_resolver_type::builders::UpdateResolverTypeInputBu
 /// Fluent builder constructing a request to `UpdateResolverType`.
 ///
 /// <p>Updates the resolver type for a case.</p><important>
-/// <p>This is a one-way action and cannot be reversed.</p>
+/// <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p>
 /// </important>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct UpdateResolverTypeFluentBuilder {
@@ -126,16 +126,19 @@ impl UpdateResolverTypeFluentBuilder {
         self.inner.get_case_id()
     }
     /// <p>Required element for UpdateResolverType to identify the new resolver.</p>
+    /// <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
     pub fn resolver_type(mut self, input: crate::types::ResolverType) -> Self {
         self.inner = self.inner.resolver_type(input);
         self
     }
     /// <p>Required element for UpdateResolverType to identify the new resolver.</p>
+    /// <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
     pub fn set_resolver_type(mut self, input: ::std::option::Option<crate::types::ResolverType>) -> Self {
         self.inner = self.inner.set_resolver_type(input);
         self
     }
     /// <p>Required element for UpdateResolverType to identify the new resolver.</p>
+    /// <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
     pub fn get_resolver_type(&self) -> &::std::option::Option<crate::types::ResolverType> {
         self.inner.get_resolver_type()
     }

@@ -683,9 +683,11 @@ pub enum ListTagsForResourceError {
     AccessDeniedException(crate::types::error::AccessDeniedException),
     /// <p></p>
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
-    /// <p></p>
+    /// <p>Returned when the request contains invalid parameters.</p>
+    /// <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
     ValidationException(crate::types::error::ValidationException),
-    /// <p></p>
+    /// <p>Returned when there is a conflict with the current state of the resource.</p>
+    /// <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
     ConflictException(crate::types::error::ConflictException),
     /// <p></p>
     InternalServerException(crate::types::error::InternalServerException),

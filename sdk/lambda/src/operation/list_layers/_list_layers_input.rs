@@ -13,6 +13,8 @@ pub struct ListLayersInput {
     pub marker: ::std::option::Option<::std::string::String>,
     /// <p>The maximum number of layers to return.</p>
     pub max_items: ::std::option::Option<i32>,
+    /// <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+    pub states: ::std::option::Option<::std::vec::Vec<crate::types::LayerStateFilter>>,
 }
 impl ListLayersInput {
     /// <p>The compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architecture</a>.</p>
@@ -33,6 +35,12 @@ impl ListLayersInput {
     pub fn max_items(&self) -> ::std::option::Option<i32> {
         self.max_items
     }
+    /// <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.states.is_none()`.
+    pub fn states(&self) -> &[crate::types::LayerStateFilter] {
+        self.states.as_deref().unwrap_or_default()
+    }
 }
 impl ListLayersInput {
     /// Creates a new builder-style object to manufacture [`ListLayersInput`](crate::operation::list_layers::ListLayersInput).
@@ -49,6 +57,7 @@ pub struct ListLayersInputBuilder {
     pub(crate) compatible_runtime: ::std::option::Option<crate::types::Runtime>,
     pub(crate) marker: ::std::option::Option<::std::string::String>,
     pub(crate) max_items: ::std::option::Option<i32>,
+    pub(crate) states: ::std::option::Option<::std::vec::Vec<crate::types::LayerStateFilter>>,
 }
 impl ListLayersInputBuilder {
     /// <p>The compatible <a href="https://docs.aws.amazon.com/lambda/latest/dg/foundation-arch.html">instruction set architecture</a>.</p>
@@ -113,6 +122,26 @@ impl ListLayersInputBuilder {
     pub fn get_max_items(&self) -> &::std::option::Option<i32> {
         &self.max_items
     }
+    /// Appends an item to `states`.
+    ///
+    /// To override the contents of this collection use [`set_states`](Self::set_states).
+    ///
+    /// <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+    pub fn states(mut self, input: crate::types::LayerStateFilter) -> Self {
+        let mut v = self.states.unwrap_or_default();
+        v.push(input);
+        self.states = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+    pub fn set_states(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::LayerStateFilter>>) -> Self {
+        self.states = input;
+        self
+    }
+    /// <p>Filters the list by layer state. Use <code>None</code> to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.</p>
+    pub fn get_states(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::LayerStateFilter>> {
+        &self.states
+    }
     /// Consumes the builder and constructs a [`ListLayersInput`](crate::operation::list_layers::ListLayersInput).
     pub fn build(self) -> ::std::result::Result<crate::operation::list_layers::ListLayersInput, ::aws_smithy_types::error::operation::BuildError> {
         ::std::result::Result::Ok(crate::operation::list_layers::ListLayersInput {
@@ -120,6 +149,7 @@ impl ListLayersInputBuilder {
             compatible_runtime: self.compatible_runtime,
             marker: self.marker,
             max_items: self.max_items,
+            states: self.states,
         })
     }
 }

@@ -22,7 +22,7 @@ impl crate::operation::restore_fhir_datastore::builders::RestoreFhirDatastoreInp
 }
 /// Fluent builder constructing a request to `RestoreFHIRDatastore`.
 ///
-/// Restore a backup-enabled data store to a point in time. Creates a new data store from the backup.
+/// Restore a backup-enabled data store to a point in time. Creates a new data store from the backup. This operation is in preview and is available only to allowlisted accounts.
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct RestoreFHIRDatastoreFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

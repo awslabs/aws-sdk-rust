@@ -43,6 +43,28 @@ static LISTLAYERSINPUT_MEMBER_MAX_ITEMS: ::aws_smithy_schema::Schema<'static> = 
     3,
 )
 .with_http_query("MaxItems");
+static LISTLAYERSINPUT_MEMBER_STATES_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.lambda#LayerStateFilters$member",
+        "com.amazonaws.lambda",
+        "LayerStateFilters",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "member",
+    0,
+);
+static LISTLAYERSINPUT_MEMBER_STATES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.lambda.synthetic#ListLayersInput$States",
+        "com.amazonaws.lambda.synthetic",
+        "ListLayersInput",
+    ),
+    ::aws_smithy_schema::ShapeType::List,
+    "States",
+    4,
+)
+.with_http_query("States")
+.with_list_member(&LISTLAYERSINPUT_MEMBER_STATES_MEMBER);
 static LISTLAYERSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.lambda.synthetic#ListLayersInput",
@@ -55,6 +77,7 @@ static LISTLAYERSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smit
         &LISTLAYERSINPUT_MEMBER_COMPATIBLE_RUNTIME,
         &LISTLAYERSINPUT_MEMBER_MARKER,
         &LISTLAYERSINPUT_MEMBER_MAX_ITEMS,
+        &LISTLAYERSINPUT_MEMBER_STATES,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new("GET", "/2018-10-31/layers", None))
@@ -86,6 +109,17 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::list_l
         }
         if let Some(ref val) = self.max_items {
             ser.write_integer(&LISTLAYERSINPUT_MEMBER_MAX_ITEMS, *val)?;
+        }
+        if let Some(ref val) = self.states {
+            ser.write_list(
+                &LISTLAYERSINPUT_MEMBER_STATES,
+                &|ser: &mut dyn ::aws_smithy_schema::serde::ShapeSerializer| {
+                    for item in val {
+                        ser.write_string(&aws_smithy_schema::prelude::STRING, item.as_str())?;
+                    }
+                    Ok(())
+                },
+            )?;
         }
         Ok(())
     }
@@ -130,6 +164,22 @@ impl crate::operation::list_layers::builders::ListLayersInputBuilder {
                         deser.read_null()?;
                     } else {
                         self.max_items = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(4) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.states = Some({
+                            let mut container = Vec::new();
+                            deser.read_list(member, &mut |deser| {
+                                container.push(crate::types::LayerStateFilter::from(
+                                    deser.read_string(&::aws_smithy_schema::prelude::STRING)?.as_str(),
+                                ));
+                                Ok(())
+                            })?;
+                            container
+                        });
                     }
                 }
                 _ => {}

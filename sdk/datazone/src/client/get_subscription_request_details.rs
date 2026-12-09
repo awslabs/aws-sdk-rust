@@ -20,6 +20,7 @@ impl super::Client {
     ///   - [`decision_comment(Option<String>)`](crate::operation::get_subscription_request_details::GetSubscriptionRequestDetailsOutput::decision_comment): <p>The decision comment of the subscription request.</p>
     ///   - [`existing_subscription_id(Option<String>)`](crate::operation::get_subscription_request_details::GetSubscriptionRequestDetailsOutput::existing_subscription_id): <p>The ID of the existing subscription.</p>
     ///   - [`metadata_forms(Option<Vec::<FormOutput>>)`](crate::operation::get_subscription_request_details::GetSubscriptionRequestDetailsOutput::metadata_forms): <p>The metadata forms included in the subscription request.</p>
+    ///   - [`default_subscribed_location(Option<SubscribedLocation>)`](crate::operation::get_subscription_request_details::GetSubscriptionRequestDetailsOutput::default_subscribed_location): <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
     /// - On failure, responds with [`SdkError<GetSubscriptionRequestDetailsError>`](crate::operation::get_subscription_request_details::GetSubscriptionRequestDetailsError)
     pub fn get_subscription_request_details(
         &self,

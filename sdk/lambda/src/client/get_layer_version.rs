@@ -3,7 +3,7 @@ impl super::Client {
     /// Constructs a fluent builder for the [`GetLayerVersion`](crate::operation::get_layer_version::builders::GetLayerVersionFluentBuilder) operation.
     ///
     /// - The fluent builder is configurable:
-    ///   - [`layer_name(impl Into<String>)`](crate::operation::get_layer_version::builders::GetLayerVersionFluentBuilder::layer_name) / [`set_layer_name(Option<String>)`](crate::operation::get_layer_version::builders::GetLayerVersionFluentBuilder::set_layer_name):<br>required: **true**<br><p>The name or Amazon Resource Name (ARN) of the layer.</p><br>
+    ///   - [`layer_name(impl Into<String>)`](crate::operation::get_layer_version::builders::GetLayerVersionFluentBuilder::layer_name) / [`set_layer_name(Option<String>)`](crate::operation::get_layer_version::builders::GetLayerVersionFluentBuilder::set_layer_name):<br>required: **true**<br><p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p><br>
     ///   - [`version_number(i64)`](crate::operation::get_layer_version::builders::GetLayerVersionFluentBuilder::version_number) / [`set_version_number(Option<i64>)`](crate::operation::get_layer_version::builders::GetLayerVersionFluentBuilder::set_version_number):<br>required: **true**<br><p>The version number.</p><br>
     /// - On success, responds with [`GetLayerVersionOutput`](crate::operation::get_layer_version::GetLayerVersionOutput) with field(s):
     ///   - [`content(Option<LayerVersionContentOutput>)`](crate::operation::get_layer_version::GetLayerVersionOutput::content): <p>Details about the layer version.</p>

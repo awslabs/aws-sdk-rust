@@ -47,9 +47,13 @@ pub use crate::types::error::_stack_refactor_not_found_exception::StackRefactorN
 
 pub use crate::types::error::_hook_result_not_found_exception::HookResultNotFoundExceptionBuilder;
 
+pub use crate::types::error::_type_policy_not_found_exception::TypePolicyNotFoundExceptionBuilder;
+
 pub use crate::types::error::_stack_not_found_exception::StackNotFoundExceptionBuilder;
 
 pub use crate::types::error::_resource_scan_in_progress_exception::ResourceScanInProgressExceptionBuilder;
+
+pub use crate::types::error::_validation_exception::ValidationExceptionBuilder;
 
 pub use crate::types::error::_invalid_state_transition_exception::InvalidStateTransitionExceptionBuilder;
 

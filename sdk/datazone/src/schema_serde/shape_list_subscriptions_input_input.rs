@@ -98,6 +98,17 @@ static LISTSUBSCRIPTIONSINPUT_MEMBER_APPROVER_PROJECT_ID: ::aws_smithy_schema::S
     8,
 )
 .with_http_query("approverProjectId");
+static LISTSUBSCRIPTIONSINPUT_MEMBER_REQUESTER_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.datazone.synthetic#ListSubscriptionsInput$requesterId",
+        "com.amazonaws.datazone.synthetic",
+        "ListSubscriptionsInput",
+    ),
+    ::aws_smithy_schema::ShapeType::String,
+    "requesterId",
+    9,
+)
+.with_http_query("requesterId");
 static LISTSUBSCRIPTIONSINPUT_MEMBER_SORT_BY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#ListSubscriptionsInput$sortBy",
@@ -106,7 +117,7 @@ static LISTSUBSCRIPTIONSINPUT_MEMBER_SORT_BY: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::String,
     "sortBy",
-    9,
+    10,
 )
 .with_http_query("sortBy");
 static LISTSUBSCRIPTIONSINPUT_MEMBER_SORT_ORDER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -117,7 +128,7 @@ static LISTSUBSCRIPTIONSINPUT_MEMBER_SORT_ORDER: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "sortOrder",
-    10,
+    11,
 )
 .with_http_query("sortOrder");
 static LISTSUBSCRIPTIONSINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -128,7 +139,7 @@ static LISTSUBSCRIPTIONSINPUT_MEMBER_MAX_RESULTS: ::aws_smithy_schema::Schema<'s
     ),
     ::aws_smithy_schema::ShapeType::Integer,
     "maxResults",
-    11,
+    12,
 )
 .with_http_query("maxResults");
 static LISTSUBSCRIPTIONSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -139,7 +150,7 @@ static LISTSUBSCRIPTIONSINPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::String,
     "nextToken",
-    12,
+    13,
 )
 .with_http_query("nextToken");
 static LISTSUBSCRIPTIONSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -159,6 +170,7 @@ static LISTSUBSCRIPTIONSINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::a
         &LISTSUBSCRIPTIONSINPUT_MEMBER_OWNING_USER_ID,
         &LISTSUBSCRIPTIONSINPUT_MEMBER_OWNING_GROUP_ID,
         &LISTSUBSCRIPTIONSINPUT_MEMBER_APPROVER_PROJECT_ID,
+        &LISTSUBSCRIPTIONSINPUT_MEMBER_REQUESTER_ID,
         &LISTSUBSCRIPTIONSINPUT_MEMBER_SORT_BY,
         &LISTSUBSCRIPTIONSINPUT_MEMBER_SORT_ORDER,
         &LISTSUBSCRIPTIONSINPUT_MEMBER_MAX_RESULTS,
@@ -213,6 +225,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::list_s
         }
         if let Some(ref val) = self.approver_project_id {
             ser.write_string(&LISTSUBSCRIPTIONSINPUT_MEMBER_APPROVER_PROJECT_ID, val)?;
+        }
+        if let Some(ref val) = self.requester_id {
+            ser.write_string(&LISTSUBSCRIPTIONSINPUT_MEMBER_REQUESTER_ID, val)?;
         }
         if let Some(ref val) = self.sort_by {
             ser.write_string(&LISTSUBSCRIPTIONSINPUT_MEMBER_SORT_BY, val.as_str())?;
@@ -310,24 +325,31 @@ impl crate::operation::list_subscriptions::builders::ListSubscriptionsInputBuild
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.sort_by = Some(crate::types::SortKey::from(deser.read_string(member)?.as_str()));
+                        self.requester_id = Some(deser.read_string(member)?);
                     }
                 }
                 Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.sort_order = Some(crate::types::SortOrder::from(deser.read_string(member)?.as_str()));
+                        self.sort_by = Some(crate::types::SortKey::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(11) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.max_results = Some(deser.read_integer(member)?);
+                        self.sort_order = Some(crate::types::SortOrder::from(deser.read_string(member)?.as_str()));
                     }
                 }
                 Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.max_results = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

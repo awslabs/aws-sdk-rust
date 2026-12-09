@@ -8,7 +8,11 @@ pub struct LayersListItem {
     pub layer_name: ::std::option::Option<::std::string::String>,
     /// <p>The Amazon Resource Name (ARN) of the function layer.</p>
     pub layer_arn: ::std::option::Option<::std::string::String>,
-    /// <p>The newest version of the layer.</p>
+    /// <p>The description of the layer. Not returned for layer versions that have no parent layer.</p>
+    pub description: ::std::option::Option<::std::string::String>,
+    /// <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not returned for layer versions that have no parent layer.</p>
+    pub state: ::std::option::Option<crate::types::LayerState>,
+    /// <p>The newest version of the layer. Not returned when the layer has no versions or is in the <code>Deleting</code> state.</p>
     pub latest_matching_version: ::std::option::Option<crate::types::LayerVersionsListItem>,
 }
 impl LayersListItem {
@@ -20,7 +24,15 @@ impl LayersListItem {
     pub fn layer_arn(&self) -> ::std::option::Option<&str> {
         self.layer_arn.as_deref()
     }
-    /// <p>The newest version of the layer.</p>
+    /// <p>The description of the layer. Not returned for layer versions that have no parent layer.</p>
+    pub fn description(&self) -> ::std::option::Option<&str> {
+        self.description.as_deref()
+    }
+    /// <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not returned for layer versions that have no parent layer.</p>
+    pub fn state(&self) -> ::std::option::Option<&crate::types::LayerState> {
+        self.state.as_ref()
+    }
+    /// <p>The newest version of the layer. Not returned when the layer has no versions or is in the <code>Deleting</code> state.</p>
     pub fn latest_matching_version(&self) -> ::std::option::Option<&crate::types::LayerVersionsListItem> {
         self.latest_matching_version.as_ref()
     }
@@ -38,6 +50,8 @@ impl LayersListItem {
 pub struct LayersListItemBuilder {
     pub(crate) layer_name: ::std::option::Option<::std::string::String>,
     pub(crate) layer_arn: ::std::option::Option<::std::string::String>,
+    pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) state: ::std::option::Option<crate::types::LayerState>,
     pub(crate) latest_matching_version: ::std::option::Option<crate::types::LayerVersionsListItem>,
 }
 impl LayersListItemBuilder {
@@ -69,17 +83,45 @@ impl LayersListItemBuilder {
     pub fn get_layer_arn(&self) -> &::std::option::Option<::std::string::String> {
         &self.layer_arn
     }
-    /// <p>The newest version of the layer.</p>
+    /// <p>The description of the layer. Not returned for layer versions that have no parent layer.</p>
+    pub fn description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The description of the layer. Not returned for layer versions that have no parent layer.</p>
+    pub fn set_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.description = input;
+        self
+    }
+    /// <p>The description of the layer. Not returned for layer versions that have no parent layer.</p>
+    pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.description
+    }
+    /// <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not returned for layer versions that have no parent layer.</p>
+    pub fn state(mut self, input: crate::types::LayerState) -> Self {
+        self.state = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not returned for layer versions that have no parent layer.</p>
+    pub fn set_state(mut self, input: ::std::option::Option<crate::types::LayerState>) -> Self {
+        self.state = input;
+        self
+    }
+    /// <p>The current state of the layer. Possible values are <code>Pending</code>, <code>Active</code>, <code>Failed</code>, and <code>Deleting</code>. Not returned for layer versions that have no parent layer.</p>
+    pub fn get_state(&self) -> &::std::option::Option<crate::types::LayerState> {
+        &self.state
+    }
+    /// <p>The newest version of the layer. Not returned when the layer has no versions or is in the <code>Deleting</code> state.</p>
     pub fn latest_matching_version(mut self, input: crate::types::LayerVersionsListItem) -> Self {
         self.latest_matching_version = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The newest version of the layer.</p>
+    /// <p>The newest version of the layer. Not returned when the layer has no versions or is in the <code>Deleting</code> state.</p>
     pub fn set_latest_matching_version(mut self, input: ::std::option::Option<crate::types::LayerVersionsListItem>) -> Self {
         self.latest_matching_version = input;
         self
     }
-    /// <p>The newest version of the layer.</p>
+    /// <p>The newest version of the layer. Not returned when the layer has no versions or is in the <code>Deleting</code> state.</p>
     pub fn get_latest_matching_version(&self) -> &::std::option::Option<crate::types::LayerVersionsListItem> {
         &self.latest_matching_version
     }
@@ -88,6 +130,8 @@ impl LayersListItemBuilder {
         crate::types::LayersListItem {
             layer_name: self.layer_name,
             layer_arn: self.layer_arn,
+            description: self.description,
+            state: self.state,
             latest_matching_version: self.latest_matching_version,
         }
     }

@@ -3,7 +3,7 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct AddLayerVersionPermissionInput {
-    /// <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+    /// <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
     pub layer_name: ::std::option::Option<::std::string::String>,
     /// <p>The version number.</p>
     pub version_number: ::std::option::Option<i64>,
@@ -19,7 +19,7 @@ pub struct AddLayerVersionPermissionInput {
     pub revision_id: ::std::option::Option<::std::string::String>,
 }
 impl AddLayerVersionPermissionInput {
-    /// <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+    /// <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
     pub fn layer_name(&self) -> ::std::option::Option<&str> {
         self.layer_name.as_deref()
     }
@@ -68,18 +68,18 @@ pub struct AddLayerVersionPermissionInputBuilder {
     pub(crate) revision_id: ::std::option::Option<::std::string::String>,
 }
 impl AddLayerVersionPermissionInputBuilder {
-    /// <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+    /// <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
     /// This field is required.
     pub fn layer_name(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.layer_name = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+    /// <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
     pub fn set_layer_name(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.layer_name = input;
         self
     }
-    /// <p>The name or Amazon Resource Name (ARN) of the layer.</p>
+    /// <p>The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.</p>
     pub fn get_layer_name(&self) -> &::std::option::Option<::std::string::String> {
         &self.layer_name
     }

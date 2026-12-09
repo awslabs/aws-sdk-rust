@@ -121,6 +121,14 @@ pub(crate) fn de_get_archive_message(
             "Envelope" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                 Ok(builder.set_envelope(Some(crate::protocol_serde::shape_envelope::de_envelope(decoder, depth + 1)?)))
             })?,
+            "Thread" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(
+                    builder.set_thread(Some(crate::protocol_serde::shape_archive_message_thread::de_archive_message_thread(
+                        decoder,
+                        depth + 1,
+                    )?)),
+                )
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

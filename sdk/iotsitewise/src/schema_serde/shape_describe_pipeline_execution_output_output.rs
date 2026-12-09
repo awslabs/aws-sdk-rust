@@ -100,6 +100,39 @@ static DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_EXECUTION_PRIORITY: ::aws_smithy_s
     "executionPriority",
     9,
 );
+static DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.iotsitewise.synthetic#DescribePipelineExecutionOutput$artifactsPersistenceConfiguration",
+            "com.amazonaws.iotsitewise.synthetic",
+            "DescribePipelineExecutionOutput",
+        ),
+        ::aws_smithy_schema::ShapeType::Structure,
+        "artifactsPersistenceConfiguration",
+        10,
+    );
+static DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_STATUS: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.iotsitewise.synthetic#DescribePipelineExecutionOutput$artifactsPersistenceStatus",
+            "com.amazonaws.iotsitewise.synthetic",
+            "DescribePipelineExecutionOutput",
+        ),
+        ::aws_smithy_schema::ShapeType::String,
+        "artifactsPersistenceStatus",
+        11,
+    );
+static DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_EXPIRES_AT: ::aws_smithy_schema::Schema<'static> =
+    ::aws_smithy_schema::Schema::new_member(
+        ::aws_smithy_schema::ShapeId::from_parts(
+            "com.amazonaws.iotsitewise.synthetic#DescribePipelineExecutionOutput$artifactsPersistenceExpiresAt",
+            "com.amazonaws.iotsitewise.synthetic",
+            "DescribePipelineExecutionOutput",
+        ),
+        ::aws_smithy_schema::ShapeType::Timestamp,
+        "artifactsPersistenceExpiresAt",
+        12,
+    );
 static DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_COMPUTE_NODE_EXECUTION_DETAILS_MEMBER: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
         ::aws_smithy_schema::ShapeId::from_parts(
@@ -120,7 +153,7 @@ static DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_COMPUTE_NODE_EXECUTION_DETAILS: ::
         ),
         ::aws_smithy_schema::ShapeType::List,
         "computeNodeExecutionDetails",
-        10,
+        13,
     )
     .with_list_member(&DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_COMPUTE_NODE_EXECUTION_DETAILS_MEMBER);
 static DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -131,7 +164,7 @@ static DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_NEXT_TOKEN: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::String,
     "nextToken",
-    11,
+    14,
 );
 static DESCRIBEPIPELINEEXECUTIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -151,6 +184,9 @@ static DESCRIBEPIPELINEEXECUTIONOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'stat
         &DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_REQUEST_ENVIRONMENT_VARIABLES,
         &DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_REQUEST_MOUNT_OVERRIDES,
         &DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_EXECUTION_PRIORITY,
+        &DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION,
+        &DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_STATUS,
+        &DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_EXPIRES_AT,
         &DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_COMPUTE_NODE_EXECUTION_DETAILS,
         &DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_NEXT_TOKEN,
     ],
@@ -203,6 +239,15 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::descri
         }
         if let Some(ref val) = self.execution_priority {
             ser.write_integer(&DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_EXECUTION_PRIORITY, *val)?;
+        }
+        if let Some(ref val) = self.artifacts_persistence_configuration {
+            ser.write_struct(&DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_CONFIGURATION, val)?;
+        }
+        if let Some(ref val) = self.artifacts_persistence_status {
+            ser.write_string(&DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_STATUS, val.as_str())?;
+        }
+        if let Some(ref val) = self.artifacts_persistence_expires_at {
+            ser.write_timestamp(&DESCRIBEPIPELINEEXECUTIONOUTPUT_MEMBER_ARTIFACTS_PERSISTENCE_EXPIRES_AT, val)?;
         }
         {
             let val = &self.compute_node_execution_details;
@@ -292,6 +337,27 @@ impl crate::operation::describe_pipeline_execution::builders::DescribePipelineEx
                     }
                 }
                 Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.artifacts_persistence_configuration = Some(crate::types::ArtifactsPersistenceConfiguration::deserialize(deser)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.artifacts_persistence_status = Some(crate::types::ArtifactsPersistenceStatus::from(deser.read_string(member)?.as_str()));
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.artifacts_persistence_expires_at = Some(deser.read_timestamp(member)?);
+                    }
+                }
+                Some(13) => {
                     self.compute_node_execution_details = Some({
                         let mut container = Vec::new();
                         deser.read_list(member, &mut |deser| {
@@ -301,7 +367,7 @@ impl crate::operation::describe_pipeline_execution::builders::DescribePipelineEx
                         container
                     });
                 }
-                Some(11) => {
+                Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

@@ -1577,6 +1577,59 @@ impl From<crate::operation::delete_pipeline::DeletePipelineError> for Error {
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError> for Error {
+    fn from(err: crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError) -> Self {
+        match err {
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError::ConflictingOperationException(inner) => {
+                Error::ConflictingOperationException(inner)
+            }
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError::InternalFailureException(inner) => {
+                Error::InternalFailureException(inner)
+            }
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError::InvalidRequestException(inner) => {
+                Error::InvalidRequestException(inner)
+            }
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::delete_pipeline_execution_artifacts::DeletePipelineExecutionArtifactsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_portal::DeletePortalError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -4362,6 +4415,51 @@ impl From<crate::operation::put_storage_configuration::PutStorageConfigurationEr
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError> for Error {
+    fn from(err: crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError) -> Self {
+        match err {
+            crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError::ConflictingOperationException(inner) => {
+                Error::ConflictingOperationException(inner)
+            }
+            crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError::InternalFailureException(inner) => {
+                Error::InternalFailureException(inner)
+            }
+            crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError::InvalidRequestException(inner) => {
+                Error::InvalidRequestException(inner)
+            }
+            crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError::LimitExceededException(inner) => {
+                Error::LimitExceededException(inner)
+            }
+            crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::redrive_pipeline_execution::RedrivePipelineExecutionError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::start_pipeline_execution::StartPipelineExecutionError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -4974,6 +5072,7 @@ impl From<crate::operation::update_task::UpdateTaskError> for Error {
             crate::operation::update_task::UpdateTaskError::ConflictingOperationException(inner) => Error::ConflictingOperationException(inner),
             crate::operation::update_task::UpdateTaskError::InternalFailureException(inner) => Error::InternalFailureException(inner),
             crate::operation::update_task::UpdateTaskError::InvalidRequestException(inner) => Error::InvalidRequestException(inner),
+            crate::operation::update_task::UpdateTaskError::LimitExceededException(inner) => Error::LimitExceededException(inner),
             crate::operation::update_task::UpdateTaskError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::update_task::UpdateTaskError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::update_task::UpdateTaskError::Unhandled(inner) => Error::Unhandled(inner),

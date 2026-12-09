@@ -2131,6 +2131,14 @@ pub(crate) mod shape_disable_aws_network_performance_metric_subscription;
 
 pub(crate) mod shape_disable_aws_network_performance_metric_subscription_input;
 
+pub(crate) mod shape_disable_aws_organizations_feature;
+
+pub(crate) mod shape_disable_aws_organizations_feature_input;
+
+pub(crate) mod shape_disable_aws_organizations_management;
+
+pub(crate) mod shape_disable_aws_organizations_management_input;
+
 pub(crate) mod shape_disable_capacity_manager;
 
 pub(crate) mod shape_disable_capacity_manager_input;
@@ -2303,6 +2311,14 @@ pub(crate) mod shape_enable_aws_network_performance_metric_subscription;
 
 pub(crate) mod shape_enable_aws_network_performance_metric_subscription_input;
 
+pub(crate) mod shape_enable_aws_organizations_feature;
+
+pub(crate) mod shape_enable_aws_organizations_feature_input;
+
+pub(crate) mod shape_enable_aws_organizations_management;
+
+pub(crate) mod shape_enable_aws_organizations_management_input;
+
 pub(crate) mod shape_enable_capacity_manager;
 
 pub(crate) mod shape_enable_capacity_manager_input;
@@ -2430,6 +2446,10 @@ pub(crate) mod shape_get_associated_ipv6_pool_cidrs_input;
 pub(crate) mod shape_get_aws_network_performance_data;
 
 pub(crate) mod shape_get_aws_network_performance_data_input;
+
+pub(crate) mod shape_get_aws_organizations_feature_state;
+
+pub(crate) mod shape_get_aws_organizations_feature_state_input;
 
 pub(crate) mod shape_get_capacity_manager_attributes;
 
@@ -6053,6 +6073,8 @@ pub(crate) mod shape_nitro_tpm_info;
 
 pub(crate) mod shape_on_demand_options;
 
+pub(crate) mod shape_owner_organization_path_list;
+
 pub(crate) mod shape_path_component;
 
 pub(crate) mod shape_pci_id;
@@ -6410,6 +6432,8 @@ pub(crate) mod shape_neuron_device_info_list;
 pub(crate) mod shape_nitro_tpm_supported_versions_list;
 
 pub(crate) mod shape_occurrence_day_set;
+
+pub(crate) mod shape_owner_organization_path;
 
 pub(crate) mod shape_path_statement;
 

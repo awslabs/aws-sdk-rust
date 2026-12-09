@@ -15,6 +15,12 @@ pub mod function_updated;
 /// Supporting types for the `function_updated_v2` waiter.
 pub mod function_updated_v2;
 
+/// Supporting types for the `layer_active` waiter.
+pub mod layer_active;
+
+/// Supporting types for the `layer_updated` waiter.
+pub mod layer_updated;
+
 /// Supporting types for the `published_version_active` waiter.
 pub mod published_version_active;
 

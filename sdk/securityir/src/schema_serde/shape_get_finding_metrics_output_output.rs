@@ -39,6 +39,16 @@ static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRIAGED_FALSE_POSITIVE: ::aws_smi
     "findingsTriagedFalsePositive",
     3,
 );
+static GETFINDINGMETRICSOUTPUT_MEMBER_TOTAL_FINDINGS_INVESTIGATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.securityir.synthetic#GetFindingMetricsOutput$totalFindingsInvestigated",
+        "com.amazonaws.securityir.synthetic",
+        "GetFindingMetricsOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Long,
+    "totalFindingsInvestigated",
+    4,
+);
 static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.securityir.synthetic#GetFindingMetricsOutput$findingsInvestigated",
@@ -47,7 +57,7 @@ static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "findingsInvestigated",
-    4,
+    5,
 );
 static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED_FALSE_POSITIVE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -58,7 +68,7 @@ static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED_FALSE_POSITIVE: ::aw
         ),
         ::aws_smithy_schema::ShapeType::Long,
         "findingsInvestigatedFalsePositive",
-        5,
+        6,
     );
 static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -68,7 +78,7 @@ static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED: ::aws_smithy_schema::S
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "findingsEscalated",
-    6,
+    7,
 );
 static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED_FALSE_POSITIVE: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -79,7 +89,7 @@ static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED_FALSE_POSITIVE: ::aws_s
         ),
         ::aws_smithy_schema::ShapeType::Long,
         "findingsEscalatedFalsePositive",
-        7,
+        8,
     );
 static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRUE_POSITIVE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -89,7 +99,17 @@ static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRUE_POSITIVE: ::aws_smithy_schem
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "findingsTruePositive",
-    8,
+    9,
+);
+static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRIAGED_IN_PROGRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.securityir.synthetic#GetFindingMetricsOutput$findingsTriagedInProgress",
+        "com.amazonaws.securityir.synthetic",
+        "GetFindingMetricsOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Long,
+    "findingsTriagedInProgress",
+    10,
 );
 static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED_IN_PROGRESS: ::aws_smithy_schema::Schema<'static> =
     ::aws_smithy_schema::Schema::new_member(
@@ -100,7 +120,7 @@ static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED_IN_PROGRESS: ::aws_s
         ),
         ::aws_smithy_schema::ShapeType::Long,
         "findingsInvestigatedInProgress",
-        9,
+        11,
     );
 static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED_IN_PROGRESS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -110,7 +130,17 @@ static GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED_IN_PROGRESS: ::aws_smit
     ),
     ::aws_smithy_schema::ShapeType::Long,
     "findingsEscalatedInProgress",
-    10,
+    12,
+);
+static GETFINDINGMETRICSOUTPUT_MEMBER_POSTURE_FINDINGS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.securityir.synthetic#GetFindingMetricsOutput$postureFindings",
+        "com.amazonaws.securityir.synthetic",
+        "GetFindingMetricsOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Long,
+    "postureFindings",
+    13,
 );
 static GETFINDINGMETRICSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -124,13 +154,16 @@ static GETFINDINGMETRICSOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INGESTED_GUARD_DUTY,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRIAGED,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRIAGED_FALSE_POSITIVE,
+        &GETFINDINGMETRICSOUTPUT_MEMBER_TOTAL_FINDINGS_INVESTIGATED,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED_FALSE_POSITIVE,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED_FALSE_POSITIVE,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRUE_POSITIVE,
+        &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRIAGED_IN_PROGRESS,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED_IN_PROGRESS,
         &GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED_IN_PROGRESS,
+        &GETFINDINGMETRICSOUTPUT_MEMBER_POSTURE_FINDINGS,
     ],
 )
 .with_original_name("GetFindingMetricsResponse");
@@ -164,6 +197,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_fi
             let val = &self.findings_triaged_false_positive;
             ser.write_long(&GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRIAGED_FALSE_POSITIVE, *val)?;
         }
+        if let Some(ref val) = self.total_findings_investigated {
+            ser.write_long(&GETFINDINGMETRICSOUTPUT_MEMBER_TOTAL_FINDINGS_INVESTIGATED, *val)?;
+        }
         {
             let val = &self.findings_investigated;
             ser.write_long(&GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED, *val)?;
@@ -184,6 +220,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_fi
             let val = &self.findings_true_positive;
             ser.write_long(&GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRUE_POSITIVE, *val)?;
         }
+        if let Some(ref val) = self.findings_triaged_in_progress {
+            ser.write_long(&GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_TRIAGED_IN_PROGRESS, *val)?;
+        }
         {
             let val = &self.findings_investigated_in_progress;
             ser.write_long(&GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_INVESTIGATED_IN_PROGRESS, *val)?;
@@ -191,6 +230,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_fi
         {
             let val = &self.findings_escalated_in_progress;
             ser.write_long(&GETFINDINGMETRICSOUTPUT_MEMBER_FINDINGS_ESCALATED_IN_PROGRESS, *val)?;
+        }
+        if let Some(ref val) = self.posture_findings {
+            ser.write_long(&GETFINDINGMETRICSOUTPUT_MEMBER_POSTURE_FINDINGS, *val)?;
         }
         Ok(())
     }
@@ -222,25 +264,46 @@ impl crate::operation::get_finding_metrics::builders::GetFindingMetricsOutputBui
                     self.findings_triaged_false_positive = Some(deser.read_long(member)?);
                 }
                 Some(4) => {
-                    self.findings_investigated = Some(deser.read_long(member)?);
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.total_findings_investigated = Some(deser.read_long(member)?);
+                    }
                 }
                 Some(5) => {
-                    self.findings_investigated_false_positive = Some(deser.read_long(member)?);
+                    self.findings_investigated = Some(deser.read_long(member)?);
                 }
                 Some(6) => {
-                    self.findings_escalated = Some(deser.read_long(member)?);
+                    self.findings_investigated_false_positive = Some(deser.read_long(member)?);
                 }
                 Some(7) => {
-                    self.findings_escalated_false_positive = Some(deser.read_long(member)?);
+                    self.findings_escalated = Some(deser.read_long(member)?);
                 }
                 Some(8) => {
-                    self.findings_true_positive = Some(deser.read_long(member)?);
+                    self.findings_escalated_false_positive = Some(deser.read_long(member)?);
                 }
                 Some(9) => {
-                    self.findings_investigated_in_progress = Some(deser.read_long(member)?);
+                    self.findings_true_positive = Some(deser.read_long(member)?);
                 }
                 Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.findings_triaged_in_progress = Some(deser.read_long(member)?);
+                    }
+                }
+                Some(11) => {
+                    self.findings_investigated_in_progress = Some(deser.read_long(member)?);
+                }
+                Some(12) => {
                     self.findings_escalated_in_progress = Some(deser.read_long(member)?);
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.posture_findings = Some(deser.read_long(member)?);
+                    }
                 }
                 _ => {}
             }

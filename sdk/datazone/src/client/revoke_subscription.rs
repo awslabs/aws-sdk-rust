@@ -18,6 +18,7 @@ impl super::Client {
     ///   - [`subscribed_listing(Option<SubscribedListing>)`](crate::operation::revoke_subscription::RevokeSubscriptionOutput::subscribed_listing): <p>The subscribed listing of the revoked subscription.</p>
     ///   - [`subscription_request_id(Option<String>)`](crate::operation::revoke_subscription::RevokeSubscriptionOutput::subscription_request_id): <p>The identifier of the subscription request for the revoked subscription.</p>
     ///   - [`retain_permissions(Option<bool>)`](crate::operation::revoke_subscription::RevokeSubscriptionOutput::retain_permissions): <p>Specifies whether permissions are retained when the subscription is revoked.</p>
+    ///   - [`default_subscribed_location(Option<SubscribedLocation>)`](crate::operation::revoke_subscription::RevokeSubscriptionOutput::default_subscribed_location): <p>The default location in which grants for this subscription are fulfilled.</p>
     /// - On failure, responds with [`SdkError<RevokeSubscriptionError>`](crate::operation::revoke_subscription::RevokeSubscriptionError)
     pub fn revoke_subscription(&self) -> crate::operation::revoke_subscription::builders::RevokeSubscriptionFluentBuilder {
         crate::operation::revoke_subscription::builders::RevokeSubscriptionFluentBuilder::new(self.handle.clone())

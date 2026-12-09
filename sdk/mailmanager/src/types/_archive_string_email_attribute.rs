@@ -16,6 +16,10 @@
 ///     ArchiveStringEmailAttribute::EnvelopeFrom => { /* ... */ },
 ///     ArchiveStringEmailAttribute::EnvelopeTo => { /* ... */ },
 ///     ArchiveStringEmailAttribute::From => { /* ... */ },
+///     ArchiveStringEmailAttribute::InReplyTo => { /* ... */ },
+///     ArchiveStringEmailAttribute::MessageId => { /* ... */ },
+///     ArchiveStringEmailAttribute::References => { /* ... */ },
+///     ArchiveStringEmailAttribute::ReplyTo => { /* ... */ },
 ///     ArchiveStringEmailAttribute::Subject => { /* ... */ },
 ///     ArchiveStringEmailAttribute::To => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -55,6 +59,14 @@ pub enum ArchiveStringEmailAttribute {
     #[allow(missing_docs)] // documentation missing in model
     From,
     #[allow(missing_docs)] // documentation missing in model
+    InReplyTo,
+    #[allow(missing_docs)] // documentation missing in model
+    MessageId,
+    #[allow(missing_docs)] // documentation missing in model
+    References,
+    #[allow(missing_docs)] // documentation missing in model
+    ReplyTo,
+    #[allow(missing_docs)] // documentation missing in model
     Subject,
     #[allow(missing_docs)] // documentation missing in model
     To,
@@ -69,6 +81,10 @@ impl ::std::convert::From<&str> for ArchiveStringEmailAttribute {
             "ENVELOPE_FROM" => ArchiveStringEmailAttribute::EnvelopeFrom,
             "ENVELOPE_TO" => ArchiveStringEmailAttribute::EnvelopeTo,
             "FROM" => ArchiveStringEmailAttribute::From,
+            "IN_REPLY_TO" => ArchiveStringEmailAttribute::InReplyTo,
+            "MESSAGE_ID" => ArchiveStringEmailAttribute::MessageId,
+            "REFERENCES" => ArchiveStringEmailAttribute::References,
+            "REPLY_TO" => ArchiveStringEmailAttribute::ReplyTo,
             "SUBJECT" => ArchiveStringEmailAttribute::Subject,
             "TO" => ArchiveStringEmailAttribute::To,
             other => ArchiveStringEmailAttribute::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -90,6 +106,10 @@ impl ArchiveStringEmailAttribute {
             ArchiveStringEmailAttribute::EnvelopeFrom => "ENVELOPE_FROM",
             ArchiveStringEmailAttribute::EnvelopeTo => "ENVELOPE_TO",
             ArchiveStringEmailAttribute::From => "FROM",
+            ArchiveStringEmailAttribute::InReplyTo => "IN_REPLY_TO",
+            ArchiveStringEmailAttribute::MessageId => "MESSAGE_ID",
+            ArchiveStringEmailAttribute::References => "REFERENCES",
+            ArchiveStringEmailAttribute::ReplyTo => "REPLY_TO",
             ArchiveStringEmailAttribute::Subject => "SUBJECT",
             ArchiveStringEmailAttribute::To => "TO",
             ArchiveStringEmailAttribute::Unknown(value) => value.as_str(),
@@ -97,7 +117,18 @@ impl ArchiveStringEmailAttribute {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["CC", "ENVELOPE_FROM", "ENVELOPE_TO", "FROM", "SUBJECT", "TO"]
+        &[
+            "CC",
+            "ENVELOPE_FROM",
+            "ENVELOPE_TO",
+            "FROM",
+            "IN_REPLY_TO",
+            "MESSAGE_ID",
+            "REFERENCES",
+            "REPLY_TO",
+            "SUBJECT",
+            "TO",
+        ]
     }
 }
 impl ::std::convert::AsRef<str> for ArchiveStringEmailAttribute {
@@ -124,6 +155,10 @@ impl ::std::fmt::Display for ArchiveStringEmailAttribute {
             ArchiveStringEmailAttribute::EnvelopeFrom => write!(f, "ENVELOPE_FROM"),
             ArchiveStringEmailAttribute::EnvelopeTo => write!(f, "ENVELOPE_TO"),
             ArchiveStringEmailAttribute::From => write!(f, "FROM"),
+            ArchiveStringEmailAttribute::InReplyTo => write!(f, "IN_REPLY_TO"),
+            ArchiveStringEmailAttribute::MessageId => write!(f, "MESSAGE_ID"),
+            ArchiveStringEmailAttribute::References => write!(f, "REFERENCES"),
+            ArchiveStringEmailAttribute::ReplyTo => write!(f, "REPLY_TO"),
             ArchiveStringEmailAttribute::Subject => write!(f, "SUBJECT"),
             ArchiveStringEmailAttribute::To => write!(f, "TO"),
             ArchiveStringEmailAttribute::Unknown(value) => write!(f, "{value}"),

@@ -72,6 +72,9 @@ pub struct Image {
     pub scan_results: ::std::option::Option<crate::types::ScanResults>,
     /// <p>The instance type specification for the AMI, which defines which instance types are compatible with this image.</p>
     pub instance_type_specification: ::std::option::Option<crate::types::InstanceTypeSpecification>,
+    /// <p>The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present, the list contains one path. Amazon EC2 records the path when the owning account creates the AMI, if the account's organization has image organization path stamping enabled in that Amazon Web Services Region. The path doesn't change if the account later moves to another organizational unit or organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization path on AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    pub owner_organization_paths: ::std::option::Option<::std::vec::Vec<crate::types::OwnerOrganizationPath>>,
     /// <p>The ID of the AMI.</p>
     pub image_id: ::std::option::Option<::std::string::String>,
     /// <p>The location of the AMI.</p>
@@ -230,6 +233,13 @@ impl Image {
     pub fn instance_type_specification(&self) -> ::std::option::Option<&crate::types::InstanceTypeSpecification> {
         self.instance_type_specification.as_ref()
     }
+    /// <p>The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present, the list contains one path. Amazon EC2 records the path when the owning account creates the AMI, if the account's organization has image organization path stamping enabled in that Amazon Web Services Region. The path doesn't change if the account later moves to another organizational unit or organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization path on AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.owner_organization_paths.is_none()`.
+    pub fn owner_organization_paths(&self) -> &[crate::types::OwnerOrganizationPath] {
+        self.owner_organization_paths.as_deref().unwrap_or_default()
+    }
     /// <p>The ID of the AMI.</p>
     pub fn image_id(&self) -> ::std::option::Option<&str> {
         self.image_id.as_deref()
@@ -321,6 +331,7 @@ pub struct ImageBuilder {
     pub(crate) image_watermarks: ::std::option::Option<::std::vec::Vec<crate::types::ImageWatermark>>,
     pub(crate) scan_results: ::std::option::Option<crate::types::ScanResults>,
     pub(crate) instance_type_specification: ::std::option::Option<crate::types::InstanceTypeSpecification>,
+    pub(crate) owner_organization_paths: ::std::option::Option<::std::vec::Vec<crate::types::OwnerOrganizationPath>>,
     pub(crate) image_id: ::std::option::Option<::std::string::String>,
     pub(crate) image_location: ::std::option::Option<::std::string::String>,
     pub(crate) state: ::std::option::Option<crate::types::ImageState>,
@@ -789,6 +800,29 @@ impl ImageBuilder {
     pub fn get_instance_type_specification(&self) -> &::std::option::Option<crate::types::InstanceTypeSpecification> {
         &self.instance_type_specification
     }
+    /// Appends an item to `owner_organization_paths`.
+    ///
+    /// To override the contents of this collection use [`set_owner_organization_paths`](Self::set_owner_organization_paths).
+    ///
+    /// <p>The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present, the list contains one path. Amazon EC2 records the path when the owning account creates the AMI, if the account's organization has image organization path stamping enabled in that Amazon Web Services Region. The path doesn't change if the account later moves to another organizational unit or organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization path on AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    pub fn owner_organization_paths(mut self, input: crate::types::OwnerOrganizationPath) -> Self {
+        let mut v = self.owner_organization_paths.unwrap_or_default();
+        v.push(input);
+        self.owner_organization_paths = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present, the list contains one path. Amazon EC2 records the path when the owning account creates the AMI, if the account's organization has image organization path stamping enabled in that Amazon Web Services Region. The path doesn't change if the account later moves to another organizational unit or organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization path on AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    pub fn set_owner_organization_paths(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::OwnerOrganizationPath>>) -> Self {
+        self.owner_organization_paths = input;
+        self
+    }
+    /// <p>The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the <code>aws:PrincipalOrgPaths</code> condition key. When present, the list contains one path. Amazon EC2 records the path when the owning account creates the AMI, if the account's organization has image organization path stamping enabled in that Amazon Web Services Region. The path doesn't change if the account later moves to another organizational unit or organization, and Amazon EC2 doesn't add it to AMIs that already exist.</p>
+    /// <p>For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html">Organization path on AMIs</a> in the <i>Amazon EC2 User Guide</i>.</p>
+    pub fn get_owner_organization_paths(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::OwnerOrganizationPath>> {
+        &self.owner_organization_paths
+    }
     /// <p>The ID of the AMI.</p>
     pub fn image_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.image_id = ::std::option::Option::Some(input.into());
@@ -995,6 +1029,7 @@ impl ImageBuilder {
             image_watermarks: self.image_watermarks,
             scan_results: self.scan_results,
             instance_type_specification: self.instance_type_specification,
+            owner_organization_paths: self.owner_organization_paths,
             image_id: self.image_id,
             image_location: self.image_location,
             state: self.state,

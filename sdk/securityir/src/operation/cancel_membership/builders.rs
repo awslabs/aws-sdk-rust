@@ -22,7 +22,9 @@ impl crate::operation::cancel_membership::builders::CancelMembershipInputBuilder
 }
 /// Fluent builder constructing a request to `CancelMembership`.
 ///
-/// <p>Cancels an existing membership.</p>
+/// <p>Cancels an existing membership.</p><note>
+/// <p>When you cancel a membership, it will be closed immediately. You will lose access to all membership features and services right away.</p>
+/// </note>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct CancelMembershipFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -109,17 +111,17 @@ impl CancelMembershipFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.</p>
+    /// <p>The unique identifier of the membership to cancel.</p>
     pub fn membership_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.membership_id(input.into());
         self
     }
-    /// <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.</p>
+    /// <p>The unique identifier of the membership to cancel.</p>
     pub fn set_membership_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_membership_id(input);
         self
     }
-    /// <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.</p>
+    /// <p>The unique identifier of the membership to cancel.</p>
     pub fn get_membership_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_membership_id()
     }

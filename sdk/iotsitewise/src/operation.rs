@@ -127,6 +127,9 @@ pub mod delete_gateway;
 /// Types for the `DeletePipeline` operation.
 pub mod delete_pipeline;
 
+/// Types for the `DeletePipelineExecutionArtifacts` operation.
+pub mod delete_pipeline_execution_artifacts;
+
 /// Types for the `DeletePortal` operation.
 pub mod delete_portal;
 
@@ -387,6 +390,9 @@ pub mod put_logging_options;
 
 /// Types for the `PutStorageConfiguration` operation.
 pub mod put_storage_configuration;
+
+/// Types for the `RedrivePipelineExecution` operation.
+pub mod redrive_pipeline_execution;
 
 /// Types for the `StartPipelineExecution` operation.
 pub mod start_pipeline_execution;

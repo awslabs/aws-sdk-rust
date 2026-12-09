@@ -1582,6 +1582,12 @@ pub mod disable_application_status_check_suppression;
 /// Types for the `DisableAwsNetworkPerformanceMetricSubscription` operation.
 pub mod disable_aws_network_performance_metric_subscription;
 
+/// Types for the `DisableAwsOrganizationsFeature` operation.
+pub mod disable_aws_organizations_feature;
+
+/// Types for the `DisableAwsOrganizationsManagement` operation.
+pub mod disable_aws_organizations_management;
+
 /// Types for the `DisableCapacityManager` operation.
 pub mod disable_capacity_manager;
 
@@ -1711,6 +1717,12 @@ pub mod enable_application_status_check_suppression;
 /// Types for the `EnableAwsNetworkPerformanceMetricSubscription` operation.
 pub mod enable_aws_network_performance_metric_subscription;
 
+/// Types for the `EnableAwsOrganizationsFeature` operation.
+pub mod enable_aws_organizations_feature;
+
+/// Types for the `EnableAwsOrganizationsManagement` operation.
+pub mod enable_aws_organizations_management;
+
 /// Types for the `EnableCapacityManager` operation.
 pub mod enable_capacity_manager;
 
@@ -1806,6 +1818,9 @@ pub mod get_associated_ipv6_pool_cidrs;
 
 /// Types for the `GetAwsNetworkPerformanceData` operation.
 pub mod get_aws_network_performance_data;
+
+/// Types for the `GetAwsOrganizationsFeatureState` operation.
+pub mod get_aws_organizations_feature_state;
 
 /// Types for the `GetCapacityManagerAttributes` operation.
 pub mod get_capacity_manager_attributes;

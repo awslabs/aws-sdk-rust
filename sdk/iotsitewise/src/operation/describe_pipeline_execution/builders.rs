@@ -22,7 +22,7 @@ impl crate::operation::describe_pipeline_execution::builders::DescribePipelineEx
 }
 /// Fluent builder constructing a request to `DescribePipelineExecution`.
 ///
-/// <p>Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, and error details.</p>
+/// <p>Retrieves detailed information about a specific pipeline execution, including the overall execution status and the status of each individual compute node. Use this operation to monitor execution progress and inspect per-node results, environment variables, error details, and the lifecycle of retained execution artifacts.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DescribePipelineExecutionFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

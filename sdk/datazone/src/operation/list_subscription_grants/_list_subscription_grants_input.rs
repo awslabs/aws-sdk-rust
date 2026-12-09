@@ -21,6 +21,8 @@ pub struct ListSubscriptionGrantsInput {
     pub owning_user_id: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the owning group.</p>
     pub owning_group_id: ::std::option::Option<::std::string::String>,
+    /// <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>
+    pub requester_id: ::std::option::Option<::std::string::String>,
     /// <p>Specifies the way of sorting the results of this action.</p>
     #[deprecated(note = "Results are always sorted by updatedAt", since = "Jan 31 2026")]
     pub sort_by: ::std::option::Option<crate::types::SortKey>,
@@ -68,6 +70,10 @@ impl ListSubscriptionGrantsInput {
     pub fn owning_group_id(&self) -> ::std::option::Option<&str> {
         self.owning_group_id.as_deref()
     }
+    /// <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>
+    pub fn requester_id(&self) -> ::std::option::Option<&str> {
+        self.requester_id.as_deref()
+    }
     /// <p>Specifies the way of sorting the results of this action.</p>
     #[deprecated(note = "Results are always sorted by updatedAt", since = "Jan 31 2026")]
     pub fn sort_by(&self) -> ::std::option::Option<&crate::types::SortKey> {
@@ -106,6 +112,7 @@ pub struct ListSubscriptionGrantsInputBuilder {
     pub(crate) owning_iam_principal_arn: ::std::option::Option<::std::string::String>,
     pub(crate) owning_user_id: ::std::option::Option<::std::string::String>,
     pub(crate) owning_group_id: ::std::option::Option<::std::string::String>,
+    pub(crate) requester_id: ::std::option::Option<::std::string::String>,
     pub(crate) sort_by: ::std::option::Option<crate::types::SortKey>,
     pub(crate) sort_order: ::std::option::Option<crate::types::SortOrder>,
     pub(crate) max_results: ::std::option::Option<i32>,
@@ -239,6 +246,20 @@ impl ListSubscriptionGrantsInputBuilder {
     pub fn get_owning_group_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.owning_group_id
     }
+    /// <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>
+    pub fn requester_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.requester_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>
+    pub fn set_requester_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.requester_id = input;
+        self
+    }
+    /// <p>The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.</p>
+    pub fn get_requester_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.requester_id
+    }
     /// <p>Specifies the way of sorting the results of this action.</p>
     #[deprecated(note = "Results are always sorted by updatedAt", since = "Jan 31 2026")]
     pub fn sort_by(mut self, input: crate::types::SortKey) -> Self {
@@ -315,6 +336,7 @@ impl ListSubscriptionGrantsInputBuilder {
             owning_iam_principal_arn: self.owning_iam_principal_arn,
             owning_user_id: self.owning_user_id,
             owning_group_id: self.owning_group_id,
+            requester_id: self.requester_id,
             sort_by: self.sort_by,
             sort_order: self.sort_order,
             max_results: self.max_results,

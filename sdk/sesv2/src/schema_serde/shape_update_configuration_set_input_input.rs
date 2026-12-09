@@ -19,6 +19,16 @@ static UPDATECONFIGURATIONSETINPUT_MEMBER_MESSAGE_SECURITY_OPTIONS: ::aws_smithy
     "MessageSecurityOptions",
     1,
 );
+static UPDATECONFIGURATIONSETINPUT_MEMBER_TRACKING_OPTIONS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.sesv2.synthetic#UpdateConfigurationSetInput$TrackingOptions",
+        "com.amazonaws.sesv2.synthetic",
+        "UpdateConfigurationSetInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "TrackingOptions",
+    2,
+);
 static UPDATECONFIGURATIONSETINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.sesv2.synthetic#UpdateConfigurationSetInput",
@@ -29,6 +39,7 @@ static UPDATECONFIGURATIONSETINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> 
     &[
         &UPDATECONFIGURATIONSETINPUT_MEMBER_CONFIGURATION_SET_NAME,
         &UPDATECONFIGURATIONSETINPUT_MEMBER_MESSAGE_SECURITY_OPTIONS,
+        &UPDATECONFIGURATIONSETINPUT_MEMBER_TRACKING_OPTIONS,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -57,6 +68,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.message_security_options {
             ser.write_struct(&UPDATECONFIGURATIONSETINPUT_MEMBER_MESSAGE_SECURITY_OPTIONS, val)?;
+        }
+        if let Some(ref val) = self.tracking_options {
+            ser.write_struct(&UPDATECONFIGURATIONSETINPUT_MEMBER_TRACKING_OPTIONS, val)?;
         }
         Ok(())
     }
@@ -87,6 +101,13 @@ impl crate::operation::update_configuration_set::builders::UpdateConfigurationSe
                         deser.read_null()?;
                     } else {
                         self.message_security_options = Some(crate::types::MessageSecurityOptions::deserialize(deser)?);
+                    }
+                }
+                Some(2) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.tracking_options = Some(crate::types::TrackingOptions::deserialize(deser)?);
                     }
                 }
                 _ => {}

@@ -115,17 +115,47 @@ impl SearchFixturesFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::search_fixtures::paginator::SearchFixturesPaginator {
         crate::operation::search_fixtures::paginator::SearchFixturesPaginator::new(self.handle, self.inner)
     }
-    /// <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).</p>
+    /// <p>The sport to search for fixtures. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>basketball</p></li>
+    /// <li>
+    /// <p>american-football</p></li>
+    /// <li>
+    /// <p>ice-hockey</p></li>
+    /// <li>
+    /// <p>soccer</p></li>
+    /// </ul>
     pub fn sport(mut self, input: crate::types::DataSourceSport) -> Self {
         self.inner = self.inner.sport(input);
         self
     }
-    /// <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).</p>
+    /// <p>The sport to search for fixtures. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>basketball</p></li>
+    /// <li>
+    /// <p>american-football</p></li>
+    /// <li>
+    /// <p>ice-hockey</p></li>
+    /// <li>
+    /// <p>soccer</p></li>
+    /// </ul>
     pub fn set_sport(mut self, input: ::std::option::Option<crate::types::DataSourceSport>) -> Self {
         self.inner = self.inner.set_sport(input);
         self
     }
-    /// <p>The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).</p>
+    /// <p>The sport to search for fixtures. Valid values:</p>
+    /// <ul>
+    /// <li>
+    /// <p>basketball</p></li>
+    /// <li>
+    /// <p>american-football</p></li>
+    /// <li>
+    /// <p>ice-hockey</p></li>
+    /// <li>
+    /// <p>soccer</p></li>
+    /// </ul>
     pub fn get_sport(&self) -> &::std::option::Option<crate::types::DataSourceSport> {
         self.inner.get_sport()
     }

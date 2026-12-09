@@ -25,6 +25,8 @@ pub struct GetSubscriptionOutput {
     pub subscription_request_id: ::std::option::Option<::std::string::String>,
     /// <p>The retain permissions of the subscription.</p>
     pub retain_permissions: ::std::option::Option<bool>,
+    /// <p>The default location in which grants for this subscription are fulfilled.</p>
+    pub default_subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
     _request_id: Option<String>,
 }
 impl GetSubscriptionOutput {
@@ -75,6 +77,10 @@ impl GetSubscriptionOutput {
     pub fn retain_permissions(&self) -> ::std::option::Option<bool> {
         self.retain_permissions
     }
+    /// <p>The default location in which grants for this subscription are fulfilled.</p>
+    pub fn default_subscribed_location(&self) -> ::std::option::Option<&crate::types::SubscribedLocation> {
+        self.default_subscribed_location.as_ref()
+    }
 }
 impl ::aws_types::request_id::RequestId for GetSubscriptionOutput {
     fn request_id(&self) -> Option<&str> {
@@ -103,6 +109,7 @@ pub struct GetSubscriptionOutputBuilder {
     pub(crate) subscribed_listing: ::std::option::Option<crate::types::SubscribedListing>,
     pub(crate) subscription_request_id: ::std::option::Option<::std::string::String>,
     pub(crate) retain_permissions: ::std::option::Option<bool>,
+    pub(crate) default_subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
     _request_id: Option<String>,
 }
 impl GetSubscriptionOutputBuilder {
@@ -268,6 +275,20 @@ impl GetSubscriptionOutputBuilder {
     pub fn get_retain_permissions(&self) -> &::std::option::Option<bool> {
         &self.retain_permissions
     }
+    /// <p>The default location in which grants for this subscription are fulfilled.</p>
+    pub fn default_subscribed_location(mut self, input: crate::types::SubscribedLocation) -> Self {
+        self.default_subscribed_location = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The default location in which grants for this subscription are fulfilled.</p>
+    pub fn set_default_subscribed_location(mut self, input: ::std::option::Option<crate::types::SubscribedLocation>) -> Self {
+        self.default_subscribed_location = input;
+        self
+    }
+    /// <p>The default location in which grants for this subscription are fulfilled.</p>
+    pub fn get_default_subscribed_location(&self) -> &::std::option::Option<crate::types::SubscribedLocation> {
+        &self.default_subscribed_location
+    }
     pub(crate) fn _request_id(mut self, request_id: impl Into<String>) -> Self {
         self._request_id = Some(request_id.into());
         self
@@ -330,6 +351,7 @@ impl GetSubscriptionOutputBuilder {
             subscribed_listing: self.subscribed_listing,
             subscription_request_id: self.subscription_request_id,
             retain_permissions: self.retain_permissions,
+            default_subscribed_location: self.default_subscribed_location,
             _request_id: self._request_id,
         })
     }

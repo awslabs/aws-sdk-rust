@@ -69,6 +69,8 @@ pub use crate::types::_alert::AlertBuilder;
 
 pub use crate::types::_schedule_configuration::ScheduleConfigurationBuilder;
 
+pub use crate::types::_scte35_markers::Scte35MarkersBuilder;
+
 pub use crate::types::_clip_range::ClipRangeBuilder;
 
 pub use crate::types::_update_program_schedule_configuration::UpdateProgramScheduleConfigurationBuilder;
@@ -126,6 +128,8 @@ pub use crate::types::_ad_break::AdBreakBuilder;
 pub use crate::types::_transition::TransitionBuilder;
 
 pub use crate::types::_audience_media::AudienceMediaBuilder;
+
+pub use crate::types::_program_start_end_markers::ProgramStartEndMarkersBuilder;
 
 pub use crate::types::_update_program_transition::UpdateProgramTransitionBuilder;
 

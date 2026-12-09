@@ -13,6 +13,9 @@ pub(crate) fn de_validation_exception_cbor_err(
             "Message" => {
                 ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_message(Some(decoder.string()?))))?
             }
+            "Reason" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                Ok(builder.set_reason(Some(decoder.string().map(|s| crate::types::ValidationExceptionReason::from(s.as_str()))?)))
+            })?,
             _ => {
                 decoder.skip()?;
                 builder

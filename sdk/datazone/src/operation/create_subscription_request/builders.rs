@@ -246,4 +246,18 @@ impl CreateSubscriptionRequestFluentBuilder {
     pub fn get_asset_scopes(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AcceptedAssetScope>> {
         self.inner.get_asset_scopes()
     }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+    pub fn default_subscribed_location(mut self, input: crate::types::SubscribedLocation) -> Self {
+        self.inner = self.inner.default_subscribed_location(input);
+        self
+    }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+    pub fn set_default_subscribed_location(mut self, input: ::std::option::Option<crate::types::SubscribedLocation>) -> Self {
+        self.inner = self.inner.set_default_subscribed_location(input);
+        self
+    }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.</p>
+    pub fn get_default_subscribed_location(&self) -> &::std::option::Option<crate::types::SubscribedLocation> {
+        self.inner.get_default_subscribed_location()
+    }
 }

@@ -177,6 +177,20 @@ impl UpdatePipelineFluentBuilder {
     pub fn get_environment_variables(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.inner.get_environment_variables()
     }
+    /// <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+    pub fn artifacts_persistence_configuration(mut self, input: crate::types::ArtifactsPersistenceConfiguration) -> Self {
+        self.inner = self.inner.artifacts_persistence_configuration(input);
+        self
+    }
+    /// <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+    pub fn set_artifacts_persistence_configuration(mut self, input: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>) -> Self {
+        self.inner = self.inner.set_artifacts_persistence_configuration(input);
+        self
+    }
+    /// <p>Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.</p>
+    pub fn get_artifacts_persistence_configuration(&self) -> &::std::option::Option<crate::types::ArtifactsPersistenceConfiguration> {
+        self.inner.get_artifacts_persistence_configuration()
+    }
     ///
     /// Appends an item to `computations`.
     ///

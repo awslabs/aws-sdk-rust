@@ -14,6 +14,10 @@ pub struct IngressPoint {
     pub r#type: crate::types::IngressPointType,
     /// <p>The DNS A Record that identifies your ingress endpoint. Configure your DNS Mail Exchange (MX) record with this value to route emails to Mail Manager.</p>
     pub a_record: ::std::option::Option<::std::string::String>,
+    /// <p>The identifier of the rule set resource associated with the ingress endpoint.</p>
+    pub rule_set_id: ::std::option::Option<::std::string::String>,
+    /// <p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>
+    pub traffic_policy_id: ::std::option::Option<::std::string::String>,
 }
 impl IngressPoint {
     /// <p>A user friendly name for the ingress endpoint resource.</p>
@@ -38,6 +42,14 @@ impl IngressPoint {
     pub fn a_record(&self) -> ::std::option::Option<&str> {
         self.a_record.as_deref()
     }
+    /// <p>The identifier of the rule set resource associated with the ingress endpoint.</p>
+    pub fn rule_set_id(&self) -> ::std::option::Option<&str> {
+        self.rule_set_id.as_deref()
+    }
+    /// <p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>
+    pub fn traffic_policy_id(&self) -> ::std::option::Option<&str> {
+        self.traffic_policy_id.as_deref()
+    }
 }
 impl IngressPoint {
     /// Creates a new builder-style object to manufacture [`IngressPoint`](crate::types::IngressPoint).
@@ -55,6 +67,8 @@ pub struct IngressPointBuilder {
     pub(crate) status: ::std::option::Option<crate::types::IngressPointStatus>,
     pub(crate) r#type: ::std::option::Option<crate::types::IngressPointType>,
     pub(crate) a_record: ::std::option::Option<::std::string::String>,
+    pub(crate) rule_set_id: ::std::option::Option<::std::string::String>,
+    pub(crate) traffic_policy_id: ::std::option::Option<::std::string::String>,
 }
 impl IngressPointBuilder {
     /// <p>A user friendly name for the ingress endpoint resource.</p>
@@ -131,6 +145,34 @@ impl IngressPointBuilder {
     pub fn get_a_record(&self) -> &::std::option::Option<::std::string::String> {
         &self.a_record
     }
+    /// <p>The identifier of the rule set resource associated with the ingress endpoint.</p>
+    pub fn rule_set_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.rule_set_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the rule set resource associated with the ingress endpoint.</p>
+    pub fn set_rule_set_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.rule_set_id = input;
+        self
+    }
+    /// <p>The identifier of the rule set resource associated with the ingress endpoint.</p>
+    pub fn get_rule_set_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.rule_set_id
+    }
+    /// <p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>
+    pub fn traffic_policy_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.traffic_policy_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>
+    pub fn set_traffic_policy_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.traffic_policy_id = input;
+        self
+    }
+    /// <p>The identifier of the traffic policy resource associated with the ingress endpoint.</p>
+    pub fn get_traffic_policy_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.traffic_policy_id
+    }
     /// Consumes the builder and constructs a [`IngressPoint`](crate::types::IngressPoint).
     /// This method will fail if any of the following fields are not set:
     /// - [`ingress_point_name`](crate::types::builders::IngressPointBuilder::ingress_point_name)
@@ -164,6 +206,8 @@ impl IngressPointBuilder {
                 )
             })?,
             a_record: self.a_record,
+            rule_set_id: self.rule_set_id,
+            traffic_policy_id: self.traffic_policy_id,
         })
     }
 }

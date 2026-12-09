@@ -342,6 +342,8 @@ mod delete_gateway;
 
 mod delete_pipeline;
 
+mod delete_pipeline_execution_artifacts;
+
 mod delete_portal;
 
 mod delete_project;
@@ -515,6 +517,8 @@ mod put_default_encryption_configuration;
 mod put_logging_options;
 
 mod put_storage_configuration;
+
+mod redrive_pipeline_execution;
 
 mod start_pipeline_execution;
 

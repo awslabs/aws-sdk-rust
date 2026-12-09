@@ -85,6 +85,8 @@ pub use crate::types::_alert::Alert;
 
 pub use crate::types::_schedule_configuration::ScheduleConfiguration;
 
+pub use crate::types::_scte35_markers::Scte35Markers;
+
 pub use crate::types::_clip_range::ClipRange;
 
 pub use crate::types::_update_program_schedule_configuration::UpdateProgramScheduleConfiguration;
@@ -174,6 +176,8 @@ pub use crate::types::_ad_break::AdBreak;
 pub use crate::types::_transition::Transition;
 
 pub use crate::types::_audience_media::AudienceMedia;
+
+pub use crate::types::_program_start_end_markers::ProgramStartEndMarkers;
 
 pub use crate::types::_update_program_transition::UpdateProgramTransition;
 
@@ -385,6 +389,8 @@ mod _prefetch_schedule;
 
 mod _prefetch_schedule_type;
 
+mod _program_start_end_markers;
+
 mod _recurring_consumption;
 
 mod _recurring_prefetch_configuration;
@@ -406,6 +412,8 @@ mod _schedule_configuration;
 mod _schedule_entry;
 
 mod _schedule_entry_type;
+
+mod _scte35_markers;
 
 mod _secrets_manager_access_token_configuration;
 

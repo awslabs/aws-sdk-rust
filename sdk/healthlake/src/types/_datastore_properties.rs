@@ -32,7 +32,7 @@ pub struct DatastoreProperties {
     pub analytics_configuration: ::std::option::Option<crate::types::AnalyticsConfiguration>,
     /// <p>The profile configuration for the data store.</p>
     pub profile_configuration: ::std::option::Option<crate::types::ProfileConfiguration>,
-    /// The backup status information for the data store.
+    /// The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub backup_status_info: ::std::option::Option<crate::types::DatastoreBackupStatus>,
 }
 impl DatastoreProperties {
@@ -95,7 +95,7 @@ impl DatastoreProperties {
     pub fn profile_configuration(&self) -> ::std::option::Option<&crate::types::ProfileConfiguration> {
         self.profile_configuration.as_ref()
     }
-    /// The backup status information for the data store.
+    /// The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub fn backup_status_info(&self) -> ::std::option::Option<&crate::types::DatastoreBackupStatus> {
         self.backup_status_info.as_ref()
     }
@@ -329,17 +329,17 @@ impl DatastorePropertiesBuilder {
     pub fn get_profile_configuration(&self) -> &::std::option::Option<crate::types::ProfileConfiguration> {
         &self.profile_configuration
     }
-    /// The backup status information for the data store.
+    /// The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub fn backup_status_info(mut self, input: crate::types::DatastoreBackupStatus) -> Self {
         self.backup_status_info = ::std::option::Option::Some(input);
         self
     }
-    /// The backup status information for the data store.
+    /// The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub fn set_backup_status_info(mut self, input: ::std::option::Option<crate::types::DatastoreBackupStatus>) -> Self {
         self.backup_status_info = input;
         self
     }
-    /// The backup status information for the data store.
+    /// The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub fn get_backup_status_info(&self) -> &::std::option::Option<crate::types::DatastoreBackupStatus> {
         &self.backup_status_info
     }

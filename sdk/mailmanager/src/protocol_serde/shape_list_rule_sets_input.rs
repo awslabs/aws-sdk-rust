@@ -4,11 +4,20 @@ pub fn ser_list_rule_sets_input_input(
     #[allow(unused)] input: &crate::operation::list_rule_sets::ListRuleSetsInput,
 ) -> ::std::result::Result<(), ::aws_smithy_types::error::operation::SerializationError> {
     encoder.begin_map();
-    if let Some(var_1) = &input.next_token {
-        encoder.str("NextToken").str(var_1.as_str());
+    if let Some(var_1) = &input.filter {
+        encoder.str("Filter");
+        encoder.map((*var_1).len());
+        for (key_2, value_3) in var_1 {
+            {
+                encoder.str(key_2.as_str()).str(value_3.as_str());
+            }
+        }
     }
-    if let Some(var_2) = &input.page_size {
-        encoder.str("PageSize").integer(*var_2);
+    if let Some(var_4) = &input.next_token {
+        encoder.str("NextToken").str(var_4.as_str());
+    }
+    if let Some(var_5) = &input.page_size {
+        encoder.str("PageSize").integer(*var_5);
     }
     encoder.end();
     Ok(())

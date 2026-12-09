@@ -73,6 +73,16 @@ static UPDATEPROGRAMINPUT_MEMBER_AUDIENCE_MEDIA: ::aws_smithy_schema::Schema<'st
     4,
 )
 .with_list_member(&UPDATEPROGRAMINPUT_MEMBER_AUDIENCE_MEDIA_MEMBER);
+static UPDATEPROGRAMINPUT_MEMBER_SCTE35_MARKERS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.mediatailor.synthetic#UpdateProgramInput$Scte35Markers",
+        "com.amazonaws.mediatailor.synthetic",
+        "UpdateProgramInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "Scte35Markers",
+    5,
+);
 static UPDATEPROGRAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.mediatailor.synthetic#UpdateProgramInput",
@@ -86,6 +96,7 @@ static UPDATEPROGRAMINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &UPDATEPROGRAMINPUT_MEMBER_PROGRAM_NAME,
         &UPDATEPROGRAMINPUT_MEMBER_SCHEDULE_CONFIGURATION,
         &UPDATEPROGRAMINPUT_MEMBER_AUDIENCE_MEDIA,
+        &UPDATEPROGRAMINPUT_MEMBER_SCTE35_MARKERS,
     ],
 )
 .with_http(aws_smithy_schema::traits::HttpTrait::new(
@@ -139,6 +150,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.scte35_markers {
+            ser.write_struct(&UPDATEPROGRAMINPUT_MEMBER_SCTE35_MARKERS, val)?;
         }
         Ok(())
     }
@@ -204,6 +218,13 @@ impl crate::operation::update_program::builders::UpdateProgramInputBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.scte35_markers = Some(crate::types::Scte35Markers::deserialize(deser)?);
                     }
                 }
                 _ => {}

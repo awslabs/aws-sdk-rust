@@ -18,6 +18,8 @@ pub struct AlternateMedia {
     pub ad_breaks: ::std::option::Option<::std::vec::Vec<crate::types::AdBreak>>,
     /// <p>The duration of the alternateMedia in milliseconds.</p>
     pub duration_millis: ::std::option::Option<i64>,
+    /// <p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>
+    pub scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
 }
 impl AlternateMedia {
     /// <p>The name of the source location for alternateMedia.</p>
@@ -50,6 +52,10 @@ impl AlternateMedia {
     pub fn duration_millis(&self) -> ::std::option::Option<i64> {
         self.duration_millis
     }
+    /// <p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>
+    pub fn scte35_markers(&self) -> ::std::option::Option<&crate::types::Scte35Markers> {
+        self.scte35_markers.as_ref()
+    }
 }
 impl AlternateMedia {
     /// Creates a new builder-style object to manufacture [`AlternateMedia`](crate::types::AlternateMedia).
@@ -69,6 +75,7 @@ pub struct AlternateMediaBuilder {
     pub(crate) scheduled_start_time_millis: ::std::option::Option<i64>,
     pub(crate) ad_breaks: ::std::option::Option<::std::vec::Vec<crate::types::AdBreak>>,
     pub(crate) duration_millis: ::std::option::Option<i64>,
+    pub(crate) scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
 }
 impl AlternateMediaBuilder {
     /// <p>The name of the source location for alternateMedia.</p>
@@ -175,6 +182,20 @@ impl AlternateMediaBuilder {
     pub fn get_duration_millis(&self) -> &::std::option::Option<i64> {
         &self.duration_millis
     }
+    /// <p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>
+    pub fn scte35_markers(mut self, input: crate::types::Scte35Markers) -> Self {
+        self.scte35_markers = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>
+    pub fn set_scte35_markers(mut self, input: ::std::option::Option<crate::types::Scte35Markers>) -> Self {
+        self.scte35_markers = input;
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.</p>
+    pub fn get_scte35_markers(&self) -> &::std::option::Option<crate::types::Scte35Markers> {
+        &self.scte35_markers
+    }
     /// Consumes the builder and constructs a [`AlternateMedia`](crate::types::AlternateMedia).
     pub fn build(self) -> crate::types::AlternateMedia {
         crate::types::AlternateMedia {
@@ -185,6 +206,7 @@ impl AlternateMediaBuilder {
             scheduled_start_time_millis: self.scheduled_start_time_millis,
             ad_breaks: self.ad_breaks,
             duration_millis: self.duration_millis,
+            scte35_markers: self.scte35_markers,
         }
     }
 }

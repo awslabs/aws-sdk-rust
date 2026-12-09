@@ -1335,6 +1335,8 @@ pub(crate) mod shape_subscribed_listing_input;
 
 pub(crate) mod shape_subscribed_listing_item;
 
+pub(crate) mod shape_subscribed_location;
+
 pub(crate) mod shape_subscribed_principal;
 
 pub(crate) mod shape_subscribed_principal_input;

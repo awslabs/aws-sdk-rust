@@ -3,23 +3,23 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct GetFindingMetricsInput {
-    /// The membership ID to retrieve metrics for.
+    /// <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
     pub membership_id: ::std::option::Option<::std::string::String>,
-    /// The start of the day-aligned UTC window, inclusive.
+    /// <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
     pub start_date: ::std::option::Option<::aws_smithy_types::DateTime>,
-    /// The end of the day-aligned UTC window, inclusive.
+    /// <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
     pub end_date: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl GetFindingMetricsInput {
-    /// The membership ID to retrieve metrics for.
+    /// <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
     pub fn membership_id(&self) -> ::std::option::Option<&str> {
         self.membership_id.as_deref()
     }
-    /// The start of the day-aligned UTC window, inclusive.
+    /// <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
     pub fn start_date(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.start_date.as_ref()
     }
-    /// The end of the day-aligned UTC window, inclusive.
+    /// <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
     pub fn end_date(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.end_date.as_ref()
     }
@@ -40,48 +40,48 @@ pub struct GetFindingMetricsInputBuilder {
     pub(crate) end_date: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
 impl GetFindingMetricsInputBuilder {
-    /// The membership ID to retrieve metrics for.
+    /// <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
     /// This field is required.
     pub fn membership_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.membership_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// The membership ID to retrieve metrics for.
+    /// <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
     pub fn set_membership_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.membership_id = input;
         self
     }
-    /// The membership ID to retrieve metrics for.
+    /// <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
     pub fn get_membership_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.membership_id
     }
-    /// The start of the day-aligned UTC window, inclusive.
+    /// <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
     /// This field is required.
     pub fn start_date(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.start_date = ::std::option::Option::Some(input);
         self
     }
-    /// The start of the day-aligned UTC window, inclusive.
+    /// <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
     pub fn set_start_date(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.start_date = input;
         self
     }
-    /// The start of the day-aligned UTC window, inclusive.
+    /// <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
     pub fn get_start_date(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.start_date
     }
-    /// The end of the day-aligned UTC window, inclusive.
+    /// <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
     /// This field is required.
     pub fn end_date(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.end_date = ::std::option::Option::Some(input);
         self
     }
-    /// The end of the day-aligned UTC window, inclusive.
+    /// <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
     pub fn set_end_date(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.end_date = input;
         self
     }
-    /// The end of the day-aligned UTC window, inclusive.
+    /// <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
     pub fn get_end_date(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.end_date
     }

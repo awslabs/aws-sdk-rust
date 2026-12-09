@@ -15,7 +15,7 @@ pub struct UpdateFhirDatastoreInput {
     pub profile_configuration: ::std::option::Option<crate::types::ProfileConfiguration>,
     /// <p>The identity provider configuration for the data store.</p>
     pub identity_provider_configuration: ::std::option::Option<crate::types::IdentityProviderConfiguration>,
-    /// The backup configuration for the data store.
+    /// The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub backup_configuration: ::std::option::Option<crate::types::BackupConfiguration>,
 }
 impl UpdateFhirDatastoreInput {
@@ -43,7 +43,7 @@ impl UpdateFhirDatastoreInput {
     pub fn identity_provider_configuration(&self) -> ::std::option::Option<&crate::types::IdentityProviderConfiguration> {
         self.identity_provider_configuration.as_ref()
     }
-    /// The backup configuration for the data store.
+    /// The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub fn backup_configuration(&self) -> ::std::option::Option<&crate::types::BackupConfiguration> {
         self.backup_configuration.as_ref()
     }
@@ -153,17 +153,17 @@ impl UpdateFhirDatastoreInputBuilder {
     pub fn get_identity_provider_configuration(&self) -> &::std::option::Option<crate::types::IdentityProviderConfiguration> {
         &self.identity_provider_configuration
     }
-    /// The backup configuration for the data store.
+    /// The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub fn backup_configuration(mut self, input: crate::types::BackupConfiguration) -> Self {
         self.backup_configuration = ::std::option::Option::Some(input);
         self
     }
-    /// The backup configuration for the data store.
+    /// The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub fn set_backup_configuration(mut self, input: ::std::option::Option<crate::types::BackupConfiguration>) -> Self {
         self.backup_configuration = input;
         self
     }
-    /// The backup configuration for the data store.
+    /// The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
     pub fn get_backup_configuration(&self) -> &::std::option::Option<crate::types::BackupConfiguration> {
         &self.backup_configuration
     }

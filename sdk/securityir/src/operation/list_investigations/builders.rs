@@ -22,7 +22,7 @@ impl crate::operation::list_investigations::builders::ListInvestigationsInputBui
 }
 /// Fluent builder constructing a request to `ListInvestigations`.
 ///
-/// <p>Investigation performed by an agent for a security incident...</p>
+/// <p>Lists all investigations associated with cases that the requester has access to. Investigations are performed by agents to analyze and respond to security incidents.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListInvestigationsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -115,45 +115,45 @@ impl ListInvestigationsFluentBuilder {
     pub fn into_paginator(self) -> crate::operation::list_investigations::paginator::ListInvestigationsPaginator {
         crate::operation::list_investigations::paginator::ListInvestigationsPaginator::new(self.handle, self.inner)
     }
-    /// <p>Investigation performed by an agent for a security incident request</p>
+    /// <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.next_token(input.into());
         self
     }
-    /// <p>Investigation performed by an agent for a security incident request</p>
+    /// <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
     pub fn set_next_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_next_token(input);
         self
     }
-    /// <p>Investigation performed by an agent for a security incident request</p>
+    /// <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_next_token()
     }
-    /// <p>Investigation performed by an agent for a security incident request, returning max results</p>
+    /// <p>Optional element for ListInvestigations to limit the number of responses.</p>
     pub fn max_results(mut self, input: i32) -> Self {
         self.inner = self.inner.max_results(input);
         self
     }
-    /// <p>Investigation performed by an agent for a security incident request, returning max results</p>
+    /// <p>Optional element for ListInvestigations to limit the number of responses.</p>
     pub fn set_max_results(mut self, input: ::std::option::Option<i32>) -> Self {
         self.inner = self.inner.set_max_results(input);
         self
     }
-    /// <p>Investigation performed by an agent for a security incident request, returning max results</p>
+    /// <p>Optional element for ListInvestigations to limit the number of responses.</p>
     pub fn get_max_results(&self) -> &::std::option::Option<i32> {
         self.inner.get_max_results()
     }
-    /// <p>Investigation performed by an agent for a security incident per caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
     pub fn case_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.case_id(input.into());
         self
     }
-    /// <p>Investigation performed by an agent for a security incident per caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
     pub fn set_case_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_case_id(input);
         self
     }
-    /// <p>Investigation performed by an agent for a security incident per caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
     pub fn get_case_id(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_case_id()
     }

@@ -138,4 +138,21 @@ impl UpdateConfigurationSetFluentBuilder {
     pub fn get_message_security_options(&self) -> &::std::option::Option<crate::types::MessageSecurityOptions> {
         self.inner.get_message_security_options()
     }
+    /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
+    /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+    pub fn tracking_options(mut self, input: crate::types::TrackingOptions) -> Self {
+        self.inner = self.inner.tracking_options(input);
+        self
+    }
+    /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
+    /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+    pub fn set_tracking_options(mut self, input: ::std::option::Option<crate::types::TrackingOptions>) -> Self {
+        self.inner = self.inner.set_tracking_options(input);
+        self
+    }
+    /// <p>The tracking options to update for the configuration set. Use the <code>MessageThreading</code> member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit.</p>
+    /// <p>To change the custom tracking domain, use <code>PutConfigurationSetTrackingOptions</code>.</p>
+    pub fn get_tracking_options(&self) -> &::std::option::Option<crate::types::TrackingOptions> {
+        self.inner.get_tracking_options()
+    }
 }

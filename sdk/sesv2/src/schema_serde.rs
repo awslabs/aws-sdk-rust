@@ -471,6 +471,8 @@ pub(crate) mod shape_message_security_options;
 
 pub(crate) mod shape_message_tag;
 
+pub(crate) mod shape_message_threading;
+
 pub(crate) mod shape_metric_data_error;
 
 pub(crate) mod shape_metric_data_result;

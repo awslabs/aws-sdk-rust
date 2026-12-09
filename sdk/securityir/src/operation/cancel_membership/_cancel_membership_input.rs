@@ -3,11 +3,11 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct CancelMembershipInput {
-    /// <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.</p>
+    /// <p>The unique identifier of the membership to cancel.</p>
     pub membership_id: ::std::option::Option<::std::string::String>,
 }
 impl CancelMembershipInput {
-    /// <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.</p>
+    /// <p>The unique identifier of the membership to cancel.</p>
     pub fn membership_id(&self) -> ::std::option::Option<&str> {
         self.membership_id.as_deref()
     }
@@ -26,18 +26,18 @@ pub struct CancelMembershipInputBuilder {
     pub(crate) membership_id: ::std::option::Option<::std::string::String>,
 }
 impl CancelMembershipInputBuilder {
-    /// <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.</p>
+    /// <p>The unique identifier of the membership to cancel.</p>
     /// This field is required.
     pub fn membership_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.membership_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.</p>
+    /// <p>The unique identifier of the membership to cancel.</p>
     pub fn set_membership_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.membership_id = input;
         self
     }
-    /// <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel.</p>
+    /// <p>The unique identifier of the membership to cancel.</p>
     pub fn get_membership_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.membership_id
     }

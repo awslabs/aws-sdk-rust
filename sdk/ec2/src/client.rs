@@ -1602,6 +1602,10 @@ mod disable_application_status_check_suppression;
 
 mod disable_aws_network_performance_metric_subscription;
 
+mod disable_aws_organizations_feature;
+
+mod disable_aws_organizations_management;
+
 mod disable_capacity_manager;
 
 mod disable_ebs_encryption_by_default;
@@ -1688,6 +1692,10 @@ mod enable_application_status_check_suppression;
 
 mod enable_aws_network_performance_metric_subscription;
 
+mod enable_aws_organizations_feature;
+
+mod enable_aws_organizations_management;
+
 mod enable_capacity_manager;
 
 mod enable_ebs_encryption_by_default;
@@ -1751,6 +1759,8 @@ mod get_associated_enclave_certificate_iam_roles;
 mod get_associated_ipv6_pool_cidrs;
 
 mod get_aws_network_performance_data;
+
+mod get_aws_organizations_feature_state;
 
 mod get_capacity_manager_attributes;
 

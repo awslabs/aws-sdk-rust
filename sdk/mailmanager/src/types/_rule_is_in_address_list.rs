@@ -4,13 +4,13 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct RuleIsInAddressList {
-    /// <p>The email attribute that needs to be evaluated against the address list.</p>
+    /// <p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>
     pub attribute: crate::types::RuleAddressListEmailAttribute,
     /// <p>The address lists that will be used for evaluation.</p>
     pub address_lists: ::std::vec::Vec<::std::string::String>,
 }
 impl RuleIsInAddressList {
-    /// <p>The email attribute that needs to be evaluated against the address list.</p>
+    /// <p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>
     pub fn attribute(&self) -> &crate::types::RuleAddressListEmailAttribute {
         &self.attribute
     }
@@ -35,18 +35,18 @@ pub struct RuleIsInAddressListBuilder {
     pub(crate) address_lists: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
 }
 impl RuleIsInAddressListBuilder {
-    /// <p>The email attribute that needs to be evaluated against the address list.</p>
+    /// <p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>
     /// This field is required.
     pub fn attribute(mut self, input: crate::types::RuleAddressListEmailAttribute) -> Self {
         self.attribute = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The email attribute that needs to be evaluated against the address list.</p>
+    /// <p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>
     pub fn set_attribute(mut self, input: ::std::option::Option<crate::types::RuleAddressListEmailAttribute>) -> Self {
         self.attribute = input;
         self
     }
-    /// <p>The email attribute that needs to be evaluated against the address list.</p>
+    /// <p>The email attribute that needs to be evaluated against the address list. <code>RECIPIENT</code> checks each envelope recipient separately. <code>TO</code> and <code>CC</code> check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.</p>
     pub fn get_attribute(&self) -> &::std::option::Option<crate::types::RuleAddressListEmailAttribute> {
         &self.attribute
     }

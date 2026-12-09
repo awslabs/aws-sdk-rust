@@ -39,7 +39,7 @@ pub struct UpdateCaseInput {
     /// <p>AWS account ID's may appear less than 12 characters and need to be zero-prepended. An example would be <code>123123123</code> which is nine digits, and with zero-prepend would be <code>000123123123</code>. Not zero-prepending to 12 digits could result in errors.</p>
     /// </note>
     pub impacted_accounts_to_delete: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
-    /// <p>Update the case request with case metadata</p>
+    /// <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
     pub case_metadata: ::std::option::Option<::std::vec::Vec<crate::types::CaseMetadataEntry>>,
 }
 impl UpdateCaseInput {
@@ -131,7 +131,7 @@ impl UpdateCaseInput {
     pub fn impacted_accounts_to_delete(&self) -> &[::std::string::String] {
         self.impacted_accounts_to_delete.as_deref().unwrap_or_default()
     }
-    /// <p>Update the case request with case metadata</p>
+    /// <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.case_metadata.is_none()`.
     pub fn case_metadata(&self) -> &[crate::types::CaseMetadataEntry] {
@@ -492,19 +492,19 @@ impl UpdateCaseInputBuilder {
     ///
     /// To override the contents of this collection use [`set_case_metadata`](Self::set_case_metadata).
     ///
-    /// <p>Update the case request with case metadata</p>
+    /// <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
     pub fn case_metadata(mut self, input: crate::types::CaseMetadataEntry) -> Self {
         let mut v = self.case_metadata.unwrap_or_default();
         v.push(input);
         self.case_metadata = ::std::option::Option::Some(v);
         self
     }
-    /// <p>Update the case request with case metadata</p>
+    /// <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
     pub fn set_case_metadata(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::CaseMetadataEntry>>) -> Self {
         self.case_metadata = input;
         self
     }
-    /// <p>Update the case request with case metadata</p>
+    /// <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
     pub fn get_case_metadata(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::CaseMetadataEntry>> {
         &self.case_metadata
     }

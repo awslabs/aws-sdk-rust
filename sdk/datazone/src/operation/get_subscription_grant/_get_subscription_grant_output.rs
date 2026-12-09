@@ -25,6 +25,10 @@ pub struct GetSubscriptionGrantOutput {
     pub status: crate::types::SubscriptionGrantOverallStatus,
     /// <p>The assets for which the subscription grant is created.</p>
     pub assets: ::std::option::Option<::std::vec::Vec<crate::types::SubscribedAsset>>,
+    /// <p>The principal that has the subscription grant.</p>
+    pub subscribed_principal: ::std::option::Option<crate::types::SubscribedPrincipal>,
+    /// <p>The location in which the subscription grant is fulfilled.</p>
+    pub subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
     /// <p>The identifier of the subscription.</p>
     #[deprecated(note = "Multiple subscriptions can exist for a single grant")]
     pub subscription_id: ::std::option::Option<::std::string::String>,
@@ -81,6 +85,14 @@ impl GetSubscriptionGrantOutput {
     pub fn assets(&self) -> &[crate::types::SubscribedAsset] {
         self.assets.as_deref().unwrap_or_default()
     }
+    /// <p>The principal that has the subscription grant.</p>
+    pub fn subscribed_principal(&self) -> ::std::option::Option<&crate::types::SubscribedPrincipal> {
+        self.subscribed_principal.as_ref()
+    }
+    /// <p>The location in which the subscription grant is fulfilled.</p>
+    pub fn subscribed_location(&self) -> ::std::option::Option<&crate::types::SubscribedLocation> {
+        self.subscribed_location.as_ref()
+    }
     /// <p>The identifier of the subscription.</p>
     #[deprecated(note = "Multiple subscriptions can exist for a single grant")]
     pub fn subscription_id(&self) -> ::std::option::Option<&str> {
@@ -114,6 +126,8 @@ pub struct GetSubscriptionGrantOutputBuilder {
     pub(crate) granted_entity: ::std::option::Option<crate::types::GrantedEntity>,
     pub(crate) status: ::std::option::Option<crate::types::SubscriptionGrantOverallStatus>,
     pub(crate) assets: ::std::option::Option<::std::vec::Vec<crate::types::SubscribedAsset>>,
+    pub(crate) subscribed_principal: ::std::option::Option<crate::types::SubscribedPrincipal>,
+    pub(crate) subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
     pub(crate) subscription_id: ::std::option::Option<::std::string::String>,
     _request_id: Option<String>,
 }
@@ -286,6 +300,34 @@ impl GetSubscriptionGrantOutputBuilder {
     pub fn get_assets(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::SubscribedAsset>> {
         &self.assets
     }
+    /// <p>The principal that has the subscription grant.</p>
+    pub fn subscribed_principal(mut self, input: crate::types::SubscribedPrincipal) -> Self {
+        self.subscribed_principal = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The principal that has the subscription grant.</p>
+    pub fn set_subscribed_principal(mut self, input: ::std::option::Option<crate::types::SubscribedPrincipal>) -> Self {
+        self.subscribed_principal = input;
+        self
+    }
+    /// <p>The principal that has the subscription grant.</p>
+    pub fn get_subscribed_principal(&self) -> &::std::option::Option<crate::types::SubscribedPrincipal> {
+        &self.subscribed_principal
+    }
+    /// <p>The location in which the subscription grant is fulfilled.</p>
+    pub fn subscribed_location(mut self, input: crate::types::SubscribedLocation) -> Self {
+        self.subscribed_location = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The location in which the subscription grant is fulfilled.</p>
+    pub fn set_subscribed_location(mut self, input: ::std::option::Option<crate::types::SubscribedLocation>) -> Self {
+        self.subscribed_location = input;
+        self
+    }
+    /// <p>The location in which the subscription grant is fulfilled.</p>
+    pub fn get_subscribed_location(&self) -> &::std::option::Option<crate::types::SubscribedLocation> {
+        &self.subscribed_location
+    }
     /// <p>The identifier of the subscription.</p>
     #[deprecated(note = "Multiple subscriptions can exist for a single grant")]
     pub fn subscription_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -372,6 +414,8 @@ impl GetSubscriptionGrantOutputBuilder {
                 )
             })?,
             assets: self.assets,
+            subscribed_principal: self.subscribed_principal,
+            subscribed_location: self.subscribed_location,
             subscription_id: self.subscription_id,
             _request_id: self._request_id,
         })

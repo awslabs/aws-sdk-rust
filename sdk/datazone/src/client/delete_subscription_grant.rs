@@ -17,6 +17,8 @@ impl super::Client {
     ///   - [`granted_entity(Option<GrantedEntity>)`](crate::operation::delete_subscription_grant::DeleteSubscriptionGrantOutput::granted_entity): <p>The entity to which the subscription is deleted.</p>
     ///   - [`status(SubscriptionGrantOverallStatus)`](crate::operation::delete_subscription_grant::DeleteSubscriptionGrantOutput::status): <p>The status of the subscription grant that is deleted.</p>
     ///   - [`assets(Option<Vec::<SubscribedAsset>>)`](crate::operation::delete_subscription_grant::DeleteSubscriptionGrantOutput::assets): <p>The assets for which the subsctiption grant that is deleted gave access.</p>
+    ///   - [`subscribed_principal(Option<SubscribedPrincipal>)`](crate::operation::delete_subscription_grant::DeleteSubscriptionGrantOutput::subscribed_principal): <p>The principal that has the subscription grant.</p>
+    ///   - [`subscribed_location(Option<SubscribedLocation>)`](crate::operation::delete_subscription_grant::DeleteSubscriptionGrantOutput::subscribed_location): <p>The location in which the subscription grant is fulfilled.</p>
     ///   - [`subscription_id(Option<String>)`](crate::operation::delete_subscription_grant::DeleteSubscriptionGrantOutput::subscription_id): <p>The identifier of the subsctiption whose subscription grant is to be deleted.</p>
     /// - On failure, responds with [`SdkError<DeleteSubscriptionGrantError>`](crate::operation::delete_subscription_grant::DeleteSubscriptionGrantError)
     pub fn delete_subscription_grant(&self) -> crate::operation::delete_subscription_grant::builders::DeleteSubscriptionGrantFluentBuilder {

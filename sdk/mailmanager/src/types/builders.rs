@@ -9,6 +9,8 @@ pub use crate::types::_metadata::MetadataBuilder;
 
 pub use crate::types::_envelope::EnvelopeBuilder;
 
+pub use crate::types::_archive_message_thread::ArchiveMessageThreadBuilder;
+
 pub use crate::types::_message_body::MessageBodyBuilder;
 
 pub use crate::types::_search_status::SearchStatusBuilder;
@@ -61,6 +63,8 @@ pub use crate::types::_traffic_policy::TrafficPolicyBuilder;
 
 pub use crate::types::_policy_statement::PolicyStatementBuilder;
 
+pub use crate::types::_archive_thread_message::ArchiveThreadMessageBuilder;
+
 pub use crate::types::_trust_store::TrustStoreBuilder;
 
 pub use crate::types::_archive_string_expression::ArchiveStringExpressionBuilder;
@@ -103,6 +107,8 @@ pub use crate::types::_bounce_action::BounceActionBuilder;
 
 pub use crate::types::_invoke_lambda_action::InvokeLambdaActionBuilder;
 
+pub use crate::types::_reply_action::ReplyActionBuilder;
+
 pub use crate::types::_ingress_string_expression::IngressStringExpressionBuilder;
 
 pub use crate::types::_ingress_ipv4_expression::IngressIpv4ExpressionBuilder;
@@ -116,6 +122,12 @@ pub use crate::types::_ingress_boolean_expression::IngressBooleanExpressionBuild
 pub use crate::types::_analysis::AnalysisBuilder;
 
 pub use crate::types::_rule_is_in_address_list::RuleIsInAddressListBuilder;
+
+pub use crate::types::_lambda_reply_engine::LambdaReplyEngineBuilder;
+
+pub use crate::types::_agent_core_runtime_reply_engine::AgentCoreRuntimeReplyEngineBuilder;
+
+pub use crate::types::_agent_core_harness_reply_engine::AgentCoreHarnessReplyEngineBuilder;
 
 pub use crate::types::_ingress_analysis::IngressAnalysisBuilder;
 

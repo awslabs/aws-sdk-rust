@@ -277,6 +277,8 @@ mod delete_stack_instances;
 
 mod delete_stack_set;
 
+mod delete_type_policy;
+
 mod deregister_type;
 
 mod describe_account_limits;
@@ -341,6 +343,8 @@ mod get_template;
 
 mod get_template_summary;
 
+mod get_type_policy;
+
 mod import_stacks_to_stack_set;
 
 mod list_change_sets;
@@ -386,6 +390,8 @@ mod list_type_versions;
 mod list_types;
 
 mod publish_type;
+
+mod put_type_policy;
 
 mod record_handler_progress;
 

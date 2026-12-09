@@ -28,6 +28,9 @@ pub mod create_function;
 /// Types for the `CreateFunctionUrlConfig` operation.
 pub mod create_function_url_config;
 
+/// Types for the `CreateLayer` operation.
+pub mod create_layer;
+
 /// Types for the `DeleteAlias` operation.
 pub mod delete_alias;
 
@@ -57,6 +60,9 @@ pub mod delete_function_event_invoke_config;
 
 /// Types for the `DeleteFunctionUrlConfig` operation.
 pub mod delete_function_url_config;
+
+/// Types for the `DeleteLayer` operation.
+pub mod delete_layer;
 
 /// Types for the `DeleteLayerVersion` operation.
 pub mod delete_layer_version;
@@ -114,6 +120,9 @@ pub mod get_function_scaling_config;
 
 /// Types for the `GetFunctionUrlConfig` operation.
 pub mod get_function_url_config;
+
+/// Types for the `GetLayer` operation.
+pub mod get_layer;
 
 /// Types for the `GetLayerVersion` operation.
 pub mod get_layer_version;
@@ -273,3 +282,6 @@ pub mod update_function_event_invoke_config;
 
 /// Types for the `UpdateFunctionUrlConfig` operation.
 pub mod update_function_url_config;
+
+/// Types for the `UpdateLayer` operation.
+pub mod update_layer;

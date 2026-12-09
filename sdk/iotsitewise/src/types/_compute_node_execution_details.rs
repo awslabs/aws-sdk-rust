@@ -12,6 +12,8 @@ pub struct ComputeNodeExecutionDetails {
     pub task_arn: ::std::string::String,
     /// <p>The task version that executed for this compute node.</p>
     pub task_version: ::std::string::String,
+    /// <p>The attempt number for this compute node execution. The first attempt is 1, and the value increases each time the compute node is re-driven.</p>
+    pub attempt_number: ::std::option::Option<i32>,
     /// <p>A list of compute node names that this node depends on.</p>
     pub depends_on: ::std::vec::Vec<::std::string::String>,
     /// <p>The current execution status of the compute node.</p>
@@ -45,6 +47,10 @@ impl ComputeNodeExecutionDetails {
     pub fn task_version(&self) -> &str {
         use std::ops::Deref;
         self.task_version.deref()
+    }
+    /// <p>The attempt number for this compute node execution. The first attempt is 1, and the value increases each time the compute node is re-driven.</p>
+    pub fn attempt_number(&self) -> ::std::option::Option<i32> {
+        self.attempt_number
     }
     /// <p>A list of compute node names that this node depends on.</p>
     pub fn depends_on(&self) -> &[::std::string::String] {
@@ -83,6 +89,7 @@ impl ::std::fmt::Debug for ComputeNodeExecutionDetails {
         formatter.field("task_name", &self.task_name);
         formatter.field("task_arn", &self.task_arn);
         formatter.field("task_version", &self.task_version);
+        formatter.field("attempt_number", &self.attempt_number);
         formatter.field("depends_on", &self.depends_on);
         formatter.field("status", &self.status);
         formatter.field("start_time", &self.start_time);
@@ -107,6 +114,7 @@ pub struct ComputeNodeExecutionDetailsBuilder {
     pub(crate) task_name: ::std::option::Option<::std::string::String>,
     pub(crate) task_arn: ::std::option::Option<::std::string::String>,
     pub(crate) task_version: ::std::option::Option<::std::string::String>,
+    pub(crate) attempt_number: ::std::option::Option<i32>,
     pub(crate) depends_on: ::std::option::Option<::std::vec::Vec<::std::string::String>>,
     pub(crate) status: ::std::option::Option<crate::types::ComputeNodeExecutionStatus>,
     pub(crate) start_time: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -174,6 +182,20 @@ impl ComputeNodeExecutionDetailsBuilder {
     /// <p>The task version that executed for this compute node.</p>
     pub fn get_task_version(&self) -> &::std::option::Option<::std::string::String> {
         &self.task_version
+    }
+    /// <p>The attempt number for this compute node execution. The first attempt is 1, and the value increases each time the compute node is re-driven.</p>
+    pub fn attempt_number(mut self, input: i32) -> Self {
+        self.attempt_number = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The attempt number for this compute node execution. The first attempt is 1, and the value increases each time the compute node is re-driven.</p>
+    pub fn set_attempt_number(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.attempt_number = input;
+        self
+    }
+    /// <p>The attempt number for this compute node execution. The first attempt is 1, and the value increases each time the compute node is re-driven.</p>
+    pub fn get_attempt_number(&self) -> &::std::option::Option<i32> {
+        &self.attempt_number
     }
     /// Appends an item to `depends_on`.
     ///
@@ -320,6 +342,7 @@ impl ComputeNodeExecutionDetailsBuilder {
                     "task_version was not specified but it is required when building ComputeNodeExecutionDetails",
                 )
             })?,
+            attempt_number: self.attempt_number,
             depends_on: self.depends_on.ok_or_else(|| {
                 ::aws_smithy_types::error::operation::BuildError::missing_field(
                     "depends_on",
@@ -341,6 +364,7 @@ impl ::std::fmt::Debug for ComputeNodeExecutionDetailsBuilder {
         formatter.field("task_name", &self.task_name);
         formatter.field("task_arn", &self.task_arn);
         formatter.field("task_version", &self.task_version);
+        formatter.field("attempt_number", &self.attempt_number);
         formatter.field("depends_on", &self.depends_on);
         formatter.field("status", &self.status);
         formatter.field("start_time", &self.start_time);

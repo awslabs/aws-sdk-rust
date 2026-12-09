@@ -173,6 +173,16 @@ static SUBSCRIPTIONREQUESTSUMMARY_MEMBER_METADATA_FORMS_SUMMARY: ::aws_smithy_sc
     13,
 )
 .with_list_member(&SUBSCRIPTIONREQUESTSUMMARY_MEMBER_METADATA_FORMS_SUMMARY_MEMBER);
+static SUBSCRIPTIONREQUESTSUMMARY_MEMBER_DEFAULT_SUBSCRIBED_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.datazone#SubscriptionRequestSummary$defaultSubscribedLocation",
+        "com.amazonaws.datazone",
+        "SubscriptionRequestSummary",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "defaultSubscribedLocation",
+    14,
+);
 static SUBSCRIPTIONREQUESTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone#SubscriptionRequestSummary",
@@ -195,6 +205,7 @@ static SUBSCRIPTIONREQUESTSUMMARY_SCHEMA: ::aws_smithy_schema::Schema<'static> =
         &SUBSCRIPTIONREQUESTSUMMARY_MEMBER_DECISION_COMMENT,
         &SUBSCRIPTIONREQUESTSUMMARY_MEMBER_EXISTING_SUBSCRIPTION_ID,
         &SUBSCRIPTIONREQUESTSUMMARY_MEMBER_METADATA_FORMS_SUMMARY,
+        &SUBSCRIPTIONREQUESTSUMMARY_MEMBER_DEFAULT_SUBSCRIBED_LOCATION,
     ],
 );
 impl crate::types::SubscriptionRequestSummary {
@@ -287,6 +298,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::types::Subscripti
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.default_subscribed_location {
+            ser.write_struct(&SUBSCRIPTIONREQUESTSUMMARY_MEMBER_DEFAULT_SUBSCRIBED_LOCATION, val)?;
         }
         Ok(())
     }
@@ -386,6 +400,13 @@ impl crate::types::builders::SubscriptionRequestSummaryBuilder {
                             })?;
                             container
                         });
+                    }
+                }
+                Some(14) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.default_subscribed_location = Some(crate::types::SubscribedLocation::deserialize(deser)?);
                     }
                 }
                 _ => {}

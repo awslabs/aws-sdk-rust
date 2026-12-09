@@ -3,29 +3,29 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct SendFeedbackInput {
-    /// <p>Send feedback based on request caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
     pub case_id: ::std::option::Option<::std::string::String>,
-    /// <p>Send feedback based on request result ID</p>
+    /// <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
     pub result_id: ::std::option::Option<::std::string::String>,
-    /// <p>Required enum value indicating user assessment of result q.....</p>
+    /// <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
     pub usefulness: ::std::option::Option<crate::types::UsefulnessRating>,
-    /// <p>Send feedback based on request comments</p>
+    /// <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
     pub comment: ::std::option::Option<::std::string::String>,
 }
 impl SendFeedbackInput {
-    /// <p>Send feedback based on request caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
     pub fn case_id(&self) -> ::std::option::Option<&str> {
         self.case_id.as_deref()
     }
-    /// <p>Send feedback based on request result ID</p>
+    /// <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
     pub fn result_id(&self) -> ::std::option::Option<&str> {
         self.result_id.as_deref()
     }
-    /// <p>Required enum value indicating user assessment of result q.....</p>
+    /// <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
     pub fn usefulness(&self) -> ::std::option::Option<&crate::types::UsefulnessRating> {
         self.usefulness.as_ref()
     }
-    /// <p>Send feedback based on request comments</p>
+    /// <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
     pub fn comment(&self) -> ::std::option::Option<&str> {
         self.comment.as_deref()
     }
@@ -47,62 +47,62 @@ pub struct SendFeedbackInputBuilder {
     pub(crate) comment: ::std::option::Option<::std::string::String>,
 }
 impl SendFeedbackInputBuilder {
-    /// <p>Send feedback based on request caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
     /// This field is required.
     pub fn case_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.case_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Send feedback based on request caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
     pub fn set_case_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.case_id = input;
         self
     }
-    /// <p>Send feedback based on request caseID</p>
+    /// <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
     pub fn get_case_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.case_id
     }
-    /// <p>Send feedback based on request result ID</p>
+    /// <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
     /// This field is required.
     pub fn result_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.result_id = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Send feedback based on request result ID</p>
+    /// <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
     pub fn set_result_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.result_id = input;
         self
     }
-    /// <p>Send feedback based on request result ID</p>
+    /// <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
     pub fn get_result_id(&self) -> &::std::option::Option<::std::string::String> {
         &self.result_id
     }
-    /// <p>Required enum value indicating user assessment of result q.....</p>
+    /// <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
     /// This field is required.
     pub fn usefulness(mut self, input: crate::types::UsefulnessRating) -> Self {
         self.usefulness = ::std::option::Option::Some(input);
         self
     }
-    /// <p>Required enum value indicating user assessment of result q.....</p>
+    /// <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
     pub fn set_usefulness(mut self, input: ::std::option::Option<crate::types::UsefulnessRating>) -> Self {
         self.usefulness = input;
         self
     }
-    /// <p>Required enum value indicating user assessment of result q.....</p>
+    /// <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
     pub fn get_usefulness(&self) -> &::std::option::Option<crate::types::UsefulnessRating> {
         &self.usefulness
     }
-    /// <p>Send feedback based on request comments</p>
+    /// <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
     pub fn comment(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.comment = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Send feedback based on request comments</p>
+    /// <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
     pub fn set_comment(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.comment = input;
         self
     }
-    /// <p>Send feedback based on request comments</p>
+    /// <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
     pub fn get_comment(&self) -> &::std::option::Option<::std::string::String> {
         &self.comment
     }

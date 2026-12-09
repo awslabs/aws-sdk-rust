@@ -12,6 +12,8 @@ pub struct CreatePipelineInput {
     pub description: ::std::option::Option<::std::string::String>,
     /// <p>Environment variables shared across all compute nodes in the pipeline. Individual compute nodes can override these values with their own environment variables.</p>
     pub environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    /// <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+    pub artifacts_persistence_configuration: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
     /// <p>The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes.</p>
     pub computations: ::std::option::Option<::std::vec::Vec<crate::types::ComputeNode>>,
     /// <p>A list of key-value pairs that contain metadata for the pipeline. For more information, see <a href="https://docs.aws.amazon.com/iot-sitewise/latest/userguide/tag-resources.html">Tagging your AWS IoT SiteWise resources</a> in the AWS IoT SiteWise User Guide.</p>
@@ -36,6 +38,10 @@ impl CreatePipelineInput {
     pub fn environment_variables(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.environment_variables.as_ref()
     }
+    /// <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+    pub fn artifacts_persistence_configuration(&self) -> ::std::option::Option<&crate::types::ArtifactsPersistenceConfiguration> {
+        self.artifacts_persistence_configuration.as_ref()
+    }
     /// <p>The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.computations.is_none()`.
@@ -58,6 +64,7 @@ impl ::std::fmt::Debug for CreatePipelineInput {
         formatter.field("pipeline_name", &self.pipeline_name);
         formatter.field("description", &self.description);
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
+        formatter.field("artifacts_persistence_configuration", &self.artifacts_persistence_configuration);
         formatter.field("computations", &self.computations);
         formatter.field("tags", &self.tags);
         formatter.field("client_token", &self.client_token);
@@ -79,6 +86,7 @@ pub struct CreatePipelineInputBuilder {
     pub(crate) pipeline_name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
     pub(crate) environment_variables: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
+    pub(crate) artifacts_persistence_configuration: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
     pub(crate) computations: ::std::option::Option<::std::vec::Vec<crate::types::ComputeNode>>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
@@ -155,6 +163,20 @@ impl CreatePipelineInputBuilder {
     pub fn get_environment_variables(&self) -> &::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         &self.environment_variables
     }
+    /// <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+    pub fn artifacts_persistence_configuration(mut self, input: crate::types::ArtifactsPersistenceConfiguration) -> Self {
+        self.artifacts_persistence_configuration = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+    pub fn set_artifacts_persistence_configuration(mut self, input: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>) -> Self {
+        self.artifacts_persistence_configuration = input;
+        self
+    }
+    /// <p>Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.</p>
+    pub fn get_artifacts_persistence_configuration(&self) -> &::std::option::Option<crate::types::ArtifactsPersistenceConfiguration> {
+        &self.artifacts_persistence_configuration
+    }
     /// Appends an item to `computations`.
     ///
     /// To override the contents of this collection use [`set_computations`](Self::set_computations).
@@ -218,6 +240,7 @@ impl CreatePipelineInputBuilder {
             pipeline_name: self.pipeline_name,
             description: self.description,
             environment_variables: self.environment_variables,
+            artifacts_persistence_configuration: self.artifacts_persistence_configuration,
             computations: self.computations,
             tags: self.tags,
             client_token: self.client_token,
@@ -231,6 +254,7 @@ impl ::std::fmt::Debug for CreatePipelineInputBuilder {
         formatter.field("pipeline_name", &self.pipeline_name);
         formatter.field("description", &self.description);
         formatter.field("environment_variables", &"*** Sensitive Data Redacted ***");
+        formatter.field("artifacts_persistence_configuration", &self.artifacts_persistence_configuration);
         formatter.field("computations", &self.computations);
         formatter.field("tags", &self.tags);
         formatter.field("client_token", &self.client_token);

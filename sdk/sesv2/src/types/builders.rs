@@ -97,6 +97,8 @@ pub use crate::types::_metric_data_result::MetricDataResultBuilder;
 
 pub use crate::types::_metric_data_error::MetricDataErrorBuilder;
 
+pub use crate::types::_message_threading::MessageThreadingBuilder;
+
 pub use crate::types::_tag::TagBuilder;
 
 pub use crate::types::_dashboard_options::DashboardOptionsBuilder;

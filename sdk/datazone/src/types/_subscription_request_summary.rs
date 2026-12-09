@@ -32,6 +32,8 @@ pub struct SubscriptionRequestSummary {
     pub existing_subscription_id: ::std::option::Option<::std::string::String>,
     /// <p>The summary of the metadata forms.</p>
     pub metadata_forms_summary: ::std::option::Option<::std::vec::Vec<crate::types::MetadataFormSummary>>,
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub default_subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
 }
 impl SubscriptionRequestSummary {
     /// <p>The identifier of the subscription request.</p>
@@ -98,6 +100,10 @@ impl SubscriptionRequestSummary {
     pub fn metadata_forms_summary(&self) -> &[crate::types::MetadataFormSummary] {
         self.metadata_forms_summary.as_deref().unwrap_or_default()
     }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub fn default_subscribed_location(&self) -> ::std::option::Option<&crate::types::SubscribedLocation> {
+        self.default_subscribed_location.as_ref()
+    }
 }
 impl ::std::fmt::Debug for SubscriptionRequestSummary {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
@@ -116,6 +122,7 @@ impl ::std::fmt::Debug for SubscriptionRequestSummary {
         formatter.field("decision_comment", &"*** Sensitive Data Redacted ***");
         formatter.field("existing_subscription_id", &self.existing_subscription_id);
         formatter.field("metadata_forms_summary", &self.metadata_forms_summary);
+        formatter.field("default_subscribed_location", &self.default_subscribed_location);
         formatter.finish()
     }
 }
@@ -144,6 +151,7 @@ pub struct SubscriptionRequestSummaryBuilder {
     pub(crate) decision_comment: ::std::option::Option<::std::string::String>,
     pub(crate) existing_subscription_id: ::std::option::Option<::std::string::String>,
     pub(crate) metadata_forms_summary: ::std::option::Option<::std::vec::Vec<crate::types::MetadataFormSummary>>,
+    pub(crate) default_subscribed_location: ::std::option::Option<crate::types::SubscribedLocation>,
 }
 impl SubscriptionRequestSummaryBuilder {
     /// <p>The identifier of the subscription request.</p>
@@ -367,6 +375,20 @@ impl SubscriptionRequestSummaryBuilder {
     pub fn get_metadata_forms_summary(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::MetadataFormSummary>> {
         &self.metadata_forms_summary
     }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub fn default_subscribed_location(mut self, input: crate::types::SubscribedLocation) -> Self {
+        self.default_subscribed_location = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub fn set_default_subscribed_location(mut self, input: ::std::option::Option<crate::types::SubscribedLocation>) -> Self {
+        self.default_subscribed_location = input;
+        self
+    }
+    /// <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
+    pub fn get_default_subscribed_location(&self) -> &::std::option::Option<crate::types::SubscribedLocation> {
+        &self.default_subscribed_location
+    }
     /// Consumes the builder and constructs a [`SubscriptionRequestSummary`](crate::types::SubscriptionRequestSummary).
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](crate::types::builders::SubscriptionRequestSummaryBuilder::id)
@@ -439,6 +461,7 @@ impl SubscriptionRequestSummaryBuilder {
             decision_comment: self.decision_comment,
             existing_subscription_id: self.existing_subscription_id,
             metadata_forms_summary: self.metadata_forms_summary,
+            default_subscribed_location: self.default_subscribed_location,
         })
     }
 }
@@ -459,6 +482,7 @@ impl ::std::fmt::Debug for SubscriptionRequestSummaryBuilder {
         formatter.field("decision_comment", &"*** Sensitive Data Redacted ***");
         formatter.field("existing_subscription_id", &self.existing_subscription_id);
         formatter.field("metadata_forms_summary", &self.metadata_forms_summary);
+        formatter.field("default_subscribed_location", &self.default_subscribed_location);
         formatter.finish()
     }
 }

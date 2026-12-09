@@ -608,6 +608,15 @@ pub(crate) fn delete_pipeline_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn delete_pipeline_execution_artifacts_output_output_correct_errors(
+    mut builder: crate::operation::delete_pipeline_execution_artifacts::builders::DeletePipelineExecutionArtifactsOutputBuilder,
+) -> crate::operation::delete_pipeline_execution_artifacts::builders::DeletePipelineExecutionArtifactsOutputBuilder {
+    if builder.artifacts_persistence_status.is_none() {
+        builder.artifacts_persistence_status = "no value was set".parse::<crate::types::ArtifactsPersistenceStatus>().ok()
+    }
+    builder
+}
+
 pub(crate) fn delete_portal_output_output_correct_errors(
     mut builder: crate::operation::delete_portal::builders::DeletePortalOutputBuilder,
 ) -> crate::operation::delete_portal::builders::DeletePortalOutputBuilder {
@@ -1891,6 +1900,18 @@ pub(crate) fn put_storage_configuration_output_output_correct_errors(
             let builder = crate::types::builders::ConfigurationStatusBuilder::default();
             crate::serde_util::configuration_status_correct_errors(builder).build().ok()
         }
+    }
+    builder
+}
+
+pub(crate) fn redrive_pipeline_execution_output_output_correct_errors(
+    mut builder: crate::operation::redrive_pipeline_execution::builders::RedrivePipelineExecutionOutputBuilder,
+) -> crate::operation::redrive_pipeline_execution::builders::RedrivePipelineExecutionOutputBuilder {
+    if builder.pipeline_execution_id.is_none() {
+        builder.pipeline_execution_id = Some(Default::default())
+    }
+    if builder.compute_node_names.is_none() {
+        builder.compute_node_names = Some(Default::default())
     }
     builder
 }

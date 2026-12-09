@@ -23,6 +23,7 @@ impl super::Client {
     ///   - [`decision_comment(Option<String>)`](crate::operation::accept_subscription_request::AcceptSubscriptionRequestOutput::decision_comment): <p>Specifies the reason for accepting the subscription request.</p>
     ///   - [`existing_subscription_id(Option<String>)`](crate::operation::accept_subscription_request::AcceptSubscriptionRequestOutput::existing_subscription_id): <p>The ID of the existing subscription.</p>
     ///   - [`metadata_forms(Option<Vec::<FormOutput>>)`](crate::operation::accept_subscription_request::AcceptSubscriptionRequestOutput::metadata_forms): <p>The metadata form in the subscription request.</p>
+    ///   - [`default_subscribed_location(Option<SubscribedLocation>)`](crate::operation::accept_subscription_request::AcceptSubscriptionRequestOutput::default_subscribed_location): <p>The default location in which subscription grants for this subscription request are fulfilled.</p>
     /// - On failure, responds with [`SdkError<AcceptSubscriptionRequestError>`](crate::operation::accept_subscription_request::AcceptSubscriptionRequestError)
     pub fn accept_subscription_request(&self) -> crate::operation::accept_subscription_request::builders::AcceptSubscriptionRequestFluentBuilder {
         crate::operation::accept_subscription_request::builders::AcceptSubscriptionRequestFluentBuilder::new(self.handle.clone())

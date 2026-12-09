@@ -127,6 +127,10 @@ pub(crate) mod shape_create_function_url_config_input_input;
 
 pub(crate) mod shape_create_function_url_config_output_output;
 
+pub(crate) mod shape_create_layer_input_input;
+
+pub(crate) mod shape_create_layer_output_output;
+
 pub(crate) mod shape_dead_letter_config;
 
 pub(crate) mod shape_delete_alias_input_input;
@@ -168,6 +172,10 @@ pub(crate) mod shape_delete_function_output_output;
 pub(crate) mod shape_delete_function_url_config_input_input;
 
 pub(crate) mod shape_delete_function_url_config_output_output;
+
+pub(crate) mod shape_delete_layer_input_input;
+
+pub(crate) mod shape_delete_layer_output_output;
 
 pub(crate) mod shape_delete_layer_version_input_input;
 
@@ -344,6 +352,10 @@ pub(crate) mod shape_get_function_scaling_config_output_output;
 pub(crate) mod shape_get_function_url_config_input_input;
 
 pub(crate) mod shape_get_function_url_config_output_output;
+
+pub(crate) mod shape_get_layer_input_input;
+
+pub(crate) mod shape_get_layer_output_output;
 
 pub(crate) mod shape_get_layer_version_by_arn_input_input;
 
@@ -728,6 +740,10 @@ pub(crate) mod shape_update_function_event_invoke_config_output_output;
 pub(crate) mod shape_update_function_url_config_input_input;
 
 pub(crate) mod shape_update_function_url_config_output_output;
+
+pub(crate) mod shape_update_layer_input_input;
+
+pub(crate) mod shape_update_layer_output_output;
 
 pub(crate) mod shape_vpc_config;
 

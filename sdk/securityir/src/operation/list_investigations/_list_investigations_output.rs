@@ -3,18 +3,18 @@
 #[non_exhaustive]
 #[derive(::std::clone::Clone, ::std::cmp::PartialEq, ::std::fmt::Debug)]
 pub struct ListInvestigationsOutput {
-    /// <p>Investigation performed by an agent for a security incident for next Token</p>
+    /// <p>An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.</p>
     pub next_token: ::std::option::Option<::std::string::String>,
-    /// <p>Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;</p>
+    /// <p>A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.</p>
     pub investigation_actions: ::std::vec::Vec<crate::types::InvestigationAction>,
     _request_id: Option<String>,
 }
 impl ListInvestigationsOutput {
-    /// <p>Investigation performed by an agent for a security incident for next Token</p>
+    /// <p>An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.</p>
     pub fn next_token(&self) -> ::std::option::Option<&str> {
         self.next_token.as_deref()
     }
-    /// <p>Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;</p>
+    /// <p>A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.</p>
     pub fn investigation_actions(&self) -> &[crate::types::InvestigationAction] {
         use std::ops::Deref;
         self.investigation_actions.deref()
@@ -41,17 +41,17 @@ pub struct ListInvestigationsOutputBuilder {
     _request_id: Option<String>,
 }
 impl ListInvestigationsOutputBuilder {
-    /// <p>Investigation performed by an agent for a security incident for next Token</p>
+    /// <p>An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.</p>
     pub fn next_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.next_token = ::std::option::Option::Some(input.into());
         self
     }
-    /// <p>Investigation performed by an agent for a security incident for next Token</p>
+    /// <p>An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.</p>
     pub fn set_next_token(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.next_token = input;
         self
     }
-    /// <p>Investigation performed by an agent for a security incident for next Token</p>
+    /// <p>An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.</p>
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         &self.next_token
     }
@@ -59,19 +59,19 @@ impl ListInvestigationsOutputBuilder {
     ///
     /// To override the contents of this collection use [`set_investigation_actions`](Self::set_investigation_actions).
     ///
-    /// <p>Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;</p>
+    /// <p>A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.</p>
     pub fn investigation_actions(mut self, input: crate::types::InvestigationAction) -> Self {
         let mut v = self.investigation_actions.unwrap_or_default();
         v.push(input);
         self.investigation_actions = ::std::option::Option::Some(v);
         self
     }
-    /// <p>Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;</p>
+    /// <p>A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.</p>
     pub fn set_investigation_actions(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::InvestigationAction>>) -> Self {
         self.investigation_actions = input;
         self
     }
-    /// <p>Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;</p>
+    /// <p>A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.</p>
     pub fn get_investigation_actions(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::InvestigationAction>> {
         &self.investigation_actions
     }

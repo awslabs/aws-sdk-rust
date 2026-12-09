@@ -180,6 +180,25 @@ impl StartPipelineExecutionFluentBuilder {
     pub fn get_execution_priority(&self) -> &::std::option::Option<i32> {
         self.inner.get_execution_priority()
     }
+    /// <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+    pub fn execution_artifacts_persistence_configuration_overrides(mut self, input: crate::types::ArtifactsPersistenceConfiguration) -> Self {
+        self.inner = self.inner.execution_artifacts_persistence_configuration_overrides(input);
+        self
+    }
+    /// <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+    pub fn set_execution_artifacts_persistence_configuration_overrides(
+        mut self,
+        input: ::std::option::Option<crate::types::ArtifactsPersistenceConfiguration>,
+    ) -> Self {
+        self.inner = self.inner.set_execution_artifacts_persistence_configuration_overrides(input);
+        self
+    }
+    /// <p>Overrides the pipeline's artifacts persistence configuration for this execution. When omitted, the execution uses the configuration defined on the pipeline.</p>
+    pub fn get_execution_artifacts_persistence_configuration_overrides(
+        &self,
+    ) -> &::std::option::Option<crate::types::ArtifactsPersistenceConfiguration> {
+        self.inner.get_execution_artifacts_persistence_configuration_overrides()
+    }
     /// <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request that completed successfully using the same client token, the server returns the cached result from the original successful request without performing the operation again.</p>
     pub fn client_token(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.client_token(input.into());

@@ -19,6 +19,8 @@ pub(crate) mod shape_annotation;
 
 pub(crate) mod shape_application_summary;
 
+pub(crate) mod shape_artifacts_persistence_configuration;
+
 pub(crate) mod shape_asset_binding_value_filter;
 
 pub(crate) mod shape_asset_composite_model;
@@ -368,6 +370,10 @@ pub(crate) mod shape_delete_dataset_output_output;
 pub(crate) mod shape_delete_gateway_input_input;
 
 pub(crate) mod shape_delete_gateway_output_output;
+
+pub(crate) mod shape_delete_pipeline_execution_artifacts_input_input;
+
+pub(crate) mod shape_delete_pipeline_execution_artifacts_output_output;
 
 pub(crate) mod shape_delete_pipeline_input_input;
 
@@ -890,6 +896,10 @@ pub(crate) mod shape_query_statistics;
 pub(crate) mod shape_query_summary;
 
 pub(crate) mod shape_query_timeout_exception;
+
+pub(crate) mod shape_redrive_pipeline_execution_input_input;
+
+pub(crate) mod shape_redrive_pipeline_execution_output_output;
 
 pub(crate) mod shape_reference;
 

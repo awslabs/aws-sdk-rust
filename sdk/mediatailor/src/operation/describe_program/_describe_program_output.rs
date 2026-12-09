@@ -27,6 +27,8 @@ pub struct DescribeProgramOutput {
     pub duration_millis: ::std::option::Option<i64>,
     /// <p>The list of AudienceMedia defined in program.</p>
     pub audience_media: ::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>>,
+    /// <p>The SCTE-35 marker configuration for the program, if configured.</p>
+    pub scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
     /// <p>The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
     pub tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
@@ -84,6 +86,10 @@ impl DescribeProgramOutput {
     pub fn audience_media(&self) -> &[crate::types::AudienceMedia] {
         self.audience_media.as_deref().unwrap_or_default()
     }
+    /// <p>The SCTE-35 marker configuration for the program, if configured.</p>
+    pub fn scte35_markers(&self) -> ::std::option::Option<&crate::types::Scte35Markers> {
+        self.scte35_markers.as_ref()
+    }
     /// <p>The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see <a href="https://docs.aws.amazon.com/mediatailor/latest/ug/tagging.html">Tagging AWS Elemental MediaTailor Resources</a>.</p>
     pub fn tags(&self) -> ::std::option::Option<&::std::collections::HashMap<::std::string::String, ::std::string::String>> {
         self.tags.as_ref()
@@ -117,6 +123,7 @@ pub struct DescribeProgramOutputBuilder {
     pub(crate) clip_range: ::std::option::Option<crate::types::ClipRange>,
     pub(crate) duration_millis: ::std::option::Option<i64>,
     pub(crate) audience_media: ::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>>,
+    pub(crate) scte35_markers: ::std::option::Option<crate::types::Scte35Markers>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     _request_id: Option<String>,
 }
@@ -301,6 +308,20 @@ impl DescribeProgramOutputBuilder {
     pub fn get_audience_media(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::AudienceMedia>> {
         &self.audience_media
     }
+    /// <p>The SCTE-35 marker configuration for the program, if configured.</p>
+    pub fn scte35_markers(mut self, input: crate::types::Scte35Markers) -> Self {
+        self.scte35_markers = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program, if configured.</p>
+    pub fn set_scte35_markers(mut self, input: ::std::option::Option<crate::types::Scte35Markers>) -> Self {
+        self.scte35_markers = input;
+        self
+    }
+    /// <p>The SCTE-35 marker configuration for the program, if configured.</p>
+    pub fn get_scte35_markers(&self) -> &::std::option::Option<crate::types::Scte35Markers> {
+        &self.scte35_markers
+    }
     /// Adds a key-value pair to `tags`.
     ///
     /// To override the contents of this collection use [`set_tags`](Self::set_tags).
@@ -345,6 +366,7 @@ impl DescribeProgramOutputBuilder {
             clip_range: self.clip_range,
             duration_millis: self.duration_millis,
             audience_media: self.audience_media,
+            scte35_markers: self.scte35_markers,
             tags: self.tags,
             _request_id: self._request_id,
         }

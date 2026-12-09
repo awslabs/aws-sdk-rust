@@ -198,4 +198,32 @@ impl CreateSubscriptionGrantFluentBuilder {
     pub fn get_client_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_client_token()
     }
+    /// <p>The principal to which the subscription grant is given.</p>
+    pub fn subscribed_principal(mut self, input: crate::types::SubscribedPrincipalInput) -> Self {
+        self.inner = self.inner.subscribed_principal(input);
+        self
+    }
+    /// <p>The principal to which the subscription grant is given.</p>
+    pub fn set_subscribed_principal(mut self, input: ::std::option::Option<crate::types::SubscribedPrincipalInput>) -> Self {
+        self.inner = self.inner.set_subscribed_principal(input);
+        self
+    }
+    /// <p>The principal to which the subscription grant is given.</p>
+    pub fn get_subscribed_principal(&self) -> &::std::option::Option<crate::types::SubscribedPrincipalInput> {
+        self.inner.get_subscribed_principal()
+    }
+    /// <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+    pub fn subscribed_location(mut self, input: crate::types::SubscribedLocation) -> Self {
+        self.inner = self.inner.subscribed_location(input);
+        self
+    }
+    /// <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+    pub fn set_subscribed_location(mut self, input: ::std::option::Option<crate::types::SubscribedLocation>) -> Self {
+        self.inner = self.inner.set_subscribed_location(input);
+        self
+    }
+    /// <p>The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.</p>
+    pub fn get_subscribed_location(&self) -> &::std::option::Option<crate::types::SubscribedLocation> {
+        self.inner.get_subscribed_location()
+    }
 }

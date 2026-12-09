@@ -120,6 +120,26 @@ static CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_ASSETS: ::aws_smithy_schema::Schema<
     10,
 )
 .with_list_member(&CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_ASSETS_MEMBER);
+static CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_PRINCIPAL: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.datazone.synthetic#CreateSubscriptionGrantOutput$subscribedPrincipal",
+        "com.amazonaws.datazone.synthetic",
+        "CreateSubscriptionGrantOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "subscribedPrincipal",
+    11,
+);
+static CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_LOCATION: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.datazone.synthetic#CreateSubscriptionGrantOutput$subscribedLocation",
+        "com.amazonaws.datazone.synthetic",
+        "CreateSubscriptionGrantOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "subscribedLocation",
+    12,
+);
 static CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIPTION_ID: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.datazone.synthetic#CreateSubscriptionGrantOutput$subscriptionId",
@@ -128,7 +148,7 @@ static CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIPTION_ID: ::aws_smithy_schema
     ),
     ::aws_smithy_schema::ShapeType::String,
     "subscriptionId",
-    11,
+    13,
 );
 static CREATESUBSCRIPTIONGRANTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -149,6 +169,8 @@ static CREATESUBSCRIPTIONGRANTOUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static
         &CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_GRANTED_ENTITY,
         &CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_STATUS,
         &CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_ASSETS,
+        &CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_PRINCIPAL,
+        &CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_LOCATION,
         &CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIPTION_ID,
     ],
 )
@@ -214,6 +236,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
                     Ok(())
                 },
             )?;
+        }
+        if let Some(ref val) = self.subscribed_principal {
+            ser.write_struct(&CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_PRINCIPAL, val)?;
+        }
+        if let Some(ref val) = self.subscribed_location {
+            ser.write_struct(&CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIBED_LOCATION, val)?;
         }
         if let Some(ref val) = self.subscription_id {
             ser.write_string(&CREATESUBSCRIPTIONGRANTOUTPUT_MEMBER_SUBSCRIPTION_ID, val)?;
@@ -292,6 +320,20 @@ impl crate::operation::create_subscription_grant::builders::CreateSubscriptionGr
                     }
                 }
                 Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subscribed_principal = Some(crate::types::SubscribedPrincipal::deserialize(deser)?);
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.subscribed_location = Some(crate::types::SubscribedLocation::deserialize(deser)?);
+                    }
+                }
+                Some(13) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

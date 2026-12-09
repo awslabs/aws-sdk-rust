@@ -24,6 +24,8 @@ pub enum RuleAction {
     Relay(crate::types::RelayAction),
     /// <p>The action replaces certain or all recipients with a different set of recipients.</p>
     ReplaceRecipient(crate::types::ReplaceRecipientAction),
+    /// <p>This action sends a reply to the sender of the email. An engine that you specify generates the reply. The engine is an Amazon Web Services Lambda function or an Amazon Bedrock AgentCore Runtime.</p>
+    Reply(crate::types::ReplyAction),
     /// <p>This action sends the email to the internet.</p>
     Send(crate::types::SendAction),
     /// <p>This action writes the MIME content of the email to an S3 bucket.</p>
@@ -168,6 +170,19 @@ impl RuleAction {
     /// Returns true if this is a [`ReplaceRecipient`](crate::types::RuleAction::ReplaceRecipient).
     pub fn is_replace_recipient(&self) -> bool {
         self.as_replace_recipient().is_ok()
+    }
+    /// Tries to convert the enum instance into [`Reply`](crate::types::RuleAction::Reply), extracting the inner [`ReplyAction`](crate::types::ReplyAction).
+    /// Returns `Err(&Self)` if it can't be converted.
+    pub fn as_reply(&self) -> ::std::result::Result<&crate::types::ReplyAction, &Self> {
+        if let RuleAction::Reply(val) = &self {
+            ::std::result::Result::Ok(val)
+        } else {
+            ::std::result::Result::Err(self)
+        }
+    }
+    /// Returns true if this is a [`Reply`](crate::types::RuleAction::Reply).
+    pub fn is_reply(&self) -> bool {
+        self.as_reply().is_ok()
     }
     /// Tries to convert the enum instance into [`Send`](crate::types::RuleAction::Send), extracting the inner [`SendAction`](crate::types::SendAction).
     /// Returns `Err(&Self)` if it can't be converted.

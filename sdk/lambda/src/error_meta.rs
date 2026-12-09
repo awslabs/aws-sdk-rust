@@ -603,6 +603,31 @@ impl From<crate::operation::create_function_url_config::CreateFunctionUrlConfigE
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_layer::CreateLayerError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::create_layer::CreateLayerError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::create_layer::CreateLayerError> for Error {
+    fn from(err: crate::operation::create_layer::CreateLayerError) -> Self {
+        match err {
+            crate::operation::create_layer::CreateLayerError::InvalidParameterValueException(inner) => Error::InvalidParameterValueException(inner),
+            crate::operation::create_layer::CreateLayerError::ResourceConflictException(inner) => Error::ResourceConflictException(inner),
+            crate::operation::create_layer::CreateLayerError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::create_layer::CreateLayerError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::create_layer::CreateLayerError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_alias::DeleteAliasError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -971,6 +996,32 @@ impl From<crate::operation::delete_function_url_config::DeleteFunctionUrlConfigE
                 Error::TooManyRequestsException(inner)
             }
             crate::operation::delete_function_url_config::DeleteFunctionUrlConfigError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_layer::DeleteLayerError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_layer::DeleteLayerError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_layer::DeleteLayerError> for Error {
+    fn from(err: crate::operation::delete_layer::DeleteLayerError) -> Self {
+        match err {
+            crate::operation::delete_layer::DeleteLayerError::InvalidParameterValueException(inner) => Error::InvalidParameterValueException(inner),
+            crate::operation::delete_layer::DeleteLayerError::ResourceConflictException(inner) => Error::ResourceConflictException(inner),
+            crate::operation::delete_layer::DeleteLayerError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::delete_layer::DeleteLayerError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::delete_layer::DeleteLayerError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::delete_layer::DeleteLayerError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -1643,6 +1694,31 @@ impl From<crate::operation::get_function_url_config::GetFunctionUrlConfigError> 
                 Error::TooManyRequestsException(inner)
             }
             crate::operation::get_function_url_config::GetFunctionUrlConfigError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_layer::GetLayerError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_layer::GetLayerError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_layer::GetLayerError> for Error {
+    fn from(err: crate::operation::get_layer::GetLayerError) -> Self {
+        match err {
+            crate::operation::get_layer::GetLayerError::InvalidParameterValueException(inner) => Error::InvalidParameterValueException(inner),
+            crate::operation::get_layer::GetLayerError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::get_layer::GetLayerError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::get_layer::GetLayerError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::get_layer::GetLayerError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -3772,6 +3848,32 @@ impl From<crate::operation::update_function_url_config::UpdateFunctionUrlConfigE
                 Error::TooManyRequestsException(inner)
             }
             crate::operation::update_function_url_config::UpdateFunctionUrlConfigError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_layer::UpdateLayerError, R>> for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_layer::UpdateLayerError, R>) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_layer::UpdateLayerError> for Error {
+    fn from(err: crate::operation::update_layer::UpdateLayerError) -> Self {
+        match err {
+            crate::operation::update_layer::UpdateLayerError::InvalidParameterValueException(inner) => Error::InvalidParameterValueException(inner),
+            crate::operation::update_layer::UpdateLayerError::ResourceConflictException(inner) => Error::ResourceConflictException(inner),
+            crate::operation::update_layer::UpdateLayerError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
+            crate::operation::update_layer::UpdateLayerError::ServiceException(inner) => Error::ServiceException(inner),
+            crate::operation::update_layer::UpdateLayerError::TooManyRequestsException(inner) => Error::TooManyRequestsException(inner),
+            crate::operation::update_layer::UpdateLayerError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

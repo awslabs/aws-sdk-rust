@@ -14,4 +14,4 @@ version = "1.14.0"
 
 [dependencies.aws-sdk-s3]
 path = "../../sdk/s3"
-version = "1.164.0"
+version = "1.165.0"

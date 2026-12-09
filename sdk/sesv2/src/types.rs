@@ -143,6 +143,8 @@ pub use crate::types::_metric_data_result::MetricDataResult;
 
 pub use crate::types::_metric_data_error::MetricDataError;
 
+pub use crate::types::_message_threading::MessageThreading;
+
 pub use crate::types::_tag::Tag;
 
 pub use crate::types::_dashboard_options::DashboardOptions;
@@ -572,6 +574,8 @@ mod _message_insights_filters;
 mod _message_security_options;
 
 mod _message_tag;
+
+mod _message_threading;
 
 mod _metric;
 
