@@ -549,7 +549,7 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for ListListingAt
 pub enum ListListingAttributesError {
     /// <p>The specified resource doesn't exist. Verify that the identifier is correct.</p>
     ResourceNotFoundException(crate::types::error::ResourceNotFoundException),
-    /// <p>You don't have sufficient access to perform this action. Verify that you have the required permissions.</p>
+    /// <p>You don't have sufficient access to perform this operation. For the permissions that each operation requires, see <a href="https://docs.aws.amazon.com/marketplace/latest/developerguide/discovery-api-access-control.html">Access control for the AWS Marketplace Discovery API</a> in the <i>AWS Marketplace Developer Guide</i>.</p>
     AccessDeniedException(crate::types::error::AccessDeniedException),
     /// <p>Unexpected error during processing of the request.</p>
     InternalServerException(crate::types::error::InternalServerException),

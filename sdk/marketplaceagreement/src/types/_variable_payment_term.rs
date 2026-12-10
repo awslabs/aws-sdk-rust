@@ -14,6 +14,8 @@ pub struct VariablePaymentTerm {
     pub max_total_charge_amount: ::std::option::Option<::std::string::String>,
     /// <p>Additional parameters specified by the acceptor while accepting the term.</p>
     pub configuration: ::std::option::Option<crate::types::VariablePaymentTermConfiguration>,
+    /// <p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>
+    pub payment_request_approval_strategies: ::std::option::Option<::std::vec::Vec<crate::types::PaymentRequestApprovalStrategy>>,
 }
 impl VariablePaymentTerm {
     /// <p>Type of the term.</p>
@@ -36,6 +38,12 @@ impl VariablePaymentTerm {
     pub fn configuration(&self) -> ::std::option::Option<&crate::types::VariablePaymentTermConfiguration> {
         self.configuration.as_ref()
     }
+    /// <p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>
+    ///
+    /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.payment_request_approval_strategies.is_none()`.
+    pub fn payment_request_approval_strategies(&self) -> &[crate::types::PaymentRequestApprovalStrategy] {
+        self.payment_request_approval_strategies.as_deref().unwrap_or_default()
+    }
 }
 impl VariablePaymentTerm {
     /// Creates a new builder-style object to manufacture [`VariablePaymentTerm`](crate::types::VariablePaymentTerm).
@@ -53,6 +61,7 @@ pub struct VariablePaymentTermBuilder {
     pub(crate) currency_code: ::std::option::Option<::std::string::String>,
     pub(crate) max_total_charge_amount: ::std::option::Option<::std::string::String>,
     pub(crate) configuration: ::std::option::Option<crate::types::VariablePaymentTermConfiguration>,
+    pub(crate) payment_request_approval_strategies: ::std::option::Option<::std::vec::Vec<crate::types::PaymentRequestApprovalStrategy>>,
 }
 impl VariablePaymentTermBuilder {
     /// <p>Type of the term.</p>
@@ -125,6 +134,29 @@ impl VariablePaymentTermBuilder {
     pub fn get_configuration(&self) -> &::std::option::Option<crate::types::VariablePaymentTermConfiguration> {
         &self.configuration
     }
+    /// Appends an item to `payment_request_approval_strategies`.
+    ///
+    /// To override the contents of this collection use [`set_payment_request_approval_strategies`](Self::set_payment_request_approval_strategies).
+    ///
+    /// <p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>
+    pub fn payment_request_approval_strategies(mut self, input: crate::types::PaymentRequestApprovalStrategy) -> Self {
+        let mut v = self.payment_request_approval_strategies.unwrap_or_default();
+        v.push(input);
+        self.payment_request_approval_strategies = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>
+    pub fn set_payment_request_approval_strategies(
+        mut self,
+        input: ::std::option::Option<::std::vec::Vec<crate::types::PaymentRequestApprovalStrategy>>,
+    ) -> Self {
+        self.payment_request_approval_strategies = input;
+        self
+    }
+    /// <p>The payment request approval strategies that the proposer allows acceptors to select when accepting the term. Supported values are <code>AUTO_APPROVE_ON_EXPIRATION</code>, <code>WAIT_FOR_APPROVAL</code>, and <code>AUTO_APPROVE_ON_CREATION</code>.</p>
+    pub fn get_payment_request_approval_strategies(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::PaymentRequestApprovalStrategy>> {
+        &self.payment_request_approval_strategies
+    }
     /// Consumes the builder and constructs a [`VariablePaymentTerm`](crate::types::VariablePaymentTerm).
     pub fn build(self) -> crate::types::VariablePaymentTerm {
         crate::types::VariablePaymentTerm {
@@ -133,6 +165,7 @@ impl VariablePaymentTermBuilder {
             currency_code: self.currency_code,
             max_total_charge_amount: self.max_total_charge_amount,
             configuration: self.configuration,
+            payment_request_approval_strategies: self.payment_request_approval_strategies,
         }
     }
 }

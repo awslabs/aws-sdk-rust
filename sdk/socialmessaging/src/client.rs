@@ -222,6 +222,8 @@ mod delete_whats_app_message_media;
 
 mod delete_whats_app_message_template;
 
+mod delete_whats_app_username;
+
 mod deprecate_whats_app_flow;
 
 mod disassociate_whats_app_business_account;
@@ -254,6 +256,8 @@ mod list_whats_app_message_templates;
 
 mod list_whats_app_template_library;
 
+mod list_whats_app_username_suggestions;
+
 mod post_whats_app_message_media;
 
 mod publish_whats_app_flow;
@@ -279,3 +283,5 @@ mod update_whats_app_flow;
 mod update_whats_app_flow_assets;
 
 mod update_whats_app_message_template;
+
+mod update_whats_app_username;

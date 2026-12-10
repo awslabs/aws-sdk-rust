@@ -8,6 +8,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::error::AccessDeniedException>(),
                 )
 .insert(
+                    crate::types::ClusterStatusReason::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ClusterStatusReason::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ClusterStatusReason::deserialize(d)?))
+                        },).with_serializable::<crate::types::ClusterStatusReason>(),
+                )
+.insert(
                     crate::types::ClusterSummary::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::ClusterSummary::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::ClusterSummary::deserialize(d)?))
@@ -56,6 +62,24 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                         },).with_serializable::<crate::types::MultiRegionProperties>(),
                 )
 .insert(
+                    crate::types::PointInTimeSource::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PointInTimeSource::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PointInTimeSource::deserialize(d)?))
+                        },).with_serializable::<crate::types::PointInTimeSource>(),
+                )
+.insert(
+                    crate::types::PointInTimeSourceDetails::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::PointInTimeSourceDetails::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::PointInTimeSourceDetails::deserialize(d)?))
+                        },).with_serializable::<crate::types::PointInTimeSourceDetails>(),
+                )
+.insert(
+                    crate::types::RecoveryDetails::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::RecoveryDetails::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::RecoveryDetails::deserialize(d)?))
+                        },).with_serializable::<crate::types::RecoveryDetails>(),
+                )
+.insert(
                     crate::types::error::ResourceNotFoundException::SCHEMA.shape_id().clone(),
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::error::ResourceNotFoundException::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ResourceNotFoundException::deserialize(d)?))
@@ -84,6 +108,12 @@ pub(crate) static REGISTRY: ::std::sync::LazyLock<::aws_smithy_schema::registry:
                     ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::error::ThrottlingException::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
                             ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::error::ThrottlingException::deserialize(d)?))
                         },).with_serializable::<crate::types::error::ThrottlingException>(),
+                )
+.insert(
+                    crate::types::Timespec::SCHEMA.shape_id().clone(),
+                    ::aws_smithy_schema::registry::RegistryEntry::new(crate::types::Timespec::SCHEMA, |d: &mut dyn ::aws_smithy_schema::serde::ShapeDeserializer| -> ::std::result::Result<::aws_smithy_types::type_erasure::TypeErasedBox, ::aws_smithy_schema::serde::SerdeError> {
+                            ::std::result::Result::Ok(::aws_smithy_types::type_erasure::TypeErasedBox::new(crate::types::Timespec::deserialize(d)?))
+                        },).with_serializable::<crate::types::Timespec>(),
                 )
 .insert(
                     crate::types::error::ValidationException::SCHEMA.shape_id().clone(),

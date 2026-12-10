@@ -6,7 +6,7 @@
 pub struct SearchFilter {
     /// <p>The type of filter to apply. See <code>filterValues</code> for the supported types and their values.</p>
     pub filter_type: crate::types::SearchFilterType,
-    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each <code>filterType</code> are as follows:</p>
+    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p>
     /// <dl>
     /// <dt>
     /// CATEGORY
@@ -99,7 +99,6 @@ pub struct SearchFilter {
     /// <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p>
     /// </dd>
     /// </dl>
-    /// <p>Use <code>SearchFacets</code> to retrieve the values available for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>, <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>
     pub filter_values: ::std::vec::Vec<::std::string::String>,
 }
 impl SearchFilter {
@@ -107,7 +106,7 @@ impl SearchFilter {
     pub fn filter_type(&self) -> &crate::types::SearchFilterType {
         &self.filter_type
     }
-    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each <code>filterType</code> are as follows:</p>
+    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p>
     /// <dl>
     /// <dt>
     /// CATEGORY
@@ -200,7 +199,6 @@ impl SearchFilter {
     /// <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p>
     /// </dd>
     /// </dl>
-    /// <p>Use <code>SearchFacets</code> to retrieve the values available for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>, <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>
     pub fn filter_values(&self) -> &[::std::string::String] {
         use std::ops::Deref;
         self.filter_values.deref()
@@ -240,7 +238,7 @@ impl SearchFilterBuilder {
     ///
     /// To override the contents of this collection use [`set_filter_values`](Self::set_filter_values).
     ///
-    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each <code>filterType</code> are as follows:</p>
+    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p>
     /// <dl>
     /// <dt>
     /// CATEGORY
@@ -333,14 +331,13 @@ impl SearchFilterBuilder {
     /// <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p>
     /// </dd>
     /// </dl>
-    /// <p>Use <code>SearchFacets</code> to retrieve the values available for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>, <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>
     pub fn filter_values(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         let mut v = self.filter_values.unwrap_or_default();
         v.push(input.into());
         self.filter_values = ::std::option::Option::Some(v);
         self
     }
-    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each <code>filterType</code> are as follows:</p>
+    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p>
     /// <dl>
     /// <dt>
     /// CATEGORY
@@ -433,12 +430,11 @@ impl SearchFilterBuilder {
     /// <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p>
     /// </dd>
     /// </dl>
-    /// <p>Use <code>SearchFacets</code> to retrieve the values available for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>, <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>
     pub fn set_filter_values(mut self, input: ::std::option::Option<::std::vec::Vec<::std::string::String>>) -> Self {
         self.filter_values = input;
         self
     }
-    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. The supported values for each <code>filterType</code> are as follows:</p>
+    /// <p>The values to filter by. Term filters accept multiple values, and a result matches if it has any of them. Range filters accept a single value. For filter types that have a facet type of the same name, use <code>SearchFacets</code> to retrieve the available values. The supported values for each <code>filterType</code> are as follows:</p>
     /// <dl>
     /// <dt>
     /// CATEGORY
@@ -531,7 +527,6 @@ impl SearchFilterBuilder {
     /// <p>The single value <code>HAS_TRUST_CENTER</code>. Matches listings that have a trust center.</p>
     /// </dd>
     /// </dl>
-    /// <p>Use <code>SearchFacets</code> to retrieve the values available for <code>CATEGORY</code>, <code>PUBLISHER</code>, <code>CERTIFICATES</code>, <code>SPECIALIZATION</code>, and <code>SPECIALIZATION_CATEGORY</code>.</p>
     pub fn get_filter_values(&self) -> &::std::option::Option<::std::vec::Vec<::std::string::String>> {
         &self.filter_values
     }

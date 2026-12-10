@@ -33,6 +33,21 @@ pub fn de_list_environments_http_error(
             }
             tmp
         }),
+        "ConflictException" => crate::operation::list_environments::ListEnvironmentsError::ConflictException({
+            #[allow(unused_mut)]
+            let mut tmp = {
+                #[allow(unused_mut)]
+                let mut output = crate::types::error::builders::ConflictExceptionBuilder::default();
+                output = crate::protocol_serde::shape_conflict_exception::de_conflict_exception_cbor_err(_response_body, output)
+                    .map_err(crate::operation::list_environments::ListEnvironmentsError::unhandled)?;
+                let output = output.meta(generic);
+                output.build()
+            };
+            if tmp.message.is_none() {
+                tmp.message = _error_message;
+            }
+            tmp
+        }),
         "InterconnectClientException" => crate::operation::list_environments::ListEnvironmentsError::InterconnectClientException({
             #[allow(unused_mut)]
             let mut tmp = {

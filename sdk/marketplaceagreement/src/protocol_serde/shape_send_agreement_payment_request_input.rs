@@ -22,6 +22,9 @@ pub fn ser_send_agreement_payment_request_input_input(
     if let Some(var_6) = &input.description {
         encoder.str("description").str(var_6.as_str());
     }
+    if let Some(var_7) = &input.invoice_description {
+        encoder.str("invoiceDescription").str(var_7.as_str());
+    }
     encoder.end();
     Ok(())
 }

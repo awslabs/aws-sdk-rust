@@ -21,6 +21,8 @@ pub use crate::types::_service_options::ServiceOptions;
 
 pub use crate::types::_authorized_principal::AuthorizedPrincipal;
 
+pub use crate::types::_ingestion_job_status::IngestionJobStatus;
+
 pub use crate::types::_service_software_options::ServiceSoftwareOptions;
 
 pub use crate::types::_iam_identity_center_options_input::IamIdentityCenterOptionsInput;
@@ -71,6 +73,14 @@ pub use crate::types::_domain_status::DomainStatus;
 
 pub use crate::types::_index_status::IndexStatus;
 
+pub use crate::types::_ingestion_job_source::IngestionJobSource;
+
+pub use crate::types::_ingestion_job_detail::IngestionJobDetail;
+
+pub use crate::types::_ingestion_stream_source::IngestionStreamSource;
+
+pub use crate::types::_ingestion_stream_detail::IngestionStreamDetail;
+
 pub use crate::types::_domain_information_container::DomainInformationContainer;
 
 pub use crate::types::_connection_mode::ConnectionMode;
@@ -92,6 +102,8 @@ pub use crate::types::_package_encryption_options::PackageEncryptionOptions;
 pub use crate::types::_package_details::PackageDetails;
 
 pub use crate::types::_vpc_endpoint::VpcEndpoint;
+
+pub use crate::types::_ingestion_stream_status::IngestionStreamStatus;
 
 pub use crate::types::_outbound_connection::OutboundConnection;
 
@@ -271,6 +283,14 @@ pub use crate::types::_aiml_options_output::AimlOptionsOutput;
 
 pub use crate::types::_automated_snapshot_pause_options::AutomatedSnapshotPauseOptions;
 
+pub use crate::types::_ingestion_job_s3_source::IngestionJobS3Source;
+
+pub use crate::types::_ingestion_state::IngestionState;
+
+pub use crate::types::_ingestion_statistics::IngestionStatistics;
+
+pub use crate::types::_ingestion_stream_s3_source::IngestionStreamS3Source;
+
 pub use crate::types::_aws_domain_information::AwsDomainInformation;
 
 pub use crate::types::_cross_cluster_search_connection_properties::CrossClusterSearchConnectionProperties;
@@ -389,6 +409,10 @@ pub use crate::types::_domain_maintenance_details::DomainMaintenanceDetails;
 
 pub use crate::types::_domain_info::DomainInfo;
 
+pub use crate::types::_ingestion_job_summary::IngestionJobSummary;
+
+pub use crate::types::_ingestion_stream_summary::IngestionStreamSummary;
+
 pub use crate::types::_insight::Insight;
 
 pub use crate::types::_instance_type_details::InstanceTypeDetails;
@@ -457,6 +481,10 @@ pub use crate::types::_natural_language_query_generation_options_output::Natural
 
 pub use crate::types::_pause_state::PauseState;
 
+pub use crate::types::_ingestion_s3_statistics::IngestionS3Statistics;
+
+pub use crate::types::_ingestion_issue::IngestionIssue;
+
 pub use crate::types::_skip_unavailable_status::SkipUnavailableStatus;
 
 pub use crate::types::_auto_tune_type::AutoTuneType;
@@ -507,6 +535,10 @@ pub use crate::types::_property_value_type::PropertyValueType;
 
 pub use crate::types::_natural_language_query_generation_current_state::NaturalLanguageQueryGenerationCurrentState;
 
+pub use crate::types::_ingestion_issue_code::IngestionIssueCode;
+
+pub use crate::types::_ingestion_stream_bucket_config::IngestionStreamBucketConfig;
+
 pub use crate::types::_scheduled_auto_tune_details::ScheduledAutoTuneDetails;
 
 pub use crate::types::_cloned_blue_green_scheduled_action_type::ClonedBlueGreenScheduledActionType;
@@ -532,6 +564,8 @@ pub use crate::types::_saved_object_identifier::SavedObjectIdentifier;
 pub use crate::types::_divergent_item::DivergentItem;
 
 pub use crate::types::_time_unit::TimeUnit;
+
+pub use crate::types::_ingestion_initial_scan::IngestionInitialScan;
 
 pub use crate::types::_scheduled_auto_tune_action_type::ScheduledAutoTuneActionType;
 
@@ -804,6 +838,40 @@ mod _inbound_connection_status;
 mod _inbound_connection_status_code;
 
 mod _index_status;
+
+mod _ingestion_initial_scan;
+
+mod _ingestion_issue;
+
+mod _ingestion_issue_code;
+
+mod _ingestion_job_detail;
+
+mod _ingestion_job_s3_source;
+
+mod _ingestion_job_source;
+
+mod _ingestion_job_status;
+
+mod _ingestion_job_summary;
+
+mod _ingestion_s3_statistics;
+
+mod _ingestion_state;
+
+mod _ingestion_statistics;
+
+mod _ingestion_stream_bucket_config;
+
+mod _ingestion_stream_detail;
+
+mod _ingestion_stream_s3_source;
+
+mod _ingestion_stream_source;
+
+mod _ingestion_stream_status;
+
+mod _ingestion_stream_summary;
 
 mod _initiated_by;
 

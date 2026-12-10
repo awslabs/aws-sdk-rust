@@ -86,6 +86,7 @@ impl From<crate::operation::create_cluster::CreateClusterError> for Error {
     fn from(err: crate::operation::create_cluster::CreateClusterError) -> Self {
         match err {
             crate::operation::create_cluster::CreateClusterError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::create_cluster::CreateClusterError::ResourceNotFoundException(inner) => Error::ResourceNotFoundException(inner),
             crate::operation::create_cluster::CreateClusterError::ServiceQuotaExceededException(inner) => Error::ServiceQuotaExceededException(inner),
             crate::operation::create_cluster::CreateClusterError::ValidationException(inner) => Error::ValidationException(inner),
             crate::operation::create_cluster::CreateClusterError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),

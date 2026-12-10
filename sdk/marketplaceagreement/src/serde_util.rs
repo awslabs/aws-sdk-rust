@@ -384,6 +384,18 @@ pub(crate) fn agreement_approval_resource_correct_errors(
     builder
 }
 
+pub(crate) fn buyer_agreement_approval_policy_source_correct_errors(
+    mut builder: crate::types::builders::BuyerAgreementApprovalPolicySourceBuilder,
+) -> crate::types::builders::BuyerAgreementApprovalPolicySourceBuilder {
+    if builder.approval_policy_id.is_none() {
+        builder.approval_policy_id = Some(Default::default())
+    }
+    if builder.matched_rules.is_none() {
+        builder.matched_rules = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn configurable_upfront_pricing_term_configuration_correct_errors(
     mut builder: crate::types::builders::ConfigurableUpfrontPricingTermConfigurationBuilder,
 ) -> crate::types::builders::ConfigurableUpfrontPricingTermConfigurationBuilder {
@@ -443,6 +455,15 @@ pub(crate) fn buyer_agreement_approval_criteria_correct_errors(
 ) -> crate::types::builders::BuyerAgreementApprovalCriteriaBuilder {
     if builder.required_approval_count.is_none() {
         builder.required_approval_count = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn buyer_agreement_approval_policy_rule_correct_errors(
+    mut builder: crate::types::builders::BuyerAgreementApprovalPolicyRuleBuilder,
+) -> crate::types::builders::BuyerAgreementApprovalPolicyRuleBuilder {
+    if builder.name.is_none() {
+        builder.name = Some(Default::default())
     }
     builder
 }

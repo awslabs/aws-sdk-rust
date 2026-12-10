@@ -37,8 +37,7 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Type of brand profile attribute. Drives whether a value is inline (TEXT)
-/// or referenced via a presigned media upload URL.
+/// <p>The type of the attribute. A TEXT attribute holds its value directly. Other types, such as images and documents, reference media that you upload, and the response returns a presigned URL for the media.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,

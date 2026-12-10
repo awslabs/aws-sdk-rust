@@ -53,6 +53,14 @@ pub use crate::types::_automated_snapshot_pause_request_options::AutomatedSnapsh
 
 pub use crate::types::_domain_status::DomainStatusBuilder;
 
+pub use crate::types::_ingestion_job_source::IngestionJobSourceBuilder;
+
+pub use crate::types::_ingestion_job_detail::IngestionJobDetailBuilder;
+
+pub use crate::types::_ingestion_stream_source::IngestionStreamSourceBuilder;
+
+pub use crate::types::_ingestion_stream_detail::IngestionStreamDetailBuilder;
+
 pub use crate::types::_domain_information_container::DomainInformationContainerBuilder;
 
 pub use crate::types::_connection_properties::ConnectionPropertiesBuilder;
@@ -173,6 +181,12 @@ pub use crate::types::_aiml_options_output::AimlOptionsOutputBuilder;
 
 pub use crate::types::_automated_snapshot_pause_options::AutomatedSnapshotPauseOptionsBuilder;
 
+pub use crate::types::_ingestion_job_s3_source::IngestionJobS3SourceBuilder;
+
+pub use crate::types::_ingestion_statistics::IngestionStatisticsBuilder;
+
+pub use crate::types::_ingestion_stream_s3_source::IngestionStreamS3SourceBuilder;
+
 pub use crate::types::_aws_domain_information::AwsDomainInformationBuilder;
 
 pub use crate::types::_cross_cluster_search_connection_properties::CrossClusterSearchConnectionPropertiesBuilder;
@@ -273,6 +287,10 @@ pub use crate::types::_domain_maintenance_details::DomainMaintenanceDetailsBuild
 
 pub use crate::types::_domain_info::DomainInfoBuilder;
 
+pub use crate::types::_ingestion_job_summary::IngestionJobSummaryBuilder;
+
+pub use crate::types::_ingestion_stream_summary::IngestionStreamSummaryBuilder;
+
 pub use crate::types::_insight::InsightBuilder;
 
 pub use crate::types::_instance_type_details::InstanceTypeDetailsBuilder;
@@ -309,6 +327,10 @@ pub use crate::types::_modifying_properties::ModifyingPropertiesBuilder;
 
 pub use crate::types::_natural_language_query_generation_options_output::NaturalLanguageQueryGenerationOptionsOutputBuilder;
 
+pub use crate::types::_ingestion_s3_statistics::IngestionS3StatisticsBuilder;
+
+pub use crate::types::_ingestion_issue::IngestionIssueBuilder;
+
 pub use crate::types::_auto_tune_details::AutoTuneDetailsBuilder;
 
 pub use crate::types::_change_progress_stage::ChangeProgressStageBuilder;
@@ -328,6 +350,8 @@ pub use crate::types::_node_config::NodeConfigBuilder;
 pub use crate::types::_s3_tables_encryption_configuration::S3TablesEncryptionConfigurationBuilder;
 
 pub use crate::types::_duration::DurationBuilder;
+
+pub use crate::types::_ingestion_stream_bucket_config::IngestionStreamBucketConfigBuilder;
 
 pub use crate::types::_scheduled_auto_tune_details::ScheduledAutoTuneDetailsBuilder;
 

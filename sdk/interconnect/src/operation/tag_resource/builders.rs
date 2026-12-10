@@ -23,6 +23,7 @@ impl crate::operation::tag_resource::builders::TagResourceInputBuilder {
 /// Fluent builder constructing a request to `TagResource`.
 ///
 /// <p>Add new tags to the specified resource.</p>
+/// <p>Currently this only supports <code>Connection</code> resources.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct TagResourceFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -110,16 +111,19 @@ impl TagResourceFluentBuilder {
         self
     }
     /// <p>The ARN of the resource that should receive the new tags.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.inner = self.inner.arn(input.into());
         self
     }
     /// <p>The ARN of the resource that should receive the new tags.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn set_arn(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
         self.inner = self.inner.set_arn(input);
         self
     }
     /// <p>The ARN of the resource that should receive the new tags.</p>
+    /// <p>Currently this must be an ARN for a <code>Connection</code> resource.</p>
     pub fn get_arn(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_arn()
     }

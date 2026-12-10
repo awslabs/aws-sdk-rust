@@ -109,6 +109,26 @@ pub(crate) fn reflens_list_domains_for_package_output_output_next_token(
     ::std::option::Option::Some(input)
 }
 
+pub(crate) fn reflens_list_ingestion_jobs_output_output_next_token(
+    input: &crate::operation::list_ingestion_jobs::ListIngestionJobsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn reflens_list_ingestion_streams_output_output_next_token(
+    input: &crate::operation::list_ingestion_streams::ListIngestionStreamsOutput,
+) -> ::std::option::Option<&::std::string::String> {
+    let input = match &input.next_token {
+        ::std::option::Option::None => return ::std::option::Option::None,
+        ::std::option::Option::Some(t) => t,
+    };
+    ::std::option::Option::Some(input)
+}
+
 pub(crate) fn reflens_list_instance_type_details_output_output_next_token(
     input: &crate::operation::list_instance_type_details::ListInstanceTypeDetailsOutput,
 ) -> ::std::option::Option<&::std::string::String> {
@@ -153,5 +173,19 @@ pub(crate) fn lens_list_applications_output_output_application_summaries(
     input: crate::operation::list_applications::ListApplicationsOutput,
 ) -> ::std::option::Option<::std::vec::Vec<crate::types::ApplicationSummary>> {
     let input = input.application_summaries?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_ingestion_jobs_output_output_ingestion_job_summaries(
+    input: crate::operation::list_ingestion_jobs::ListIngestionJobsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::IngestionJobSummary>> {
+    let input = input.ingestion_job_summaries?;
+    ::std::option::Option::Some(input)
+}
+
+pub(crate) fn lens_list_ingestion_streams_output_output_ingestion_stream_summaries(
+    input: crate::operation::list_ingestion_streams::ListIngestionStreamsOutput,
+) -> ::std::option::Option<::std::vec::Vec<crate::types::IngestionStreamSummary>> {
+    let input = input.ingestion_stream_summaries?;
     ::std::option::Option::Some(input)
 }

@@ -91,6 +91,11 @@ pub fn ser_ebs_block_device(
             ::aws_smithy_types::Number::NegInt((*var_28).into()),
         );
     }
+    #[allow(unused_mut)]
+    let mut scope_29 = writer.prefix("VolumePlacement");
+    if let Some(var_30) = &input.volume_placement {
+        crate::protocol_serde::shape_volume_placement::ser_volume_placement(scope_29, var_30)?;
+    }
     Ok(())
 }
 
@@ -107,7 +112,7 @@ pub fn de_ebs_block_device(
     while let Some(mut tag) = decoder.next_tag() {
         match tag.start_el() {
             s if s.matches("deleteOnTermination") /* DeleteOnTermination com.amazonaws.ec2#EbsBlockDevice$DeleteOnTermination */ =>  {
-                let var_29 =
+                let var_31 =
                     Some(
                          {
                             <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -118,38 +123,10 @@ pub fn de_ebs_block_device(
                         ?
                     )
                 ;
-                builder = builder.set_delete_on_termination(var_29);
+                builder = builder.set_delete_on_termination(var_31);
             }
             ,
             s if s.matches("iops") /* Iops com.amazonaws.ec2#EbsBlockDevice$Iops */ =>  {
-                let var_30 =
-                    Some(
-                         {
-                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
-                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            )
-                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#Integer`)"))
-                        }
-                        ?
-                    )
-                ;
-                builder = builder.set_iops(var_30);
-            }
-            ,
-            s if s.matches("snapshotId") /* SnapshotId com.amazonaws.ec2#EbsBlockDevice$SnapshotId */ =>  {
-                let var_31 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_snapshot_id(var_31);
-            }
-            ,
-            s if s.matches("volumeSize") /* VolumeSize com.amazonaws.ec2#EbsBlockDevice$VolumeSize */ =>  {
                 let var_32 =
                     Some(
                          {
@@ -161,25 +138,11 @@ pub fn de_ebs_block_device(
                         ?
                     )
                 ;
-                builder = builder.set_volume_size(var_32);
+                builder = builder.set_iops(var_32);
             }
             ,
-            s if s.matches("volumeType") /* VolumeType com.amazonaws.ec2#EbsBlockDevice$VolumeType */ =>  {
+            s if s.matches("snapshotId") /* SnapshotId com.amazonaws.ec2#EbsBlockDevice$SnapshotId */ =>  {
                 let var_33 =
-                    Some(
-                        Result::<crate::types::VolumeType, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            crate::types::VolumeType::from(
-                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            )
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_volume_type(var_33);
-            }
-            ,
-            s if s.matches("kmsKeyId") /* KmsKeyId com.amazonaws.ec2#EbsBlockDevice$KmsKeyId */ =>  {
-                let var_34 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -188,11 +151,11 @@ pub fn de_ebs_block_device(
                         ?
                     )
                 ;
-                builder = builder.set_kms_key_id(var_34);
+                builder = builder.set_snapshot_id(var_33);
             }
             ,
-            s if s.matches("throughput") /* Throughput com.amazonaws.ec2#EbsBlockDevice$Throughput */ =>  {
-                let var_35 =
+            s if s.matches("volumeSize") /* VolumeSize com.amazonaws.ec2#EbsBlockDevice$VolumeSize */ =>  {
+                let var_34 =
                     Some(
                          {
                             <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -203,10 +166,24 @@ pub fn de_ebs_block_device(
                         ?
                     )
                 ;
-                builder = builder.set_throughput(var_35);
+                builder = builder.set_volume_size(var_34);
             }
             ,
-            s if s.matches("outpostArn") /* OutpostArn com.amazonaws.ec2#EbsBlockDevice$OutpostArn */ =>  {
+            s if s.matches("volumeType") /* VolumeType com.amazonaws.ec2#EbsBlockDevice$VolumeType */ =>  {
+                let var_35 =
+                    Some(
+                        Result::<crate::types::VolumeType, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            crate::types::VolumeType::from(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_volume_type(var_35);
+            }
+            ,
+            s if s.matches("kmsKeyId") /* KmsKeyId com.amazonaws.ec2#EbsBlockDevice$KmsKeyId */ =>  {
                 let var_36 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
@@ -216,11 +193,26 @@ pub fn de_ebs_block_device(
                         ?
                     )
                 ;
-                builder = builder.set_outpost_arn(var_36);
+                builder = builder.set_kms_key_id(var_36);
             }
             ,
-            s if s.matches("availabilityZone") /* AvailabilityZone com.amazonaws.ec2#EbsBlockDevice$AvailabilityZone */ =>  {
+            s if s.matches("throughput") /* Throughput com.amazonaws.ec2#EbsBlockDevice$Throughput */ =>  {
                 let var_37 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#Integer`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_throughput(var_37);
+            }
+            ,
+            s if s.matches("outpostArn") /* OutpostArn com.amazonaws.ec2#EbsBlockDevice$OutpostArn */ =>  {
+                let var_38 =
                     Some(
                         Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
                             ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
@@ -229,21 +221,34 @@ pub fn de_ebs_block_device(
                         ?
                     )
                 ;
-                builder = builder.set_availability_zone(var_37);
+                builder = builder.set_outpost_arn(var_38);
+            }
+            ,
+            s if s.matches("availabilityZone") /* AvailabilityZone com.amazonaws.ec2#EbsBlockDevice$AvailabilityZone */ =>  {
+                let var_39 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_availability_zone(var_39);
             }
             ,
             s if s.matches("multiAvailabilityZoneConfiguration") /* MultiAvailabilityZoneConfiguration com.amazonaws.ec2#EbsBlockDevice$MultiAvailabilityZoneConfiguration */ =>  {
-                let var_38 =
+                let var_40 =
                     Some(
                         crate::protocol_serde::shape_multi_availability_zone_volume_configuration::de_multi_availability_zone_volume_configuration(&mut tag, depth + 1)
                         ?
                     )
                 ;
-                builder = builder.set_multi_availability_zone_configuration(var_38);
+                builder = builder.set_multi_availability_zone_configuration(var_40);
             }
             ,
             s if s.matches("encrypted") /* Encrypted com.amazonaws.ec2#EbsBlockDevice$Encrypted */ =>  {
-                let var_39 =
+                let var_41 =
                     Some(
                          {
                             <bool as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
@@ -254,38 +259,10 @@ pub fn de_ebs_block_device(
                         ?
                     )
                 ;
-                builder = builder.set_encrypted(var_39);
+                builder = builder.set_encrypted(var_41);
             }
             ,
             s if s.matches("VolumeInitializationRate") /* VolumeInitializationRate com.amazonaws.ec2#EbsBlockDevice$VolumeInitializationRate */ =>  {
-                let var_40 =
-                    Some(
-                         {
-                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
-                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            )
-                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#Integer`)"))
-                        }
-                        ?
-                    )
-                ;
-                builder = builder.set_volume_initialization_rate(var_40);
-            }
-            ,
-            s if s.matches("AvailabilityZoneId") /* AvailabilityZoneId com.amazonaws.ec2#EbsBlockDevice$AvailabilityZoneId */ =>  {
-                let var_41 =
-                    Some(
-                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
-                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
-                            .into()
-                        )
-                        ?
-                    )
-                ;
-                builder = builder.set_availability_zone_id(var_41);
-            }
-            ,
-            s if s.matches("EbsCardIndex") /* EbsCardIndex com.amazonaws.ec2#EbsBlockDevice$EbsCardIndex */ =>  {
                 let var_42 =
                     Some(
                          {
@@ -297,7 +274,45 @@ pub fn de_ebs_block_device(
                         ?
                     )
                 ;
-                builder = builder.set_ebs_card_index(var_42);
+                builder = builder.set_volume_initialization_rate(var_42);
+            }
+            ,
+            s if s.matches("AvailabilityZoneId") /* AvailabilityZoneId com.amazonaws.ec2#EbsBlockDevice$AvailabilityZoneId */ =>  {
+                let var_43 =
+                    Some(
+                        Result::<::std::string::String, ::aws_smithy_xml::decode::XmlDecodeError>::Ok(
+                            ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            .into()
+                        )
+                        ?
+                    )
+                ;
+                builder = builder.set_availability_zone_id(var_43);
+            }
+            ,
+            s if s.matches("EbsCardIndex") /* EbsCardIndex com.amazonaws.ec2#EbsBlockDevice$EbsCardIndex */ =>  {
+                let var_44 =
+                    Some(
+                         {
+                            <i32 as ::aws_smithy_types::primitive::Parse>::parse_smithy_primitive(
+                                ::aws_smithy_xml::decode::try_data(&mut tag)?.as_ref()
+                            )
+                            .map_err(|_|::aws_smithy_xml::decode::XmlDecodeError::custom("expected (integer: `com.amazonaws.ec2#Integer`)"))
+                        }
+                        ?
+                    )
+                ;
+                builder = builder.set_ebs_card_index(var_44);
+            }
+            ,
+            s if s.matches("VolumePlacement") /* VolumePlacement com.amazonaws.ec2#EbsBlockDevice$VolumePlacement */ =>  {
+                let var_45 =
+                    Some(
+                        crate::protocol_serde::shape_volume_placement::de_volume_placement(&mut tag, depth + 1)
+                        ?
+                    )
+                ;
+                builder = builder.set_volume_placement(var_45);
             }
             ,
             _ => {}

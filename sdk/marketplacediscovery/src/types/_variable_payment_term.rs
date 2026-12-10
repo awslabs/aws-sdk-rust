@@ -12,6 +12,8 @@ pub struct VariablePaymentTerm {
     pub currency_code: ::std::string::String,
     /// <p>The maximum total amount that can be charged under this term.</p>
     pub max_total_charge_amount: ::std::string::String,
+    /// <p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>
+    pub payment_request_approval_strategies: ::std::vec::Vec<crate::types::VariablePaymentRequestApprovalStrategy>,
 }
 impl VariablePaymentTerm {
     /// <p>The unique identifier of the term.</p>
@@ -33,6 +35,11 @@ impl VariablePaymentTerm {
         use std::ops::Deref;
         self.max_total_charge_amount.deref()
     }
+    /// <p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>
+    pub fn payment_request_approval_strategies(&self) -> &[crate::types::VariablePaymentRequestApprovalStrategy] {
+        use std::ops::Deref;
+        self.payment_request_approval_strategies.deref()
+    }
 }
 impl VariablePaymentTerm {
     /// Creates a new builder-style object to manufacture [`VariablePaymentTerm`](crate::types::VariablePaymentTerm).
@@ -49,6 +56,7 @@ pub struct VariablePaymentTermBuilder {
     pub(crate) r#type: ::std::option::Option<crate::types::TermType>,
     pub(crate) currency_code: ::std::option::Option<::std::string::String>,
     pub(crate) max_total_charge_amount: ::std::option::Option<::std::string::String>,
+    pub(crate) payment_request_approval_strategies: ::std::option::Option<::std::vec::Vec<crate::types::VariablePaymentRequestApprovalStrategy>>,
 }
 impl VariablePaymentTermBuilder {
     /// <p>The unique identifier of the term.</p>
@@ -111,6 +119,31 @@ impl VariablePaymentTermBuilder {
     pub fn get_max_total_charge_amount(&self) -> &::std::option::Option<::std::string::String> {
         &self.max_total_charge_amount
     }
+    /// Appends an item to `payment_request_approval_strategies`.
+    ///
+    /// To override the contents of this collection use [`set_payment_request_approval_strategies`](Self::set_payment_request_approval_strategies).
+    ///
+    /// <p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>
+    pub fn payment_request_approval_strategies(mut self, input: crate::types::VariablePaymentRequestApprovalStrategy) -> Self {
+        let mut v = self.payment_request_approval_strategies.unwrap_or_default();
+        v.push(input);
+        self.payment_request_approval_strategies = ::std::option::Option::Some(v);
+        self
+    }
+    /// <p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>
+    pub fn set_payment_request_approval_strategies(
+        mut self,
+        input: ::std::option::Option<::std::vec::Vec<crate::types::VariablePaymentRequestApprovalStrategy>>,
+    ) -> Self {
+        self.payment_request_approval_strategies = input;
+        self
+    }
+    /// <p>The payment request approval strategies that you can choose from when you accept the term. See <code>VariablePaymentRequestApprovalStrategy</code> for the values.</p>
+    pub fn get_payment_request_approval_strategies(
+        &self,
+    ) -> &::std::option::Option<::std::vec::Vec<crate::types::VariablePaymentRequestApprovalStrategy>> {
+        &self.payment_request_approval_strategies
+    }
     /// Consumes the builder and constructs a [`VariablePaymentTerm`](crate::types::VariablePaymentTerm).
     /// This method will fail if any of the following fields are not set:
     /// - [`id`](crate::types::builders::VariablePaymentTermBuilder::id)
@@ -143,6 +176,7 @@ impl VariablePaymentTermBuilder {
                     "max_total_charge_amount was not specified but it is required when building VariablePaymentTerm",
                 )
             })?,
+            payment_request_approval_strategies: self.payment_request_approval_strategies.unwrap_or_default(),
         })
     }
 }

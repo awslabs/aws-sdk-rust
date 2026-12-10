@@ -171,6 +171,9 @@ pub(crate) fn de_get_agreement_payment_request(
                         |builder, decoder| Ok(builder.set_description(Some(decoder.string()?))),
                     )?
                 }
+                "invoiceDescription" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                    Ok(builder.set_invoice_description(Some(decoder.string()?)))
+                })?,
                 "chargeId" => {
                     ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_charge_id(Some(decoder.string()?))))?
                 }
@@ -180,6 +183,9 @@ pub(crate) fn de_get_agreement_payment_request(
                 "currencyCode" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                     Ok(builder.set_currency_code(Some(decoder.string()?)))
                 })?,
+                "invoiceId" => {
+                    ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_invoice_id(Some(decoder.string()?))))?
+                }
                 "createdAt" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                     Ok(builder.set_created_at(Some(decoder.timestamp()?)))
                 })?,

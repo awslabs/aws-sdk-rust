@@ -511,6 +511,47 @@ impl From<crate::operation::delete_whats_app_message_template::DeleteWhatsAppMes
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError> for Error {
+    fn from(err: crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError) -> Self {
+        match err {
+            crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError::DependencyException(inner) => Error::DependencyException(inner),
+            crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError::InternalServiceException(inner) => {
+                Error::InternalServiceException(inner)
+            }
+            crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError::InvalidParametersException(inner) => {
+                Error::InvalidParametersException(inner)
+            }
+            crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError::ThrottledRequestException(inner) => {
+                Error::ThrottledRequestException(inner)
+            }
+            crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::delete_whats_app_username::DeleteWhatsAppUsernameError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::deprecate_whats_app_flow::DeprecateWhatsAppFlowError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -1249,6 +1290,59 @@ impl From<crate::operation::list_whats_app_template_library::ListWhatsAppTemplat
         }
     }
 }
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError> for Error {
+    fn from(err: crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError) -> Self {
+        match err {
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError::DependencyException(inner) => {
+                Error::DependencyException(inner)
+            }
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError::InternalServiceException(inner) => {
+                Error::InternalServiceException(inner)
+            }
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError::InvalidParametersException(inner) => {
+                Error::InvalidParametersException(inner)
+            }
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError::ThrottledRequestException(inner) => {
+                Error::ThrottledRequestException(inner)
+            }
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError::ValidationException(inner) => {
+                Error::ValidationException(inner)
+            }
+            crate::operation::list_whats_app_username_suggestions::ListWhatsAppUsernameSuggestionsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::post_whats_app_message_media::PostWhatsAppMessageMediaError, R>>
     for Error
 where
@@ -1792,6 +1886,47 @@ impl From<crate::operation::update_whats_app_message_template::UpdateWhatsAppMes
                 Error::ValidationException(inner)
             }
             crate::operation::update_whats_app_message_template::UpdateWhatsAppMessageTemplateError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError> for Error {
+    fn from(err: crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError) -> Self {
+        match err {
+            crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError::DependencyException(inner) => Error::DependencyException(inner),
+            crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError::InternalServiceException(inner) => {
+                Error::InternalServiceException(inner)
+            }
+            crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError::InvalidParametersException(inner) => {
+                Error::InvalidParametersException(inner)
+            }
+            crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError::ThrottledRequestException(inner) => {
+                Error::ThrottledRequestException(inner)
+            }
+            crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::update_whats_app_username::UpdateWhatsAppUsernameError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

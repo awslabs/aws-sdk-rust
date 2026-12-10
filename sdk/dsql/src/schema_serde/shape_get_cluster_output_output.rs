@@ -49,6 +49,16 @@ static GETCLUSTEROUTPUT_MEMBER_DELETION_PROTECTION_ENABLED: ::aws_smithy_schema:
     "deletionProtectionEnabled",
     4,
 );
+static GETCLUSTEROUTPUT_MEMBER_DELETION_TIME: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterOutput$deletionTime",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Timestamp,
+    "deletionTime",
+    5,
+);
 static GETCLUSTEROUTPUT_MEMBER_MULTI_REGION_PROPERTIES: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dsql.synthetic#GetClusterOutput$multiRegionProperties",
@@ -57,7 +67,7 @@ static GETCLUSTEROUTPUT_MEMBER_MULTI_REGION_PROPERTIES: ::aws_smithy_schema::Sch
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "multiRegionProperties",
-    5,
+    6,
 );
 static GETCLUSTEROUTPUT_MEMBER_TAGS_KEY: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts("com.amazonaws.dsql#TagMap$key", "com.amazonaws.dsql", "TagMap"),
@@ -79,7 +89,7 @@ static GETCLUSTEROUTPUT_MEMBER_TAGS: ::aws_smithy_schema::Schema<'static> = ::aw
     ),
     ::aws_smithy_schema::ShapeType::Map,
     "tags",
-    6,
+    7,
 )
 .with_map_members(&GETCLUSTEROUTPUT_MEMBER_TAGS_KEY, &GETCLUSTEROUTPUT_MEMBER_TAGS_VALUE);
 static GETCLUSTEROUTPUT_MEMBER_ENCRYPTION_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
@@ -90,7 +100,7 @@ static GETCLUSTEROUTPUT_MEMBER_ENCRYPTION_DETAILS: ::aws_smithy_schema::Schema<'
     ),
     ::aws_smithy_schema::ShapeType::Structure,
     "encryptionDetails",
-    7,
+    8,
 );
 static GETCLUSTEROUTPUT_MEMBER_ENDPOINT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -100,7 +110,47 @@ static GETCLUSTEROUTPUT_MEMBER_ENDPOINT: ::aws_smithy_schema::Schema<'static> = 
     ),
     ::aws_smithy_schema::ShapeType::String,
     "endpoint",
-    8,
+    9,
+);
+static GETCLUSTEROUTPUT_MEMBER_RECOVERY_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterOutput$recoveryDetails",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "recoveryDetails",
+    10,
+);
+static GETCLUSTEROUTPUT_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterOutput$source",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "source",
+    11,
+);
+static GETCLUSTEROUTPUT_MEMBER_CREATION_PROGRESS_PERCENT: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterOutput$creationProgressPercent",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "creationProgressPercent",
+    12,
+);
+static GETCLUSTEROUTPUT_MEMBER_STATUS_REASON: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#GetClusterOutput$statusReason",
+        "com.amazonaws.dsql.synthetic",
+        "GetClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "statusReason",
+    13,
 );
 static GETCLUSTEROUTPUT_MEMBER_METRIC_GROUPS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
@@ -120,7 +170,7 @@ static GETCLUSTEROUTPUT_MEMBER_METRIC_GROUPS: ::aws_smithy_schema::Schema<'stati
     ),
     ::aws_smithy_schema::ShapeType::List,
     "metricGroups",
-    9,
+    14,
 )
 .with_list_member(&GETCLUSTEROUTPUT_MEMBER_METRIC_GROUPS_MEMBER);
 static GETCLUSTEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -136,10 +186,15 @@ static GETCLUSTEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smi
         &GETCLUSTEROUTPUT_MEMBER_STATUS,
         &GETCLUSTEROUTPUT_MEMBER_CREATION_TIME,
         &GETCLUSTEROUTPUT_MEMBER_DELETION_PROTECTION_ENABLED,
+        &GETCLUSTEROUTPUT_MEMBER_DELETION_TIME,
         &GETCLUSTEROUTPUT_MEMBER_MULTI_REGION_PROPERTIES,
         &GETCLUSTEROUTPUT_MEMBER_TAGS,
         &GETCLUSTEROUTPUT_MEMBER_ENCRYPTION_DETAILS,
         &GETCLUSTEROUTPUT_MEMBER_ENDPOINT,
+        &GETCLUSTEROUTPUT_MEMBER_RECOVERY_DETAILS,
+        &GETCLUSTEROUTPUT_MEMBER_SOURCE,
+        &GETCLUSTEROUTPUT_MEMBER_CREATION_PROGRESS_PERCENT,
+        &GETCLUSTEROUTPUT_MEMBER_STATUS_REASON,
         &GETCLUSTEROUTPUT_MEMBER_METRIC_GROUPS,
     ],
 )
@@ -178,6 +233,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_cl
             let val = &self.deletion_protection_enabled;
             ser.write_boolean(&GETCLUSTEROUTPUT_MEMBER_DELETION_PROTECTION_ENABLED, *val)?;
         }
+        if let Some(ref val) = self.deletion_time {
+            ser.write_timestamp(&GETCLUSTEROUTPUT_MEMBER_DELETION_TIME, val)?;
+        }
         if let Some(ref val) = self.multi_region_properties {
             ser.write_struct(&GETCLUSTEROUTPUT_MEMBER_MULTI_REGION_PROPERTIES, val)?;
         }
@@ -198,6 +256,18 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::get_cl
         }
         if let Some(ref val) = self.endpoint {
             ser.write_string(&GETCLUSTEROUTPUT_MEMBER_ENDPOINT, val)?;
+        }
+        if let Some(ref val) = self.recovery_details {
+            ser.write_struct(&GETCLUSTEROUTPUT_MEMBER_RECOVERY_DETAILS, val)?;
+        }
+        if let Some(ref val) = self.source {
+            ser.write_struct(&GETCLUSTEROUTPUT_MEMBER_SOURCE, val)?;
+        }
+        if let Some(ref val) = self.creation_progress_percent {
+            ser.write_integer(&GETCLUSTEROUTPUT_MEMBER_CREATION_PROGRESS_PERCENT, *val)?;
+        }
+        if let Some(ref val) = self.status_reason {
+            ser.write_struct(&GETCLUSTEROUTPUT_MEMBER_STATUS_REASON, val)?;
         }
         if let Some(ref val) = self.metric_groups {
             ser.write_list(
@@ -246,31 +316,66 @@ impl crate::operation::get_cluster::builders::GetClusterOutputBuilder {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.multi_region_properties = Some(crate::types::MultiRegionProperties::deserialize(deser)?);
+                        self.deletion_time = Some(deser.read_timestamp(member)?);
                     }
                 }
                 Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.tags = Some(deser.read_string_string_map(member)?);
+                        self.multi_region_properties = Some(crate::types::MultiRegionProperties::deserialize(deser)?);
                     }
                 }
                 Some(7) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.encryption_details = Some(crate::types::EncryptionDetails::deserialize(deser)?);
+                        self.tags = Some(deser.read_string_string_map(member)?);
                     }
                 }
                 Some(8) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {
-                        self.endpoint = Some(deser.read_string(member)?);
+                        self.encryption_details = Some(crate::types::EncryptionDetails::deserialize(deser)?);
                     }
                 }
                 Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.endpoint = Some(deser.read_string(member)?);
+                    }
+                }
+                Some(10) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.recovery_details = Some(crate::types::RecoveryDetails::deserialize(deser)?);
+                    }
+                }
+                Some(11) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.source = Some(crate::types::ClusterSourceDetails::deserialize(deser)?);
+                    }
+                }
+                Some(12) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.creation_progress_percent = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(13) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.status_reason = Some(crate::types::ClusterStatusReason::deserialize(deser)?);
+                    }
+                }
+                Some(14) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

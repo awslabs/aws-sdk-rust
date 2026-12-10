@@ -359,6 +359,47 @@ impl From<crate::operation::get_vector_bucket::GetVectorBucketError> for Error {
         }
     }
 }
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError> for Error {
+    fn from(err: crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError) -> Self {
+        match err {
+            crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError::ServiceUnavailableException(inner) => {
+                Error::ServiceUnavailableException(inner)
+            }
+            crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError::RequestTimeoutException(inner) => {
+                Error::RequestTimeoutException(inner)
+            }
+            crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::get_vector_bucket_logging::GetVectorBucketLoggingError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
 impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_vector_bucket_policy::GetVectorBucketPolicyError, R>> for Error
 where
     R: Send + Sync + std::fmt::Debug + 'static,
@@ -602,6 +643,48 @@ impl From<crate::operation::put_vector_bucket_default_index_mode::PutVectorBucke
                 Error::ValidationException(inner)
             }
             crate::operation::put_vector_bucket_default_index_mode::PutVectorBucketDefaultIndexModeError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R> From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError, R>,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError> for Error {
+    fn from(err: crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError) -> Self {
+        match err {
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::ConflictException(inner) => Error::ConflictException(inner),
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::NotFoundException(inner) => Error::NotFoundException(inner),
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::ServiceUnavailableException(inner) => {
+                Error::ServiceUnavailableException(inner)
+            }
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::InternalServerException(inner) => {
+                Error::InternalServerException(inner)
+            }
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::RequestTimeoutException(inner) => {
+                Error::RequestTimeoutException(inner)
+            }
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::TooManyRequestsException(inner) => {
+                Error::TooManyRequestsException(inner)
+            }
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::ValidationException(inner) => Error::ValidationException(inner),
+            crate::operation::put_vector_bucket_logging::PutVectorBucketLoggingError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }

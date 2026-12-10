@@ -34,6 +34,8 @@ pub struct Volume {
     pub operator: ::std::option::Option<crate::types::OperatorResponse>,
     /// <p>The Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate) specified for the volume during creation, in MiB/s. If no volume initialization rate was specified, the value is <code>null</code>.</p>
     pub volume_initialization_rate: ::std::option::Option<i32>,
+    /// <p>Reserved for future use.</p>
+    pub volume_placement: ::std::option::Option<crate::types::VolumePlacementResponse>,
     /// <p>The Amazon Resource Name (ARN) of the volume.</p>
     pub volume_arn: ::std::option::Option<::std::string::String>,
     /// <p>The ID of the Amazon Web Services account that owns the volume.</p>
@@ -128,6 +130,10 @@ impl Volume {
     pub fn volume_initialization_rate(&self) -> ::std::option::Option<i32> {
         self.volume_initialization_rate
     }
+    /// <p>Reserved for future use.</p>
+    pub fn volume_placement(&self) -> ::std::option::Option<&crate::types::VolumePlacementResponse> {
+        self.volume_placement.as_ref()
+    }
     /// <p>The Amazon Resource Name (ARN) of the volume.</p>
     pub fn volume_arn(&self) -> ::std::option::Option<&str> {
         self.volume_arn.as_deref()
@@ -216,6 +222,7 @@ pub struct VolumeBuilder {
     pub(crate) sse_type: ::std::option::Option<crate::types::SseType>,
     pub(crate) operator: ::std::option::Option<crate::types::OperatorResponse>,
     pub(crate) volume_initialization_rate: ::std::option::Option<i32>,
+    pub(crate) volume_placement: ::std::option::Option<crate::types::VolumePlacementResponse>,
     pub(crate) volume_arn: ::std::option::Option<::std::string::String>,
     pub(crate) owner_id: ::std::option::Option<::std::string::String>,
     pub(crate) multi_availability_zone_configuration: ::std::option::Option<crate::types::MultiAvailabilityZoneVolumeConfiguration>,
@@ -422,6 +429,20 @@ impl VolumeBuilder {
     /// <p>The Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate) specified for the volume during creation, in MiB/s. If no volume initialization rate was specified, the value is <code>null</code>.</p>
     pub fn get_volume_initialization_rate(&self) -> &::std::option::Option<i32> {
         &self.volume_initialization_rate
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn volume_placement(mut self, input: crate::types::VolumePlacementResponse) -> Self {
+        self.volume_placement = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn set_volume_placement(mut self, input: ::std::option::Option<crate::types::VolumePlacementResponse>) -> Self {
+        self.volume_placement = input;
+        self
+    }
+    /// <p>Reserved for future use.</p>
+    pub fn get_volume_placement(&self) -> &::std::option::Option<crate::types::VolumePlacementResponse> {
+        &self.volume_placement
     }
     /// <p>The Amazon Resource Name (ARN) of the volume.</p>
     pub fn volume_arn(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
@@ -659,6 +680,7 @@ impl VolumeBuilder {
             sse_type: self.sse_type,
             operator: self.operator,
             volume_initialization_rate: self.volume_initialization_rate,
+            volume_placement: self.volume_placement,
             volume_arn: self.volume_arn,
             owner_id: self.owner_id,
             multi_availability_zone_configuration: self.multi_availability_zone_configuration,

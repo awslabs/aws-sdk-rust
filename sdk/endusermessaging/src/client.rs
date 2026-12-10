@@ -59,14 +59,14 @@ pub(crate) struct Handle {
 /// # Using the `Client`
 ///
 /// A client has a function for every operation that can be performed by the service.
-/// For example, the [`CreateBrandProfile`](crate::operation::create_brand_profile) operation has
-/// a [`Client::create_brand_profile`], function which returns a builder for that operation.
+/// For example, the [`CreateAgreementAcceptance`](crate::operation::create_agreement_acceptance) operation has
+/// a [`Client::create_agreement_acceptance`], function which returns a builder for that operation.
 /// The fluent builder ultimately has a `send()` function that returns an async future that
 /// returns a result, as illustrated below:
 ///
 /// ```rust,ignore
-/// let result = client.create_brand_profile()
-///     .brand_profile_name("example")
+/// let result = client.create_agreement_acceptance()
+///     .agreement_name("example")
 ///     .send()
 ///     .await;
 /// ```
@@ -211,6 +211,8 @@ impl Client {
     }
 }
 
+mod create_agreement_acceptance;
+
 mod create_brand_profile;
 
 mod create_brand_profile_attributes;
@@ -232,7 +234,7 @@ mod create_registrations_from_brand_profile;
 /// # let client: aws_sdk_endusermessaging::Client = unimplemented!();
 /// use ::http_1x::header::{HeaderName, HeaderValue};
 ///
-/// let result = client.create_brand_profile()
+/// let result = client.create_agreement_acceptance()
 ///     .customize()
 ///     .mutate_request(|req| {
 ///         // Add `x-example-header` with value
@@ -248,11 +250,17 @@ mod create_registrations_from_brand_profile;
 /// ```
 pub mod customize;
 
+mod delete_agreement_acceptance;
+
 mod delete_brand_profile;
 
 mod delete_brand_profile_attribute;
 
 mod delete_notify_code_configuration;
+
+mod get_agreement;
+
+mod get_agreement_acceptance;
 
 mod get_brand_profile;
 
@@ -261,6 +269,10 @@ mod get_brand_profile_attribute;
 mod get_job;
 
 mod get_notify_code_configuration;
+
+mod list_agreement_acceptances;
+
+mod list_agreements;
 
 mod list_brand_profile_attributes;
 
@@ -279,6 +291,8 @@ mod send_notify_code_verification;
 mod tag_resource;
 
 mod untag_resource;
+
+mod update_agreement_acceptance;
 
 mod update_brand_profile;
 

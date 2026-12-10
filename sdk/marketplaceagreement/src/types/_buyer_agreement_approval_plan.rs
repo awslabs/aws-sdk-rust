@@ -10,6 +10,8 @@ pub struct BuyerAgreementApprovalPlan {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The approval levels of the plan, in the order they are evaluated. Approvers at a level can act only after the previous level is approved.</p>
     pub levels: ::std::vec::Vec<crate::types::BuyerAgreementApprovalPlanLevel>,
+    /// <p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>
+    pub policy_source: ::std::option::Option<crate::types::BuyerAgreementApprovalPolicySource>,
 }
 impl BuyerAgreementApprovalPlan {
     /// <p>The identifier of the approval plan. Pass it in <code>StartAgreementApprovals</code> to start an agreement approval for this plan.</p>
@@ -26,6 +28,10 @@ impl BuyerAgreementApprovalPlan {
         use std::ops::Deref;
         self.levels.deref()
     }
+    /// <p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>
+    pub fn policy_source(&self) -> ::std::option::Option<&crate::types::BuyerAgreementApprovalPolicySource> {
+        self.policy_source.as_ref()
+    }
 }
 impl BuyerAgreementApprovalPlan {
     /// Creates a new builder-style object to manufacture [`BuyerAgreementApprovalPlan`](crate::types::BuyerAgreementApprovalPlan).
@@ -41,6 +47,7 @@ pub struct BuyerAgreementApprovalPlanBuilder {
     pub(crate) plan_reference: ::std::option::Option<::std::string::String>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) levels: ::std::option::Option<::std::vec::Vec<crate::types::BuyerAgreementApprovalPlanLevel>>,
+    pub(crate) policy_source: ::std::option::Option<crate::types::BuyerAgreementApprovalPolicySource>,
 }
 impl BuyerAgreementApprovalPlanBuilder {
     /// <p>The identifier of the approval plan. Pass it in <code>StartAgreementApprovals</code> to start an agreement approval for this plan.</p>
@@ -92,6 +99,20 @@ impl BuyerAgreementApprovalPlanBuilder {
     pub fn get_levels(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::BuyerAgreementApprovalPlanLevel>> {
         &self.levels
     }
+    /// <p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>
+    pub fn policy_source(mut self, input: crate::types::BuyerAgreementApprovalPolicySource) -> Self {
+        self.policy_source = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>
+    pub fn set_policy_source(mut self, input: ::std::option::Option<crate::types::BuyerAgreementApprovalPolicySource>) -> Self {
+        self.policy_source = input;
+        self
+    }
+    /// <p>The approval policy that requires this approval plan, and the approval rules in it that matched the agreement request.</p>
+    pub fn get_policy_source(&self) -> &::std::option::Option<crate::types::BuyerAgreementApprovalPolicySource> {
+        &self.policy_source
+    }
     /// Consumes the builder and constructs a [`BuyerAgreementApprovalPlan`](crate::types::BuyerAgreementApprovalPlan).
     /// This method will fail if any of the following fields are not set:
     /// - [`plan_reference`](crate::types::builders::BuyerAgreementApprovalPlanBuilder::plan_reference)
@@ -111,6 +132,7 @@ impl BuyerAgreementApprovalPlanBuilder {
                     "levels was not specified but it is required when building BuyerAgreementApprovalPlan",
                 )
             })?,
+            policy_source: self.policy_source,
         })
     }
 }

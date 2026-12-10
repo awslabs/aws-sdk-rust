@@ -42,6 +42,8 @@ pub struct TargetGroup {
     pub ip_address_type: ::std::option::Option<crate::types::TargetGroupIpAddressTypeEnum>,
     /// <p>The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature.</p>
     pub target_control_port: ::std::option::Option<i32>,
+    /// <p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.</p>
+    pub quic_cid_encryption: ::std::option::Option<crate::types::QuicCidEncryption>,
 }
 impl TargetGroup {
     /// <p>The Amazon Resource Name (ARN) of the target group.</p>
@@ -122,6 +124,10 @@ impl TargetGroup {
     pub fn target_control_port(&self) -> ::std::option::Option<i32> {
         self.target_control_port
     }
+    /// <p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.</p>
+    pub fn quic_cid_encryption(&self) -> ::std::option::Option<&crate::types::QuicCidEncryption> {
+        self.quic_cid_encryption.as_ref()
+    }
 }
 impl TargetGroup {
     /// Creates a new builder-style object to manufacture [`TargetGroup`](crate::types::TargetGroup).
@@ -153,6 +159,7 @@ pub struct TargetGroupBuilder {
     pub(crate) protocol_version: ::std::option::Option<::std::string::String>,
     pub(crate) ip_address_type: ::std::option::Option<crate::types::TargetGroupIpAddressTypeEnum>,
     pub(crate) target_control_port: ::std::option::Option<i32>,
+    pub(crate) quic_cid_encryption: ::std::option::Option<crate::types::QuicCidEncryption>,
 }
 impl TargetGroupBuilder {
     /// <p>The Amazon Resource Name (ARN) of the target group.</p>
@@ -427,6 +434,20 @@ impl TargetGroupBuilder {
     pub fn get_target_control_port(&self) -> &::std::option::Option<i32> {
         &self.target_control_port
     }
+    /// <p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.</p>
+    pub fn quic_cid_encryption(mut self, input: crate::types::QuicCidEncryption) -> Self {
+        self.quic_cid_encryption = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.</p>
+    pub fn set_quic_cid_encryption(mut self, input: ::std::option::Option<crate::types::QuicCidEncryption>) -> Self {
+        self.quic_cid_encryption = input;
+        self
+    }
+    /// <p>The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.</p>
+    pub fn get_quic_cid_encryption(&self) -> &::std::option::Option<crate::types::QuicCidEncryption> {
+        &self.quic_cid_encryption
+    }
     /// Consumes the builder and constructs a [`TargetGroup`](crate::types::TargetGroup).
     pub fn build(self) -> crate::types::TargetGroup {
         crate::types::TargetGroup {
@@ -449,6 +470,7 @@ impl TargetGroupBuilder {
             protocol_version: self.protocol_version,
             ip_address_type: self.ip_address_type,
             target_control_port: self.target_control_port,
+            quic_cid_encryption: self.quic_cid_encryption,
         }
     }
 }

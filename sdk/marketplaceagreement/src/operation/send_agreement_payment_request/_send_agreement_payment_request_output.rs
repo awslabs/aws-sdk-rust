@@ -13,6 +13,8 @@ pub struct SendAgreementPaymentRequestOutput {
     pub name: ::std::option::Option<::std::string::String>,
     /// <p>The detailed description of the payment request, if provided.</p>
     pub description: ::std::option::Option<::std::string::String>,
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub invoice_description: ::std::option::Option<::std::string::String>,
     /// <p>The amount being charged to the buyer.</p>
     pub charge_amount: ::std::option::Option<::std::string::String>,
     /// <p>The currency code for the charge amount (e.g., <code>USD</code>).</p>
@@ -42,6 +44,10 @@ impl SendAgreementPaymentRequestOutput {
     pub fn description(&self) -> ::std::option::Option<&str> {
         self.description.as_deref()
     }
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub fn invoice_description(&self) -> ::std::option::Option<&str> {
+        self.invoice_description.as_deref()
+    }
     /// <p>The amount being charged to the buyer.</p>
     pub fn charge_amount(&self) -> ::std::option::Option<&str> {
         self.charge_amount.as_deref()
@@ -63,6 +69,7 @@ impl ::std::fmt::Debug for SendAgreementPaymentRequestOutput {
         formatter.field("status", &self.status);
         formatter.field("name", &self.name);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
+        formatter.field("invoice_description", &"*** Sensitive Data Redacted ***");
         formatter.field("charge_amount", &self.charge_amount);
         formatter.field("currency_code", &self.currency_code);
         formatter.field("created_at", &self.created_at);
@@ -91,6 +98,7 @@ pub struct SendAgreementPaymentRequestOutputBuilder {
     pub(crate) status: ::std::option::Option<crate::types::PaymentRequestStatus>,
     pub(crate) name: ::std::option::Option<::std::string::String>,
     pub(crate) description: ::std::option::Option<::std::string::String>,
+    pub(crate) invoice_description: ::std::option::Option<::std::string::String>,
     pub(crate) charge_amount: ::std::option::Option<::std::string::String>,
     pub(crate) currency_code: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
@@ -167,6 +175,20 @@ impl SendAgreementPaymentRequestOutputBuilder {
     pub fn get_description(&self) -> &::std::option::Option<::std::string::String> {
         &self.description
     }
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub fn invoice_description(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.invoice_description = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub fn set_invoice_description(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.invoice_description = input;
+        self
+    }
+    /// <p>The description included on the invoice for the payment request.</p>
+    pub fn get_invoice_description(&self) -> &::std::option::Option<::std::string::String> {
+        &self.invoice_description
+    }
     /// <p>The amount being charged to the buyer.</p>
     pub fn charge_amount(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
         self.charge_amount = ::std::option::Option::Some(input.into());
@@ -226,6 +248,7 @@ impl SendAgreementPaymentRequestOutputBuilder {
             status: self.status,
             name: self.name,
             description: self.description,
+            invoice_description: self.invoice_description,
             charge_amount: self.charge_amount,
             currency_code: self.currency_code,
             created_at: self.created_at,
@@ -241,6 +264,7 @@ impl ::std::fmt::Debug for SendAgreementPaymentRequestOutputBuilder {
         formatter.field("status", &self.status);
         formatter.field("name", &self.name);
         formatter.field("description", &"*** Sensitive Data Redacted ***");
+        formatter.field("invoice_description", &"*** Sensitive Data Redacted ***");
         formatter.field("charge_amount", &self.charge_amount);
         formatter.field("currency_code", &self.currency_code);
         formatter.field("created_at", &self.created_at);

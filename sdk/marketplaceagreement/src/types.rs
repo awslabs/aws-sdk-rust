@@ -185,6 +185,8 @@ pub use crate::types::_tax_breakdown_item::TaxBreakdownItem;
 
 pub use crate::types::_agreement_approval_resource::AgreementApprovalResource;
 
+pub use crate::types::_buyer_agreement_approval_policy_source::BuyerAgreementApprovalPolicySource;
+
 pub use crate::types::_price_increase::PriceIncrease;
 
 pub use crate::types::_entitlement::Entitlement;
@@ -216,6 +218,8 @@ pub use crate::types::_grant_item::GrantItem;
 pub use crate::types::_dimension::Dimension;
 
 pub use crate::types::_buyer_agreement_approval_criteria::BuyerAgreementApprovalCriteria;
+
+pub use crate::types::_buyer_agreement_approval_policy_rule::BuyerAgreementApprovalPolicyRule;
 
 pub use crate::types::_payment_schedule_term_template::PaymentScheduleTermTemplate;
 
@@ -348,6 +352,10 @@ mod _buyer_agreement_approval_plan_group;
 mod _buyer_agreement_approval_plan_input;
 
 mod _buyer_agreement_approval_plan_level;
+
+mod _buyer_agreement_approval_policy_rule;
+
+mod _buyer_agreement_approval_policy_source;
 
 mod _buyer_agreement_approval_rejection_input;
 

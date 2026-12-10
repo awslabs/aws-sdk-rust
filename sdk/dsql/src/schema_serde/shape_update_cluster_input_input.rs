@@ -50,6 +50,16 @@ static UPDATECLUSTERINPUT_MEMBER_MULTI_REGION_PROPERTIES: ::aws_smithy_schema::S
     "multiRegionProperties",
     4,
 );
+static UPDATECLUSTERINPUT_MEMBER_RECOVERY_PERIOD_IN_DAYS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#UpdateClusterInput$recoveryPeriodInDays",
+        "com.amazonaws.dsql.synthetic",
+        "UpdateClusterInput",
+    ),
+    ::aws_smithy_schema::ShapeType::Integer,
+    "recoveryPeriodInDays",
+    5,
+);
 static UPDATECLUSTERINPUT_MEMBER_METRIC_GROUPS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dsql#MetricGroupRequestList$member",
@@ -68,7 +78,7 @@ static UPDATECLUSTERINPUT_MEMBER_METRIC_GROUPS: ::aws_smithy_schema::Schema<'sta
     ),
     ::aws_smithy_schema::ShapeType::List,
     "metricGroups",
-    5,
+    6,
 )
 .with_list_member(&UPDATECLUSTERINPUT_MEMBER_METRIC_GROUPS_MEMBER);
 static UPDATECLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -84,6 +94,7 @@ static UPDATECLUSTERINPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_s
         &UPDATECLUSTERINPUT_MEMBER_KMS_ENCRYPTION_KEY,
         &UPDATECLUSTERINPUT_MEMBER_CLIENT_TOKEN,
         &UPDATECLUSTERINPUT_MEMBER_MULTI_REGION_PROPERTIES,
+        &UPDATECLUSTERINPUT_MEMBER_RECOVERY_PERIOD_IN_DAYS,
         &UPDATECLUSTERINPUT_MEMBER_METRIC_GROUPS,
     ],
 )
@@ -118,6 +129,9 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::update
         }
         if let Some(ref val) = self.multi_region_properties {
             ser.write_struct(&UPDATECLUSTERINPUT_MEMBER_MULTI_REGION_PROPERTIES, val)?;
+        }
+        if let Some(ref val) = self.recovery_period_in_days {
+            ser.write_integer(&UPDATECLUSTERINPUT_MEMBER_RECOVERY_PERIOD_IN_DAYS, *val)?;
         }
         if let Some(ref val) = self.metric_groups {
             ser.write_list(
@@ -183,6 +197,13 @@ impl crate::operation::update_cluster::builders::UpdateClusterInputBuilder {
                     }
                 }
                 Some(5) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.recovery_period_in_days = Some(deser.read_integer(member)?);
+                    }
+                }
+                Some(6) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

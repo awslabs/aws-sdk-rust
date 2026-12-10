@@ -68,6 +68,23 @@ pub(crate) fn get_environment_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_partner_availability_search_output_output_correct_errors(
+    mut builder: crate::operation::get_partner_availability_search::builders::GetPartnerAvailabilitySearchOutputBuilder,
+) -> crate::operation::get_partner_availability_search::builders::GetPartnerAvailabilitySearchOutputBuilder {
+    if builder.metadata.is_none() {
+        builder.metadata = {
+            let builder = crate::types::builders::PartnerAvailabilitySearchMetadataBuilder::default();
+            crate::serde_util::partner_availability_search_metadata_correct_errors(builder)
+                .build()
+                .ok()
+        }
+    }
+    if builder.results.is_none() {
+        builder.results = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_attach_points_output_output_correct_errors(
     mut builder: crate::operation::list_attach_points::builders::ListAttachPointsOutputBuilder,
 ) -> crate::operation::list_attach_points::builders::ListAttachPointsOutputBuilder {
@@ -82,6 +99,30 @@ pub(crate) fn list_environments_output_output_correct_errors(
 ) -> crate::operation::list_environments::builders::ListEnvironmentsOutputBuilder {
     if builder.environments.is_none() {
         builder.environments = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_partner_availability_searches_output_output_correct_errors(
+    mut builder: crate::operation::list_partner_availability_searches::builders::ListPartnerAvailabilitySearchesOutputBuilder,
+) -> crate::operation::list_partner_availability_searches::builders::ListPartnerAvailabilitySearchesOutputBuilder {
+    if builder.items.is_none() {
+        builder.items = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn start_partner_availability_search_output_output_correct_errors(
+    mut builder: crate::operation::start_partner_availability_search::builders::StartPartnerAvailabilitySearchOutputBuilder,
+) -> crate::operation::start_partner_availability_search::builders::StartPartnerAvailabilitySearchOutputBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.canonical_address.is_none() {
+        builder.canonical_address = {
+            let builder = crate::types::builders::AddressBuilder::default();
+            crate::serde_util::address_correct_errors(builder).build().ok()
+        }
     }
     builder
 }
@@ -154,6 +195,49 @@ pub(crate) fn environment_correct_errors(mut builder: crate::types::builders::En
     builder
 }
 
+pub(crate) fn partner_availability_search_metadata_correct_errors(
+    mut builder: crate::types::builders::PartnerAvailabilitySearchMetadataBuilder,
+) -> crate::types::builders::PartnerAvailabilitySearchMetadataBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::SearchStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.address.is_none() {
+        builder.address = {
+            let builder = crate::types::builders::AddressBuilder::default();
+            crate::serde_util::address_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn address_correct_errors(mut builder: crate::types::builders::AddressBuilder) -> crate::types::builders::AddressBuilder {
+    if builder.street.is_none() {
+        builder.street = Some(Default::default())
+    }
+    if builder.locality.is_none() {
+        builder.locality = Some(Default::default())
+    }
+    if builder.region.is_none() {
+        builder.region = Some(Default::default())
+    }
+    if builder.postal_code.is_none() {
+        builder.postal_code = Some(Default::default())
+    }
+    if builder.country.is_none() {
+        builder.country = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn attach_point_descriptor_correct_errors(
     mut builder: crate::types::builders::AttachPointDescriptorBuilder,
 ) -> crate::types::builders::AttachPointDescriptorBuilder {
@@ -204,6 +288,63 @@ pub(crate) fn connection_summary_correct_errors(
     }
     if builder.shared_id.is_none() {
         builder.shared_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn partner_availability_search_result_correct_errors(
+    mut builder: crate::types::builders::PartnerAvailabilitySearchResultBuilder,
+) -> crate::types::builders::PartnerAvailabilitySearchResultBuilder {
+    if builder.partner_id.is_none() {
+        builder.partner_id = Some(Default::default())
+    }
+    if builder.partner_name.is_none() {
+        builder.partner_name = Some(Default::default())
+    }
+    if builder.canonical_address.is_none() {
+        builder.canonical_address = {
+            let builder = crate::types::builders::AddressBuilder::default();
+            crate::serde_util::address_correct_errors(builder).build().ok()
+        }
+    }
+    if builder.available_bandwidths.is_none() {
+        builder.available_bandwidths = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn partner_availability_search_summary_correct_errors(
+    mut builder: crate::types::builders::PartnerAvailabilitySearchSummaryBuilder,
+) -> crate::types::builders::PartnerAvailabilitySearchSummaryBuilder {
+    if builder.id.is_none() {
+        builder.id = Some(Default::default())
+    }
+    if builder.status.is_none() {
+        builder.status = "no value was set".parse::<crate::types::SearchStatus>().ok()
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    if builder.updated_at.is_none() {
+        builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn estimated_installation_time_correct_errors(
+    mut builder: crate::types::builders::EstimatedInstallationTimeBuilder,
+) -> crate::types::builders::EstimatedInstallationTimeBuilder {
+    if builder.min.is_none() {
+        builder.min = Some(Default::default())
+    }
+    if builder.max.is_none() {
+        builder.max = Some(Default::default())
+    }
+    if builder.unit.is_none() {
+        builder.unit = "no value was set".parse::<crate::types::EstimatedInstallationTimeUnit>().ok()
     }
     builder
 }

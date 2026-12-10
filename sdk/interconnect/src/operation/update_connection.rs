@@ -341,6 +341,8 @@ impl ::aws_smithy_runtime_api::client::interceptors::Intercept for UpdateConnect
 pub enum UpdateConnectionError {
     /// <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
     AccessDeniedException(crate::types::error::AccessDeniedException),
+    /// <p>The request was denied due to a conflict.</p>
+    ConflictException(crate::types::error::ConflictException),
     /// <p>The request was denied due to incorrect client supplied parameters.</p>
     InterconnectClientException(crate::types::error::InterconnectClientException),
     /// <p>The request resulted in an exception internal to the service.</p>
@@ -387,6 +389,7 @@ impl UpdateConnectionError {
     pub fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::AccessDeniedException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
+            Self::ConflictException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InterconnectClientException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InterconnectServerException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
             Self::InterconnectValidationException(e) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(e),
@@ -399,6 +402,10 @@ impl UpdateConnectionError {
     /// Returns `true` if the error kind is `UpdateConnectionError::AccessDeniedException`.
     pub fn is_access_denied_exception(&self) -> bool {
         matches!(self, Self::AccessDeniedException(_))
+    }
+    /// Returns `true` if the error kind is `UpdateConnectionError::ConflictException`.
+    pub fn is_conflict_exception(&self) -> bool {
+        matches!(self, Self::ConflictException(_))
     }
     /// Returns `true` if the error kind is `UpdateConnectionError::InterconnectClientException`.
     pub fn is_interconnect_client_exception(&self) -> bool {
@@ -429,6 +436,7 @@ impl ::std::error::Error for UpdateConnectionError {
     fn source(&self) -> ::std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
             Self::AccessDeniedException(_inner) => ::std::option::Option::Some(_inner),
+            Self::ConflictException(_inner) => ::std::option::Option::Some(_inner),
             Self::InterconnectClientException(_inner) => ::std::option::Option::Some(_inner),
             Self::InterconnectServerException(_inner) => ::std::option::Option::Some(_inner),
             Self::InterconnectValidationException(_inner) => ::std::option::Option::Some(_inner),
@@ -443,6 +451,7 @@ impl ::std::fmt::Display for UpdateConnectionError {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         match self {
             Self::AccessDeniedException(_inner) => _inner.fmt(f),
+            Self::ConflictException(_inner) => _inner.fmt(f),
             Self::InterconnectClientException(_inner) => _inner.fmt(f),
             Self::InterconnectServerException(_inner) => _inner.fmt(f),
             Self::InterconnectValidationException(_inner) => _inner.fmt(f),
@@ -471,6 +480,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for UpdateConnect
     fn meta(&self) -> &::aws_smithy_types::error::ErrorMetadata {
         match self {
             Self::AccessDeniedException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
+            Self::ConflictException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InterconnectClientException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InterconnectServerException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),
             Self::InterconnectValidationException(_inner) => ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(_inner),

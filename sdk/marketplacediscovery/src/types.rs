@@ -91,6 +91,8 @@ pub use crate::types::_offer_set_information::OfferSetInformation;
 
 pub use crate::types::_purchase_option_badge_type::PurchaseOptionBadgeType;
 
+pub use crate::types::_seller_compliance_document::SellerComplianceDocument;
+
 pub use crate::types::_byol_pricing_term::ByolPricingTerm;
 
 pub use crate::types::_configurable_upfront_pricing_term::ConfigurableUpfrontPricingTerm;
@@ -141,6 +143,14 @@ pub use crate::types::_sage_maker_algorithm_fulfillment_option::SageMakerAlgorit
 
 pub use crate::types::_sage_maker_model_fulfillment_option::SageMakerModelFulfillmentOption;
 
+pub use crate::types::_rtb_module_fulfillment_option::RtbModuleFulfillmentOption;
+
+pub use crate::types::_ecr_public_fulfillment_option::EcrPublicFulfillmentOption;
+
+pub use crate::types::_data_as_a_service_fulfillment_option::DataAsAServiceFulfillmentOption;
+
+pub use crate::types::_aws_vpc_sse_connect_fulfillment_option::AwsVpcSseConnectFulfillmentOption;
+
 pub use crate::types::_case_study::CaseStudy;
 
 pub use crate::types::_specialization_detail::SpecializationDetail;
@@ -172,6 +182,8 @@ pub use crate::types::_case_studies_summary::CaseStudiesSummary;
 pub use crate::types::_use_case_summary::UseCaseSummary;
 
 pub use crate::types::_review_source_id::ReviewSourceId;
+
+pub use crate::types::_seller_compliance_document_type::SellerComplianceDocumentType;
 
 pub use crate::types::_term_type::TermType;
 
@@ -218,6 +230,8 @@ pub use crate::types::_percentage_range::PercentageRange;
 pub use crate::types::_term_template::TermTemplate;
 
 pub use crate::types::_usage_based_rate_card_item::UsageBasedRateCardItem;
+
+pub use crate::types::_variable_payment_request_approval_strategy::VariablePaymentRequestApprovalStrategy;
 
 pub use crate::types::_amazon_machine_image_operating_system::AmazonMachineImageOperatingSystem;
 
@@ -291,6 +305,8 @@ mod _api_fulfillment_option;
 
 mod _aws_supported_service;
 
+mod _aws_vpc_sse_connect_fulfillment_option;
+
 mod _billing_period_type;
 
 mod _byol_pricing_term;
@@ -319,6 +335,8 @@ mod _container_operating_system;
 
 mod _data_artifact;
 
+mod _data_as_a_service_fulfillment_option;
+
 mod _data_exchange_fulfillment_option;
 
 mod _deployed_on_aws_status;
@@ -330,6 +348,8 @@ mod _dimension_label_type;
 mod _document_item;
 
 mod _ec2_image_builder_component_fulfillment_option;
+
+mod _ecr_public_fulfillment_option;
 
 mod _eks_add_on_fulfillment_option;
 
@@ -455,6 +475,8 @@ mod _review_source_summary;
 
 mod _review_summary;
 
+mod _rtb_module_fulfillment_option;
+
 mod _saas_cloud_formation_deployment_template;
 
 mod _saas_deployment_template;
@@ -486,6 +508,10 @@ mod _search_listings_sort_order;
 mod _selector;
 
 mod _selector_type;
+
+mod _seller_compliance_document;
+
+mod _seller_compliance_document_type;
 
 mod _seller_engagement;
 
@@ -552,6 +578,8 @@ mod _use_case_summary_entry;
 mod _validation_exception_reason;
 
 mod _validity_term;
+
+mod _variable_payment_request_approval_strategy;
 
 mod _variable_payment_term;
 

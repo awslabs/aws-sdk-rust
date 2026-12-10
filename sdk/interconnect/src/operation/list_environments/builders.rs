@@ -22,7 +22,8 @@ impl crate::operation::list_environments::builders::ListEnvironmentsInputBuilder
 }
 /// Fluent builder constructing a request to `ListEnvironments`.
 ///
-/// <p>Lists all of the environments that can produce connections that will land in the called AWS region.</p>
+/// <p>Provides the list of all <code>Environment</code> objects known to the service.</p>
+/// <p>When creating a <code>Connection</code>, the selected <code>Environment</code> is used to determine the partner and location the resulting connectivity provides access to.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct ListEnvironmentsFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

@@ -220,6 +220,8 @@ mod get_index;
 
 mod get_vector_bucket;
 
+mod get_vector_bucket_logging;
+
 mod get_vector_bucket_policy;
 
 mod get_vectors;
@@ -233,6 +235,8 @@ mod list_vector_buckets;
 mod list_vectors;
 
 mod put_vector_bucket_default_index_mode;
+
+mod put_vector_bucket_logging;
 
 mod put_vector_bucket_policy;
 

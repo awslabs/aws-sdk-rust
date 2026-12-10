@@ -79,6 +79,26 @@ static CREATECLUSTEROUTPUT_MEMBER_ENDPOINT: ::aws_smithy_schema::Schema<'static>
     "endpoint",
     7,
 );
+static CREATECLUSTEROUTPUT_MEMBER_RECOVERY_DETAILS: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#CreateClusterOutput$recoveryDetails",
+        "com.amazonaws.dsql.synthetic",
+        "CreateClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Structure,
+    "recoveryDetails",
+    8,
+);
+static CREATECLUSTEROUTPUT_MEMBER_SOURCE: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
+    ::aws_smithy_schema::ShapeId::from_parts(
+        "com.amazonaws.dsql.synthetic#CreateClusterOutput$source",
+        "com.amazonaws.dsql.synthetic",
+        "CreateClusterOutput",
+    ),
+    ::aws_smithy_schema::ShapeType::Union,
+    "source",
+    9,
+);
 static CREATECLUSTEROUTPUT_MEMBER_METRIC_GROUPS_MEMBER: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_member(
     ::aws_smithy_schema::ShapeId::from_parts(
         "com.amazonaws.dsql#MetricGroupResponseList$member",
@@ -97,7 +117,7 @@ static CREATECLUSTEROUTPUT_MEMBER_METRIC_GROUPS: ::aws_smithy_schema::Schema<'st
     ),
     ::aws_smithy_schema::ShapeType::List,
     "metricGroups",
-    8,
+    10,
 )
 .with_list_member(&CREATECLUSTEROUTPUT_MEMBER_METRIC_GROUPS_MEMBER);
 static CREATECLUSTEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_smithy_schema::Schema::new_struct(
@@ -116,6 +136,8 @@ static CREATECLUSTEROUTPUT_SCHEMA: ::aws_smithy_schema::Schema<'static> = ::aws_
         &CREATECLUSTEROUTPUT_MEMBER_ENCRYPTION_DETAILS,
         &CREATECLUSTEROUTPUT_MEMBER_DELETION_PROTECTION_ENABLED,
         &CREATECLUSTEROUTPUT_MEMBER_ENDPOINT,
+        &CREATECLUSTEROUTPUT_MEMBER_RECOVERY_DETAILS,
+        &CREATECLUSTEROUTPUT_MEMBER_SOURCE,
         &CREATECLUSTEROUTPUT_MEMBER_METRIC_GROUPS,
     ],
 )
@@ -162,6 +184,12 @@ impl ::aws_smithy_schema::serde::SerializableStruct for crate::operation::create
         }
         if let Some(ref val) = self.endpoint {
             ser.write_string(&CREATECLUSTEROUTPUT_MEMBER_ENDPOINT, val)?;
+        }
+        if let Some(ref val) = self.recovery_details {
+            ser.write_struct(&CREATECLUSTEROUTPUT_MEMBER_RECOVERY_DETAILS, val)?;
+        }
+        if let Some(ref val) = self.source {
+            ser.write_struct(&CREATECLUSTEROUTPUT_MEMBER_SOURCE, val)?;
         }
         if let Some(ref val) = self.metric_groups {
             ser.write_list(
@@ -228,6 +256,20 @@ impl crate::operation::create_cluster::builders::CreateClusterOutputBuilder {
                     }
                 }
                 Some(8) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.recovery_details = Some(crate::types::RecoveryDetails::deserialize(deser)?);
+                    }
+                }
+                Some(9) => {
+                    if deser.is_null() {
+                        deser.read_null()?;
+                    } else {
+                        self.source = Some(crate::types::ClusterSourceDetails::deserialize(deser)?);
+                    }
+                }
+                Some(10) => {
                     if deser.is_null() {
                         deser.read_null()?;
                     } else {

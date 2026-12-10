@@ -16,8 +16,10 @@ impl super::Client {
     ///   - [`associated_entities(Vec::<OfferAssociatedEntity>)`](crate::operation::get_offer::GetOfferOutput::associated_entities): <p>The products and offer sets associated with this offer.</p>
     ///   - [`agreement_proposal_id(String)`](crate::operation::get_offer::GetOfferOutput::agreement_proposal_id): <p>An encoded string that you pass when you accept the terms and create an agreement.</p>
     ///   - [`replacement_agreement_id(Option<String>)`](crate::operation::get_offer::GetOfferOutput::replacement_agreement_id): <p>The identifier of the existing agreement that this offer would replace.</p>
+    ///   - [`amendment_agreement_id(Option<String>)`](crate::operation::get_offer::GetOfferOutput::amendment_agreement_id): <p>The identifier of the existing agreement that this offer would amend.</p>
     ///   - [`pricing_model(Option<PricingModel>)`](crate::operation::get_offer::GetOfferOutput::pricing_model): <p>The pricing model that determines how you are charged, such as usage-based, contract, Bring Your Own License (BYOL), or free.</p>
     ///   - [`badges(Vec::<PurchaseOptionBadge>)`](crate::operation::get_offer::GetOfferOutput::badges): <p>Badges indicating special attributes of the offer, such as private pricing, future-dated, or replacement offer.</p>
+    ///   - [`seller_compliance_documents(Option<HashMap::<String, Vec::<SellerComplianceDocument>>>)`](crate::operation::get_offer::GetOfferOutput::seller_compliance_documents): <p>Compliance documents provided by the seller.</p>
     /// - On failure, responds with [`SdkError<GetOfferError>`](crate::operation::get_offer::GetOfferError)
     pub fn get_offer(&self) -> crate::operation::get_offer::builders::GetOfferFluentBuilder {
         crate::operation::get_offer::builders::GetOfferFluentBuilder::new(self.handle.clone())

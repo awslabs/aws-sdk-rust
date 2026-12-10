@@ -186,6 +186,9 @@ pub(crate) fn de_send_agreement_payment_request(
                         |builder, decoder| Ok(builder.set_description(Some(decoder.string()?))),
                     )?
                 }
+                "invoiceDescription" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
+                    Ok(builder.set_invoice_description(Some(decoder.string()?)))
+                })?,
                 "chargeAmount" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                     Ok(builder.set_charge_amount(Some(decoder.string()?)))
                 })?,

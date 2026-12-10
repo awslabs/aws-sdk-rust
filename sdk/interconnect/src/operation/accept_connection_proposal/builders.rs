@@ -23,8 +23,8 @@ impl crate::operation::accept_connection_proposal::builders::AcceptConnectionPro
 /// Fluent builder constructing a request to `AcceptConnectionProposal`.
 ///
 /// <p>Accepts a connection proposal which was generated at a supported partner's portal.</p>
-/// <p>The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified.</p>
-/// <p>Upon accepting the proposal a connection will be made between the AWS network as accessed via the selected Attach Point and the network previously selected network on the partner's portal.</p>
+/// <p>The proposal contains the <code>Environment</code> and bandwidth that were chosen on the partner's portal and cannot be modified.</p>
+/// <p>Upon accepting the proposal a connection will be made between the Amazon Web Services network as accessed via the selected <code>AttachPoint</code> and the network previously selected network on the partner's portal.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct AcceptConnectionProposalFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,
@@ -111,17 +111,17 @@ impl AcceptConnectionProposalFluentBuilder {
         self.config_override = config_override;
         self
     }
-    /// <p>The Attach Point to which the connection should be associated.</p>
+    /// <p>The <code>AttachPoint</code> to which the connection should be associated.</p>
     pub fn attach_point(mut self, input: crate::types::AttachPoint) -> Self {
         self.inner = self.inner.attach_point(input);
         self
     }
-    /// <p>The Attach Point to which the connection should be associated.</p>
+    /// <p>The <code>AttachPoint</code> to which the connection should be associated.</p>
     pub fn set_attach_point(mut self, input: ::std::option::Option<crate::types::AttachPoint>) -> Self {
         self.inner = self.inner.set_attach_point(input);
         self
     }
-    /// <p>The Attach Point to which the connection should be associated.</p>
+    /// <p>The <code>AttachPoint</code> to which the connection should be associated.</p>
     pub fn get_attach_point(&self) -> &::std::option::Option<crate::types::AttachPoint> {
         self.inner.get_attach_point()
     }

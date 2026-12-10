@@ -12,7 +12,7 @@ pub struct CreateStreamOutput {
     pub arn: ::std::string::String,
     /// <p>The status of the created stream.</p>
     pub status: crate::types::StreamStatus,
-    /// <p>The time when created the stream.</p>
+    /// <p>The time when Aurora DSQL created the stream.</p>
     pub creation_time: ::aws_smithy_types::DateTime,
     /// <p>The ordering mode of the created stream.</p>
     pub ordering: crate::types::StreamOrdering,
@@ -40,7 +40,7 @@ impl CreateStreamOutput {
     pub fn status(&self) -> &crate::types::StreamStatus {
         &self.status
     }
-    /// <p>The time when created the stream.</p>
+    /// <p>The time when Aurora DSQL created the stream.</p>
     pub fn creation_time(&self) -> &::aws_smithy_types::DateTime {
         &self.creation_time
     }
@@ -139,18 +139,18 @@ impl CreateStreamOutputBuilder {
     pub fn get_status(&self) -> &::std::option::Option<crate::types::StreamStatus> {
         &self.status
     }
-    /// <p>The time when created the stream.</p>
+    /// <p>The time when Aurora DSQL created the stream.</p>
     /// This field is required.
     pub fn creation_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.creation_time = ::std::option::Option::Some(input);
         self
     }
-    /// <p>The time when created the stream.</p>
+    /// <p>The time when Aurora DSQL created the stream.</p>
     pub fn set_creation_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
         self.creation_time = input;
         self
     }
-    /// <p>The time when created the stream.</p>
+    /// <p>The time when Aurora DSQL created the stream.</p>
     pub fn get_creation_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
         &self.creation_time
     }

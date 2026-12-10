@@ -3,6 +3,8 @@ pub use crate::types::_encryption_configuration::EncryptionConfiguration;
 
 pub use crate::types::_vector_bucket::VectorBucket;
 
+pub use crate::types::_vector_bucket_logging_status::VectorBucketLoggingStatus;
+
 pub use crate::types::_index_mode::IndexMode;
 
 pub use crate::types::_validation_exception_field::ValidationExceptionField;
@@ -23,6 +25,8 @@ pub use crate::types::_vector_data::VectorData;
 
 pub use crate::types::_sse_type::SseType;
 
+pub use crate::types::_logging_enabled::LoggingEnabled;
+
 pub use crate::types::_vector_bucket_summary::VectorBucketSummary;
 
 pub use crate::types::_index_summary::IndexSummary;
@@ -37,15 +41,21 @@ pub use crate::types::_query_text::QueryText;
 
 pub use crate::types::_query_output_vector::QueryOutputVector;
 
+pub use crate::types::_target_object_key_format::TargetObjectKeyFormat;
+
 pub use crate::types::_text_search_configuration::TextSearchConfiguration;
 
 pub use crate::types::_text_search_configuration_key::TextSearchConfigurationKey;
 
 pub use crate::types::_query_scores::QueryScores;
 
+pub use crate::types::_partitioned_prefix::PartitionedPrefix;
+
 pub use crate::types::_language_code::LanguageCode;
 
 pub use crate::types::_analyzer_status::AnalyzerStatus;
+
+pub use crate::types::_partition_date_source::PartitionDateSource;
 
 pub use crate::types::_bm25_score::Bm25Score;
 
@@ -71,11 +81,17 @@ mod _language_code;
 
 mod _list_output_vector;
 
+mod _logging_enabled;
+
 mod _metadata_configuration;
 
 mod _metadata_configuration_add;
 
 mod _metadata_configuration_delete;
+
+mod _partition_date_source;
+
+mod _partitioned_prefix;
 
 mod _put_input_vector;
 
@@ -87,6 +103,8 @@ mod _query_text;
 
 mod _sse_type;
 
+mod _target_object_key_format;
+
 mod _text_search_configuration;
 
 mod _text_search_configuration_key;
@@ -94,6 +112,8 @@ mod _text_search_configuration_key;
 mod _validation_exception_field;
 
 mod _vector_bucket;
+
+mod _vector_bucket_logging_status;
 
 mod _vector_bucket_summary;
 

@@ -14,6 +14,8 @@ pub struct GetClusterOutput {
     pub creation_time: ::aws_smithy_types::DateTime,
     /// <p>Whether deletion protection is enabled in this cluster.</p>
     pub deletion_protection_enabled: bool,
+    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    pub deletion_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
     /// <p>Map of tags.</p>
@@ -22,6 +24,14 @@ pub struct GetClusterOutput {
     pub encryption_details: ::std::option::Option<crate::types::EncryptionDetails>,
     /// <p>The connection endpoint for the cluster.</p>
     pub endpoint: ::std::option::Option<::std::string::String>,
+    /// <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+    pub recovery_details: ::std::option::Option<crate::types::RecoveryDetails>,
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub source: ::std::option::Option<crate::types::ClusterSourceDetails>,
+    /// <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
+    pub creation_progress_percent: ::std::option::Option<i32>,
+    /// <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
+    pub status_reason: ::std::option::Option<crate::types::ClusterStatusReason>,
     /// <p>The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.</p>
     pub metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>>,
     _request_id: Option<String>,
@@ -49,6 +59,10 @@ impl GetClusterOutput {
     pub fn deletion_protection_enabled(&self) -> bool {
         self.deletion_protection_enabled
     }
+    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    pub fn deletion_time(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
+        self.deletion_time.as_ref()
+    }
     /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
     pub fn multi_region_properties(&self) -> ::std::option::Option<&crate::types::MultiRegionProperties> {
         self.multi_region_properties.as_ref()
@@ -64,6 +78,22 @@ impl GetClusterOutput {
     /// <p>The connection endpoint for the cluster.</p>
     pub fn endpoint(&self) -> ::std::option::Option<&str> {
         self.endpoint.as_deref()
+    }
+    /// <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+    pub fn recovery_details(&self) -> ::std::option::Option<&crate::types::RecoveryDetails> {
+        self.recovery_details.as_ref()
+    }
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub fn source(&self) -> ::std::option::Option<&crate::types::ClusterSourceDetails> {
+        self.source.as_ref()
+    }
+    /// <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
+    pub fn creation_progress_percent(&self) -> ::std::option::Option<i32> {
+        self.creation_progress_percent
+    }
+    /// <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
+    pub fn status_reason(&self) -> ::std::option::Option<&crate::types::ClusterStatusReason> {
+        self.status_reason.as_ref()
     }
     /// <p>The metric groups that you enabled for advanced monitoring on the cluster. If you haven't enabled any metric groups, the list is empty.</p>
     ///
@@ -93,10 +123,15 @@ pub struct GetClusterOutputBuilder {
     pub(crate) status: ::std::option::Option<crate::types::ClusterStatus>,
     pub(crate) creation_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) deletion_protection_enabled: ::std::option::Option<bool>,
+    pub(crate) deletion_time: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
     pub(crate) tags: ::std::option::Option<::std::collections::HashMap<::std::string::String, ::std::string::String>>,
     pub(crate) encryption_details: ::std::option::Option<crate::types::EncryptionDetails>,
     pub(crate) endpoint: ::std::option::Option<::std::string::String>,
+    pub(crate) recovery_details: ::std::option::Option<crate::types::RecoveryDetails>,
+    pub(crate) source: ::std::option::Option<crate::types::ClusterSourceDetails>,
+    pub(crate) creation_progress_percent: ::std::option::Option<i32>,
+    pub(crate) status_reason: ::std::option::Option<crate::types::ClusterStatusReason>,
     pub(crate) metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupResponse>>,
     _request_id: Option<String>,
 }
@@ -176,6 +211,20 @@ impl GetClusterOutputBuilder {
     pub fn get_deletion_protection_enabled(&self) -> &::std::option::Option<bool> {
         &self.deletion_protection_enabled
     }
+    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    pub fn deletion_time(mut self, input: ::aws_smithy_types::DateTime) -> Self {
+        self.deletion_time = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    pub fn set_deletion_time(mut self, input: ::std::option::Option<::aws_smithy_types::DateTime>) -> Self {
+        self.deletion_time = input;
+        self
+    }
+    /// <p>The time when you deleted the cluster. Present only when the status is <code>DELETED</code>.</p>
+    pub fn get_deletion_time(&self) -> &::std::option::Option<::aws_smithy_types::DateTime> {
+        &self.deletion_time
+    }
     /// <p>Returns the current multi-Region cluster configuration, including witness region and linked cluster information.</p>
     pub fn multi_region_properties(mut self, input: crate::types::MultiRegionProperties) -> Self {
         self.multi_region_properties = ::std::option::Option::Some(input);
@@ -237,6 +286,62 @@ impl GetClusterOutputBuilder {
     /// <p>The connection endpoint for the cluster.</p>
     pub fn get_endpoint(&self) -> &::std::option::Option<::std::string::String> {
         &self.endpoint
+    }
+    /// <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+    pub fn recovery_details(mut self, input: crate::types::RecoveryDetails) -> Self {
+        self.recovery_details = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+    pub fn set_recovery_details(mut self, input: ::std::option::Option<crate::types::RecoveryDetails>) -> Self {
+        self.recovery_details = input;
+        self
+    }
+    /// <p>The point-in-time recovery settings and recovery window of the cluster.</p>
+    pub fn get_recovery_details(&self) -> &::std::option::Option<crate::types::RecoveryDetails> {
+        &self.recovery_details
+    }
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub fn source(mut self, input: crate::types::ClusterSourceDetails) -> Self {
+        self.source = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub fn set_source(mut self, input: ::std::option::Option<crate::types::ClusterSourceDetails>) -> Self {
+        self.source = input;
+        self
+    }
+    /// <p>The source cluster that you created the cluster from. Absent if you created an empty cluster.</p>
+    pub fn get_source(&self) -> &::std::option::Option<crate::types::ClusterSourceDetails> {
+        &self.source
+    }
+    /// <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
+    pub fn creation_progress_percent(mut self, input: i32) -> Self {
+        self.creation_progress_percent = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
+    pub fn set_creation_progress_percent(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.creation_progress_percent = input;
+        self
+    }
+    /// <p>The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is <code>CREATING</code>.</p>
+    pub fn get_creation_progress_percent(&self) -> &::std::option::Option<i32> {
+        &self.creation_progress_percent
+    }
+    /// <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
+    pub fn status_reason(mut self, input: crate::types::ClusterStatusReason) -> Self {
+        self.status_reason = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
+    pub fn set_status_reason(mut self, input: ::std::option::Option<crate::types::ClusterStatusReason>) -> Self {
+        self.status_reason = input;
+        self
+    }
+    /// <p>The reason that the cluster is in its current status. Present only when the status is <code>FAILED</code>.</p>
+    pub fn get_status_reason(&self) -> &::std::option::Option<crate::types::ClusterStatusReason> {
+        &self.status_reason
     }
     /// Appends an item to `metric_groups`.
     ///
@@ -306,10 +411,15 @@ impl GetClusterOutputBuilder {
                     "deletion_protection_enabled was not specified but it is required when building GetClusterOutput",
                 )
             })?,
+            deletion_time: self.deletion_time,
             multi_region_properties: self.multi_region_properties,
             tags: self.tags,
             encryption_details: self.encryption_details,
             endpoint: self.endpoint,
+            recovery_details: self.recovery_details,
+            source: self.source,
+            creation_progress_percent: self.creation_progress_percent,
+            status_reason: self.status_reason,
             metric_groups: self.metric_groups,
             _request_id: self._request_id,
         })

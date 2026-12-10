@@ -5,6 +5,8 @@
 pub enum Error {
     /// <p>The calling principal is not allowed to access the specified resource, or the resource does not exist.</p>
     AccessDeniedException(crate::types::error::AccessDeniedException),
+    /// <p>The request was denied due to a conflict.</p>
+    ConflictException(crate::types::error::ConflictException),
     /// <p>The request was denied due to incorrect client supplied parameters.</p>
     InterconnectClientException(crate::types::error::InterconnectClientException),
     /// <p>The request resulted in an exception internal to the service.</p>
@@ -30,6 +32,7 @@ impl ::std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Error::AccessDeniedException(inner) => inner.fmt(f),
+            Error::ConflictException(inner) => inner.fmt(f),
             Error::InterconnectClientException(inner) => inner.fmt(f),
             Error::InterconnectServerException(inner) => inner.fmt(f),
             Error::InterconnectValidationException(inner) => inner.fmt(f),
@@ -58,6 +61,7 @@ impl ::aws_smithy_types::error::metadata::ProvideErrorMetadata for Error {
     fn meta(&self) -> &::aws_smithy_types::error::metadata::ErrorMetadata {
         match self {
             Self::AccessDeniedException(inner) => inner.meta(),
+            Self::ConflictException(inner) => inner.meta(),
             Self::InterconnectClientException(inner) => inner.meta(),
             Self::InterconnectServerException(inner) => inner.meta(),
             Self::InterconnectValidationException(inner) => inner.meta(),
@@ -91,6 +95,7 @@ impl From<crate::operation::accept_connection_proposal::AcceptConnectionProposal
             crate::operation::accept_connection_proposal::AcceptConnectionProposalError::AccessDeniedException(inner) => {
                 Error::AccessDeniedException(inner)
             }
+            crate::operation::accept_connection_proposal::AcceptConnectionProposalError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::accept_connection_proposal::AcceptConnectionProposalError::InterconnectClientException(inner) => {
                 Error::InterconnectClientException(inner)
             }
@@ -131,6 +136,7 @@ impl From<crate::operation::create_connection::CreateConnectionError> for Error 
     fn from(err: crate::operation::create_connection::CreateConnectionError) -> Self {
         match err {
             crate::operation::create_connection::CreateConnectionError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::create_connection::CreateConnectionError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::create_connection::CreateConnectionError::InterconnectClientException(inner) => {
                 Error::InterconnectClientException(inner)
             }
@@ -167,6 +173,7 @@ impl From<crate::operation::delete_connection::DeleteConnectionError> for Error 
     fn from(err: crate::operation::delete_connection::DeleteConnectionError) -> Self {
         match err {
             crate::operation::delete_connection::DeleteConnectionError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::delete_connection::DeleteConnectionError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::delete_connection::DeleteConnectionError::InterconnectClientException(inner) => {
                 Error::InterconnectClientException(inner)
             }
@@ -208,6 +215,9 @@ impl From<crate::operation::describe_connection_proposal::DescribeConnectionProp
             crate::operation::describe_connection_proposal::DescribeConnectionProposalError::AccessDeniedException(inner) => {
                 Error::AccessDeniedException(inner)
             }
+            crate::operation::describe_connection_proposal::DescribeConnectionProposalError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
             crate::operation::describe_connection_proposal::DescribeConnectionProposalError::InterconnectClientException(inner) => {
                 Error::InterconnectClientException(inner)
             }
@@ -248,6 +258,7 @@ impl From<crate::operation::get_connection::GetConnectionError> for Error {
     fn from(err: crate::operation::get_connection::GetConnectionError) -> Self {
         match err {
             crate::operation::get_connection::GetConnectionError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_connection::GetConnectionError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::get_connection::GetConnectionError::InterconnectClientException(inner) => Error::InterconnectClientException(inner),
             crate::operation::get_connection::GetConnectionError::InterconnectServerException(inner) => Error::InterconnectServerException(inner),
             crate::operation::get_connection::GetConnectionError::InterconnectValidationException(inner) => {
@@ -278,6 +289,7 @@ impl From<crate::operation::get_environment::GetEnvironmentError> for Error {
     fn from(err: crate::operation::get_environment::GetEnvironmentError) -> Self {
         match err {
             crate::operation::get_environment::GetEnvironmentError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::get_environment::GetEnvironmentError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::get_environment::GetEnvironmentError::InterconnectClientException(inner) => Error::InterconnectClientException(inner),
             crate::operation::get_environment::GetEnvironmentError::InterconnectServerException(inner) => Error::InterconnectServerException(inner),
             crate::operation::get_environment::GetEnvironmentError::InterconnectValidationException(inner) => {
@@ -289,6 +301,58 @@ impl From<crate::operation::get_environment::GetEnvironmentError> for Error {
             }
             crate::operation::get_environment::GetEnvironmentError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::get_environment::GetEnvironmentError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<::aws_smithy_runtime_api::client::result::SdkError<crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError, R>>
+    for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError> for Error {
+    fn from(err: crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError) -> Self {
+        match err {
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::InterconnectClientException(inner) => {
+                Error::InterconnectClientException(inner)
+            }
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::InterconnectServerException(inner) => {
+                Error::InterconnectServerException(inner)
+            }
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::InterconnectValidationException(inner) => {
+                Error::InterconnectValidationException(inner)
+            }
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::get_partner_availability_search::GetPartnerAvailabilitySearchError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -310,6 +374,7 @@ impl From<crate::operation::list_attach_points::ListAttachPointsError> for Error
     fn from(err: crate::operation::list_attach_points::ListAttachPointsError) -> Self {
         match err {
             crate::operation::list_attach_points::ListAttachPointsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_attach_points::ListAttachPointsError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::list_attach_points::ListAttachPointsError::InterconnectClientException(inner) => {
                 Error::InterconnectClientException(inner)
             }
@@ -346,6 +411,7 @@ impl From<crate::operation::list_connections::ListConnectionsError> for Error {
     fn from(err: crate::operation::list_connections::ListConnectionsError) -> Self {
         match err {
             crate::operation::list_connections::ListConnectionsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_connections::ListConnectionsError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::list_connections::ListConnectionsError::InterconnectClientException(inner) => Error::InterconnectClientException(inner),
             crate::operation::list_connections::ListConnectionsError::InterconnectServerException(inner) => Error::InterconnectServerException(inner),
             crate::operation::list_connections::ListConnectionsError::InterconnectValidationException(inner) => {
@@ -378,6 +444,7 @@ impl From<crate::operation::list_environments::ListEnvironmentsError> for Error 
     fn from(err: crate::operation::list_environments::ListEnvironmentsError) -> Self {
         match err {
             crate::operation::list_environments::ListEnvironmentsError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_environments::ListEnvironmentsError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::list_environments::ListEnvironmentsError::InterconnectClientException(inner) => {
                 Error::InterconnectClientException(inner)
             }
@@ -393,6 +460,62 @@ impl From<crate::operation::list_environments::ListEnvironmentsError> for Error 
             }
             crate::operation::list_environments::ListEnvironmentsError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::list_environments::ListEnvironmentsError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError> for Error {
+    fn from(err: crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError) -> Self {
+        match err {
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::InterconnectClientException(inner) => {
+                Error::InterconnectClientException(inner)
+            }
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::InterconnectServerException(inner) => {
+                Error::InterconnectServerException(inner)
+            }
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::InterconnectValidationException(inner) => {
+                Error::InterconnectValidationException(inner)
+            }
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::list_partner_availability_searches::ListPartnerAvailabilitySearchesError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -414,6 +537,7 @@ impl From<crate::operation::list_tags_for_resource::ListTagsForResourceError> fo
     fn from(err: crate::operation::list_tags_for_resource::ListTagsForResourceError) -> Self {
         match err {
             crate::operation::list_tags_for_resource::ListTagsForResourceError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::list_tags_for_resource::ListTagsForResourceError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::list_tags_for_resource::ListTagsForResourceError::InterconnectClientException(inner) => {
                 Error::InterconnectClientException(inner)
             }
@@ -431,6 +555,62 @@ impl From<crate::operation::list_tags_for_resource::ListTagsForResourceError> fo
             }
             crate::operation::list_tags_for_resource::ListTagsForResourceError::ThrottlingException(inner) => Error::ThrottlingException(inner),
             crate::operation::list_tags_for_resource::ListTagsForResourceError::Unhandled(inner) => Error::Unhandled(inner),
+        }
+    }
+}
+impl<R>
+    From<
+        ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError,
+            R,
+        >,
+    > for Error
+where
+    R: Send + Sync + std::fmt::Debug + 'static,
+{
+    fn from(
+        err: ::aws_smithy_runtime_api::client::result::SdkError<
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError,
+            R,
+        >,
+    ) -> Self {
+        match err {
+            ::aws_smithy_runtime_api::client::result::SdkError::ServiceError(context) => Self::from(context.into_err()),
+            _ => Error::Unhandled(crate::error::sealed_unhandled::Unhandled {
+                meta: ::aws_smithy_types::error::metadata::ProvideErrorMetadata::meta(&err).clone(),
+                source: err.into(),
+            }),
+        }
+    }
+}
+impl From<crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError> for Error {
+    fn from(err: crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError) -> Self {
+        match err {
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::AccessDeniedException(inner) => {
+                Error::AccessDeniedException(inner)
+            }
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::ConflictException(inner) => {
+                Error::ConflictException(inner)
+            }
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::InterconnectClientException(inner) => {
+                Error::InterconnectClientException(inner)
+            }
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::InterconnectServerException(inner) => {
+                Error::InterconnectServerException(inner)
+            }
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::InterconnectValidationException(inner) => {
+                Error::InterconnectValidationException(inner)
+            }
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::ResourceNotFoundException(inner) => {
+                Error::ResourceNotFoundException(inner)
+            }
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::ServiceQuotaExceededException(inner) => {
+                Error::ServiceQuotaExceededException(inner)
+            }
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::ThrottlingException(inner) => {
+                Error::ThrottlingException(inner)
+            }
+            crate::operation::start_partner_availability_search::StartPartnerAvailabilitySearchError::Unhandled(inner) => Error::Unhandled(inner),
         }
     }
 }
@@ -452,6 +632,7 @@ impl From<crate::operation::tag_resource::TagResourceError> for Error {
     fn from(err: crate::operation::tag_resource::TagResourceError) -> Self {
         match err {
             crate::operation::tag_resource::TagResourceError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::tag_resource::TagResourceError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::tag_resource::TagResourceError::InterconnectClientException(inner) => Error::InterconnectClientException(inner),
             crate::operation::tag_resource::TagResourceError::InterconnectServerException(inner) => Error::InterconnectServerException(inner),
             crate::operation::tag_resource::TagResourceError::InterconnectValidationException(inner) => Error::InterconnectValidationException(inner),
@@ -480,6 +661,7 @@ impl From<crate::operation::untag_resource::UntagResourceError> for Error {
     fn from(err: crate::operation::untag_resource::UntagResourceError) -> Self {
         match err {
             crate::operation::untag_resource::UntagResourceError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::untag_resource::UntagResourceError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::untag_resource::UntagResourceError::InterconnectClientException(inner) => Error::InterconnectClientException(inner),
             crate::operation::untag_resource::UntagResourceError::InterconnectServerException(inner) => Error::InterconnectServerException(inner),
             crate::operation::untag_resource::UntagResourceError::InterconnectValidationException(inner) => {
@@ -510,6 +692,7 @@ impl From<crate::operation::update_connection::UpdateConnectionError> for Error 
     fn from(err: crate::operation::update_connection::UpdateConnectionError) -> Self {
         match err {
             crate::operation::update_connection::UpdateConnectionError::AccessDeniedException(inner) => Error::AccessDeniedException(inner),
+            crate::operation::update_connection::UpdateConnectionError::ConflictException(inner) => Error::ConflictException(inner),
             crate::operation::update_connection::UpdateConnectionError::InterconnectClientException(inner) => {
                 Error::InterconnectClientException(inner)
             }
@@ -544,6 +727,7 @@ impl ::std::error::Error for Error {
     fn source(&self) -> std::option::Option<&(dyn ::std::error::Error + 'static)> {
         match self {
             Error::AccessDeniedException(inner) => inner.source(),
+            Error::ConflictException(inner) => inner.source(),
             Error::InterconnectClientException(inner) => inner.source(),
             Error::InterconnectServerException(inner) => inner.source(),
             Error::InterconnectValidationException(inner) => inner.source(),
@@ -558,6 +742,7 @@ impl ::aws_types::request_id::RequestId for Error {
     fn request_id(&self) -> Option<&str> {
         match self {
             Self::AccessDeniedException(e) => e.request_id(),
+            Self::ConflictException(e) => e.request_id(),
             Self::InterconnectClientException(e) => e.request_id(),
             Self::InterconnectServerException(e) => e.request_id(),
             Self::InterconnectValidationException(e) => e.request_id(),

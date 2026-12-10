@@ -123,6 +123,8 @@ pub use crate::types::_tax_breakdown_item::TaxBreakdownItemBuilder;
 
 pub use crate::types::_agreement_approval_resource::AgreementApprovalResourceBuilder;
 
+pub use crate::types::_buyer_agreement_approval_policy_source::BuyerAgreementApprovalPolicySourceBuilder;
+
 pub use crate::types::_entitlement::EntitlementBuilder;
 
 pub use crate::types::_buyer_agreement_approval_group::BuyerAgreementApprovalGroupBuilder;
@@ -146,6 +148,8 @@ pub use crate::types::_grant_item::GrantItemBuilder;
 pub use crate::types::_dimension::DimensionBuilder;
 
 pub use crate::types::_buyer_agreement_approval_criteria::BuyerAgreementApprovalCriteriaBuilder;
+
+pub use crate::types::_buyer_agreement_approval_policy_rule::BuyerAgreementApprovalPolicyRuleBuilder;
 
 pub use crate::types::_payment_schedule_term_template::PaymentScheduleTermTemplateBuilder;
 

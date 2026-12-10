@@ -38,6 +38,9 @@ pub(crate) fn de_payment_request_summary(
                 "currencyCode" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                     Ok(builder.set_currency_code(Some(decoder.string()?)))
                 })?,
+                "invoiceId" => {
+                    ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| Ok(builder.set_invoice_id(Some(decoder.string()?))))?
+                }
                 "createdAt" => ::aws_smithy_cbor::decode::set_optional(builder, decoder, |builder, decoder| {
                     Ok(builder.set_created_at(Some(decoder.timestamp()?)))
                 })?,

@@ -18,6 +18,8 @@ pub struct PaymentRequestSummary {
     pub charge_amount: ::std::option::Option<::std::string::String>,
     /// <p>The currency code for the charge amount.</p>
     pub currency_code: ::std::option::Option<::std::string::String>,
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub invoice_id: ::std::option::Option<::std::string::String>,
     /// <p>The date and time when the payment request was created.</p>
     pub created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     /// <p>The date and time when the payment request was last updated.</p>
@@ -52,6 +54,10 @@ impl PaymentRequestSummary {
     pub fn currency_code(&self) -> ::std::option::Option<&str> {
         self.currency_code.as_deref()
     }
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub fn invoice_id(&self) -> ::std::option::Option<&str> {
+        self.invoice_id.as_deref()
+    }
     /// <p>The date and time when the payment request was created.</p>
     pub fn created_at(&self) -> ::std::option::Option<&::aws_smithy_types::DateTime> {
         self.created_at.as_ref()
@@ -79,6 +85,7 @@ pub struct PaymentRequestSummaryBuilder {
     pub(crate) charge_id: ::std::option::Option<::std::string::String>,
     pub(crate) charge_amount: ::std::option::Option<::std::string::String>,
     pub(crate) currency_code: ::std::option::Option<::std::string::String>,
+    pub(crate) invoice_id: ::std::option::Option<::std::string::String>,
     pub(crate) created_at: ::std::option::Option<::aws_smithy_types::DateTime>,
     pub(crate) updated_at: ::std::option::Option<::aws_smithy_types::DateTime>,
 }
@@ -181,6 +188,20 @@ impl PaymentRequestSummaryBuilder {
     pub fn get_currency_code(&self) -> &::std::option::Option<::std::string::String> {
         &self.currency_code
     }
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub fn invoice_id(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.invoice_id = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub fn set_invoice_id(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.invoice_id = input;
+        self
+    }
+    /// <p>The unique identifier of the invoice generated for the payment request.</p>
+    pub fn get_invoice_id(&self) -> &::std::option::Option<::std::string::String> {
+        &self.invoice_id
+    }
     /// <p>The date and time when the payment request was created.</p>
     pub fn created_at(mut self, input: ::aws_smithy_types::DateTime) -> Self {
         self.created_at = ::std::option::Option::Some(input);
@@ -219,6 +240,7 @@ impl PaymentRequestSummaryBuilder {
             charge_id: self.charge_id,
             charge_amount: self.charge_amount,
             currency_code: self.currency_code,
+            invoice_id: self.invoice_id,
             created_at: self.created_at,
             updated_at: self.updated_at,
         }

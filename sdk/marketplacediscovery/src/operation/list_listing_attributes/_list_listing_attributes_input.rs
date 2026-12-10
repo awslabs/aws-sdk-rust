@@ -59,6 +59,7 @@ pub struct ListListingAttributesInput {
     /// <p>Trust center updates associated with the listing.</p>
     /// </dd>
     /// </dl>
+    /// <p>The order of these values does not control the order of attribute types in the response.</p>
     pub attribute_types: ::std::option::Option<::std::vec::Vec<crate::types::ListingAttributeType>>,
     /// <p>The maximum number of attributes to return in each call. If you omit this field, the default is 25. Use <code>nextToken</code> to retrieve the next page.</p>
     pub max_results: ::std::option::Option<i32>,
@@ -125,6 +126,7 @@ impl ListListingAttributesInput {
     /// <p>Trust center updates associated with the listing.</p>
     /// </dd>
     /// </dl>
+    /// <p>The order of these values does not control the order of attribute types in the response.</p>
     ///
     /// If no value was sent for this field, a default will be set. If you want to determine if no value was sent, use `.attribute_types.is_none()`.
     pub fn attribute_types(&self) -> &[crate::types::ListingAttributeType] {
@@ -241,6 +243,7 @@ impl ListListingAttributesInputBuilder {
     /// <p>Trust center updates associated with the listing.</p>
     /// </dd>
     /// </dl>
+    /// <p>The order of these values does not control the order of attribute types in the response.</p>
     pub fn attribute_types(mut self, input: crate::types::ListingAttributeType) -> Self {
         let mut v = self.attribute_types.unwrap_or_default();
         v.push(input);
@@ -298,6 +301,7 @@ impl ListListingAttributesInputBuilder {
     /// <p>Trust center updates associated with the listing.</p>
     /// </dd>
     /// </dl>
+    /// <p>The order of these values does not control the order of attribute types in the response.</p>
     pub fn set_attribute_types(mut self, input: ::std::option::Option<::std::vec::Vec<crate::types::ListingAttributeType>>) -> Self {
         self.attribute_types = input;
         self
@@ -353,6 +357,7 @@ impl ListListingAttributesInputBuilder {
     /// <p>Trust center updates associated with the listing.</p>
     /// </dd>
     /// </dl>
+    /// <p>The order of these values does not control the order of attribute types in the response.</p>
     pub fn get_attribute_types(&self) -> &::std::option::Option<::std::vec::Vec<crate::types::ListingAttributeType>> {
         &self.attribute_types
     }

@@ -53,6 +53,18 @@ pub(crate) fn validation_exception_correct_errors(
     builder
 }
 
+pub(crate) fn create_agreement_acceptance_output_output_correct_errors(
+    mut builder: crate::operation::create_agreement_acceptance::builders::CreateAgreementAcceptanceOutputBuilder,
+) -> crate::operation::create_agreement_acceptance::builders::CreateAgreementAcceptanceOutputBuilder {
+    if builder.agreement_acceptance.is_none() {
+        builder.agreement_acceptance = {
+            let builder = crate::types::builders::AgreementAcceptanceBuilder::default();
+            crate::serde_util::agreement_acceptance_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn create_brand_profile_output_output_correct_errors(
     mut builder: crate::operation::create_brand_profile::builders::CreateBrandProfileOutputBuilder,
 ) -> crate::operation::create_brand_profile::builders::CreateBrandProfileOutputBuilder {
@@ -155,6 +167,30 @@ pub(crate) fn delete_brand_profile_attribute_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn get_agreement_output_output_correct_errors(
+    mut builder: crate::operation::get_agreement::builders::GetAgreementOutputBuilder,
+) -> crate::operation::get_agreement::builders::GetAgreementOutputBuilder {
+    if builder.agreement.is_none() {
+        builder.agreement = {
+            let builder = crate::types::builders::AgreementBuilder::default();
+            crate::serde_util::agreement_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
+pub(crate) fn get_agreement_acceptance_output_output_correct_errors(
+    mut builder: crate::operation::get_agreement_acceptance::builders::GetAgreementAcceptanceOutputBuilder,
+) -> crate::operation::get_agreement_acceptance::builders::GetAgreementAcceptanceOutputBuilder {
+    if builder.agreement_acceptance.is_none() {
+        builder.agreement_acceptance = {
+            let builder = crate::types::builders::AgreementAcceptanceBuilder::default();
+            crate::serde_util::agreement_acceptance_correct_errors(builder).build().ok()
+        }
+    }
+    builder
+}
+
 pub(crate) fn get_brand_profile_output_output_correct_errors(
     mut builder: crate::operation::get_brand_profile::builders::GetBrandProfileOutputBuilder,
 ) -> crate::operation::get_brand_profile::builders::GetBrandProfileOutputBuilder {
@@ -233,6 +269,24 @@ pub(crate) fn get_notify_code_configuration_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn list_agreement_acceptances_output_output_correct_errors(
+    mut builder: crate::operation::list_agreement_acceptances::builders::ListAgreementAcceptancesOutputBuilder,
+) -> crate::operation::list_agreement_acceptances::builders::ListAgreementAcceptancesOutputBuilder {
+    if builder.agreement_acceptances.is_none() {
+        builder.agreement_acceptances = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn list_agreements_output_output_correct_errors(
+    mut builder: crate::operation::list_agreements::builders::ListAgreementsOutputBuilder,
+) -> crate::operation::list_agreements::builders::ListAgreementsOutputBuilder {
+    if builder.agreements.is_none() {
+        builder.agreements = Some(Default::default())
+    }
+    builder
+}
+
 pub(crate) fn list_brand_profile_attributes_output_output_correct_errors(
     mut builder: crate::operation::list_brand_profile_attributes::builders::ListBrandProfileAttributesOutputBuilder,
 ) -> crate::operation::list_brand_profile_attributes::builders::ListBrandProfileAttributesOutputBuilder {
@@ -286,6 +340,18 @@ pub(crate) fn send_notify_code_verification_output_output_correct_errors(
     }
     if builder.message_id.is_none() {
         builder.message_id = Some(Default::default())
+    }
+    builder
+}
+
+pub(crate) fn update_agreement_acceptance_output_output_correct_errors(
+    mut builder: crate::operation::update_agreement_acceptance::builders::UpdateAgreementAcceptanceOutputBuilder,
+) -> crate::operation::update_agreement_acceptance::builders::UpdateAgreementAcceptanceOutputBuilder {
+    if builder.agreement_acceptance.is_none() {
+        builder.agreement_acceptance = {
+            let builder = crate::types::builders::AgreementAcceptanceBuilder::default();
+            crate::serde_util::agreement_acceptance_correct_errors(builder).build().ok()
+        }
     }
     builder
 }
@@ -374,6 +440,33 @@ pub(crate) fn validate_notify_code_verification_output_output_correct_errors(
     builder
 }
 
+pub(crate) fn agreement_acceptance_correct_errors(
+    mut builder: crate::types::builders::AgreementAcceptanceBuilder,
+) -> crate::types::builders::AgreementAcceptanceBuilder {
+    if builder.acceptance_id.is_none() {
+        builder.acceptance_id = Some(Default::default())
+    }
+    if builder.acceptance_arn.is_none() {
+        builder.acceptance_arn = Some(Default::default())
+    }
+    if builder.account_id.is_none() {
+        builder.account_id = Some(Default::default())
+    }
+    if builder.acceptance_status.is_none() {
+        builder.acceptance_status = "no value was set".parse::<crate::types::AcceptanceStatus>().ok()
+    }
+    if builder.agreement_name.is_none() {
+        builder.agreement_name = Some(Default::default())
+    }
+    if builder.accepted_agreement_version.is_none() {
+        builder.accepted_agreement_version = Some(Default::default())
+    }
+    if builder.created_at.is_none() {
+        builder.created_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
 pub(crate) fn notify_code_configuration_correct_errors(
     mut builder: crate::types::builders::NotifyCodeConfigurationBuilder,
 ) -> crate::types::builders::NotifyCodeConfigurationBuilder {
@@ -394,6 +487,19 @@ pub(crate) fn notify_code_configuration_correct_errors(
     }
     if builder.updated_at.is_none() {
         builder.updated_at = Some(::aws_smithy_types::DateTime::from_fractional_secs(0, 0_f64))
+    }
+    builder
+}
+
+pub(crate) fn agreement_correct_errors(mut builder: crate::types::builders::AgreementBuilder) -> crate::types::builders::AgreementBuilder {
+    if builder.agreement_name.is_none() {
+        builder.agreement_name = Some(Default::default())
+    }
+    if builder.agreement_version.is_none() {
+        builder.agreement_version = Some(Default::default())
+    }
+    if builder.agreement_status.is_none() {
+        builder.agreement_status = "no value was set".parse::<crate::types::AgreementStatus>().ok()
     }
     builder
 }

@@ -321,9 +321,13 @@ pub use crate::types::_virtual_edge_network_route_server_peer_bgp_options_reques
 
 pub use crate::types::_virtual_edge_network_route_server_peer::VirtualEdgeNetworkRouteServerPeerBuilder;
 
+pub use crate::types::_volume_placement::VolumePlacementBuilder;
+
 pub use crate::types::_multi_availability_zone_volume_configuration_request::MultiAvailabilityZoneVolumeConfigurationRequestBuilder;
 
 pub use crate::types::_operator_response::OperatorResponseBuilder;
+
+pub use crate::types::_volume_placement_response::VolumePlacementResponseBuilder;
 
 pub use crate::types::_multi_availability_zone_volume_configuration::MultiAvailabilityZoneVolumeConfigurationBuilder;
 

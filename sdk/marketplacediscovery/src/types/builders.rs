@@ -51,6 +51,8 @@ pub use crate::types::_use_case::UseCaseBuilder;
 
 pub use crate::types::_offer_set_information::OfferSetInformationBuilder;
 
+pub use crate::types::_seller_compliance_document::SellerComplianceDocumentBuilder;
+
 pub use crate::types::_byol_pricing_term::ByolPricingTermBuilder;
 
 pub use crate::types::_configurable_upfront_pricing_term::ConfigurableUpfrontPricingTermBuilder;
@@ -100,6 +102,14 @@ pub use crate::types::_saas_fulfillment_option::SaasFulfillmentOptionBuilder;
 pub use crate::types::_sage_maker_algorithm_fulfillment_option::SageMakerAlgorithmFulfillmentOptionBuilder;
 
 pub use crate::types::_sage_maker_model_fulfillment_option::SageMakerModelFulfillmentOptionBuilder;
+
+pub use crate::types::_rtb_module_fulfillment_option::RtbModuleFulfillmentOptionBuilder;
+
+pub use crate::types::_ecr_public_fulfillment_option::EcrPublicFulfillmentOptionBuilder;
+
+pub use crate::types::_data_as_a_service_fulfillment_option::DataAsAServiceFulfillmentOptionBuilder;
+
+pub use crate::types::_aws_vpc_sse_connect_fulfillment_option::AwsVpcSseConnectFulfillmentOptionBuilder;
 
 pub use crate::types::_case_study::CaseStudyBuilder;
 

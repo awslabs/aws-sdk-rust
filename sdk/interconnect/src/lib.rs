@@ -21,7 +21,7 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 #![cfg_attr(docsrs, feature(doc_cfg))]
-//! Provides managed connections between your AWS network resources and select partner network resources.
+//! Provides managed connections between your Amazon Web Services network resources and select partner network resources.
 //!
 //! ## Getting Started
 //!
@@ -35,7 +35,7 @@
 //! ```toml
 //! [dependencies]
 //! aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-//! aws-sdk-interconnect = "1.29.0"
+//! aws-sdk-interconnect = "1.30.0"
 //! tokio = { version = "1", features = ["full"] }
 //! ```
 //!

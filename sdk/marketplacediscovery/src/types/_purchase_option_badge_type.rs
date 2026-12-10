@@ -12,6 +12,7 @@
 /// ```text
 /// # let purchaseoptionbadgetype = unimplemented!();
 /// match purchaseoptionbadgetype {
+///     PurchaseOptionBadgeType::Amendment => { /* ... */ },
 ///     PurchaseOptionBadgeType::AutoRenew => { /* ... */ },
 ///     PurchaseOptionBadgeType::FutureDated => { /* ... */ },
 ///     PurchaseOptionBadgeType::PrivatePricing => { /* ... */ },
@@ -38,12 +39,14 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// <p>The type of a purchase option badge. This field has one of the following values:</p> <dl> <dt>AUTO_RENEW</dt> <dd> <p>The purchase option includes auto-renewal terms that the seller configured.</p> </dd> <dt>FUTURE_DATED</dt> <dd> <p>The purchase option is future-dated.</p> </dd> <dt>PRIVATE_PRICING</dt> <dd> <p>The purchase option has private pricing.</p> </dd> <dt>REPLACEMENT_OFFER</dt> <dd> <p>The purchase option replaces an existing agreement.</p> </dd> </dl>
+/// <p>The type of a purchase option badge. This field has one of the following values:</p> <dl> <dt>AMENDMENT</dt> <dd> <p>The purchase option amends an existing agreement.</p> </dd> <dt>AUTO_RENEW</dt> <dd> <p>The purchase option includes auto-renewal terms that the seller configured.</p> </dd> <dt>FUTURE_DATED</dt> <dd> <p>The purchase option is future-dated.</p> </dd> <dt>PRIVATE_PRICING</dt> <dd> <p>The purchase option has private pricing.</p> </dd> <dt>REPLACEMENT_OFFER</dt> <dd> <p>The purchase option replaces an existing agreement.</p> </dd> </dl>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum PurchaseOptionBadgeType {
+    #[allow(missing_docs)] // documentation missing in model
+    Amendment,
     #[allow(missing_docs)] // documentation missing in model
     AutoRenew,
     #[allow(missing_docs)] // documentation missing in model
@@ -59,6 +62,7 @@ pub enum PurchaseOptionBadgeType {
 impl ::std::convert::From<&str> for PurchaseOptionBadgeType {
     fn from(s: &str) -> Self {
         match s {
+            "AMENDMENT" => PurchaseOptionBadgeType::Amendment,
             "AUTO_RENEW" => PurchaseOptionBadgeType::AutoRenew,
             "FUTURE_DATED" => PurchaseOptionBadgeType::FutureDated,
             "PRIVATE_PRICING" => PurchaseOptionBadgeType::PrivatePricing,
@@ -78,6 +82,7 @@ impl PurchaseOptionBadgeType {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            PurchaseOptionBadgeType::Amendment => "AMENDMENT",
             PurchaseOptionBadgeType::AutoRenew => "AUTO_RENEW",
             PurchaseOptionBadgeType::FutureDated => "FUTURE_DATED",
             PurchaseOptionBadgeType::PrivatePricing => "PRIVATE_PRICING",
@@ -87,7 +92,7 @@ impl PurchaseOptionBadgeType {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AUTO_RENEW", "FUTURE_DATED", "PRIVATE_PRICING", "REPLACEMENT_OFFER"]
+        &["AMENDMENT", "AUTO_RENEW", "FUTURE_DATED", "PRIVATE_PRICING", "REPLACEMENT_OFFER"]
     }
 }
 impl ::std::convert::AsRef<str> for PurchaseOptionBadgeType {
@@ -110,6 +115,7 @@ impl PurchaseOptionBadgeType {
 impl ::std::fmt::Display for PurchaseOptionBadgeType {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            PurchaseOptionBadgeType::Amendment => write!(f, "AMENDMENT"),
             PurchaseOptionBadgeType::AutoRenew => write!(f, "AUTO_RENEW"),
             PurchaseOptionBadgeType::FutureDated => write!(f, "FUTURE_DATED"),
             PurchaseOptionBadgeType::PrivatePricing => write!(f, "PRIVATE_PRICING"),

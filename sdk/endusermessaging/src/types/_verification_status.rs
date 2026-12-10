@@ -36,15 +36,15 @@
 /// - The inner data `UnknownVariantValue` is opaque, and no further information can be extracted.
 /// - It might inadvertently shadow other intended match arms.
 ///
-/// Outcome of a ValidateNotifyCodeVerification request.
+/// <p>The result of a ValidateNotifyCodeVerification request.</p>
 #[non_exhaustive]
 #[derive(
     ::std::clone::Clone, ::std::cmp::Eq, ::std::cmp::Ord, ::std::cmp::PartialEq, ::std::cmp::PartialOrd, ::std::fmt::Debug, ::std::hash::Hash,
 )]
 pub enum VerificationStatus {
-    /// The submitted code does not match, has expired, or has exceeded its attempt limit.
+    /// <p>The submitted code doesn't match, has expired, or has used all of its allowed attempts. If the code expired or has no attempts left, request a new verification code.</p>
     Invalid,
-    /// The submitted code matches an active verification within its validity window.
+    /// <p>The submitted code matches an active verification within its validity period.</p>
     Valid,
     /// `Unknown` contains new variants that have been added since this code was generated.
     #[deprecated(note = "Don't directly match on `Unknown`. See the docs on this enum for the correct way to handle unknown variants.")]

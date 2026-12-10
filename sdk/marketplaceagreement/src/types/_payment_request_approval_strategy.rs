@@ -12,6 +12,7 @@
 /// ```text
 /// # let paymentrequestapprovalstrategy = unimplemented!();
 /// match paymentrequestapprovalstrategy {
+///     PaymentRequestApprovalStrategy::AutoApproveOnCreation => { /* ... */ },
 ///     PaymentRequestApprovalStrategy::AutoApproveOnExpiration => { /* ... */ },
 ///     PaymentRequestApprovalStrategy::WaitForApproval => { /* ... */ },
 ///     other @ _ if other.as_str() == "NewFeature" => { /* handles a case for `NewFeature` */ },
@@ -43,6 +44,8 @@
 )]
 pub enum PaymentRequestApprovalStrategy {
     #[allow(missing_docs)] // documentation missing in model
+    AutoApproveOnCreation,
+    #[allow(missing_docs)] // documentation missing in model
     AutoApproveOnExpiration,
     #[allow(missing_docs)] // documentation missing in model
     WaitForApproval,
@@ -53,6 +56,7 @@ pub enum PaymentRequestApprovalStrategy {
 impl ::std::convert::From<&str> for PaymentRequestApprovalStrategy {
     fn from(s: &str) -> Self {
         match s {
+            "AUTO_APPROVE_ON_CREATION" => PaymentRequestApprovalStrategy::AutoApproveOnCreation,
             "AUTO_APPROVE_ON_EXPIRATION" => PaymentRequestApprovalStrategy::AutoApproveOnExpiration,
             "WAIT_FOR_APPROVAL" => PaymentRequestApprovalStrategy::WaitForApproval,
             other => PaymentRequestApprovalStrategy::Unknown(crate::primitives::sealed_enum_unknown::UnknownVariantValue(other.to_owned())),
@@ -70,6 +74,7 @@ impl PaymentRequestApprovalStrategy {
     /// Returns the `&str` value of the enum member.
     pub fn as_str(&self) -> &str {
         match self {
+            PaymentRequestApprovalStrategy::AutoApproveOnCreation => "AUTO_APPROVE_ON_CREATION",
             PaymentRequestApprovalStrategy::AutoApproveOnExpiration => "AUTO_APPROVE_ON_EXPIRATION",
             PaymentRequestApprovalStrategy::WaitForApproval => "WAIT_FOR_APPROVAL",
             PaymentRequestApprovalStrategy::Unknown(value) => value.as_str(),
@@ -77,7 +82,7 @@ impl PaymentRequestApprovalStrategy {
     }
     /// Returns all the `&str` representations of the enum members.
     pub const fn values() -> &'static [&'static str] {
-        &["AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL"]
+        &["AUTO_APPROVE_ON_CREATION", "AUTO_APPROVE_ON_EXPIRATION", "WAIT_FOR_APPROVAL"]
     }
 }
 impl ::std::convert::AsRef<str> for PaymentRequestApprovalStrategy {
@@ -100,6 +105,7 @@ impl PaymentRequestApprovalStrategy {
 impl ::std::fmt::Display for PaymentRequestApprovalStrategy {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         match self {
+            PaymentRequestApprovalStrategy::AutoApproveOnCreation => write!(f, "AUTO_APPROVE_ON_CREATION"),
             PaymentRequestApprovalStrategy::AutoApproveOnExpiration => write!(f, "AUTO_APPROVE_ON_EXPIRATION"),
             PaymentRequestApprovalStrategy::WaitForApproval => write!(f, "WAIT_FOR_APPROVAL"),
             PaymentRequestApprovalStrategy::Unknown(value) => write!(f, "{value}"),

@@ -197,6 +197,8 @@ mod authorize_vpc_endpoint_access;
 
 mod cancel_domain_config_change;
 
+mod cancel_ingestion_job;
+
 mod cancel_service_software_update;
 
 mod compare_domain_configuration;
@@ -206,6 +208,10 @@ mod create_application;
 mod create_domain;
 
 mod create_index;
+
+mod create_ingestion_job;
+
+mod create_ingestion_stream;
 
 mod create_outbound_connection;
 
@@ -251,6 +257,8 @@ mod delete_domain;
 mod delete_inbound_connection;
 
 mod delete_index;
+
+mod delete_ingestion_stream;
 
 mod delete_outbound_connection;
 
@@ -320,6 +328,10 @@ mod get_domain_maintenance_status;
 
 mod get_index;
 
+mod get_ingestion_job;
+
+mod get_ingestion_stream;
+
 mod get_migration;
 
 mod get_package_version_history;
@@ -343,6 +355,10 @@ mod list_domain_maintenances;
 mod list_domain_names;
 
 mod list_domains_for_package;
+
+mod list_ingestion_jobs;
+
+mod list_ingestion_streams;
 
 mod list_insights;
 

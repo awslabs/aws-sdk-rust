@@ -1,6 +1,6 @@
 # aws-sdk-interconnect
 
-Provides managed connections between your AWS network resources and select partner network resources.
+Provides managed connections between your Amazon Web Services network resources and select partner network resources.
 
 ## Getting Started
 
@@ -14,7 +14,7 @@ your project, add the following to your **Cargo.toml** file:
 ```toml
 [dependencies]
 aws-config = { version = "1.1.7", features = ["behavior-version-latest"] }
-aws-sdk-interconnect = "1.29.0"
+aws-sdk-interconnect = "1.30.0"
 tokio = { version = "1", features = ["full"] }
 ```
 

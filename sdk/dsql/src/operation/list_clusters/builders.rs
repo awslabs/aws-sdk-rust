@@ -143,4 +143,18 @@ impl ListClustersFluentBuilder {
     pub fn get_next_token(&self) -> &::std::option::Option<::std::string::String> {
         self.inner.get_next_token()
     }
+    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+    pub fn include_deleted(mut self, input: bool) -> Self {
+        self.inner = self.inner.include_deleted(input);
+        self
+    }
+    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+    pub fn set_include_deleted(mut self, input: ::std::option::Option<bool>) -> Self {
+        self.inner = self.inner.set_include_deleted(input);
+        self
+    }
+    /// <p>Specifies whether to include deleted clusters that you can still recover. If <code>true</code>, the list includes deleted clusters whose recovery window hasn't closed. If you omit this parameter or specify <code>false</code>, deleted clusters aren't listed.</p>
+    pub fn get_include_deleted(&self) -> &::std::option::Option<bool> {
+        self.inner.get_include_deleted()
+    }
 }

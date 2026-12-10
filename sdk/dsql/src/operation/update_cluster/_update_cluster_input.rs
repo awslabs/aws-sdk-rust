@@ -15,6 +15,8 @@ pub struct UpdateClusterInput {
     pub client_token: ::std::option::Option<::std::string::String>,
     /// <p>The new multi-Region cluster configuration settings to be applied during an update operation.</p>
     pub multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    pub recovery_period_in_days: ::std::option::Option<i32>,
     /// <p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>\[\]</code>). If you omit this parameter, the current setting doesn't change.</p>
     /// <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>
     pub metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupRequest>>,
@@ -42,6 +44,10 @@ impl UpdateClusterInput {
     pub fn multi_region_properties(&self) -> ::std::option::Option<&crate::types::MultiRegionProperties> {
         self.multi_region_properties.as_ref()
     }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    pub fn recovery_period_in_days(&self) -> ::std::option::Option<i32> {
+        self.recovery_period_in_days
+    }
     /// <p>The complete set of metric groups to enable for advanced monitoring on the cluster. This list replaces the current set, so any metric group that you don't include is disabled. To disable all metric groups, specify an empty list (<code>\[\]</code>). If you omit this parameter, the current setting doesn't change.</p>
     /// <p>To view the metric groups enabled on a cluster, use <i>GetCluster</i>.</p>
     ///
@@ -66,6 +72,7 @@ pub struct UpdateClusterInputBuilder {
     pub(crate) kms_encryption_key: ::std::option::Option<::std::string::String>,
     pub(crate) client_token: ::std::option::Option<::std::string::String>,
     pub(crate) multi_region_properties: ::std::option::Option<crate::types::MultiRegionProperties>,
+    pub(crate) recovery_period_in_days: ::std::option::Option<i32>,
     pub(crate) metric_groups: ::std::option::Option<::std::vec::Vec<crate::types::MetricGroupRequest>>,
 }
 impl UpdateClusterInputBuilder {
@@ -146,6 +153,20 @@ impl UpdateClusterInputBuilder {
     pub fn get_multi_region_properties(&self) -> &::std::option::Option<crate::types::MultiRegionProperties> {
         &self.multi_region_properties
     }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    pub fn recovery_period_in_days(mut self, input: i32) -> Self {
+        self.recovery_period_in_days = ::std::option::Option::Some(input);
+        self
+    }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    pub fn set_recovery_period_in_days(mut self, input: ::std::option::Option<i32>) -> Self {
+        self.recovery_period_in_days = input;
+        self
+    }
+    /// <p>The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.</p>
+    pub fn get_recovery_period_in_days(&self) -> &::std::option::Option<i32> {
+        &self.recovery_period_in_days
+    }
     /// Appends an item to `metric_groups`.
     ///
     /// To override the contents of this collection use [`set_metric_groups`](Self::set_metric_groups).
@@ -179,6 +200,7 @@ impl UpdateClusterInputBuilder {
             kms_encryption_key: self.kms_encryption_key,
             client_token: self.client_token,
             multi_region_properties: self.multi_region_properties,
+            recovery_period_in_days: self.recovery_period_in_days,
             metric_groups: self.metric_groups,
         })
     }

@@ -20,6 +20,10 @@ pub struct WhatsAppPhoneNumberDetail {
     pub quality_rating: ::std::string::String,
     /// <p>The geographic region where the WhatsApp phone number's data is stored and processed.</p>
     pub data_localization_region: ::std::option::Option<::std::string::String>,
+    /// <p>The business username of the phone number. Omitted when the phone number has no username.</p>
+    pub username: ::std::option::Option<::std::string::String>,
+    /// <p>The status of the phone number's username: <code>approved</code> or <code>reserved</code>. Omitted when the phone number has no username.</p>
+    pub username_status: ::std::option::Option<::std::string::String>,
 }
 impl WhatsAppPhoneNumberDetail {
     /// <p>The ARN of the WhatsApp phone number.</p>
@@ -61,6 +65,14 @@ impl WhatsAppPhoneNumberDetail {
     pub fn data_localization_region(&self) -> ::std::option::Option<&str> {
         self.data_localization_region.as_deref()
     }
+    /// <p>The business username of the phone number. Omitted when the phone number has no username.</p>
+    pub fn username(&self) -> ::std::option::Option<&str> {
+        self.username.as_deref()
+    }
+    /// <p>The status of the phone number's username: <code>approved</code> or <code>reserved</code>. Omitted when the phone number has no username.</p>
+    pub fn username_status(&self) -> ::std::option::Option<&str> {
+        self.username_status.as_deref()
+    }
 }
 impl WhatsAppPhoneNumberDetail {
     /// Creates a new builder-style object to manufacture [`WhatsAppPhoneNumberDetail`](crate::types::WhatsAppPhoneNumberDetail).
@@ -81,6 +93,8 @@ pub struct WhatsAppPhoneNumberDetailBuilder {
     pub(crate) display_phone_number: ::std::option::Option<::std::string::String>,
     pub(crate) quality_rating: ::std::option::Option<::std::string::String>,
     pub(crate) data_localization_region: ::std::option::Option<::std::string::String>,
+    pub(crate) username: ::std::option::Option<::std::string::String>,
+    pub(crate) username_status: ::std::option::Option<::std::string::String>,
 }
 impl WhatsAppPhoneNumberDetailBuilder {
     /// <p>The ARN of the WhatsApp phone number.</p>
@@ -202,6 +216,34 @@ impl WhatsAppPhoneNumberDetailBuilder {
     pub fn get_data_localization_region(&self) -> &::std::option::Option<::std::string::String> {
         &self.data_localization_region
     }
+    /// <p>The business username of the phone number. Omitted when the phone number has no username.</p>
+    pub fn username(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.username = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The business username of the phone number. Omitted when the phone number has no username.</p>
+    pub fn set_username(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.username = input;
+        self
+    }
+    /// <p>The business username of the phone number. Omitted when the phone number has no username.</p>
+    pub fn get_username(&self) -> &::std::option::Option<::std::string::String> {
+        &self.username
+    }
+    /// <p>The status of the phone number's username: <code>approved</code> or <code>reserved</code>. Omitted when the phone number has no username.</p>
+    pub fn username_status(mut self, input: impl ::std::convert::Into<::std::string::String>) -> Self {
+        self.username_status = ::std::option::Option::Some(input.into());
+        self
+    }
+    /// <p>The status of the phone number's username: <code>approved</code> or <code>reserved</code>. Omitted when the phone number has no username.</p>
+    pub fn set_username_status(mut self, input: ::std::option::Option<::std::string::String>) -> Self {
+        self.username_status = input;
+        self
+    }
+    /// <p>The status of the phone number's username: <code>approved</code> or <code>reserved</code>. Omitted when the phone number has no username.</p>
+    pub fn get_username_status(&self) -> &::std::option::Option<::std::string::String> {
+        &self.username_status
+    }
     /// Consumes the builder and constructs a [`WhatsAppPhoneNumberDetail`](crate::types::WhatsAppPhoneNumberDetail).
     /// This method will fail if any of the following fields are not set:
     /// - [`arn`](crate::types::builders::WhatsAppPhoneNumberDetailBuilder::arn)
@@ -256,6 +298,8 @@ impl WhatsAppPhoneNumberDetailBuilder {
                 )
             })?,
             data_localization_region: self.data_localization_region,
+            username: self.username,
+            username_status: self.username_status,
         })
     }
 }

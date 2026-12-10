@@ -22,7 +22,7 @@ impl crate::operation::describe_connection_proposal::builders::DescribeConnectio
 }
 /// Fluent builder constructing a request to `DescribeConnectionProposal`.
 ///
-/// <p>Describes the details of a connection proposal generated at a partner's portal.</p>
+/// <p>Describes the details of a connection proposal generated at a partner's portal. This proposal is delivered in the form of an Activation Key.</p>
 #[derive(::std::clone::Clone, ::std::fmt::Debug)]
 pub struct DescribeConnectionProposalFluentBuilder {
     handle: ::std::sync::Arc<crate::client::Handle>,

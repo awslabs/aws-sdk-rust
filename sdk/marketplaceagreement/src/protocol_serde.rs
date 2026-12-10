@@ -355,6 +355,8 @@ pub(crate) mod shape_buyer_agreement_approval_groups;
 
 pub(crate) mod shape_buyer_agreement_approval_plan_levels;
 
+pub(crate) mod shape_buyer_agreement_approval_policy_source;
+
 pub(crate) mod shape_configurable_upfront_rate_card_list;
 
 pub(crate) mod shape_dimension;
@@ -364,6 +366,8 @@ pub(crate) mod shape_document_list;
 pub(crate) mod shape_entitlement;
 
 pub(crate) mod shape_grant_list;
+
+pub(crate) mod shape_payment_request_approval_strategy_list;
 
 pub(crate) mod shape_price_increase;
 
@@ -378,6 +382,8 @@ pub(crate) mod shape_usage_based_rate_card_list;
 pub(crate) mod shape_buyer_agreement_approval_group;
 
 pub(crate) mod shape_buyer_agreement_approval_plan_level;
+
+pub(crate) mod shape_buyer_agreement_approval_policy_rules;
 
 pub(crate) mod shape_configurable_upfront_rate_card_item;
 
@@ -400,6 +406,8 @@ pub(crate) mod shape_usage_based_rate_card_item;
 pub(crate) mod shape_buyer_agreement_approval_criteria;
 
 pub(crate) mod shape_buyer_agreement_approval_plan_groups;
+
+pub(crate) mod shape_buyer_agreement_approval_policy_rule;
 
 pub(crate) mod shape_buyer_approver_outcomes;
 
